@@ -6,7 +6,7 @@ on:
     branches:
       - main
     paths:
-      - 'v3.189/**'
+      - 'v3.*/**'
       - '.github/workflows/verify.yml'
 
 permissions:
@@ -14,13 +14,24 @@ permissions:
 
 jobs:
   verify:
-    name: GST v3.189 Verification
+    name: Verify latest GST version
     runs-on: ubuntu-24.04
     timeout-minutes: 60
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
+
+      - name: Detect latest GST version
+        id: version
+        shell: bash
+        run: |
+          latest=$(find . -maxdepth 1 -type d \
+            -printf '%f\n' | grep -E '^v3\.[0-9]+$' \
+            | sort -V | tail -n 1)
+          test -n "$latest"
+          echo "folder=$latest" >> "$GITHUB_OUTPUT"
+          echo "Latest GST version: $latest"
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -35,12 +46,14 @@ jobs:
             PyMuPDF==1.26.6
 
       - name: Verify SHA-256 checksums
-        working-directory: v3.189
+        working-directory: ${{ steps.version.outputs.folder }}
         run: sha256sum -c SHA256SUMS.txt
 
       - name: Run full research verification
-        working-directory: v3.189
+        working-directory: ${{ steps.version.outputs.folder }}
         run: python -B code/replay.py --full
 
       - name: Verification completed
-        run: echo "GST v3.189 verification passed."
+        run: |
+          echo "GST ${{ steps.version.outputs.folder }} verification passed."
+          echo "## GST ${{ steps.version.outputs.folder }} — Verification passed" >> "$GITHUB_STEP_SUMMARY"
