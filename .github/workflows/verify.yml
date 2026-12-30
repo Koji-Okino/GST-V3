@@ -2,6 +2,11 @@ name: GST Research Verification
 
 on:
   workflow_dispatch:
+    inputs:
+      version:
+        description: 'GST version (blank = latest)'
+        required: false
+        type: string
   push:
     branches:
       - main
@@ -13,25 +18,111 @@ permissions:
   contents: read
 
 jobs:
-  verify:
-    name: Verify latest GST version
+  detect:
+    name: Detect GST versions
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+
+    outputs:
+      versions: ${{ steps.detect.outputs.versions }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
 
-      - name: Detect latest GST version
-        id: version
-        shell: bash
+      - name: Detect verification targets
+        id: detect
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REQUESTED_VERSION: ${{ inputs.version }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
         run: |
-          latest=$(find . -maxdepth 1 -type d \
-            -printf '%f\n' | grep -E '^v3\.[0-9]+$' \
-            | sort -V | tail -n 1)
-          test -n "$latest"
-          echo "folder=$latest" >> "$GITHUB_OUTPUT"
-          echo "Latest GST version: $latest"
+          python - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+          from pathlib import Path
+
+          pattern = re.compile(r"v3\.[0-9]+")
+          folders = sorted(
+              [
+                  p.name for p in Path(".").iterdir()
+                  if p.is_dir() and pattern.fullmatch(p.name)
+              ],
+              key=lambda v: int(v.split(".")[1])
+          )
+
+          if not folders:
+              raise SystemExit("No GST version folders found")
+
+          if os.environ["EVENT_NAME"] == "workflow_dispatch":
+              requested = os.environ.get(
+                  "REQUESTED_VERSION", ""
+              ).strip()
+
+              if requested:
+                  if requested not in folders:
+                      raise SystemExit(
+                          f"Unknown version: {requested}"
+                      )
+                  targets = [requested]
+              else:
+                  targets = [folders[-1]]
+
+          else:
+              before = os.environ.get("BEFORE_SHA", "")
+              after = os.environ["AFTER_SHA"]
+
+              if before and set(before) != {"0"}:
+                  changed = subprocess.check_output(
+                      [
+                          "git", "diff", "--name-only",
+                          "--no-renames", "-z", before, after
+                      ]
+                  ).decode().split("\0")
+
+                  names = {
+                      path.split("/")[0]
+                      for path in changed if path
+                  }
+
+                  targets = [
+                      v for v in folders if v in names
+                  ]
+
+                  if ".github/workflows/verify.yml" in changed:
+                      targets = sorted(
+                          set(targets + [folders[-1]]),
+                          key=lambda v: int(v.split(".")[1])
+                      )
+              else:
+                  targets = folders
+
+          print("Verification targets:", targets)
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("versions=" + json.dumps(targets) + "\n")
+          PY
+
+  verify:
+    name: Verify ${{ matrix.version }}
+    needs: detect
+    if: ${{ needs.detect.outputs.versions != '[]' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        version: ${{ fromJSON(needs.detect.outputs.versions) }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -46,14 +137,17 @@ jobs:
             PyMuPDF==1.26.6
 
       - name: Verify SHA-256 checksums
-        working-directory: ${{ steps.version.outputs.folder }}
+        working-directory: ${{ matrix.version }}
         run: sha256sum -c SHA256SUMS.txt
 
       - name: Run full research verification
-        working-directory: ${{ steps.version.outputs.folder }}
+        working-directory: ${{ matrix.version }}
         run: python -B code/replay.py --full
 
       - name: Verification completed
+        env:
+          GST_VERSION: ${{ matrix.version }}
         run: |
-          echo "GST ${{ steps.version.outputs.folder }} verification passed."
-          echo "## GST ${{ steps.version.outputs.folder }} — Verification passed" >> "$GITHUB_STEP_SUMMARY"
+          echo "GST $GST_VERSION verification passed."
+          echo "## GST $GST_VERSION — Verification passed" \
+            >> "$GITHUB_STEP_SUMMARY"
