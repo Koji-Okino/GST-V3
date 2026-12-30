@@ -1,5 +1,7 @@
 # Generative Structural Theory — V3
 
+[![GST Research Verification](https://github.com/Koji-Okino/GST-V3/actions/workflows/verify.yml/badge.svg)](https://github.com/Koji-Okino/GST-V3/actions/workflows/verify.yml)
+
 ## Generation of Time and Space
 
 Generative Structural Theory (GST) is a long-term mathematical research program aimed at understanding the generative principles of the universe and developing a mathematical framework for computing possible future structures.
