@@ -1,0 +1,140 @@
+name: GST Automatic README Update
+
+on:
+  workflow_run:
+    workflows:
+      - GST Research Verification
+    types:
+      - completed
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gst-readme-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - name: Update latest paper information
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+
+          folders = sorted(
+              [
+                  p for p in Path(".").iterdir()
+                  if p.is_dir()
+                  and re.fullmatch(r"v3\.[0-9]+", p.name)
+                  and (p / "ZENODO.md").is_file()
+              ],
+              key=lambda p: int(p.name.split(".")[1])
+          )
+
+          if not folders:
+              raise SystemExit("No GST versions found")
+
+          latest = folders[-1]
+          metadata = (latest / "ZENODO.md").read_text(
+              encoding="utf-8"
+          )
+
+          def field(name):
+              match = re.search(
+                  rf"^{re.escape(name)}:[ \t]*(.+)$",
+                  metadata, re.M
+              )
+              if not match:
+                  raise ValueError(f"Missing field: {name}")
+              return match.group(1).strip()
+
+          version = field("Version")
+          date = field("Publication date")
+          doi = field("DOI")
+
+          if version != latest.name:
+              raise ValueError("Version mismatch")
+
+          match = re.search(
+              r"^## Title[ \t]*\n(.*?)(?=^## |\Z)",
+              metadata, re.M | re.S
+          )
+
+          if not match:
+              raise ValueError("Missing title")
+
+          title = match.group(1).strip()
+          if not title:
+              raise ValueError("Empty title")
+
+          title = re.sub(
+              rf"^Generative Structural Theory "
+              rf"{re.escape(version)}\s*[—–-]\s*",
+              "", title
+          )
+
+          block = (
+              "## Latest Published Paper\n\n"
+              f"GST {version}\n\n"
+              f"{title}\n\n"
+              f"Published: {date}\n\n"
+              f"https://doi.org/{doi}\n\n"
+              "[Research materials and reproducibility "
+              f"resources](./{version}/)\n\n"
+          )
+
+          readme = Path("README.md")
+          original = readme.read_text(encoding="utf-8")
+
+          updated, count = re.subn(
+              r"^## Latest Published Paper[ \t]*\n"
+              r".*?(?=^## |\Z)",
+              lambda _: block,
+              original,
+              flags=re.M | re.S
+          )
+
+          if count != 1:
+              raise ValueError(
+                  "Latest Published Paper section not found "
+                  "or duplicated"
+              )
+
+          if updated != original:
+              readme.write_text(updated, encoding="utf-8")
+              print(f"README updated to {version}")
+          else:
+              print("README already up to date")
+          PY
+
+      - name: Commit README update
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add README.md
+
+          if git diff --cached --quiet; then
+            echo "No README changes needed"
+          else
+            git commit -m "Automatically update latest GST paper"
+            git push origin main
+          fi
