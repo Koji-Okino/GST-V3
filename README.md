@@ -22,15 +22,15 @@ Generative Structural Theory (GST) is a long-term mathematical research program 
 
 ## Latest Published Paper
 
-GST v3.190
+GST v3.191
 
-A Complete Fifth Laurent Coefficient Criterion, Mixed Multipliers and Conic Obstructions
+Finite Tests for Laurent Coefficient Dependence, Mixed Multipliers and Residual Stars
 
-Published: 2026-12-30
+Published: 2026-12-31
 
-https://doi.org/10.5281/zenodo.25757920
+https://doi.org/10.5281/zenodo.25777993
 
-[Research materials and reproducibility resources](./v3.190/)
+[Research materials and reproducibility resources](./v3.191/)
 
 ## Research Materials
 
