@@ -1,0 +1,872 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=29mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{colortbl}
+\usepackage[protrusion=false]{microtype}
+\usepackage{booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.170 — Rigidity at Gap Two and Unique Recovery of Five Binary Nonics from Six Quadratic Records},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25687394},pdfkeywords={Binary forms, Vandermonde products, Contact geometry, Rigidity, Reconstruction, Conics, Resultants}}
+% Preserve large parentheses when the PDF is copied as text.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.170}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 29 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt}\setlength\emergencystretch{1.5em}\linespread{1.46}\raggedbottom\renewcommand{\arraystretch}{1.14}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{\mbox{DOI #1}}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Res}{\operatorname{res}}
+\hyphenation{dif-fer-en-tial real non-ic non-ics}
+\setcounter{MaxMatrixCols}{13}\begin{document}
+\righthyphenmin=3\relax\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax
+% Keep the cases delimiters when copying text.
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\disc}{\operatorname{disc}}
+\frenchspacing
+{\sffamily\bfseries\large\color{sea}Generative Structural Theory v3.170\par}
+\medskip
+{\sffamily\bfseries\LARGE\color{ink}\raggedright Rigidity at Gap Two and Unique\\Recovery of Five Binary Nonics\\from Six Quadratic Records\par}
+\medskip
+Koji Okino $\cdot$ SD Lab LLC\quad 29 December 2026\\
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\quad \bref{10.5281/zenodo.25687394}
+\begingroup\linespread{1.26}\selectfont\subhead{Abstract}
+
+Let five distinct real binary forms of degree n include zero and have gcd one. Let d be the degree of the gcd of their ten triple Vandermonde products. If the differences span four dimensions and 7n minus 3d equals two, we prove finiteness for each fixed n up to common translation, scaling and source projectivity. The proof uses a contact plane on the space of five distinct values.
+
+For nonics with d equal to 18, we prove uniqueness for all 2016 choices of six quadratic records in the 196 profiles with at least seven split factors of degree at least two. With profile, labels and source coordinates fixed, a completion, if it exists, is defined over the field of the records.
+
+For the disjoint profile at total real multiplicity two, we bound the dimension of the normalized parameter space by one using two sextic square tests.
+
+\subhead{Keywords}\raggedright
+Binary forms, Vandermonde products, Contact geometry, Rigidity, Reconstruction, Conics, Resultants.
+\par\endgroup
+
+\sect{Rigidity of the image curve}
+
+Work over an algebraically closed field of characteristic zero. Take five distinct binary forms of degree $n$ including zero, with gcd one. Pass to the quotient by the constant direction in five coordinates. The resulting vector $F$, up to nonzero constant scale, defines a map to $\mathbf P^3$. Assume that the differences span four dimensions. Write
+
+\[
+ d_{ij}=F_i-F_j,\quad \mathcal D=\gcd_{i<j<k}(d_{ij}d_{jk}d_{ki}),
+ \quad d=\deg\mathcal D,\quad g=7n-3d .\tag{1}
+\]
+
+Each root of $\mathcal D$ has exactly two values. Index a split by its smaller block $s$ and let $P_s$ be the gcd of the differences within the two blocks, taken together. Its local order is that of $\mathcal D$, by taking a pair of minimum order and a third label in the other block. The factors are mutually coprime. Their degrees form the profile. Set
+
+\[
+\begin{gathered}
+ P=\prod_iP_i,\quad B=\prod_{i<j}P_{ij},\quad
+ a_i=\deg P_i,\quad w_{ij}=\deg P_{ij},\\
+ A=\deg P,\quad b=\deg B,\quad \mathcal D\sim PB,\quad d=A+b,\\
+ Q_{ij}=d_{ij}\Big/\prod_{|s\cap\{i,j\}|\ne1}P_s,\qquad Q=\prod_{i<j}Q_{ij},\\
+ e_{ij}=\deg Q_{ij},\quad r_i=\sum_{j\ne i}e_{ij},\quad E=\deg Q=10n-6A-4b .
+\end{gathered}\tag{2}
+\]
+
+Use unordered indices for degrees. The sign $\sim$ allows nonzero constant scale. Each singleton occurs in six denominators and each pair in four.
+
+\panel{\key{Theorem 1.} Fix $n$ and the profile. If $g<A+2$, the family of image curves has dimension at most $\max(0,g-A+1)$. If $g=2$, $b=2n$ and $A>2$, there are only finitely many maps modulo source projectivity. In this case fixing three marked roots makes the incidence with fixed root multiplicities reduced.}
+
+\cont{An equation for a moving tuple}
+
+Use a local frame with entries $f_i$. As in [4, (49)--(50)], define
+
+\[
+ J=P^3 B^2 Q,\qquad H_i=\frac J{\prod_{j\ne i}d_{ij}},\qquad
+ \sum_i H_i f_i^k=0\quad(0\le k\le3) .\tag{3}
+\]
+
+The $H_i$ are forms of degree $n+E/2$ by counting the factors. The identities follow from interpolation. At a split of order $m$ take a parameter $z$ and write $f_i=c+\eta\,\mathbf1_{i\in s}+z^m h_i$ with $\eta$ a unit. For $i\in s$ at least $m$ powers of $z$ remain in $H_i$. Use first the second, then the first moment about $c$ to obtain
+
+\[
+ \sum_{i\in s}H_i=O(z^{2m}),\qquad \sum_i H_i h_i=O(z^m) .\tag{4}
+\]
+
+Consequently $\sum H_i\,df_i$ is divisible by $\mathcal D$. Its degree is $2n+E/2-2=d+g-A-2<d$, so it vanishes. The first moment removes the derivative of a frame change.
+
+Stratify by the root multiplicities and order the distinct roots on a finite cover. At a general smooth point of a reduced family differentiate in a parameter direction $\delta$, holding the source coordinate fixed. With $G=\delta F$, (4) gives a linear map
+
+\[
+ \delta\longmapsto \frac{\sum_i H_i G_i}{\mathcal D}
+ \in H^0(\mathbf P^1,\mathcal O(g-A)) .\tag{5}
+\]
+
+Indeed differentiating a moving $z^m$ contributes a multiple of $z^{m-1}\sum H_i h_i$. Changes of representative contribute zero by (3).
+
+\cont{A contact plane on the open chart}
+
+Where the five values are distinct, place two at $0,1$ by a common affine change. Call the remaining coordinates $p=(x,y,z)$ and write $\xi$ for a variable ranging over them. In this chart put
+
+\[
+ \theta=\sum_i\frac{df_i}{\prod_{j\ne i}(f_i-f_j)},\quad
+ X=\sum_\xi \xi(\xi-1)\partial_\xi,\quad
+ Y=\sum_\xi \xi^2(\xi-1)\partial_\xi .\tag{6}
+\]
+
+The vanishing of the form on a vector is independent of the affine frame by (3). Both fields lie in its kernel. The bracket has components $\xi^2(\xi-1)^2$. Dividing the rows of the three columns by $\xi(\xi-1)$ leaves the evaluation matrix of $1,\xi,\xi(\xi-1)$ at three distinct points. Thus $d\theta(X,Y)=-\theta([X,Y])\ne0$.
+
+Let $t$ be a source coordinate. For a direction in the kernel of (5) we have
+
+\[
+ \theta(p_t)=0,\qquad \theta(\delta p)=0,\qquad
+ d\theta(p_t,\delta p)=0 .\tag{7}
+\]
+
+Here the fields depend on the three target coordinates. The first equation holds throughout the family. The second holds identically in $t$ on the chosen member. Differentiate the first by $\delta$ and the second by $t$, then subtract. Mixed derivatives cancel, proving the third.
+
+The two vectors in the contact plane are therefore dependent. The map is nonconstant in characteristic zero, so $p_t$ is generically nonzero. Thus $\delta p$ is a rational multiple of $p_t$. In homogeneous coordinates $G$ belongs to the span of $F,F'$ over the function field, in the quotient by the constant direction.
+
+\cont{From tangent directions to image curves}
+
+Represent an image by the kernel of substitution
+
+\[
+ H^0(\mathbf P^3,\mathcal O(n))\longrightarrow
+ H^0(\mathbf P^1,\mathcal O(n^2)),\qquad C\longmapsto C(F) .\tag{8}
+\]
+
+This kernel cuts out the image set theoretically. Given a point outside the image, choose a projection center outside the cone joining the point to the image. The projected point misses the projected curve, whose degree is at most $n$ by pulling back a general line. Pull back its plane equation and raise the degree to $n$ using a linear form missing the point.
+
+On each stratum of constant rank this gives a map to a Grassmannian. For a local section $C$ of the kernel we have
+
+\[
+ (\delta C)(F)=-\nabla C(F)\cdot G=0
+ \qquad\text{if }\delta\text{ maps to zero in (5)} .\tag{9}
+\]
+
+Indeed both $F$ and $F'$ annihilate the gradient by homogeneity and differentiation. Thus $\delta C$ still lies in the kernel. The differential of the Grassmannian map has rank at most the dimension of the target of (5). In characteristic zero its generic rank gives the dimension of the image. There are finitely many strata since the degrees are fixed. This proves the first assertion.
+
+In particular if $g<A$, only finitely many images occur. Each birational parametrization is unique up to source projectivity, by uniqueness of normalization.
+
+\cont{Gap two in every degree}
+
+Suppose $g=2$, $b=2n$ and $A>2$. Then
+
+\[
+ n=3A+2,\qquad d=7A+4,\qquad E=4 .\tag{10}
+\]
+
+If the map has degree $k>1$ over its image, it factors through its rational normalization by L\"uroth's theorem. All the degrees in (1)--(2) multiply by $k$ under pullback. Indeed local orders multiply by the ramification index, and a primitive system stays primitive. Thus $k=2$ and the lower system has gap one, residual degree two and positive pair degree. It still has rank four. This contradicts [4, Theorem 5], which requires the gap plus the residual degree to be at least six here.
+
+This proves finiteness. For real tuples of gap two, [1, Theorem 3] and [4, (58)] give exactly these hypotheses, with $n\ge32$. If two real maps are related by a complex source projectivity, that projectivity is unique by birationality. Thus it is real by conjugation. There are only finitely many profiles for fixed $n$.
+
+\subhead{Where ramification is possible}
+
+Off the splits the map is immersive. To see this, use the common cubic equation of [4, (51)--(57)] in a local frame.
+
+\[
+ \begin{aligned}
+ f_i'&=a+b_1 f_i+c f_i^2+u f_i^3,\\
+ I&=27u^2a-9ub_1c+2c^3+9(uc'-cu').
+ \end{aligned}\tag{11}
+\]
+
+The regular section $I P^3 B Q^2$ is nonzero of degree $g+E-6=0$. The pole bounds there force $Q\mid B$ over our field as well. This step uses only equality in the local bounds once (10) holds.
+
+\cont{The marked incidence has zero tangent space}
+
+Thus off the splits the values are distinct. Place two at $0,1$. At a critical point all five derivatives would vanish, so interpolation makes $a,b_1,c,u$ regular and zero there. Then $I=0$, impossible.
+
+Mark each distinct root $p$ with split $s$ and order $m$. Impose divisibility of all differences within the blocks by the moving factor of order $m$. Keep distinct marks, the exact profile, rank and primitivity on the open set. Fix three marks, available since $Q$ has four distinct roots by the same local equality in [4, (58)].
+
+Take a tangent vector over the dual numbers. Equations (3)--(4) still hold. Indeed the prescribed products divide the differences since the distinct sections are disjoint. Cancel these factors to define $Q_{ij},H_i$. Interpolation holds over the generic coordinate where every difference is a unit. The moment argument uses only units and divisibility by powers of a local parameter translated by a nilpotent. Hence $\sum H_i\,df_i=0$ also to first order by degree.
+
+At the central point (5) is zero since $g<A$. Thus (7) gives a rational vector field $\alpha\partial_t$ inducing the variation. It is regular away from the marks by immersivity. Near a mark in an affine projective chart the map has the form
+
+\[
+ \begin{aligned} y&=v_s+(t-p)^m h,\quad h(p)\ne0,\\
+ \delta y&=-m\,\delta p\,(t-p)^{m-1}h+O((t-p)^m) .\end{aligned}\tag{12}
+\]
+
+Here $v_s$ is the fixed split point. Comparing with $\alpha y'$ gives regularity and $\alpha(p)=-\delta p$. A global vector field on $\mathbf P^1$ vanishing at three marks is zero. The remaining scalar is constant by primitivity. In projective coefficient space the tangent space is zero, proving reducedness. \finish
+
+\sect{Signed residues and recovery from two pairs}
+
+Assume $g=2$ in real rank four. As in [1, (4)--(6)], take $6q_s$ to be the sum of all ten squared differences minus three times the sum on the three labels outside $s$. Choose a common real constant $\kappa$ so that $\phi_s=q_s(F)/(\kappa B)$ has values $\pm1$ at the incident singleton roots. The value is the sign of the root. Choose infinity off all splits, take monic factors and suppress $\mathrm dt$ in differentials. For the cubic coefficient $u$ of [3, (4)] put
+\[
+ U=uPB,\qquad V=\kappa U,\qquad \Gamma=V/P,\qquad
+ \phi_s=R_s/P_s,\quad \gcd(R_s,P_s)=1 .\tag{13}
+\]
+Here $s$ is a pair and $R_s$ includes the normalization by $\kappa$. We have $\deg V\le A-2$ and $\Gamma\phi_s=u q_s(F)$.
+
+\panel{\key{Theorem 2.} Some singleton label has both signs. Fix the signed singleton divisors and the source coordinate. Two pair functions on disjoint pairs, with their own residual factors, determine $\Gamma$. With all residual factors supplied they determine the tuple up to common translation and scale.}
+
+At a root $p$ of $P_i$ let $\mu_p$ be the residue of $u(f_i-f_j)^2$ for any $j\ne i$, and write $\varepsilon_p$ for the prescribed singleton sign at $p$. If the order is $m$, then $q_{ij}(F)$ agrees with $2(f_i-f_j)^2/3$ modulo a local parameter to power $m$. The pole of $u$ has order at most $m$. As $\phi_{ij}$ agrees with $\varepsilon_p$ to order at least $2m$, the entire principal parts satisfy
+\[
+ \operatorname{pp}_p\Gamma
+ =\tfrac23\varepsilon_p\operatorname{pp}_p\big(u(f_i-f_j)^2\big) .\tag{14}
+\]
+
+\cont{The residue sum for each sign}
+
+Count each geometric point once, even at a multiple pole. By [3, (8)] and $\sum_i r_i=8$,
+\[
+ \sum_{p\mid P_i}\mu_p=2a_i-r_i-4A-2,\qquad
+ \sum_{p\mid P}\mu_p=-18(A+1) .\tag{15}
+\]
+The differential $\Gamma$ has poles only on $P$. Summing the residues in (14) and using (15) gives
+\[
+ \sum_{\varepsilon_p=+1}\mu_p
+ =\sum_{\varepsilon_p=-1}\mu_p=-9(A+1) .\tag{16}
+\]
+In particular each sign has a point with $\operatorname{Re}\mu_p<-9$, since there are at most $A$ points. If every label had constant sign, one sign would occur on at most two labels. Their total in (15) has absolute value at most $8A+8$ since $a_i\ge1$. This contradicts (16).
+
+\subhead{Congruences at pair roots}
+At a root $p$ of $P_s$ of order $m$ the differential $u q_s(F)$ has a simple pole of residue $2m+\operatorname{ord}_p Q_s$ by [3, (5)--(7)]. Thus subtracting $2P_s'/P_s+Q_s'/Q_s$ leaves a regular differential there. Multiply by $P P_s$ to obtain
+\[
+ V R_s\equiv P\big(2P_s'+(P_s/Q_s)Q_s'\big)\pmod{P_s} .\tag{17}
+\]
+This uses $Q_s\mid P_s$ and retains the full modulus even at a double root. In particular the right side and $R_s$ determine $V$ modulo $P_s$.
+
+\cont{Recovering the tuple}
+
+The moduli in (17) are pairwise coprime. Thus any set of pairs of total degree greater than $A-2$ suffices for $V$, including one pair of degree greater than $A-2$. If $s,t$ are disjoint with omitted label $h$, then [1, (25)] gives
+\[
+ w_s+w_t=A+a_h-2+\frac{8-r_h-e_s-e_t}{2}\ge A+a_h .\tag{18}
+\]
+Indeed the edges counted by $r_h,e_s,e_t$ are disjoint as sets of occurrences among four residual edges.
+
+Reuse $H_i$ locally. Let $H_i/P_i$ be the proper singleton fraction of [3, (10)]. In the frame $f_i=1,f_j=0$, the linear coefficient has a simple pole with residue $m$ at a root of $P_i$ of order $m$. Hence [3, (10)] and (14) give
+\[
+ \operatorname{pp}_p(H_i/P_i)
+ =\operatorname{pp}_p\big(\tfrac32\varepsilon_p\Gamma-2P_i'/P_i\big) .\tag{19}
+\]
+The principal parts fix each proper fraction. With all $Q_{ij}$ given, [3, (10)--(11)] recovers the pair factors and the tuple as in [3, Theorem 1]. \finish
+
+For graph IV in degree 32, $\Gamma$ and the signed singleton data already suffice. Indeed $\Omega_1-\Omega_2=H_1/P_1-H_2/P_2$ has a nonzero numerator of degree at most two, since the leading terms cancel. By [2, Section 1] it vanishes at both roots of $Q_{12}$, so it determines $Q_{12}$. The same argument gives $Q_{34}$. Thus, for instance, $\phi_{13},\phi_{24}$ require no extra residual input in this row.
+
+\sect{Seven coordinates in degree 32}
+
+Take $n=32$ and $g=2$ in real rank four. By [1, Theorem 3] we have $d=74$, $A=10$, $\deg B=64$ and all $a_i=2$. The residual edges in [1, (26)] are $12,13,14,15$ for I, $12,12,13,13$ for III and $12,12,34,34$ for IV. Thus $w_{ij}=5+(r_i+r_j-e_{ij})/2$.
+
+\panel{\key{Theorem 3.} Seventeen charts with seven scalar coordinates suffice. Each point determines at most one tuple up to common translation and scaling. Up to these operations, source projectivity and label permutations, the number of real classes is at most $1508005199630461862592204$.}
+
+Write $z_i=a_i^+$ for the positive singleton degree. Enumerate the vectors in $\{0,1,2\}^5$ satisfying [1, (6)]. Reduce by graph automorphisms and simultaneous sign reversal $z_i\mapsto2-z_i$. The script \texttt{charts170.py} gives
+\[
+ \begin{array}{c|rrr}
+ &\mathrm I&\mathrm{III}&\mathrm{IV}\\\hline
+ \text{vectors}&31&15&31\\
+ \text{orbits}&5&6&6
+ \end{array}\tag{20}
+\]
+Each vector has at least three mixed labels, with $z_i=1$. Their two roots are simple and real since conjugation preserves signs. Send three positive roots on distinct mixed labels to $0,1,\infty$. The other seven roots, ordered within their signed labels, give the coordinates. Allow complex conjugate roots and coincidences within a signed label.
+
+For $s=ij$ write $\phi_s=N_s/D_s$ using forms of degree $w=w_s\in\{5,6,7\}$. At a singleton of sign $\varepsilon$ and order $m$ impose [1, Section 1] in a local parameter $x$.
+\[
+ \begin{array}{ll}
+ N_s\equiv\varepsilon D_s\bmod x^{2m}&\text{at }i,j,\\
+ N_s\equiv-\varepsilon D_s/2\bmod x^m&\text{elsewhere}.
+ \end{array}\tag{21}
+\]
+
+\cont{Recovering every pair factor}
+
+There are fourteen rows. For $w\le6$ keep $2w+1$, including all six outside rows and all infinity rows. Use divided differences at finite nodes within each of the four target values, taking initial segments in a fixed order. These polynomial rows give the prescribed jets even at coincident nodes.
+
+At a realization, cross multiplication against the true coprime pair maps trial pairs onto all forms of degree $2w$, since the kernel is the line of the true pair. Thus the retained conditions are independent by interpolation.
+
+For $w_s=7$ use all fourteen rows. Choose a disjoint pair $t$ of degree at most six. At the omitted label $h$ choose a finite root slot $p$ of sign $\varepsilon$, possible since the label at infinity is mixed. By [1, Theorem 1] we have $\phi_s+\phi_t\equiv-\varepsilon\bmod x^{2m}$. The next coefficient after the first $m$ gives an independent fifteenth row by the same argument.
+
+Let $J$ be the monic product of all finite factors at label $h$ of this sign. For $b=s,t$ evaluate the polynomial quotient of $N_b+\varepsilon D_b/2$ by $J$ at $p$, giving $Y_b$. The ordinary conditions make division exact. The added row is
+\[
+ Y_sD_t(p)+D_s(p)Y_t=0 .\tag{22}
+\]
+Division by $J$ extracts the next coefficient up to a common unit even at a double root. Thus signed maximal minors give $D_s$, hence $P_s$, up to scale.
+
+\cont{Degrees of the interpolation minors}
+
+Let $\ell$ count the rows at infinity for the pair. Write $\min(2w+1,14)-\ell=4a+b$ with $0\le b<4$. Put
+\[
+ L(w,\ell)=w(w+1)-\ell w+\binom{\ell}{2}
+ -(4-b)\binom a2-b\binom{a+1}2 .\tag{23}
+\]
+The column exponents $0,\ldots,w$ counted twice sum to $w(w+1)$. Infinity consumes exponents $w,w-1,\ldots,w-\ell+1$. A divided difference of order $j$ lowers the degree bound for a column by $j$. The sum of these losses is smallest for four groups as equal as possible, giving (23).
+
+Write $L_s=L(w_s,\ell_s)$. Maximal minors for $w_s\le6$ have degree at most $L_s$. For (22), substitute the minors for $t$ and expand along that row. Each term uses one extra column for $s$ and the column omitted from a minor for $t$. Evaluation costs at most the column exponent and a quotient evaluation saves at least one. Thus the bounds for the recovered $P_s$ are
+\[
+ B_s=\begin{cases}L_s&w_s\le6,\\
+ L_s+\min_t L_t-1&w_s=7,
+ \end{cases}\tag{24}
+\]
+where the minimum is over the disjoint pairs of degree at most six.
+
+For $s=ij$, $i<j$, impose the triangle sums of the differences
+\[
+ d_{ij}=Q_s\prod_{h\notin s}P_h
+ \prod_{k:\,|k\cap s|\ne1}P_k .\tag{25}
+\]
+The last product runs over pairs. Use the six triangles through label five. This gives $6\cdot33=198$ rows in the fourteen coefficients of the $Q_s$, absorbing all constants into them.
+
+\cont{Isolated solutions}
+
+Let $F$ be the set of three labels fixed in the chart. Each column for $s$ has degree at most
+\[
+ c_s=\sum_{h\notin s}(2-\mathbf1_{h\in F})
+ +\sum_{k:\,|k\cap s|\ne1} B_k .\tag{26}
+\]
+Thus the maximal minors have degrees at most $M=\sum_s(1+e_s)c_s$. For each orbit choose a frame minimizing $M$. The largest $M$ in I, III and IV is respectively 1950, 1940 and 1842. All choices and bounds appear in \texttt{charts170.tsv}.
+
+At a realization the kernel is a line. Otherwise its projectivization would give a positive dimensional family with the same prescribed split divisors. Near the given point rank four and primitivity persist, and the split degrees cannot increase on an open neighborhood by upper semicontinuity. Hence they stay exact by divisibility. This contradicts Theorem 1 since three distinct marked roots are fixed.
+
+On the zero set of all fourteen-column minors, a nonzero minor of size thirteen now gives a local projective solution. The same open conditions, including nonvanishing of the recovered factors and their pairwise coprimality, hold near our point. Thus every nearby solution gives a tuple covered by Theorem 1, even without verifying all discarded equations. Each such class gives only finitely many normalized root lists. Our point is therefore isolated over $\mathbb C$.
+
+By B\'ezout the isolated points in seven variables number at most $M^7$, using seven general linear combinations. Summing over the seventeen charts gives the stated bound. \finish
+
+\sect{Uniqueness from six quadratic records}
+
+Consider the 2016 choices in the 196 nonic profiles of [1, Section 4]. Here $d=18$, the rank is four and at least seven split factors have degree at least two. A record gives a quadratic divisor of one such factor. We fix the profile, labels and source coordinates. We work over an algebraic closure in characteristic zero, modulo common translation and scaling.
+
+\panel{\key{Theorem 4.} For every choice the six records admit at most one geometric completion. In the twelve remaining cases of [1], existence forces the fiber $D_7$ at the two exchanged labels to split over the field of the records.}
+
+By [1, Theorem 4] we need only the data rows $1,2,3,4,6,7,8,9,11,13,14,15$ of \texttt{lifts168.tsv}. Assume two distinct completions. Use the projection in [1, (43)] from the omitted cubic split. By [2, Section 4] and [3, Section 4] the lifts share a primitive sextic $q=(X,Y,Z)$, birational onto its plane image. Write them as
+\[
+ (R_i q,H_i),\qquad \deg R_i=3,\quad \deg H_i=9,\qquad
+ R_1 H_2-R_2 H_1\sim D_* .
+ \tag{27}
+\]
+Here $D_*$ is the product of the six records and $\sim$ permits a nonzero constant. The eight plane fibers are pairwise coprime quadratics. Six are observed. The two lifts exchange the labels $a,b$ on the distinct roots of $D_7$ and assign $c$ to different roots of $D_8$. Conditions at observed points hold modulo the entire record.
+
+\cont{The remaining case with six signed points}
+
+In row 4 the points of [1, (49)] occur with $a,b$ at $A_0$, of heights zero and two, and $c$ at $A_+$. The height at $B_0$ is two. Use the notation of [1, (51)--(55)] on this page. The six signed points have height one. The plane argument through [1, (54)] uses all eight fibers and still applies.
+
+For each lift let $U=\ell_a\ell_b$ and $D_8=\ell_c L$ according to the assignments. All four fibers in $xk$ are observed. Thus $H-RY$ is divisible by $\ell_a xk$, of degree nine, and is nonzero by rank four. Scale the lift to obtain
+\[
+ H-RY=\ell_a xk,\qquad A=L,\qquad K=\ell_b L R .
+ \tag{28}
+\]
+The fiber product $y$ is $D_8$ times the record at $A_-$. At $A_+$ only $\ell_c$ is used by this lift. Multiplication by $L$ supplies the other root, so $y\mid L(H-RX)$. This suffices for [1, (56)]. Indeed modulo $y$ we have $KX=U xk A$ and $U^2 xk=-X^2$, with $U,X$ units. Hence $y\mid XA+UK$.
+
+Now $L$ is prime to $U$, so the derivative at $b$ gives [1, (57)]. The observed height two at $B_0$ gives [1, (62)]. The contradiction in [1, (63)--(66)] uses only these relations, the plane identities and the two assignments of $b$. It allows $A=L$. This excludes row 4.
+
+\cont{Eleven choices on one plane configuration}
+
+For the other rows permute the three labels outside the omitted pair in [1, (43)] and allow a sign change of $Z$. Normalize each indicator by its first nonzero plane entry. Direct substitution gives the following table. The top row names the quadratic fibers. The last row gives a linear form of the required height at each observed point.
+\[
+\begin{array}{c|rrrrrrrr}
+ &U&V&W&P&Q&R&S&T\\ \hline
+ X&1&0&1&1&1&0&0&1\\
+ Y&0&1&1&0&0&1&1&1\\
+ Z&0&0&0&1&-1&1&-1&1\\
+ h&2X&2Y&0&X&X&Y&Y&X
+\end{array}\tag{29}
+\]
+The pair $(D_7,D_8)$ for each row appears below. At $D_7=U$ or $W$ the two heights are zero and two. Here $R$ is a quadratic, distinct in notation from the cubics $R_i$.
+
+Each line through three listed points pulls back to the product of the three fibers up to a unit, by degree and span. Choose scales successively so that
+\[
+\begin{gathered}
+ Z=UVW,\quad X=VRS,\quad Y=UPQ,\quad X-Z=VPT,\\
+ Y-Z=URT,\quad X-Y-Z=WPS,\quad X-Y+Z=WQR .
+\end{gathered}\tag{30}
+\]
+Indeed, after the first four equalities let the last three right sides carry constants $c,d,e$. Multiply $U,V,W,P,Q,R,S,T$ by
+$ i,j,1/(ij),1,1/i,r,1/(jr),1/j$ respectively. Taking $j^3=1/(cd)$, $i^3=c/e$ and $r=cj/i$ gives (30).
+
+\cont{A quadratic transformation}
+
+Subtracting the line equations and cancelling common factors gives
+\[
+\begin{aligned}
+ VT-UQ&=WS,& VS-UT&=WQ,\\
+ RS-PT&=UW,& PQ-RT&=VW .
+\end{aligned}\tag{31}
+\]
+Since $UV+W^2$ is nonzero at the roots of $U$, the first row determines the ratios $Q:S:T$. These forms are coprime, so there is a quadratic $D$ with
+\[
+ DQ=V^2-UW,\quad DS=U^2+VW,\quad DT=UV+W^2 .
+ \tag{32}
+\]
+For $\rho^3=1$ put $L_\rho=V-\rho U-\rho^2 W$. Direct multiplication and the second row of (31) give
+\[
+\begin{gathered}
+ QS-T^2=WM,\qquad D^2 M=\prod_{\rho^3=1} L_\rho,\\
+ MP=VS+UT,\qquad MR=UQ+VT .
+\end{gathered}\tag{33}
+\]
+Here $M$ is a polynomial since $D$ is prime to $W$ by (32). It is a nonzero quadratic since $Q,S,T$ are pairwise coprime.
+
+The map $(U:V:W)$ has no base point. By (30), (32) and (33) the map $q$ factors rationally through it. Indeed $X/Z=RS/(UW)$ and $Y/Z=PQ/(VW)$, with $R,P$ recovered by (33) and the common scale of $Q,S,T$ cancelling. A line image would give a degree two map onto that line, contrary to birationality. Thus $U,V,W$ form a basis of the quadratics and give an isomorphism onto a smooth conic.
+
+\cont{Four fixed points on the conic}
+
+The common zeros of the three quadrics on the right in (32) are
+\[
+ B_\rho=(1:-\rho:\rho^2),\qquad \rho^3=1 .
+ \tag{34}
+\]
+They are simple base points. On $U=1$ the first and third equations give $W=V^2$, $V+V^4=0$ with simple roots at $V=-\rho$. The conic is immersed, so the degree two divisor of $D$ consists of two distinct preimages. In the rescaling for (30) we can still take $i^3=j^3=1$ and $r=j/i$. This multiplies the indices in (34) by $j/i$. Write $\alpha,\beta$ for the two nontrivial cube roots and take $B_\alpha,B_\beta$ as the points on the conic.
+
+The line $L_1=0$ joins those two points. Each of $L_\alpha,L_\beta$ vanishes at one of them. Removing these four incidences in the product in (33) leaves one root on each of the latter lines, counted with multiplicity. They are the roots of $M$.
+
+On $L_\rho=0$ the right sides of (32) are in ratio $\rho:\rho^2:1$ away from the base points. At a root of $M$ on this line, (33) also gives $VS=-UT$ and $UQ=-VT$. These imply $U,V,T\ne0$ by disjointness and then $QS=T^2$. The two equations of (31) give $2V=W S/T$, $2U=-W Q/T$, hence $4UV=-W^2$. No $B_\rho$ satisfies this. Therefore the two further points are
+\[
+ C_\rho=(-\rho:\rho^2:2),\qquad \rho=\alpha,\beta .
+ \tag{35}
+\]
+
+\cont{The pencil in one parameter}
+
+Place the preimages of $B_\alpha,B_\beta,C_\alpha,C_\beta$ at $0,\infty,1,\lambda$ respectively, with $\lambda\ne0,1$. Up to common scale the three lines pull back as
+\[
+ L_1=3(1-\lambda)t,\quad L_\alpha=-3\beta\lambda(t-1),\quad
+ L_\beta=3\alpha t(t-\lambda).
+ \tag{36}
+\]
+Indeed their zeros are known, and $L_\beta/L_1=\alpha$ at $1$, $L_\alpha/L_1=\beta$ at $\lambda$. Invert the three linear forms to obtain $U,V,W$. We may set $D=3t$ as a binary quadratic with its other zero at infinity. This uses the free common scaling of $Q,S,T$ with inverse scaling of $P,R$.
+
+Use (32) to obtain $Q,S,T$. For $N=(t-1)(t-\lambda)$, $C=3\lambda(\lambda-1)$ we have $M=CN$. For polynomial coefficients put
+\[
+\begin{gathered}
+ \widehat P=CP=(VS+UT)/N,\quad
+ \widehat R=CR=(UQ+VT)/N,\\
+ (X,Y,Z)=(V\widehat R S,U\widehat P Q,CUVW).
+\end{gathered}\tag{37}
+\]
+This changes the common scale of $q$. All divisions are polynomial in the displayed formulas. In the calculations use $\widehat P,\widehat R$ for the corresponding fibers. In particular
+\[
+ \operatorname{Res}_t(U,W)=3\lambda(\lambda-1)(3\lambda-1)\ne0 .
+ \tag{38}
+\]
+
+\cont{Two determinants from the exchanged roots}
+
+For a tentative lift $(R_i,H_i)$ take its fourteen coefficients as unknowns. For each observed quadratic $F$ impose $H_i-R_i h=F J_F$ with $h$ from (29) and eight new coefficients for a binary septic $J_F$. This gives sixty homogeneous linear equations in sixty-two unknowns.
+
+Write $D_7=A+Bt+Et^2$. By (36), $E$ is a nonzero constant. Let $u_0,u_1$ and $v_0,v_1$ be the coefficient rows in ascending order of the remainders of $H_i$ and $H_i-2R_i X$ modulo $D_7$. Let $m_{jk}$ be the determinant after appending $u_j,v_k$ in that order. If the two roots are $x,y$, both orderings must satisfy
+\[
+ m_{00}+y m_{01}+x m_{10}+xy m_{11}=0 .
+ \tag{39}
+\]
+Indeed each ordering has a lift and its six quotients. Subtract and use $x\ne y$, then use the sum and product of the roots. Both polynomials below must vanish.
+\[
+ f=E m_{00}-B m_{01}+A m_{11},\qquad g=m_{10}-m_{01}.
+ \tag{40}
+\]
+To compute over the rational function field, eliminate each quotient starting at degree nine. This contributes $\operatorname{lc}(F)^8$ and leaves two remainder rows. Multiplying both rows by $\operatorname{lc}(F)^8$ thus requires dividing the determinant by that factor once. The resulting polynomial identity holds also at specializations with a root at infinity, since the original sixty equations are homogeneous coefficient comparisons.
+
+\cont{The only common parameter}
+
+Over $\mathbb Q(\alpha)$ the gcd of $f,g$ up to a unit is
+\[
+ \lambda^i(\lambda-1)^j(3\lambda-1)^k(3\lambda+1).
+ \tag{41}
+\]
+Here are the degrees and exponents. The fiber names refer to (29).
+\[
+\begin{array}{r|cc|rr|rrr}
+ \text{row}&D_7&D_8&\deg f&\deg g&i&j&k\\ \hline
+ 1&W&P&80&78&22&33&22\\
+ 2&W&V&89&88&25&34&27\\
+ 3&W&T&77&76&23&29&23\\
+ 6&U&V&88&88&25&34&26\\
+ 7&U&W&84&84&25&35&22\\
+ 8&U&Q&80&78&22&29&26\\
+ 9&U&P&80&78&22&33&22\\
+ 11&W&Q&80&78&22&29&26\\
+ 13&U&R&79&79&22&33&22\\
+ 14&U&T&76&76&23&29&22\\
+ 15&U&S&80&80&22&29&27
+\end{array}\tag{42}
+\]
+The script \texttt{six170.py} computes the four minors by fraction-free elimination with common pivots. It verifies the degrees, divides both polynomials by (41) and checks a nonzero resultant of the quotients. Thus (38) leaves only $\lambda=-1/3$.
+
+\cont{A lift of lower degree}
+
+At $\lambda=-1/3$ there is a common solution $(R_0,H_0)$ of degrees two and eight to all eight congruences of (29). In the scale (37) take
+\[
+\begin{gathered}
+ R_0=81(1+18t-3t^2),\qquad H_0=\sum_{j=0}^8 h_jt^j,\\
+ (h_0,\ldots,h_4)=(-74,444,240,-972,5076),\\
+ (h_5,\ldots,h_8)=(2916,2160,-11988,-5994).
+\end{gathered}\tag{43}
+\]
+Direct substitution verifies the eight divisibilities. Only the six observed ones are needed. For each of the two lifts,
+\[
+ D_*\mid R_0 H_i-R_i H_0 .
+ \tag{44}
+\]
+The right side has degree at most eleven and $\deg D_*=12$. Both differences vanish. Since $R_0$ is nonzero, this contradicts (27).
+
+The eleven cases together with row 4 exhaust the twelve remaining choices. Finally, [2, Theorem 4] shows that an irreducible $D_7$ would give two conjugate completions if one existed. Consequently existence in these rows implies splitting and the unique completion is defined over the field of the records. \finish
+
+\sect{Recovery over the field of the records}
+
+Let $K$ have characteristic zero. Keep the profile, labels and source coordinates of Theorem 4 fixed. Take representatives of the six records over $K$.
+
+\panel{\key{Theorem 5.} For all 2016 choices, geometric existence implies existence over $K$. A finite procedure using field operations and zero tests in $K$ decides existence and recovers the normalized completion. It needs at most four affine unknowns at a time.}
+
+Subtract the fifth entry. Reject records with a common root between any two of them. For a split $s$, take differences along a tree on each block, three differences in total. Their gcd is the split factor $P_s$ by [5, Section 1]. Each observed quadratic must divide its three differences. By [5, Theorem 2] the $36$ linear conditions on the $40$ coefficients are independent even for repeated roots. Compute a basis $B_1,\ldots,B_4$ of the kernel over $K$. Thus
+\[
+ F=\sum_{i=1}^4 z_i B_i,\qquad [z_1:z_2:z_3:z_4]\in\mathbb P^3 .
+ \tag{45}
+\]
+
+Write $S_j=K[x,y]_j$. For nonics $p_1,\ldots,p_m$ not all zero, with gcd of degree $w$, use the coefficient matrix of
+\[
+ \Phi_p:S_8^m\longrightarrow S_{17},\qquad
+ (b_i)\longmapsto\sum_i b_i p_i,\qquad
+ \operatorname{rank}\Phi_p=18-w .
+ \tag{46}
+\]
+Indeed divide out the gcd and put $r=9-w$. Two linear combinations of the quotients can be chosen coprime over the algebraic closure. Choose the first nonzero, then avoid vanishing at each of its finitely many roots. The relations on this pair with coefficients of degree eight are multiples of the reversed pair with one sign changed. Their dimension is $9-r$, so the image already fills $S_{8+r}$.
+
+\cont{Exact ranks and recovery by trace}
+
+Require rank four of the coefficient matrix of the four nonics. This also forces distinct entries. For primitivity require rank $18$ in (46) with those four entries. For each of the fifteen splits use its three differences in (46), requiring rank $18-w_s$ of the $18\times27$ matrix. These tests give precisely the profile, including zero weights. By [5, (2)] they give $d=18$.
+
+In each chart set one $z_i=1$. Impose the upper bounds on ranks by vanishing minors. For each lower bound choose a minor of the required size. For their product $J$ add one variable $u$ with $uJ=1$. Run through all choices. This gives finitely many systems with at most three free coordinates and one inverse variable.
+
+Compute a Gr\"obner basis over $K$ for each system. A unit ideal rules out that system. Otherwise its coordinate algebra $A$ has just one geometric point $p$ by Theorem 4, since the chart fixes the scale and the inverse is unique. Over the algebraic closure each coordinate minus its value at $p$ is nilpotent by the Nullstellensatz. Thus $A$ is finite dimensional, with a basis given by the standard monomials.
+
+For any coordinate $z$, let $M_z$ denote multiplication on $A$. After scalar extension $M_z-z(p)I$ is nilpotent. Hence
+\[
+ z(p)=\frac{\operatorname{tr}M_z}{\dim_K A}\in K .
+ \tag{47}
+\]
+This works even when the point is nonreduced, since the characteristic is zero. Use the first successful system in (45). If all ideals are unit ideals there is no completion. \finish
+
+\sect{A dimension bound for the disjoint profile}
+
+Consider real nonics with $d=18$ and total real multiplicity two, of profile $\mathtt{000001222222122}$. Use the original labels of [1, Section 5], with tuple $(x,y,z,w,0)$ and linear splits $12,34$ at zero and infinity.
+
+\panel{\key{Theorem 6.} For the disjoint profile the Zariski closure of the realized triples of [1, (67)] has dimension at most one. The same bound holds for the three monic inputs of [2, (41)--(43)].}
+
+The previous bound on the latter inputs was two. We use the strict separation in [1, Theorem 5]. Put the unique real zero of $x+y-z-w$ at $-1$ by positive dilation. Use projective coordinates $[a:b:c:d]$ with $ad\ne0$, reusing $d$ locally. Set
+\[
+\begin{aligned}
+ U&=a+bt,\qquad R=ct+dt^2,\qquad (u,v)=(U(-1),R(-1)),\\
+ k&=(u-v)/3,\qquad h=u^2+uv+v^2-k^2,\\
+ L&=U^2+UR+R^2-ht^2,\qquad
+ 4W=2L+(2U+R)(U+2R).
+\end{aligned}\tag{48}
+\]
+These are [1, (67), (72)] after dilation and common scaling of the quadrics. Real data have $ad>0$. Restoring $a=d=1$ needs only scaling and a positive dilation.
+
+We also use the reversed chart, applying $t\mapsto 1/t$ to both binary quadrics. In that chart rename the parameters so $R=a+bt$ and $U=ct+dt^2$, keeping all other definitions. Call the original chart $+$ and the reversed one $-$. In both charts the four quotients of [1, (69)] have value $a$ at zero and leading term $dt^2$ at infinity.
+
+\cont{Interpolation of one ratio}
+
+Choose two of the four indexed roots of $L$ for $l$ and the other two for $m$, both quadratics with constant $a$. Choose an ordered pair $x_0,y_0$ of distinct indexed roots of $W$ for the planes $C_x,C_y$ of [1, (68)]. There are $6\cdot12=72$ assignments. Put
+\[
+\begin{gathered}
+ lm=L,\quad e=[t^2]l,\quad D=(1-t/x_0)(1-t/y_0),\\
+ A=n+it+ep t^2,\qquad B=n+jt+dp t^2.
+\end{gathered}\tag{49}
+\]
+The desired quotients $\phi_x=lB/A$, $\phi_y=mA/B$ have their endpoint conditions built in. The three other values of $\phi_x$ in [1, (71)] give rows $l(z)B(z)-qA(z)=0$ for
+\[
+ (z,q)=(-1,k),\quad
+ (x_0,-(U+2R)(x_0)/2),\quad
+ (y_0,(2U+R)(y_0)).
+ \tag{50}
+\]
+Take $(n,i,j,p)$ to be the vector of signed maximal minors, starting positive, of the three rows
+\[
+ \big(l(z)-q,-zq,zl(z),z^2(dl(z)-eq)\big).\tag{51}
+\]
+For a realization the desired pair consists of the two coprime quadratics of [1, (69)] up to scale. If each row is nonzero, the five distinct point conditions determine this pair up to scale by the degree-four cross determinant. A zero row at a common root of $L,W$ requires a complementary value. We treat it below.
+
+Define
+\[
+\begin{aligned}
+ G&=2(lB^2+mA^2)-3UAB,\\
+ Y&=\frac{(4(W/D)AB+3R(G/D))^2-16L(G/D)^2}{t^2(1+t)^2}.
+\end{aligned}\tag{52}
+\]
+
+\cont{A sextic square from the first ratio}
+
+Generically $D\mid G$ for every assignment. At each plane node the two targets $q,q'$ satisfy $qq'=L$ and $q+q'=3U/2$. Thus (50) gives $G=0$ there by multiplication, since $l$ is a unit.
+
+In fact $Y$ has degree at most six. Write $S=lB/A+mA/B$ and
+\[
+ N=(4W+3R(2S-3U))^2-16L(2S-3U)^2 .\tag{53}
+\]
+Then $Y=N(AB/D)^2/(t^2(1+t)^2)$. Modulo $4L-S^2$, expansion gives
+\[
+ N\equiv-\tfrac14(3S+2R-2U)^2
+ (7S^2-12S(U+R)-4(U-R)^2).\tag{54}
+\]
+The modulus vanishes to order at least two at $0,-1,\infty$ in local binary frames, being minus the square of the difference of the two quotients. The first factor vanishes at $-1$. At either endpoint $S$ agrees to first order with twice the nonvanishing quadric plus the vanishing one by $S^2\equiv4L$. Thus the last factor vanishes to order two there. This proves the degree assertion by removing two orders at each point from a binary form of degree twelve. The generic nonvanishing of the endpoint and middle denominators can also be checked in the line calculation below. Polynomial division extends the identities throughout $ad\ne0$, since the leading coefficient of $D$ is a unit.
+
+For an actual assignment $g=3G/(AB)$ and $fg=36W$ by [1, (68)--(70)]. Using $\psi_z\psi_w=L$ gives
+\[
+ Y=\left(\frac{2(G/D)(\psi_w-\psi_z)}{t(1+t)}\right)^2.\tag{55}
+\]
+Thus $Y$ must be a cubic square over the algebraic closure.
+
+\cont{Two homogeneous products}
+
+For $Y=\sum_{i=0}^6 y_i t^i$ let $F$ be the following expression and $F^*$ its reversal under $y_i\mapsto y_{6-i}$.
+\[
+ F=64y_0^3 y_4-4y_1(8y_0^2y_3-4y_0y_1y_2+y_1^3)
+ -(4y_0y_2-y_1^2)^2.\tag{56}
+\]
+Both vanish on every cubic square by expansion. Let $P,P^*$ be the respective products over the 72 assignments. They are symmetric separately in both root lists, hence rational and regular for $ad\ne0$. The column weights in (51) are $1,1,1,2$, so $A,B$ have weight four, $G$ nine and $Y$ twenty. Each product has weight 5760.
+
+Work first in chart $+$. Put
+\[
+\begin{gathered}
+ C=5u+4v,\quad H=\operatorname{Res}_t(L,W)/(ad)^4,
+ \quad Z=k^{576}C^{576}H^{144},\\
+ \Phi=\frac{d^{2176} P}{a^{2552} Z},\qquad
+ \Psi=\frac{d^{1480} P^*}{a^{1856} Z}.
+\end{gathered}\tag{57}
+\]
+We prove that these are homogeneous polynomials of degree 3080.
+
+At a general point of $a=0$ each quartic has two roots of order one and two nonzero finite roots. This follows by putting $t=aT$ for the small roots and setting $a=0$ for the others. The two limiting quadratics have nonzero constant and leading coefficients and simple roots, as is also checked below. Reversal gives the analogous assertion at $d=0$. Four differences of small roots supply four orders in the resultant, so $H$ is polynomial of degree eight. The line calculation verifies that $adkCH$ is squarefree and $kCH$ is coprime to both discriminants.
+
+\cont{Common roots and vanishing rows}
+
+Count orders transversely at general points of the divisors in $Z$. Their roots in both lists are simple, so we may label them locally. Each order in all four minors gives sixteen orders in either test.
+
+At $k=0$, the root $-1$ belongs to $l$ in 36 assignments. The first row vanishes. At $C=0$ one root of $W$ is $-1$, since $36W(-1)=C(4u+5v)$. Both plane targets there equal $k$. Thus 36 assignments have two identical rows.
+
+At $H=0$ one simple root is common, with order of contact one by squarefreeness. Precisely one plane target there vanishes. Indeed simultaneous vanishing would give at least two orders in $(2U+R)(U+2R)$ at the moving $W$-root, contrary to (48). There are three choices of $l$ containing the common root and three choices of the other plane root. The assigned row for the zero target vanishes in all nine assignments. This proves the orders in $Z$.
+
+Since $\omega_2<t_2<-1<t_3<\omega_3$, we have $L(-1)=k^2\ne0$ and $W(-1)\ne0$, hence $kC\ne0$. No component of $H$ is lost in the division. For a vanishing assigned row let $q'$ be the complementary target there. At the moving plane root we have
+\[
+ l B-q A=(q/m)(q' B-m A).\tag{58}
+\]
+Here $m,q'$ are units and $q$ has order one. After removing the row factor, the complementary row gives the correct value. The resulting minors therefore give (55), an additional zero of each test beyond the orders already removed. A nonvanishing assigned row needs no change. Thus if realizations were dense on a component of $H$, both normalized products would still vanish on it. Away from $H$ the same conclusion follows directly, even for repeated roots of $L$ counted by indices.
+
+\cont{Orders at the first endpoint}
+
+In either chart take $a$ as a local parameter, holding $b,c,d$ general. Let $r$ be the number of small roots in $l$ and $s$ that in $D$. Each pair $(r,s)$ occurs $2\binom2r^2\binom2s^2$ times. Put $j_0=1-r$. The orders of $l,m$ at general $t$ are $j_0,-j_0$ and that of $e$ is $j_0$. Lower bounds on the four entries of (51) are
+\[
+\begin{array}{c|rrrr}
+ &1&2&3&4\\ \hline
+ \text{ordinary}&\min(j_0,0)&0&j_0&j_0\\
+ \text{small}&1&2&2&3+\min(j_0,0)
+\end{array}\tag{59}
+\]
+Use $s$ small rows. Bound each minor by the least sum over its six permutations, obtaining orders $n_0,i_0,j_1,p_0$ in column order. Define
+\[
+\begin{aligned}
+ I&=\min(n_0,i_0,p_0+j_0),\quad J=\min(n_0,j_1,p_0),\\
+ M&=\min(n_0,i_0+1,j_1+1,p_0+2+\min(j_0,0)),\\
+ B_0&=2\min(j_0+2J,-j_0+2I,I+J)+2s .
+\end{aligned}\tag{60}
+\]
+At general $t$, (52) gives order at least $B_0$ for $Y$. At $t=aT$, $A,B$ have order at least $M$, $l,m,U,R$ at least one and $D$ order zero. Thus $Y(aT)$ has order at least $2+4M$. The four coefficients in each monomial of $F$ have index sum four, so the contributions to $P,P^*$ are bounded below by $4(2+4M)-4,4B_0$ respectively. Summing gives 2464 and 1856. We need 88 further orders in $P$.
+
+\cont{Additional orders from small plane roots}
+
+At $t=aT$ divide the quadrics $U,R,l,m$ by $a$ and $L,W$ by $a^2$, retaining their letters on this page and in the next two local calculations. Divide $A,B$ by $a^M$. The resulting sextic $Y(aT)/a^{2+4M}$ is given by (52) with denominator $T^2(1+aT)^2$. Any extra order in its test (56) adds to the previous count.
+
+For $(r,s)=(1,0)$ in chart $+$, at $a=0$ both $A,B$ equal the same constant, and $l+m=2U+R$ by the linear coefficient of $L$. Thus $S=2U+R$. Substitution in (53) yields $N=4(L-(U+2R)^2)^2$. As $D=1$ in the limit, we obtain a square, also when the common constant vanishes by homogeneity. This adds eight orders.
+
+Next take $(r,s)=(0,1)$. The orders for $n,i,j,p$ before rescaling are at least $3,3,2,2$, with $M=3$. Now $l=1+O(a)$, and $A,B$ at $a=0$ have the form $n_3,n_3+j_2 T$ where subscripts indicate coefficients of $a$. The small row determines $j_2$ from $n_3$. If $n_3=0$ both scaled polynomials vanish modulo $a$, giving sixteen extra orders.
+
+The case $(2,1)$ contributes the same as $(0,1)$. Exchange $l,m$ and $x_0,y_0$, swapping $A,B$. The induced change of unknowns is $(n,j,i,ep/d)$. By (58) the new minors are this vector times, up to sign,
+\[
+ (d/e)\prod_z q'(z)/l(z).\tag{61}
+\]
+This has order $-3$ for $(0,1)$, since the two ordinary nodes each give order $-1$. It exactly accounts for the change of $M$ from three to zero.
+
+\cont{One ordinary plane root}
+
+Return briefly to the original variable $t$ for $(r,s)=(0,1)$. Write
+\[
+\begin{aligned}
+ y&=c+dt,\quad h_0=(8b^2+11b(c-d)+8(c-d)^2)/9,\\
+ E_0(t)&=b^2+by+y^2-h_0,\qquad M_0=E_0(0),\\
+ Z_1&=4b+5c+3dt-2d,\quad Z_2=5b+4c+12dt+8d .
+\end{aligned}\tag{62}
+\]
+Here $y$ is a local scalar. At $a=0$ the two quartics become $t^2 E_0$ and $t^2 Z_1 Z_2/36$. Thus $l/a$ tends to $E_0/M_0$.
+
+Suppose the ordinary plane root $z$ is the root of $Z_2$ assigned to $y_0$ in chart $+$, or that of $Z_1$ assigned to $x_0$ in chart $-$. Its target at $a=0$ is $q=(2b+y)z$ or $-(2b+y)z/2$ respectively. With $k_0=k|_{a=0}$, substitution gives
+\[
+ z(d^2-dE_0(z)/q)=-d^2+dE_0(-1)/k_0 .\tag{63}
+\]
+The two ordinary rows in lowest order have coefficients of $i_3,p_2$ proportional by (63). Indeed dividing their equations by the nonzero $zq$ gives the ratio of the second coefficient to the first as $z(d^2-dE_0(z)/q)/M_0$, and likewise at $-1$. The small row uses only $n_3,j_2$ in lowest order. Hence the leading minor for $n_3$ vanishes. In each chart there are two choices of small root with this assignment, adding $2\cdot16$ orders for $(0,1)$.
+
+\cont{A square through first order}
+
+Use $t=aT$ and the scaled notation again. Assume $n_3\ne0$ and set $Q=lB/A$. Modulo $a^2$ it is linear in $T$ at order zero and at most quadratic at order one, with $Q(0)=1$. This follows from (49), since the first correction to $A$ has degree at most one. Put
+\[
+ K=2(Q^2+L)-3UQ,\qquad
+ V=(4WQ+3RK)^2-16LK^2 .\tag{64}
+\]
+The scaled sextic is $V$ times the square of $A^2/(lDT(1+aT))$.
+
+In chart $+$ consider the small root assigned to $y_0$. In chart $-$ first take it assigned to $x_0$. Define $H_1,J_1$ by
+\[
+\begin{array}{c|cc}
+ &Q&J_1\\ \hline
+ +&2U+R-H_1&2U+7R/4-H_1\\
+ -&2H_1-U/2-R&2R+7U/4-H_1
+\end{array}\tag{65}
+\]
+Then $H_1$ has constant one and vanishes at the scaled small node $T_0$ by (50). Modulo $a^2$ it is $1-T/T_0$ times a polynomial equal to one at order zero and at most linear at first order. Thus $J_2=W/H_1$ is polynomial modulo $a^2$, linear at order zero and at most quadratic at first order. Indeed $W$ is quadratic at order zero and at most cubic at first order. Its linear coefficient gives $J_2=J_1$ modulo $a$. The quotient $H_1/D$ has the same constant and linear order bounds as $H_1/(1-T/T_0)$, since the remaining node is ordinary.
+
+\cont{The first correction to the square}
+
+Substitute $L=2H_1 J_2-(2U+R)(U+2R)/2$ in (64). Then $V/H_1^2$ is a quartic polynomial in $U,R,H_1,J_2$. At $J_2=J_1$ it is the square of the corresponding expression
+\[
+\begin{array}{c|l}
+ +&(4U+5R-4H_1)(5U+4R-3H_1)\\
+ -&(5U+4R-4H_1)(5U+4R-12H_1)/2 .
+\end{array}\tag{66}
+\]
+Its derivative in $J_2$ there is divisible by the second linear factor in the same row. These assertions follow by expansion. The first factor at order zero is a multiple of $T$. After division by $T^2$, the leading square is therefore the square of a scalar times the second factor. At first order the correction is divisible by this second factor, which is a unit at $T=0$. In detail, the first-order numerator is polynomial of degree at most five and is divisible by $T^2$ by regularity of the scaled sextic, since the remaining multiplying factor is a unit at zero. Its quotient by $T^2$ and the second factor has degree at most two, or at most three if that factor is constant. The other squared multiplier, $A^2 H_1/(lD(1+aT))$ before squaring, is constant at order zero with at most linear first correction.
+
+Thus modulo $a^2$ the scaled sextic is $P_0^2+aP_0P_1$, with $P_0$ linear or constant and $\deg P_1\le3$, provided $P_0\ne0$. This is a cubic square modulo $a^2$. If $P_0=0$, homogeneity alone suffices. In either case (56) gains at least two orders.
+
+\cont{Counting the extra orders}
+
+In chart $-$ there is one more case with $(r,s)=(0,1)$. For the small root assigned to $y_0$ we have $Q=2U+R$ at order zero. Both are linear with constant one and agree at the nonzero small node. Then at order zero
+\[
+ K=4W,\qquad V=64 W^2\big((U+2R)^2-4L\big),\qquad
+ (U+2R)^2-4L=(4h_0-3c^2)T^2 .\tag{67}
+\]
+The leading scaled sextic is a nonzero scalar times the square of $W/D$ at order zero. This quotient is linear. The first correction is divisible by that linear factor, since both terms in (64) contain two vanishing factors at its root at order zero. The denominator after removing $T^2$ is a unit there, as the two small roots are distinct. The first correction has degree at most three. Indeed $K$ has degrees at most two and three at the two orders, so $V$ has degrees at most six and seven. Dividing by $T^2 D^2$ removes four degrees at order zero, and the first correction to $D$ has degree at most two. The other units contribute at most one extra degree. This again gains two orders by (56).
+
+For $(0,1)$ there are eight assignments. Two gain sixteen orders by (63). The two-order argument applies to four others in chart $+$ and all six others in chart $-$. Counting $(2,1)$ as well by (61), the extra orders are
+\[
+ +:\quad 8+2(2\cdot16+4\cdot2)=88,\qquad
+ -:\quad 2(2\cdot16+6\cdot2)=88 .\tag{68}
+\]
+Thus the lower bounds at $a=0$ are 2552 and 1856 for $P$ and $P^*$ in either chart.
+
+\cont{Reversal and a projective line}
+
+For reversal write $\widetilde t=1/t$ and put a tilde on the new data. Then $\widetilde l=(d/e)\widetilde t^2 l$ and $\widetilde e=ad/e$. The change of unknowns is
+\[
+ (n,i,j,p)\mapsto(p,i/e,j/d,n/(ad)).\tag{69}
+\]
+The new rows applied to these unknowns are the old ones multiplied by $1/(ez^4)$ at each old node $z$. Hence the new minor vector equals (69) times $\lambda=\pm ad^2/(e^2x_0^4 y_0^4)$. From (52)
+\[
+ \widetilde Y=\frac{\lambda^4\widetilde t^6 Y}{e^2 d^2 x_0^2 y_0^2},
+ \qquad \widetilde P=(d/a)^{4032} P^* .\tag{70}
+\]
+Indeed $\prod e=d^{72}$ and $\prod x_0y_0=(a/d)^{72}$ over the assignments. Reversal interchanges the boundary parameters, so the orders at $d=0$ in chart $+$ are at least $1856-4032=-2176$ for $P$ and $2552-4032=-1480$ for $P^*$. This proves polynomiality in (57).
+
+Use the projective line with affine parameter $X$ given by
+\[
+ (a,b,c,d)=(3,5,1,4)X+(5,9,2,17).\tag{71}
+\]
+All computations are in \texttt{planes170.py}. Modulo 10009, the resultant and both discriminants are interpolated from 17 values, sufficient by degrees 16 and 12. The product $adkCH$ has degree 12 and is squarefree, and $kCH$ is coprime to both discriminants. Each discriminant has degree twelve and order exactly two at both boundary points. The two limiting quadratic tests in (57)--(59) are also verified by substitution.
+
+\cont{The dimension conclusion}
+
+At 3081 distinct values avoiding all these exceptional points take a common splitting field over the prime field, of extension degree the least common multiple of the irreducible factor degrees. Compute both products by (49)--(57), and interpolate. A further value checks the computation. The results on (71) are
+\[
+ \deg\Phi=\deg\Psi=3080,\qquad \gcd(\Phi,\Psi)=1
+ \quad\text{modulo }10009 .\tag{72}
+\]
+The reductions are legitimate. Indeed the root products before normalization are symmetric expressions over the integers localized at this prime and at $ad$, by the constant and leading coefficients of $L,W$. Division by $D$ uses only its leading unit, and division by $t^2(1+t)^2$ is monic. All remaining factors removed in (57) have nonzero reductions, so polynomial divisibility over the rationals gives integral quotients at this prime by Gauss's lemma.
+
+Full degrees exclude a common point at infinity. The line resultant is therefore nonzero in characteristic zero. A common homogeneous factor of positive degree would meet this projective line, which is impossible. Thus no surface of realizations exists in the three-dimensional base.
+
+All dimension statements concern Zariski closures. By [1, Theorem 5] the tuples in the original normalization are obtained from finitely many algebraic choices and linear solves. Finally relabel by $12534$ and translate the last entry to zero as in [2]. By [5, (23)] the source ratio $z/r$ is determined up to sign. Divide the second identity there by the square root in the first. The split factors made monic in that chart therefore have only finitely many algebraic choices. This gives both assertions of Theorem 6. \finish
+
+\sect{Counts and open cases}
+
+Theorem 4 concerns uniqueness for given records. We claim no further exclusion of allocations in [1, (83)]. A heavy split has degree at least two.
+
+\[
+\begin{array}{l|r|r|r}
+ &\text{profiles}&\text{allocations}&\text{orbits}\\ \hline
+ \text{real}&961&49644&40352\\
+ \text{real, at least seven heavy}&196&20890&15066\\
+ \text{rational}&939&49579&40310\\
+ \text{rational, at least seven heavy}&188&20852&15050
+\end{array}\tag{73}
+\]
+
+The 196 profiles in the second row have seven, eight or nine heavy splits. Their numbers are 168, 27 and 1 respectively. The full count and the change in the uniqueness bound are
+
+\[
+ 168\binom76+27\binom86+\binom96=2016,\qquad
+ 2004+1+11=2016 .\tag{74}
+\]
+
+The table \texttt{choices170.tsv} records the bound one throughout. This includes 392 choices in the fourteen profiles at total real multiplicity two. Existence at real multiplicity two, four or six remains open. For the disjoint profile, one can now test further identities on the remaining curves and exceptional sets. For the adjacent profile $\mathtt{000002221221222}$ we retain the bound three of [2, Theorem 5].
+
+In real rank four at gap two, the bounds $6,4,6$ in degree 32 in [1, (29)] all become zero after normalization by Theorem 1. The existence of even one such class is open. The next question is whether the seven coordinates in Theorem 3 can satisfy the full conditions, starting with graph III. The stronger inequality $3d\le7n-3$ in every degree remains open.
+
+\cont{Reproduction and references}
+
+From a clean extraction run
+
+\noindent\texttt{python -B code/replay.py -{}-full}
+
+The scripts verify the chart counts and degree bounds, the twelve exclusions, the updated table and the modular calculation for the disjoint profile. The rigidity and field arguments are general proofs. The earlier theorems are used as stated.
+
+\subhead{References}
+
+{\small\raggedright [1] Okino, K. (2026). Generative Structural Theory v3.169 — Hermite Interpolation for Five Binary Forms and the Exclusion of Degrees 26 and 29 at Gap Two. SD Lab LLC. \bref{10.5281/zenodo.25687367}\par}
+
+{\small\raggedright [2] Okino, K. (2026). Generative Structural Theory v3.168 — A Linear Differential System for Five Binary Forms and the Exclusion of Degree 23 at Gap Two. SD Lab LLC. \bref{10.5281/zenodo.25687352}\par}
+
+{\small\raggedright [3] Okino, K. (2026). Generative Structural Theory v3.167 — Residues and Square Identities for Five Binary Forms and Recovery from Six Quadratic Factors. SD Lab LLC. \bref{10.5281/zenodo.25687317}\par}
+
+{\small\raggedright [4] Okino, K. (2026). Generative Structural Theory v3.166 — A Differential Degree Bound for Five Binary Forms and Recovery from Six Quadratic Factors. SD Lab LLC. \bref{10.5281/zenodo.25687292}\par}
+
+{\small\raggedright [5] Okino, K. (2026). Generative Structural Theory v3.165 — Recovery from Six Quadratic Factors for Five Binary Nonics and Degree Bounds in Rank Four. SD Lab LLC. \bref{10.5281/zenodo.25687252}\par}
+
+\end{document}
