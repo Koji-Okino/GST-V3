@@ -1,0 +1,200 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref}
+\DisableLigatures{encoding = T1, family = pcr}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.49 — The Leading Coefficient of the Four-Thirds Law for Rectangular Grids},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25198520},pdfkeywords={Cost traces, Rectangular grids, Asymptotic enumeration, Relative entropy, Lattice paths, Leading coefficient}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.49}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 16 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.08}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.49\par}
+{\sffamily\bfseries\color{ink}\fontsize{16}{21}\selectfont
+The Leading Coefficient of the Four-Thirds Law\\for Rectangular Grids\par}
+\vspace{5pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25198520}\par}
+\subhead{Abstract}
+On an $(n+2)$ by $(2n+2)$ grid the deficit $2n^2-\log M$ is asymptotic to $C(2)n^{4/3}$, with $C(2)\approx0.339374$. Here $M$ counts cost traces attaining the fewest routes. We resolve the coefficient question of [1] by balancing the cost of a constant height against the price of turning. The resulting integral gives a uniform additive approximation even for unbounded aspect ratios.
+
+\subhead{The counting problem}
+Order $[n+2]\times[m+2]$ coordinatewise, with integers $1\le n\le m$. A route grows an order ideal and an order filter from empty to full. Each move adds one cell to one set. The cost starts at the area, decreases by one on the first addition of a cell and increases by one on its second. A trace records all costs including the initial one. Routes distinguish the set and cell at each move. Let $M(n,m)$ count distinct traces with the smallest positive number of routes. All logarithms are natural.
+
+\subhead{A coefficient for every shape}
+Write $f(u)=u\log u$ with $f(0)=0$. For $0\le r\le1$ set
+\[
+ B_r(x)=f(r)-f(1-x+rx)-f(x+r(1-x)),\quad
+ H(r)=3\int_0^1\left(\frac{B_r(x)^2}{96x(1-x)}\right)^{1/3}\dd x .
+\]
+\panel{\key{Theorem 1.} As $n\to\infty$,
+\[
+ \sup_{m\ge n}\left|\frac{nm-\log M(n,m)}{mn^{1/3}}-H(n/m)\right|\longrightarrow0 .
+\]
+For $m/n\to\lambda\in(1,\infty)$ the coefficient on the $n^{4/3}$ scale is
+$C(\lambda)=\lambda H(1/\lambda)$. For $m/n\to\infty$ the coefficient on the $mn^{1/3}$ scale is $H(0)\approx0.742249$.}
+The error here is additive. Since $H(1)=0$, the theorem alone does not give an equivalent for the deficit near a square. Section 5 describes how the coefficient vanishes.
+
+\sect{From a grid count to a path minimum}
+Assume $m>n$. Put $d=m-n$, $r_n=n/m$ and $K=n^{1/3}$. We recall the exact reduction in [1, Sections 1--2]. Paths from $(0,0)$ to $(n,m)$ increase $i$ or $j$ by one in the strip $0\le j-i\le d$. In coordinates $(x,y)=(i/n,j/m)$ each maximal horizontal run $(s,j)\to(t,j)$ has height $y=j/m$ on $[s/n,t/n]$. Write $y(x)$ for this step function, ignoring endpoints.
+
+For $A_0(u,v)=\binom{u+v}{u}$ put
+\[
+ Q=\frac{A_0(j,m-j)A_0(t,n-t)}{A_0(s,m-j)A_0(j,n-t)},\qquad
+ \loss=\sum_{\rm runs}\log Q,\qquad J=\int_0^1 D(y(x)\Vert x)\,\dd x ,
+\]
+where $D(y\Vert x)=y\log(y/x)+(1-y)\log((1-y)/(1-x))$. By [1],
+\[
+ M=\sum_P W(P),\quad nm-\log W(P)=nmJ+\loss+E,\quad 0\le E\le2m\log(n+1).
+\]
+Each $Q\ge1$ and $\log Q\le m\log2$. Since there are at most $2^{n+m}$ paths, for
+\[
+ U=K^2J,\qquad V=\loss/(mK),\qquad T_n(c)=\min_P(cU+V)\quad(c>0)
+\]
+the normalized deficit differs from $T_n(1)$ by at most $(2\log(n+1)+2\log2)/K$.
+
+\subhead{The local turn price}
+Let $F(u,v)=f(u+v)-f(u)-f(v)$. The binomial estimate in the proof of [1, Lemma 4] gives, for $a=s/n$, $b=t/n$,
+\[
+ \frac{\log Q}{m}=F(y,1-y)+F(r_nb,r_n(1-b))
+ -F(r_na,1-y)-F(y,r_n(1-b))+O(\log(m+1)/m).
+\]
+All four totals are at most $m$ by the strip constraints. Along $r_n\to r$, if $a,b,y$ are uniformly within $o(1)$ of $x$, the right side is $B_r(x)+o(1)$ by continuity and cancellation. This includes $r=0$.
+
+For $0<x<1$, the mixed difference of $f$ gives
+\[
+ B_r(x)=\int_0^{(1-r)x}\int_0^{(1-r)(1-x)}
+ \frac{\dd v\,\dd u}{r+u+v}.
+\]
+At zero take the improper integral by monotone convergence. Thus $0<B_r(x)\le B_0(x)\le\log2$ for $r<1$. Dominated convergence gives continuity of $H$ on $[0,1]$.
+
+\sect{A lower bound that keeps the constant}
+\panel{\key{Lemma 2.} For any sequence $m>n$ with $r_n\to r<1$ and every fixed $c>0$,
+\[
+ T_n(c)\longrightarrow c^{1/3}H(r).
+\]}
+We prove the lower bound here and the upper bound in Section 3. Define on $0<x<1$
+\[
+ A(x)=\frac1{24x(1-x)},\quad
+ p_c(x)=\min_{z>0}\left(cA(x)z^2+\frac{B_r(x)}z\right)
+ =3\left(\frac{cA(x)B_r(x)^2}{4}\right)^{1/3}.
+\]
+The minimum occurs at $z(x)=(B_r(x)/(2cA(x)))^{1/3}$. The variable $z$ measures horizontal length in units of $1/K$.
+
+\subhead{Discarding a set of small length}
+For the lower limit take minimizing paths along a subsequence with bounded objective. If the lower limit is infinite there is nothing to prove. We have $J=O(K^{-2})$. On a run of length $\ell$, [1, Section 2] gives
+\[
+ \int_{\rm run}D(y\Vert x)\,\dd x\ge 2\int_{\rm run}(y-x)^2\,\dd x\ge\ell^3/6.
+\]
+Thus the longest run is $O(K^{-2/3})$. Fix $0<\delta<1/4$ and put $I=[\delta,1-\delta]$. Keep runs wholly inside $I$ containing some point with $|y-x|\le K^{-1/2}$. At most two straddling runs lose positive length at the boundary. The remaining discarded part inside $I$ has length at most $KJ/2$. Hence the kept runs cover all but $o(1)$ of $I$.
+
+\subhead{Cost on each retained interval}
+On these runs $|y-x|=o(1)$ uniformly. For midpoint $u$, Taylor expansion in $y$ with second derivative $1/[y(1-y)]$ gives
+\[
+ \int_{\rm run}D(y\Vert x)\,\dd x\ge(1-o(1))A(u)\ell^3,
+ \qquad (\log Q)/m=(1+o(1))B_r(u).
+\]
+Indeed $\int(y-x)^2\,\dd x=\ell^3/12+\ell(y-u)^2$ on the run, and $B_r$ has positive minimum on $I$. With $z=K\ell$, the contribution to $cU+V$ is at least $(1-o(1))\ell p_c(u)$. The errors are uniform for fixed $I$. Summing, then sending $\delta$ to zero, yields the lower bound $\int_0^1 p_c=c^{1/3}H(r)$.
+
+\sect{Constructing paths with the optimal cost}
+\subhead{Interior intervals}
+Fix $I$ as above. Divide $I$ into $g=\lceil K\int_I 1/z(x)\,\dd x\rceil$ intervals of equal mass for density $1/z(x)$. Round each node down to a multiple of $1/n$. Since $z$ is continuous and bounded above and away from zero on $I$, the mean value theorem gives $K\ell=z(u)+o(1)$ uniformly at the rounded midpoints. Here $u$ can lie in a slightly larger compact interval. Rounding changes lengths by at most $2/n$.
+
+For any piece with row endpoints $s<t$ and $t-s\le d$, choose
+\[
+ j=\max\{t,\min\{s+d,\lfloor mu\rfloor\}\},\qquad u=(s+t)/(2n).
+\]
+These columns are nondecreasing. Vertical connectors, including the initial and final ones, stay in the strip by their endpoints. In the interior the two margins at $u$ before rounding, divided by $m$, are $(1-r_n)u-r_n\ell/2$ and $(1-r_n)(1-u)-r_n\ell/2$. Both stay positive. Thus $|y-u|\le1/m$ and successive interior columns are distinct.
+
+Taylor expansion now gives equality to leading order in the integral estimate of Section 2, since $1/m=o(\ell)$. The turn estimate also applies. The interior sum therefore tends to $\int_I p_c(x)\,\dd x$.
+
+\subhead{End intervals}
+Use nodes $\delta(i/L)^2$ for $0\le i\le L=\lceil K\sqrt\delta\rceil$ and their reflections, rounding down as above. For fixed $\delta$ the gaps on each end, indexed outwards from the endpoint by $i=1,\ldots,L$, have lengths comparable to $i/K^2$ with absolute constants for large $n$. Indeed $\delta/L^2$ lies between $1/(4K^2)$ and $1/K^2$, and the rounding error is at most $2/n$. All gaps, including interior ones, eventually fit since $d/n$ stays bounded below. The first and last interior pieces have column separation from their end neighbors of order at least $m/K$ for fixed $\delta$, by the same positive margins and midpoint spacing.
+
+Clipping gives $s/n-1/m\le y\le t/n$. For $i\ge2$, $\min(x,1-x)$ is at least a constant times $(i-1)^2/K^2$. Thus $D\le(y-x)^2/[x(1-x)]=O(K^{-2})$. On the first left gap $x,y\le h=C/K^2$ for an absolute $C$, so $D\le h\log(h/x)+2x$ and its integral is $O(K^{-4})$. Reflect at the other end. Hence both ends cost $O(c\delta+c/K^2)$ in $cU$ and at most $2L\log2/K$ in $V$, even if adjacent end pieces merge. Letting $\delta\downarrow0$ proves Lemma 2.\finish
+
+\sect{Uniformity and the division of the loss}
+\subhead{Approaching a square}
+Suppose $r_n\to1$ with $m>n$. Use the two reflected quadratic meshes of Section 3 with $\delta=1/2$ and $K$ in the mesh replaced by $S=TK$ for a fixed $T\ge1$. Subdivide each rounded gap into pieces of at most $d$ rows, taking full pieces first. Use the clipped midpoint columns. The count of pieces is at most $2\lceil S/\sqrt2\rceil+n/d$.
+
+The estimates for $J$ in Section 3 still hold with $S$ in place of $K$. In fact $1/n=o(S^{-2})$ for fixed $T$, and on each subpiece $|y-x|$ is at most the original gap length plus $1/m$. On the outermost gaps the bounds on $x,y$ or their reflections persist. Therefore $U\le C/T^2$ for all sufficiently large $n$, with absolute $C$.
+
+For a maximal run put $k=j-s\le d$. Dropping the denominator product in [1, Section 1] gives
+\[
+ Q\le\prod_{i=1}^k\left(1+\frac{m-j}{s+i}\right)
+ \le\binom{m-j+k}{k}\le\binom mk .
+\]
+Thus $\log Q\le k\log(em/k)\le d\log(em/d)$ by the entropy bound. Even after merging, the strip enforces $k\le d$. Consequently
+\[
+ V=O\left(T\frac d m\log\frac{em}{d}+\frac{n}{mK}\log\frac{em}{d}\right)=o(1)
+\]
+for fixed $T$, since $m\sim n$. Let $T\to\infty$. On exact squares [1, Section 4] gives deficit $O(n\log(n+1))$. This proves the limit zero in both cases. Any failure of uniformity would admit a subsequence with $r_n$ convergent in $[0,1]$, contradicting these bounds or Lemma 2 and continuity. This proves Theorem 1.\finish
+
+\subhead{One third for displacement, two thirds for turns}
+\key{Corollary 3.} If $r_n\to r<1$, any maximum-weight path satisfies
+\[
+ U\to H(r)/3,\qquad V\to 2H(r)/3 .
+\]
+Indeed $U+V=T_n(1)+o(1)$ by the uniform bound on $E$. For fixed $c>0$, $T_n(c)\le U+V+(c-1)U$. Thus for $c>1$ the lower limit of $U$ is at least $H(r)(c^{1/3}-1)/(c-1)$, and for $c<1$ its upper limit is at most the same expression. Send $c$ to one from both sides and subtract from the total.\finish
+
+\sect{Shape dependence and numerical checks}
+\subhead{How the coefficient vanishes}
+For $0<r<1$ the double integral in Section 1 bounds $B_r(x)$ between $(1-r)^2x(1-x)$ and this quantity divided by $r$. Hence
+\[
+ H(r)\sim \frac{3(1-r)^{4/3}}{96^{1/3}}
+ \int_0^1[x(1-x)]^{1/3}\,\dd x\qquad(r\uparrow1).
+\]
+This describes the coefficient after taking the large-grid limit. It leaves open the transition to the smaller square deficit when the ratio varies with $n$.
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$\lambda$ & $H(1/\lambda)$ & $C(\lambda)$\\
+\midrule
+1.1 & 0.01464596 & 0.01611056\\
+1.5 & 0.09114850 & 0.13672275\\
+2 & 0.16968681 & 0.33937363\\
+3 & 0.27547798 & 0.82643394\\
+4 & 0.34321833 & 1.37287330\\
+10 & 0.51151764 & 5.11517644\\
+$\infty$ & 0.74224931 & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script compares direct half-interval quadrature with the substitution $x=t^3/2$, using symmetry. It also tests the binomial upper bound and entropy approximation on 45,952 local triples over multiple grids. The computations are illustrative, with no certified rounding.
+
+\subhead{A path experiment at $m=2n$}
+For $K=32,128,512,1024$ the constructed paths give the following costs. The script uses $\delta=0.001$, a 4,096-bin approximation to the interior density for $c=1$, symmetric end nodes and nearest-integer interior rounding.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$K$ & Runs & $U$ & $V$ & $U+V$\\
+\midrule
+32 & 98 & 0.05638242 & 0.13500876 & 0.19139118\\
+128 & 386 & 0.05651868 & 0.11876407 & 0.17528274\\
+512 & 1535 & 0.05682744 & 0.11447517 & 0.17130261\\
+1024 & 3068 & 0.05684598 & 0.11379804 & 0.17064402\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row omits $E/(mK)$ and describes one path. We evaluated costs at 40 and 50 decimal digits and rounded each sum before rounding its terms. Neither optimality nor convergence follows from this finite experiment.
+
+\subhead{Reference}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.48 --- Growth per Cell on Rectangular Grids of Arbitrary Aspect Ratio. SD Lab LLC. \bref{10.5281/zenodo.25198475}\par}
+\end{document}
