@@ -1,0 +1,376 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.28 — Two Rule Choices Determine Whether the Rewrite Gap Reaches 43 Moves},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25149661},pdfkeywords={Rewrite distance; Saturated chains; Lower bounds; Simultaneous attainment; Combinatorial optimization; Minimum witness covers}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.28}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 14 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt}\setlength\emergencystretch{1.5em}\linespread{1.14}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\definecolor{rust}{HTML}{A04422}
+\newcommand{\DD}{\mathsf D}
+\newcommand{\EE}{\mathsf E}
+\newcommand{\NN}{\mathsf N}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+
+\newcommand{\st}{\star}
+\newcommand{\gap}{\Delta}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.28\par}
+{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont
+Two Rule Choices Determine Whether\newline the Rewrite Gap Reaches 43 Moves\par}
+\vspace{4pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25149661}\par}
+
+\subhead{Abstract}
+A lower bound for rewriting two histories minimizes the number of local substitutions and the crossings of each event separately. How much can it miss when all events must follow one walk? With one nongraded record retained, the largest gap in the three GST ideals is 43 moves. A minimum reusable rule system admits equality exactly when row 626 selects digit 1 and row 756 selects digit 2. We identify all 60 local path pairs up to reversal on which equality is possible. Each uses all 41 available background events. Two distinct cut pairs suffice.
+
+\panel{\key{A 43-move shortfall}\par
+In ideal III, take paths 2 and 138 from 571 to 497. Set rows 626 and 756 to digits 1 and 2, respectively. The other digits are arbitrary. Put 20 events at cut pair $(1,4)$ and 21 at $(5,1)$. The separate lower bound is 531. The shortest transformation takes 574 moves.}
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt,every node/.style={font=\sffamily\small}]
+\foreach \y/\name/\num/\c/\rest in {63/Bound/531/111/0,30/Distance/574/154/43}{
+\node[anchor=east,text=ink] at (65,\y){\name};
+\fill[ink] (72,\y-11) rectangle (303,\y+11);
+\fill[sea] (303,\y-11) rectangle (364.05,\y+11);
+\node[text=white] at (187.5,\y){420};
+\node[text=white] at (333.525,\y){111};
+\ifnum\rest>0
+\fill[rust] (364.05,\y-11) rectangle (387.7,\y+11);
+\node[text=white,font=\sffamily\footnotesize] at (375.875,\y){43};
+\fi
+\node[text=ink,anchor=west] at (397,\y){\num};}
+\end{tikzpicture}\par
+\small\textbf{Figure 1.} Both costs include 420 event inversions. After removing these, the lower bound is 111 and the exact cost is 154. Section 7 gives the two histories.
+\end{center}
+
+\subhead{What determines the gap?}
+The three-mark family of [2] has maximum gap 19. We first remove the restriction on marks, then vary the local paths and rules. The original path pair with zero digits reaches 35. Across all path pairs the zero-digit maximum is 41. Changing a single digit can make the gap 42 without changing the distance. Two specified digits allow the maximum of 43.
+
+{\small\key{Scope.} We use all 89 nongraded intervals of [1]. The other records must admit an event representation. The proof is computer-assisted. The case of two retained records is open.}
+
+\sect{The distance and the lower bound}
+\subhead{Histories, walks and marks}
+Fix one of the three ideals of minimum witness covers in [1], one minimum reusable rule system $\sigma$, and two saturated reduction histories with common endpoints. A history interleaves the local paths on 65 records, preserving the order on each path. A local step shrinks a violation set by one cover relation. One move either exchanges adjacent steps on distinct records or replaces a contiguous block on one record by the other side of a selected reversible rule.
+
+Retain exactly one record on a nongraded interval $u\to v$. Its local paths can have different lengths. Write $H$ for their greatest length and $p,q$ for the two input paths. All other records are represented by events as in [1, Sections 2--4]. This includes class $\DD$ intervals, where paths order distinct events subject to precedence, and graded records with identical input paths. Tag each event by its record. Record positions, path indices, rule rows and digits start at zero. Paths are ordered lexicographically by vertex sequence.
+
+For each event count the retained steps before it in each history. The resulting cut pair $e=(i,j)$ is its mark. Let $m_e$ count events with that mark, $s=\sum_e m_e$, and $K$ be the number of pairs of events whose order reverses.
+
+\subhead{One common walk}
+A walk $W$ transforms $p$ to $q$ by substitutions on the retained record. Its length $|W|$ counts substitutions. Let $T_W(i,j)$ be the least number of crossings of one event with retained steps along $W$. By [1, Theorem 2 and Section 4], the exact distance is
+\[
+ d=K+\min_W\left(|W|+\sum_e m_e T_W(e)\right).
+\]
+Write $h(W)$ for the smallest local path length visited, endpoints included. For a feasible $h$, let $r_h$ be the least $|W|$ subject to $h(W)=h$, and $M_h(e)$ the least $T_W(e)$ under the same constraint. By [2, Theorem 3], these entries equal the cover bounds of [1].
+
+\panel{\key{Separate minimization}\par
+Set $L_h=K+r_h+\sum_e m_e M_h(e)$, $L=\min_h L_h$ and $\gap=d-L$. Then
+\[
+                   \gap=\max_h(d-L_h)\ge0.
+\]
+Thus an upper bound must handle every feasible $h$. A lower witness needs just one. The common term $K$ cancels.}
+
+\sect{The maximum and its equality cases}
+\panel{\key{Theorem 1. Sharp global bound}\par
+In the setting of Section 1, $\gap\le43$. A fixed minimum system admits equality for some histories exactly when
+\[
+                      \sigma_{626}=1,\qquad \sigma_{756}=2.
+\]
+These two rows each have four options. Exactly $278{,}628{,}139{,}008$ of the $4{,}458{,}050{,}224{,}128$ systems admit equality.}
+
+The two selected rules, in the order above, are
+\[
+\begin{aligned}
+(521,515,514)&\ \longleftrightarrow\ (521,519,518,514),\\
+(571,565,564)&\ \longleftrightarrow\ (571,570,567,564).
+\end{aligned}
+\]
+
+\subhead{Which paths can attain 43?}
+For $v\in\{497,489,479,443\}$ define two sets of paths from 571 to $v$.
+\begin{itemize}\setlength\itemsep{1pt}
+\item $P_v$ consists of paths starting with $(571,557,521,519)$ and visiting at least one vertex in $\{499,491,481,445\}$.
+\item $Q_v$ consists of paths starting with $(571,570,567,564,550)$.
+\end{itemize}
+All these paths have length $H$. Each path in $P_v$ precedes both paths in $Q_v$ in lexicographic order.
+
+\panel{\key{Theorem 2. Eligible path pairs}\par
+Under the two choices of Theorem 1, some background placement gives $\gap=43$ for a specified retained interval and path pair if and only if the record is position 6 of ideal III and, up to reversal, $(p,q)\in P_v\times Q_v$ for one of the four endpoints. Every equality uses $s=41$ and at least two distinct marks. Its unique minimizing level for $L$ is $h=H-1$.}
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}\toprule
+$v$&$H$&$h$&$|P_v|$&Indices in $Q_v$&Up to reversal&Ordered\\\midrule
+497&6&5&2&138, 139&4&8\\
+489&7&6&5&202, 203&10&20\\
+479&8&7&9&280, 281&18&36\\
+443&9&8&14&372, 373&28&56\\\midrule
+Total&&&30&&60&120\\\bottomrule
+\end{tabular}
+\end{center}
+The criterion identifies pairs for which at least one placement attains equality. The restrictions on $s$ and $h$ alone do not guarantee equality. Sections 3--6 prove necessity, including the two rule choices. Sections 6--7 construct histories for every eligible pair. Independence of the row choices in [1,2] then gives the count in Theorem 1 by division by 16.
+
+\sect{One graph for many rule systems}
+\subhead{Allowing alternatives}
+Fix any subset of rule digits, leaving the others free. Form a union graph on local paths. Use the chosen option on a fixed row and every option on a free row. The graph contains the actual edges of every system extending the fixed digits. Let $\rho_h$ be its minimum number of edges from $p$ to $q$ with minimum visited length exactly $h$. Thus $\rho_h\le r_h$. A union walk may use different options of a row on different visits.
+
+\subhead{Paying for a simulation}
+The 771 rule rows have 23 variable rows. Write $A_d,B_d$ for the two consistently oriented sides of option $d$ in one variable row. Remove that row and retain only substitutions on proper subintervals that preserve path length. For a setting $\tau$ of the internal rows, let $\delta_\tau$ be the resulting graph distance. Give a free option $d$ the price
+\[
+ c_d=1+\max_{\tau,b}
+       \{\delta_\tau(A_d,A_b)+\delta_\tau(B_b,B_d)\}.
+\]
+Fixed and single-option edges have price one. The constant-length connection test of [2, Theorem 1] guarantees finiteness. We recompute both distances for the same setting and option before maximizing their sum. This uses 29 internal settings and 2,224 ordered side comparisons.
+
+\panel{\key{Lemma 1. Simulation with a price bound}\par
+For any union walk $W$ and any extending system, there is an actual walk $\widehat W$ with the same endpoints and minimum visited length, satisfying
+\[
+       |\widehat W|\le c(W),\qquad T_{\widehat W}\le T_W
+\]
+entrywise. Here $c(W)$ is the sum of the edge prices.}
+
+\subhead{Proof}
+If the actual option is $b$, connect $A_d$ to $A_b$, apply the selected rule and connect $B_b$ to $B_d$. Reverse the construction when necessary. The exterior path is unchanged. During the simulation the block has one of the two original lengths, so the running minimum over the whole walk is preserved.
+
+An event outside the original block at the instant of replacement can stay outside during this simulation. The same simulated walk works for every mark, and each original trajectory can be followed without extra crossings. Concatenating the simulations proves the claim.\finish
+
+\sect{An upper bound from a few walks}
+\subhead{Averaging the costs}
+Fix $p,q,h$ and a union graph. Take walks $W_1,\ldots,W_k$ from $p$ to $q$ with positive integer weights $w_j$. Their visited lengths are unrestricted. Put
+\[
+ N=\sum_j w_j,\qquad I=\sum_j w_j\bigl(c(W_j)-\rho_h\bigr),
+\]
+\[
+ E=\max\left(0,\max_e\sum_j w_j\bigl(T_{W_j}(e)-M_h(e)\bigr)\right).
+\]
+The maximum runs over the entire grid of initial and final cuts. In particular, the same walks work for every placement on the grid.
+
+\panel{\key{Lemma 2. An integer upper certificate}\par
+For every extending system and every placement of $s$ events,
+\[
+                  d-L_h\ \le\ \left\lfloor\frac{I+sE}{N}\right\rfloor .
+\]
+Consequently, $I+sE<(b+1)N$ certifies $d-L_h\le b$.}
+
+\subhead{Proof}
+For each $W_j$, Lemma 1 and the scheduling formula of [1] give
+\[
+ d-L_h\le c(W_j)-\rho_h+
+      \sum_e m_e\bigl(T_{W_j}(e)-M_h(e)\bigr).
+\]
+Multiply by $w_j$ and add. Every mark contributes at most its multiplicity times $E$. Divide by $N$ and use integrality.\finish
+
+The averaging step bounds the cheapest actual walk. A transformation never has to execute a fraction of a walk. A walk visiting a different minimum from $h$ is legal here because the exact distance minimizes over every walk. Using only walks with $h(W)=h$ would remove useful upper bounds.
+
+\subhead{An example of the arithmetic}
+For the paths and zero digits of [2, Section 7] with $h=4$, use walks of lengths 3, 4 and 9 with weights 3, 3 and 1. Section 9 checks $I=2$, $E=6$ and $N=7$. For 41 events the bound is $\lfloor248/7\rfloor=35$. The averaging argument applies to any number of walks. The finite certificates below happen to need at most three.
+
+\sect{Checking all intervals and all digits}
+\subhead{The primary check}
+The five tables inherited from [2] give 593 vertices and 5,729 intervals. Reconstruct covers by strict inclusion and enumerate the saturated paths. For each of the 89 nongraded intervals take $p\le q$, including equality. Reversing a transformation exchanges $p,q$ and transposes the marks, preserving $K,d,L$ and $h$. By [2], feasible levels are the path lengths present that are at most $\min(|p|,|q|)$.
+
+With all rows free we check 639,158 cases, representing 1,270,438 ordered cases. A case specifies the interval, path pair and $h$. The numbers of walks in the certificates are one in 617,551 cases, two in 21,539 and three in 68. The sum of the weights never exceeds seven.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Interval or group&Cases&Ordered&Upper bound&Cases left at 43\\\midrule
+Other 84 intervals&249,568&494,221&10&0\\
+$571\to530$&2,076&4,043&42&0\\
+$571\to497$&27,427&54,453&43&4\\
+$571\to489$&57,991&115,398&43&10\\
+$571\to479$&110,023&219,241&43&18\\
+$571\to443$&192,073&383,082&43&28\\\midrule
+Total&639,158&1,270,438&43&60\\\bottomrule
+\end{tabular}
+\end{center}
+For the 84 intervals each witness has $E=0$, so no event cap is needed. The other five can occur only at position 6 of ideal III. Maximizing the graded height separately on every other record gives 41 in total, including graded records with matching paths. Section 7 lists the nonzero capacities. The corresponding totals for the other possible locations of the retained record are 51 at I/7, 46 at II/6 and II/7, and 43 at III/7. None of these locations contains any of the five intervals.
+
+\subhead{Why only two digits remain}
+The checker requires a bound of 42 except for the exact products of Section 2 at $h=H-1$. On those 60 cases it certifies 43 at $s=41$ and at most 42 for $s\le40$. Thus equality forces that level and the full capacity. Any other minimizing level would also give $d-L_h=43$, which the check excludes.
+
+Repeat each of the 60 cases with just one restriction. Fix row 626 at 0, 2 or 3, or row 756 at 0, 1 or 3. All 360 certificates give at most 42. This covers every system failing either required choice. The last necessary condition, two distinct marks, is checked in Section 6.
+
+\sect{A lower bound uniform in the other digits}
+Fix the two required digits and leave the rest free. Take $(p,q)\in P_v\times Q_v$, $h=H-1$, and let $i$ be the first index with $p_i\in\{499,491,481,445\}$. Use marks
+\[
+                 A=(1,4),\qquad B=(i,1)
+\]
+with multiplicities $a$ and $41-a$. At level $h$, breadth-first search gives the same substitution count $\rho_h$ in the union graph and the common subgraph of fixed and single-option edges for all 60 pairs. Every actual graph lies between them, so $r_h=\rho_h$.
+
+The crossing minima follow separately from the cover formula in Section 10 and [2, Theorem 3]. On all 60 pairs, $M_h(A)=2$ and $M_h(B)=i-2$. To check this directly, track the current path, one cut and the minimum length visited. Charge one per crossing and zero per substitution. The union graph gives these minima at level $h$. It contains every actual walk, and Lemma 1 simulates each union walk in any allowed system at the same $h$ without extra crossings. The common subgraph alone gives $2$ for $A$ and $i+1$ for $B$.
+
+\panel{\key{Theorem 3. A common family of extremizers}\par
+For each integer $14\le a\le26$ these marks are realizable. Every such placement satisfies
+\[
+ L=K+\rho_h+2a+(i-2)(41-a),\qquad d=L+43 .
+\]
+The assertion holds for every choice of the other 21 variable rows.}
+
+\subhead{Proof by two endpoint checks}
+Give every substitution of the union graph cost one. Track a path $t$ and two cuts $(j,k)$. A unit change of the first cut costs $a$ and one of the second costs $41-a$. A substitution is allowed if both cuts clear its block. It maps both cuts by the exterior map in Section 10. Let $F(a)$ be the shortest cost from $(p,1,i)$ to $(q,4,1)$.
+
+For a fixed walk, interleave the two individually cheapest cut trajectories between substitutions. The cuts may coincide or pass each other. This realizes the weighted sum of the individual minima, and no pair of trajectories can cost less. Every actual walk belongs to the union, so $d-K\ge F(a)$ by Section 1.
+
+For $a=14,26$ the computed labels $D$ start at zero and satisfy $D(y)\le D(x)+w$ on each arc $x\to y$ of cost $w$. Summing along any route bounds its cost below by the terminal label. Across 1,593,922 states in these searches the checks give
+\[
+          F(a)\ge\rho_h+2a+(i-2)(41-a)+43.
+\]
+For each route the difference between its cost and the right side is affine in $a$. It is nonnegative at both endpoints and hence throughout the interval. Thus $d\ge L_h+43\ge L+43$. Section 5 gives $d\le L+43$, forcing equality throughout. Section 7 constructs the placements.\finish
+
+{\small\key{Why one mark cannot suffice.} For the 60 cases, move one cut at cost 41 per step and use the simulation prices on substitutions. Minimize with the final path and cut specified. Over all 5,094 marks in these grids the largest resulting upper bound after subtracting $\rho_h+41M_h(e)$ is 6. This excludes a single repeated mark at the only possible maximizing level.}
+
+\sect{Constructing the complete histories}
+\subhead{Capacity and placement}
+At the other records of ideal III, the following maxima occur on class $\DD$ intervals. The enumeration includes all graded intervals when computing the upper bound. All omitted positions have capacity zero.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}\toprule
+Position&2&3&7&12&14&15&16&17&18&Total\\\midrule
+Capacity&4&4&7&4&2&9&2&7&2&41\\\bottomrule
+\end{tabular}
+\end{center}
+Every sum from 14 through 26 is a subset sum of these capacities. For 14 through 20, use the sets below. Taking complements also covers 21 through 26.
+\[
+\begin{array}{c|ccccccc}
+a&14&15&16&17&18&19&20\\\hline
+\text{positions}&7,17&2,3,7&7,15&2,3,15&2,7,17&2,3,7,12&2,7,15
+\end{array}
+\]
+Place all steps of those records in group $A$ and the rest in group $B$. Use background path zero on both sides. Preserve order within each group and reverse the groups. Thus $K=a(41-a)$. Writing $x$ for a step of the retained path, the words are
+\[
+         x\,A\,x^{i-1} B\,x^{H-i}\qquad\text{and}\qquad
+         x\,B\,x^3 A\,x^{H-4}.
+\]
+This proves realizability in Theorem 3 and completes the proofs of Theorems 1 and 2.
+
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt,every node/.style={font=\sffamily\small}]
+\foreach \y/\lab/\a/\b in {64/Initial/1/5,12/Final/4/1}{
+\node[anchor=east,text=ink] at (57,\y){\lab};
+\foreach \j in {0,...,6}{
+\fill[ink!50] (79+53*\j,\y) circle (2pt);
+\ifnum\j<6\draw[ink!40] (79+53*\j,\y)--(132+53*\j,\y);\fi
+\node[text=ink] at (79+53*\j,\y+14){\j};}
+\fill[sea] (79+53*\a-19,\y-9) rectangle ++(38,18);
+\node[text=white] at (79+53*\a,\y){$A$ 20};
+\fill[rust] (79+53*\b-19,\y-9) rectangle ++(38,18);
+\node[text=white] at (79+53*\b,\y){$B$ 21};}
+\end{tikzpicture}\par
+\small\textbf{Figure 2.} The example on $571\to497$. The numbers above each line are cuts of a six-step path. The two groups exchange their relative order.
+\end{center}
+
+\subhead{The example in Figure 1}
+Use $p=(571,557,521,519,500,499,497)$ and $q=(571,570,567,564,550,514,497)$. Here $i=5$, $\rho_5=8$ and $a=20$. Thus $L=420+8+40+63=531$. A walk of ten length-preserving substitutions has indices
+\[
+                  2,5,6,9,7,37,40,41,119,134,138 .
+\]
+It uses only common edges and allows monotone crossings. The total is $420+10+60+84=574$.
+
+\sect{One digit changes the bound}
+\panel{\key{Theorem 4. Two sharp restrictions}\par
+When every rule digit is zero, the maximum gap is 41. When the retained interval has height at most five and all rule systems are allowed, the maximum is 42.}
+
+\subhead{Proof of the upper bounds}
+For the 84 intervals of Section 5 the bound 10 applies to every system. On the other five, specialize the union graph to the zero digits. The second set of certificates gives at most 41 on all 389,590 cases. For the height restriction, Section 5 already shows that a gap of 43 requires height at least six.
+
+\subhead{A shared input for both equalities}
+In ideal III, let the retained paths from 571 to 530 be 2 and 37. Use 20 events at $(1,4)$ and 21 at $(4,1)$ with the partition of Section 7. Start with zero digits and change only the digit in row 725 from 0 to 1. The following costs omit $K=420$. The last column minimizes the joint cost subject to the indicated $h$.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}\toprule
+$\sigma_{725}$&$h$&$r_h$&$M_h(1,4)$&$M_h(4,1)$&$L_h-K$&Joint cost\\\midrule
+0&3&10&4&4&174&174\\
+0&4&7&2&2&89&149\\
+0&5&7&3&3&130&130\\\midrule
+1&3&10&4&4&174&174\\
+1&4&6&2&2&88&148\\
+1&5&7&3&3&130&130\\\bottomrule
+\end{tabular}
+\end{center}
+
+Both systems have $d=550$. Their lower bounds are 509 and 508, giving gaps 41 and 42. Section 10 specifies the exact search for the last column. In both systems a shortest transformation uses the local walk
+\[
+                       2,19,22,27,38,39,40,37 .
+\]
+This proves both equalities.\finish
+
+\subhead{Why the gap increases}
+The minimizing level for the bound is four, whereas the optimal walk stays at length five. The change saves a substitution at level four. It leaves the cheapest joint cost unchanged. Thus the accuracy of separate minimization can depend on the system even when the distance agrees.
+
+\sect{Revisiting paths 2 and 31}
+\panel{\key{Theorem 5. Arbitrary marks on the original pair}\par
+For $571\to530$, paths 2 and 31 in ideal III, with all rule digits zero, arbitrary admissible background marks give a maximum gap of 35. The three-mark family with class $\DD$ background in [2, Theorem 5] has maximum 19.}
+
+\subhead{Proof}
+The following walks are labeled by their numbers of substitutions.
+\begin{center}\small
+\begin{tabular}{@{}rl@{}}\toprule
+Length&Path indices\\\midrule
+3&$2,5,8,31$\\
+4&$2,11,13,33,31$\\
+9&$2,5,6,4,0,4,6,9,32,31$\\
+12&$2,5,6,4,0,15,16,12,10,11,13,33,31$\\\bottomrule
+\end{tabular}
+\end{center}
+Apply the cut update of Section 10 to all 36 marks. The maximum excess in Lemma 2 is taken after adding the weighted matrices. This gives the following certificates, with the weights in the same order as the listed lengths.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrrr@{}}\toprule
+$h$&$r_h$&Lengths&Weights&$I$&$E$&$N$&Bound\\\midrule
+3&8&4, 12&1, 1&0&1&2&20\\
+4&4&3, 4, 9&3, 3, 1&2&6&7&35\\
+5&3&3&1&0&0&1&0\\\bottomrule
+\end{tabular}
+\end{center}
+For equality use marks $(1,2),(1,5),(4,1)$ with multiplicities $5,26,10$. Use positions 2, 3 and 14 for the last group. Split the other background word after five steps. The first two groups keep their order, so sharing a record across the split is legal. Moving the last group to the front gives $K=310$. At $h=3,4,5$ the separate costs excluding $K$ are $141,107,142$ and the joint costs are $145,142,142$. Hence $d=452$ and $L=417$.\finish
+
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt,every node/.style={font=\sffamily\small}]
+\foreach \y/\lab/\v in {90/{Original three marks}/19,68/{Original path pair}/35,46/{All zero digits}/41,24/{Height at most five}/42,2/{Full one-record problem}/43}{
+\node[anchor=east,text=ink] at (136,\y){\lab};
+\fill[sea] (143,\y-7) rectangle ++(5.65*\v,14);
+\node[anchor=west,text=ink] at (146+5.65*\v,\y){\v};}
+\end{tikzpicture}\par
+\small\textbf{Figure 3.} Sharp gaps for five restrictions. The zero-digit and height restrictions overlap. Neither contains the other.
+\end{center}
+
+\sect{Reproducing the finite proof}
+\subhead{Two elementary recurrences}
+In the undirected union of cover edges on paths of length at least $h$, use graph distance $D_h$. Let $U_h$ be the vertices on paths of length exactly $h$. For path vertices at cuts $i,j$, [1,2] give
+\[
+ M_h(i,j)=\min_{x\in U_h}\bigl(D_h(p_i,x)+D_h(x,q_j)\bigr).
+\]
+For a walk start with $T(i,j)=|i-j|$. A substitution replaces the block between cuts $l,r$ by one between $l,t$. Only exterior cuts survive. Set $\lambda(k)=k$ for $k\le l$ and $\lambda(k)=k+t-r$ for $k\ge r$. Then
+\[
+ T'(i,j)=\min_{k\le l\ \mathrm{or}\ k\ge r}
+                \bigl(T(i,k)+|\lambda(k)-j|\bigr)
+\]
+over valid old cuts. To verify a walk, copy the exterior costs to their images and propagate unit costs in both directions. The generator instead evaluates the nearest legal image on each side, using the unit Lipschitz property of a cost row [2].
+
+\subhead{What the programs prove}
+The verifier reads 1,050,783 walks containing 7,696,557 edges across the three checks of Sections 5 and 8. It recomputes $\rho_h$ by breadth-first search with the running minimum, checks every endpoint and verifies the integer inequalities. The upper proof requires no optimality claim for the search that selected these walks.
+
+For the four examples, search in substitution-depth order. At the same path and running minimum, an earlier matrix with no larger entries dominates all continuations of the new one. Every entry is an integer from 0 to 9, since either end can hold the event throughout. The search therefore terminates. Evaluate every retained label at the target, allowing returns after earlier visits.
+
+For 780 constructions, the program follows common, length-preserving walks. It selects exterior cuts backward so that each event moves monotonically. At ties it uses target order. It checks all 446,550 moves on actual step triples. The solver in [1] gives the same distances with the other 21 digits set to zero. The graph bounds establish uniformity in those digits. These computations share input tables.
+
+\subhead{Scope of the result}
+The 13 splits per path pair establish existence. It remains to classify all maximizing placements, determine the maximum for each remaining system and solve the problem with two retained records. Independent scientific verification is pending.
+
+\subhead{References}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.26 --- Exact Rewrite Distance by Searching at Most Two of 65 Records. SD Lab LLC. \bref{10.5281/zenodo.25125078}\par
+[2] Okino, K. (2026). Generative Structural Theory v3.27 --- Three Events Suffice to Detect Incompatible Crossing Minima. SD Lab LLC. \bref{10.5281/zenodo.25125092}\par}
+\end{document}
