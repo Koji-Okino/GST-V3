@@ -1,0 +1,222 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref}
+\DisableLigatures{encoding = T1, family = pcr}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.53 — Factorial Growth and Borel Singularities of the Square-Root Transition},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25239665},pdfkeywords={Cost traces, Square-root transition, Catalan numbers, Asymptotic expansion, Log-convexity, Borel transform, Least term}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.53}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 16 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.08}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.53\par}
+{\sffamily\bfseries\color{ink}\fontsize{16}{21}\selectfont
+Factorial Growth and Borel Singularities\\of the Square-Root Transition\par}
+\vspace{5pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25239665}\par}
+\subhead{Abstract}
+The tail coefficients of the square-root transition are differences of two large quantities. We determine their surviving scale, prove positivity and strict log-convexity, and locate every finite singularity of the Borel transform. The proof separates the powers of $e^{-w}$ in an algebraic inverse before taking moments. A finite part of the sign argument uses exact rational inequalities.
+
+\subhead{How much cancels?}
+For the limiting function $\Psi$ of [1], write
+\[
+ \Psi(s)\sim\sum_{k\ge1} A_k s^{-2k},\qquad
+ C_n=\frac1{n+1}\binom{2n}{n},\quad L_k=4\cdot2^k k! C_{k-1},\quad R_k=A_k/L_k .
+\]
+By [1], $R_k=(2k-1)(1-2^{-k-1})\zeta(k+2)+q_k/L_k$ with $q_k$ rational. The first summand grows like $2k$. The sum tends to one.
+
+\panel{\key{Theorem 1.} For every $k\ge1$, $0<R_k<1$. Moreover
+\[
+ R_1>R_2<R_3<R_4<\cdots,\qquad A_k^2<A_{k-1}A_{k+1}\quad(k\ge2).
+\]
+As $k\to\infty$,
+\[
+ R_k=1-\frac12\left(1+\frac{k}{4k-6}\right)2^{-k}+O(3^{-k}).
+\]
+Thus $A_k\sim 8^k\Gamma(k-1/2)/\sqrt\pi$. The series in $s^{-2}$ has radius zero.}
+
+\subhead{Two consequences}
+With the convention $\mathcal B(t)=\sum_{k\ge1}A_k t^k/k!$, each $m/8$ for positive integer $m$ is a square-root branch point. There are no other finite singularities (Theorem 2). Strict log-convexity gives the exact switches of the smallest term and its asymptotic size (Theorem 3).
+
+These statements concern the large-scale expansion of the limit. We do not infer a finite-grid error, a summation prescription or a bound for the least-term truncation error.
+
+\sect{A coefficient formula before integration}
+\subhead{Input from the transition}
+For clarity, the function in [1] is defined with $b(x)=x(1-x)$ by
+\[
+ \Psi(s)=\int_0^1\max_{0\le u\le1}
+ \left\{2\log(1+e^{-s^2 b(u)/2})-\frac{s^2(u-x)^2}{2b(x)}\right\}\dd x.
+\]
+Set $r=e^{-w}$, $p=r/(1+r)$, $D=\sqrt{1-4z}$ and $U=(1-D)/2$. Use the inverse $X$ of [1, Sections 3--4] with $X(0,p)=0$ and put $H=p(1-p)X$. The input is
+\[
+ X=U+pDX(1-X),\qquad
+ A_k=\frac{4\cdot2^k}{k+1}\int_0^\infty w^{k+1}[z^k]H(z,e^{-w})\dd w.
+\]
+Here the Jacobian $p(1-p)$ is already included in $H$. All square roots start on the branch positive at zero.
+
+\subhead{Eliminating the inverse}
+Writing $Y=1-2X$ gives $Y=D(1-p/2+pY^2/2)$. The root with $Y=1$ at $z=0$ yields, with $v=4z$ and $c=r(2+r)$,
+\[
+ H=\frac{p(1-p)}2+
+ \frac{\sqrt{1+cv}-(1+r)}{2(1+r)^2\sqrt{1-v}} .
+\]
+Since $1+c=(1+r)^2$, differentiation in $v$ yields
+\[
+ \frac{\partial H}{\partial v}=\frac{(1-v)^{-3/2}}4
+ \left((1+cv)^{-1/2}-\frac1{1+r}\right).
+\]
+Define $b_j=4^{-j}\binom{2j}{j}$, $h_j=(2j+1)b_j$. Extracting $v^{k-1}$ and using $C_{k-1}=4^{k-1}b_{k-1}/k$ gives
+\[
+ F_k(r):=\frac{[z^k]H}{C_{k-1}}
+ =(2k-1)\left(\frac r{1+r}+
+ \sum_{j=1}^{k-1}(-1)^j b_j\frac{h_{k-1-j}}{h_{k-1}}c^j\right).
+\]
+The moment operator $\mathcal M_k f=\int_0^\infty w^{k+1} f(e^{-w})\dd w/(k+1)!$ therefore satisfies
+\[
+ R_k=\mathcal M_k F_k,\qquad \mathcal M_k(r^m)=m^{-k-2}\quad(m\ge1).
+\]
+Only the first fraction in $F_k$ needs an infinite expansion. Its alternating series integrates absolutely term by term in the sense that the absolute integrals sum to $\zeta(k+2)$.
+
+\sect{Separating the exponential scales}
+\subhead{A uniform estimate for each fixed cutoff}
+Let $f_{km}=[r^m]F_k$. For any fixed $M\ge1$,
+\[
+ R_k=\sum_{m=1}^M\frac{f_{km}}{m^{k+2}}
+       +O_M\left(k^2(M+1)^{-k}\right). \tag{1}
+\]
+Indeed $b_j\le1$ and $h_j$ increases since $h_{j+1}/h_j=(2j+3)/(2j+2)$. Inside the parentheses defining $F_k$, the alternating tail contributes at most $(M+1)^{-k-2}$. For $1\le j\le M$ the coefficient sum of $c^j$ is $3^j$, so its discarded moments cost at most $3^j(M+1)^{-k-2}$. For $M+1\le j\le k-1$ the entire cost is at most
+\[
+ g_k(j)=3^j j^{-k-2}.
+\]
+The logarithm is convex in $j$, so its maximum is at an endpoint. For fixed $M$, $g_k(k-1)/g_k(M+1)$ tends to zero. Summing at most $k$ terms and restoring $2k-1$ proves (1).
+
+\subhead{Why the coefficients of each scale stay bounded}
+Define $H_m(z)=[r^m]H(z,r)$. Expanding the quadratic root in $D$ gives
+\[
+ H=\frac{p(1-p)}2-\frac{1-p}{2D}
+       \left(1-\sqrt{1-p(2-p)D^2}\right).
+\]
+Since $p(2-p)$ vanishes to first order in $r$, this gives a finite expression
+\[
+ H_m(z)=H_m^{(0)}+\sum_{\ell=1}^m d_{m\ell}D^{2\ell-1},\qquad
+ d_{m\ell}=-\frac{C_{\ell-1}}{4^\ell}[r^m]\frac{c^\ell}{(1+r)^{2\ell+1}},
+\]
+where $H_m^{(0)}=[r^m]p(1-p)/2$. In particular $d_{m1}=(-1)^m m(m+3)/8$. As $[z^k]D=-2C_{k-1}$ for $k\ge1$, multiplying by the fixed polynomial $(1-4z)^{\ell-1}$ gives
+\[
+ f_{km}=\frac{[z^k]H_m}{C_{k-1}}\longrightarrow -2d_{m1}.
+\]
+Indeed $C_{k-1-i}/C_{k-1}\to4^{-i}$, and the polynomial vanishes at $1/4$ for $\ell>1$. Applying (1) with $M+1$ thus sharpens its remainder to $O_M((M+1)^{-k})$.
+
+\sect{Positivity and strict log-convexity}
+\subhead{The first two contributions}
+Expanding $X=U+pDX(1-X)$ at $r=0$, using $U(1-U)=z$, gives
+\[
+ H_1=U,\qquad H_2=zD-2U .
+\]
+Thus $f_{k1}=1$ and $f_{k2}=-2-2C_{k-2}/C_{k-1}$ for $k\ge2$. Since $C_{k-2}/C_{k-1}=k/(4k-6)$, the sharpened form of (1) proves the expansion in Theorem 1. The exact identity $L_k=8^k\Gamma(k-1/2)/\sqrt\pi$ follows from the half-integer gamma formula. In particular $L_{k+1}/L_k=8k-4$, proving divergence at every nonzero argument.
+
+\subhead{A bound valid from $k=26$}
+For $M=2$, the endpoint estimate $g_k(k-1)\le g_k(3)$ holds for $k\ge26$. Check it at 26 by $3^{25}3^{28}\le27\cdot25^{28}$; the ratio of successive endpoint quotients is at most $9/k$. The explicit error after two terms is at most
+\[
+ E_k=\frac{(2k-1)(1+3+9+27(k-3))}{3^{k+2}}
+ \le\frac{(2k-1)(10+27k)}{3^{k+2}}<\frac{2^{-k}}8 .
+\]
+For the last step check $8\cdot2^{26}\cdot51\cdot712<3^{28}$, then the scaled upper bound has successive ratio at most $(2/3)(53/51)(27/26)<1$. The multiplier of $2^{-k}$ in $1-R_k$ before the error lies between $5/8$ and $2/3$. Hence
+\[
+ \boxed{1-2^{-k}<R_k<1-2^{-k-1}\qquad(k\ge26).}
+\]
+These intervals impose strict increase. For $k\ge27$,
+\[
+ \frac{A_{k-1}A_{k+1}}{A_k^2}>
+ \frac{2k-1}{2k-3}(1-2^{1-k})^2>1,
+\]
+since $2^{2-k}<2/(2k-1)$ there.
+
+\subhead{Closing the finite range}
+For $1\le k\le27$ obtain $l_k$ by replacing $\mathcal M_k(r/(1+r))$ by $\sum_{m=1}^{64}(-1)^{m-1}m^{-k-2}$. Set $u_k=l_k+(2k-1)65^{-k-2}$. The alternating series bounds give $l_k<R_k<u_k$. The next page details all finite comparisons.
+
+\sect{Finite certificate and the Borel transform}
+For each polynomial term use
+\[
+ \mathcal M_k(c^j)=\sum_{i=0}^j\binom ji 2^{j-i}(j+i)^{-k-2}.
+\]
+The following rational comparisons are reproduced by \texttt{code/check.py}. The table gives the complete index ranges; \texttt{results/intervals.csv} records the endpoint fractions through $k=26$ and bounds for $A_{k+1}/A_k$ using the next pair of endpoints.
+\begin{center}
+\begin{tabular}{lll}
+\toprule Range & Inequality & Count\\\midrule
+$1\le k\le27$ & $0<l_k<u_k<1$ & 27\\
+$k=1$ & $u_2<l_1$ & 1\\
+$2\le k\le26$ & $u_k<l_{k+1}$ & 25\\
+$2\le k\le26$ & $(2k-3)u_k^2<(2k-1)l_{k-1}l_{k+1}$ & 25\\
+\bottomrule
+\end{tabular}
+\end{center}
+Together with the large-$k$ bounds this completes Theorem 1.\finish
+
+\subhead{Theorem 2. All finite branch points}
+The germ $\mathcal B$ continues along every finite path from zero avoiding $m/8$, $m=1,2,\ldots$. Near $m/8$ its leading nonanalytic term on a local branch is
+\[
+ \frac{(-1)^m(m+3)}{2m}\sqrt{1-8t/m},
+\]
+with the square root continued along the chosen path. In particular the radius at zero is $1/8$.
+
+\subhead{Proof}
+For each fixed $M$, the moment estimate and the definition of $H_m$ give
+\[
+ \mathcal B(t)=4\sum_{m=1}^M\frac{H_m(2t/m)}{m^2}+G_M(t),
+ \qquad |t|<(M+1)/8
+\]
+as continuation of an identity of germs. Indeed $H_m(0)=0$, and the remainder coefficient is $O_M((L_k/k!)(M+1)^{-k})$, so $G_M$ is holomorphic throughout this disk. Each summand has only one finite branch point, and $4d_{m1}/m^2$ is the nonzero coefficient displayed above. All other summands are locally holomorphic at that point. Every compact path fits in such a disk for sufficiently large $M$.\finish
+
+The first term is $4U(2t)=2(1-\sqrt{1-8t})$. No convergence of an infinite sum over branches is needed.
+
+\sect{Where the least term changes}
+\subhead{Theorem 3. An exact decision rule}
+Write $\rho_k=A_{k+1}/A_k$ for $k\ge1$ and set $\rho_0=0$. Among $A_k s^{-2k}$, $k\ge1$, the unique smallest term has index $k$ if
+\[
+ \rho_{k-1}<s^2<\rho_k .
+\]
+At $s^2=\rho_k$ precisely $k$ and $k+1$ tie. Moreover
+\[
+ \rho_k=(8k-4)\left(1+\left(\frac5{16}+O(k^{-1})\right)2^{-k}\right),
+ \qquad
+ \min_{k\ge1} A_k s^{-2k}\sim\frac{8\sqrt2}{s^2}e^{-s^2/8}.
+\]
+
+\subhead{Proof}
+The consecutive term ratio is $\rho_k/s^2$. Strict log-convexity makes the thresholds strictly increasing. They tend to infinity by Theorem 1. Dividing the expansions for $R_{k+1}$ and $R_k$ gives the correction since the multiplier of $2^{-k}$ tends to $5/8$ with error $O(k^{-1})$.
+
+Put $x=s^2/8$. The threshold bounds imply $k=x+O(1)$ for either least index as $x\to\infty$. Stirling's formula, uniformly for bounded $k-x$, gives
+\[
+ R_k\frac{\Gamma(k-1/2)}{\sqrt\pi\,x^k}
+ \sim \sqrt2\,k^{-1}\exp\{k\log(k/x)-k\}
+ \sim \sqrt2\,x^{-1}e^{-x}.
+\]
+This proves the assertion.\finish
+
+\subhead{An example at $s=8$}
+The rational bounds in the certificate give $60.07<\rho_8<60.08$ and $68.04<\rho_9<68.05$. Thus $s^2=64$ selects the ninth term. At $s^2=4$ the second term is smallest because $\rho_1<4<\rho_2$. The sign of the shift from $8k-4$ changes after the first threshold, exactly as predicted by the minimum of $R_k$ at $k=2$.
+
+\subhead{Scope}
+The coefficients fix the smallest term. A function can change by an exponentially small amount without changing any of these coefficients. Determining the actual remainder of $\Psi$ near this index requires additional analysis of the defining integral.
+
+\subhead{Reference}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.52 --- A Unique Maximizer and the Zeta Tail of the Square-Root Transition. SD Lab LLC. \bref{10.5281/zenodo.25239607}\par}
+\end{document}
