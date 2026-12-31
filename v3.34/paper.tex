@@ -1,0 +1,327 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.34 — Two Boundary Tests and Four Exceptions Determine Every Path Direction},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25149744},pdfkeywords={Boundary saturation; Closed-form classification; Direction constraints; Capacity polynomials; Exceptional profiles; Constructive certificates}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.34}
+\rhead{\sffamily\small\color{ink}FINAL RELEASE}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 14 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.08}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\definecolor{rust}{HTML}{A04422}
+\newcommand{\DD}{\mathsf D}
+\newcommand{\EE}{\mathsf E}
+\newcommand{\NN}{\mathsf N}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+
+\newcommand{\st}{\star}
+\newcommand{\gap}{\Delta}
+\newcommand{\sig}{\sigma}
+\newcommand{\win}{\mathcal W}
+\newcommand{\codes}[1]{\texttt{#1}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Sums}{\mathcal S}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\SatA}{\mathcal A}
+\newcommand{\SatB}{\mathcal B}
+\newcommand{\II}{\mathcal I}
+\newcommand{\PP}{\mathcal P}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.34\par}
+{\sffamily\bfseries\color{ink}\fontsize{20}{24}\selectfont
+Two Boundary Tests and Four Exceptions\newline
+Determine Every Path Direction\par}
+\vspace{5pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25149744}\par}
+
+\subhead{Abstract}
+Can the direction of a fixed background path pair be decided without searching a profile table? GST v3.33 classifies all ordered record-3 path pairs for 1,962 count profiles requiring a background change. We give closed predicates for that classification. For the fixed unordered pair $\{0,3\}$, the equations $c=a-1$, $f=1$ force $0\to3$ in 556 profiles, while $b=40-a$, $e=1$ force $3\to0$ in 478. Two further profiles force each direction. All other 924 profiles allow both. The same rule holds for all twenty retained local pairs.
+
+We also classify the minimum number of changed background records on all 12,656 formal profiles. Matching paths fail exactly at saturated boundary counts $1,3,5$ on either side, together with one explicitly listed exception. Removing the eleven impossible profiles leaves precisely the 1,962-profile one-change class.
+
+The completeness proofs use exact capacity polynomials. Two coefficient supports of sizes 5,044 and 2,984 encode all $4^9$ and $4^8$ labeled allocations. Two symbolic lists of 27 local contributions suffice for the fixed directions. A separate implementation enumerates the labeled allocations and cuts directly, reproducing all coefficients and all profile tests.
+
+Closed counting formulas recover 558, 480 and 924 and explain the directional difference $78=1+2+\cdots+12$. A 40,420-byte certificate provides all 2,886 feasible fixed-direction witnesses. They yield 57,720 actual-history checks across twenty retained pairs, with another 10,683 checks of matching histories.
+
+\panel{\key{A short rule replaces a classification lookup}\par
+On the one-change class:
+\[
+\begin{array}{c|r}
+\text{forced direction}&\text{profiles}\\\hline
+0\to3&556+2=558\\
+3\to0&478+2=480\\
+\text{both directions}&924
+\end{array}
+\]
+The four directional exceptions and the single membership exception are listed explicitly. No previous history or complete cut assignment is held fixed.}
+
+\subhead{What is new}
+Reference [1] provides a complete finite classification and constructive witnesses. This paper replaces its lookup by boundary predicates, identifies the exceptional mechanisms, and derives exact counting formulas. The completeness step remains an exhaustive finite proof.
+
+\sect{Domain and four capacity groups}
+We retain the domain, numbering and orientation of [1]. The retained record is position 6 of ideal III. Its twenty universal oriented local pairs lie on $571\to v$, with $v\in\{497,489,479,443\}$. All indices are zero-based.
+
+Write $t=(a,b,c,e,f)$. The formal domain $\TT$ consists of the nonnegative integer tuples satisfying
+\[
+c+f\le a\le41,\qquad b+e\le41-a,
+\qquad 2b\ge a+e+2,\qquad2c\ge42-a+f.
+\]
+It has 12,656 elements. The counts $a$ and $41-a$ are the numbers of background events in the two allowed cut rectangles $A$ and $B$. Within $A$, $c$ counts central events and $f$ boundary events. Within $B$, those counts are $b$ and $e$. A side is \emph{saturated} when all its events are central or boundary: $c+f=a$ or $b+e=41-a$.
+
+The nine positive-height background records and their heights are
+\[
+(2,3,7,12,14,15,16,17,18),\qquad
+h=(4,4,7,4,2,9,2,7,2).
+\]
+Their heights total 41. Reference [1] supplies the reduction to these canonical capacities and covers all admitted background endpoints. For matching paths, each record can supply one of four groups: $A$ central, $A$ boundary, $B$ central, or $B$ boundary. Its unused capacity carries neutral events.
+
+\subhead{Capacity polynomial}
+For a list of heights $h$, define
+\[
+\PP_h(X_C,X_F,X_B,X_E)
+=\prod_j\bigl(X_C^{h_j}+X_F^{h_j}+X_B^{h_j}+X_E^{h_j}\bigr).
+\]
+Its coefficient at $(C,F,B,E)$ counts assignments of the \emph{labeled records} to four capacity groups. Let $N=\sum_jh_j$ and put
+\[
+Z_h(a,b,c,e,f)=
+\sum_{C=c}^{a-f}\ \sum_{B=b}^{N-a-e}
+[X_C^C X_F^{a-C}X_B^B X_E^{N-a-B}]\PP_h.
+\]
+An empty range or an invalid nonnegative-capacity constraint gives zero. Repeated heights remain distinct factors.
+
+\panel{\key{Lemma 1. Exact matching-capacity test}\par
+A profile has a matching-path realization if and only if $Z_h(t)>0$. After deleting record 3, the same formula with
+\[
+\widehat h=(4,7,4,2,9,2,7,2),\qquad\sum\widehat h=37
+\]
+tests any specified residual five-count contribution.}
+
+\subhead{Proof}
+A contributing monomial assigns whole records to four groups with $C+F=a$, $C\ge c$, $F\ge f$, $B\ge b$, $E\ge e$. These are the two subset-sum capacity conditions of [1], with the capacities summed instead of selecting one witness. The requested counts can be distributed along each record's path zero. Conversely any matching realization yields such a grouping after canonical domination. The same argument applies when record 3 has been removed.\finish
+
+\sect{Closed classification of background changes}
+Define the two saturated-boundary sets
+\[
+\SatA=\{t\in\TT:c+f=a,\ f\in\{1,3,5\}\},\qquad
+\SatB=\{t\in\TT:b+e=41-a,\ e\in\{1,3,5\}\}.
+\]
+Set
+\[
+t_*=(21,14,14,5,7),\qquad
+\II=\{(a,40-a,a-1,1,1):15\le a\le25\}.
+\]
+Write $M(t)$ for the minimum number of changed background records; set $M(t)=-1$ for an impossible profile.
+
+\panel{\key{Theorem 1. Complete minimum-change predicate}\par
+For every $t\in\TT$,
+\[
+M(t)=\begin{cases}
+-1,&t\in\II,\\
+1,&t\in(\SatA\cup\SatB\cup\{t_*\})\setminus\II,\\
+0,&t\notin\SatA\cup\SatB\cup\{t_*\}.
+\end{cases}
+\]
+The three class sizes are 11, 1,962 and 10,683, respectively. Every $M(t)=1$ profile can use record 3 as the sole changed background record.}
+
+\subhead{Proof}
+Lemma 1 gives an exact zero test for matching paths. Expanding $\PP_h$ and evaluating its rectangle sums on every $t\in\TT$ gives
+\[
+Z_h(t)=0\quad\Longleftrightarrow\quad
+ t\in\SatA\cup\SatB\cup\{t_*\}.
+\]
+This finite identity is checked by two distinct coefficient constructions in Section 6. There are 1,973 zeros. The eleven members of $\II$ are the impossible profiles of [1]. For each of the remaining 1,962 zeros, the positive fixed-direction test in Section 3 supplies an actual record-3 witness. A zero excludes matching paths, while the witness uses exactly one changed record.\finish
+
+\subhead{Why the boundary counts are special}
+The full record heights have no subset sum $1$, $3$ or $5$. On a saturated side a matching boundary group must have exactly its requested capacity. Thus every member of $\SatA\cup\SatB$ fails the matching test. The exceptional profile $t_*$ fails for a different capacity conflict, explained in Section 4. The converse for all other profiles is the finite completeness step above.
+
+\begin{center}\small
+\begin{tabular}{@{}rrr@{}}\toprule
+Boundary count $s$&$c+f=a$, $f=s$&$b+e=41-a$, $e=s$\\\midrule
+1&567&489\\
+3&345&290\\
+5&190&154\\\midrule
+Total&1102&933\\\bottomrule
+\end{tabular}
+\end{center}
+The intersection has 63 profiles. Hence $|\SatA\cup\SatB|=1102+933-63=1972$; the extra profile gives 1,973 matching failures, and removing $|\II|=11$ leaves 1,962.
+
+\sect{Two tests and four direction exceptions}
+Let $\NN=\{t\in\TT:M(t)=1\}$. The record-3 interval is $273\to247$. Its events are an isolated $z$ and a fork $u<v$, $u<w$. Paths 0 and 3 have event words $zuvw$ and $uvwz$. Use the direction classes of [1]:
+\[
+F=\{(0,3),(0,4),(1,3),(1,4)\},\qquad R=\{(j,i):(i,j)\in F\}.
+\]
+For $t\in\NN$, $P(t)$ is the set of admissible ordered record-3 path pairs when record 3 alone changes. Put
+\[
+E_F=\{(21,15,15,5,6),(23,15,15,3,8)\},
+\]
+\[
+E_R=\{(18,15,15,8,3),(20,15,15,6,5)\}.
+\]
+
+\panel{\key{Theorem 2. Complete direction predicate}\par
+For every $t=(a,b,c,e,f)\in\NN$ and every retained local pair,
+\[
+P(t)=\begin{cases}
+F,&(c=a-1\ \text{and}\ f=1)\ \text{or}\ t\in E_F,\\
+R,&(b=40-a\ \text{and}\ e=1)\ \text{or}\ t\in E_R,\\
+F\cup R,&\text{otherwise}.
+\end{cases}
+\]
+The first two cases contain $556+2=558$ and $478+2=480$ profiles. The remaining 924 allow both directions of $\{0,3\}$.}
+
+\subhead{Proof and exact direction test}
+Let $U_+$ and $U_-$ be the 27 nonmatching record-3 contributions for $0\to3$ and $3\to0$ in Section 6. For $t\in\NN$, Lemma 1 and the path-preserving compression of [1] give
+\[
+H_\pm(t)=\sum_{q\in U_\pm}Z_{\widehat h}(t-q),\qquad
+0\to3\text{ feasible}\ \Longleftrightarrow\ H_+(t)>0,
+\]
+with the analogous statement for $3\to0$. A zero-cost record-3 contribution cannot help here, since it would give a matching realization.
+
+The complete finite comparison on $\NN$ gives: $H_-=0$ exactly in the first displayed case, and $H_+=0$ exactly in the second. There are no simultaneous zeros. The pair-class theorem of [1] then gives the full sets $F$, $R$ or their union. All twenty retained pairs are covered by its prescribed-order compression. Section 6 gives reproducible positive and negative tests.\finish
+
+\subhead{The singleton mechanism}
+If $c+f=a$ and $f=1$, a matching record cannot supply just one boundary event on the saturated $A$ side: every positive record has height at least two. Record 3 must supply it through its isolated event $z$. The fork lies either in $B$ or centrally in $A$. Its cuts put $z$ first in the first path and last in the second, forcing $0\to3$. Exchanging the two sides gives the $e=1$ mechanism forcing $3\to0$. Within $\NN$ these two mechanisms are disjoint; their overlap in $\TT$ is $\II$.
+
+\sect{Why the five exceptional profiles occur}
+\subhead{The single matching exception}
+At $t_*=(21,14,14,5,7)$, side $A$ is saturated. Its boundary capacity seven must use one height-seven record. Its central capacity fourteen must then use even records: only one height-seven record remains, and a nine would need an unavailable odd complement five. The unused $B$ capacities are therefore $9$, $7$ and even records of total four.
+
+To realize $b=14$, $e=5$ at total $B$ height twenty, its central capacity must be fourteen or fifteen. Neither is a subset sum of $9$, $7$ and even capacity totaling four: using only one odd record gives an odd sum at most thirteen, and using both gives at least sixteen. Thus matching paths are impossible.
+
+Both directions become possible after splitting record 3 into its one-event and three-event components. The following two capacity witnesses suffice. The four columns are capacities supplied by the remaining eight records.
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+Direction&Record-3 contribution&$C$&$F$&$B$&$E$\\\midrule
+$0\to3$&$(4,0,3,0,1)$&$9+2$&$4+2$&$7+7$&$4+2$\\
+$3\to0$&$(4,0,1,0,3)$&$9+4$&$4$&$7+7$&$2+2+2$\\\bottomrule
+\end{tabular}
+\end{center}
+Each row uses exactly the multiset $\widehat h$ and has one unit of unused $B$-boundary capacity. These are allocation witnesses, not counts of full histories.
+
+\subhead{The four directional exceptions}
+Every profile in $E_F\cup E_R$ saturates both sides and has $b=c=15$. In $E_F$ the $B$-boundary count is three or five; in $E_R$ the corresponding $A$-boundary count is three or five. The other boundary count is eight or six.
+
+Consider $E_F$. All events are colored because both sides are saturated. Each matching record and each connected component of record 3 belongs to one group. A boundary of size three or five must contain either the singleton $z$ or the three-event fork: all other available weights are $2,4,7,9$.
+
+Suppose it contains $z$. The boundary then consumes two or four units of even capacity. The remaining even capacity is at most twelve, since the five even remaining records have total fourteen. The odd components left for the two central groups have sizes $3,7,7,9$. Each group of size fifteen can contain only one of them: the smallest sum of three is seventeen. Even using the largest two, nine and seven, the central groups require at least $(15-9)+(15-7)=14$ units of even capacity. This is impossible.
+
+The boundary must therefore contain the fork, and $z$ lies elsewhere. The cut order forces $z$ before the fork in the first path and after it in the second, giving $F$. For $E_R$, exchanging the sides gives $R$. Positive witnesses are stored for all four profiles. Theorem 2's exhaustive comparison proves that there are no further directional exceptions.
+
+\sect{Counting the classes without a profile table}
+For $m\ge0$, define
+\[
+G(m)=2(m+1)+\frac{m(m+1)}2+\left\lfloor\frac{m^2}4\right\rfloor,
+\qquad H(m)=G(m)-(m+1).
+\]
+For a saturated $A$ boundary of size $s$, write $c=a-s$. The domain inequalities reduce to
+\[
+14+s\le a\le26,\quad 0\le e\le26-a,\quad
+\left\lceil\frac{a+e+2}{2}\right\rceil\le b\le41-a-e.
+\]
+Setting $m=26-a$ and $k=m-e$ gives $2+k+\lfloor k/2\rfloor$ choices for $b$. Summing over $k=0,\ldots,m$ gives $G(m)$. The saturated $B$ calculation gives $H(a-14)$ for $14\le a\le26-s$.
+
+For $s=1,3,5$, summing these expressions gives respectively $(567,345,190)$ and $(489,290,154)$. For fixed boundary sizes $e,f\in\{1,3,5\}$ in the intersection, $14+f\le a\le26-e$, giving $13-e-f$ choices. Their sum is 63.
+
+\panel{\key{Corollary 3. Forced-direction counts at each value of $a$}\par
+The number of $F$-only profiles is
+\[
+F_a=\mathbf1_{15\le a\le26}
+\bigl(G(26-a)-\mathbf1_{a\le25}\bigr)+\mathbf1_{a\in\{21,23\}},
+\]
+and the number of $R$-only profiles is
+\[
+R_a=\mathbf1_{14\le a\le25}
+\bigl(H(a-14)-\mathbf1_{a\ge15}\bigr)+\mathbf1_{a\in\{18,20\}}.
+\]
+An expression inside a supported term is evaluated only on that support.}
+
+The subtractions remove the eleven impossible profiles from each singleton family; the final indicators add the four exceptions. Thus
+\[
+\sum_aF_a=567-11+2=558,\quad
+\sum_aR_a=489-11+2=480,
+\]
+\[
+558-480=\sum_{m=0}^{11}(G(m)-H(m))
+=\sum_{m=0}^{11}(m+1)=78.
+\]
+\begin{center}\small
+\begin{tabular}{@{}r|rrrrrrrrrrrrr@{}}\toprule
+$a$&14&15&16&17&18&19&20&21&22&23&24&25&26\\\midrule
+$F_a$&0&119&101&84&69&55&43&33&23&16&9&4&2\\
+$R_a$&1&2&6&11&19&26&37&47&60&74&90&107&0\\\bottomrule
+\end{tabular}
+\end{center}
+The number admitting both directions is $1962-558-480=924$. All counts distinguish profiles in the fixed inherited orientation.
+
+\sect{Finite proof, symbolic kernels and certificates}
+Let $S_m=\{(k,0):0\le k\le m\}\cup\{(0,k):0\le k\le m\}$. The nonmatching local contributions are exactly
+\[
+\begin{split}
+U_+={}&\{(1,b,c,e,f):(c,f)\in S_1,\ (b,e)\in S_3\}\\
+&\cup\{(4,0,k,0,1),(0,1,0,k,0):1\le k\le3\},\\
+U_-={}&\{(3,b,c,e,f):(c,f)\in S_3,\ (b,e)\in S_1\}\\
+&\cup\{(4,0,1,0,k),(0,k,0,1,0):1\le k\le3\}.
+\end{split}
+\]
+Each list has $3\cdot7+3+3=27$ members. The first part places the isolated event and the fork in opposite rectangles. In one rectangle, the requested fork order is the same in both paths, so it cannot mix the incomparable central and boundary colors. A mixed same-rectangle contribution therefore puts $z$ in one color and part of the fork in the other, giving the two remaining families. The remaining eighteen contributions have zero local change cost and cannot realize a member of $\NN$.
+
+\subhead{Two exact coefficient constructions}
+Python multiplies the four-term factors, retaining integer coefficients. C++ enumerates every one of the $4^9=262{,}144$ and $4^8=65{,}536$ labeled assignments directly. The two sparse supports have 5,044 and 2,984 entries. Every coefficient agrees. A two-dimensional prefix sum for each value of $a$ evaluates $Z_h$ exactly. All 12,656 matching tests and both directional sums agree between implementations.
+
+The C++ program also enumerates $18^4=104{,}976$ four-event cut assignments and extracts the two local kernels independently of the symbolic formulas. Both equal the 27-entry lists above. The inherited full ordered-pair test is rerun on the one-change class: all 125,568 decisions agree with Theorem 2. These programs share the finite model and dependencies; their agreement is not external scientific replication.
+
+\subhead{Constructive certificate}
+The two fixed directions are feasible for $1482+1404=2886$ profile/direction pairs. A binary record stores the five counts, the ordered pair code, a local-option index and three capacity masks. With a 16-byte header and 14 bytes per record, its size is
+\[
+16+2886\cdot14=40{,}420\text{ bytes}.
+\]
+The reader checks full consumption, sorted unique keys and equality to every positive fixed-direction decision. For each record, the constructor uses its prescribed event order at tied cuts. It is checked on all twenty retained pairs, producing $2886\cdot20=57{,}720$ histories with record 3 alone changed and path zero elsewhere. Another 10,683 matching histories are checked on the representative retained pair. The total is 68,403, with 37 stored examples additionally rebuilt.
+
+\subhead{What the integer counts mean}
+Values of $Z_h$ count labeled capacity assignments. Values of $H_\pm$ count a local contribution together with a residual allocation. They do not count cut assignments, distinct complete histories or shortest rewrite sequences. The proof uses only whether these exact nonnegative integers vanish.
+
+\sect{Reproduction, scope and direct dependency}
+\subhead{Evaluate or construct}
+The closed predicate performs integer comparisons and checks the five explicitly listed exceptional profiles. It reads no inherited classification or witness table.
+\begin{verbatim}
+python3 -B code/criterion.py 21 14 14 5 7
+python3 -B code/construct.py 21 14 14 5 7 --direction reverse
+python3 -B code/construct.py 21 15 15 5 6 --direction reverse
+python3 -B code/run.py --rebuild
+\end{verbatim}
+The second command constructs a reverse witness for the membership exception. The third rejects an unavailable direction. Matching, impossible and out-of-domain requests have distinct statuses. The constructor can accept any of the twenty retained local pairs. A constructed history can be written with \codes{--out history.json}.
+
+\subhead{Reproducibility and provenance}
+The full verification checks the inherited file hashes, both coefficient supports, both symbolic kernels, all formal profiles, all fixed-direction certificates, all 68,403 actual-history inputs and the stored examples. The separate implementation is compiled with C++17. Regeneration compares all tables, the entire binary certificate and examples exactly. The verification entry point does not change package members.
+
+Use Python 3.11 or later and g++ in Linux or WSL. Python numerical dependencies are standard-library only. Keep assertions enabled. Numerical processes and their children inherit an address-space ceiling of 27,500,000,000 bytes. Saved-package recomputation, resource measurements, PDF inspection and delivery-byte checks are documented in \codes{VALIDATION.md}.
+
+The source is the final v3.33 package. Its 44 manifest entries and standalone/archive PDF identity were checked. Eighteen inherited files retain exact bytes, including the finite graph data and source classification controls. The new predicate does not use those classification controls to decide its answer. No fresh older-version global distance solver is run.
+
+\subhead{Scope of the result}
+The formulas are asserted on $\TT$. The direction classification applies to $\NN$ with record 3 as the sole changed background record, in the inherited orientation. It covers all admitted background endpoints through the source reduction. It does not classify directions for other changed locations or for matching profiles that also happen to admit changed realizations.
+
+The fixed pair $\{0,3\}$ still has isolated local distance three by [1]. This paper does not optimize the distance between the full interleaved histories, preserve a supplied history or full cut assignment, or classify changes at two or more records.
+
+\subhead{Review status}
+This final release incorporates the supplied report of comparison record 48, with no new findings. Mathematical content is unchanged. The comparison remains drafting-side checking, not external scientific replication. The archive separates reported checks from release computations.
+
+\subhead{Reference}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.33 --- One Fixed Background Path Pair Suffices, but No Fixed Direction Does. SD Lab LLC. \bref{10.5281/zenodo.25149730}\par}
+\end{document}
