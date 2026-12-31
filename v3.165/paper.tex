@@ -1,0 +1,857 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=29mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{colortbl}
+\usepackage[protrusion=false]{microtype}
+\usepackage{booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.165 — Recovery from Six Quadratic Factors for Five Binary Nonics and Degree Bounds in Rank Four},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25687252},pdfkeywords={Binary forms, Vandermonde products, Polynomial interpolation, Projective rigidity, Rational curves, Quadratic forms, Extremal problems}}
+% Preserve large parentheses when the PDF is copied as text.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.165}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 28 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt}\setlength\emergencystretch{1.5em}\linespread{1.34}\raggedbottom\renewcommand{\arraystretch}{1.14}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{\mbox{DOI #1}}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Res}{\operatorname{res}}
+\hyphenation{dif-fer-en-tial real non-ic non-ics}
+\setcounter{MaxMatrixCols}{13}\begin{document}
+\righthyphenmin=3\relax\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax
+% Keep the cases delimiters when copying text.
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+
+
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\disc}{\operatorname{disc}}
+\frenchspacing
+{\sffamily\bfseries\large\color{sea}Generative Structural Theory v3.165\par}
+\medskip
+{\sffamily\bfseries\LARGE\color{ink}\raggedright Recovery from Six Quadratic Factors\\for Five Binary Nonics and\\Degree Bounds in Rank Four\par}
+\medskip
+Koji Okino $\cdot$ SD Lab LLC\quad 28 December 2026\\
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\quad \bref{10.5281/zenodo.25687252}
+\subhead{Abstract}
+
+Consider five distinct binary forms including zero and having gcd one. For nonics we study the case in which the gcd of the ten triple Vandermonde products has degree 18. Among 964 candidate profiles, 196 have at least seven split factors of degree at least two. We prescribe a quadratic divisor at each of six such splits.
+
+With the profile, labels and source coordinates fixed, there are at most two completions for each of the 2016 choices. For 1782 choices we prove uniqueness whenever a completion exists. This includes all 14 candidates at total real multiplicity two. For two of these profiles we also give finite tests on a conic after fixing three split factors in normalized coordinates.
+
+For real forms of degree n whose differences span four dimensions, three times the gcd degree d is at most 7n. We exclude a gap of one. Equality requires n to be a multiple of six with n at least 30.
+
+\panel{\key{Scope.} The bounds count completions of prescribed data. Existence at real multiplicities two, four and six remains open.}
+
+\subhead{Reading guide}
+
+Sections 1 and 2 give the reconstruction theorem and its proof. Sections 3 and 4 treat two profiles with ten pair splits. Section 5 concerns forms of arbitrary degree. Section 6 describes the finite checks and open questions.
+
+\sect{Six records and the completion problem}
+
+Let $K$ have characteristic zero. Five distinct binary forms of degree $n$ include zero and have gcd one. Subtracting the fifth entry identifies the tuple modulo translation with a primitive vector form $F$ in $V=K^5/K(1,1,1,1,1)$. We identify tuples up to a common scale. Fix the source coordinates. Set
+
+\[
+\mathcal D=\gcd_{i<j<k}\big[(F_i-F_j)(F_j-F_k)(F_k-F_i)\big],\qquad d=\deg\mathcal D.\tag{1}
+\]
+
+At each root of $\mathcal D$ the entries take exactly two values. Three different values would give a nonzero triple product, while one would give a base point. Index a split by its smaller block $s$ and let $v_s$ be the class of its indicator. For the quotient $\pi_s:V\to V/Kv_s$ write $P_s$ for the gcd of the entries of $\pi_sF$. Its order is the least order of a difference within a block. Complete a minimizing pair with a label in the other block to obtain the same order in (1). Thus
+
+\[
+\mathcal D=\prod_s P_s,\qquad w_s=\deg P_s,\qquad \sum_s w_s=d\tag{2}
+\]
+
+up to scale. Factors at distinct splits are coprime, since $F$ has no geometric base point. The profile lists the weights in the order
+
+\[
+1,2,3,4,5,\quad 12,13,14,15,23,24,25,34,35,45.\tag{3}
+\]
+
+For $n=9,d=18$ we use the initial list of 964 candidate profiles in [1]. Call a split heavy if $w_s\ge2$ and light if $w_s=1$. A record specifies a heavy split and a quadratic divisor $D_s$ of $P_s$, up to scale. Double roots are allowed. We count geometric completions, so we may extend scalars to an algebraic closure.
+
+\cont{A uniform finite bound}
+
+\panel{\key{Theorem 1.} Fix the labelled profile and any six records from distinct heavy splits. Among profiles with at least seven heavy splits there are at most two completions. For 1782 of the 2016 choices there is at most one, including every choice with eight or nine heavy splits.}
+
+A choice consists of a profile in the table and a subset of six heavy splits, before quotienting by the stabilizer. The entries below are upper bounds. We have no example requiring two completions.
+
+\[
+\begin{array}{c|rr|rr}
+\text{heavy}&\text{profiles}&\text{choices}&\le 1&\le 2\text{ only}\\ \hline
+7&168&1176&942&234\\
+8&27&756&756&0\\
+9&1&84&84&0\\ \hline
+&196&2016&1782&234
+\end{array}\tag{4}
+\]
+
+The input from [1, Theorem 4] is precise. Given seven such records, the kernel of the linear congruences has dimension one whenever the profile is realized. We use this whenever two completions would have a common seventh record. Six records impose only 36 conditions on 40 coefficients.
+
+The key is to use the degree of a missing split. In one case a space of cubics determines the missing divisor. In the other case a moving plane determines additional source points.
+
+\subhead{Consequence at two}
+
+All 14 candidates at total real multiplicity two in [1] have eight heavy splits. Their nonreal conjugate pairs give 28 choices of six records per profile. Thus all $392$ choices determine the tuple if the profile and labels are given. We return to unknown labels in Section 2.
+
+\cont{The four-dimensional linear space}
+
+Let $I$ be the six observed splits, $S_k=K[x,y]_k$ and
+
+\[
+D=\prod_{s\in I}D_s,\qquad
+\mathcal L_k=\{G\in V\otimes S_k:D_s\mid\pi_sG\ (s\in I)\}.\tag{5}
+\]
+
+We can reject data unless the six divisors are pairwise coprime. No five heavy directions are coplanar in these profiles, as checked below. Thus the six span $V$.
+
+\panel{\key{Theorem 2.} For pairwise coprime $D_s$ the 36 conditions on nonics are independent. Moreover $\dim\mathcal L_8$ equals the dimension of the following space of quadratic covectors}
+
+\[
+\mathcal B=\{\ell\in V^*\otimes S_2:D_s\mid\ell(v_s)\ (s\in I)\}.\tag{6}
+\]
+
+Take infinity off $D$ and make $D$ monic. In $K[t]/D$ the following pairing is perfect. For a nonzero representative of degree $j$ pair it with $t^{11-j}$.
+
+\[
+\langle a,b\rangle=[t^{11}](ab\bmod D).\tag{7}
+\]
+
+Polynomials of degree at most $k$ for $k=8,9$ have annihilator of degree at most $10-k$, by degree and dimension. The allowed residues form a submodule. In each Chinese remainder component it consists of multiples of $v_s$. Its annihilator consists of covectors killing $v_s$ modulo $D_s$, since the pairing is perfect on each component and multiplication is self-adjoint.
+
+Thus the cokernel dual for $k=9$ consists of linear covectors killing all six vectors, so is zero. For $k=8$ it is (6) and the matrix is square of size 36. This proves the theorem even with double roots. \finish
+
+For any completion $F$, $\ell F$ is divisible by $D$ and has degree eleven. Locally $F$ is a unit multiple of the split vector to the full split order. Hence
+
+\[
+\ell F=0,\qquad P_s\mid\ell(v_s)\quad\text{for all }s.\tag{8}
+\]
+
+\sect{Recovering the missing factors}
+
+Take a basis of $\mathcal L_9$ as the columns of a square matrix $M$. At a point off $D$ its evaluation kernel consists of the forms in $\mathcal L_8$ multiplied by a linear form vanishing there. Hence $M$ is invertible over the function field exactly when $\mathcal B=0$.
+
+\subhead{The invertible case}
+
+In a basis starting at $v_s$ the last three rows are divisible by $D_s$. Thus the determinant is divisible by $D^3$ and all three-row minors by $D^2$. By degree
+
+\[
+\det M=\gamma D^3,\qquad A=\operatorname{adj}(M)/D^2,\qquad
+AM=MA=\gamma D\,I_4,\qquad \gamma\ne0.\tag{9}
+\]
+
+The entries of $A$ are cubics. For a missing heavy split $u$, put $v=v_u$, $p=Av$ and let $E_u$ be the span of the four coefficient vectors of $p$. If $F=Mc$ is a completion, then
+
+\[
+c\in E_u,\qquad p\bmod P_u\text{ is a unit multiple of }c.\tag{10}
+\]
+
+Indeed apply $A$ to the congruence for $F$ at $u$ and use coprimality. A single geometric root gives the first assertion. If $w_u=2$, the components of $p$ span at most three dimensions by reduction modulo $P_u$. For $w_u=3$ they span at most two.
+
+If $\dim E_u\le2$, choose two independent constant rows killing $E_u$. Their products with $A$ are independent over the function field and kill both $v$ and $F$. On $V/Kv$ their cross product of degree six therefore represents $\pi_uF$. Its primitive degree is $9-w_u$. This rules out $\dim E_u\le2$ for $w_u=2$.
+
+\cont{A quadratic from the cubic coefficients}
+
+Suppose $w_u=2$. The components of $p$ span a hyperplane $W$ in $S_3$. By (10) the two-dimensional space $P_uS_1$ lies in $W$. Write $\lambda$ for a normal to $W$ in the monomial order $x^3,x^2y,xy^2,y^3$. The coefficients of $P_u$ are in the kernel of
+
+\[
+\begin{pmatrix}
+\lambda_0&\lambda_1&\lambda_2\\
+\lambda_1&\lambda_2&\lambda_3
+\end{pmatrix}.\tag{11}
+\]
+
+If the rank is two this determines the quadratic. At rank one the normal is evaluation at a point, as follows by the geometric progression of its entries, including the endpoint cases. Then $W$ consists of the cubics vanishing at that point. The inclusion $P_u S_1\subset W$ forces $P_u$ to vanish there as well. This contradicts (10), since $p$ vanishes there. Thus the kernel is a line. This argument covers square divisors.
+
+Recover the seventh divisor, then solve the seven-record system. Alternatively, evaluate $p$ at one of its recovered split points to obtain the coefficient vector $c$ up to scale. In either method check the full profile, primitivity and the residual congruences.
+
+\subhead{If only a cubic is missing}
+
+If there are two independent solutions in the sense of distinct completions, their constant vectors span $E_u$ since its dimension is at most two. The image $M E_u$ over the function field contains $v$ by (9). Thus the two projections from $v$ are proportional. Both have the same primitive sextic representative up to scale. We bound such families below.
+
+\cont{When a quadratic covector exists}
+
+Take $0\ne\ell\in\mathcal B$. It is primitive. A common linear factor could affect at most one of the six records. After cancelling it, the remaining linear covector would kill five spanning vectors. As a constant map $V\to S_2$, $\ell$ has rank at least two. Rank one would again kill at least five observed vectors by coprimality.
+
+If $\ell(v_u)\ne0$ for some missing heavy split, (8) gives the exact quadratic there. Hence the completion is unique if it exists. It remains to consider the case in which all members of $\mathcal B$ kill all missing heavy directions.
+
+Use the following incidence facts, verified by $\mathtt{six165.py}$. With nine heavy splits the three missing vectors are independent. With eight, the line through the two missing points contains no observed point, and a plane through that line contains two observed points.
+
+In the first case the kernel is too small. In the second it would be precisely the vector space of the line, so the two observed points in the plane would have proportional nonzero images. Their coprime quadratic divisors preclude this. Also, in the invertible case at least one missing split has weight two in every choice with eight or nine heavy splits.
+
+This proves the last two rows of (4) before the total. In fact, knowing just the eight heavy labels suffices in the eight-split case. For two proposed completions the dimensions of $E_u$ distinguish weight two from three in the invertible case, and a nonzero $\ell(v_u)$ fixes a seventh divisor otherwise.
+
+\cont{Seven heavy splits}
+
+Let $u$ be the only missing heavy split. The next table uses two necessary conditions for a nonzero $\ell$ killing $v_u$. Call a label killed when its split vector maps to zero.
+
+If a second supported point were killed, the kernel would be their line. On each plane through the line the points off the line have proportional nonzero images. Their total weight is at most two by (8). For every possible second point the enumeration finds a plane violating this bound. Consequently only $u$ can be killed among supported splits.
+
+Every other weight is then at most two. Also, on any line through $u$ the total weight away from $u$ is at most two. The column headed possible means only that these necessary tests pass.
+
+\[
+\begin{array}{cc|rr|r}
+w_u&\text{lights}&\text{excluded}&\text{possible}&\text{total}\\ \hline
+2&2&45&0&45\\
+2&3&528&0&528\\
+2&4&351&146&497\\
+3&2&18&0&18\\
+3&3&0&88&88
+\end{array}\tag{12}
+\]
+
+The exclusions in (12) apply only to this kernel case. The script generates the fifteen columns by subtracting the fifth indicator entry from the first four. It tests all triples for dependence and forms planes from independent triples by a fourth-column determinant. There are 25 collinear triples, no four collinear points and 45 distinct planes. Lines meeting the configuration in just two points are included in the kernel test.
+
+\cont{Two light marks determine a completion}
+
+Suppose $w_u=2$ and all quadratic covectors kill $v_u$, with $\mathcal B\ne0$. Assume a completion exists. Two independent members of $\mathcal B$ would be independent over the function field by primitivity and equal degrees. On $V/Kv_u$ their cross product would represent the projection in degree four, below its primitive degree seven. Thus
+
+\[
+\dim\mathcal B=\dim\mathcal L_8=1,\qquad
+\operatorname{rank} M(t)=3\quad(D(t)\ne0).\tag{13}
+\]
+
+Take a generator $H$ of $\mathcal L_8$. In the parameter space $\mathbf P(\mathcal L_9)$ the forms divisible by $H$ in the sense of scalar multiples by linear forms give a fixed line
+
+\[
+K_0=\mathbf P(S_1 H).\tag{14}
+\]
+
+For a light split $s$, its source point is one of at most two zeros of $\ell(v_s)$, with $0\ne\ell\in\mathcal B$. At any such point $t$ off $D$, the condition $F(t)\in K v_s$ gives at most a projective line by (13). If it contains a primitive solution it is a line through $[l_t H]$ where $l_t$ vanishes at $t$. It differs from $K_0$, all of whose elements are imprimitive.
+
+Two different light marks on a completion give distinct points on $K_0$. Hence the two lines meet in just the completion. Encode each solution by its choices at the four light splits in (12). Distinct solutions agree in at most one position. Three binary words of length four have total pairwise distance at most eight, whereas three such solutions would require at least nine. Thus there are at most two.
+
+\cont{The missing cubic and a plane through its point}
+
+Now let $w_u=3$. In the case $\mathcal B\ne0$ every $\ell$ kills $v_u$ by (8). For two completions write $f=\pi_uF$ and $g=\pi_uG$. If their exterior product is nonzero, identify it by a volume form with a covector in dimension three. It is proportional over the function field to a fixed nonzero $\ell$ in (6). By primitivity and the six congruences
+
+\[
+f\wedge g=D\,J\,\ell,\qquad \deg J=4.\tag{15}
+\]
+
+Both missing cubics divide $J$ since each is coprime to $D$ and $\ell$ is primitive. They share a quadratic divisor, so the seventh record gives uniqueness. Hence distinct completions always share the projected sextic, also in the invertible case.
+
+Fix one solution as reference. Choose a plane $P$ through $u$ and a light split $s$ such that no observed cubic in $P$ lies on the line $us$. In the projected plane its equation cuts a nonzero sextic, since the six observed vectors span $V$. The following minima are checked for all cubic omissions.
+
+\[
+\min_{P,s}\left(6-\sum_{t\in I,\ v_t\in P}w_t\right)=
+\begin{cases}1&18\text{ choices},\\2&88\text{ choices}.\end{cases}\tag{16}
+\]
+
+Set aside the full divisors of the observed splits in $P$ from the reference solution. Each observed quadratic is fixed. At a root of an observed cubic the projected direction differs from that of $s$ by construction. Thus no completion can use the set-aside roots for $s$.
+
+\cont{Counting the remaining possibilities}
+
+Write the common primitive projection as $q$ and lift it linearly to $V$. For independent $F,G$ the wedge is a scalar polynomial times $v_u\wedge q$. This vector of sextics is primitive. The scalar has degree twelve and is divisible by $D$. Thus
+
+\[
+F\wedge G=\alpha D(v_u\wedge q),\qquad \alpha\in K^\times.\tag{17}
+\]
+
+Consequently distinct solutions cannot share a light mark. The bound in (16) counts all possible solutions. This proves the last two rows of (12), hence Theorem 1. \finish
+
+\subhead{Computing candidates without a reference solution}
+
+In the invertible cubic case $c$ belongs to $\mathbf P(E_u)$. If this is a line, take a generic member and cancel the gcd of its projection to obtain the common primitive map. Intersect with the plane in (16) and test every remaining point by evaluation. Even testing all six roots suffices.
+
+When $\mathcal B\ne0$ and all its members kill the omitted split, the proof of (13) and the two-line construction apply equally to a cubic omission because $4<6$. Try two light splits and their at most four assignments. Check the resulting tuples directly. These procedures include the case of no solution.
+
+The finite example in Section 6 uses the quadratic case of (11). The count in (4) relies on incidences, independent of those examples.
+
+\cont{Unknown labels at total real multiplicity two}
+
+\panel{\key{Theorem 3.} Among the 14 real candidates, six matched conjugate pairs and pair directions have at most two completions per fixed labelling of the observed directions. Without that labelling there are at most sixteen up to permutation. Neither the profile nor the missing pair labels are needed for these bounds.}
+
+Work first in a fixed system. Four pair directions are unobserved and each completion uses two as heavy. Call a missing pair ordinary if $\dim E_u=3$ in the invertible case, or if $\ell(v_u)\ne0$ for a fixed nonzero real $\ell$ otherwise. Each completion uses at least one ordinary pair by the proof above. Sharing such a heavy pair forces the same quadratic and the same tuple.
+
+Three distinct completions would therefore need exactly three ordinary pairs and a fourth pair $u$ heavy in all three. Indeed, if all four were ordinary, three disjoint two-element choices would be needed. Each of the other nine pairs is heavy somewhere. In the list each profile has one of the following properties
+
+\[
+\begin{array}{c|l}
+1&\text{a light pair}\\
+2&\text{one cubic pair and a singleton outside it}\\
+3&\text{two singletons whose pair is absent}
+\end{array}\tag{18}
+\]
+
+In the singular case the kernel of $\ell$ cannot contain two heavy points in any one completion by the eight-point incidence test. Thus $\ell$ maps each of the nine pairs to a definite quadratic. A light pair is impossible. A singleton $i$ outside $u$ also maps to a definite quadratic, since $v_i+v_u+v_j=0$ for the complementary pair $j$. Every cubic is killed. These facts exclude all three rows of (18).
+
+\cont{A common sextic cannot carry all nine pairs}
+
+In the invertible case $u$ must be cubic in all three completions. Each has exactly one light singleton. The fixed space $E_u$ gives a common primitive plane sextic parametrization as above. The nine other pairs project to distinct points, since no three pair directions are collinear. Each has a nonreal conjugate pair of preimages.
+
+Choose a singleton $i$ from one completion. Choose two labels $a,b$ outside $u$ and different from $i$. The plane equating the entries at $a,b$ contains $u$, singleton $i$ and three other pairs. Indeed it contains the pair $ab$ and the three pairs disjoint from $ab$. Its projected line already uses six degrees at nonreal preimages. The real singleton adds a seventh. The pullback is nonzero by spanning. This is impossible.
+
+Finally [1, (49)] gives respectively $2,1,6,8,4,6$ systems for the six types of observed sixes, modulo label permutations. The bound is therefore
+
+\[
+2\max\{2,1,6,8,4,6\}=16.\tag{19}
+\]
+
+This proves Theorem 3. \finish
+
+The data include the correspondence between each quadratic and its direction. Six unlabelled quadratics by themselves do not give that correspondence. Theorem 3 is an upper bound, with no assertion of sharpness.
+
+\sect{A finite test on a conic}
+
+We now restrict to the two profiles in [1, (6)] at $\rho=2$, where $\rho$ denotes total real projective multiplicity. For these profiles each of the eight quadratic pair factors is definite. The two remaining pairs are linear. Use the indicated old labels in new positions and translate to make $F_5=0$. Write $H=F_4$.
+
+\[
+\begin{array}{c|c|c|c}
+ &\text{profile}&\text{order}&\text{linear pairs after relabelling}\\ \hline
+\text{disjoint}&\mathtt{000001222222122}&12534&45,12\\
+\text{adjacent}&\mathtt{000002221221222}&23451&45,14
+\end{array}\tag{20}
+\]
+
+For cyclic $i,j,k$ in $1,2,3$ use the notation
+
+\[
+\begin{gathered}
+X_i=P_{jk},\quad W_i=P_{i4}P_{i5},\quad X=\prod X_i,\quad T=\prod W_i,\\
+C_i=F_j+F_k-H=W_jW_k N_i,\qquad N=N_1N_2N_3 .
+\end{gathered}\tag{21}
+\]
+
+The factorization follows by substituting both two-block values to full order. At any zero of $X$ or of $P_{45}$ every $C_i$ is nonzero by the split values. Thus each $N_i$ avoids these divisors. Degree triples are
+
+\[
+\begin{array}{c|ccc|cc}
+&X_i&W_i&N_i&\deg X&\deg T\\ \hline
+\text{disjoint}&2,2,1&4,4,4&1,1,1&5&12\\
+\text{adjacent}&2,2,2&3,4,4&1,2,2&6&11
+\end{array}\tag{22}
+\]
+
+\panel{\key{Theorem 4.} In the normalized coordinates below, fix the three $X_i$. The adjacent case has at most seven labelled tuples. The disjoint case has at most ten modulo exchange of labels 4 and 5, hence at most twenty labelled tuples. Both cases admit exact finite tests.}
+
+\cont{Normalizing the source}
+
+Let $\mathcal K$ denote the quartic of [1, (3)], also given in Section 5. By [1, (21)--(29)] independent linear coordinates $r,z$ can be chosen with $r$ proportional to $P_{45}$ and
+
+\[
+\begin{gathered}
+-4\mathcal K(F)=(XTr)^2,\qquad
+5H^2-8\sum C_i^2+3(\sum C_i)^2=4\sqrt3 XTz,\\
+X_i(0,1)=1,\qquad s_i=\sqrt3 F_i(F_i-H)/T,\qquad e=\sum s_i .
+\end{gathered}\tag{23}
+\]
+
+The coordinates are part of the specification. Fixing just three divisors on an arbitrary source without this normalization would be a different question. Put
+
+\[
+G_i=2s_i+e+3Xz=2\sqrt3\, C_jC_k/T=2\sqrt3\, W_iN_jN_k.\tag{24}
+\]
+
+The middle equality follows from [1, (23)]. The real descent in [1] gives polynomial columns $a,b$ with the following relations, where a string denotes a triple of degrees
+
+\[
+\begin{gathered}
+-2a\times b=\sqrt3\,\mathbf X,\qquad \mathbf X=(X_1,X_2,X_3)^{\mathsf T},\\
+s_i/X_i^2=\begin{cases}
+a_i^2+(z^2-r^2)b_i^2&\text{disjoint, degrees }112,\ 001,\\
+(z+r)a_i^2+(z-r)b_i^2&\text{adjacent, degrees }111,\ 111.
+\end{cases}
+\end{gathered}\tag{25}
+\]
+
+The initial rows $p_i=(a_i,b_i)(0,1)$ form a clockwise equilateral triangle on the unit circle. They sum to zero and $\det(p_j,p_k)=-\sqrt3/2$. We use only polynomial identities on the base line.
+
+\cont{One free parameter for fixed split factors}
+
+In the adjacent case the $X_i$ must be independent by [1, Section 3]. A syzygy with linear coefficients vanishing at $(0,1)$ is $r$ times a constant relation and hence zero. Fix an initial triangle. Solve the two linear relations $a\cdot\mathbf X=b\cdot\mathbf X=0$ with those initial values. All possible columns then come from a common rotation of the two columns. Indeed one can rotate any solution back to the fixed triangle.
+
+In the disjoint case $b_1,b_2$ are constants. At the root of $X_3$ the relation
+
+\[
+b_1X_1+b_2X_2=-b_3 X_3\tag{26}
+\]
+
+determines their ratio, since $X_1,X_2$ are definite and the first two initial rows are independent. The second column of the initial triangle has sum zero and squared length $3/2$. This determines it up to sign. Orientation fixes the first column, and (26) gives $b_3$.
+
+Choose one solution $a$ of the cross product in (25) with the fixed initial values. The difference between two choices is a multiple of $b$ since its cross product with $b$ vanishes. A nonzero constant entry of $b$ and the initial values show that all solutions have the form
+
+\[
+a+\tau r b,\qquad \tau\in\mathbb R.\tag{27}
+\]
+
+If a preliminary system has no solution or fails (25), reject it. Simultaneous negation has no effect in either case.
+
+\cont{The node conic}
+
+Reserve $a,b$ for the reference columns just constructed. Write $y_i=X_i(a_i,b_i)$ as row vectors. For a cyclic triple let $Y$ have rows $y_j,y_k$. Then $\sum y_i=0$, $\det Y=-\sqrt3 X/2$, and $s_i=y_i Q y_i^{\mathsf T}$ where
+
+\[
+Q=\begin{cases}
+\begin{pmatrix}1&\tau r\\ \tau r&\tau^2r^2+z^2-r^2\end{pmatrix}&\text{disjoint},\\[5pt]
+O\,\operatorname{diag}(z+r,z-r)\,O^{\mathsf T},\quad O\in SO(2)&\text{adjacent}.
+\end{cases}\tag{28}
+\]
+
+At the divisor $N_i$ work modulo its full multiplicities. By (24), $G_j=G_k=0$ there. With $u=s_j/X$ one obtains
+
+\[
+\begin{gathered}
+s_j=s_k=Xu,\qquad s_i=-X(4u+3z),\\
+YQY^{\mathsf T}=X\begin{pmatrix}u&-3u-3z/2\\-3u-3z/2&u\end{pmatrix}.
+\end{gathered}\tag{29}
+\]
+
+Taking determinants and using $\det Q=z^2-r^2$ gives a smooth conic in the plane with coordinates $[r:z:u]$
+
+\[
+32u^2+36zu+12z^2-3r^2=0.\tag{30}
+\]
+
+Its discriminant in $u$ is $48(8r^2-5z^2)$. In particular every real node satisfies $5z^2\le8r^2$. For adjacent pairs one has the stricter $|z|<|r|$. Otherwise the $s_i$ have the weak sign of $z$ by (25), while $X$ is positive. Then $G_j$ cannot vanish.
+
+\cont{Intersecting the conic}
+
+To use the trace of $Q$ in the adjacent case take $P=|y_j|^2+|y_k|^2$ and $D=y_j\cdot y_k$, using bilinear products even at complex points. For disjoint pairs use just the second entries $f,g$ of these rows and take $P=f^2+g^2$, $D=fg$. Inverting (29) and imposing $\operatorname{tr}Q=2z$ or $Q_{11}=1$ gives
+
+\[
+\begin{aligned}
+A u&=B,\qquad A=P+6D,\\
+B&=\begin{cases}
+3X/4-3zD&\text{disjoint},\\
+3z(X/2-D)&\text{adjacent}.
+\end{cases}
+\end{aligned}\tag{31}
+\]
+
+The equation has degree five or seven respectively. At $(r,z)=(0,1)$ the adjacent coefficients are $A=-1,B=3$. In the disjoint case $B=0$ would imply $D=1/4$ and $A>0$. Thus (31) cannot hold at a point of (30) above this real base point, since $u$ is nonreal there. The conic is not a component.
+
+One can solve the intersection by taking the roots of
+
+\[
+32B^2+36zAB+(12z^2-3r^2)A^2=0\tag{32}
+\]
+
+and retaining both conic roots when $A=B=0$. Discard $rX=0$. Each remaining point determines $Q$ by (29). For disjoint pairs read $\tau$ from $Q_{12}/r$. For adjacent pairs the two eigenvalues differ, so the matrix determines the rotation modulo simultaneous negation. Reject nonreal parameters and matrices of the wrong form. Complex nodes must be included.
+
+\cont{Counting parameters and reconstructing the tuple}
+
+For a fixed admissible parameter the graph of $u=s_j/X$ above $N_i$ is a subscheme of the intersection. It has length $\deg N_i$, since projection is its inverse on the base divisor. This uses (29) modulo the entire divisor, even at a double node. Distinct parameters have disjoint lifted supports by the recovery of $Q$. Thus the plane intersection bound, using $i=1$ for disjoint and $i=2$ for adjacent, gives
+
+\[
+\#\text{parameters}\le
+\begin{cases}2\cdot5/1=10&\text{disjoint},\\2\cdot7/2=7&\text{adjacent}.\end{cases}\tag{33}
+\]
+
+Compute the $G_i$ from (24). They determine the tuple up to at most two choices. Indeed
+
+\[
+\prod G_i=24\sqrt3\, T N^2,\qquad
+G_jG_k=12N C_i.\tag{34}
+\]
+
+Since $T$ is squarefree in both profiles, half the order rounded down in the product gives the order of $N$ everywhere. This also handles shared nodes. Choose a real representative of $N$ and recover $T$ and $C_i$ by division in (34). Compute
+
+\[
+H^2=(C_2+C_3-C_1)^2-4Ts_1/\sqrt3.\tag{35}
+\]
+
+Take both real polynomial square roots and put
+
+\[
+F_i=(C_j+C_k-C_i+H)/2,\qquad F_4=H,\quad F_5=0.\tag{36}
+\]
+
+\cont{Verifying the recovered data}
+
+Changing the scale of $N$ rescales all $C_i$ inversely and $T$ by the inverse square. This changes only the common scale and possibly the sign choice. Reversing the sign of $H$ exchanges 4 and 5 after translation. This preserves the disjoint profile. In the adjacent case it interchanges a linear factor and a quadratic at $14,15$, so only one sign can work.
+
+Reject zero factors, incorrect degrees, failed divisions and a failed real square test. Verify primitivity, distinct entries, the full fifteen gcds, the prescribed $X_i$, $P_{45}\sim r$, the identities (23)--(25) and the real multiplicity. These checks are sufficient by definition and necessary by the derivation. This proves Theorem 4. \finish
+
+\subhead{What still varies}
+
+Normalized definite quadratics have the form $z^2+a r z+b r^2$ with $4b>a^2$. Thus there are at most six free real coefficients before the finite test in the adjacent case. In the disjoint case there are four such coefficients and $X_3=z+kr$ with $|k|<2$ by [1]. This gives the respective counts
+
+\[
+\begin{array}{c|ccc}
+ &\text{real coefficients}&\text{eliminant degree}&\text{labelled bound}\\ \hline
+\text{disjoint}&5&10&20\\
+\text{adjacent}&6&14&7
+\end{array}\tag{37}
+\]
+
+These are finite fibers over variable input data. Ruling out every input, or finding a successful one, remains open.
+
+\sect{Further restrictions for the disjoint pairs}
+
+Use the original labels $12,34$ again. Write the tuple as $(x,y,z,w,0)$ and reset the notation of Section 3. Use the normalization of [1, Section 2], with the two marks at zero and infinity. Let $T$ be the positive product of the eight definite quadratics with the scale of that normalization. Put
+
+\[
+\begin{gathered}
+P=x+y,\quad D=z+w,\quad u=x-y,\quad v=z-w,\\
+12q=3P^2-4PD+5u^2-4v^2,\quad 12r=3D^2-4PD+5v^2-4u^2,\\
+U=q/T=1+bt,\quad R=r/T=ct+t^2,\quad -\mathcal K/T^2=ht^2 .
+\end{gathered}\tag{38}
+\]
+
+Here $h>0$. Write $C_x=x-z-w$, $C_y=y-z-w$, $C_z=x+y-z$, $C_w=x+y-w$. The two quartics of [1, (9)--(12)] are
+
+\[
+\begin{aligned}
+L&=(x-z)(x-w)(y-z)(y-w)/T^2\\
+ &=U^2+UR+R^2-ht^2,\\
+W&=C_x C_y C_z C_w/(4T^2)=U^2+7UR/4+R^2-ht^2/2 .
+\end{aligned}\tag{39}
+\]
+
+By [1, Theorem 2] each has four negative roots counted with multiplicity. Each plane in either product leaves one linear factor after removing four definite quadratics. The plane forms have like signs at the lifts $P(0)>0$, $D(\infty)<0$. Also $2b+c>4$, $b+2c>4$. Write $M=b^2+bc+c^2+1-h$.
+
+\panel{\key{Theorem 5.} The four roots of $W$ are simple. Those of $L$ have multiplicity at most two. Moreover}
+
+\[
+\begin{aligned}
+h&\ge (b^2+c^2)/2-bc/4-1+3|b-c|^{4/3}/4,\\
+M&>6+3|b-c|^{2/3}.
+\end{aligned}\tag{40}
+\]
+
+\cont{Excluding every collision in the second quartic}
+
+A triple root of $L$ forces three cross differences to vanish. The four entries would be equal, giving a singleton or a base point. Now suppose $W$ has a repeated root $-\alpha$, $\alpha>0$. In the factorization $W=\prod(1+\lambda_i t)$ the slopes are $1/\alpha,1/\alpha,p,q'$ with $pq'=\alpha^2$. Adding the linear and cubic coefficients gives
+
+\[
+\frac{15}{4}(b+c)=\left(2+\frac{p+q'}{\alpha}\right)
+(\alpha+1/\alpha)\ge4(\alpha+1/\alpha).\tag{41}
+\]
+
+Hence $U+R<0$ at the root. Two planes in (39) vanish there. If $C_x=C_z=0$, then $x=z+w$ and $y=-w$, giving $q+r=2w^2/3\ge0$, impossible. This handles all mixed choices by symmetry.
+
+If $C_x=C_y=0$, then $x=y=z+w$ gives $5q+4r=0$. Set $X=b-1/\alpha,\ Y=c-\alpha$. We have
+
+\[
+5X+4Y=0,\qquad W(-\alpha)/\alpha^2=X^2+7XY/4+Y^2-h/2=0.\tag{42}
+\]
+
+In particular $X\ne0$. Differentiate the second expression at fixed $b,c,h$ before inserting $Y=-5X/4$. A double root requires
+
+\[
+0=\frac{3X(4\alpha^2-1)}{16\alpha^2}.\tag{43}
+\]
+
+Thus $\alpha=1/2$ and $5b+4c=12$, contradicting $2(2b+c)+(b+2c)>12$. Exchanging the groups and replacing $\alpha$ by its reciprocal interchanges $b,c$ and proves the other case.
+
+\cont{Three nonnegative quantities}
+
+Use now $L=\prod(1+\lambda_i t)$ with positive slopes of product one. Let $e_j$ be their elementary symmetric sums. For $j=2,3,4$ form
+
+\[
+x_j=\tfrac14(\lambda_1\lambda_j+1/(\lambda_1\lambda_j)-2)\ge0 .\tag{44}
+\]
+
+The elementary symmetric sums $S_1,S_2,S_3$ of these three numbers satisfy, by expansion,
+
+\[
+\begin{aligned}
+4S_1&=e_2-6=M-6,\\
+16S_2&=e_1e_3-4e_2+8=4(h-h_0),\\
+64S_3&=(e_1-e_3)^2=(b-c)^2,\qquad
+h_0=(b^2+c^2)/2-bc/4-1 .
+\end{aligned}\tag{45}
+\]
+
+The arithmetic and geometric mean inequalities for the three numbers and their pair products give (40). Equality for $S_1$, or for $S_2$ with $b\ne c$, would make all three $x_j$ equal. But
+
+\[
+4(x_i-x_j)=(\lambda_i-\lambda_j)(\lambda_1-\lambda_k),
+\qquad \{i,j,k\}=\{2,3,4\}.\tag{46}
+\]
+
+This would give three equal slopes, already excluded. The lower bound improves [1, (16)] since
+
+\[
+16h_0-3b^2=(b+2c)^2-16+4(b-c)^2>0\tag{47}
+\]
+
+and likewise for $c$. This proves Theorem 5. \finish
+
+\cont{When the lower bound is attained}
+
+Equality in the first line of (40) requires $b=c$ and $S_2=0$. At least two of the $x_j$ vanish, so the slopes are $a,a,1/a,1/a$ with $0<a<1$, after reordering. Conversely these slopes give equality. In particular
+
+\[
+b=c=\tfrac23(a+1/a),\qquad h=3b^2/4-1 .\tag{48}
+\]
+
+Each of $-a,-1/a$ uses two of the four cross differences of $L$. If the two are disjoint at one root they are disjoint at the other. Both would then be zeros of $P-D$, which has only one residual real zero by [1, (13)]. Thus each collision shares a label. The remaining two edges then share the other label of the same group. Exchange the groups and reverse the source together if necessary. This sends $t$ to $1/t$, interchanges the quadrics with the common factor $t^2$ after normalization, and preserves (48). We can thus assume $x=y=z$ at $-a$.
+
+At this root $2U+R=-a^2$ and $U+2R=-1$. Substitution gives
+
+\[
+2q+r=-xw,\qquad q+2r=-w(2x-w).\tag{49}
+\]
+
+Thus $xw>0$ and $w/x=2-a^{-2}>0$. We obtain $a>1/\sqrt2$ and therefore $4/3<b=c<\sqrt2$. These restrictions do not assert that equality is realized.
+
+\sect{The gap in the bound for real forms}
+
+Return to arbitrary degree $n$ over the reals. Suppose that the differences span four dimensions. Use $a_i=w_i$ for singleton degrees, $A=\sum_i a_i$, $b=\sum_{i<j}w_{ij}$ and $B=\prod_{i<j}P_{ij}$.
+
+\panel{\key{Theorem 6.} The nonnegative gap $g=7n-3d$ cannot be one. Equality $g=0$ requires $6\mid n$ and $n\ge30$. In particular}
+
+\[
+\begin{aligned}
+ n\equiv1\pmod3&\ \Longrightarrow\ 3d\le7n-4,\\
+ n\equiv3\pmod6&\ \Longrightarrow\ 3d\le7n-3 .
+\end{aligned}\tag{50}
+\]
+
+Let $e_{ij}$ be the remaining degree of $F_i-F_j$ after removing all split factors with $i,j$ in the same block. Theorem 1 of [1] gives $T=2n-b\ge0$. Counting the incidences of the five singleton and ten pair splits gives
+
+\[
+E=\sum_{i<j} e_{ij}=10n-6A-4b,\qquad g=T+E/2 .\tag{51}
+\]
+
+On any three labels, each split contributes its weight once or three times. Thus each triangle has residual sum congruent to $3n-d\equiv g$ modulo two. For odd $g$, the odd edges form the complement of a cut. Indeed give vertex 1 color zero and vertex $i$ color $1+e_{1i}$ modulo two. Then an edge is odd exactly when its endpoints have the same color.
+
+The two color classes leave at least four same-color edges. Hence $E\ge4$ and $g\ne1$. The remaining proof treats $g=0$.
+
+\cont{Saturated differences and conics}
+
+If $g=0$, (51) gives $T=E=0$ and $A=n/3$. All differences are products of their prescribed factors up to constants. As in [1, (65)] we have
+
+\[
+w_{ij}=A-a_i-a_j.\tag{52}
+\]
+
+Indeed the coefficient matrix on pair weights in the ten difference degrees is the identity plus the disjointness matrix, with determinant 128. Substitution verifies the solution.
+
+Omit a label $m$ and name the other four $i,j,k,l$. In the relation among the three products of differences, remove the common factors to get
+
+\[
+\alpha(P_{ij}P_{kl})^2+\beta(P_{ik}P_{jl})^2+
+\gamma(P_{il}P_{jk})^2=0,\qquad \alpha\beta\gamma\ne0 .\tag{53}
+\]
+
+The common part contains every singleton factor once, $P_m$ once more, and every pair factor incident to $m$ once. The three products inside the squares are pairwise coprime of common degree $A+a_m$. They map the source onto a smooth conic. Indeed this degree is positive and the triple is primitive. Pulling back a line shows $A+a_m$ is even.
+
+All $a_i$ thus have the parity of $A$, and so do all $w_{ij}$. If $A$ were odd, all three products in (53) would have real roots. At a root of one the other two are nonzero, so their coefficients must be opposite in sign. Three coefficients cannot be pairwise opposite. Therefore
+
+\[
+6\mid n,\qquad a_i\equiv w_{ij}\equiv0\pmod2 .\tag{54}
+\]
+
+\cont{A local constraint on every incident pair}
+
+For values $x_1,\ldots,x_5$ put $y_i=x_i-\sum x_j/5$. Recall the forms
+
+\[
+\begin{gathered}
+\mathcal K=\big(7(\sum y_i^2)^2-30\sum y_i^4\big)/24,\\
+6q_s=\sum_{i<j}(x_i-x_j)^2-3\sum_{\substack{i<j\\ i,j\notin s}}(x_i-x_j)^2,\qquad |s|=2.
+\end{gathered}\tag{55}
+\]
+
+For a pair $s=ij$, $q_s$ is one on $v_s$ and zero on the other pair indicators. On a singleton $v_k$, $\mathcal K=-1/3$ and $q_s$ equals $2/3$ for $k\in s$, $-1/3$ otherwise. Define
+
+\[
+h=-\mathcal K(F)/B^2,\qquad R_s=P_s q_s(F)/B .\tag{56}
+\]
+
+Here $h$ is a positive constant by [1, Theorem 1] and $b=2n$. Also $R_s$ is homogeneous of degree $w_s$ and coprime to $P_s$ by the pair evaluations. For $k$ outside $s$ put $U_k=(F_k-F_i)(F_k-F_j)$. Expansion gives
+
+\[
+2\sum U_k^2-(\sum U_k)^2=-4\mathcal K(F)-3q_s(F)^2 .\tag{57}
+\]
+
+Each $U_k$ is divisible by $P_iP_j$. Hence, multiplying by $P_s^2$ and cancelling $B^2$ at the singleton roots gives
+
+\[
+(P_iP_j)^2\mid 4hP_s^2-3R_s^2 .\tag{58}
+\]
+
+For $w_s>0$ the right side cannot vanish identically by coprimality. Thus $a_i+a_j\le w_s$ for each supported pair.
+
+\cont{No missing pair at equality}
+
+Suppose $w_{45}=0$. Then $a_4+a_5=A$ by (52), and we can assume $a_4\ge a_5$. The ratio $q_{45}(F)/B=c$ is constant with $3c^2=4h$ by evaluation at $P_4$. For $s=14$ the ratio $R_s/P_s$ agrees with $c$ at every root of $P_4$. Since $c\ne0$, (58) forces
+
+\[
+P_4^2\mid R_{14}-cP_{14},\qquad w_{14}=a_5<2a_4.\tag{59}
+\]
+
+This gives $q_{14}(F)=q_{45}(F)$. The difference of two such quadrics factors into two nonzero linear forms. For example,
+
+\[
+q_{14}-q_{45}=(x_1-x_5)(x_1+x_5-x_2-x_3).\tag{60}
+\]
+
+This contradicts rank four. Consequently every pair is supported and (52), (58) yield
+
+\[
+2(a_i+a_j)\le A\quad(i\ne j).\tag{61}
+\]
+
+\subhead{Separating two values on a singleton divisor}
+
+Set $\kappa=2\sqrt{h/3}$. At a root of $P_i$ the incident ratios $\phi_{ij}=R_{ij}/(\kappa P_{ij})$ have a common value $+1$ or $-1$. The other ratios are minus half that value by (55). Split $P_i=P_i^+ P_i^-$ according to these signs, keeping full orders, and write $a_i^\pm=\deg P_i^\pm$. The two parts are real by conjugation. By (58)
+
+\[
+(P_i^\pm P_j^\pm)^2\mid R_{ij}\mp\kappa P_{ij},
+\qquad 2(a_i^\pm+a_j^\pm)\le A-a_i-a_j .\tag{62}
+\]
+
+\cont{The four quadratic singleton factors}
+
+The five singleton degrees sum to $A$. The $a_i$ are even and the two largest sum to at most $A/2$. For $A=2,4,6$ this is impossible. For $A=8$ the only possibility up to ordering is
+
+\[
+(a_i)=(2,2,2,2,0),\qquad
+a_i^+=a_i^-=1\quad(1\le i\le4).\tag{63}
+\]
+
+Indeed (62) gives $a_i^++a_j^+=2$ for every two of the first four labels. We exclude (63) over the reals. Choose an affine chart containing all eight points. Write $p_i,m_i$ for the simple real roots of $P_i^+,P_i^-$ respectively. Put $f_i(t)=(t-p_i)/(t-m_i)$. Degree saturation in (62) gives
+
+\[
+\frac{\phi_{ij}-1}{\phi_{ij}+1}=c_{ij}(f_i f_j)^2
+\qquad (1\le i<j\le4),\quad c_{ij}\ne0 .\tag{64}
+\]
+
+For $k\le4$ distinct from $i,j$, $\phi_{ij}$ takes the values $-1/2,+1/2$ at $p_k,m_k$. Thus the left side takes $-3,-1/3$. Dividing gives
+
+\[
+\chi_{ik}=f_i(p_k)/f_i(m_k),\qquad
+|\chi_{ik}\chi_{jk}|=3,\qquad \chi_{ik}=\pm\sqrt3 .\tag{65}
+\]
+
+The last assertion follows by fixing $k$ and using the three products among the remaining three labels.
+
+\cont{A rank obstruction in degree twenty-four}
+
+On the three-dimensional space of binary quadratics take the symmetric bilinear form polarizing the discriminant, normalized so the self-pairing is the discriminant. Use the four quadratics
+
+\[
+g_i(t)=\frac{(t-p_i)(t-m_i)}{p_i-m_i}.\tag{66}
+\]
+
+Their Gram matrix $G$ must have rank at most three. Expanding the polarized discriminant gives
+
+\[
+G_{ii}=1,\qquad G_{ik}=\frac{1+\chi_{ik}}{1-\chi_{ik}}=-2-\chi_{ik}
+\quad (i\ne k).\tag{67}
+\]
+
+Reduce $\mathbb Z[\sqrt3]$ modulo 13 by sending $\sqrt3$ to 4. Each off-diagonal entry is 2 or 7. The 64 symmetric matrices obtained by assigning these values independently above the diagonal have determinant residues
+
+\[
+\{1,3,4,6,8,9,12\}.\tag{68}
+\]
+
+The exact loop is in $\mathtt{gap165.py}$. None is zero, excluding $n=24$. This completes Theorem 6. \finish
+
+\subhead{The first remaining degree}
+
+For $n=30$, (61) permits only $a_i=2$ for all five labels. By (62) at most one $a_i^+$ can be zero and at most one can be two. The 31 labelled possibilities consist of the all-ones vector, ten single changes and twenty choices of positions for both changes. These are integer tests only. Whether equality occurs in degree thirty remains open.
+
+\sect{Computations and remaining questions}
+
+The finite incidence tests use the eleven tables included in [1]. The allocation and minimum tables give the initial profiles and the fourteen candidates at total real multiplicity two. No earlier archive is needed for the replay. The previous filters and theorems are inputs.
+
+\subhead{Fourteen reconstructions in a finite field}
+
+Take the two nonic tuples reduced in [1, Section 4] at the prime 107 with residues 19 and 62. The script $\mathtt{demo165.py}$ starts with their four component vectors. It obtains the split factors by gcds and retains the seven quadratic splits in the order below, leaving the cubic at 15 unused.
+
+\[
+\begin{array}{c|rrrrrrr}
+\text{omitted split}&12&13&14&23&24&34&35\\ \hline
+\gamma\text{ at }19&44&28&6&48&86&11&12\\
+\gamma\text{ at }62&103&38&37&43&62&85&7
+\end{array}\tag{69}
+\]
+
+With the basis specified by the script, (69) gives $\gamma$ from (9) for each omission. All fourteen systems have rank 36 in degree nine, and the four cubics at the omitted split span three dimensions. The calculation recovers the omitted quadratic and every component up to scale. This illustrates the algorithm over the prime field. The proofs in Sections 1 and 2 do not rely on these specializations.
+
+\subhead{Other exact checks}
+
+The scripts for Sections 3 to 5 check the node conic and reconstruction identities, both quartic tests, the saturation equations and the 64 determinants. The document check compares the numbered displays, tables, PDF and deposit metadata.
+
+\cont{Scope and reproduction}
+
+None of the new tests eliminates an allocation from [1]. The totals for the real list, and the part covered by Theorem 1, are
+
+\[
+\begin{array}{c|rrr}
+ &\text{profiles}&\text{allocations}&\text{orbits}\\ \hline
+\text{real}&961&49644&40352\\
+\text{at least seven heavy splits}&196&20890&15066
+\end{array}\tag{70}
+\]
+
+At $d=18$ the real multiplicities two, four and six remain open. The first task is to vary the five or six coefficients in (37), imposing all the node equations together and the square test (35). For the other candidates at two, Theorem 1 reduces the information needed for reconstruction. It does not supply that information.
+
+For the 234 choices in the last column of (4) one can ask whether two distinct completions actually occur. In rank four the possible general bound $d\le2n$ remains open even after Theorem 6. The first outstanding equality case for $3d=7n$ has the restricted sign patterns of Section 5.
+
+\subhead{Reproduction}
+
+From a clean extraction, with the dependencies listed in the README, run
+
+\begin{center}\texttt{python -B code/replay.py -{}-full}\end{center}
+
+Add \texttt{-{}-archive} followed by the ZIP path to compare all members. The verification uses exact arithmetic. It does not test existence over the full parameter spaces in (37).
+
+\subhead{Reference}
+
+{\small\raggedright [1] Okino, K. (2026). Generative Structural Theory v3.164 — A Quartic Bound and Recovery from Seven Quadratic Factors for Five Binary Forms. SD Lab LLC. \bref{10.5281/zenodo.25658295}\par}
+
+\end{document}
