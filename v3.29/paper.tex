@@ -1,0 +1,414 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.29 — One Pair of Histories Attains the Maximum Rewrite Gap in Every Rule System},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25149677},pdfkeywords={Rewrite distance; Saturated chains; Extremal pairs; Lower bounds; Combinatorial optimization; Minimum witness covers}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.29}
+\rhead{\sffamily\small\color{ink}FINAL RELEASE}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 14 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt}\setlength\emergencystretch{1.5em}\linespread{1.14}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\definecolor{rust}{HTML}{A04422}
+\newcommand{\DD}{\mathsf D}
+\newcommand{\EE}{\mathsf E}
+\newcommand{\NN}{\mathsf N}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+
+\newcommand{\st}{\star}
+\newcommand{\gap}{\Delta}
+\newcommand{\sig}{\sigma}
+\newcommand{\win}{\mathcal W}
+\newcommand{\codes}[1]{\texttt{#1}}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.29\par}
+{\sffamily\bfseries\color{ink}\fontsize{20}{24}\selectfont
+One Pair of Histories Attains the Maximum\newline
+Rewrite Gap in Every Rule System\par}
+\vspace{4pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25149677}\par}
+
+\subhead{Abstract}
+Can we choose two histories before knowing the rules and still attain the largest possible error of a lower bound? For all $4{,}458{,}050{,}224{,}128$ minimum reusable rule systems in the three GST ideals, the answer is yes when one nongraded record is retained. The same pair of histories has distance 575 in every system. Its lower bound takes the values 535, 534, 533 and 532, giving the four possible maxima of 40, 41, 42 and 43 moves. Five rule rows determine the maximum. A sixth row is needed to identify all local path pairs that attain it. Exactly twenty local pairs, up to reversal, work for every system.
+
+\panel{\key{One test for every system}\par
+Take paths 2 and 139 from 571 to 497 at position 6 of ideal III. Put 20 events at cut pair $(1,4)$ and 21 at $(5,1)$. Let $r_5$ be the fewest local substitutions on a walk whose minimum visited path length is five. The maximum gap for the entire system is $52-r_5$.}
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt,every node/.style={font=\sffamily\small}]
+\node[anchor=east,text=ink] at (64,107){Bound};
+\node[anchor=west,text=ink] at (349,107){Distance};
+\foreach \y/\val/\gapn/\x in {84/535/40/101,60/534/41/95,36/533/42/89,12/532/43/83}{
+\node[anchor=east,text=ink] at (64,\y){\val};
+\fill[sea] (\x,\y-8) rectangle (341,\y+8);
+\node[text=white] at (218,\y){\gapn\ moves};
+\node[anchor=west,text=ink] at (349,\y){575};}
+\draw[ink,thick] (341,1)--(341,95);
+\end{tikzpicture}\par
+\small\textbf{Figure 1.} Each bar spans the difference between the separate lower bound and the same exact distance. Its length is proportional to the gap.
+\end{center}
+\subhead{From one maximum to a maximum for every system}
+GST v3.28 [3] determined when the gap can reach 43. The remaining systems account for fifteen out of every sixteen choices. We determine the maximum for each of them and give a placement that works without knowing any digit. The proof combines explicit walks with finite searches.
+
+\sect{What is being maximized?}
+\subhead{Histories and the retained record}
+Fix an ideal I, II or III of minimum witness covers and a minimum reusable rule system $\sig$ as in [1]. Two saturated reduction histories share their endpoints. Each interleaves the local paths on 65 records. A step follows a cover relation between violation sets. A move exchanges adjacent steps on distinct records or replaces one contiguous block on a record by the other side of a selected reversible rule. Each move costs one.
+
+Retain one nongraded interval $u\to v$ with input paths $p,q$. Write $H$ for its greatest path length in steps. The other records admit the event representation in [1, Sections 2--4]. In class $\DD$, each path orders a fixed set of events. Other graded intervals may be used with matching input paths. All indices start at zero. We order paths lexicographically by vertex sequence.
+
+The mark $e=(i,j)$ of an event counts the retained steps before it in each input. Write $m_e$ for its multiplicity, $s=\sum_e m_e$ and $K$ for the number of background event pairs whose order reverses. For a local substitution walk $W$ from $p$ to $q$, let $T_W(e)$ be the fewest crossings of one such event with retained steps. The scheduling theorem [1, Theorem 2] gives
+\[
+ d_\sig=K+\min_W\left(|W|+\sum_e m_e T_W(e)\right).
+\]
+\subhead{Separate minimization}
+Let $h(W)$ be the minimum path length visited, endpoints included. At each feasible $h$, minimize $|W|$ and each $T_W(e)$ separately over walks with $h(W)=h$. Denote the results by $r_h^\sig$ and $M_h(e)$. The latter is independent of $\sig$ by [2, Theorems 1 and 3]. Set
+\[
+ L_h^\sig=K+r_h^\sig+\sum_e m_e M_h(e),\qquad
+ L_\sig=\min_h L_h^\sig,\qquad
+ \gap_\sig=d_\sig-L_\sig=\max_h(d_\sig-L_h^\sig).
+\]
+\panel{\key{Two orders of choice}\par
+For an admissible history pair $X$, write $\gap_\sig(X)$ for its gap and let
+\[
+ G(\sig)=\max_X\gap_\sig(X).
+\]
+The maximum ranges over all three ideals. A universal pair $X_*$ satisfies $\gap_\sig(X_*)=G(\sig)$ for every $\sig$. The same histories must work in every system.}
+The distance and the separate bound both contain $K$, so event inversions cancel from the gap. We identify a pair with its reversal, which transposes the marks and preserves the costs.
+
+\sect{The maximum for a fixed rule system}
+\panel{\key{Theorem 1. A universal pair}\par
+Use ideal III and the interval $571\to497$ at position 6. Fix the histories of Section 3, with local paths 2 and 139. For every minimum reusable system,
+\[
+ d_\sig(X_*)=575,\qquad L_\sig(X_*)=523+r_5^\sig,\qquad
+ \boxed{G(\sig)=52-r_5^\sig}.
+\]
+Here $r_5^\sig$ refers only to this local path pair. The bound is minimized uniquely at $h=5$.}
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+$r_5^\sig$&$L_\sig$&$G(\sig)$&Five-row choices&Systems&Fraction\\\midrule
+12&535&40&25&435,356,467,200&$25/256$\\
+11&534&41&110&1,915,568,455,680&$55/128$\\
+10&533&42&105&1,828,497,162,240&$105/256$\\
+9&532&43&16&278,628,139,008&$1/16$\\\midrule
+&&&256&4,458,050,224,128&1\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{Reading the answer from five digits}
+Write $(\alpha,\beta,\gamma,\delta,\epsilon,\zeta)$ for the digits in rows $(626,689,725,736,745,756)$ in that order. Their numbers of options are $(4,4,2,2,2,4)$. The digit $\delta$ is unused in the next table.
+
+\panel{\key{Theorem 2. Five necessary and sufficient rows}\par
+Find the row containing $\alpha\beta$ and the column $\gamma\epsilon$. Read the digit at index $\zeta$ from the left, starting at zero. Adding 40 gives $G(\sig)$. None of these five rows can be omitted.}
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+$\alpha\beta$ & $00$ & $01$ & $10$ & $11$\\\midrule
+\texttt{00 01 03 21 30 31 33}&\texttt{1121}&\texttt{0021}&\texttt{2222}&\texttt{1121}\\
+\texttt{02 32}&\texttt{1121}&\texttt{1121}&\texttt{2222}&\texttt{1121}\\
+\texttt{10 11}&\texttt{1132}&\texttt{0132}&\texttt{2232}&\texttt{1132}\\
+\texttt{12}&\texttt{2232}&\texttt{2232}&\texttt{2232}&\texttt{2232}\\
+\texttt{13}&\texttt{1132}&\texttt{1132}&\texttt{2232}&\texttt{1132}\\
+\texttt{20 22 23}&\texttt{1111}&\texttt{0010}&\texttt{2222}&\texttt{1111}\\\bottomrule
+\end{tabular}
+\end{center}
+For example, the all-zero system gives 41. Changing only row 745 to 1 gives 40. Changing only row 725 from the all-zero system to 1 gives 42. The digit 3 occurs precisely for $\alpha=1$ and $\zeta=2$, recovering [3, Theorem 1]. Sections 4--7 prove both theorems.
+
+\sect{The same histories always cost 575 moves}
+The retained paths, indexed 2 and 139, are
+\[
+ p=(571,557,521,519,500,499,497),\quad
+ q=(571,570,567,564,550,530,497).
+\]
+Use background path zero in both inputs on each interval below. An omitted record stays at its source vertex. Each interval is in class $\DD$.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+Position&2&3&7&12&14&15&16&17&18\\\midrule
+Upper&441&273&383&57&289&242&47&428&285\\
+Lower&435&247&255&49&287&93&45&72&281\\
+Events&4&4&7&4&2&9&2&7&2\\
+Group&$A$&$B$&$A$&$B$&$B$&$A$&$B$&$B$&$B$\\\bottomrule
+\end{tabular}
+\end{center}
+Let $A$ contain the 20 steps on positions 2, 7 and 15. Group $B$ contains the remaining 21. Within each group, use increasing record order and preserve local order. Let $x$ denote the next step of $p$ in the first word and of $q$ in the second.
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt,every node/.style={font=\sffamily\small}]
+\foreach \y/\lab/\a/\b in {64/Initial/1/5,12/Final/4/1}{
+\node[anchor=east,text=ink] at (57,\y){\lab};
+\foreach \j in {0,...,6}{
+\fill[ink!50] (79+53*\j,\y) circle (2pt);
+\ifnum\j<6\draw[ink!40] (79+53*\j,\y)--(132+53*\j,\y);\fi
+\node[text=ink] at (79+53*\j,\y+14){\j};}
+\fill[sea] (79+53*\a-19,\y-9) rectangle ++(38,18);
+\node[text=white] at (79+53*\a,\y){$A$ 20};
+\fill[rust] (79+53*\b-19,\y-9) rectangle ++(38,18);
+\node[text=white] at (79+53*\b,\y){$B$ 21};}
+\end{tikzpicture}\par
+\small\textbf{Figure 2.} The words are $xAx^4Bx$ and $xBx^3Ax^2$. The groups exchange their order, giving $K=20\cdot21=420$.
+\end{center}
+
+\subhead{Where the difference arises}
+The path indices
+\[
+ 2,5,6,9,7,37,40,41,42,120,135,139
+\]
+give eleven length-preserving substitutions available in every system. The events in $A$ can cross three steps each and those in $B$ four each. Section 6 proves that no walk improves this total. At level five, the separate crossing minima are two and three.
+\[
+ \begin{aligned}
+ d_\sig&=420+11+20\cdot3+21\cdot4=575,\\
+ L_5^\sig&=420+r_5^\sig+20\cdot2+21\cdot3=523+r_5^\sig .
+ \end{aligned}
+\]
+Thus all variation in the gap on this input comes from the number of substitutions in the lower bound. The proof must still exclude a larger gap elsewhere, including at other levels of this pair.
+
+\sect{Excluding gaps above 39 in most cases}
+A case consists of an interval, $p\le q$ and a feasible level $h$. The levels are exactly the lengths present up to $\min(|p|,|q|)$ [2, Section 4]. For $k$ paths of length at least $h$ there are $k(k+1)/2$ cases at that level, counting the diagonal. We use the 89 nongraded intervals in [1].
+
+\subhead{A bound valid under all choices}
+Allow every rule option at each occurrence, forming the union graph. Let $\rho_h$ be the fewest substitutions in that graph at exact minimum $h$. Thus $\rho_h\le r_h^\sig$. For a variable rule with oriented sides $A_d,B_d$ for option $d$, use the edge price of [3, Lemma 1],
+\[
+ c_d=1+\max_{\tau,b}\{\delta_\tau(A_d,A_b)+\delta_\tau(B_b,B_d)\}.
+\]
+Here $\delta_\tau$ uses length-preserving moves on proper subintervals with internal setting $\tau$. Use the same $\tau,b$ on both sides. Single-option edges cost one. The 2,224 connector tests are repeated. A union walk $W$ can be simulated in each system using at most its total price $c(W)$ and no additional crossings.
+
+For positive integer weights $w_l$ on union walks $W_l$ between the inputs, put
+\[
+ N=\sum_l w_l,\quad I=\sum_l w_l(c(W_l)-\rho_h),\quad
+ E=\max\left\{0,\max_e\sum_l w_l(T_{W_l}(e)-M_h(e))\right\}.
+\]
+By [3, Lemma 2], $N(d_\sig-L_h^\sig)\le I+sE$. The walks need not visit level $h$. Outside the five intervals below, we verify $E=0$ and $I<11N$. On the five intervals, all at position 6 of ideal III, the sum of the greatest admissible graded heights on the other records is 41. We verify $I+41E<40N$ or send the case to Section 5.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Interval or group&Cases&Certified here&Sent to Section 5\\\midrule
+Other 84 intervals&249,568&249,568&0\\
+$571\to530$&2,076&2,059&17\\
+$571\to497$&27,427&27,196&231\\
+$571\to489$&57,991&57,527&464\\
+$571\to479$&110,023&109,274&749\\
+$571\to443$&192,073&190,987&1,086\\\midrule
+Total&639,158&636,611&2,547\\\bottomrule
+\end{tabular}
+\end{center}
+Every remaining case has distinct paths of length $H$ and $h=H-1$. Thus each corresponds to a different local pair, and every other level of that pair already has bound 39 or less.
+
+\sect{Two substitution counts give a sharp bound}
+Fix one of the 2,547 remaining pairs. Throughout Sections 5 and 6, $h=H-1$. Let $t$ be the length of a shortest walk using only paths of length $H$. All substitutions between such paths have a single option. Hence $t$ is common to every system. Write
+\[
+ S_\sig(p,q)=41+t-r_h^\sig .
+\]
+We suppress the interval when the path indices are unambiguous.
+
+\panel{\key{Lemma 1. The cost at level $H-1$}\par
+For every admissible placement on this pair,
+\[
+ d_\sig-L_h^\sig\le s+t-r_h^\sig\le S_\sig(p,q).
+\]
+For each $a=14,\ldots,26$ a placement independent of $\sig$ attains the last bound.}
+
+\subhead{Upper bound}
+For each pair take the first shortest walk $W$ found by breadth-first search at length $H$, visiting neighbors in increasing path order. The checks give
+\[
+ \max_e\{T_W(e)-M_h(e)\}=1 .
+\]
+Section 1 now gives $d_\sig-L_h^\sig\le t-r_h^\sig+\sum_e m_e$. To reproduce the matrix check, start with $T(i,j)=|i-j|$. A substitution between old cuts $l,r$ replaces the block by one ending at $r'$. For $k\le l$ put $\lambda(k)=k$, and for $k\ge r$ put $\lambda(k)=k+r'-r$. Propagate
+\[
+ T'(i,j)=\min_{k\le l\ \mathrm{or}\ k\ge r}\{T(i,k)+|\lambda(k)-j|\}.
+\]
+Only valid old cuts are used. For $M_h$, let $D_h$ be undirected distance on the union of cover edges of paths of length at least $h$. Let $U_h$ contain the vertices on paths of length exactly $h$. By [2, Theorem 3],
+\[
+ M_h(i,j)=\min_{z\in U_h}\{D_h(p_i,z)+D_h(z,q_j)\}.
+\]
+
+\subhead{Choosing the two marks}
+Let $i$ be the least cut with $i-1>M_h(i,1)$, and $j$ the least with $j-1>M_h(1,j)$. Both exist for every remaining pair. Put $A=(1,j)$ and $B=(i,1)$. Direct evaluation on the above walk gives
+\[
+ (M_h(A),M_h(B))=(j-2,i-2),\qquad (T_W(A),T_W(B))=(j-1,i-1).
+\]
+Section 6 proves that no cheaper walk offsets this extra crossing per event for the stated splits.
+
+\sect{Attaining the bound with two marks}
+\subhead{A lower bound in a larger graph}
+Use $a$ copies of $A$ and $41-a$ copies of $B$. In the union graph, give each substitution cost one. A state $(z,k,l)$ consists of a local path and two labeled cuts. Moving the first cut one step costs $a$, and moving the second costs $41-a$. A substitution requires both cuts to be exterior and updates both by the map in Section 5. The cuts may pass each other. There is no restriction on the path lengths visited.
+
+Write $F(a)$ for the minimum cost from $(p,1,i)$ to $(q,j,1)$. For a fixed walk, between substitutions we can interleave the two individually cheapest trajectories. Conversely each trajectory costs at least its own minimum. The relaxed graph therefore computes the minimum of the same sum as in Section 1, over a larger walk family. Hence $d_\sig-K\ge F(a)$.
+
+\panel{\key{The endpoint check}\par
+At $a=14$ and 26, every one of the 2,547 pairs satisfies
+\[
+ F(a)\ge t+a(j-1)+(41-a)(i-1).
+\]
+We run the search backward from the target. For every arc $x\to y$ of weight $w$ the labels satisfy $D(x)\le w+D(y)$ and the target label is zero. Summing proves the lower bound given by the starting label. The 5,094 checks use 2,858,616 states over all searches.}
+
+For any fixed route its cost minus the right side is affine in $a$. The endpoint checks make it nonnegative on the entire interval. The walk in Section 5 gives the matching upper bound. Thus
+\[
+ d_\sig=K+t+a(j-1)+(41-a)(i-1),\quad d_\sig-L_h^\sig=S_\sig(p,q).
+\]
+\subhead{Realizing all thirteen splits}
+Use the capacities in Section 3. For $14\le a\le20$ take the following record sets for $A$. The complements for $15\le a\le20$ give the other six sizes.
+\[
+\begin{array}{c|ccccccc}
+ a&14&15&16&17&18&19&20\\\hline
+ \text{positions}&7,17&2,3,7&7,15&2,3,15&2,7,17&2,3,7,12&2,7,15
+\end{array}
+\]
+With group order as in Section 3, the words $xAx^{i-1}Bx^{H-i}$ and $xBx^{j-1}Ax^{H-j}$ have the desired marks and $K=a(41-a)$. This completes Lemma 1.\finish
+
+{\small\key{One mark.} Move one cut at cost 41 and use the simulation prices on substitutions. Over the 210,896 marks of these pairs, the maximum of $\text{minimum cost}-(\rho_h+41M_h(e))$ is eight. This bounds $d_\sig-L_h^\sig$ for 41 copies of any one mark by [3, Lemma 1].}
+
+\sect{Why five digits suffice for the maximum}
+\subhead{Computing the only system-dependent term}
+Retain only paths of lengths $H$ and $H-1$ and all substitutions joining them or staying within either length. In the five intervals the only variable rows that occur in this graph are the six rows of Section 2. For $571\to530$, row 626 is absent as well. This follows by matching every option to each contiguous block of each path, with the exterior unchanged. Lower lengths cannot occur in a walk whose minimum is $H-1$.
+
+For each of the 512 six-digit choices, keep the selected edges. Start at $(q,0)$ and search states $(z,b)$, where $b$ records whether length $H-1$ has occurred. Set this bit permanently upon the first visit. Reversibility gives $r_h^\sig$ as the distance to $(p,1)$. In particular, the minimization respects the same digit at every use of a rule row.
+
+\subhead{Proof of Theorems 1 and 2}
+For each setting we compute the full row of 2,547 scores in Section 5. The following finite equalities and inequalities are checked on all 1,304,064 entries. A star denotes the local pair of Section 3.
+\[
+ S_\sig(p,q)\le S_\sig(*)=41+11-r_5^\sig\in\{40,41,42,43\}.
+\]
+All other cases have bound at most 39. Lemma 1 attains $S_\sig(*)$ with the same histories in every system. This proves Theorem 1, including uniqueness of the minimizing level since any other minimizing level would give the same gap.
+
+The checker compares every row maximum with the five-digit table. The table covers 256 settings, each with $17{,}414{,}258{,}688$ extensions. Counting its entries gives the four totals in Section 2. For necessity, each line below changes only the indicated row. The words include row 736 in the fourth position.
+\begin{center}\small
+\begin{tabular}{@{}rccrr@{}}\toprule
+Changed row&First word&Second word&First maximum&Second maximum\\\midrule
+626&\texttt{000002}&\texttt{100002}&42&43\\
+689&\texttt{000010}&\texttt{020010}&40&41\\
+725&\texttt{000000}&\texttt{001000}&41&42\\
+745&\texttt{000000}&\texttt{000010}&41&40\\
+756&\texttt{000000}&\texttt{000002}&41&42\\\bottomrule
+\end{tabular}
+\end{center}
+None can be dropped from a fixed set of rows determining the answer.\finish
+
+\subhead{How to interpret a score}
+When $S_\sig(p,q)\ge39$, it equals the maximum gap on that pair. A smaller score proves that the pair has maximum at most 39. Other levels can still matter below that threshold.
+
+\sect{Which local pairs can attain the maximum?}
+Let $\win(\sig)$ consist of the retained intervals and local path pairs for which some admissible placement attains $G(\sig)$. We identify reversals and include the interval in each identifier.
+
+\panel{\key{Theorem 3. The sixth row}\par
+The set $\win(\sig)$ has 78 possible values. The six rows of Section 2 determine it, and each is necessary. Exactly 1,354 local pairs belong to at least one such set. Every maximizing placement uses 41 events and at least two distinct marks. The unique minimizing level of the separate bound is $H-1$.}
+\subhead{Proof}
+A pair is in $\win(\sig)$ precisely when it occurs in Section 5 and $S_\sig(p,q)=G(\sig)$. Indeed, Section 4 bounds every other case by 39, and Lemma 1 proves both directions for the remaining pairs. Its upper bound drops by at least one for $s<41$. The single-mark check of Section 6 excludes the remaining one-mark possibility. All other levels of a maximizing pair give strictly smaller differences.
+
+For each six-digit word retain the column indices equal to its row maximum. Compare the resulting sets by exact membership. The union has size 1,354. There are 139,324 incidences over the 512 words. Grouping these words by maximum gives the following counts.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}\toprule
+$G$&Words&Distinct sets&Smallest&Largest&Union&Intersection\\\midrule
+40&50&24&504&943&1,354&252\\
+41&220&59&80&802&1,111&20\\
+42&210&13&60&329&438&20\\
+43&32&1&60&60&60&60\\\bottomrule
+\end{tabular}
+\end{center}
+There are 97 distinct pairs $(G,\win)$. Some sets recur at different maxima. For example, \texttt{000002} and \texttt{100002} have the same 60 pairs and different maxima. Removing the value leaves 78 sets.
+
+The following changes preserve $G$ but change the set size. They prove necessity of each row.\finish
+\begin{center}\small
+\begin{tabular}{@{}rccrrr@{}}\toprule
+Row&First word&Second word&$G$&First size&Second size\\\midrule
+626&\texttt{000001}&\texttt{100001}&41&252&352\\
+689&\texttt{000000}&\texttt{020000}&41&252&392\\
+725&\texttt{000002}&\texttt{001002}&42&60&149\\
+736&\texttt{000000}&\texttt{000100}&41&252&504\\
+745&\texttt{000003}&\texttt{000013}&41&352&120\\
+756&\texttt{000000}&\texttt{000003}&41&252&352\\\bottomrule
+\end{tabular}
+\end{center}
+For row 736, all 252 original pairs remain eligible and 252 new pairs join them.
+
+\sect{Twenty local pairs work for every system}
+\panel{\key{Theorem 4. Universal local pairs}\par
+Up to reversal, exactly twenty local path pairs support a single placement attaining the maximum in every system. They are at position 6 of ideal III, on intervals $571\to v$ with $v\in\{497,489,479,443\}$. The first path starts with $(571,557,521,519,500)$ and visits at least one of $499,491,481,445$. The second starts with $(571,570,567,564,550,530)$.}
+\begin{center}\small
+\begin{tabular}{@{}rllr@{}}\toprule
+$v$&First path indices&Second index&Count\\\midrule
+497&2&139&1\\
+489&2, 5, 6&203&3\\
+479&2, 5, 6, 10, 11, 12&281&6\\
+443&2, 5, 6, 10, 11, 12, 17, 18, 19, 20&373&10\\\bottomrule
+\end{tabular}
+\end{center}
+\subhead{Proof}
+Intersect the 512 sets in Section 8 and compare the result with both the path conditions and the displayed indices. This gives the twenty pairs above. Necessity follows because a universal placement belongs to every maximizing set through its local pair.
+
+Membership in every set initially allows the placement to depend on the system. Lemma 1 removes that dependence. For each of these pairs take $j=4$ and let $i$ be the first index at which the first path visits the specified four-vertex set. The checks identify these with the two indices of Section 5. Each of the thirteen constructions in Section 6 works unchanged in every system. This yields 260 universal examples.\finish
+
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt,every node/.style={font=\sffamily\small}]
+\foreach \y/\v/\num/\n in {94/530/10/0,72/497/122/1,50/489/246/3,28/479/398/6,6/443/578/10}{
+\node[anchor=east,text=ink] at (68,\y){$571\to\v$};
+\fill[sea] (76,\y-7) rectangle ++(.405*\num,14);
+\node[anchor=west,text=ink] at (79+.405*\num,\y){\num};
+\node[text=rust] at (388,\y){\n};}
+\node[anchor=west,text=ink] at (76,116){Eligible in at least one system};
+\node[text=rust] at (388,116){In every system};
+\end{tikzpicture}\par
+\small\textbf{Figure 3.} Among 1,354 local pairs eligible somewhere, twenty admit a placement that works everywhere. The first interval has none.
+\end{center}
+
+\sect{The exact range for the example}
+\panel{\key{Theorem 5. A sharp range of multiplicities}\par
+Keep the paths of Section 3 and use only marks $(1,4)$ and $(5,1)$ with multiplicities $a$ and $41-a$. Among realizable placements, universality holds exactly when $14\le a\le26$. Throughout this range
+\[
+ d_\sig=K+175-a,\quad L_\sig=K+123-a+r_5^\sig .
+\]}
+\subhead{Proof}
+The two identities follow from Lemma 1 and Theorem 1. For the converse, set row 626 to 1 and row 756 to 2, leaving all other digits zero. Then $G=43$ and $r_5=9$. The following two walks are available in this one system. The columns give substitutions and the two crossing costs, respectively.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Path indices&Length&$A$&$B$\\\midrule
+$2,14,20,55,58,64,129,130,132,137,135,139$&11&5&3\\
+$2,5,6,0,10,68,69,73,138,139$&9&2&6\\\bottomrule
+\end{tabular}
+\end{center}
+Here $L_5^\sig-K=132-a$. To give a gap of 43 at that level, $d_\sig-K$ must equal $175-a$. The two walks bound it above by $134+2a$ and $255-4a$, respectively. The first is strictly smaller for $a\le13$, the second for $a\ge27$. Every other level has bound 39 by Section 4. This excludes universality outside the stated range.\finish
+
+\subhead{Why the last step of the second path matters}
+Path 138 of [3] passes through 514 just before reaching 497. Path 139 passes through 530 instead. Both work when the maximum is 43. With all digits zero, paths 2 and 138 give 39, while paths 2 and 139 give 41. Both values are exact by Section 7. Changing only row 756 to digit 2 gives the word \texttt{000002}. Both pairs then reach 42. Only the pair with path 139 attains the maximum in every system.
+\subhead{What remains open}
+Theorem 5 fixes the two mark types. It leaves open the classification of all placements on the twenty universal pairs. The effect of retaining two nongraded records also remains to be determined.
+
+\sect{Finite verification and references}
+\subhead{Upper certificates}
+The five input tables from [3] determine the 593 vertices, 5,729 intervals, 771 rule rows and 23 variable rows. The program reconstructs strict inclusion and its cover relations. It checks the three sources, event capacities and all context-dependent substitutions. Every pair is indexed by interval and path indices.
+
+Each case receives either a zero sending it to the exact calculation or a list of one to three weighted walks. The verifier reads their edge indices, checks their endpoints, propagates the crossing costs and tests the integer inequalities in Section 4. This needs no optimality assumption on the generator. The generator evaluates the nearest legal image on either side of each cut. The verifier propagates unit costs from all legal images in both directions.
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}\toprule
+Check&Count\\\midrule
+Ordered cases including the diagonal&1,270,438\\
+Certificates using one, two or three walks&502,631 / 105,017 / 28,963\\
+Walks and substitution edges&799,554 / 6,112,835\\
+Cases sent to the exact calculation&2,547\\
+Two-cut searches and endpoint comparisons&156 / 5,094\\
+Scores over six-digit choices&1,304,064\\
+Universal examples and replayed moves&260 / 150,540\\\bottomrule
+\end{tabular}
+\end{center}
+\subhead{Checks on the classifications}
+Taking the largest score for each column gives 673 columns at 39, 763 at 40, 673 at 41, 378 at 42 and 60 at 43. Thus 1,874 local pairs can reach at least 40. Only 1,354 attain a system maximum. The archive includes the score array, a lookup program and instructions for regenerating the entire certificate.
+
+The distance program of [1] returned the same distances on the 260 examples with all digits zero. The proof for arbitrary digits uses Sections 4--7. These computations share finite input data. Independent scientific verification is pending.
+
+A supplementary check selects all 16,384 choices of the nine variable rows on the full local graphs before imposing the minimum-level restriction. All 41,730,048 resulting scores agree with the six-row array. The archive includes its code and execution record. This is a shared-input comparison.
+
+\subhead{References}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.26 --- Exact Rewrite Distance by Searching at Most Two of 65 Records. SD Lab LLC. \bref{10.5281/zenodo.25125078}\par
+[2] Okino, K. (2026). Generative Structural Theory v3.27 --- Three Events Suffice to Detect Incompatible Crossing Minima. SD Lab LLC. \bref{10.5281/zenodo.25125092}\par
+[3] Okino, K. (2026). Generative Structural Theory v3.28 --- Two Rule Choices Determine Whether the Rewrite Gap Reaches 43 Moves. SD Lab LLC. \bref{10.5281/zenodo.25149661}\par}
+\end{document}
