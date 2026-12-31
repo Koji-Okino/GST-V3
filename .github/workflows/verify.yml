@@ -134,7 +134,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
-          python-version: ${{ contains(fromJSON('["v3.21","v3.22","v3.23","v3.24","v3.25","v3.26","v3.27","v3.28","v3.29","v3.30","v3.31","v3.32","v3.33","v3.34","v3.35","v3.36","v3.37","v3.38","v3.39","v3.40","v3.41","v3.42","v3.43","v3.44","v3.45","v3.46","v3.47","v3.48","v3.49","v3.50","v3.51","v3.52","v3.53","v3.54","v3.55","v3.56","v3.57","v3.58","v3.59","v3.60","v3.61","v3.62","v3.63","v3.64","v3.65","v3.66","v3.67","v3.68","v3.69","v3.70","v3.71","v3.72","v3.73","v3.74","v3.75","v3.76","v3.77","v3.78","v3.79","v3.80","v3.81","v3.82","v3.83","v3.84","v3.85","v3.86","v3.87","v3.88","v3.89","v3.90"]'), matrix.version) && '3.12.16' || '3.12' }}
+          python-version: ${{ contains(fromJSON('["v3.11","v3.12","v3.13","v3.14","v3.15","v3.16","v3.17","v3.18","v3.19","v3.20","v3.21","v3.22","v3.23","v3.24","v3.25","v3.26","v3.27","v3.28","v3.29","v3.30","v3.31","v3.32","v3.33","v3.34","v3.35","v3.36","v3.37","v3.38","v3.39","v3.40","v3.41","v3.42","v3.43","v3.44","v3.45","v3.46","v3.47","v3.48","v3.49","v3.50","v3.51","v3.52","v3.53","v3.54","v3.55","v3.56","v3.57","v3.58","v3.59","v3.60","v3.61","v3.62","v3.63","v3.64","v3.65","v3.66","v3.67","v3.68","v3.69","v3.70","v3.71","v3.72","v3.73","v3.74","v3.75","v3.76","v3.77","v3.78","v3.79","v3.80","v3.81","v3.82","v3.83","v3.84","v3.85","v3.86","v3.87","v3.88","v3.89","v3.90"]'), matrix.version) && '3.12.16' || '3.12' }}
 
       - name: Install dependencies
         run: |
@@ -154,8 +154,8 @@ jobs:
         if: ${{ contains(fromJSON('["v3.49","v3.50","v3.51","v3.52","v3.55","v3.56","v3.57","v3.58"]'), matrix.version) }}
         run: python -m pip install mpmath==1.3.0
 
-      - name: Ensure GMP headers for GST v3.21–v3.24
-        if: ${{ contains(fromJSON('["v3.21","v3.22","v3.23","v3.24"]'), matrix.version) }}
+      - name: Ensure GMP headers for GST v3.16–v3.24
+        if: ${{ contains(fromJSON('["v3.16","v3.17","v3.18","v3.19","v3.20","v3.21","v3.22","v3.23","v3.24"]'), matrix.version) }}
         run: |
           if ! dpkg-query -W -f='${Status}' libgmp-dev 2>/dev/null | grep -qx 'install ok installed'; then
             sudo apt-get update
@@ -185,6 +185,218 @@ jobs:
         run: |
           set -euo pipefail
           case "$GST_VERSION" in
+            v3.11)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              unset PYTHONOPTIMIZE
+              export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+              python -B build_evidence.py > "$out/check.log"
+              cmp release_checks/build_evidence.py.log "$out/check.log"
+              echo "PASS build_evidence.py"
+              python -B verify.py > "$out/check.log"
+              cmp release_checks/verify.py.log "$out/check.log"
+              echo "PASS verify.py"
+              python -B check.py > "$out/check.log"
+              cmp release_checks/check.py.log "$out/check.log"
+              echo "PASS check.py"
+              python -B make_tables.py > "$out/check.log"
+              cmp release_checks/make_tables.py.log "$out/check.log"
+              echo "PASS make_tables.py"
+              ;;
+            v3.12)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              unset PYTHONOPTIMIZE
+              export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+              python -B verify_finite.py > "$out/check.log"
+              cmp release_checks/verify_finite.py.log "$out/check.log"
+              echo "PASS verify_finite.py"
+              python -B verify_upper.py > "$out/check.log"
+              cmp release_checks/verify_upper.py.log "$out/check.log"
+              echo "PASS verify_upper.py"
+              python -B check_graphs.py > "$out/check.log"
+              cmp release_checks/check_graphs.py.log "$out/check.log"
+              echo "PASS check_graphs.py"
+              python -B make_tables.py > "$out/check.log"
+              cmp release_checks/make_tables.py.log "$out/check.log"
+              echo "PASS make_tables.py"
+              ;;
+            v3.13)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              unset PYTHONOPTIMIZE
+              export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+              python -B verify_cover.py > "$out/check.log"
+              cmp reproduction/verify_cover.py.log "$out/check.log"
+              echo "PASS verify_cover.py"
+              python -B verify_union.py > "$out/check.log"
+              cmp reproduction/verify_union.py.log "$out/check.log"
+              echo "PASS verify_union.py"
+              python -B verify_structure.py > "$out/check.log"
+              cmp reproduction/verify_structure.py.log "$out/check.log"
+              echo "PASS verify_structure.py"
+              python -B check_graphs.py > "$out/check.log"
+              cmp reproduction/check_graphs.py.log "$out/check.log"
+              echo "PASS check_graphs.py"
+              python -B reproduction/check_queries.py > "$out/check.log"
+              cmp reproduction/query_check.log "$out/check.log"
+              echo "PASS reproduction/check_queries.py"
+              python -B reproduction/check_specializations.py > "$out/check.log"
+              cmp reproduction/specializations.log "$out/check.log"
+              echo "PASS reproduction/check_specializations.py"
+              ;;
+            v3.14)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              unset PYTHONOPTIMIZE
+              export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+              python -B verify_counts.py > "$out/check.log"
+              cmp reproduction/verify_counts.py.log "$out/check.log"
+              echo "PASS verify_counts.py"
+              python -B verify_proof.py > "$out/check.log"
+              cmp reproduction/verify_proof.py.log "$out/check.log"
+              echo "PASS verify_proof.py"
+              python -B verify_lower.py > "$out/check.log"
+              cmp reproduction/verify_lower.py.log "$out/check.log"
+              echo "PASS verify_lower.py"
+              python -B check_graphs.py > "$out/check.log"
+              cmp reproduction/check_graphs.py.log "$out/check.log"
+              echo "PASS check_graphs.py"
+              python -B reproduction/check_queries.py > "$out/check.log"
+              cmp reproduction/queries.log "$out/check.log"
+              echo "PASS reproduction/check_queries.py"
+              python -B reproduction/check_specializations.py > "$out/check.log"
+              cmp reproduction/specializations.log "$out/check.log"
+              echo "PASS reproduction/check_specializations.py"
+              python -B reproduction/check_index.py > "$out/check.log"
+              cmp reproduction/index.log "$out/check.log"
+              echo "PASS reproduction/check_index.py"
+              python -B reproduction/check_six.py > "$out/check.log"
+              cmp reproduction/six.log "$out/check.log"
+              echo "PASS reproduction/check_six.py"
+              ;;
+            v3.15)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              unset PYTHONOPTIMIZE
+              export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+              python -B verify_previous.py > "$out/check.log"
+              cmp reproduction/verify_previous.py.log "$out/check.log"
+              echo "PASS verify_previous.py"
+              python -B verify_lists.py > "$out/check.log"
+              cmp reproduction/verify_lists.py.log "$out/check.log"
+              echo "PASS verify_lists.py"
+              python -B verify_proofs.py > "$out/check.log"
+              cmp reproduction/verify_proofs.py.log "$out/check.log"
+              echo "PASS verify_proofs.py"
+              python -B verify_profiles.py > "$out/check.log"
+              cmp reproduction/verify_profiles.py.log "$out/check.log"
+              echo "PASS verify_profiles.py"
+              python -B verify_reuse.py > "$out/check.log"
+              cmp reproduction/verify_reuse.py.log "$out/check.log"
+              echo "PASS verify_reuse.py"
+              python -B verify_graphs.py > "$out/check.log"
+              cmp reproduction/verify_graphs.py.log "$out/check.log"
+              echo "PASS verify_graphs.py"
+              python -B discovery/rebuild.py > "$out/check.log"
+              cmp reproduction/rebuild.log "$out/check.log"
+              echo "PASS discovery/rebuild.py"
+              python -B reproduction/check_alt.py > "$out/check.log"
+              cmp reproduction/alternate.log "$out/check.log"
+              echo "PASS reproduction/check_alt.py"
+              python -B reproduction/check_product.py > "$out/check.log"
+              cmp reproduction/product.log "$out/check.log"
+              echo "PASS reproduction/check_product.py"
+              python -B reproduction/check_examples.py > "$out/check.log"
+              cmp reproduction/examples.log "$out/check.log"
+              echo "PASS reproduction/check_examples.py"
+              python -B reproduction/check_queries.py > "$out/check.log"
+              cmp reproduction/queries.log "$out/check.log"
+              echo "PASS reproduction/check_queries.py"
+              ;;
+            v3.16)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              unset PYTHONOPTIMIZE
+              export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+              bash run.sh full > "$out/full.log"
+              cmp results/full.log "$out/full.log"
+              echo "PASS full replay"
+              python -B code/check_intervals.py > "$out/check.log"
+              cmp results/intervals.log "$out/check.log"
+              echo "PASS code/check_intervals.py"
+              python -B code/check_discovery.py > "$out/check.log"
+              cmp results/discovery.log "$out/check.log"
+              echo "PASS code/check_discovery.py"
+              python -B code/check_extrema.py > "$out/check.log"
+              cmp results/extrema.log "$out/check.log"
+              echo "PASS code/check_extrema.py"
+              python -B code/check_ties_dp.py > "$out/check.log"
+              cmp results/ties_dp.log "$out/check.log"
+              echo "PASS code/check_ties_dp.py"
+              g++ -O3 -std=c++17 code/splits.cpp -lgmpxx -lgmp -o "$out/splits"
+              python -B code/check_order.py "$out/splits" > "$out/check.log"
+              cmp results/order.log "$out/check.log"
+              echo "PASS check_order"
+              ;;
+            v3.17)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              unset PYTHONOPTIMIZE
+              export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+              bash run.sh full > "$out/full.log"
+              cmp results/final_full.log "$out/full.log"
+              echo "PASS full replay"
+              python -B code/check_search.py > "$out/check.log"
+              cmp results/final_search.log "$out/check.log"
+              echo "PASS code/check_search.py"
+              python -B discovery/compare.py > "$out/check.log"
+              cmp results/final_comparison.log "$out/check.log"
+              echo "PASS discovery/compare.py"
+              ;;
+            v3.18)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              unset PYTHONOPTIMIZE
+              export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+              bash run.sh full > "$out/full.log"
+              cat results/final_replay.log results/inherited_v317/final_full.log > "$out/expected.log"
+              cmp "$out/expected.log" "$out/full.log"
+              echo "PASS full replay"
+              ;;
+            v3.19)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              unset PYTHONOPTIMIZE
+              export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+              bash run.sh full > "$out/full.log"
+              cmp results/replay_full.log "$out/full.log"
+              echo "PASS full replay"
+              python -B validation/check_tables.py > "$out/check.log"
+              cmp results/final_tables.log "$out/check.log"
+              echo "PASS validation/check_tables.py"
+              python -B validation/check_indices.py > "$out/check.log"
+              cmp results/final_indices.log "$out/check.log"
+              echo "PASS validation/check_indices.py"
+              ;;
+            v3.20)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              unset PYTHONOPTIMIZE
+              export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+              bash run.sh full > "$out/full.log"
+              cmp results/final_replay_full.log "$out/full.log"
+              echo "PASS full replay"
+              python -B validation/check_manuscripts.py > "$out/check.log"
+              cmp results/final_manuscripts.log "$out/check.log"
+              echo "PASS validation/check_manuscripts.py"
+              python -B validation/check_interiors.py > "$out/check.log"
+              cmp results/final_interiors.log "$out/check.log"
+              echo "PASS validation/check_interiors.py"
+              python -B validation/check_path_order.py > "$out/check.log"
+              cmp results/final_path_order.log "$out/check.log"
+              echo "PASS validation/check_path_order.py"
+              ;;
             v3.21)
               out=$(mktemp -d)
               trap 'rm -rf "$out"' EXIT
@@ -858,6 +1070,24 @@ jobs:
           with fitz.open(pdf) as doc:
               assert len(doc) == record["pages"]
           print("Archived PDF identity and page count matched (%d pages; no TeX rebuild)" % record["pages"])
+          PY_PDF
+              ;;
+          esac
+
+          case "$GST_VERSION" in
+            v3.11|v3.12|v3.13|v3.14|v3.15|v3.16|v3.17|v3.18|v3.19|v3.20)
+              python -B - <<'PY_PDF'
+          import hashlib, os
+          from pathlib import Path
+          import fitz
+          expected = {11: (6, 'ac4062945ad200f94c43dc6de516cc511ce7fd17bcf68c5b9644256db138daf4'), 12: (8, 'cedca8d02e123e4ba2d35f758a0a17ba54e9657cf8763fee529a8ceca1db30aa'), 13: (8, 'bcbe3733531cf914afff5496313e20df4f66b0043ce236036ba56d6d9c9d42a9'), 14: (8, 'f759056ed0c88c91d55a2c9fd33b095daa03bc01276f0abfdbf7dfb825b591d6'), 15: (10, '43a1e5297c6ec68bb4f501adc1c9016a7aba086b94153b7ba124d440029df9c4'), 16: (10, 'b655128f22cd5a306c71f980246c9c1c0d4b4bb4d300db31bcff169e35ac0959'), 17: (12, 'bb5d3a78d3d2115cdedb5fb7441886e3eb132ec60fb03f9da8e58777374f7521'), 18: (12, '87173439c9b3882ca57defb417dae2b7f5f6b49d6ee261b997eea03704d4b720'), 19: (11, '9ffdce0ebe84fb17873c44413b269b1836882eb0778dc7a8ca7b5a32df1cc7e2'), 20: (11, '4ac459e90a031421840db17e0e4c44e921d973093496c48338469d5eefcf48db')}
+          n = int(os.environ["GST_VERSION"][3:])
+          path = Path("GST_v3.%d_EN.pdf" % n)
+          pages, digest = expected[n]
+          assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
+          with fitz.open(path) as doc:
+              assert len(doc) == pages
+          print("Archived PDF SHA-256 and page count matched (%d pages)" % pages)
           PY_PDF
               ;;
           esac

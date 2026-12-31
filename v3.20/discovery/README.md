@@ -1,0 +1,13 @@
+# From the v3.19 example to the finite calculation
+
+In the fourteen-element interval of v3.19 a short chain avoids every internal vertex used by the longer chains. A replacement on a proper subinterval cannot remove every internal vertex of a given chain. This gives a test for when two chains can be linked by changes with strictly smaller endpoints. The components of the interior, with comparison edges taken in either direction, are exactly the obstructions once all proper subintervals have been handled.
+
+The finite input is the realizable-set census inherited through v3.19. For each distinct upper vertex, every realizable descendant occurs in its own cap. The lookup therefore uses just one order on 593 distinct sets. The 5,729 intervals can be examined without listing the full population of covers. A second pass enumerates chains and merges them by shared interior vertices. For each disconnected case it is enough to keep one chain on each side.
+
+The census has two distinct consequences. First, the longest side required by any selected bridge has four steps. Every bridge also changes the length by at most one. Grouping the steps by coordinate now gives both a constructive bound and a proof that fixed-endpoint lengths contain no gaps. Second, to count concrete rules, it is enough to understand disconnected interiors of products. When more than one coordinate changes, only two independent cover steps give a disconnected interior. These are exactly the exchanges.
+
+There are three different multiplications in the computation. Ordinary multiplication combines choices of endpoints and adds shortest lengths and spreads. The shuffle product combines local paths when their order matters. Multiplication of the numbers of possible bridges counts minimum systems because choices on different intervals are independent.
+
+In the default run, `code/check_global.py` applies the product criterion to all 1,286,208 comparable pairs on 9,800 states and compares the counts with the product formulas. The 84-state test in `code/check_product.py` uses the two intervals in Figure 1. It builds the order, computes interior connectivity and enumerates every saturated chain in that product.
+
+A separate check in `validation/check_interiors.py` builds the comparability graph on the 9,800 states. For every pair it finds the components of the open interval by graph traversal and compares them with the prediction. It also tests arbitrary bounded replacements on local chains and on the 84-state product. These computations concern the downward-closed region defined by the three starting profiles. They do not enumerate all global histories.

@@ -1,0 +1,379 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.20 — Rewriting Saturated Reduction Histories in Blocks of at Most Four Steps},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25124149},pdfkeywords={Minimum witness covers; Saturated chains; Finite partially ordered sets; Path rewriting; Exact counting; Indexed reconstruction}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.20}
+\rhead{\sffamily\small\color{ink}FINAL VERSION}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 13 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.06}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\A}{\mathcal A}\newcommand{\D}{\mathcal D}
+\newcommand{\I}{\mathrm{I}}\newcommand{\II}{\mathrm{II}}\newcommand{\III}{\mathrm{III}}
+\newcommand{\dc}{\mathrel{\gtrdot}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\definecolor{rust}{HTML}{A04422}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.20\par}
+{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont
+Rewriting Saturated Reduction Histories\\in Blocks of at Most Four Steps\par}
+\vspace{6pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}
+{\par\small\sffamily\bref{10.5281/zenodo.25124149}\par}
+
+\subhead{Abstract}
+Can two saturated reductions between the same minimum witness covers be transformed into each other by changing short consecutive blocks? We study unordered violation profiles in the three reduction ideals of GST v3.18. A saturated step shrinks one record's violation set with no realizable set strictly in between. Each rewrite preserves the two ends of the block and leaves the rest of the history unchanged.
+
+Blocks of at most four steps on each side of a rewrite suffice for every pair of histories with the same endpoints. Three do not suffice, even for a reduced final profile. We give a constructive algorithm using exchanges of consecutive steps on different records and 771 reusable local rules. The bound concerns block length. A transformation may require many rewrites.
+
+\panel{\key{Fixed endpoints in the three ideals}\par\smallskip
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}\toprule
+Comparable pairs, including equality & 32,504,324,760,379,604,081,664\\
+Pairs with more than one saturated length & 521,177,028,499,773,195,264\\
+Largest difference between lengths & 3\\
+Pairs attaining this difference & 9,354,467,161,353,600\\\bottomrule
+\end{tabular*}\par}
+
+For every comparable pair the lengths form an integer interval. Exactly seventeen distinct local intervals are minimal under inclusion among those with unequal saturated lengths. Five have six elements, six have eight, and six have fourteen. The six-element example has one two-step chain and two three-step chains. The fourteen-element example makes the block bound sharp.
+
+The proof counts components of open intervals and separates movements of different records. If each rule specifies its entire pair of profile paths, a minimum complete system has exactly 98,326,972,394,864,640 reversible rules. We count all minimum systems under both rule conventions and give indexed reconstruction of endpoints and histories.
+
+\subhead{Scope}
+The numerical bounds and totals concern the three ideals. The four-step lower bound survives in the unrestricted order. All profile statements transfer to every fixed width of at least seven bits. Independent scientific verification remains open.
+
+\sect{Which histories are compared?}
+Fix one canonical word of the separated GST family on rings of 155 and 156 columns at storage times 62 and 63 [1--5]. The state set, in lexicographic order of $(a,b)$, is
+\[
+X=\{(\bot,a,b):0\le a\le b\le8\},\qquad |X|=45.
+\]
+The 140 cells are the distinct sets of size at least two among
+\[
+R_{b,c,d}=\{(\bot,a,b):d\le a\le c\},\qquad
+T_{c,d}=\{(\bot,a,b):d\le a\le b\le c\},
+\]
+with $0\le d\le\min(c,4)$, $c\le8$, and $c\le b\le8$ for rows. Cell IDs start at zero in order of size and then increasing lists of state IDs. Cell 139 is $X$.
+
+A six-bit record is an injection $f:X\to\{0,\ldots,63\}$. It violates precisely the cells
+\[
+V(f)=\{C:f\bmod 2^{\lceil\log_2|C|\rceil}\text{ fails to be injective on }C\}.
+\]
+A record answers a query when it violates none of the requested cells. A minimum cover supplies such a record for each answerable query of at most 37 cells. It has 65 records [1]. We work with their unordered profile of distinct violation sets [2,3]. Different labels for the same sets are identified.
+
+\subhead{The population and its coordinates}
+For $s\in\{\I,\II,\III\}$ let $B_{s,i}$ be the actual violation set of source $s$ at position $i$. The ideal $\A_s$ consists of the profiles obtained by taking one realizable $W_i\subseteq B_{s,i}$ at every position. The union $\A$ contains 822,085,189,632,000 profiles [4].
+
+Each $W$ has a nonempty set $E(W)$ of active reduced dictionary entries contained in it. Within a minimum cover these choices are pairwise disjoint [3]. Since $E(W_i)\subseteq E(B_{s,i})$, the unordered sets recover their positions uniquely in the source. Every reduction preserves this matching and the cover property. Thus each interval below a given profile is a product of local intervals. The rules for common profiles of I and II are given in Section 5.
+
+The table gives the v3.18 cap IDs at every position that can change in at least one ideal. Positions start at zero. Dashes and omitted positions indicate a fixed reduced record within the given ideal.
+\begin{center}\small
+\begin{tabular}{@{}l*{12}{r}@{}}\toprule
+Position & 2 & 3 & 6 & 7 & 9 & 11 & 12 & 14 & 15 & 16 & 17 & 18\\\midrule
+I & 2 & 3 & 7 & 0 & 10 & 4 & 8 & 9 & 11 & 1 & 13 & 12\\
+II & 2 & 3 & 6 & 0 & 10 & -- & 8 & 9 & 11 & 1 & 13 & 12\\
+III & 2 & 3 & 5 & 0 & -- & -- & 8 & 9 & 11 & 1 & 13 & 12\\\bottomrule
+\end{tabular}\end{center}
+\subhead{Ends, steps and rewrites}
+Write $P\ge Q$ if $Q$ is obtained by shrinking any number of coordinates of $P$, possibly none. A saturated history from $P$ to $Q$ is a chain of cover steps $P=P_0\dc P_1\dc\cdots\dc P_n=Q$. Each step changes one coordinate with no realizable intermediate. The lower profile $Q$ may still admit reductions. If $Q$ is reduced, the history is terminal. Equality gives one empty history.
+
+A rewrite replaces a consecutive subchain by another saturated subchain with the same ends. It is reversible. Its block length is the larger of the two edge counts. Every intermediate history must be saturated and keep the prescribed end profiles.
+
+\sect{Why disconnected interiors force rules}
+Let $[u,w]$ be a closed interval in a finite poset. Orient its saturated chains from $w$ down to $u$. On the open interval $(u,w)$ join two different vertices whenever they are comparable. We call a nonempty interior disconnected if this undirected graph has at least two components. Intervals with empty interior require no rule.
+
+A \emph{concrete rule} is an unordered pair of different saturated chains on the same interval. It applies inside any longer chain in which one side occurs consecutively. A system is \emph{complete} if it connects all saturated chains for every fixed pair of endpoints. We count distinct rules as path pairs, with no orientation and no multiplicity.
+
+\subhead{Lemma 1. Connectivity using shorter intervals}
+Suppose all chains in every proper subinterval of $[u,w]$ can already be connected. If the interior is nonempty, the components of the chains under these proper-subinterval rewrites correspond exactly to the components of $(u,w)$.
+
+\textit{Proof.} The interior vertices of any saturated chain form a nonempty clique. Replacing a proper block retains at least one interior vertex of the full chain, so the component cannot change.
+
+Two chains through a common interior vertex $v$ can be connected by changing their parts above $v$ and below $v$ separately. If $v$ and $z$ are comparable interior vertices, extend the ordered pair to a saturated chain through both. This connects the two classes through $v$ and $z$. Following a path of comparable vertices proves the converse.\finish
+
+\subhead{Lemma 2. Minimum complete systems}
+For every interval with $c\ge2$ interior components at least $c-1$ rules with precisely those endpoints are necessary. Choosing a tree on the components and one chain from each incident component for each edge suffices. The minimum size is the sum of $c-1$ over these intervals.
+
+\textit{Proof.} Only a rule on the entire interval can cross between the components of Lemma 1. In particular a rule with larger endpoints cannot be used within this interval. Connecting $c$ components takes at least $c-1$ edges. Induct on the number of elements of the interval. The singleton and cover cases have one chain each. In the induction step Lemma 1 supplies connectivity within each component, and the chosen edges connect them all.\finish
+
+\panel{\key{When there are two components}\par
+If there are $a$ chains through one component and $b$ through the other, exactly one rule is required on that interval. There are $ab$ possible choices for it. Choices at different intervals are independent by the same induction.}
+
+The lemmas use only finiteness and the definition of a reversible path replacement. The numerical results below depend on the specific GST order.
+
+\sect{The local census and the seventeen minimal intervals}
+Let $\mathcal V$ be the union of all local violation sets actually occurring in $\A$. The v3.18 census supplies 563 entries across fourteen nontrivial caps, with 538 distinct sets. Adding the remaining reduced sets occurring in the region gives $|\mathcal V|=593$ [4,5]. Sort by the integer mask $\sum_{j\in W}2^j$ to obtain vertex IDs $0,\ldots,592$. A vertex ID, a cell ID and a reduced dictionary ID refer to different objects.
+
+For each $w\in\mathcal V$, every realizable subset of $w$ is already present below the same source cap. Thus the inclusion test on $\mathcal V$ gives all its lower vertices. The test $u\subsetneq w$ with no $z$ satisfying $u\subsetneq z\subsetneq w$ gives 1,110 cover edges. There are 5,729 closed intervals including equal ends. We count each distinct pair of local sets once across overlapping caps.
+
+\subhead{Proposition 1. Complete list of disconnected local interiors}
+Exactly 771 local intervals have disconnected interiors. Each has two components. The columns below describe the chains through the components, with $a x^k$ denoting $a$ chains of length $k$. Row labels refer to closed interval size within this list.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Size & Intervals & First component & Second component & Choices per rule\\\midrule
+4 & 748 & $x^2$ & $x^2$ & 1\\
+6 & 5 & $x^2$ & $2x^3$ & 2\\
+7 & 6 & $x^3$ & $2x^3$ & 2\\
+8 & 6 & $x^2$ & $4x^3$ & 4\\
+14 & 6 & $x^3$ & $9x^4$ & 9\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textit{Finite verification.} For each comparable pair form the strict interior by the two subset tests. Flood the undirected comparability graph starting at each first unvisited vertex. For each component, sort saturated chains according to their first interior vertex. Suffix counts follow the recurrence in Section 6. The archive gives all components and a representative chain on either side of every required rule. A second check enumerates all 41,832 local chains and groups them by shared interior vertices, recovering exactly this table.\finish
+
+\subhead{Corollary. Minimal failures of equal length}
+An interval is graded here if all saturated chains between its two ends have the same length. This also gives a rank on that interval, since two different lengths in any subinterval extend to different lengths between the outer ends.
+
+A minimal non-graded interval must have disconnected interior. Otherwise Lemma 1 would connect all chains by length-preserving replacements in proper subintervals. Conversely the size 6, 8 and 14 rows have unequal lengths across components and constant length within each. A non-graded proper subinterval would give two different lengths within one component by extending both chains identically. Thus these $5+6+6=17$ intervals are precisely the minimal local failures.
+
+\sect{A sharp bound of four steps per block}
+\subhead{Theorem 1. Rewriting with fixed endpoints}
+Any two saturated histories with the same endpoints in $\A$ can be connected by exchanges of adjacent steps on distinct coordinates and by 771 reusable local rules. Every replacement has at most four steps on either side and changes the length by at most one. No system with block length at most three works, even if the final profile must be reduced.
+
+\textit{Proof of sufficiency.} Consecutive steps on distinct coordinates commute. Repeated adjacent exchanges group all steps by coordinate, preserving each local path. On each coordinate use one bridge per row instance of Proposition 1. Lemma 2 connects the local paths. Finally reverse the exchanges that grouped the target history. The table bounds both the block length and the length change.\finish
+
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt,
+ n/.style={font=\sffamily\footnotesize,rounded corners=2pt,inner sep=3pt,fill=fog,draw=sea,text=ink},
+ end/.style={n,fill=ink,draw=ink,text=white},
+ short/.style={n,fill=rust!8,draw=rust,text=rust},
+ normal/.style={draw=sea,line width=.75pt},quick/.style={draw=rust,line width=1pt}]
+\node[font=\sffamily\small\bfseries,text=ink] at (73,178) {Six elements};
+\node[font=\sffamily\small\bfseries,text=ink] at (301,178) {Fourteen elements};
+\node[end] (v565) at (73,154) {565};
+\node[short] (v558) at (20,80) {558};
+\node[n] (v551) at (72,108) {551};
+\node[n] (v564) at (129,108) {564};
+\node[n] (v550) at (101,56) {550};
+\node[end] (v530) at (73,10) {530};
+\draw[quick] (v565)--(v558)--(v530);
+\draw[normal] (v565)--(v551)--(v550)--(v530);
+\draw[normal] (v565)--(v564)--(v550);
+\draw[black!20] (163,5)--(163,174);
+\node[end] (v349) at (301,154) {349};
+\node[short] (v308) at (199,108) {308};
+\node[short] (v306) at (199,56) {306};
+\node[n] (v347) at (295,118) {347};
+\node[n] (v348) at (380,118) {348};
+\node[n] (v327) at (240,82) {327};
+\node[n] (v345) at (295,82) {345};
+\node[n] (v346) at (350,82) {346};
+\node[n] (v344) at (405,82) {344};
+\node[n] (v324) at (240,46) {324};
+\node[n] (v326) at (295,46) {326};
+\node[n] (v309) at (350,46) {309};
+\node[n] (v342) at (405,46) {342};
+\node[end] (v299) at (301,10) {299};
+\draw[quick] (v349)--(v308)--(v306)--(v299);
+\foreach \a/\b in {349/347,349/348,347/327,347/345,347/346,348/344,348/346,327/324,327/326,345/324,345/309,346/309,346/326,344/342,324/299,326/299,309/299,342/299}
+\draw[normal] (v\a)--(v\b);
+\end{tikzpicture}\par
+\small\textbf{Figure 1.} All cover edges in two intervals, read downward. Labels are local vertex IDs. The shorter path runs down the left of each interval. Crossings have no vertex.
+\end{center}
+
+\subhead{Proof of necessity}
+In the right diagram the chain $349,308,306,299$ has three steps. The nine chains through $347$ or $348$ have four steps. They contribute six and three chains respectively. No proper block replacement can cross the two interior components. A bridge between them must therefore include a four-step side.
+
+Place this interval at position 7 of source III with every other record fixed at a reduced choice. Vertex 299 has cell set $\{18,27,63,109\}=V_{48}$, so the bottom profile is reduced. This is the local obstruction of [5] in a new background. Every intermediate in the unrestricted order remains below this same upper profile, hence in the same ideal. This forces the lower bound even there.\finish
+
+The left diagram gives a smaller non-graded interval at position 6. It has polynomial $x^2+2x^3$. Its six vertices give the smallest possible size for a non-graded interval in this region by Proposition 1 and the product argument in Section 5. Vertex 530 has a further successor outside this interval, so this example has a nonterminal lower profile.
+
+\sect{How many rules are necessary?}
+The reusable convention allows a pair of local paths to act whenever the unchanged records permit it. An exchange of adjacent steps on distinct records is a separate general operation. In the concrete convention a rule specifies both full profile paths, including every stationary record. The same concrete rule can still be used inside longer histories.
+
+\subhead{Theorem 2. Two exact minimum counts}
+With exchanges available, the minimum number of reusable one-record rules is $771$. There are $2^{23}3^{12}=4{,}458{,}050{,}224{,}128$ minimum sets of such rules. For concrete rules, counting exchanges separately at each pair of full endpoints, the minimum is
+\[
+98{,}326{,}972{,}394{,}864{,}640.
+\]
+The number of minimum concrete systems is $2^{58{,}297{,}688{,}064{,}000}3^{100{,}663{,}492{,}608{,}000}$.
+
+\textit{Proof.} Every local interval can be embedded with the other records fixed. No step on another coordinate can occur between those ends. Thus Lemma 2 forces every local bridge. Proposition 1 and Theorem 1 give sufficiency and the product of the numbers of choices.
+
+In a product interval with at least two changing coordinates, a disconnected interior occurs exactly for two single cover steps. Indeed, unless the interval is such a square, all first-step vertices are connected. Steps in different coordinates have a common two-step descendant strictly above the bottom. Steps in the same coordinate connect via a step in another. Every interior vertex lies below some first-step vertex. In the exceptional square the two orders of the steps require one exchange.
+
+For an allowed product of upper profiles let $n_i$ count the allowed roots at position $i$, $e_i$ their total number of outgoing cover edges, and $b_{i,t}$ the number of local intervals of type $t$ in Proposition 1 starting there. The numbers of single-coordinate bridges and of exchanges are
+\[
+N_t=\sum_i b_{i,t}\prod_{j\ne i} n_j,\qquad
+N_{\rm swap}=\sum_{i<j}e_i e_j\prod_{k\ne i,j} n_k .
+\]
+Count the upper profile once by taking I, II outside I, and III. The I and II caps differ at positions 6 and 11, nested in opposite directions. Only position 6 needs restriction for II outside I, and only at the upper endpoint [4,5]. III has a disjoint first reduced choice. The table gives the resulting sums.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{\qquad}lr@{}}\toprule
+Kind & Concrete rules & Kind & Concrete rules\\\midrule
+Exchange & 93,035,468,234,096,640 & Size 6 & 4,779,565,056,000\\
+Size 4 & 5,184,467,914,752,000 & Size 8 & 1,593,188,352,000\\
+Size 7 & 50,331,746,304,000 & Size 14 & 50,331,746,304,000\\\bottomrule
+\end{tabular}
+\end{center}
+Multiply the choices from Proposition 1 once per concrete instance. The exponents are $N_6+N_7+2N_8$ and $2N_{14}$. Exactly $N_6+N_8+N_{14}=56{,}704{,}499{,}712{,}000$ concrete intervals are minimal non-graded intervals.\finish
+
+\sect{The possible lengths for a fixed pair}
+For a comparable pair $P\ge Q$, let $m(P,Q)$ be the shortest saturated length and $M(P,Q)$ the longest. Define the spread $d(P,Q)=M(P,Q)-m(P,Q)$. These quantities keep both ends fixed. The shortest strict terminal length in [5] allowed skipped vertices and a choice of final profile.
+
+\subhead{Theorem 3. No gaps and a sharp spread of three}
+Every integer from $m(P,Q)$ through $M(P,Q)$ occurs. The maximum spreads below I, II and III are respectively $1,2,3$. These bounds remain sharp when $Q$ is reduced, even with $P$ equal to the named source.
+
+\textit{Proof.} Connect a shortest path to a longest path using Theorem 1. Each rewrite changes length by at most one. The sequence must visit every integer length between its ends. This argument does not require a monotone sequence of rewrites.
+
+Projecting a saturated chain onto its coordinates produces local saturated chains. Conversely any interleaving of such paths is allowed. Both extremes add over coordinates, so the spread also adds. To evaluate each local interval exactly, write $p_{wu}(x)$ for the ordinary generating polynomial of saturated paths from $w$ to $u$. Then
+\[
+p_{ww}=1,\qquad p_{wu}(x)=x\sum_{w\dc z\ge u}p_{zu}(x)\quad(w>u).
+\]
+Every nonempty chain has a unique first edge. The lowest and highest nonzero degrees give its interval's two extremes.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Local order & Closed intervals & $d=0$ & $d=1$ & $d=2$\\\midrule
+Cap 0 & 1,044&1,029&15&0\\
+Cap 5 & 1,232&1,164&63&5\\
+Cap 6 & 168&162&6&0\\
+All distinct local intervals & 5,729&5,640&84&5\\\bottomrule
+\end{tabular}
+\end{center}
+The other eleven caps have spread zero throughout. The last row deduplicates overlaps and includes fixed reduced vertices. Each nonzero spread is confined to position 7 (cap 0 in all sources) or position 6 (cap 7, 6 or 5 in I, II or III). Hence the respective bounds are $1+0$, $1+1$ and $1+2$.
+
+For equality, reduce cap 0 to dictionary entry 48. At position 6 reduce the relevant cap to entry 82. The three local length ranges at position 6 are $\{6\}$, $\{6,7\}$ and $\{7,8,9\}$, respectively. At position 7 the range is $\{5,6\}$. All other positions can end at any reduced choice.\finish
+
+\panel{Allowing several final profiles can create gaps. For example, cap 7 has terminal lengths 2 and 6. Its two different endpoints have a single length each. The no-gap statement fixes the endpoint before counting.}
+
+\sect{Counting comparable pairs}
+\subhead{Theorem 4. All endpoint pairs and the terminal subset}
+The number of ordered pairs $(P,Q)$ with $P\in\A$ and $P\ge Q$ is
+\[
+32{,}504{,}324{,}760{,}379{,}604{,}081{,}664 .
+\]
+Of these, 16,242,165,168,840,000 have a reduced lower profile. The exact distribution by spread is as follows.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}\toprule
+$d$ & All comparable pairs & Reduced lower profile\\\midrule
+0 & 31,983,147,731,879,830,886,400 & 15,401,013,902,505,000\\
+1 & 519,745,795,024,086,094,464 & 832,528,619,707,500\\
+2 & 1,421,879,008,525,747,200 & 8,434,613,835,000\\
+3 & 9,354,467,161,353,600 & 188,032,792,500\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textit{Proof.} For each set $R_i$ of allowed upper vertices at position $i$, form
+\[
+F_i(x,y)=\sum_{w\in R_i}\sum_{u\le w}x^{m(w,u)}y^{d(w,u)} .
+\]
+For the terminal column restrict $u$ to minimal vertices. For each independent product of allowed upper vertices, multiply the 65 polynomials. Theorem 3 justifies addition of exponents. Each local pair is counted once, independent of its number of paths. Unique matching of the unordered profiles removes any ordering ambiguity.
+
+Sum the products for the three disjoint upper classes in Section 5. A separate calculation adds the three full ideals and subtracts the product for the intersection of I and II. Both calculations agree coefficient by coefficient. The coefficient of $x^0y^0$ counts equality and is 822,085,189,632,000 in the first column and 1,843,200 in the second.\finish
+
+\subhead{Which shortest lengths occur?}
+For spreads $0,1,2,3$, respectively, the shortest lengths occurring across all pairs fill $0$--$58$, $2$--$57$, $3$--$51$ and $6$--$47$. With reduced lower profiles they fill $0$--$58$, $3$--$57$, $6$--$51$ and $10$--$47$. There are 206 and 198 nonzero $(m,d)$ classes. These ranges follow from the full coefficient tables in \file{data/census.json}.
+
+\subhead{Reduced endpoints from each fixed source}
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Upper profile & $d=0$ & $d=1$ & $d=2$ & $d=3$ & Total\\\midrule
+I & 491,520&327,680&0&0&819,200\\
+II &368,640&368,640&81,920&0&819,200\\
+III &245,760&225,280&102,400&40,960&614,400\\\bottomrule
+\end{tabular}
+\end{center}
+These products fix each $R_i$ to the corresponding source vertex. For example, one in fifteen reduced endpoints from III has all four possible lengths for its particular pair.
+
+\sect{Two intervals attaining the maximum spread}
+\subhead{From local paths to global histories}
+If two local path count sequences are $a,b$, their combined counts are
+\[
+(a\star b)_n=\sum_{k=0}^n\binom nk a_k b_{n-k}.
+\]
+The chosen subset of $k$ positions determines where the first path acts. Apply this product across all coordinates. The ordinary product in Section 7 counts pairs, while this shuffle product counts ordered paths for one pair.
+
+\subhead{One start, two different stops}
+In III use the upper vertex 571 at position 6 and 349 at position 7. At each other position take the least vertex ID among the available reduced choices. Vertex 349 is the upper end of the fourteen-element interval in Figure 1. Keep the lower vertex at position 7 equal to 299. At position 6 first stop at 530 and then consider the reduced alternative 443.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}\toprule
+Local interval, upper to lower & Saturated path polynomial\\\midrule
+$349\to299$ & $x^3+9x^4$\\
+$571\to530$ & $2x^3+10x^4+29x^5$\\
+$571\to443$ & $5x^7+90x^8+293x^9$\\\bottomrule
+\end{tabular}
+\end{center}
+
+The two products give the following counts. Each row keeps the same two end profiles throughout.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Lower IDs at 6 and 7 & Length & Histories & Length & Histories\\\midrule
+$530,299$ & 6 & 40 & 8 & 7,924\\
+          & 7 & 980 & 9 & 32,886\\\midrule
+$443,299$ & 10 & 600 & 12 & 465,410\\
+          & 11 & 29,700 & 13 & 1,885,455\\\bottomrule
+\end{tabular}
+\end{center}
+For instance, the 40 shortest histories of the first pair arise from two choices of the three-step path at position 6, one at position 7 and $\binom63=20$ interleavings. The shortest lengths 6 and 10 attain the lower limits for spread three in Section 7.
+
+\subhead{A separate direct graph test}
+Take the product of the two intervals in Figure 1. Its 84 states give 986 comparable pairs and 6,984 saturated paths including empty paths. The full interval has 10 paths of length 5, 175 of length 6 and 630 of length 7, for a total of 815. With the supplied canonical rules restricted to blocks of length at most three, these paths form components of sizes 50 and 765. At four they form a single component. All 986 pairs pass the connectivity test at four. The upper vertex at position 6 here is 565, distinct from 571 in the preceding examples.
+
+\sect{Indexing endpoints, ranking paths and replaying changes}
+The two indices have different meanings. A pair index is conditional on population, shortest saturated length $m$ and spread $d$. A history index is conditional on this pair and a length $n$. Both start at zero. All commands below run at the root of the extracted archive.
+
+\subhead{Choosing an endpoint pair}
+The selector accepts \file{all}, \file{terminal} or a single named source I, II or III. A named source fixes the upper profile and requires a reduced lower profile. For the first two options, order the upper classes as I, II outside I, III. Within a class use the inherited 19 variable positions followed by 46 fixed positions. Local options are ordered by the two integer vertex IDs, upper first.
+
+If a local pair contributes $(a,b)$ to $(m,d)$, its block size is the coefficient of $x^{m-a}y^{d-b}$ in the remaining product of Section 7. A negative exponent gives zero. Subtract blocks until the selected one is reached. Ranking sums the preceding blocks. Matching first recovers the initial positions, then assigns each lower record to its unique upper record.
+
+\subhead{Choosing a path}
+With the local ends fixed, let $p_i(k)$ be the coefficient of $x^k$ in the local polynomial and $S_{i+1}$ the suffix shuffle product. At remaining length $n$ the block for local length $k$ has size
+\[
+p_i(k) S_{i+1}(n-k)\binom nk.
+\]
+Order by increasing $k$, lexicographic local vertex path, suffix index, and finally the lexicographic subset of shuffle positions. The subset index varies fastest. Projection onto the first coordinate and the remaining coordinates inverts this procedure. Vertex sets and steps determine ranks. The separate label checks validate stored realizations.
+
+\begin{quote}\fontsize{8.5}{11}\selectfont
+\verb|python3 -B code/choose.py --minimum 6 --spread 3 --length 9 --index last|\\
+\verb|python3 -B code/choose.py --rank examples/spread_short.json|\\
+\verb|python3 -B code/rewrite.py examples/six_short.json examples/six_long.json|
+\end{quote}
+
+\subhead{Constructing the transformation}
+The canonical bridge uses the lexicographically first chain in each component. Group both input paths by adjacent exchanges as in Theorem 1. On each local path use breadth-first search among paths with the same local ends, matching consecutive occurrences of either side of a bridge. Undo the target grouping in reverse order.
+
+The output gives the zero-based offset and the old and new steps of every change. The checker applies them in order, testing the bridge or the exchange and every resulting path. The construction guarantees the block bound. It makes no claim of minimizing the number of rewrites.
+
+\sect{Scope, evidence and references}
+\subhead{Width and unrestricted conclusions}
+At every fixed width $L\ge7$ the inherited decomposition gives 65 ordinary six-bit prefixes plus a single exceptional record with violation set $\{X\}$ for the corresponding 38-cell query problem [1,3--5]. The ordinary records succeed on $X$, and the exceptional record is reduced. Adding or removing that fixed coordinate preserves and reflects the profile order. The same map therefore identifies all intervals, chains and concrete blocks, and the exceptional coordinate contributes no reusable rule.
+
+Every intermediate profile of an interval with upper endpoint in $\A$ remains in that ideal. Thus the exhibited length differences and the necessity of four-step blocks persist in the unrestricted population. The upper bound of four, the spread bound of three and the numerical totals are established only on $\A$. The unrestricted totals and the unrestricted optimal block bound remain open. The counts identify all binary label realizations of the same profile.
+
+\subhead{Reproduction}
+Run \file{bash run.sh} under Linux or WSL with Python 3.10 or later, assertions enabled, Bash, C++17 and GMP development headers. It checks 175 inherited files and repeats the v3.19 default replay. The added code uses the Python standard library. The address-space limit is 27,500,000,000 bytes. The optional \file{bash run.sh full} needs NumPy.
+
+The direct local test recomputes all 593 violation sets from their labels and enumerates all local chains. It finds 66,930 undirected substitution edges and checks connectivity separately for every local pair. Integer evaluation of polynomials with a carry bound checks the pair counts. Summing over reduced endpoints recovers every saturated coefficient from [5].
+
+The selector tests cover 601 classes, 1,803 pair ranks and 9,786 history ranks. They include shuffled input orders and sixteen invalid requests. Direct residual hitting tests on four upper profiles in the examples, representing three distinct starts, give minimum 17 and the same 204 smallest obstructions [1]. These preparation checks depend on the inherited completeness results. Independent scientific verification remains open.
+
+\subhead{References}
+\begingroup\fontsize{10}{12.5}\selectfont\setlength\parskip{5pt}
+[1] Okino, K. (2026). Generative Structural Theory v3.14 --- Minimum Witness Covers for Optimal Prefix Reads. SD Lab LLC. \bref{10.5281/zenodo.25093453}
+
+[2] Okino, K. (2026). Generative Structural Theory v3.15 --- 2,288,053,248 Reduced Minimum Witness Covers for Optimal Prefix Reads. SD Lab LLC. \bref{10.5281/zenodo.25107704}
+
+[3] Okino, K. (2026). Generative Structural Theory v3.17 --- One Minimum Witness Cover Can Reach 819,200 Reduced Profiles. SD Lab LLC. \bref{10.5281/zenodo.25107725}
+
+[4] Okino, K. (2026). Generative Structural Theory v3.18 --- 822,085,189,632,000 Minimum-Cover Profiles Below Three Starting Covers. SD Lab LLC. \bref{10.5281/zenodo.25107737}
+
+[5] Okino, K. (2026). Generative Structural Theory v3.19 --- Exact Reduction Histories: Twelve to Fifty-Eight Steps from One Minimum Cover. SD Lab LLC. \bref{10.5281/zenodo.25124126}
+\endgroup
+\end{document}
