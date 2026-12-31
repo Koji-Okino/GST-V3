@@ -1,0 +1,308 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.32 — One Fixed Background Record Suffices for Every Realizable Count Profile},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25149712},pdfkeywords={Minimum path changes; Event-count profiles; Realizability; Subset sums; Finite certificates; Saturated histories}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.32}
+\rhead{\sffamily\small\color{ink}FINAL VERSION}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 14 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.08}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\definecolor{rust}{HTML}{A04422}
+\newcommand{\DD}{\mathsf D}
+\newcommand{\EE}{\mathsf E}
+\newcommand{\NN}{\mathsf N}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+
+\newcommand{\st}{\star}
+\newcommand{\gap}{\Delta}
+\newcommand{\sig}{\sigma}
+\newcommand{\win}{\mathcal W}
+\newcommand{\codes}[1]{\texttt{#1}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Sums}{\mathcal S}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.32\par}
+{\sffamily\bfseries\color{ink}\fontsize{20}{24}\selectfont
+One Fixed Background Record Suffices\newline
+for Every Realizable Count Profile\par}
+\vspace{5pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25149712}\par}
+
+\subhead{Abstract}
+GST v3.31 classified 12,656 formal event-count profiles: 10,683 admit matching background paths, 1,962 are realizable but require a path change, and eleven are impossible. It did not minimize the number of changed background records. We prove that every realizable profile needs at most one. The same record, position 3, suffices for all 1,962 profiles requiring a change, for every one of the twenty universal local path pairs.
+
+The possible locations of a sole changed record form exactly three classes. The set is $\{3\}$ for 1,054 profiles, $\{3,7\}$ for 593, and $\{3,7,15,17\}$ for 315. Thus record 3 is forced in every one-change realization of 1,054 profiles. When record 3 is the sole changed record, its lower endpoint must be 247, not 260.
+
+The proof reduces all eight maximum-height background configurations to one canonical configuration without increasing any record's minimum change cost. A recordwise dynamic program and a separate subset-sum criterion agree on every profile and every possible single-change location. A 49,016-byte certificate gives all 3,500 positive profile/location witnesses. They reconstruct actual histories with exactly the prescribed changed record. The optimization concerns realizations of aggregate profiles; it does not hold a supplied history or full cut assignment fixed.
+
+\panel{\key{No profile needs two changed background records}\par
+\[
+ 12{,}656=
+ \underbrace{10{,}683}_{\text{minimum }0}+
+ \underbrace{1{,}962}_{\text{minimum }1}+
+ \underbrace{11}_{\text{no realization}}.
+\]
+For every profile in the middle class, all background records except record 3 can use path zero in both histories. The retained nongraded record is position 6 and is not counted as a background change.}
+
+\subhead{What is new}
+The earlier existence cover could change several background records. This paper determines the exact minimum and every possible location of a single change. The underlying realization domain and all eleven structural exceptions are unchanged.
+
+\sect{Domain and the cost of one record}
+We use the domain and numbering of [1]. The retained nongraded interval is at position 6 of ideal III. Its twenty universal oriented local path pairs lie on $571\to v$, with $v\in\{497,489,479,443\}$. Reversal is identified as in [1]. All indices are zero-based. Background path equality means equality of the complete local vertex sequences, not equality of their interleaving positions.
+
+For a chosen local pair, let $H$ be its maximum path length and let $J$ be the central-index set of [1], with $l=\min J$ and $r=\max J$. Allowed event cut pairs lie in
+\[
+ A=\{0,1,2\}\times\{3,\ldots,H\},\qquad
+ B=\{4,\ldots,H\}\times\{0,1,2\}.
+\]
+The profile $t=(a,b,c,e,f)$ counts all of $A$, the central set $J\times\{1\}$ in $B$, the central set $\{1,2\}\times\{4\}$ in $A$, the boundary set $\{r+1,\ldots,H\}\times\{0\}$ in $B$, and the boundary set $\{0\}\times\{5,\ldots,H\}$ in $A$, respectively. Neutral counts are $a-c-f$ and $41-a-b-e$.
+
+The formal domain is
+\[
+\F=\{(a,b,c,e,f)\in\mathbb Z_{\ge0}^5:
+c+f\le a\le41,\ b+e\le41-a,\
+2b\ge a+e+2,\ 2c\ge42-a+f\}.
+\]
+It contains 12,656 profiles. By [1], eleven are impossible and the rest have actual realizations attaining the maximum rewrite gap in every minimum rule system. Define $\mu(t)$ as the least number of background records whose two local paths differ, over all such realizations. Put $\mu(t)=\infty$ when none exists. Endpoints and event orders may vary in this minimization.
+
+\subhead{Local contributions}
+For a record of positive height $k$, let $Q$ be the set of its attainable five-count contributions. Let $Q^0$ contain those attainable with matching paths. The eight-mark normalization of [1, Lemma 1] computes $Q$ from convex central/boundary colorings of connected event components.
+
+\panel{\key{Lemma 1. Exact local change cost}\par
+A vector $(\alpha,\beta,\gamma,\epsilon,\phi)\in Q$ belongs to $Q^0$ exactly when
+\[
+\begin{split}
+&\alpha=k,\quad\beta=\epsilon=0,\quad\gamma\phi=0,\qquad\text{or}\\
+&\alpha=0,\quad\gamma=\phi=0,\quad\beta\epsilon=0.
+\end{split}
+\]
+Its minimum record cost is zero in these cases and one otherwise. There are $4k+2$ vectors in $Q^0$.}
+
+\subhead{Proof}
+Matching paths order all events identically, so their cut pairs form a chain in the coordinatewise order. The chain cannot cross the incomparable rectangles or contain both central and boundary marks. This gives necessity. Conversely, use path zero and put neutral events first at a lower neutral mark, followed by the required central or boundary events. Each displayed vector has this realization. Any other attainable vector must use different paths, giving cost one. Each rectangle contributes two axes of length $k+1$ with their neutral endpoint identified, hence $4k+2$ vectors.\finish
+
+\sect{One canonical background covers all eight choices}
+The 41-event requirement forces the following nine positive record heights [1]. All other background records are fixed. The first lower endpoint listed is canonical.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+Record&Upper&Lower&$k$&$|Q|$&$|Q^0|$\\\midrule
+2&441&435&4&20&18\\
+3&273&247 / 260&4&76 / 20&18\\
+7&383&255&7&232&30\\
+12&57&49&4&20&18\\
+14&289&287&2&10&10\\
+15&242&93&9&394&38\\
+16&47&45&2&10&10\\
+17&428&72 / 73&7&212 / 212&30\\
+18&285&281 / 282&2&10 / 10&10\\\bottomrule
+\end{tabular}
+\end{center}
+There are $2\cdot2\cdot2=8$ endpoint configurations and twelve maximizing local intervals. The calculation checks all graded intervals below all 64 background sources; no other interval reaches a required maximum.
+
+\panel{\key{Lemma 2. Cost-preserving canonical domination}\par
+For every background record, each contribution attainable at any allowed endpoint is attainable at the canonical endpoint with the same minimum local change cost. Therefore minimizing changes, or deciding the sole changed record, loses no realizations by using the canonical background.}
+
+\subhead{Proof}
+Only records 3, 17 and 18 have alternative endpoints. Order each event poset by its path-zero event word. The canonical and alternative relations agree at records 17 and 18. At record 3, the canonical event word is $(270,271,265,267)$ and the alternative word is $(270,272,264,260)$. On positions $0,1,2,3$, the relations are
+\[
+ R_{247}=\{(1,2),(1,3)\},\qquad
+ R_{260}=\{(0,2),(0,3),(1,2),(1,3),(2,3)\}.
+\]
+Thus $R_{247}\subset R_{260}$. Every order-preserving cut assignment on the alternative order remains order-preserving on the canonical order after this relabelling. All five counts are preserved. This proves $Q_{260}\subseteq Q_{247}$; the other two alternatives give equality.
+
+Lemma 1 characterizes cost zero using only the contribution and height, which are unchanged. If the contribution has cost zero, reconstruct it with path zero; if it has cost one, every realization changes the record. Apply this separately to each record. For a profile requiring a change, a realization with exactly one changed record therefore transfers with the same changed-record identity. The converse is immediate because the canonical endpoints are allowed.\finish
+
+\subhead{Local data can be checked directly}
+Thirteen canonical components have seven poset types. Exhaustive enumeration of all 1,684 maps of those types into a four-element diamond agrees with the convex-color calculation. The twelve interval option sets give the table above. This local check is separate from the global dynamic program and the subset-sum test.
+
+\sect{The exact minimum: record 3 always suffices}
+\panel{\key{Theorem 1. A universal location for the sole change}\par
+For every local pair in the twenty-pair family,
+\[
+\mu(t)=\begin{cases}
+0,&\text{for the 10,683 matching-path profiles of [1]},\\
+1,&\text{for the other 1,962 realizable profiles},\\
+\infty,&t=(a,40-a,a-1,1,1),\quad15\le a\le25.
+\end{cases}
+\]
+Every profile with $\mu(t)=1$ has a canonical-background realization whose sole changed record is 3. All other background records use path zero on both sides.}
+
+\subhead{Proof}
+The matching-path criterion and structural exclusions of [1, Theorems 1--3] give the zero and infinite cases, and a lower bound of one for every remaining profile. The new location certificate contains an explicit record-3 witness for each of those 1,962 profiles.
+
+Each witness chooses an attainable contribution for record 3 and partitions the remaining eight records into central/boundary groups in the two rectangles. The verifier checks the local option, the capacity inequalities of Section 4, and the sum of all contributions. Its reconstruction assigns order-preserving cuts to record 3 and chain cuts along path zero to every other record. It then recovers actual local paths and interleavings. Their five counts equal the requested profile, and exactly record 3 changes. This proves the upper bound of one.
+
+The eight-mark palettes have the same order and category labels for all twenty local pairs [1]. The same witnesses therefore transfer to each pair. The same contribution has the same zero/one local cost by Lemma 1. Reconstruct every zero-cost record along path zero; the positive-cost record must change in every realization. Thus the changed-record identity is preserved without requiring identical local path indices across palettes. Lemma 2 supplies the lower-bound scope over all backgrounds.\finish
+
+\begin{center}
+\begin{tikzpicture}[x=1.2cm,y=.8cm,every node/.style={font=\sffamily\small}]
+\node[draw,circle,inner sep=4pt] (iso) at (0,1){270};
+\node[draw,circle,inner sep=4pt] (root) at (3,0){271};
+\node[draw,circle,inner sep=4pt] (a) at (2,2){265};
+\node[draw,circle,inner sep=4pt] (b) at (4,2){267};
+\draw[->,sea,thick] (root)--(a);\draw[->,sea,thick] (root)--(b);
+\node at (0,-.3){isolated};\node at (3,-.7){three-event component};
+\end{tikzpicture}\par
+\small\textbf{Figure 1.} The canonical record-3 event poset is one isolated event plus a three-event fork. Arrows indicate precedence; labels are inherited event identities.
+\end{center}
+
+\subhead{What the minimum does not say}
+This is an existential minimum over realizations of the five counts. It does not transform an arbitrary supplied pair while preserving its cuts, event orders or distance. Nor does it minimize the number of local rewrite moves on record 3. A changed record may have several possible pairs of local paths.
+
+\sect{Every possible location of a single change}
+For $\mu(t)=1$, define $C(t)$ to be the set of background records that can be the sole changed record in some realization. Endpoints are allowed to vary.
+
+\subhead{An exact residual criterion}
+Fix a candidate record $s$ with height $k_s$, and choose $u\in Q_s\setminus Q_s^0$. Set
+\[
+(\alpha,\beta,\gamma,\epsilon,\phi)=t-u,\qquad N=41-k_s.
+\]
+All five residual counts must be nonnegative. For a subset $R$ of the other eight records, write $k(R)=\sum_{i\in R}k_i$ and $\Sums(R)=\{k(T):T\subseteq R\}$. Let $R^c$ mean complement within those eight records. Then $s\in C(t)$ exactly when some $u,R$ satisfy
+\[
+\boxed{\begin{gathered}
+k(R)=\alpha,\\
+\Sums(R)\cap[\gamma,\alpha-\phi]\ne\varnothing,\\
+\Sums(R^c)\cap[\beta,N-\alpha-\epsilon]\ne\varnothing.
+\end{gathered}}
+\]
+Indeed, the other records must use matching paths. Assign $R$ to rectangle $A$. Its central-record capacity must lie between $\gamma$ and $\alpha-\phi$, leaving enough boundary capacity. The same argument applies to $B$. Conversely, choose the two capacity subsets and distribute the required events along path zero. This is the matching-path argument of [1] applied to eight records. For a profile requiring a change, the exceptional record cannot have a zero-cost contribution: replacing it by a matching realization would contradict $\mu(t)=1$.
+
+\panel{\key{Theorem 2. Three exact location classes}\par
+The complete distribution of $C(t)$ on the 1,962 one-change profiles is
+\[
+\begin{array}{c|r}
+C(t)&\text{profiles}\\\hline
+\{3\}&1{,}054\\
+\{3,7\}&593\\
+\{3,7,15,17\}&315.
+\end{array}
+\]
+When record 3 is the sole changed record, its lower endpoint is necessarily 247.}
+
+\subhead{Proof}
+For each of the 1,962 profiles and nine positive-height records, enumerate its finite local option set and all subsets in the displayed test. The 17,658 decisions give exactly the three sets above. Every positive decision is checked by one of the 3,500 location witnesses. The other 55 background records have height zero and cannot change.
+
+Lemma 2 proves completeness over all eight backgrounds. Replacing $Q_3$ by its 20-option set at lower endpoint 260 gives no positive decision on any of the 1,962 profiles, proving the endpoint assertion. The recordwise minimum-cost dynamic program independently reproduces the same three location masks; it does not supply the residual test's decisions.\finish
+
+Record 3 is therefore forced in every \emph{one-change} realization of 1,054 profiles. This does not forbid a realization with two or more changed records that avoids record 3.
+
+\sect{Exact counts and representative profiles}
+The location-class counts by the total number $a$ of events in rectangle $A$ are as follows. The matching and impossible columns are retained to display the entire formal domain.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+$a$&Matching&$C=\{3\}$&$C=\{3,7\}$&$C=\{3,7,15,17\}$&Impossible\\\midrule
+14&137&1&1&1&0\\
+15&234&121&2&2&1\\
+16&594&107&6&6&1\\
+17&820&97&92&10&1\\
+18&1139&89&84&17&1\\
+19&1272&85&77&77&1\\
+20&1394&83&75&75&1\\
+21&1349&83&75&76&1\\
+22&1276&85&80&22&1\\
+23&1008&91&86&14&1\\
+24&792&99&9&9&1\\
+25&420&111&4&4&1\\
+26&248&2&2&2&0\\\midrule
+Total&10683&1054&593&315&11\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\begin{tikzpicture}[x=.48cm,y=.009cm,every node/.style={font=\sffamily\scriptsize}]
+\draw[->] (-.7,0)--(13.1,0);\draw[->] (-.7,0)--(-.7,260);
+\foreach \y in {0,50,100,150,200,250}{\draw[black!15] (-.7,\y)--(12.7,\y);\node[left] at (-.7,\y){\y};}
+\foreach \a/\x/\y/\z in {14/1/1/1,15/121/2/2,16/107/6/6,17/97/92/10,18/89/84/17,19/85/77/77,20/83/75/75,21/83/75/76,22/85/80/22,23/91/86/14,24/99/9/9,25/111/4/4,26/2/2/2}{
+\pgfmathsetmacro{\xx}{\a-14}
+\fill[sea] (\xx-.29,0) rectangle (\xx+.29,\x);
+\fill[ink!55] (\xx-.29,\x) rectangle (\xx+.29,\x+\y);
+\fill[rust!70] (\xx-.29,\x+\y) rectangle (\xx+.29,\x+\y+\z);
+\node[below] at (\xx,-2){\a};}
+\end{tikzpicture}\par
+\small\textbf{Figure 2.} One-change profiles by $a$. Teal: $\{3\}$ only; blue-gray: $\{3,7\}$; rust: $\{3,7,15,17\}$. Each bar counts profiles, not histories.
+\end{center}
+
+\subhead{The three classes already occur at $a=14$}
+\begin{center}\small
+\begin{tabular}{@{}lcl@{}}\toprule
+Profile&$C(t)$&Record-3 path indices in our witness\\\midrule
+$(14,26,14,1,0)$&$\{3\}$&$3\to0$\\
+$(14,24,14,3,0)$&$\{3,7\}$&$0\to3$\\
+$(14,22,14,5,0)$&$\{3,7,15,17\}$&$0\to3$\\\bottomrule
+\end{tabular}
+\end{center}
+Path indices are lexicographic on vertex sequences. All three examples use retained paths 2 and 139 on $571\to497$. The matching profile $(20,21,20,0,0)$ uses path zero on every background record. An impossible tuple receives neither a history nor a finite change count.
+
+\sect{Actual constructions and certificate formats}
+For $(14,22,14,5,0)$, the record-3 part of the supplied minimal realization is
+\begin{center}
+\begin{tikzpicture}[x=.85cm,y=.8cm,every node/.style={font=\sffamily\small}]
+\node (s) at (0,0){273};\node (t) at (8,0){247};
+\node (a) at (2,1){270};\node (b) at (4,1){268};\node (c) at (6,1){252};
+\node (d) at (2,-1){271};\node (e) at (4,-1){265};\node (f) at (6,-1){261};
+\draw[->,sea,thick] (s)--(a);\draw[->,sea,thick] (a)--(b);\draw[->,sea,thick] (b)--(c);\draw[->,sea,thick] (c)--(t);
+\draw[->,rust,thick] (s)--(d);\draw[->,rust,thick] (d)--(e);\draw[->,rust,thick] (e)--(f);\draw[->,rust,thick] (f)--(t);
+\node[text=sea] at (4,1.7){path 0};\node[text=rust] at (4,-1.7){path 3};
+\end{tikzpicture}\par
+\small\textbf{Figure 3.} Two four-step paths on record 3. The full 65-record history inputs, including interleavings, are supplied in the archive.
+\end{center}
+The earlier generic witness for this profile changed four background records [1]. Our witness changes only record 3. The theorem concerns the shared five counts; preserving a particular older history or its distance is not a constraint.
+
+\subhead{Positive certificates}
+The location certificate has a 16-byte header and 3,500 records of fourteen bytes. A record stores the five counts, the changed-record number, a two-byte local-option index and three two-byte record-subset masks:
+\[
+                 16+3{,}500\cdot14=49{,}016\text{ bytes}.
+\]
+Its keys are exactly the positive profile/location pairs of Theorem 2. It includes one record-3 witness for every one-change profile. Matching profiles are constructed directly by the subset-sum rule.
+
+A second certificate records one minimum-cost local-option tuple for each realizable profile. It has nine two-byte indices after the five counts, giving $16+12{,}645\cdot23=290{,}851$ bytes. Both readers check the entire file, exact ordering, unique coverage, index bounds and contribution sums. The location reader also validates the three capacity masks before reconstructing actual histories.
+
+\subhead{Construct or verify}
+\begin{verbatim}
+python3 -B code/run.py --rebuild
+python3 -B code/realize.py 14 22 14 5 0 --out history.json
+python3 -B code/realize.py 14 22 14 5 0 --record 17
+python3 -B code/realize.py 14 26 14 1 0 --record 7
+python3 -B code/realize.py 20 21 20 0 0
+python3 -B code/realize.py 20 20 19 1 1
+\end{verbatim}
+The request using record 17 is feasible; the request using record 7 is rejected. The next request returns a zero-change history, and the last reports impossibility. The default changed record is 3. The archive includes 28 sample inputs, covering all twenty retained local pairs and every admissible record for the three displayed representative profiles.
+
+\sect{Verification, dependencies and limits}
+\subhead{Two global calculations}
+The first calculation is a nine-stage minimum-cost convolution over record contributions. It retains the least sum of zero/one local costs for every partial profile. Alongside the cost, it propagates the set of locations reachable with one positive-cost record and all other costs zero. The final frontier has 1,368,958 profiles before restricting to $\F$.
+
+The second calculation uses only the local option sets and the explicit residual subset-sum criterion. It gives all 17,658 one-change decisions without reading the dynamic program's intermediate states or witnesses. It also rejects all 1,962 record-3 requests at the alternative lower endpoint. Their complete classifications agree. They share finite local inputs; they are not unrelated scientific replications.
+
+\subhead{Executed scope}
+The verifier reconstructs 10,683 matching histories and all 3,500 certified profile/location histories on the representative retained pair, for 14,183 actual-history classifier calls. It checks exact changed-record sets, not only inequality satisfaction. It rebuilds all 28 stored examples, including every retained pair. All twenty palettes are checked for order and category agreement; the proof transfers the full classifications. It does not claim to enumerate every complete history or run every profile/location witness on every retained pair.
+
+With \codes{--rebuild}, the C++17 generator reproduces the full profile CSV, minimum-cost certificate and all nine stage sizes exactly. The location certificate is separately regenerated from the residual criterion. Python uses integer arithmetic and the standard library. Numerical processes and their children inherit the 27,500,000,000-byte address-space limit. Assertions must remain enabled. Measured timings, resource usage and saved-package readback are recorded in \codes{VALIDATION.md}.
+
+\subhead{Dependencies and review status}
+The sole direct mathematical reference is [1]: its event-poset data, eight-mark normalization, matching criterion, realization domain and eleven exclusions are used explicitly. The support/classifier files retained from that final package are identified by SHA-256. The source archive and all 47 manifest entries were verified. Earlier global maximum-gap proofs are inherited through [1], not re-proved here. No fresh earlier-version distance-solver run is claimed for this version.
+
+The draft received a separate computational review, with no mathematical findings reported. This final version also reruns the distributed verifier and both certificate reconstructions. The calculations use shared finite inputs and earlier theorems. The review scope, reproduction commands and saved-package recomputation are documented in the archive.
+
+\subhead{Questions left open}
+The result minimizes the number of changed background records for a five-count profile. It does not minimize local rewrite distance, characterize every pair of local paths on record 3, or optimize under a fixed full cut-multiplicity array. It also does not classify permitted changed-record sets of size two or more. These are different refinement problems.
+
+\subhead{Reference}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.31 --- Eleven Count Profiles Satisfy the Inequalities but Cannot Be Realized. SD Lab LLC. \bref{10.5281/zenodo.25149701}\par}
+\end{document}
