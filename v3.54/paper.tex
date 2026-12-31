@@ -1,0 +1,231 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref}
+\DisableLigatures{encoding = T1, family = pcr}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.54 — Recovering the Square-Root Transition from Its Borel Transform},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25239720},pdfkeywords={Cost traces, Square-root transition, Borel transform, Laplace integral, Boundary values, Stokes jump, Absolute convergence}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.54}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 16 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.08}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.54\par}
+{\sffamily\bfseries\color{ink}\fontsize{16}{21}\selectfont
+Recovering the Square-Root Transition\\from Its Borel Transform\par}
+\vspace{5pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25239720}\par}
+\subhead{Abstract}
+The large-scale expansion of the square-root transition diverges at every finite positive scale. Its Borel transform has infinitely many branch points on the integration axis. We prove that averaging the two boundary values before integration recovers the original maximum integral for every positive scale. We also find the exact threshold for absolute summation of the separate branch contributions and compute the jump across the axis.
+
+\subhead{The function and the prescription}
+Put $b(a)=a(1-a)$ and $x=s^2/8>0$. The transition in [1] is
+\[
+ \Psi(s)=\int_0^1\max_{0\le u\le1}
+ \left\{2\log(1+e^{-4x b(u)})-4x\frac{(u-a)^2}{b(a)}\right\}\dd a .
+\]
+Endpoint values of the integrand are immaterial. For $\Psi(s)\sim\sum_{k\ge1}A_ks^{-2k}$ define
+\[
+ B(y)=\mathcal B(y/8)=\sum_{k\ge1}\frac{A_k}{8^k k!}y^k .
+\]
+The germ has radius one. Its positive branch points are the integers [2]. Write $B_\pm$ for continuation just above and below the positive axis, with continuous boundary limits at the integers. Use $B_0=(B_++B_-)/2$.
+
+\panel{\key{Theorem 1. Real reconstruction.} For every $s>0$,
+\[
+ \boxed{\displaystyle\Psi(s)=x\int_0^\infty e^{-xy}B_0(y)\,\dd y.}
+\]
+The integral converges absolutely. The proof identifies the continuation selected by the original variational problem.}
+
+\subhead{Why the order matters}
+Above the first branch point each square root contributes opposite imaginary values on the two sides. Averaging removes these contributions exactly. Keeping them leads to a second question about summability. In Section 3 we find a positive threshold for the sum of their absolute integrals. Section 4 gives the jump, whose first term is $2i\sqrt{\pi/x}\,e^{-x}$. Neither assertion estimates the error after truncation.
+
+\sect{The inverse and its two boundary values}
+\subhead{An exact input from the maximum}
+In [1, Section 3], take $T=4x$, $w(p)=\log((1-p)/p)$ and $v=4z$. For $0\le v\le1$ the inverse $X$ is the solution in $[0,1/2]$ of
+\[
+ X=(1-D)/2+pDX(1-X),\qquad D=\sqrt{1-v}.
+\]
+For $v>1$ the real inverse is extended by $X=1/2$. The positive integral in [1] and reversal of the integration order give
+\[
+ \Psi(s)=4x\int_0^{1/2}\int_0^{w(p)/x}X\,\dd v\,\dd p
+ =4x\int_0^\infty\int_0^{e^{-xv}}\widehat H_0(v,r)\frac{\dd r}{r}\,\dd v .
+ \tag{1}
+\]
+Here $p=r/(1+r)$, $\dd p=p(1-p)\dd r/r$, and $\widehat H_0=p(1-p)X$ uses the extended inverse. The hat indicates the change from $z$ to $v$.
+
+\subhead{Where the extension comes from}
+With $c=r(2+r)$ the quadratic root from [2, Section 1] is
+\[
+ \widehat H(v,r)=\frac{r}{2(1+r)^2}
+ +\frac{\sqrt{1+cv}-(1+r)}{2(1+r)^2D}
+ =\frac{r}{2(1+r)^2}\left(1-\frac{(2+r)D}{\sqrt{1+cv}+1+r}\right).
+ \tag{2}
+\]
+For $v>1$ the upper value of $D$ is $-i\sqrt{v-1}$ and the lower value is its conjugate. The inner radical stays positive for $r\ge0$. Thus (2) has real part $r/[2(1+r)^2]$ on the cut, precisely the prescribed extension. At $v=1$ use the last expression.
+
+\subhead{Coefficients in the auxiliary variable}
+Write $h_m(v)=[r^m]\widehat H(v,r)$ and use superscripts $+, -, 0$ for the upper, lower and averaged values. By [2, Section 2],
+\[
+ h_m(v)=a_m+\sum_{\ell=1}^m d_{m\ell}D^{2\ell-1},\qquad
+ a_m=(-1)^{m-1}m/2,\quad
+ d_{m\ell}=-\frac{C_{\ell-1}}{4^\ell}[r^m]\frac{c^\ell}{(1+r)^{2\ell+1}},
+ \tag{3}
+\]
+where $C_j=\binom{2j}j/(j+1)$. In particular $h_m^0(v)=a_m$ for $v\ge1$. For $0<v<1$ the zeros of $1+cv$ in $r$ have modulus $v^{-1/2}$. Hence for all $v>0$ and $0\le r<1$,
+\[
+ \widehat H_0(v,r)=\sum_{m\ge1}h_m^0(v)r^m .
+\]
+For $v>1$ this identity uses only the constant in (3). The complex series may have a much smaller radius there.
+
+\sect{From a finite continuation to a series}
+\subhead{The tail near zero}
+We claim the locally convergent representation on either side of the axis
+\[
+ B_\pm(y)=4\sum_{m\ge1}\frac{h_m^\pm(y/m)}{m^2}. \tag{4}
+\]
+A formal sum of the continuations in [2] would require justification. Differentiate (2) for $|v|<1$ to obtain
+\[
+ 4\partial_v\widehat H=(1-v)^{-3/2}
+ \left(p+\sum_{j\ge1}(-1)^j b_j c^j v^j\right),
+ \qquad b_j=4^{-j}\binom{2j}j.
+\]
+Since $[r^m]c^j=0$ unless $j\le m\le2j$ and the coefficient sum is $3^j$, for $|v|\le1/6$ we have
+\[
+ |4h'_m(v)|\le(6/5)^{3/2}\left(1+\sum_{j\ge1}2^{-j}\right),
+ \qquad |h_m(v)|\le |v|.
+ \tag{5}
+\]
+Here $h_m(0)=0$. On $|y|\le R$ the tail $m>6R$ is therefore normally convergent. Near zero its full sum has coefficient of $y^k$ equal to
+\[
+ 4\sum_{m\ge1}\frac{[v^k]h_m(v)}{m^{k+2}}=\frac{A_k}{8^k k!}
+\]
+by the moment formula in [2, Section 1]. Continuing the finite head and enlarging $R$ proves (4), including the continuous limits. This argument does not expand (2) at a large positive $r$ on the cut.
+
+\subhead{A real bound away from zero}
+Put $q=-r$ and $N(v,q)=(\sqrt{1-2vq+vq^2}-(1-q))/(1-q)^2$. Then
+\[
+ -2\partial_v N=((1-q)^{-2}-1)(1-2vq+vq^2)^{-1/2}. \tag{6}
+\]
+For $0\le v\le1$, factor the quadratic as $(1-\alpha q)(1-\bar\alpha q)$ with $|\alpha|=\sqrt v$. The absolute coefficient of degree $j$ of the inverse radical is at most $\sum_{i=0}^j b_i b_{j-i}=1$. Thus $|[q^m]\partial_vN|\le m(m+3)/4$. Since $N(1,q)=0$, division by $2D$ in (2) costs at most $m(m+3)\sqrt{1-v}/8$ after integration. In particular
+\[
+ |h_m^0(v)|\le m^2\qquad(v\ge0,\ m\ge1).
+ \tag{7}
+\]
+The estimate includes the constant $a_m$. Equations (5) and (7) give $B_0(y)=O(1+y)$ by splitting at $6y$.
+
+\sect{Real reconstruction and the absolute threshold}
+\subhead{Proof of Theorem 1}
+The bound on $B_0$ in Section 2 holds also for the sum of the absolute values of the averaged terms in (4). Thus we may integrate term by term and put $y=mv$:
+\[
+ x\int_0^\infty e^{-xy}B_0(y)\dd y
+ =4x\int_0^\infty\sum_{m\ge1}\frac{h_m^0(v)}m e^{-mxv}\dd v.
+\]
+For each $v>0$ the sum equals $\int_0^{e^{-xv}}\widehat H_0(v,r)\dd r/r$ by Section 1. Now (1) proves the assertion.\finish
+
+\subhead{Theorem 2. When the individual contributions are summable}
+Define $S_\pm=x\int_0^\infty e^{-xy}B_\pm(y)\dd y$ whenever absolutely convergent. For either sign,
+\[
+ \boxed{\displaystyle
+ 4x\sum_{m\ge1}\frac1m\int_0^\infty e^{-mxv}|h_m^\pm(v)|\,\dd v<\infty
+ \quad\Longleftrightarrow\quad x\ge x_* .}
+\]
+Here
+\[
+ x_*=\max_{0<t<1}-(1-t^2)\log(1-t)=0.614043224\ldots .
+\]
+In this range $S_\pm$ exist and $(S_++S_-)/2=\Psi(s)$. Below it the test concerns the individual terms, leaving open cancellation between them in the full lateral integrals.
+
+\subhead{Proof. A series with one sign}
+Only the imaginary parts on $v>1$ remain to be tested. Put
+\[
+ R(v)=1-\sqrt{1-1/v},\qquad
+ J(v,q)=\frac{1-q-\sqrt{1-2vq+vq^2}}{2(1-q)^2\sqrt{v-1}} .
+\]
+For $v>1$ the factors of the quadratic have positive reciprocal roots $v\pm\sqrt{v(v-1)}$. In (6) every coefficient of positive degree on the right is strictly positive. Integrating from 1 to $v$ proves
+\[
+ J(v,q)=\sum_{m\ge1}|\Im h_m^+(v)|q^m,\qquad
+ \operatorname{sign}\Im h_m^+(v)=(-1)^{m-1}.
+\]
+Indeed $J=-N/(2\sqrt{v-1})$ and $r=-q$. The radicand $1-2vq+vq^2$ has a simple zero at $q=R(v)$. Thus $J$ has a branch point there, although $J(v,R(v))$ is finite and positive. This gives the exact radius. The series also converges at $R(v)$ by monotone convergence and finiteness of the radical expression. Division of its coefficients by $m$ leaves the radius unchanged.
+
+\sect{The boundary case and the jump}
+\subhead{Completion of Theorem 2}
+The condition $e^{-xv}\le R(v)$ for every $v>1$ gives $x\ge x_*$ on setting $t=\sqrt{1-1/v}$. The derivative of the objective is $1+t+2t\log(1-t)$. Its zero is unique since $-2\log(1-t)$ increases from zero to infinity and $1+1/t$ decreases. The objective tends to zero at both ends. If $x<x_*$, the series with coefficients divided by $m$ diverges on an open interval of $v$, so Tonelli's theorem gives divergence of the absolute sum.
+
+For $x\ge x_*$ that series is bounded by $J(v,q)$ at $q=e^{-xv}$. Rationalizing gives
+\[
+ J=\frac{\sqrt{v-1}\,q(2-q)}
+ {2(1-q)^2(1-q+\sqrt{1-2vq+vq^2})}
+ \le\frac{\sqrt{v-1}\,e^{-xv}}{(1-e^{-x_*})^3}.
+\]
+This integrable bound includes equality at the threshold. Theorem 1 now gives the mean.\finish
+
+\subhead{Theorem 3. The upper value minus the lower value}
+For $x\ge x_*$,
+\[
+ \boxed{\displaystyle S_+-S_-=8ix\sum_{m\ge1}\frac{e^{-mx}}m
+ \sum_{\ell=1}^m \frac{(-1)^\ell d_{m\ell}\Gamma(\ell+1/2)}
+ {(mx)^{\ell+1/2}} .} \tag{8}
+\]
+In particular as $x\to\infty$,
+\[
+ S_+-S_-=2i\sqrt{\pi/x}\,e^{-x}
+ \left[1-\frac{e^{-x}}{2^{3/2}}
+ \left(\frac54+\frac{3}{16x}\right)+O(e^{-2x})\right]. \tag{9}
+\]
+\key{Proof.} Theorem 2 permits integration by mode. The upper imaginary part of $D^{2\ell-1}$ is $(-1)^\ell(v-1)^{\ell-1/2}$ for $v>1$. Its Laplace integral gives (8), with the inner finite sum taken first. From (3), $d_{11}=-1/2$, $d_{21}=5/4$ and $d_{22}=-1/4$.
+
+For any fixed $M$, the remainder in (8) after $M$ modes is $O_M(x^{-1/2}e^{-(M+1)x})$. Indeed the first omitted polynomial gives this bound directly. For $m\ge M+2$ extract $e^{-(M+2)(x-x_*)}$ from $e^{-m(x-x_*)v}$ and apply Theorem 2 at $x_*$. The resulting $O_M(xe^{-(M+2)x})$ suffices. This proves (9).\finish
+
+\sect{Checks and interpretation}
+\subhead{What happens at small scale}
+The critical scale is $s_*=\sqrt{8x_*}=2.216381237\ldots$. For example $s=1$ lies below it. Equation (1) still computes the mean integral there, even though summing the absolute integrals of the full complex modes fails. This distinction explains why the proof of Theorem 1 starts with the real extension.
+
+\subhead{Two numerical routes}
+The accompanying program evaluates the original maximum by the scalar fixed point of [1, Section 1]. With $B_a=b(a)$ the iteration updates $p$ by
+\[
+ u=\frac{a-pB_a}{1-2pB_a},\qquad p_{\rm new}=(1+e^{4xb(u)})^{-1}.
+\]
+A second calculation uses (1) and (2), with $v=1-t^2$ below the cut. The part above it can be integrated exactly:
+\[
+ 4x\int_1^\infty\int_0^{e^{-xv}}\frac{\dd r\,\dd v}{2(1+r)^2}
+ =2\log(1+e^{-x}).
+\]
+\begin{center}
+\begin{tabular}{rlll}
+\toprule
+$s$ & $\Psi(s)$ & $2\log(1+e^{-x})$ & Absolute mode test\\
+\midrule
+1 & 1.309578939 & 1.265198071 & diverges\\
+2 & 1.100427491 & 0.948153968 & diverges\\
+3 & 0.820331802 & 0.562300272 & converges\\
+4 & 0.552648555 & 0.253856022 & converges\\
+8 & 0.121050492 & 0.000670813 & converges\\
+\bottomrule
+\end{tabular}
+\end{center}
+These rounded values illustrate the identity. The proof uses no quadrature. The code also compares (8) with direct integration of the imaginary part of (2), and bounds $x_*$ by rational logarithm estimates.
+
+\subhead{Scope}
+The jump is purely imaginary. Its magnitude cannot be read as the error of a real partial sum. The reconstruction relies on the extension in [1] and does not give uniqueness from asymptotic coefficients alone. We make no claim about finite-grid convergence.
+
+\subhead{References}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.52 --- A Unique Maximizer and the Zeta Tail of the Square-Root Transition. SD Lab LLC. \bref{10.5281/zenodo.25239607}\par
+[2] Okino, K. (2026). Generative Structural Theory v3.53 --- Factorial Growth and Borel Singularities of the Square-Root Transition. SD Lab LLC. \bref{10.5281/zenodo.25239665}\par}
+\end{document}
