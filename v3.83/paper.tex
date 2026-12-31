@@ -1,0 +1,345 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.83 — A Strict Seven-Thirds Bound for Five Binary Forms},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25327168},pdfkeywords={Binary forms, Vandermonde products, Polynomial gcd, Degree bounds, Cubic interpolation, Logarithmic derivatives, Residues}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.83}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 19 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt}\setlength\emergencystretch{1.5em}\linespread{1.13}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.83\par}
+{\sffamily\bfseries\color{ink}\fontsize{18}{22}\selectfont A Strict Seven-Thirds Bound\\for Five Binary Forms\par}
+\medskip
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25327168}\par}
+
+
+\subhead{Abstract}
+We prove a strict bound for the degree of the greatest common divisor of ten triple Vandermonde products. The argument works over the reals and allows repeated roots. Equality would give five rational functions whose derivatives are interpolated by a common cubic. An affine change of the five values produces a second cubic with zero constant term. The logarithmic derivative of a ratio then forces a numerator to have more zeros than its degree allows.
+
+\subhead{The bound}
+Let $I=\{1,2,3,4,5\}$. Take distinct homogeneous forms $F_i\in\R[X,Y]_n$ of degree $n>0$, with $F_1=0$ and $\gcd_i F_i=1$. Put
+\[
+ \mathcal V=\gcd_{i<j<k}\big((F_i-F_j)(F_i-F_k)(F_j-F_k)\big). \tag{1}
+\]
+\panel{\key{Theorem 1.} For every such family,
+\[
+ \deg\mathcal V<\frac{7n}{3},\qquad
+ \deg\mathcal V\le\left\lfloor\frac{7n-1}{3}\right\rfloor. \tag{2}
+\]
+In particular the same bound holds over $\Q$.}
+
+\subhead{From degree 36 to arbitrary degree}
+At degree 36 the five singleton degrees would have to be $(4,2,2,2,2)$ up to permutation. Section 5 rules this out using just the first cubic. One rational function needs 26 distinct poles but has room for only 24.
+
+The proof for all degrees takes one more step. At equality write $n=3m$. For a singleton factor of degree $\alpha_i$, a numerator degree is at most $m-3\alpha_i-2$. The same numerator must have at least $4m/3-3\alpha_i$ zeros counted with multiplicity. The difference is positive and independent of the label.
+
+We give the full argument, including the reduction to two classes and the interpolation identities. In particular the exclusion of degree 30 here is independent of the nonexistence argument in [4].
+
+\sect{Two classes at a root of the gcd}
+Work over $\C$ for root counts. Choose real coordinates so that infinity avoids the zeros of all ten differences. Write $x=X/Y$ and use the same letters for dehomogenized polynomials. Each difference has degree exactly $n$. The five forms have no common complex projective zero, since such a zero would give a common real linear or quadratic factor. Similarly the degree of the gcd is unchanged by passage to $\C$.
+
+\subhead{The split at full multiplicity}
+Let $p$ be a root of $\mathcal V$ of multiplicity $r$ and put $t=x-p$. Some $F_v$ is a unit at $p$. The triple containing $1,v,i$ gives $t^r\mid F_v F_i(F_i-F_v)$ for $i\ne1,v$. At most one of $F_i,F_i-F_v$ vanishes at $p$. Hence every value is congruent to $0$ or to $F_v$ modulo $t^r$, and both classes occur.
+
+Assign $t^r$ to $a_i$ when the smaller class is $\{i\}$, and to $b_{ij}=b_{ji}$ when it is $\{i,j\}$. Multiply the assigned powers, taking empty products to be one. The fifteen monic polynomials are pairwise coprime and real, since conjugation preserves each assignment. Write
+\[
+ D=\prod_i a_i,\qquad B=\prod_{i<j}b_{ij},\qquad
+ d=\deg D,\qquad e=\deg B,\qquad \deg\mathcal V=d+e. \tag{3}
+\]
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\small]
+\foreach \x in {0,7.45}{
+\foreach \i in {0,1,2,3,4}{\coordinate (p\i) at (\x+1.03*\i,0);}
+\ifdim\x pt=0pt
+\foreach \i/\j in {1/2,1/3,1/4,2/3,2/4,3/4}{\draw[sea] (p\i) to[bend left=45] (p\j);}
+\node[ink] at (\x+2.06,-.65) {One and four \enspace$\cdot$\enspace six differences};
+\else
+\foreach \i/\j in {0/1,2/3,2/4,3/4}{\draw[sea] (p\i) to[bend left=45] (p\j);}
+\node[ink] at (\x+2.06,-.65) {Two and three \enspace$\cdot$\enspace four differences};
+\fi
+\foreach \i in {0,1,2,3,4}{\fill[ink] (p\i) circle (2.5pt);}
+}
+\end{tikzpicture}
+\end{center}
+
+\subhead{Counting differences}
+A singleton split contributes its multiplicity to at least six differences, those within the group of four. A pair split contributes to at least four, one inside the pair and three inside its complement. Summing over all roots gives
+\[
+ 6d+4e\le10n. \tag{4}
+\]
+If equality holds, each within-class difference has precisely the assigned order, each cross-class difference is a unit there and there are no further zeros of any difference. This accounts for all multiplicities without a squarefreeness hypothesis.
+
+\sect{The equality case of the degree count}
+\subhead{A quartic that detects the pair splits}
+Use the centered quartic of [1, Section 1]. For $y_i=F_i-\sum_j F_j/5$ put
+\[
+ P_k=\sum_i y_i^k,\qquad \Phi=30P_4-7P_2^2. \tag{5}
+\]
+At a pair split of order $r$, the vector $y$ modulo $t^r$ is a scalar multiple of a permutation of $(3,3,-2,-2,-2)$. At this vector $\Phi=0$ and the five components $120y_i^3-28P_2y_i$ of its gradient are all $720$. The gradient therefore annihilates all vectors of sum zero, also after scaling. Expanding about the indicated multiple, with the error divisible by $t^r$ and of sum zero, gives $t^{2r}\mid\Phi$. Hence $B^2\mid\Phi$.
+
+To check nonvanishing, specialize at a real point with five distinct values. On the compact set $\sum y_i=0$, $P_2=1$, a minimum of $P_4$ has all entries satisfying one cubic $4z^3-\lambda z-\mu=0$ by Lagrange multipliers. Two distinct values of multiplicities $1+4$ or $2+3$ give $13/20$ or $7/30$. With three distinct values their unweighted sum is zero as well. For multiplicities $3+1+1$ the repeated value is zero, giving $1/2$. For $2+2+1$ the singleton is zero, giving $1/4$. Thus the minimum is $7/30$, attained only with two values. After normalization the five distinct values give $\Phi>0$.
+
+\subhead{All degrees at equality}
+Since $\deg\Phi\le4n$, we have $e\le2n$. With (4) this gives
+\[
+ 6(d+e)\le10n+2e\le14n. \tag{6}
+\]
+Assume equality in the bound $7n/3$ for the rest of the proof. Both steps in (6) are equalities. In particular $n=3m$ for a positive integer $m$, and
+\[
+ d=m,\qquad e=6m,\qquad \alpha_i=\deg a_i,\qquad \sum_i\alpha_i=m. \tag{7}
+\]
+Write $\beta_{ij}=\deg b_{ij}$ and $E_i=\sum_{j\ne i}\beta_{ij}$. The splits separating $i,j$ have total degree $7m-3m=4m$ because (4) is exact. Removing the two singleton contributions gives
+\[
+ E_i+E_j-2\beta_{ij}=4m-\alpha_i-\alpha_j,\qquad
+ E_i=3m-3\alpha_i,\qquad \beta_{ij}=m-\alpha_i-\alpha_j. \tag{8}
+\]
+Indeed summing the first equality over $j\ne i$ gives $E_i+12m=15m-3\alpha_i$. Substitution gives the last equality. No parity or positivity assumption on the individual degrees has been used.
+
+\sect{One cubic for all five derivatives}
+\subhead{Separating the singleton poles}
+For each $i$ the four $F_j$ with $j\ne i$ agree modulo $a_i$. By the Chinese remainder theorem take a common polynomial $U$ of degree less than $m$ satisfying
+\[
+ U\equiv F_j\pmod{a_i}\quad(j\ne i),\qquad
+ f_i=\frac{F_i-U}{D},\qquad f_i-f_j=\frac{F_i-F_j}{D}. \tag{9}
+\]
+The only finite poles of $f_i$ are the roots of $a_i$, with their exact orders. At such a root the other four values are regular and pairwise distinct by equality in (4). At a root of $b_{ij}$ of order $r$ the five values are regular, with differences of order $r$ within the two classes and units between them. At infinity $f_i=O(x^{2m})$, and each $f_i-f_j$ has exact growth $x^{2m}$ with nonzero leading coefficient.
+
+\panel{\key{Lemma 2.} Over $\R(x)$ there are coefficients $A,b,c,\ell$ such that
+\[
+ f_i'=A f_i^3+b f_i^2+c f_i+\ell\qquad(i\in I). \tag{10}
+\]
+Primes denote differentiation in $x$.}
+
+\subhead{Proof by cancellation of the quartic coefficient}
+By Lagrange interpolation the coefficient of degree four through the five nodes is
+\[
+ C_4=\sum_i\frac{f_i'}{\prod_{j\ne i}(f_i-f_j)}. \tag{11}
+\]
+At a pole of $f_i$ of order $h$, its term has order $3h-1$ and all other terms are regular. It remains to bound the pole order at a root $p$ of $b_{ij}$ of order $r$. Use $t=x-p$ and write $J=I\setminus\{i,j\}$. The two terms for $i,j$ have order at least $-r$. For $k\in J$ write $f_k=v+t^r w_k$, taking $v$ to be one of these three functions. The $w_k$ are regular with pairwise unit differences.
+
+Multiply the sum of the three terms for $J$ by $t^{2r}$. Modulo $t^r$ the two cross-class factors in each denominator have common product $(v-f_i)(v-f_j)$, a unit. Each numerator is congruent to $v'+rt^{r-1}w_k$. The result vanishes modulo $t^r$ because
+\[
+ \sum_{k\in J}\frac{w_k^a}{\prod_{l\in J\setminus\{k\}}(w_k-w_l)}=0
+ \qquad(a=0,1). \tag{12}
+\]
+These are the quadratic coefficients for interpolation of $1,z$ at three nodes. Thus $BC_4$ is a polynomial. It is $O(x^{-1})$ since $C_4=O(x^{-6m-1})$. Hence $C_4=0$.\finish
+
+\sect{Two coefficients and their local behavior}
+At each finite point off $B$, at least four $f_i$ are regular and distinct there. Interpolating at those four shows that all coefficients in (10) are regular. At a root of $a_i$ of order $h$, the identity
+\[
+ A f_i=\frac{f_i'}{f_i^2}-b-\frac{c}{f_i}-\frac{\ell}{f_i^2} \tag{13}
+\]
+has regular right side since $\ord(f_i'/f_i^2)=h-1$. In particular $A$ vanishes to order at least $h$.
+
+\subhead{Logarithmic derivatives}
+For distinct labels set $L_{ij}=(f_i'-f_j')/(f_i-f_j)$. Substituting (10) and subtracting gives
+\[
+ \begin{aligned}
+ L_{ij}+L_{kl}-L_{il}-L_{kj}&=A(f_i-f_k)(f_j-f_l),\\
+ b&=\frac{L_{ij}-L_{jk}}{f_i-f_k}-A(f_i+f_j+f_k).
+ \end{aligned}\tag{14}
+\]
+The first line uses four distinct labels and the second uses three. At infinity each $L_{ij}=2m/x+O(x^{-2})$. The common leading terms cancel, so
+\[
+ A=O(x^{-4m-2}),\qquad b=O(x^{-2m-2}). \tag{15}
+\]
+
+\subhead{At a pair split}
+Take $p$ of multiplicity $r$ on $b_{ij}$. Let $u$ be the common value on the pair and $v$ the common value on its complement. These two values differ. With $k,l$ outside the pair, the first two logarithmic derivatives on the first line of (14) have residue $r$, and the other two are regular. Both factors on the right are units. Thus $A$ has a simple pole. The second line gives at most a simple pole for $b$. Their residues are
+\[
+ \res_p A=\frac{2r}{(u-v)^2},\qquad
+ \res_p b=\frac{r}{u-v}-(2u+v)\res_p A
+          =-\frac{3r(u+v)}{(u-v)^2}. \tag{16}
+\]
+Since $\deg B=6m>0$, $A$ is a nonzero rational function. All residues below are coefficients of $(x-p)^{-1}$ in the chosen affine coordinate, also when the pole order exceeds one.
+
+\sect{Two counts from the first cubic}
+\subhead{The residues at singleton factors}
+Extend the pair sum in [3, Section 3] to unequal degrees. Define
+\[
+ R_i=\sum_{q:\,a_i(q)=0}\res_q(Af_i^2). \tag{17}
+\]
+Here and below a residue sum visits each distinct root once. The function $A(f_i-f_j)^2$ is $O(x^{-2})$ at infinity. At a root of $B$ of order $r$ its residue is $2r$ if the split separates the two labels and zero otherwise, by (16). At roots of $a_i$, its difference from $Af_i^2$ is regular by (13). The analogous statement holds at $a_j$. These are all possible poles. By the zero sum of finite residues and (8),
+\[
+ R_i+R_j=-2(4m-\alpha_i-\alpha_j),\qquad
+ R_i=2\alpha_i-4m. \tag{18}
+\]
+Indeed the adjusted quantities $R_i-2\alpha_i$ have constant pair sums. If $\alpha_i=0$, (17) would be empty, contradicting (18). Thus all five $\alpha_i$ are positive. By (7) the other four sum to $m-\alpha_i>0$, so $\alpha_i<m$ and (8) gives $E_i=3(m-\alpha_i)>0$.
+
+\subhead{Five functions with bounded numerators}
+Use the affine change suggested by [4, Lemma 3], here derived for arbitrary degrees. Put
+\[
+ T=-\frac A2\sum_j f_j-\frac23 b,\qquad K_i=\frac A2 f_i+T,\qquad S=\sum_i K_i. \tag{19}
+\]
+Off $B$ these functions are regular at finite points by (13). At a root of $b_{ij}$, (16) gives residue $r/(u-v)$ on $K_i,K_j$ and zero on each outside function. All poles are at most simple, so the outside functions are regular. Since $E_i>0$, each $K_i$ is nonzero. By (15), $K_i=O(x^{-2m-2})$. Write $K_i=H_i/D_i$ in lowest terms, with $D_i$ monic. It is the product of distinct linear factors on the four incident pair factors. Hence
+\[
+ 0\le\deg H_i\le\deg D_i-2m-2\le E_i-2m-2=m-3\alpha_i-2. \tag{20}
+\]
+\subhead{A short exclusion at degree 36}
+Recall the parity argument of [2, Sections 1--2]. Order the five values at one real point off all differences. In any ordered quartet, the product of the two crossing differences equals the sum of the two other matching products, with differences taken in increasing order. By equality in (4), a split leaving all four labels together contributes twice its order to each matching. A one-against-three split contributes its order to each. A split restricting to two against two contributes twice its order to just its own matching. After cancelling common factors the three products are therefore constants times $(b_{ik}b_{jl})^2$, $(b_{ij}b_{kl})^2$, $(b_{il}b_{jk})^2$ for $i,j,k,l$ in this order. The constants have the same sign by evaluation. Coprimality excludes any real root of a crossing factor.
+
+Thus the five diagonals of the ordered pentagon have even degree. At $m=12$, (8) makes the two singleton degrees at each diagonal congruent modulo two. The diagonals form a cycle, so all five degrees have the same parity, necessarily even since their sum is 12.
+
+\panel{\key{Degree 36.} The only positive even profile is $(4,2,2,2,2)$. At the label of degree four, $E_i=24$ whereas (20) requires $\deg D_i\ge26$.}
+
+\sect{The transformed cubic has zero constant term}
+\panel{\key{Lemma 3.} There is a rational function $V$ such that
+\[
+ A K_i'=4K_i^3-3S K_i^2+V K_i\qquad(i\in I). \tag{21}
+\]}
+
+\subhead{An identity with a possible constant term}
+Differentiate (19), use (10) and put $Y_i=K_i-T=Af_i/2$. The chain rule gives
+\[
+ \begin{aligned}
+ A K_i'&=4Y_i^3+2bY_i^2+(A'+Ac)Y_i+A^2\ell/2+AT'\\
+       &=4K_i^3-3S K_i^2+V K_i+W .
+ \end{aligned}\tag{22}
+\]
+Indeed $2b-12T=-3S$ by (19). The coefficients $V,W$ are independent of $i$. The first line, viewed as a polynomial in $K_i$, and regularity of $T$ off $B$ show that $W$ has no finite poles off $B$.
+
+For distinct $k,l$ put $\Delta=K_k-K_l=(A/2)(f_k-f_l)$, a nonzero rational function. Subtract (22) for these two labels and divide by $\Delta$ to eliminate $V$ from the equation for $K_k$. This gives
+\[
+ W=A K_k'-A K_k\frac{\Delta'}{\Delta}
+       +K_kK_l\big(4(K_k+K_l)-3S\big). \tag{23}
+\]
+
+\subhead{Clearing the poles}
+At a root $p$ of $b_{ij}$ of multiplicity $r$, take both $k,l$ outside $\{i,j\}$. Then $K_k,K_l$ are regular, $A,S$ have at most simple poles and $\ord_p\Delta=r-1$. When $r=1$, $\Delta$ is a unit, so (23) has at worst a simple pole. When $r\ge2$, the logarithmic derivative has a simple pole, giving at worst a double pole in (23). In either case the pole order is at most $r$. This is where the exact outside difference matters.
+
+Thus $BW$ is a polynomial. At infinity $\Delta'/\Delta=O(x^{-1})$ for every nonzero rational $\Delta$. Using (15) and the decay of $K_i$, the first two terms in (23) are $O(x^{-6m-5})$, and the last is $O(x^{-6m-6})$. Consequently
+\[
+ BW=O(x^{-5}),\qquad W=0. \tag{24}
+\]
+This proves Lemma 3.\finish
+
+\sect{The order of a ratio at a singleton root}
+Divide (21) by $K_i$ and subtract the equation for $j\ne i$ divided by $K_j$. Cancel $A$ using $K_i-K_j=(A/2)(f_i-f_j)$. The result is an identity of rational functions, valid even for the purpose of taking residues at zeros of $A$.
+\[
+ \frac{K_i'}{K_i}-\frac{K_j'}{K_j}
+ =\frac{f_i-f_j}{2}\big(4(K_i+K_j)-3S\big). \tag{25}
+\]
+
+\panel{\key{Lemma 4.} Let $q$ be a root of $a_i$ of multiplicity $h$. Write $\rho_q=\res_q(Af_i^2)$. For every $j\ne i$,
+\[
+ \ord_q K_i-\ord_q K_j=-\frac{7h+\rho_q}{3}. \tag{26}
+\]}
+
+\subhead{Proof including repeated roots}
+Set $f=f_i$, $g=f_j$ and $U_0=\sum_{k\ne i} f_k$. At $q$ the function $f$ has a pole of order $h$, while $g,U_0$ and $Af$ are regular. Substitution of (19) gives the exact bracket
+\[
+ 4(K_i+K_j)-3S=4Af+\frac{14}{3}b+2A(g+U_0). \tag{27}
+\]
+Multiplying by $(f-g)/2$ shows that the right side of (25) differs from $2Af^2+7bf/3$ by a regular function. Indeed the discarded terms are
+$Af(U_0-g)-Ag(g+U_0)-7bg/3$.
+
+Divide (10) for label $i$ by $f$. Since $c$ and $\ell/f$ are regular,
+\[
+ \frac{f'}{f}=Af^2+bf+c+\frac{\ell}{f},\qquad
+ \res_q(bf)=-h-\rho_q. \tag{28}
+\]
+The residue on the right of (25) is therefore $2\rho_q+7(-h-\rho_q)/3$. The left side has residue $\ord_q K_i-\ord_q K_j$. This proves (26) without any restriction on the pole order of $Af^2$ or the vanishing of either $K$ at $q$.\finish
+
+\sect{More zeros than the numerator permits}
+Fix two different labels $i,j$. Sum (26) over the distinct roots of $a_i$, taking the multiplicity $h$ inside each term. Equation (18) gives
+\[
+ \begin{aligned}
+ \sum_{q:\,a_i(q)=0}(\ord_q K_i-\ord_q K_j)
+   &=-\frac{7\alpha_i+R_i}{3}\\
+   &=\frac{4m}{3}-3\alpha_i.
+ \end{aligned}\tag{29}
+\]
+Every root in this sum lies off $B$. In particular both functions are regular there, so $\ord_q K_j\ge0$ and $\ord_q K_i=\ord_q H_i$. The sum on the left is bounded above by $\deg H_i$. With (20) this requires
+\[
+ \boxed{\frac{4m}{3}-3\alpha_i\ \le\ \deg H_i\ \le\ m-3\alpha_i-2.} \tag{30}
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\draw[ink,->] (0,0)--(12.6,0);
+\draw[sea,very thick] (.15,0)--(3.6,0);
+\draw[rust,very thick] (8.9,0)--(12.25,0);
+\draw[sea,thick] (3.6,-.13)--(3.6,.13);
+\draw[rust,thick] (8.9,-.13)--(8.9,.13);
+\draw[ink,<->] (3.6,.52)--(8.9,.52);
+\node[above,ink] at (6.25,.55) {$m/3+2$};
+\node[below,sea,align=center] at (3.6,-.18) {Upper bound\\$m-3\alpha_i-2$};
+\node[below,rust,align=center] at (8.9,-.18) {Lower bound\\$4m/3-3\alpha_i$};
+\end{tikzpicture}
+\end{center}
+
+\panel{\key{Contradiction.} The lower bound exceeds the upper bound by $m/3+2=n/9+2>0$. Thus equality in (6) is impossible. The integral form of (2) follows from $3\deg\mathcal V\le7n-1$.\finish}
+
+\subhead{Consequences}
+At $n=30$ the degree of the gcd is at most 69. At $n=36$ it is at most 83. Neither assertion requires a classification of the possible singleton degrees. The general argument uses reality only to ensure that $\Phi$ is nonzero. The separate parity argument for degree 36 is optional. Over $\C$ the same argument applies whenever $\Phi$ is not identically zero.
+
+The proof gives no assertion of sharpness for the integer bound in (2). In particular it does not yield a uniform improvement of the coefficient $7/3$ as $n$ tends to infinity.
+
+\sect{Checks and scope}
+\subhead{Numerical consequences of the two counts}
+At equality, (20) limits the numerator degree using the poles of $K_i$. Equation (29) gives a lower bound using its zeros. The examples below illustrate the contradiction with several choices of degrees. Rows describe formal data only.
+
+\begin{center}
+\begin{tabular}{@{}rcrrrr@{}}
+\toprule
+$n$ & Singleton degrees & $\alpha_i$ & $E_i$ & Upper bound & Lower bound\\
+\midrule
+30 & $(2,2,2,2,2)$ & 2 & 24 & 2 & $22/3$\\
+36 & $(4,2,2,2,2)$ & 4 & 24 & $-2$ & 4\\
+36 & $(4,2,2,2,2)$ & 2 & 30 & 4 & 10\\
+48 & $(4,4,4,2,2)$ & 4 & 36 & 2 & $28/3$\\
+54 & $(4,4,4,4,2)$ & 4 & 42 & 4 & 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{What the programs verify}
+The degree calculation checks the centered quartic, the incidence sums, the divided differences and the two bounds symbolically. Local models use rational coefficients and multiplicities one through six for the pair splits. They check the cancellation in (11), the outside order $r-1$ and the pole estimate for (23).
+
+The substitution in (22), the elimination in (23) and the regular remainder in Lemma 4 are checked as rational identities. Additional Laurent examples include singleton orders one through eight. The local models need only satisfy the identities under test. They do not construct global equality examples.
+
+The proof uses the degree argument on the projective line and the residue theorem for rational functions, equivalently partial fractions. No numerical search is needed. The result concerns homogeneous forms. It gives no corresponding strict exponent for unrestricted integer configurations.
+
+\subhead{References}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.69 --- All Fifteen Splits Are Necessary for Five Near-Zero Weights. SD Lab LLC. \bref{10.5281/zenodo.25315989}\par
+[2] Okino, K. (2026). Generative Structural Theory v3.70 --- Even Split Degrees and a Lower Bound of Thirty for Five Binary Forms. SD Lab LLC. \bref{10.5281/zenodo.25316015}\par
+[3] Okino, K. (2026). Generative Structural Theory v3.81 --- Two Wronskians and a Lower Bound of 56 Roots for Degree-Thirty Completion. SD Lab LLC. \bref{10.5281/zenodo.25326831}\par
+[4] Okino, K. (2026). Generative Structural Theory v3.82 --- No Degree-Thirty Completion for Five Binary Forms. SD Lab LLC. \bref{10.5281/zenodo.25327115}\par
+}
+\end{document}
