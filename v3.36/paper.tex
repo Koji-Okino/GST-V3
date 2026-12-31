@@ -1,0 +1,267 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref}
+\DisableLigatures{encoding = T1, family = pcr}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.36 — Thirteen Profiles Require Two Background Changes When Record 3 Stays Matched},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25155695},pdfkeywords={Constrained local rewrites; Matched records; Saturated boundaries; Min-plus dynamic programming; Optimal changed-record sets; Constructive certificates}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.36}
+\rhead{\sffamily\small\color{ink}FINAL VERSION}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 15 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.08}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\definecolor{rust}{HTML}{A04422}
+\newcommand{\DD}{\mathsf D}
+\newcommand{\EE}{\mathsf E}
+\newcommand{\NN}{\mathsf N}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+
+\newcommand{\st}{\star}
+\newcommand{\gap}{\Delta}
+\newcommand{\sig}{\sigma}
+\newcommand{\win}{\mathcal W}
+\newcommand{\codes}[1]{\texttt{#1}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Sums}{\mathcal S}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\SatA}{\mathcal A}
+\newcommand{\SatB}{\mathcal B}
+\newcommand{\II}{\mathcal I}
+\newcommand{\PP}{\mathcal P}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.36\par}
+{\sffamily\bfseries\color{ink}\fontsize{19}{23}\selectfont
+Thirteen Profiles Require Two Background Changes\newline
+When Record 3 Stays Matched\par}
+\vspace{5pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25155695}\par}
+
+\subhead{Abstract}
+In GST v3.35, every positive-cost optimum changes record 3 alone. What happens if its two local paths must agree? We choose their common path freely and minimize the sum of background local rewrite distances. Any number of other records may change.
+
+Of the 12,656 formal profiles, 10,683 still have cost zero and 1,052 are infeasible. The other 921 have minimum cost 5, 10, 12 or 22. The classification holds for each of the twenty retained local pairs and each of the eight admitted background endpoint configurations.
+
+Thirteen profiles require two changed records even if the cost is unrestricted. For each of them the minimum is 22. Every minimizer changes exactly records 7 and 17, at costs 12 and 10, respectively. Section 3 gives the thirteen profiles in three integer ranges.
+
+The key constraint is that a saturated boundary must contain whole components of comparable events. The sizes of these components explain why some profiles become impossible and why others force particular records to change. One profile, $(21,14,14,5,7)$, has minimum cost 5. An exhaustive test of 145 scenarios leaves exactly two optimal choices for this profile, record 7 alone or record 17 alone.
+
+\panel{\key{Exact restricted costs and every optimal changed-record set}\par
+\begin{center}\small
+\begin{tabular}{@{}rrl@{}}\toprule
+Minimum cost&Profiles&Changed-record set at a minimum\\\midrule
+0&10,683&$\varnothing$\\
+5&1&$\{7\}$ or $\{17\}$\\
+10&314&$\{17\}$\\
+12&593&$\{7\}$\\
+22&13&$\{7,17\}$\\
+infeasible&1,052&none\\\bottomrule
+\end{tabular}\end{center}
+Of the 1,962 profiles that required a change in v3.35, 908 still admit one changed record, thirteen require two, and 1,041 become infeasible.}
+
+\subhead{Constructive and computational scope}
+A 14,768-byte certificate supplies 922 witnesses for profiles and their optimal sets of changed records. We check 147,520 positive-cost history pairs and 10,683 matching pairs, for 158,203 checks in all. A separate min-plus calculation verifies all minima and all ties. The objective excludes moves on the retained record and exchanges between distinct records.
+
+\sect{The matched-record restriction and a closed decision rule}
+Fix any of the twenty oriented local pairs at record 6 of ideal III in [1]. There are 41 background events. A profile is $t=(a,b,c,e,f)$, where $a$ counts events in rectangle $A$, $c,f$ its central and boundary events, and $b,e$ the central and boundary events in rectangle $B$. The formal domain is
+\[
+\mathcal T=\{t\in\mathbb Z_{\ge0}^5:c+f\le a\le41,\ b+e\le41-a,
+\ 2b\ge a+e+2,\ 2c\ge42-a+f\}.
+\]
+There are 12,656 profiles. We use the endpoints, graphs and zero-based indices of [1].
+
+\subhead{Objective and freedom of choice}
+For an admitted pair of complete histories $H=(H_1,H_2)$, write $p_r,q_r$ for its local paths at background record $r$. We require $p_3=q_3$ and define
+\[
+C_{=3}(t)=\min_{\substack{H\text{ realizes }t\\p_3=q_3}}
+\sum_{r\ne6}d_r(p_r,q_r).
+\]
+Here $d_r$ is shortest distance in the local rewrite graph. A record changes if $p_r\ne q_r$. An empty minimum is $+\infty$. We may reselect paths, endpoints and interleavings. The lower endpoints at records 3, 17 and 18 range over $\{247,260\}$, $\{72,73\}$ and $\{281,282\}$, respectively.
+
+For $k\ge0$, define the saturated-boundary predicates
+\[
+A_k(t)\iff c+f=a\text{ and }f=k,\qquad
+B_k(t)\iff b+e=41-a\text{ and }e=k,
+\]
+and put $s=(21,14,14,5,7)$. Saturation means that the rectangle has no neutral event.
+
+\panel{\key{Theorem 1. Complete restricted classification}\par
+Read from the top. The first applicable row gives $C_{=3}(t)$.
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}\toprule
+Condition&Value\\\midrule
+$A_1$ or $B_1$ or $(A_3\text{ and }B_3)$&$+\infty$\\
+$t=s$&5\\
+$(A_3\text{ or }A_5)\text{ and }(B_3\text{ or }B_5)$&22\\
+$A_3$ or $B_3$&12\\
+$A_5$ or $B_5$&10\\
+otherwise&0\\\bottomrule
+\end{tabular}\end{center}
+Page 1 lists all optimal sets of changed records. The result holds separately for each retained pair and each of the eight endpoint configurations.}
+
+\subhead{Counting the profiles above the last row}
+Let $U$ consist of $s$ and all profiles satisfying at least one of $A_k,B_k$ for $k\in\{1,3,5\}$. Grouping the profiles in $\mathcal T$ by the first applicable condition gives
+\[
+ |U|=1{,}045+7+\underbrace{(13+593+314)}_{920}+1=1{,}973.
+\]
+The first term counts $A_1\lor B_1$. The next seven are $(a,38-a,a-3,3,3)$ for $17\le a\le23$. The last term counts $s$ alone. Section 2 proves that $\mathcal T\setminus U$ is exactly the matching class.
+
+\sect{Saturated components force local costs}
+\subhead{Reduction to exact local weights}
+For a realizable contribution $u=(a,b,c,e,f)$ at height $h$, Lemma 1 of [1] gives
+\[
+\omega_h(u)=a(h-a)+cf+be.
+\]
+The three terms count disjoint sets of forced reversals. Two lexicographic orders of the cuts attain this weight. We can combine all local minima while preserving the total profile, and allow only weight zero at record 3. Thus every local distance equals its weight at a minimum. Any excess could be removed by the simultaneous construction.
+
+\subhead{Why the last row has cost zero}
+Let $M$ be the profiles admitting matching paths at every background record. Then $C_{=3}(t)=0$ exactly on $M$. At weight zero each record lies in a single rectangle and uses at most one nonzero color. A saturated boundary in a matching realization is therefore a sum of whole record heights from $(4,4,7,4,2,9,2,7,2)$. No such sum is 1, 3 or 5.
+
+For $s$, rectangle $A$ is saturated. Its boundary takes one record of height 7 and its center needs 14. The remaining odd heights 7 and 9 cannot enter that center singly by parity or together by size. Rectangle $B$ thus has 7, 9 and just 4 units of even heights. Its boundary group needs capacity 5 or 6, since its center needs at least 14 of 20. No such group exists.
+
+Hence $U\subseteq\mathcal T\setminus M$. By [1, Section 1], $|M|=10{,}683$. Since $|U|=1{,}973=12{,}656-10{,}683$, the inclusion is equality. This proves the last row. The verifier also compares the two sets profile by profile using four-group capacities.
+
+\subhead{Whole components on a saturated boundary}
+Now allow changes outside record 3. Comparable events lie in one rectangle and cannot have different nonzero colors. In a saturated rectangle there are no neutrals, so each connected component of the comparability graph is monochromatic. Record 3 still acts as a single block of size four because its weight is zero.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrrrrr@{}}\toprule
+Record&2&3&7&12&14&15&16&17&18\\\midrule
+Block sizes&4&4&3,4&4&2&5,4&2&2,5&2\\\bottomrule
+\end{tabular}\end{center}
+The block sizes are $\{2^4,3^1,4^5,5^2\}$, where exponents denote multiplicities. There is no singleton and only one block of size three. This excludes $A_1\lor B_1$ and $A_3\land B_3$ at any cost.
+
+\subhead{The three forced charges}
+A boundary of size three in a saturated rectangle takes the three-event component of record 7. The other four events lie in the center or in the opposite rectangle. All $3\cdot4=12$ pairs reverse, so equality at 12 permits only record 7 to change.
+
+A saturated boundary of size five uses either a single component or a $3+2$ split. A single component forces $5\cdot2=10$ reversals at record 17 or $5\cdot4=20$ at record 15. The $3+2$ case forces at least 12 at record 7. Thus the lower bound is 10, with equality possible only at record 17.
+
+\sect{Thirteen profiles require two changes}
+Suppose both rectangles are saturated, their boundary counts belong to $\{3,5\}$, and they are not both three. Write the profile as
+\[
+t=(a,41-a-e,a-f,e,f).
+\]
+Substituting into the two lower bounds on $b$ and $c$ gives $14+f\le a\le\lfloor80/3\rfloor-e=26-e$. The remaining constraints hold throughout these ranges.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}\toprule
+$e$&$f$&Allowed $a$&Profiles\\\midrule
+5&3&$17\le a\le21$&5\\
+3&5&$19\le a\le23$&5\\
+5&5&$19\le a\le21$&3\\\bottomrule
+\end{tabular}\end{center}
+
+\panel{\key{Theorem 2. Two changes and twenty-two local rewrites}\par
+Each of these thirteen profiles needs at least two changed background records under $p_3=q_3$. It has minimum local cost twenty-two. Every cost-minimizing realization changes exactly records 7 and 17, with costs twelve and ten, respectively.}
+
+\subhead{One boundary of size three and one of size five}
+The size-three boundary consumes the unique size-three component, at record 7. The other boundary cannot use $3+2$ and must take a size-five component at record 17 or record 15. These are different records. The local charges are at least $12+10=22$. Equality forces the five to come from record 17 and leaves no cost for changes elsewhere.
+
+\subhead{Two boundaries of size five}
+If both boundaries use size-five components, the charge is at least $20+10=30$. Otherwise one boundary must use $3+2$, involving record 7, and the other uses a size-five component. Both boundaries cannot use $3+2$, since the unique size-three component cannot be used twice. The lower bound is again $12+10=22$, and equality again forces exactly records 7 and 17.
+
+The witnesses of Section 5 attain twenty-two for all thirteen profiles. The preceding arguments force two distinct records to change independently of the total cost bound, so one changed record cannot realize these profiles at any higher cost either.\finish
+
+\subhead{A concrete profile}
+For $(a,b,c,e,f)=(17,19,14,5,3)$, rectangle $A$ is saturated with boundary three and rectangle $B$ with boundary five. In an optimum, record 7 supplies the unique size-three component and record 17 supplies a size-five component. The constructor returns local costs twelve and ten with record 3 matched. The same profile required only record 3 at cost three before the new restriction.
+
+The theorem classifies the changed-record set at minimum \emph{local cost}. It does not say that every higher-cost two-record realization must use the same two records, nor does it optimize the distance between full histories.
+
+\sect{The exceptional cost five and all equality cases}
+\subhead{A finite exclusion for one profile}
+Section 2 excludes matching paths for $s=(21,14,14,5,7)$. Here $A$ has boundary seven and $B$ is unsaturated. Only records $2,7,12,15,17$ can have positive cost under $p_3=q_3$.
+
+Choose a nonempty set $S$ of these records and positive integer weights $\boldsymbol w$ with $\sum_{r\in S}w_r\le5$. Let $U_{r,w}$ contain every realizable local contribution of weight $w$, and let $U_{S,\boldsymbol w}$ be the set of their sums, with duplicates removed. If $Z_{h'}$ is the four-group capacity count of [1] for the remaining labeled records, set
+\[
+Q_{S,\boldsymbol w}(s)=\sum_{u\in U_{S,\boldsymbol w}}Z_{h'}(s-u).
+\]
+For a residual profile $(a',b',c',e',f')$, assign each remaining record, with its whole height, to one of four groups. Let $C,F,B,E$ be their respective capacities. An assignment counts toward $Z_{h'}$ precisely when
+\[
+ C+F=a',\qquad C\ge c',\quad F\ge f',\quad B\ge b',\quad E\ge e'.
+\]
+Negative residual counts contribute zero. Unused capacity is neutral. Thus $Q$ counts pairs of a contribution sum and a labeled assignment. Positivity is equivalent to feasibility of this weight pattern.
+
+We discard scenarios with an empty local option set. The 145 remaining scenarios contain 1,807 sums after deduplication within each scenario. The exact counts are
+\[
+Q_{S,\boldsymbol w}(s)=
+\begin{cases}
+12,&S=\{7\},\ w_7=5,\\
+12,&S=\{17\},\ w_{17}=5,\\
+0,&\text{every other scenario}.
+\end{cases}
+\]
+In any realization of cost at most five the weights sum to at most five, and at least one is positive by Section 2. The two positive scenarios both require total weight five and attain it. No extra local distance is possible at equality. The complete optimal sets at $s$ are therefore $\{7\}$ and $\{17\}$.
+
+\subhead{Equality witnesses for every remaining profile}
+For each of the 593 cost-twelve profiles, take one weight-twelve contribution at record 7. For the 314 cost-ten profiles, take one weight-ten contribution at record 17. For each of the thirteen cost-twenty-two profiles, take respective weights twelve and ten at those records. The exceptional profile has its two separate weight-five choices. All residual profiles have explicit four-group matching capacity allocations.
+
+These give $593+314+13+2=922$ profile/support witnesses. The charges in Section 2, Theorem 2 and the exceptional finite test exclude every other support at the minimum, including changes hidden in zero-weight contributions. Section 2 supplies exactly the 10,683 cost-zero profiles. With the certificate verification in Section 5, this proves Theorem 1.\finish
+
+Among the preceding version's 1,962 nonmatching profiles, the restricted classification is 908 with one changed record, thirteen requiring two, and 1,041 impossible. Together with the eleven previously impossible profiles, the last class has size 1,052.
+
+\sect{Certificates, endpoint transfer and a separate full calculation}
+\subhead{Compact witnesses and actual histories}
+The support of a realization is its set of changed background records. Each witness stores the five counts, a support code, local-option indices at records 7 and 17, and three residual capacity masks. The certificate has a sixteen-byte header and 922 sixteen-byte rows.
+\[
+16+16(922)=14{,}768\text{ bytes}.
+\]
+The reader checks sorted unique keys, full byte consumption and exact coverage of every permitted profile/support pair. Sixteen stored examples include both cost-five choices, every endpoint configuration for a cost-twenty-two profile, nonoptimal requested supports, impossible profiles and a matching profile.
+
+For each witness, color the local poset components and place their events on the eight palette points of [1]. Sort by the first cut, the second cut and a fixed linear extension, in that order. Swap cut priorities for the second path. The local inversion count is exactly its weight. Combine these with the matching residual records to build two complete histories.
+
+\subhead{Why all eight endpoint configurations work}
+Record 3 uses path zero in both constructed histories and transfers to the same-length matching path at lower endpoint 260. At record 17, lower endpoints 72 and 73 have identical poset relations when indexed along their first paths. Transport each event by this index and transport both linear extensions. Record 18 is a length-two chain at either endpoint. These replacements preserve cut coordinates, the record-word interleavings and every local inversion count.
+
+Reconstruction on twenty retained pairs and eight endpoint configurations gives $922\cdot20\cdot8=147{,}520$ checks. Each checks universality, the five counts, the record-3 equality, the specified changed-record set and the claimed minimum cost. Another 10,683 matching histories are checked on representative endpoints and the representative retained pair, giving 158,203 core inputs. The endpoint argument extends the matching constructions to all eight configurations.
+
+\subhead{A separate min-plus computation}
+C++ directly enumerates the eight-point palette assignments on all twelve local posets, obtaining 25,424 valid assignments and 1,226 distinct interval/contribution rows. It counts coordinate reversals directly, without using the Python predicate or local-option tables. At record 3 it retains only inversion-zero options.
+
+Starting with $D_0(0)=0$, the full recurrence is
+\[
+D_{j+1}(t)=\min_{u\text{ allowed at }r_{j+1}}\{D_j(t-u)+w(u)\}.
+\]
+Every minimizing changed-record set is propagated, including ties. There is no cutoff on cost or changed-record count, and intermediate profiles outside $\mathcal T$ are retained. The final stage has 1,318,424 reachable five-count states. On $\mathcal T$, every value and support family matches Theorem 1. Separate direct labeled-capacity enumeration also reproduces all 145 special-profile counts. Both implementations use the same finite model from [1].
+
+\sect{Reproduction, interpretation and direct dependency}
+\subhead{Decide and construct}
+The five positional arguments are $a,b,c,e,f$. Support codes 1, 2 and 3 mean $\{7\}$, $\{17\}$ and $\{7,17\}$, respectively. The constructor rejects a requested support if it is suboptimal.
+\begin{verbatim}
+python3 -B code/restricted.py 17 19 14 5 3 --support 3
+python3 -B code/restricted.py 21 14 14 5 7 --support 1
+python3 -B code/restricted.py 21 14 14 5 7 --support 2
+python3 -B code/run.py --rebuild
+\end{verbatim}
+Use \codes{--endpoints 260 73 282} to select three alternative endpoints.\newline
+Use \codes{--retained-pair 443 2 373} for another retained pair.\newline
+Save the constructed history with \codes{--out history.json}.
+
+\subhead{Reproduction requirements}
+Use Python 3.11 or later and g++ supporting C++17 under Linux or WSL. Python numerical dependencies are standard-library only. Keep assertions enabled by omitting Python \codes{-O} and C++ \codes{-DNDEBUG}. Numerical processes and their children enforce an address-space ceiling of 27,500,000,000 bytes.
+
+The full run checks inherited file identities, twelve local graphs, the closed classification, all certificates and 158,203 actual-history inputs. Option \codes{--rebuild} adds the C++ palette, capacity and full min-plus computation. All regenerated proof files are compared byte for byte. The run leaves the package unchanged. Specify an external path to save metrics. Resource measurements and saved-package checks are recorded in the archive.
+
+\subhead{Scope and limitations}
+The common path at record 3 is freely chosen. A construction may use path zero, but an optimizer need only satisfy $p_3=q_3$. The problem allows new cuts and interleavings. It places no requirement on preserving a supplied history.
+
+The objective excludes retained-record rewrites and exchanges between distinct records. It therefore differs from the distance between complete interleaved histories. We classify feasibility, minimum costs and all optimal sets of changed records. The classification leaves open the enumeration of all optimal path pairs and all higher-cost realizations.
+
+\subhead{Dependence on the preceding version}
+We use the matching count, local cost lemma, palette completeness, retained pairs and maximum-height endpoint reduction from [1]. The new restriction leads to the decision rule in Theorem 1, the two-change result in Theorem 2 and the exceptional cost-five calculation. The archive includes a direct check of the zero-cost class, a separate full optimization and the positive-cost witnesses.
+
+\subhead{Reference}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.35 --- Three Local Rewrites Are Optimal, and Every Minimizer Changes Only Record 3. SD Lab LLC. \bref{10.5281/zenodo.25149756}\par}
+\end{document}
