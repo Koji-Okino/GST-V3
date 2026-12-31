@@ -1,0 +1,271 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref}
+\DisableLigatures{encoding = T1, family = pcr}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.39 — Exact Distances between Cost-22 Path Tuples, with Diameter 110},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25192956},pdfkeywords={Reconfiguration graphs; Exact distances; Cost barriers; Linear extensions; Distance distributions; Feasible path tuples}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.39}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 15 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.08}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\definecolor{rust}{HTML}{A04422}
+\newcommand{\pat}[1]{\texttt{#1}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Pset}{\mathcal P}
+\newcommand{\T}{\mathcal T}
+\newcommand{\sig}{\sigma}
+\newcommand{\vct}{\boldsymbol u}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.39\par}
+{\sffamily\bfseries\color{ink}\fontsize{20}{24}\selectfont
+Exact Distances between\newline
+Cost-22 Path Tuples, with Diameter 110\par}
+\vspace{5pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25192956}\par}
+
+\subhead{Abstract}
+GST v3.38 proves that reversing any feasible cost-22 tuple requires 84 single-path moves and a cost ceiling of 42. We now determine the exact distance between every pair of cost-22 tuples, with a common path at record 3 fixed. Paths between the endpoints may use any feasible tuples, and every intermediate tuple must realize the same profile.
+
+Let $E$ count changes of event-pair order within the connected components of the five active local posets. Let $X$ count changes between the two components at record 15. If the endpoint tuples have the same orientation, their distance is $2(E+X)$. If their orientations are opposite, their distance is $84+2E$. The latter formula is independent of the interleaving statistic $X$.
+
+\panel{\key{Exact distances and sharp simultaneous bounds}\par
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Quantity & Same orientation & Opposite orientations\\\midrule
+Shortest feasible distance & $2(E+X)$ & $84+2E$\\
+Largest distance &66&110\\
+Least cost ceiling for distinct endpoints &23&42\\
+Changed records sufficient on a shortest walk &3&3\\\bottomrule
+\end{tabular}
+\end{center}}
+
+Both orientations occur for each of the three profiles whose boundary sizes are five and five. Their 217,728 cost-22 tuples have restricted diameter 110, measured in the full feasible graph. Their possible distances are precisely the even integers from 0 through 66 and from 84 through 110. For each of the other ten profiles, only one orientation occurs and the diameter is 66.
+
+Every pair admits a shortest walk that simultaneously minimizes the maximum local cost and the maximum number of changed records. The opposite-orientation construction performs all internal adjustments at a cost-30 intermediate tuple, leaving room below the sharp ceiling 42.
+
+For each equal-boundary profile and fixed common path at record 3, we count 47,405,481,984 ordered endpoint pairs, including diagonal pairs. Exactly 2,032,128 of these attain distance 110. A separate C++ calculation checks local distances by breadth-first search and minimizes the record-15 excursion over all 144 signed pairs for each of 2,286,144 ordered path pairs.
+
+\subhead{Scope}
+The endpoints have local cost 22; intermediate costs may be higher. One move swaps adjacent incomparable events in one local path on one side. The retained ordered path pair and all local endpoints are fixed. Cuts and interleavings may be chosen anew without charge. These are distances between feasible path tuples, not between fixed complete interleaved histories.
+
+\sect{The minimum-cost endpoints and two statistics}
+\subhead{The inherited graph}
+Use the finite family and the feasible graph of [1]. Fix one of the thirteen profiles
+\[
+ t=(a,41-a-e,a-f,e,f),\qquad14+f\le a\le26-e,
+\]
+one of the twenty retained ordered pairs at record 6, one of the eight endpoint configurations, and a common path $w_3$ at record 3. Classes $L,R,D$ have boundary pairs $(f,e)=(3,5),(5,3),(5,5)$ and contain five, five and three profiles. Indices are zero-based.
+
+A tuple $P=(p_r^0,p_r^1)_r$ is feasible when suitable cuts and interleavings realize $t$. Its local cost is $d(P)=\sum_r d_r(p_r^0,p_r^1)$, where $d_r$ is the adjacent-swap distance. A graph edge changes one path by one adjacent incomparable-event swap. Write $\Delta(P,Q)$ for shortest distance in the full feasible graph, without imposing a cost ceiling in its definition.
+
+\subhead{All cost-22 tuples}
+By [1], a cost-22 tuple has a minimum signed pair at records 7 and 17 and matched paths at every other record. Its signs in record order $(7,15,17)$ are $+0+$ or $-0-$. Call this its orientation $+$ or $-$. Class $L$ admits only $+$, class $R$ only $-$, and class $D$ both. The active records are $\{2,7,12,15,17\}$.
+
+At 7 and 17, the two paths place the two connected components in opposite block orders, with identical internal orders. At 15, an arbitrary common path can interleave its two components. There are
+\[
+ 2\cdot3\cdot2\cdot1512\cdot6=108{,}864
+\]
+tuples per orientation and fixed $w_3$. The factors refer to records $2,7,12,15,17$.
+
+\subhead{Internal differences and cross differences}
+For cost-22 endpoints $P,Q$, let $\delta_r$ count unordered event pairs in the same connected component of record $r$ whose orders differ between $p_r^0$ and $q_r^0$. Both paths of a minimum tuple have the same internal orders, so the choice of side does not matter. Set
+\[
+ E=\delta_2+\delta_7+\delta_{12}+\delta_{15}+\delta_{17}.
+\]
+Let $w=p_{15}^0=p_{15}^1$ and $z=q_{15}^0=q_{15}^1$. Let $X$ count pairs consisting of one event from each component at 15 whose orders differ between $w$ and $z$. Thus $d_{15}(w,z)=\delta_{15}+X$.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Record $r$&2&7&12&15&17\\\midrule
+Internal-order choices&2&3&2&12&6\\
+Maximum $\delta_r$&1&2&1&5&4\\\bottomrule
+\end{tabular}
+\end{center}
+In particular, $0\le E\le13$ and $0\le X\le20$. There are 126 interleavings of the two fixed internal orders at record 15. Transport between endpoints uses event sequences, not equality of path indices [1].
+
+\sect{An exact formula for every endpoint pair}
+\panel{\key{Theorem 1. Exact feasible distance}\par
+For any two feasible cost-22 tuples with the fixed common path at record 3,
+\[
+ \Delta(P,Q)=
+ \begin{cases}
+ 2(E+X),&\text{same orientation},\\
+ 84+2E,&\text{opposite orientations}.
+ \end{cases}
+\]
+The second case occurs only in class $D$. The distance in the unrestricted product of local path graphs is $2(E+X)$ in the first case and $44+2(E+X)$ in the second.}
+
+\subhead{Same-orientation lower bound}
+The two signed records keep their block orientations, and each side must make its prescribed internal changes. Each matched record must change its common path on both sides. The sum of the local endpoint distances is therefore $2(E+X)$. Every feasible walk is also a walk in this unrestricted product, so this is a lower bound.
+
+It is achieved by moving through internal orders at 7 and 17 and through the common paths at 2, 12 and 15. Perform each necessary adjacent swap first on one side and then on the other. The two signed records retain their signs. Each paired move raises the cost from 22 to 23 and returns it to 22. Adjacent-swap sorting gives a shortest local route, hence the total length is $2(E+X)$.
+
+\subhead{Opposite-orientation lower bound}
+At records 7 and 17, opposite block orders force 24 and 20 moves, respectively, in addition to $2\delta_7$ and $2\delta_{17}$ internal changes. Records 2 and 12 need $2\delta_2+2\delta_{12}$ moves. It remains to bound the record-15 moves.
+
+As in [1], a feasible walk between the orientations must activate a nonzero sign at 15. At that vertex the two paths put its two components in opposite block orders. Consider any of their $5\cdot4=20$ cross-component event pairs. If its order in $w$ and $z$ differs, it must be swapped at least once on each side. If its order agrees, the side with the opposite order at the signed vertex must swap it at least twice. Each cross pair therefore requires at least two swaps in total.
+
+Every internal event pair counted by $\delta_{15}$ must also swap on both sides. Since one adjacent swap changes only one event-pair order, at least
+\[
+ 40+2\delta_{15}
+\]
+moves at record 15 are necessary. Adding the recordwise bounds gives $44+40+2E=84+2E$. Extra changes at other records cannot reduce this bound. The next section constructs a walk of exactly that length.\finish
+
+\subhead{The exact distance penalty}
+For opposite orientations the excess over the unrestricted distance is
+\[
+ \Delta(P,Q)-\Delta_{\rm free}(P,Q)=40-2X.
+\]
+The reversal in [1] has $E=X=0$ and distance 84. A change of interleaving can reduce this excess all the way to zero while the cost barrier remains 42.
+
+\sect{All internal changes fit into the cost-30 stage}
+Suppose the initial orientation is $+$ and the target orientation is $-$. Stable sorting preserves the internal order within each component. A paired internal adjustment means copying an adjacent swap to the other side immediately; opposite component block orders remain fixed.
+
+\begin{center}
+\begin{tabular}{@{}p{9.5cm}rr@{}}\toprule
+Operation&Moves&End cost\\\midrule
+Stably sort the common path $w$ at 15 into opposite block orders, with sign $+$&20&42\\
+Move the first path at 7 to its current second path&12&30\\
+Perform all internal and neutral adjustments described below&$2E$&30\\
+Move the second path at 7 to its target path&12&42\\
+Reverse the prepared pair at 17&20&42\\
+Undo stable sorting at 15, using target common path $z$&20&22\\\bottomrule
+\end{tabular}
+\end{center}
+
+During the cost-30 stage, records 15 and 17 keep sign $+$ and record 7 is matched. The pattern $*++$ guarantees feasibility. First change the common internal orders at 7 to their target orders, keeping the common component block order. Change the matched paths at 2 and 12 to their targets. Change the internal orders at 17 to the target orders while keeping its current sign; its two paths are now the target pair in reversed order. Finally change the internal orders at 15 to those in $z$ while keeping sign $+$.
+
+Each of these operations uses paired swaps and takes exactly twice the corresponding $\delta_r$. Every intermediate cost is 30 or 31. At most three records have unequal paths: the two protecting signed records and, when needed, the record undergoing a paired adjustment.
+
+The final 12 moves at 7 produce its target negative pair. Record 17 can then reverse under pattern $-+*$. Restoring $(z,z)$ at 15 is protected by $-*-$. The total length is
+\[
+ 20+12+2E+12+20+20=84+2E.
+\]
+All signs may be reversed for the other orientation. This completes Theorem 1.
+
+\begin{center}
+\begin{tikzpicture}[x=.115cm,y=.105cm,font=\sffamily\small]
+\draw[->,ink] (0,19)--(115,19);\draw[->,ink] (0,19)--(0,46);
+\foreach \v in {22,30,42}{\draw[ink!15] (0,\v)--(110,\v);\node[anchor=east] at (-1,\v){\v};}
+\draw[rust,dashed] (0,42)--(110,42);
+\draw[sea,line width=1.1pt] (0,22)--(20,42)--(32,30);
+\foreach \j in {0,...,12}{\draw[sea,line width=1.1pt] ({32+2*\j},30)--({33+2*\j},31)--({34+2*\j},30);}
+\draw[sea,line width=1.1pt] (58,30)--(70,42)--(80,32)--(90,42)--(110,22);
+\foreach \x in {0,20,32,58,70,90,110}{\node[below] at (\x,19){\x};}
+\node[ink] at (55,11){Moves};\node[anchor=west] at (2,46){Local cost};
+\end{tikzpicture}\par
+{\small\textbf{Figure 1.} A diameter-attaining walk: $E=13$, 110 moves, peak cost 42.}
+\end{center}
+
+\sect{Sharp ceilings, changed records and diameter}
+\panel{\key{Theorem 2. Simultaneous optimality}\par
+For identical endpoints the minimum peak cost is 22. For distinct endpoints with the same orientation it is 23. For opposite orientations it is 42. Each value is attained by a shortest walk from Theorem 1.
+
+The minimum peak number of changed records is two if the orientations agree and the common paths at records 2, 12 and 15 agree between endpoints. It is three in every other case. The same shortest walks attain this minimum as well.}
+
+\subhead{Proof}
+Every cost-22 tuple is isolated at ceiling 22 [1], so distinct endpoints need at least 23. The paired construction stays below or at 23. Opposite orientations occupy different components below ceiling 42 [1], and the construction of the previous section stays below or at 42.
+
+Feasibility always requires two nonzero special signs, hence at least two changed records. In a walk using at most two changed records, the changed-record support cannot switch between special pairs: an edge changes just one record, so replacing one member would first create three changed records or leave only one. Starting with support $\{7,17\}$ therefore keeps this support. Every other record must remain matched, and a one-sided move cannot change a matched common path while maintaining equality. A change at 2, 12 or 15 consequently forces a peak of at least three. Opposite orientations also force three by activation of sign 15 [1].
+
+When only the internal orders at 7 and 17 change, paired adjustments use exactly those two records. In all other cases the constructions above use at most three. This proves the simultaneous claims.\finish
+
+\panel{\key{Corollary 3. Restricted diameters and a gap in distances}\par
+Among the cost-22 endpoints in class $D$, the maximum feasible distance is 110. Their distance set is
+\[
+ \{0,2,\ldots,66\}\ \cup\ \{84,86,\ldots,110\}.
+\]
+For each class $L$ or $R$ profile the diameter is 66 and the distance set is $\{0,2,\ldots,66\}$. All distances are measured in the full feasible graph.}
+
+\subhead{Proof and attainment}
+The five internal maxima sum to 13. At 15, the full local path distance ranges through every integer from 0 to 25. The other four internal factors give every integer from 0 to 8. Thus same-orientation distances run through all even values up to $2(25+8)=66$. Internal differences alone give every $E$ from 0 to 13, yielding opposite distances from 84 to 110. The local distributions in the next section verify these ranges directly.
+
+For an explicit maximum, the constructor takes the first internal order in every record at the source and a farthest internal order in each at the target, with opposite orientations. It has $(\delta_2,\delta_7,\delta_{12},\delta_{15},\delta_{17})=(1,2,1,5,4)$ and $X=0$. Its unrestricted distance is 70 and its feasible distance is 110.\finish
+
+If the common record-3 path differs between endpoints, no feasible walk exists under the single-path move rule [1]. All finite distances above are within one fixed copy, not between those copies.
+
+\sect{Counting every ordered endpoint pair by distance}
+Let $F_r(t)$ count ordered pairs of internal orders at record $r$, by their internal distance. Directly from the local component posets, these polynomials are
+\begin{align*}
+ F_2(t)=F_{12}(t)&=2+2t,\\
+ F_7(t)&=3+4t+2t^2,\\
+ F_{17}(t)&=6+12t+12t^2+4t^3+2t^4,\\
+ F_{15}(t)&=12+36t+48t^2+32t^3+12t^4+4t^5.
+\end{align*}
+Here $F_{15}=F_{17}(2+2t)$: the size-five component has the same internal-order graph as the size-five component at record 17, while the size-four component has two orders.
+
+Let $J(t)$ count all ordered pairs of the 1,512 paths at record 15 by their full local distance, including cross-component order differences. The archive supplies all its coefficients; its degree is 25, $J(1)=1512^2$ and $[t^{25}]J(t)=8$. Set
+\[
+ H(t)=F_2(t)F_7(t)F_{12}(t)F_{17}(t).
+\]
+The distance-generating polynomials, including ordered diagonal pairs, are
+\begin{align*}
+ G_L(z)=G_R(z)&=H(z^2)J(z^2),\\
+ G_D(z)&=2H(z^2)\bigl(J(z^2)+126^2z^{84}F_{15}(z^2)\bigr).
+\end{align*}
+
+\subhead{Derivation}
+Within one orientation, Theorem 1 adds the full record-15 distance to the four other internal distances, then doubles the sum. This gives $H(z^2)J(z^2)$. Class $D$ has two choices of a common orientation, giving the first factor two.
+
+For opposite orientations, only the internal orders affect the distance. Each choice of the two internal orders at 15 has 126 choices of interleaving at each endpoint. This gives the factor $126^2$. The base distance is 84, and there are two ordered orientation choices, giving the second summand.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Quantity per fixed profile and common path & $L$ or $R$ & $D$\\\midrule
+Cost-22 vertices&108,864&217,728\\
+Ordered endpoint pairs, including diagonal&11,851,370,496&47,405,481,984\\
+Diameter&66&110\\
+Ordered pairs attaining the diameter&128&2,032,128\\
+Unordered pairs attaining the diameter&64&1,016,064\\\bottomrule
+\end{tabular}
+\end{center}
+
+The leading coefficient of $H$ is $2\cdot2\cdot2\cdot2=16$. Consequently $[z^{66}]G_L=16\cdot8=128$, and $[z^{110}]G_D=2\cdot126^2\cdot16\cdot4=2{,}032{,}128$. Every pair at either positive diameter has two distinct endpoints, so division by two gives the unordered counts.
+
+\sect{Verification, reproduction and limits}
+\subhead{Separate local calculation}
+The C++ program reads only the saved event posets. It constructs linear extensions and adjacent-swap edges, then computes all 2,313,053 local ordered-pair distances by breadth-first search. Internal-order representatives are formed by placing components in blocks. Their BFS distances give the internal factors without using an inversion-count formula.
+
+For each of the $1512^2=2{,}286{,}144$ ordered path pairs $(w,z)$ at record 15, the program minimizes
+\[
+ d_{15}(w,u)+d_{15}(w,v)+d_{15}(u,z)+d_{15}(v,z)
+\]
+over all 144 positive signed pairs $(u,v)$. Every minimum equals $40+2\delta_{15}$. Negative signed pairs give the same minimum by exchanging the two sides. The resulting local factors, joint internal/cross table and 111-row endpoint-distance table agree with Python.
+
+\subhead{Constructed walks and complete histories}
+The verifier checks 25,492 chosen endpoint-pair constructions, including both orientations, every source path at 15, all 144 internal-order pairs at 15, and every pair of internal orders at 7 and 17. It checks each adjacent move directly on event words, endpoint identity, length, feasibility, maximum cost and maximum changed-record count. This is a structured construction sweep, not enumeration of all ordered endpoint pairs.
+
+Another 2,080 constructions exercise all thirteen profiles, twenty retained pairs and eight endpoint configurations, with the last available common path at record 3. The standard 67-vertex same-orientation walks and 111-vertex diameter walk are reconstructed as 192,640 complete history pairs. Each reconstruction preserves the supplied local paths and passes the inherited profile and universality checks.
+
+\subhead{Reproduction}
+Use Linux or WSL, Python 3.11 or later and g++ with C++17. Keep assertions enabled. Numerical processes set a 27,500,000,000-byte address-space limit.
+\begin{verbatim}
+sha256sum -c SHA256SUMS.txt
+python3 -B code/verify.py
+python3 -B code/minima.py --example diameter --out ../walk.json
+\end{verbatim}
+The verifier compares regenerated bytes with the archived tables. README.md documents prescribed endpoints and the saved numerical-input snapshot.
+
+\subhead{Limits}
+The metric formula follows from the proof and the inherited feasibility criterion. The computations do not search the entire feasible tuple graph or independently validate the research assumptions. The endpoints have cost 22; the diameter of the entire feasible graph is not claimed. Cuts and interleavings may be reset without charge.
+
+\subhead{Reference}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.38 --- Reversing a Cost-22 Path Tuple Requires 84 Moves and a Cost Ceiling of 42. SD Lab LLC. \bref{10.5281/zenodo.25155746}\par}
+\end{document}
