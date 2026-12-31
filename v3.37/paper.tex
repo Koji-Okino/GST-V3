@@ -1,0 +1,273 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref}
+\DisableLigatures{encoding = T1, family = pcr}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.37 — Cost 29 Requires Three Changed Records, but Two Suffice at Cost 32},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25155711},pdfkeywords={Local rewrite distance; Optimal changed-record sets; Linear extensions; Exact cost spectra; Generating functions; Constrained path pairs}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.37}
+\rhead{\sffamily\small\color{ink}FINAL VERSION}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 15 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.08}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\definecolor{rust}{HTML}{A04422}
+\newcommand{\pat}[1]{\texttt{#1}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Pset}{\mathcal P}
+\newcommand{\T}{\mathcal T}
+\newcommand{\sig}{\sigma}
+\newcommand{\vct}{\boldsymbol u}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.37\par}
+{\sffamily\bfseries\color{ink}\fontsize{20}{24}\selectfont
+Cost 29 Requires Three Changed Records,\newline
+but Two Suffice at Cost 32\par}
+\vspace{5pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25155711}\par}
+
+\subhead{Abstract}
+If the exact local rewrite cost increases, can the minimum number of changed records decrease? We answer this question for the thirteen profiles in GST v3.36 that require two background changes when record 3 stays matched. Their minimum cost is 22. We determine every attainable cost, every possible set of changed records and every admissible ordered tuple of background paths.
+
+At each profile all integer costs from 22 through 55 occur. At cost 28 two changed records suffice. Cost 29 requires at least three. Two suffice again at cost 30 for three profiles and at cost 32 for all thirteen. For each fixed set of changed records the attainable costs form an integer interval. Gaps arise when we fix only the number of changes and take the union of these intervals.
+
+\panel{\key{Exact costs with precisely two changed records}\par
+\begin{center}
+\begin{tabular}{@{}lcc@{}}\toprule
+Changed records&Unequal boundaries&Two boundaries of size 5\\\midrule
+$\{7,17\}$&22--28&22--28\\
+$\{15,17\}$&impossible&30--39\\
+$\{7,15\}$&32--39&32--39\\\bottomrule
+\end{tabular}
+\end{center}
+These are the only possible pairs. No two-record realization has cost 29.}
+
+Three signs, one at each of records 7, 15 and 17, determine whether prescribed local paths can be interleaved to realize the profile. The signs record whether two entire event components exchange their order. This criterion also gives an exact count without counting a path tuple more than once when several colorings realize it.
+
+For a fixed retained pair and endpoint configuration with record 3 ending at 247, the number of feasible ordered tuples per profile is 97,438,629,888 for unequal boundaries and 209,484,693,504 for equal boundaries. Replacing 247 by 260 divides every support-and-cost count by four.
+
+\subhead{Scope of the result}
+We preserve ordered background paths when testing a tuple and choose cuts and interleavings freely. The cost adds shortest local distances on background records. It excludes rewrites at the retained record and exchanges between distinct records.
+
+\sect{The thirteen profiles and their ordered paths}
+\subhead{Setting inherited from GST v3.36}
+Use ideal III and the zero-based indices of [1]. Retain one of the twenty oriented local pairs at record 6. The nine positive-height background records contain 41 events. All other background records are trivial. The lower endpoints at records 3, 17 and 18 range independently over $\{247,260\}$, $\{72,73\}$ and $\{281,282\}$. Fix any one of the eight configurations.
+
+In a profile $t=(a,b,c,e,f)$, rectangle $A$ has $a$ events with $c$ central and $f$ boundary events. Rectangle $B$ has $41-a$ events with $b$ central and $e$ boundary events. On the thirteen profiles of [1, Theorem 2], both rectangles are saturated. No neutral event occurs. Hence
+\[
+ t=(a,41-a-e,a-f,e,f),\qquad 14+f\le a\le26-e.
+\]
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Class & $f$ (boundary of $A$) & $e$ (boundary of $B$) & $a$ & Profiles\\\midrule
+$L$ &3&5&17--21&5\\
+$R$ &5&3&19--23&5\\
+$D$ &5&5&19--21&3\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{What is fixed and what is counted}
+An ordered background tuple $P=((p_r,q_r))_{r\ne6}$ specifies a local path in each history at every background record. We require $p_3=q_3$. The common path can be any path at that endpoint. Call $P$ feasible for $t$ if some cuts and interleavings with the fixed retained pair realize $t$. We count a feasible tuple once, regardless of the number of realizing histories. Define its support and cost by
+\[
+ S(P)=\{r\ne6:p_r\ne q_r\},\qquad d(P)=\sum_{r\ne6}d_r(p_r,q_r).
+\]
+On these background intervals a local rewrite swaps adjacent incomparable events. Thus $d_r$ equals the number of event pairs ordered differently: each swap corrects at most one pair, and moving the next target event left to its target position crosses only incomparable events, correcting one pair per swap. Repetition attains the lower bound. Fixing $d(P)=d$ requires this exact sum of shortest distances; a longer walk does not increase it.
+
+\subhead{Four colors in opposite orders}
+An event has a cut in each history, the number of retained steps preceding it. Write $F,C,B,E$ for the boundary and center of $A$, then the center and boundary of $B$, respectively. Along the first history the colors occur in this strict order, and along the second they occur in the reverse order. Write the first retained path as $(v_0,\ldots,v_H)$ and define
+$J=\{i:v_i\in\{499,491,481,445\}\}$. This nonempty interval of indices is the central first-cut set for $B$. The following representatives work for every retained pair.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}\toprule
+Color&$F$&$C$&$B$&$E$\\\midrule
+Count&$f$&$c$&$b$&$e$\\
+Cut pair&$(0,5)$&$(1,4)$&$(\min J,1)$&$(\max J+1,0)$\\\bottomrule
+\end{tabular}
+\end{center}
+Comparable events have the same order in both histories, so every connected component of the comparability graph has one color. Record 3 must have a single color even when it is disconnected, because its paths agree. Conversely, events of a single color may all use the same cut pair. This leaves their order within each prescribed path unrestricted.
+
+\sect{Three signs decide feasibility}
+The single blocks have sizes $4,4,4,2,2,2$ at records $2,3,12,14,16,18$. The three records below have two components each. Name the components by the size order shown.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Record $r$&7&15&17\\\midrule
+$(|U_r|,|V_r|)$&$(3,4)$&$(5,4)$&$(2,5)$\\\bottomrule
+\end{tabular}
+\end{center}
+Set $\sig_r=+$ when $p_r$ puts every $U_r$ event before every $V_r$ event and $q_r$ does the reverse. Set $\sig_r=-$ for the opposite arrangement, and $\sig_r=0$ otherwise. A zero sign allows distinct paths. In a pattern, \pat{*} accepts any sign.
+
+\panel{\key{Theorem 1. Exact test for a prescribed tuple}\par
+In record order $(7,15,17)$ a tuple with $p_3=q_3$ is feasible precisely when its signs match at least one pattern in its row.
+\begin{center}
+\begin{tabular}{@{}ll@{}}\toprule
+Class & Accepted patterns \\\midrule
+$L$ & \pat{+*+}\quad \pat{+-*}\\
+$R$ & \pat{-*-}\quad \pat{-+*}\\
+$D$ & all four patterns above, plus \pat{*++}\quad \pat{*--}\\\bottomrule
+\end{tabular}
+\end{center}
+The test is independent of $a$ within each class.}
+
+\subhead{Necessity}
+In $L$, color $F$ takes the unique three, at record 7. The five in $E$ must come from record 17 or 15. The partner components at these records cannot enter the same boundary. Since $F$ is first and $E$ last, this forces \pat{+*+} or \pat{+-*}. Reversing the boundary roles gives the row for $R$.
+
+In $D$, at most one five can be $3+2$. If one is, the three at record 7 and the whole five on the other side force one of the first four patterns. If both are whole fives, the five at record 15 is $U_{15}$ and that at 17 is $V_{17}$. Their signs must agree and be nonzero.
+
+\subhead{Sufficiency}
+For a matching pattern use the indicated boundary components. In a $3+2$ split take the two from record 14. Keep every wildcard record whole. Each partner of a boundary component can enter either center without altering the required sign. The remaining center blocks are listed below, with exponents denoting multiplicities.
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}\toprule
+Specified records&$L$ or $R$&$D$\\\midrule
+$7,17$&$9,4^4,2^4$&$9,4^4,2^3$\\
+$7,15$&$7,4^5,2^3$&$7,4^5,2^2$\\
+$15,17$&---&$7,4^4,2^4$\\\bottomrule
+\end{tabular}
+\end{center}
+The twos and fours make every even sum up to their total. Add the odd block for odd sums. Thus every required $c$ (14--18 in $L,R$ and 14--16 in $D$) is available. Give the rest to $B$. The cuts of Section 1 preserve all prescribed paths. Merge the local words within each cut and insert the retained steps. This realizes the tuple.\finish
+
+\sect{An interval for each set of changed records}
+Only $\R=\{2,7,12,15,17\}$ can change. Let $M_r$ be the largest local distance and $m_r=|U_r||V_r|$ the cost forced by a specified nonzero sign when applicable.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Record&2&7&12&15&17\\\midrule
+$M_r$&1&14&1&25&14\\
+$m_r$&---&12&---&20&10\\
+Local paths&2&105&2&1,512&126\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{Local intervals}
+For a specified sign $+$ or $-$, all cross-component pairs reverse. The internal orders in the two components are independent. Their respective diameters are $(0,2)$ at record 7, $(4,1)$ at 15 and $(0,4)$ at 17. These follow from the posets in [1]. The three- and two-event chains have diameter zero. The four-event component at 7 has a minimum followed by a singleton and a disjoint two-chain, giving diameter two. The four-event component at 15 has just one incomparable pair. Each five-event component has a minimum followed by two disjoint two-chains, giving diameter four.
+
+Reversing the order of the two chains attains four. Moving the singleton across its chain attains two. A shortest path to a diameter endpoint passes through all intermediate distances. Thus a specified nonzero sign allows every integer in $[m_r,M_r]$. These maxima exhaust the incomparable event pairs. With a wildcard, any distance in $[0,M_r]$ occurs by the same shortest-path argument. Records 2 and 12 each have a single adjacent swap.
+
+\panel{\key{Theorem 2. Complete support and cost criterion}\par
+Let $\Pset_t$ contain $\{7,17\}$ and $\{7,15\}$, and also $\{15,17\}$ in class $D$. A set $S\subseteq\R$ is feasible exactly when it contains some $P\in\Pset_t$. Its attainable costs are all integers in
+\[
+ \left[\ |S|-2+\min_{P\in\Pset_t,\ P\subseteq S}\sum_{r\in P}m_r,\quad
+ \sum_{r\in S} M_r\ \right].
+\]}
+
+\subhead{Proof}
+A matching pattern in Theorem 1 forces a pair $P$ to change. Every other changed record costs at least one. Conversely, take a pair attaining the displayed minimum and its pattern for the class. Choose distances in $[m_r,M_r]$ on the pair, in $[1,M_r]$ on $S\setminus P$ and zero elsewhere. The pattern still holds. Sums of integer intervals fill the stated interval.\finish
+
+There are twelve possible supports per profile in $L,R$ and sixteen in $D$. Indeed, among the three two-component records we can take any listed pair or all three. Records 2 and 12 are independent optional additions. This gives $10\cdot12+3\cdot16=168$ profile/support combinations.
+
+\sect{Why two changes disappear and return}
+\subhead{The minimum number of changes at a prescribed cost}
+Write $k_t(d)=\min\{|S(P)|: P\text{ feasible for }t,\ d(P)=d\}$. The minimum over an empty set is $+\infty$. Theorem 2 gives $[22,28]$ for $\{7,17\}$ and $[32,39]$ for $\{7,15\}$. When $f=e=5$, the additional pair $\{15,17\}$ supplies $[30,39]$. Thus the next cost after 28 attainable with exactly two changed records is 32 in classes $L,R$ and 30 in class $D$.
+
+\begin{center}
+\begin{tikzpicture}[x=.75cm,y=.77cm,font=\sffamily\small]
+\fill[rust!9] (6.55,0.65) rectangle (7.45,3.35);
+\foreach \x in {0,...,17}{
+ \draw[ink!12] (\x,.5)--(\x,3.45);
+ \pgfmathtruncatemacro{\labelnum}{\x+22}
+ \node[ink,font=\sffamily\scriptsize] at (\x,.13){\labelnum};
+}
+\node[anchor=east,ink] at (-.6,3){$\{7,17\}$};
+\node[anchor=east,ink] at (-.6,2){$\{15,17\}$};
+\node[anchor=east,ink] at (-.6,1){$\{7,15\}$};
+\draw[sea,line width=3pt] (0,3)--(6,3);
+\draw[ink,line width=3pt] (8,2)--(17,2);
+\draw[sea,line width=3pt] (10,1)--(17,1);
+\foreach \xx in {0,...,6}{\fill[sea] (\xx,3) circle (2.6pt);}
+\foreach \xx in {8,...,17}{\fill[ink] (\xx,2) circle (2.6pt);}
+\foreach \xx in {10,...,17}{\fill[sea] (\xx,1) circle (2.6pt);}
+\node[anchor=west,ink,font=\sffamily\footnotesize] at (8,3){All thirteen profiles};
+\node[anchor=east,ink,font=\sffamily\footnotesize] at (6,2){Only class $D$};
+\node[anchor=east,ink,font=\sffamily\footnotesize] at (6,1){All thirteen profiles};
+\node[rust,font=\sffamily\footnotesize\bfseries] at (7,3.88){No pair at 29};
+\node[ink,font=\sffamily\footnotesize] at (8.5,-.58){Exact local cost};
+\end{tikzpicture}\par
+{\small\textbf{Figure 1.} Each dot represents an attainable cost with the indicated support.}
+\end{center}
+All three two-component records together give $[23,53]$ in every class. Adding one or both of records 2 and 12 gives $[24,54]$ and $[25,55]$. No three records have total diameter above 53 and no four above 54. These upper bounds and the pair intervals give the complete answer.
+
+\panel{\key{Corollary 3. Exact cost versus minimum support size}\par
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}\toprule
+Cost $d$ & $k_t(d)$ in $L,R$ & $k_t(d)$ in $D$\\\midrule
+22--28&2&2\\
+29&3&3\\
+30--31&3&2\\
+32--39&2&2\\
+40--53&3&3\\
+54&4&4\\
+55&5&5\\\bottomrule
+\end{tabular}
+\end{center}
+All other costs are infeasible. The decrease concerns an exact cost requirement. A budget of at most $d$ always permits the cost-22 pair once $d\ge22$.}
+
+\subhead{A single profile}
+For $(17,19,14,5,3)$, the pair $\{7,17\}$ reaches 28 at local costs 14 and 14. A single swap at record 2 brings the cost to 29. At 32 the pair $\{7,15\}$ alone suffices at local costs 12 and 20. Both constructions keep the paths at record 3 equal.
+
+\sect{Counting ordered tuples without duplicate colorings}
+Let $x$ mark distance and $u_i$ mark a change at record $i$. For a local ordered path pair of distance $j$ use the monomial $x^j u_i^{[j>0]}$. Let $X,Y,Z$ be the sums over all pairs at records 7, 15 and 17, respectively. Let $p,q,r$ be their restrictions to the sign $+$. Reversing the two paths preserves the monomial, so each negative sign has the same polynomial as its positive counterpart.
+
+For $n_3=8$ at endpoint 247 or $n_3=2$ at 260, the other records contribute
+\[
+ G=n_3(2+2u_2 x)(2+2u_{12}x).
+\]
+Each size-two chain has one path. Records 2 and 12 each have two matched pairs and two ordered pairs at distance one. Record 3 contributes one choice per common path.
+
+\panel{\key{Theorem 4. Exact counts for every support and cost}\par
+Write $A=p(Yr+qZ-qr)$. The generating polynomials of feasible ordered tuples are
+\[
+ P_L=P_R=GA,\qquad P_D=G\bigl(2A+2qr(X-2p)\bigr).
+\]
+For a profile in class $T$, the coefficient of $x^d\prod_{i\in S}u_i$ in $P_T$ counts the tuples with support $S$ and cost $d$. Each tuple is counted once.}
+
+\subhead{Proof}
+For $L$, the two patterns have intersection \pat{+-+}. Subtracting $pqr$ once gives $A$. Exchanging the two paths at every background record bijects $L$ and $R$. They are disjoint because their signs at 7 are opposite. For $D$, the two further patterns require equal nonzero signs at 15 and 17. If the sign at 7 is nonzero, one of the first four patterns already applies. The new tuples have sign zero at 7, with polynomial $X-2p$. Both orientations give $2qr(X-2p)$.\finish
+
+\subhead{Evaluation}
+At $x=u_i=1$ the local totals are $(X,Y,Z)=(105^2,1512^2,126^2)$ and $(p,q,r)=(9,144,36)$. In a fixed sign the two components must appear as whole blocks, leaving respectively 3, 12 and 6 internal orders on each side. The least cost within each sign uses identical internal orders on the two sides.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Class & Endpoint at 3 & All feasible tuples & At cost 22\\\midrule
+$L$ or $R$&247&97,438,629,888&870,912\\
+$L$ or $R$&260&24,359,657,472&217,728\\
+$D$&247&209,484,693,504&1,741,824\\
+$D$&260&52,371,173,376&435,456\\\bottomrule
+\end{tabular}
+\end{center}
+Counts are per profile, per retained pair and per endpoint triple. A tuple may work for several profiles. The factor of four between endpoints holds coefficient by coefficient.
+
+\sect{Reconstruction, verification and scope}
+\subhead{One tuple and its reversal cover the thirteen profiles}
+For canonical endpoints $(247,72,281)$ use local path indices $(0,45)$ at record 7, $(0,69)$ at record 17 and $(0,0)$ elsewhere in the background. This tuple has signs \pat{+0+} and cost 22. It works for all five $L$ profiles and all three $D$ profiles. Swap the two paths at each background record to obtain the five $R$ profiles and the same three $D$ profiles. No single ordered tuple covers all thirteen, since $L$ and $R$ are disjoint. Cuts and interleavings may be chosen anew for each profile.
+
+The path pair at record 6 stays fixed throughout. The cut representatives in Section 1 work for all twenty retained pairs. The two posets at record 17 agree after indexing events by path zero. Transport both event orders by this correspondence. Record 18 is a two-chain at either endpoint. A common path at record 3 can always be chosen because all its events share one color.
+
+\subhead{Computational checks}
+The archive provides one witness for each feasible combination of profile, support and cost. There are $10\cdot184+3\cdot224=2{,}512$ such combinations. Each is reconstructed on twenty retained pairs and eight endpoint triples, giving $401{,}920$ history-pair checks. The verifier checks universality, the five counts, the endpoints, the exact support and the sum of local inversion distances.
+
+A separate C++ program enumerates $4^{12}=16{,}777{,}216$ colorings of the twelve blocks. Exactly 3,620 have one of the thirteen target count vectors. It takes the union of compatible signs for each profile. Of $13\cdot27=351$ profile/sign combinations, 86 are feasible. Breadth-first searches on adjacent-swap graphs give distances for 2,313,053 ordered local pairs across the five active records. Convolution over disjoint sign triples reproduces every support-and-cost count. Both programs use the finite model of [1].
+
+\subhead{Reproduction}
+Use Linux or WSL, Python 3.11 or later, and g++ with C++17. Keep assertions enabled. The address-space limit is 27,500,000,000 bytes per numerical process. The first two commands realize exact costs. The third tests a prescribed tuple.
+\begin{verbatim}
+python3 -B code/spectrum.py 17 19 14 5 3 --cost 29
+python3 -B code/spectrum.py 17 19 14 5 3 --cost 32 --support 7 15
+python3 -B code/spectrum.py 17 19 14 5 3 --paths examples/paths.json
+python3 -B code/run.py --jobs 4 --rebuild
+\end{verbatim}
+The counts exclude multiplicities from cut assignments and interleavings. The local sum differs from the distance between complete interleaved histories. The three-sign criterion is proved only for the thirteen saturated profiles with record 3 matched.
+
+\subhead{Reference}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.36 --- Thirteen Profiles Require Two Background Changes When Record 3 Stays Matched. SD Lab LLC. \bref{10.5281/zenodo.25155695}\par}
+\end{document}
