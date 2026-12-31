@@ -1,0 +1,321 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.33 — One Fixed Background Path Pair Suffices, but No Fixed Direction Does},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25149730},pdfkeywords={Fixed path pairs; Direction constraints; Event-count profiles; Coordinate compression; Local rewrite distance; Finite certificates}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.33}
+\rhead{\sffamily\small\color{ink}FINAL VERSION}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 14 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.08}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\definecolor{rust}{HTML}{A04422}
+\newcommand{\DD}{\mathsf D}
+\newcommand{\EE}{\mathsf E}
+\newcommand{\NN}{\mathsf N}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+
+\newcommand{\st}{\star}
+\newcommand{\gap}{\Delta}
+\newcommand{\sig}{\sigma}
+\newcommand{\win}{\mathcal W}
+\newcommand{\codes}[1]{\texttt{#1}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Sums}{\mathcal S}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.33\par}
+{\sffamily\bfseries\color{ink}\fontsize{20}{24}\selectfont
+One Fixed Background Path Pair Suffices,\newline
+but No Fixed Direction Does\par}
+\vspace{5pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25149730}\par}
+
+\subhead{Abstract}
+GST v3.32 proved that all 1,962 count profiles requiring a background path change can be realized by changing record 3 alone. Can its two paths also be fixed in advance? We prove that the same unordered pair, paths 0 and 3 on $273\to247$, works for every profile and every one of the twenty retained local pairs. Its direction cannot be fixed: 558 profiles permit only $0\to3$, 480 permit only $3\to0$, and 924 permit both.
+
+More generally, we determine every ordered record-3 path pair in a one-change realization. Only eight of the 64 ordered pairs ever occur. The admissible set is one four-pair direction class, its reverse, or their union. Exactly four unordered pairs work for all profiles. An advance menu of ordered pairs needs at least two entries, and exactly sixteen two-entry menus suffice.
+
+Every profile has minimum record-3 local rewrite distance three; four of the eight admissible ordered pairs have distance three and the other four have distance four. This is a local path distance, not the distance between the full interleaved histories.
+
+A separable coordinate compression preserves prescribed event orders and reduces all twenty supports to eighteen points. Exhaustive local enumeration and a residual subset-sum test agree with full-support enumeration and a separate zero-cost convolution. A 161,632-byte certificate contains all 11,544 positive profile/path-pair witnesses. The verifier reconstructs them on all twenty retained pairs, giving 230,880 actual-history classifier calls.
+
+\panel{\key{The paths can be fixed; their direction cannot}\par
+\[
+1{,}962=\underbrace{558}_{0\to3\text{ only}}+
+\underbrace{480}_{3\to0\text{ only}}+
+\underbrace{924}_{\text{both directions}}.
+\]
+Every other background record can use path zero on both sides. The optimization fixes the five aggregate counts. It does not preserve a supplied history, its full cut assignment or its global distance.}
+
+\subhead{What is new}
+Reference [1] fixes the location of a sole changed background record. This paper fixes an unordered pair of its paths, classifies all possible ordered pairs, and proves the sharp local distance of three.
+
+\sect{Domain, orientation and the eight record paths}
+We use the numbering and realization domain of [1]. The retained nongraded record is position 6 of ideal III. Its twenty oriented universal local pairs lie on $571\to v$, where $v\in\{497,489,479,443\}$. The same reversal convention is retained. All path and record indices are zero-based.
+
+A profile $t=(a,b,c,e,f)$ belongs to the formal domain when
+\[
+c+f\le a\le41,\quad b+e\le41-a,\quad
+2b\ge a+e+2,\quad 2c\ge42-a+f,
+\]
+with all entries nonnegative integers. Of the 12,656 formal profiles, [1] identifies 10,683 matching-path profiles, 1,962 requiring a change, and eleven impossible profiles. Write $\mathcal N$ for the 1,962-profile class. We study exactly those realizations in which record 3 is the sole changed background record.
+
+Reference [1] forces its endpoints to be $273\to247$. The event poset has an isolated event $z=270$ and a fork in which $u=271$ precedes $v=265$ and $w=267$. Its eight linear extensions, indexed by the lexicographic vertex-path order, are:
+\begin{center}\small
+\begin{tabular}{@{}rll@{}}\toprule
+Index&Event order&Vertex path\\\midrule
+0&$zuvw$&$273,270,268,252,247$\\
+1&$zuwv$&$273,270,268,266,247$\\
+2&$uvzw$&$273,271,265,252,247$\\
+3&$uvwz$&$273,271,265,261,247$\\
+4&$uwvz$&$273,271,267,261,247$\\
+5&$uwzv$&$273,271,267,266,247$\\
+6&$uzvw$&$273,271,268,252,247$\\
+7&$uzwv$&$273,271,268,266,247$\\\bottomrule
+\end{tabular}
+\end{center}
+For $t\in\mathcal N$, let $P(t)$ be the set of ordered pairs $(i,j)$ of these paths that occur in such a realization. All admitted background endpoints are allowed. The first and second paths refer to the fixed orientation of the retained pair, not to an extra orientation of the five counts.
+
+\begin{center}
+\begin{tikzpicture}[x=1.35cm,y=.9cm,every node/.style={circle,draw,inner sep=4pt,font=\sffamily\small}]
+\foreach \x/\v in {0/0,1/6,2/2,3/3}{\node (a\x) at (\x,1){\v};}
+\foreach \x/\v in {0/1,1/7,2/5,3/4}{\node (b\x) at (\x,0){\v};}
+\foreach \x/\y in {0/1,1/2,2/3}{\draw[sea,thick] (a\x)--(a\y);\draw[sea,thick] (b\x)--(b\y);}
+\foreach \x in {0,1,3}{\draw[sea,thick] (a\x)--(b\x);}
+\end{tikzpicture}\par
+\small\textbf{Figure 1.} The record-3 local rewrite graph. Every edge is one adjacent exchange of incomparable events. All nine edges are fixed across the admitted rule systems.
+\end{center}
+
+\sect{Eighteen points preserve prescribed paths}
+For a retained pair, let $H$ be its maximum local path length and $J=[l,r]$ its central-index set. In this family $6\le H\le9$ and $5\le l\le r<H$. Allowed event cuts lie in
+\[
+A=\{0,1,2\}\times\{3,\ldots,H\},\qquad
+B=\{4,\ldots,H\}\times\{0,1,2\}.
+\]
+The five counts record $A$, $J\times\{1\}$, $\{1,2\}\times\{4\}$, $\{r+1,\ldots,H\}\times\{0\}$ and $\{0\}\times\{5,\ldots,H\}$, respectively. Each event carries one cut in each history.
+
+Define the common support
+\[
+S_*=(\{0,1,2\}\times\{3,4,5\})\ \cup\
+(\{4,5,6\}\times\{0,1,2\}).
+\]
+For the first coordinate, on the used coordinate levels, put
+\[
+\phi(x)=\begin{cases}
+x,&x\le2,\\
+4,&4\le x<l,\\
+5,&l\le x\le r,\\
+6,&r<x\le H,
+\end{cases}
+\qquad \psi(y)=\min(y,5).
+\]
+\panel{\key{Lemma 1. Compression with fixed event orders}\par
+An ordered pair of record paths realizes a five-count contribution in $A\cup B$ if and only if the same ordered paths realize it in $S_*$. This holds for every one of the twenty retained pairs.}
+
+\subhead{Proof}
+Both maps are nondecreasing and preserve each event's five category indicators. Along a prescribed first path the first cuts are nondecreasing; along a prescribed second path the second cuts are nondecreasing. Applying $\phi$ and $\psi$ separately preserves these two conditions, including ties.
+
+Conversely, lift first-coordinate levels $4,5,6$ to $4,l,r+1$ and leave $0,1,2$ unchanged. Leave every second-coordinate level unchanged. The lift is strictly increasing on the used levels, preserves categories, and maps $S_*$ into $A\cup B$. It therefore preserves both prescribed event orders. Equal cuts are ordered according to the prescribed path when constructing the history. Thus tied coordinates do not force the path-zero tie order.\finish
+
+\begin{center}
+\begin{tikzpicture}[x=.45cm,y=.4cm]
+\foreach \x in {0,1,2}{\foreach \y in {3,4,5}{\fill[sea] (\x,\y) circle (2.4pt);}}
+\foreach \x in {4,5,6}{\foreach \y in {0,1,2}{\fill[rust] (\x,\y) circle (2.4pt);}}
+\draw[->,gray] (-.5,-.7)--(7,-.7);\draw[->,gray] (-.5,-.7)--(-.5,6);
+\foreach \x in {0,1,2,4,5,6}{\node[font=\tiny] at (\x,-1.05){\x};}
+\foreach \y in {0,1,2,3,4,5}{\node[font=\tiny] at (-.9,\y){\y};}
+\node[sea,font=\sffamily\small] at (1,6){$A$};\node[rust,font=\sffamily\small] at (5,3){$B$};
+\end{tikzpicture}\par
+\small\textbf{Figure 2.} The common eighteen-point support. Coordinates are cuts relative to the retained record; the colors identify the two rectangles.
+\end{center}
+
+\sect{An exact test for each ordered pair}
+Let $Q_{ij}$ be the set of record-3 contributions attainable with ordered paths $(i,j)$. Lemma 1 computes it on eighteen points. Assign a mark to each of the four named events; retain assignments nondecreasing in the first coordinate along path $i$ and in the second along path $j$. Summing the five category indicators gives $Q_{ij}$.
+
+There are $18^4=104{,}976$ raw assignments. Exactly 7,056 preserve the event-poset relations. They give 76 distinct contributions and 1,556 incidences between an ordered path pair and a contribution. The 64 cardinalities $|Q_{ij}|$ are:
+\begin{center}\small
+\begin{tabular}{@{}r|rrrrrrrr@{}}
+ &0&1&2&3&4&5&6&7\\\hline
+0&18&20&22&45&50&24&20&20\\
+1&20&18&24&50&45&22&20&20\\
+2&22&24&18&20&22&24&20&22\\
+3&45&50&20&18&20&22&22&24\\
+4&50&45&22&20&18&20&24&22\\
+5&24&22&24&22&20&18&22&20\\
+6&20&20&20&22&24&22&18&20\\
+7&20&20&22&24&22&20&20&18
+\end{tabular}
+\end{center}
+The other eight positive-height records are $2,7,12,14,15,16,17,18$, with heights $4,7,4,2,9,2,7,2$, totaling 37. For a subset $R$ of these records write $k(R)$ for its total height and $\Sums(R)$ for its subset sums. Complements are taken within these eight records.
+
+\panel{\key{Lemma 2. Exact fixed-pair criterion}\par
+For $t\in\mathcal N$, $(i,j)\in P(t)$ exactly when there exist $u\in Q_{ij}$ and a subset $R$ such that the residual
+\[
+(\alpha,\beta,\gamma,\epsilon,\varphi)=t-u
+\]
+is nonnegative and
+\[
+k(R)=\alpha,\qquad
+\Sums(R)\cap[\gamma,\alpha-\varphi]\ne\varnothing,
+\]
+\[
+\Sums(R^c)\cap[\beta,37-\alpha-\epsilon]\ne\varnothing.
+\]}
+
+\subhead{Proof}
+All other records have matching paths. The matching criterion of [1] assigns the records of $R$ to $A$ and the complement to $B$. The two subset-sum conditions are exactly the capacities for the required central and boundary counts. They suffice by distributing those counts along path zero of each record.
+
+Necessity holds even when the other endpoints vary: [1]'s canonical domination changes those matching records to their canonical endpoints and paths zero without altering record 3 or its five-count contribution. Record 3 already has the forced lower endpoint 247. Lemma 1 handles every retained pair while preserving $(i,j)$. Conversely the criterion constructs a canonical realization, so it lies in the admitted domain. A diagonal pair cannot pass for $t\in\mathcal N$, since that would be an all-matching realization.\finish
+
+\sect{Complete classification and direction counts}
+Set
+\[
+F=\{(0,3),(0,4),(1,3),(1,4)\},\qquad
+R=\{(3,0),(4,0),(3,1),(4,1)\}.
+\]
+Here $R$ denotes the reverse direction class; it is unrelated to the subset named $R$ in Lemma 2.
+
+\panel{\key{Theorem 1. All admissible ordered record-3 pairs}\par
+For every retained pair, the complete distribution on $\mathcal N$ is
+\[
+\begin{array}{c|r}
+P(t)&\text{profiles}\\\hline
+F&558\\
+R&480\\
+F\cup R&924
+\end{array}
+\]
+No other ordered pair occurs. Every listed realization can use path zero on all other background records.}
+
+\subhead{Proof}
+Apply Lemma 2 to all $1{,}962\cdot64=125{,}568$ profile/pair decisions, including diagonals. The exact output masks are $6{,}168$, $12{,}935{,}233{,}536$ and $12{,}935{,}239{,}704$, using bit $8i+j$ for $(i,j)$. They are precisely $F$, $R$ and their union. Their frequencies give the theorem. The 11,544 positive decisions are covered without duplication or omission by the constructive certificate. The negative decisions exhaust every local contribution and residual subset choice. All background endpoints are covered by Lemma 2 and all retained pairs by Lemma 1. Section 7 gives a separate computation and actual-history checks.\finish
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$a$&$F$ only&$R$ only&Both&Total\\\midrule
+14&0&1&2&3\\
+15&119&2&4&125\\
+16&101&6&12&119\\
+17&84&11&104&199\\
+18&69&19&102&190\\
+19&55&26&158&239\\
+20&43&37&153&233\\
+21&33&47&154&234\\
+22&23&60&104&187\\
+23&16&74&101&191\\
+24&9&90&18&117\\
+25&4&107&8&119\\
+26&2&0&4&6\\
+\midrule
+Total&558&480&924&1962\\\bottomrule
+\end{tabular}
+\end{center}
+Each of the four pairs in $F$ is feasible for $558+924=1{,}482$ profiles. Each pair in $R$ is feasible for $480+924=1{,}404$. These counts are profiles, not numbers of full histories. The result does not assert that all four events must lie in opposite rectangles: some feasible contributions place them in one rectangle.
+
+\sect{One unordered pair and the sharp local distance}
+\panel{\key{Theorem 2. Fixed paths, necessary directions and three local moves}\par
+The unordered pair $\{0,3\}$ realizes every profile in $\mathcal N$. No single ordered pair does. Exactly four unordered pairs have this universal property:
+\[
+\{0,3\},\quad\{0,4\},\quad\{1,3\},\quad\{1,4\}.
+\]
+The minimum local rewrite distance on record 3 is three for every profile in $\mathcal N$, over all one-change realizations on record 3.}
+
+\subhead{Proof}
+Each profile admits $F$, $R$, or both. For any of the four displayed unordered pairs, at least one direction is therefore available. A pair outside this list never occurs. Since the $F$-only and $R$-only classes are both nonempty and disjoint, no ordered pair is universal.
+
+The local rule graph is Figure 1. The catalogue has no variable rule row on $273\to247$, and its nine edges each exchange adjacent incomparable events. Thus its distance equals the number of event-order inversions. Direct breadth-first search on the eight vertices gives
+\[
+ d_3(0,3)=d_3(1,4)=3,\qquad
+ d_3(0,4)=d_3(1,3)=4,
+\]
+with the same values in reverse. Every allowed pair therefore needs at least three local moves, while the fixed pair $\{0,3\}$ attains three in its permitted direction. A shortest route is $0,6,2,3$, or its reverse.\finish
+
+\subhead{An advance menu of ordered pairs}
+If the direction must be specified in each menu entry, at least two entries are necessary. Exactly sixteen two-entry menus work: choose any one member of $F$ and any one member of $R$. No other two-entry menu covers both forced-direction classes.
+
+Among these menus, the four choosing distance-three pairs in both directions attain local distance three for every profile. The complete menu tradeoff is:
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$F$-entry distance&$R$-entry distance&Menus&Profiles at 3&Profiles at 4\\\midrule
+3&3&4&1962&0\\
+3&4&4&1482&480\\
+4&3&4&1404&558\\
+4&4&4&0&1962\\\bottomrule
+\end{tabular}
+\end{center}
+For profiles admitting both directions, the table chooses the shorter menu entry.
+
+\subhead{Distance scope}
+The number three measures replacements within the isolated four-step path on record 3. It is not the rewrite distance between the two complete 65-record histories. Their interleavings and retained paths still contribute to that global distance. Nor does it optimize histories with another sole changed record, or with two or more changed records.
+
+\sect{Witnesses and actual-history construction}
+Three profiles exhibit the direction classes already:
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+Profile&Direction class&Using the fixed pair $\{0,3\}$\\\midrule
+$(15,9,14,0,1)$&$F$ only&$0\to3$\\
+$(14,26,14,1,0)$&$R$ only&$3\to0$\\
+$(14,22,14,5,0)$&Both&either direction\\\bottomrule
+\end{tabular}
+\end{center}
+
+For a requested profile and ordered pair, a witness stores the chosen local contribution and three masks: the records assigned to $A$, the central-capacity records within $A$, and the central-capacity records within $B$. The local table stores four marks in named-event order. Lift these marks using Lemma 1 and use the capacity masks to place the other events along their path-zero orders.
+
+The constructor then uses the requested record-3 event word on each side. Cuts along that word are nondecreasing. At equal cuts it follows the requested word, rather than selecting a path by a fixed tie-breaking rule. Combining the record orders at each retained cut gives actual histories with exactly the requested record-3 pair and every other background path equal to zero.
+
+\subhead{Complete positive certificate}
+The binary certificate has a 16-byte header. Each record contains five one-byte counts, a one-byte pair code $8i+j$, a two-byte index into $Q_{ij}$, and three two-byte subset masks. Hence
+\[
+16+11{,}544\cdot14=161{,}632\text{ bytes}.
+\]
+The count also follows from $4(558+480)+8\cdot924=11{,}544$. The reader checks exact size, full consumption, sorted unique keys, option bounds, capacities and all contribution sums. Its keys must equal the complete positive decision set.
+
+\subhead{Construct or verify}
+\begin{verbatim}
+python3 -B code/run.py --rebuild
+python3 -B code/path_pairs.py 14 26 14 1 0 --out history.json
+python3 -B code/path_pairs.py 15 9 14 0 1 --record-pair 0 3
+python3 -B code/path_pairs.py 15 9 14 0 1 --record-pair 3 0
+python3 -B code/path_pairs.py 14 22 14 5 0 --record-pair 0 4
+\end{verbatim}
+Without an ordered-pair request, the constructor uses $0\to3$ whenever feasible and otherwise $3\to0$. The third construction command above rejects the requested reverse direction without switching pairs. The last uses a feasible distance-four local pair. Matching profiles, impossible profiles and out-of-domain requests receive distinct statuses.
+
+Thirty saved examples cover every retained pair, all eight admissible record pairs and both forced-direction representatives. The certificate contains existence witnesses, not every actual realization. No prescribed full cut assignment or previous history is preserved.
+
+\sect{Verification, dependencies and open refinements}
+\subhead{Two finite computations}
+The Python computation enumerates the eighteen-point assignments and applies Lemma 2 to all 125,568 decisions. A separate C++17 program enumerates the original supports, of sizes 21, 27, 33 and 39, for all twenty retained pairs. Its 1,775,298 order-preserving four-event assignments reproduce every $Q_{ij}$ exactly.
+
+That program then convolves the zero-cost contribution sets of the other eight records. At total height 37 it has 699,136 distinct residual profiles. Combining them with the independently enumerated record-3 contributions reproduces every ordered-pair mask. It does not use the subset-sum test or its selected witnesses. Both computations share the inherited finite graph data; their agreement is not an external scientific replication.
+
+\subhead{Actual histories and reproducibility}
+The verifier rebuilds all 11,544 certified positive decisions on every retained pair. All 230,880 actual-history inputs are classified as universal, have the prescribed five counts and ordered record-3 paths, and use matching path zero on every other background record. Thirty stored examples are rebuilt separately.
+
+The full command regenerates the local tables, CSV and binary certificate and compares them byte for byte. It also compiles the separate full-support/convolution program. Python numerical dependencies are standard-library only. Assertions must remain enabled. Numerical processes and their children inherit the 27,500,000,000-byte address-space ceiling. Exact timings, input hashes and saved-package recomputation are in \codes{VALIDATION.md}.
+
+\subhead{Direct dependency and review status}
+The sole direct mathematical reference is [1]. It supplies the domain, matching criterion, canonical background reduction, forced lower endpoint 247, and the inherited finite path/rule data. The final source archive's 45 manifest entries and standalone PDF identity were checked. Fifteen inherited files retain their recorded hashes. Older global maximum-gap theorems are used through that source; no fresh older-version distance-solver execution is claimed.
+
+This final version incorporates the drafting-side review reported in record 47. That report lists no new findings. The distributed verification and regeneration commands were executed again for finalization, including the separate C++ computation and saved-package recomputation. These checks do not constitute external scientific replication. The archive records their scope and the remaining limits.
+
+\subhead{Open refinements}
+The classification fixes record 3 as the sole changed background record. It does not classify path pairs at the other allowed locations, optimize two-change sets, preserve a complete cut-multiplicity array, or minimize global history distance subject to the five counts. Directional feasibility concerns the inherited orientation of the twenty retained pairs.
+
+\subhead{Reference}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.32 --- One Fixed Background Record Suffices for Every Realizable Count Profile. SD Lab LLC. \bref{10.5281/zenodo.25149712}\par}
+\end{document}
