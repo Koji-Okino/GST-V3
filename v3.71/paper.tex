@@ -1,0 +1,162 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.71 — A Six-Variable Test for Completing Ten Sextics at Degree Thirty},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25316032},pdfkeywords={Binary forms, Polynomial gcd, Plücker relations, Sextics, Rational maps, Degree parity}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.71}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 17 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt}\setlength\emergencystretch{1.5em}\linespread{1.115}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.71\par}
+{\sffamily\bfseries\color{ink}\fontsize{18}{22}\selectfont A Six-Variable Test for Completing Ten Sextics\\at Degree Thirty\par}
+\medskip
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25316032}\par}
+\subhead{Abstract}
+At the first degree allowed by [1], the ten pair factors must be sextics and the five singleton factors must be quadratics. We give a test for completing a prescribed set of sextics. Three identities fix the constants. A linear system in six unknowns recovers the quadratics. Uniqueness also rules out a common substitution of degree greater than one over $\mathbb Q$. The existence of a degree-thirty family remains open.
+
+\subhead{What is being completed?}
+Work in $S=\mathbb Q[X,Y]$, with $S_d$ its degree-$d$ part. Fix ten pairwise coprime nonzero $b_{ij}=b_{ji}\in S_6$ on the labels $1,\ldots,5$. Seek distinct $f_i\in S_{30}$ with $f_1=0$, $\gcd_i f_i=1$ and
+\[
+ d_{ij}=f_j-f_i,\qquad G=\gcd_{i<j<k}(d_{ij}d_{ik}d_{jk}),\qquad \deg G=70.
+\]
+For each exact irreducible power in $G$, reduction gives two classes of labels [1]. The product for smaller class $\{i,j\}$ must equal $b_{ij}$ up to a rational unit. Write $a_i$ for the corresponding product for $\{i\}$. By [1, Theorem 1 and (2)], the $a_i$ are quadratic and all fifteen factors are pairwise coprime. With products over unordered edges, put
+\[
+ B_i=\prod_{j\ne i} b_{ij},\quad h_i=B_i a_i,\quad
+ T=\prod_i a_i\prod_{i<j}b_{ij},\quad P_{ij}=c_{ij}b_{ij}^2.
+\]
+Then $c_{ij}=-c_{ji}\in\mathbb Q^\times$ for distinct indices and
+\[
+ d_{ij}=T\frac{P_{ij}}{h_i h_j}
+ =c_{ij} b_{ij}\prod_{u\notin\{i,j\}}a_u
+ \prod_{\{u,v\}\cap\{i,j\}=\varnothing} b_{uv}. \tag{1}
+\]
+\panel{\key{Theorem 1.} A completion exists exactly when the constant test in Section 1 succeeds, the matrix in Section 2 has rank five and its kernel generator recovers five nonzero quadratics coprime to each other and to all ten sextics. The normalized family $f_1=0$ is then unique up to common rational scale.}
+
+\sect{Three identities fix the constants}
+By (1), the identity for the three products of opposite differences on four labels gives the Pl\"ucker relation
+\[
+ P_{ij}P_{kl}-P_{ik}P_{jl}+P_{il}P_{jk}=0. \tag{2}
+\]
+Changing $a_i$ to $s_i a_i$ and $c_{ij}$ to $t s_i s_j c_{ij}$ multiplies all differences by $t\prod_i s_i$. We may therefore set
+\[
+ c_{12}=c_{13}=c_{14}=c_{15}=c_{23}=1.
+\]
+Indeed take $s_1=1$, $t=c_{23}/(c_{12}c_{13})$ and $s_j=1/(t c_{1j})$ for $j>1$, using the original constants on the right.
+
+\subhead{The constant test}
+For $(i,j)=(3,4),(3,5),(4,5)$ in that order solve
+\[
+ c_{ij}(b_{12}b_{ij})^2-c_{2j}(b_{1i}b_{2j})^2
+       +c_{2i}(b_{1j}b_{2i})^2=0. \tag{3}
+\]
+The first two steps each determine two constants, and the last determines $c_{45}$ with $c_{24},c_{25}$ already fixed. Reject inconsistencies or zero constants. Any two displayed squares are linearly independent since they are coprime and of positive degree. Thus no choices remain.
+
+\panel{\key{Why three suffice.} Put $P_{ii}=0$. Over the fraction field, (3) and skew symmetry give
+\[
+ P_{ij}=\frac{P_{1i}P_{2j}-P_{1j}P_{2i}}{P_{12}}
+ \quad\text{for every }i,j.
+\]
+These two-row minors satisfy all five relations (2) by expansion.}
+\subhead{From products to sums}
+The missing condition is additivity of the differences. Substitution in $d_{ij}+d_{jk}=d_{ik}$ gives
+\[
+ P_{ij}h_k-P_{ik}h_j+P_{jk}h_i=0. \tag{4}
+\]
+It suffices to impose (4) for $12k$, $k=3,4,5$. Indeed these equations express $h$ as $(h_2 P_{1*}-h_1 P_{2*})/P_{12}$, so the minor formula gives every other equation. The linear system itself requires no division by any $h_i$.
+
+\sect{A matrix with six columns}
+For $k=3,4,5$ put $C_k=\prod_{j\in\{3,4,5\}\setminus\{k\}}b_{kj}$ and $D_{ik}=B_i/(b_{12}b_{ik})$ for $i=1,2$. Divide the equation for $12k$ by $b_{12}b_{1k}b_{2k}$. This gives
+\[
+ b_{12}C_k a_k=N_k,\qquad
+ N_k=b_{1k}D_{2k}a_2-c_{2k}b_{2k}D_{1k}a_1\in S_{20}. \tag{5}
+\]
+The input $(a_1,a_2)\in S_2^2$ has six coefficients. Each of the three divisibility tests would cost eighteen rows. We need the test modulo $b_{12}$ only once.
+
+\subhead{Removing twelve redundant rows}
+Modulo $b_{12}$, multiply $N_k$ by $b_{1k}b_{2k}$ to obtain
+\[
+ P_{1k}(B_2/b_{12})a_2-P_{2k}(B_1/b_{12})a_1.
+\]
+Multiplying this expression by $P_{13}$ gives the corresponding expression for $k=3$ times $P_{1k}$ modulo $b_{12}$, by (2). Every multiplier just used is coprime to $b_{12}$ and can be cancelled in a divisibility statement. This works with repeated factors too.
+
+\panel{\key{The matrix $M$.} Take the three residues
+\[
+ N_3\bmod b_{12}C_3,\qquad N_4\bmod C_4,\qquad N_5\bmod C_5.
+\]
+For a divisor $L$ of degree $e$, use the quotient space $S_{20}/L S_{20-e}$ of dimension $e$. Hence $M$ has $18+12+12=42$ rows and six columns.}
+Since $C_k$ is coprime to $b_{12}$, every vector in $\ker M$ gives all three exact quotients in (5), and conversely. A rational chart avoiding zeros of the divisors at infinity permits ordinary univariate remainders.
+
+\subhead{Sufficiency of the factor checks}
+For a recovered tuple passing the checks of Theorem 1, define $d_{ij}$ by (1). Equation (4) makes $f_1=0$, $f_j=d_{1j}$ realize all differences. Each irreducible power in $T$ occurs on exactly the edges internal to the two classes of its split. Some edge crosses the split, so the family is primitive. Every triple contains an internal edge, and some triple contains exactly one. Thus $G=T$ up to a unit, with the prescribed splits and degree $5\cdot2+10\cdot6=70$. No other prime can occur by (1).
+
+\sect{Why a valid completion is unique}
+Suppose $h$ comes from a valid completion and $h'$ comes from any vector in the kernel. Both rows belong to the span of $P_{1*},P_{2*}$ over the fraction field. Their minors satisfy
+\[
+ h_i h'_j-h_j h'_i=F P_{ij}\qquad(i<j) \tag{6}
+\]
+with the same rational function $F$ for all pairs. Since the $P_{ij}$ have gcd one, the reduced denominator of $F$ divides one. If nonzero, $F$ is homogeneous of degree $2\cdot26-12=40$.
+
+\subhead{Ten required divisors}
+Fix an edge $uv$ and choose $j$ outside it. Both $h_u$ and $h'_u$ are divisible by $b_{uv}$. Taking the minor on $u,j$ in (6) shows that $b_{uv}$ divides $F$, since $P_{uj}$ is coprime to $b_{uv}$. Hence
+\[
+ \prod_{u<v}b_{uv}\mid F,\qquad 60>40.
+\]
+It follows that $F=0$. The second row is a multiple of the first, so $a'_i=R a_i$ for one rational function $R$. Its denominator divides all the $a_i$ and is constant. Equality of degrees makes $R$ constant as well.
+
+\panel{\key{Rank and uniqueness.} A valid completion forces the whole kernel to have dimension one. Consequently rank below five also rules out a completion. Rank five leaves one generator to check. With the normalized constants, scaling the generator by $R\ne0$ scales every difference by $R^3$. Undoing the normalization changes only the common scale. This proves Theorem 1.\finish}
+
+\subhead{Decision procedure}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Outcome & Conclusion \\\midrule
+The constant test fails & Reject the sextics \\
+$\operatorname{rank}M=6$ & Only the zero vector \\
+$\operatorname{rank}M\le4$ & No valid generator by (6) \\
+Rank five, factor checks fail & Reject the sextics \\
+Rank five, factor checks pass & Recover $f_j$ from (1) \\\bottomrule
+\end{tabular}
+\end{center}
+
+\sect{A common substitution is impossible}
+\panel{\key{Theorem 2.} In a completion there are no coprime $U,V\in S_r$ with $r>1$ and rational binary forms $g_{ij}$ such that $b_{ij}=g_{ij}(U,V)$ for all ten edges.}
+Here $r$ divides six, so only $2,3,6$ arise. We show that a common substitution would separate the linear equations into independent parts.
+
+\subhead{The separation argument}
+The ratio $U/V$ is nonconstant. Thus substitution is injective on homogeneous forms of any fixed degree. For $r>2$ the quadratics have basis $X^2,XY,Y^2$. For $r=2$ use $U,V,W$ with $W$ any quadratic outside their span. In the latter case group the $U,V$ terms together.
+
+For clarity, if forms $w_j$ of degree $d$ are independent modulo the ideal $(U,V)$ and
+\[
+ \sum_j w_j A_j(U,V)=0
+\]
+with $A_j$ homogeneous of the same degree $s$, reduction modulo $U$ and cancellation of $V^s$ show that all coefficients of the pure $V^s$ terms vanish. Divide by $U$ and repeat. For degree two with $r=2$, a relation $A(U,V)+W B(U,V)=0$ with degrees $s+1,s$ in the substitution variables similarly gives $cV+c'W\equiv0\pmod U$ after cancellation. Independence of $U,V,W$ forces both coefficients to vanish. Iteration proves separation.
+
+\subhead{Applying uniqueness}
+In (5) every coefficient of an $a_i$ is a product of three sextics times a constant. For $r>2$, separating the three monomials therefore gives three solution tuples, each a constant vector times one monomial. For $r=2$ the $W$ part is likewise a solution tuple. Any nonzero such tuple would span the kernel by Theorem 1, forcing a common quadratic divisor of the valid $a_i$. Thus $r>2$ is impossible, and when $r=2$ all $a_i$ lie in the span of $U,V$.
+
+In that last case (1) descends to degree fifteen with five linear and ten cubic factors. They remain pairwise coprime, since a common factor would pull back to a common factor. Additivity descends by injectivity. The split argument of Section 2 gives a primitive family with $\deg G=35$, contrary to [1].\finish
+
+\subhead{Reference}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.70 --- Even Split Degrees and a Lower Bound of Thirty for Five Binary Forms. SD Lab LLC. \bref{10.5281/zenodo.25316015}}
+\end{document}
