@@ -1,0 +1,407 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.21 — Four Binary Choices Determine the Rewrite Diameter},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25124158},pdfkeywords={Minimum witness covers; Saturated chains; Rewrite distance; Graph diameter; Finite partially ordered sets; Exact counting}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.21}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 13 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.06}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\A}{\mathcal A}\newcommand{\D}{\mathcal D}
+\newcommand{\I}{\mathrm{I}}\newcommand{\II}{\mathrm{II}}\newcommand{\III}{\mathrm{III}}
+\newcommand{\dc}{\mathrel{\gtrdot}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\definecolor{rust}{HTML}{A04422}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\hgt}{\operatorname{ht}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\seclabel}[1]{\textsf{\small\bfseries\color{rust}#1}}
+\renewcommand{\finish}{\unskip\nobreak\hspace{.3em}\hfill$\square$}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.21\par}
+{\sffamily\bfseries\color{ink}\fontsize{22}{26}\selectfont
+Four Binary Choices Determine\\the Rewrite Diameter\par}
+\vspace{6pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}
+{\par\small\sffamily\bref{10.5281/zenodo.25124158}\par}
+
+\subhead{Abstract}
+How many rewrites can be necessary to transform one saturated reduction history into another with the same endpoints? In the three reduction ideals of GST v3.18, rewrites of at most four steps on each side suffice. GST v3.20 identified 4,458,050,224,128 minimum reusable rule systems meeting this bound. We fix one system and count one move for each local rule application or each exchange of adjacent steps on distinct records.
+
+\panel{\key{The largest shortest distance depends on four binary choices}\par\smallskip
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rr@{}}\toprule
+Four choices & Diameter & Minimum systems\\\midrule
+All equal & 1,585 & 557,256,278,016\\
+Both values present & 1,584 & 3,900,793,946,112\\\bottomrule
+\end{tabular*}\par\smallskip
+The four choices occur in rows 403, 424, 454 and 477. Changing only row 477 moves the standard catalogue from the first case to the second.}
+
+For every system the same four pairs of endpoint profiles attain the diameter. The upper endpoint is always source I and the lower endpoint is reduced. Two explicit 58-step histories require 1,514 adjacent exchanges and 71 local moves under the standard rules. Changing one rule reduces the local cost to 70. The lower bound uses a distance inside a local cover graph, so it remains valid even along routes that shorten the history.
+
+For the 31,983,147,731,879,830,886,400 endpoint pairs whose saturated histories have a common length, the diameter is the sum of the local diameters and the number of step pairs on distinct records. Exactly 139,314,069,504 systems minimize all these diameters simultaneously. Their choices alternate in row order $(367,385,477,454,424,403)$.
+
+\subhead{Scope}
+We count unordered violation profiles, identifying all label assignments that realize the same profile. The six-bit results transfer to each fixed width of at least seven bits. They concern the three ideals and the stated moves. The unrestricted diameter and independent scientific verification remain open.
+
+\sect{Histories, moves and the quantity being optimized}
+We use one canonical word for the separated GST family on rings of 155 and 156 columns at storage times 62 and 63 [1--5]. The 45 states are $(\bot,a,b)$ with $0\le a\le b\le8$, ordered by $(a,b)$. The 140 distinct nonsingleton cells are the sets cut out by
+\[
+ b=t,\quad d\le a\le c\qquad\text{or}\qquad d\le a\le b\le c,
+\]
+where $0\le d\le\min(c,4)$, $c\le8$, and $c\le t\le8$ in the first case. Sort cells by size and then lexicographically by their increasing lists of state IDs. IDs start at zero.
+
+A six-bit record assigns distinct labels in $\{0,\ldots,63\}$ to the states. It violates a cell $C$ if its labels on $C$ fail to be distinct modulo $2^{\lceil\log_2|C|\rceil}$. A record answers a query when it violates none of the requested cells. A minimum witness cover for all answerable queries of at most 37 cells has 65 records [1]. We keep their unordered violation sets.
+
+\subhead{The inherited product structure}
+We use the actual source covers I, II and III of [2]. In each ideal $\A_s$ every record may be replaced by any realizable subset of its source violation set. Their union $\A$ has 822,085,189,632,000 profiles [3]. For a violation set $W$, let $E(W)$ be the set of active reduced dictionary entries contained in $W$ [2--5]. In a minimum cover these sets are nonempty and pairwise disjoint. A realizable replacement $W'\subseteq W$ satisfies $\varnothing\ne E(W')\subseteq E(W)$, so it identifies a unique parent. The cover property is preserved since every query answered before the change still has an answer. Apply this argument first at a source and then at any descendant. It recovers positions in unordered profiles, matches the lower profile to the upper one, and keeps every intermediate profile in the same ideal.
+
+Consequently each interval $[Q,P]$, $P\ge Q$ in $\A$, is a product of 65 local inclusion intervals. A saturated history is a chain from $P$ down to $Q$ that changes one record by a cover at each step. Its projection on a coordinate omits stationary steps. Equality gives the empty history. A reduced $Q$ has no proper descendant. We use the vertex IDs of [5], obtained by sorting the 593 local sets $W$ by $\sum_{j\in W}2^j$.
+
+\subhead{Two kinds of unit move}
+Fix a minimum reusable catalogue $\RR$ of [5]. A move exchanges two adjacent steps on distinct coordinates or substitutes one side of a listed local rule for the other on consecutive steps of one coordinate. Both directions cost one. The full endpoints are fixed throughout. No arbitrary replacement of a mixed block is available.
+
+Let $D_{\RR}(P,Q)$ be the diameter of the graph on these histories with edges given by moves. Write $D_{\RR}(\A)$ for the maximum of these diameters over all comparable endpoint pairs. This convention avoids assigning distances to histories with different ends.
+
+\sect{The four binary choices}
+The 771 reusable rules in [5] arise from local intervals whose open interiors have two components under undirected comparability. A rule selects one saturated path through each component. These choices are independent and determine a minimum system uniquely. The length of either side is at most four. For completeness, grouping chains through any shared interior vertex connects them by changes on proper subintervals, inductively. Comparable interior vertices lie on a common saturated chain. A change on a proper subinterval retains an interior vertex. Thus exactly one connection between components is needed.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}\toprule
+Interval size & Intervals & Paths in the two components & Choices per rule\\\midrule
+4 & 748 & $1,1$ & 1\\
+6 & 5 & $1,2$ & 2\\
+7 & 6 & $2,1$ & 2\\
+8 & 6 & $1,4$ & 4\\
+14 & 6 & $1,9$ & 9\\\bottomrule
+\end{tabular}
+\end{center}
+Components may be interchanged in this summary. A rule is an unordered pair. There are $2^{23}3^{12}$ catalogues. Only 23 rows have a choice. The standard catalogue takes the lexicographically first path in each component. Rule numbers are zero-based indices in the bridge list of [5], sorted first by upper vertex and then by lower vertex.
+
+To index the systems, order the two components by their least vertex ID and order paths lexicographically within each component. List path pairs with the second component varying faster. The index of a system is the mixed-radix number formed by the 23 option indices in increasing rule order, with the last digit varying fastest. The standard system has index zero.
+
+\subhead{Definition of the word $b$}
+Read the rows below from top to bottom. Each fixed path may be exchanged for the path in column 0 or column 1 according to its bit. These four choices define $b$.
+\begin{center}\footnotesize
+\begin{tabular}{@{}rlll@{}}\toprule
+Row & Fixed path & 0 & 1\\\midrule
+403 & 364,360,356,302 & 364,362,317,302 & 364,362,334,302\\
+424 & 372,366,357,303 & 372,370,321,303 & 372,370,336,303\\
+454 & 378,367,358,304 & 378,376,322,304 & 378,376,338,304\\
+477 & 382,368,359,305 & 382,380,323,305 & 382,380,340,305\\\bottomrule
+\end{tabular}
+\end{center}
+
+\panel{\key{Theorem 1. Worst-case rewrite distance}\par
+Let $\epsilon=1$ if $b=0000$ or $1111$, and $\epsilon=0$ otherwise. Then
+\[
+D_{\RR}(\A)=D_{\RR}(\A_{\I})=1{,}584+\epsilon,\qquad
+D_{\RR}(\A_{\II})=1{,}317+\epsilon .
+\]
+Exactly four pairs of endpoint profiles attain the union maximum. They are independent of the catalogue and have reduced lower endpoints.}
+
+The proof occupies Sections 3--8. Two of the sixteen words are constant. Each word occurs in exactly $2^{19}3^{12}$ systems, giving the counts in the abstract.
+
+\sect{An upper bound from two opposite orders}
+For a vector of nonnegative step counts $a$ put
+\[
+J(a)=\sum_{i<j}a_i a_j.
+\]
+For histories $H,K$ with common endpoints let $a,b'$ be their vectors of local lengths. Write $\delta_i$ for the shortest local rewrite distance between their projections in coordinate $i$. All local distances use the same catalogue as the full graph.
+
+\subhead{Lemma 1. The cost of grouping}
+There is a route with exactly $\sum_i\delta_i$ local moves and at most
+\[
+ \left\lfloor\frac{J(a)+J(b')}{2}\right\rfloor
+\]
+exchanges. Every route requires at least $\sum_i\delta_i$ local moves.
+
+\textit{Proof.} Choose a total order of the coordinates. Stably sort both histories into contiguous coordinate blocks. The number of adjacent exchanges for each sort is the inversion count of its coordinate word. Reversing the chosen order complements this count among the pairs of steps in distinct coordinates. The sum of costs of the two possible plans for both words is therefore $J(a)+J(b')$. Take the cheaper plan.
+
+Transform the blocks in order by shortest paths in the local rewrite graphs. A change of block length only shifts later blocks. Undo the target sort. For necessity, projection to one coordinate sends every move to a local move or an identity. Summing the resulting lower bounds counts disjoint sets of moves.\finish
+
+\subhead{Corollary. A formula for graded intervals}
+Call an interval graded when all its saturated histories have the same length. A product interval is graded precisely when every factor is graded, since any local variation can be combined with fixed paths elsewhere. Let $h_i$ be the common local lengths and $d_i$ the local rewrite diameters. Then
+\[
+\boxed{D_{\RR}(P,Q)=J(h)+\sum_i d_i.}
+\]
+
+\textit{Proof.} Lemma 1 gives the upper bound. Choose two local paths attaining each $d_i$. Form the first history in coordinate blocks and the second in reverse block order. Local changes preserve the coordinate word because the lengths are fixed. For each $i<j$, all $h_i h_j$ relative orders must reverse, and each exchange affects just one such pair. Projection forces the local part as well.\finish
+
+For endpoints with variable lengths, set $h_i$ to the longest local length. The upper bound $J(h)+\sum_i d_i$ still holds. Shortening a path can change the coordinate word, so a lower bound here needs a different argument.
+
+\sect{Reducing the maximum to full local heights}
+A cap is a source violation set together with all its realizable subsets. We use the fourteen cap IDs of [3]. For a local interval first keep only the forced rules from the 748 four-element intervals. If the resulting graph of saturated paths has components with diameters $d'_1,\ldots,d'_c$, then
+\[
+ U=c-1+\sum_{j=1}^c d'_j
+\]
+bounds the diameter under every minimum catalogue. Indeed the chosen moves connect the components. Take a simple path in the graph obtained by contracting them, using at most $c-1$ connecting moves and at most one internal route per visited component.
+
+The table gives the maximum height $h$ and maximum $U$ over intervals in each cap. Every interval at full height starts at the cap root and ends at a reduced vertex. Otherwise one could extend a longest chain at the top or bottom. The last column gives all lower vertex IDs at that height.
+\begin{center}\small
+\begin{tabular}{@{}rrrrl@{}}\toprule
+Cap & Root & $h$ & Max. $U$ & Lower IDs at full height\\\midrule
+0 & 383 & 7 & 39 & 255, 302\\
+1 & 47 & 2 & 0 & 45\\
+2 & 441 & 4 & 1 & 435\\
+3 & 273 & 4 & 4 & 247, 260\\
+4 & 478 & 6 & 3 & 259\\
+5 & 571 & 9 & 43 & 443, 448\\
+6 & 584 & 7 & 7 & 443, 447\\
+7 & 583 & 6 & 2 & 443\\
+8 & 57 & 4 & 1 & 49\\
+9 & 289 & 2 & 0 & 287\\
+10 & 476 & 5 & 4 & 465\\
+11 & 242 & 9 & 25 & 93\\
+12 & 285 & 2 & 0 & 281, 282\\
+13 & 428 & 7 & 14 & 72, 73\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textit{Finite calculation.} For each of the 5,729 local intervals, enumerate paths by extending downward along covers and recording each prefix at its current endpoint. Join paths that differ by a forced substitution. Breadth-first searches give all component diameters. The archive gives every component size and diameter. A second calculation propagates sets of reachable vertices to stabilization. Both use the inherited completeness of the local order.
+
+\subhead{Excluding shorter intervals}
+For a source let $H$ be its vector of cap heights. If one local height falls short, $J$ decreases by at least $\sum_i H_i-\max_i H_i$. This follows by first decreasing a single deficient coordinate by one. Any further decrease can only reduce $J$.
+
+\sect{The decisive interval has 335 paths}
+In increasing order of the variable positions of I, the cap IDs are
+\[
+(2,3,7,0,10,4,8,9,11,1,13,12).
+\]
+For II replace cap 7 by 6 and omit cap 4. For III replace cap 7 by 5 and omit caps 10 and 4 [5]. Summing the preceding bounds gives the following table. The last column assumes a deficient local height.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Source & $\sum H_i$ & $J(H)$ & $\sum\max U$ & General bound & Deficient bound\\\midrule
+I & 58 & 1,514 & 93 & 1,607 & 1,558\\
+II & 53 & 1,248 & 95 & 1,343 & 1,299\\
+III & 50 & 1,090 & 127 & 1,217 & 1,176\\\bottomrule
+\end{tabular}
+\end{center}
+In particular the union maximum will come from a full-height interval in I once we exhibit distance 1,584. The only cap requiring a more detailed calculation in I is cap 0 at position 7. Its lower endpoint 255 gives 105 seven-step paths and diameter 14 with forced rules alone. The alternative $383\to302$ has 56 vertices and 126 cover edges. Its 335 saturated paths split into 20 of length six and 315 of length seven.
+
+\subhead{Lemma 2. The local diameter at $383\to302$ is $16+\epsilon$}
+Only eight variable rules act in this interval. The four rows defining $b$ affect only the seven-step paths. The other four rows, 404, 427, 457 and 482, each connect a specific six-step path $s_j$ to one of nine seven-step paths in a set $T_j$. Number these rows $j=0,1,2,3$ in the displayed order. Each contributes one edge. The four $s_j$ are distinct and the $T_j$ are pairwise disjoint.
+
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt]
+\fill[rounded corners=5pt,fill=fog] (2,10) rectangle (406,59);
+\fill[rounded corners=5pt,fill=ink!6] (2,97) rectangle (406,147);
+\node[font=\sffamily\small\bfseries,text=ink] at (204,134) {20 six-step paths};
+\node[font=\sffamily\small\bfseries,text=sea] at (204,22) {315 seven-step paths};
+\foreach \i/\x/\r in {0/57/404,1/155/427,2/253/457,3/351/482}{
+\draw[draw=rust,thick] (\x,106)--(\x,49);
+\node[fill=white,text=rust,font=\sffamily\footnotesize] at (\x,78) {row \r};
+\node[text=ink,font=\small] at (\x,114) {$s_{\i}$};
+\node[text=sea,font=\small] at (\x,41) {$t_{\i}\in T_{\i}$};
+}
+\end{tikzpicture}\par
+\small\textbf{Figure 1.} The four edges between lengths. Each row chooses just one $t_j$ from its nine options. Edges within each length are omitted.
+\end{center}
+Remove these four edges. Call the remaining graphs $S$ and $L$, respectively. The 750 forced edges and the $4+3+2+1$ instances of the binary rows give exactly these two connected components. We next bound distances with all four edges restored.
+
+\sect{Why the nine-way choices do not affect the diameter}
+For each of the sixteen binary words we computed distances within $S$ and $L$. A path is indexed by its position in the lexicographic list of all 335 vertex sequences, starting at zero. The following three paths provide the lower bound.
+\begin{center}\small
+\begin{tabular}{@{}rll@{}}\toprule
+Index & Name & Vertex sequence\\\midrule
+164 & $A$ & 383,381,341,339,337,335,330,302\\
+194 & $B$ & 383,381,375,374,369,361,330,302\\
+284 & $C$ & 383,382,368,367,366,360,356,302\\\bottomrule
+\end{tabular}
+\end{center}
+Use $Y=B$ for $1111$ and $Y=A$ otherwise. The finite tests give
+\[
+\begin{aligned}
+ \diam S&=9, &d_S(s_i,s_j)&=3|i-j|,\\
+ \diam L&=d_L(Y,C)=16+\epsilon, &
+ \min_{t\in T_j} d_L(X,t)&=6\quad (X=Y,C).
+\end{aligned}
+\]
+For every word the following mixed upper bound evaluates to 15.
+\[
+\max_{x\in S,\,y\in L}\min_{0\le j\le 3}
+ \left(d_S(x,s_j)+1+\max_{t\in T_j}d_L(t,y)\right)=15 .
+\]
+Here and below a graph in a membership test denotes its vertex set. The maximum over $T_j$ makes this a bound for every actual choice. These tests use breadth-first search in just sixteen graphs of 335 vertices. The input edges and the distances needed for the checks are specified in the archive.
+
+\subhead{Proof of Lemma 2}
+Paths of the same length can use their own component. Mixed pairs can use the indicated connecting edge. This gives the upper bound $16+\epsilon$.
+
+Consider a shortest route from $Y$ to $C$. If it visits $S$, the first entrance and last exit use distinct connecting edges, since a shortest route is simple. The portion between the two short anchors costs at least three. Inside $S$ this follows from the anchor distances. Any excursion to $L$ and back along distinct edges already costs at least three since the long endpoints are distinct. Thus the entire route costs at least
+\[
+6+1+3+1+6=17.
+\]
+Staying in $L$ costs at least $16+\epsilon$. This proves equality in all cases.\finish
+
+\subhead{A separate exhaustive check}
+We also formed each full graph directly from cell inclusion and path comparisons. Of $2^4\cdot9^4=104{,}976$ assignments, 91,854 give diameter 16 and 13,122 give 17. The result agrees word by word. Section 11 describes the check.
+
+\sect{An exchange lower bound that survives shortening}
+The paths $Y$ and $C$ have seven steps, but the interval admits six-step paths too. Reversing whole blocks would allow an attempt to save exchanges by compressing the seven-step block. We instead split it around the other records.
+
+\subhead{Lemma 3. Observing one coordinate at a step of another}
+Take distinct coordinates $i,j$. Let $j$ have fixed length $k$ in its local interval. For each $r=1,\ldots,k$ record the vertex of coordinate $i$ immediately before the $r$th step on $j$. Between any two histories, the number of exchanges involving $i,j$ is at least the sum, over $r$, of the distances between corresponding recorded vertices in the undirected cover graph of the local interval at $i$.
+
+\textit{Proof.} A local change on $i$ entirely precedes or follows the marked step and preserves the ends of the changed block. A local change on $j$ preserves its length, and the $i$ vertex is constant throughout that block. All other local changes have no effect. Only an exchange between $i$ and $j$ can change the observations. It moves precisely one of them along one cover edge. This proves the sum bound.\finish
+
+\subhead{Two cuts seven edges apart}
+In the undirected cover graph for $383\to302$, the distance from 381 to 356 is seven. Starting at 381, breadth-first layers have sizes $1,5,10,13,13,9,4,1$. The last layer consists of 356 alone. The archive gives all 56 layer assignments. The distance between the outer endpoints 383 and 302 is only six.
+
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt]
+\node[anchor=east,font=\sffamily\bfseries,text=ink] at (21,95) {$H$};
+\node[anchor=east,font=\sffamily\bfseries,text=ink] at (21,44) {$K$};
+\fill[fill=ink,rounded corners=2pt] (28,83) rectangle (57,107);
+\fill[fill=fog] (58,83) rectangle (260,107);
+\fill[fill=ink,rounded corners=2pt] (261,83) rectangle (403,107);
+\fill[fill=ink,rounded corners=2pt] (28,32) rectangle (170,56);
+\fill[fill=fog] (171,32) rectangle (373,56);
+\fill[fill=ink,rounded corners=2pt] (374,32) rectangle (403,56);
+\foreach \x/\y/\s in {42/95/1,332/95/6,99/44/6,389/44/1}{
+\node[text=white,font=\sffamily\small] at (\x,\y) {\s};}
+\node[text=sea,font=\sffamily\small\bfseries] at (159,95) {Other blocks in order};
+\node[text=sea,font=\sffamily\small\bfseries] at (272,44) {Other blocks in reverse};
+\node[anchor=west,font=\sffamily\small\bfseries,text=rust] at (54,119) {Vertex 381};
+\node[anchor=west,font=\sffamily\small\bfseries,text=rust] at (167,19) {Vertex 356};
+\draw[draw=rust,thick] (57,109)--(57,81);
+\draw[draw=rust,thick] (170,58)--(170,30);
+\end{tikzpicture}\par
+\small\textbf{Figure 2.} Dark blocks show the numbers of steps on position 7. Each other step observes 381 in $H$ and 356 in $K$. Widths are schematic.
+\end{center}
+
+For each of the other coordinates choose a pair of local paths attaining its diameter in a graded interval. Place their blocks as shown. If these coordinates have a total of $m$ steps, Lemma 3 forces $7m$ exchanges with position 7. Reversal forces every cross-coordinate exchange counted by $J$ among the other blocks. The two lower bounds add because the sets of coordinate pairs are disjoint. They also concern only exchanges, so the projected local distances must be added separately.
+
+\subhead{A finite check with one marked step}
+Mark one cut on each path by inserting a step of another coordinate. There are $20\cdot7+315\cdot8=2{,}660$ marked states. For this test alone, allow all choices at once. Give local rewrites cost zero and exchanges with the marker cost one. Even then, a shortest path from an observation of 381 to one of 356 costs seven.
+
+\sect{The four endpoint pairs attaining the maximum}
+In I, full local heights force every upper vertex to be its cap root. The following table lists the lower choices giving the largest local diameters at those heights. Positions omitted from the table stay fixed at their source values.
+\begin{center}\small
+\begin{tabular}{@{}rrrrl@{}}\toprule
+Position & Upper ID & Height & Local diameter & Maximizing lower IDs\\\midrule
+2 & 441 & 4 & 1 & 435\\
+3 & 273 & 4 & 4 & 247\\
+6 & 583 & 6 & 2 & 443\\
+7 & 383 & 7 & $16+\epsilon$ & 302\\
+9 & 476 & 5 & 4 & 465\\
+11 & 478 & 6 & 3 & 259\\
+12 & 57 & 4 & 1 & 49\\
+14 & 289 & 2 & 0 & 287\\
+15 & 242 & 9 & 25 & 93\\
+16 & 47 & 2 & 0 & 45\\
+17 & 428 & 7 & 14 & 72, 73\\
+18 & 285 & 2 & 0 & 281, 282\\\bottomrule
+\end{tabular}
+\end{center}
+Except at position 7 these full-height intervals use forced rules alone. Of the remaining full-height alternatives, $273\to260$ has diameter 1 and $383\to255$ has diameter 14. Both are strictly inferior. The other positions contribute 54 to the sum of local diameters and have 51 steps. Lemmas 1--3 and Figure 2 now give matching bounds
+\[
+ (1{,}157+7\cdot51)+(54+16+\epsilon)=1{,}584+\epsilon .
+\]
+The bounds of Section 5 exclude all deficient intervals and the other two ideals. The independent choices at positions 17 and 18 leave exactly four endpoint pairs. All four have reduced lower profiles. Restricting the union to graded intervals gives maximum 1,582 by using 255 at position 7 and the formula of Section 3.
+
+\subhead{The second ideal}
+In II, position 11 is fixed and position 6 has cap 6. At full height, $584\to447$ is graded with diameter 4. For $584\to443$ the two choices at row 767 give maxima 2 for two six-step paths, 4 for two seven-step paths, and 4 or 5 for mixed lengths, by direct search on ten paths. In the mixed case one history has a deficit of at least one step at position 6. Its $J$ is at most $1{,}248-(53-7)$, even if every other block has full length. Lemma 1 thus lowers the exchange bound by at least 23, more than the possible gain of one local move.
+
+Excluding position 7, the best contribution after this penalty is $54-3-2+4=53$. With lower vertex 447, the remaining 46 steps outside position 7 lie in graded factors. The split of Figure 2 forces $7\cdot46$ exchanges with position 7 and reversal forces $926$ among the other positions. The two bounds agree, giving $1{,}248+53+16+\epsilon=1{,}317+\epsilon$ as claimed in Theorem~1.\finish
+
+\sect{Minimizing every graded diameter at once}
+\subhead{Theorem 2. Six choices in a prescribed order}
+Read the six size-seven rules in the order
+\[
+ (367,385,477,454,424,403).
+\]
+A zero selects the lexicographically earlier path on the two-path side of a rule. A one selects the later path. The catalogues that minimize $D_{\RR}(P,Q)$ simultaneously for all graded endpoint pairs are exactly those with word $010101$ or $101010$. There are $2^{23}3^{12}/32=139{,}314{,}069{,}504$ such catalogues. Each attains the smaller worst-case distance in Theorem 1.
+
+\textit{Proof.} Among 5,640 graded local intervals, 5,625 admit only forced rules. Six more contain a single variable rule and have diameter two in either case. The remaining nine are listed below. They all occur at position 7. In a row with $k$ indicated bits, the diameter is $3k-2$ plus one if those bits are constant.
+\begin{center}\small
+\begin{tabular}{@{}rllrr@{}}\toprule
+Upper & Lower & Rows in the specified order & Constant & Mixed\\\midrule
+354 & 299 & 367, 385 & 5 & 4\\
+382 & 300 & 385, 477 & 5 & 4\\
+382 & 304 & 477, 454 & 5 & 4\\
+378 & 303 & 454, 424 & 5 & 4\\
+372 & 302 & 424, 403 & 5 & 4\\
+382 & 299 & 367, 385, 477 & 8 & 7\\
+382 & 303 & 477, 454, 424 & 8 & 7\\
+378 & 302 & 454, 424, 403 & 8 & 7\\
+382 & 302 & 477, 454, 424, 403 & 11 & 10\\\bottomrule
+\end{tabular}
+\end{center}
+For the finite test, keep all local paths and insert the two-way substitutions of each assignment. Breadth-first searches on the fifteen intervals require $6\cdot2+5\cdot4+3\cdot8+16=72$ cases. These tests give the displayed values and exclude dependence on any other rule.
+
+Each of the first five rows occurs with every other coordinate fixed. Thus every adjacent pair of the six bits must differ to minimize all the diameters. Conversely alternation makes all nine lists mixed. The graded formula then proves simultaneous optimality in every background. The last four bits in reverse order form $b$.\finish
+
+The five adjacent equality indicators also distinguish exactly $2^5=32$ different functions of graded endpoint pairs. All longer lists are consecutive, so their contribution is determined by those indicators. Each indicator can be read from the corresponding two-bit interval. Any indicator pattern is realizable by choosing the first bit and then following the required equalities or inequalities.
+
+\sect{Counting affected endpoints and constructing routes}
+An alternating catalogue improves the graded diameter by one over the standard catalogue exactly when position 7 uses a row of the preceding table. For each specified local pair at position 7, count choices of the other 64 graded pairs. For upper class $s$ and position $i$, let $g_{s,i}$ be the number of available graded local pairs. As in [5], the upper classes are $\A_{\I}$, $\A_{\II}\setminus\A_{\I}$ and $\A_{\III}$. The exclusion from II restricts only its upper vertex at position 6. Define
+\[
+ F=\sum_s\prod_{i\ne7}g_{s,i}.
+\]
+Position 7 is common to all three classes. For a reduced lower profile require every local lower vertex to be minimal. Only the five rows ending at 299 or 302 then qualify.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+ & All graded pairs & Reduced lower profile\\\midrule
+Choices at position 7 & 1,029 & 146\\
+Backgrounds $F$ & 31,081,776,221,457,561,600 & 105,486,396,592,500\\
+Total pairs & 31,983,147,731,879,830,886,400 & 15,401,013,902,505,000\\
+Improved by one & 279,735,985,993,118,054,400 & 527,431,982,962,500\\\bottomrule
+\end{tabular}
+\end{center}
+The totals include $P=Q$. The improvement counts are $9F$ and $5F$, respectively. Restricting simultaneous optimality to graded pairs with a reduced lower endpoint imposes only two inequalities, between rows 367 and 385 and between rows 424 and 403. Each longer qualifying list contains one of these two pairs. Thus a quarter of the catalogues, exactly 1,114,512,556,032, suffice.
+
+\subhead{Using the archive}
+The first two commands compare the same two 58-step histories. The first uses the standard catalogue and the second switches only row 477. The third evaluates the graded diameter for a different pair.
+\par\smallskip\begingroup\fontsize{7.8}{12}\selectfont
+\verb|python3 -B code/transform.py examples/standard_start.json examples/standard_target.json|\\
+\verb|python3 -B code/transform.py examples/standard_start.json examples/standard_target.json --bits 0001|\\
+\verb|python3 -B code/transform.py examples/graded_start.json --graded|
+\par\endgroup
+The first two outputs certify exact distances of 1,585 and 1,584. The third gives diameter 1,582. For general inputs the program constructs a route using Lemma 1. It sums the exact local distances and the pairwise lower bounds from Lemma 3, omitting a pair if neither length is fixed. Equality with the constructed cost certifies a shortest route. A gap leaves the exact distance undecided.
+
+\sect{Evidence, scope and references}
+\subhead{Reproduction}
+Run \file{bash run.sh} under Linux or WSL with Bash, Python 3.10 or later, assertions enabled, a C++17 compiler and GMP development libraries. It checks 206 inherited files, repeats the v3.20 default calculation, and runs the new programs. The local mode skips the earlier calculation. The full mode, \file{bash run.sh full}, also runs the inherited full calculation and needs NumPy. The preparation runs used an address-space ceiling of 27,500,000,000 bytes per process.
+
+The additional scan reconstructs the order of the 56 vertices by inclusion. It compares every pair of paths by removing their common exterior and testing the remaining sides against the component choices. For each assignment let $R_0(v)=\{v\}$. Iterate
+\[
+R_{t+1}(v)=R_t(v)\cup\bigcup_{w\sim v}R_t(w).
+\]
+The first round when all rows are full is the diameter. The scan stores one row per assignment. A separate checker replays the five supplied transformations and computes their lower bounds from the distributed sets and paths.
+
+Two additional tests can be run separately. The marked-step test compares distances from 56 representative cuts to all 2,660 marked states. A second test checks the formula and constructs diametral histories for 2,880 distinct graded endpoint pairs. These tests illustrate the proofs in Sections 3 and 7. Commands and logs are listed in \file{README.md}.
+
+\subhead{What the result covers}
+The 65 ordinary records at six bits gain a fixed reduced exceptional record at each width $L\ge7$ for the corresponding 38-cell query problem [1--5]. The inherited order isomorphism preserves the allowed steps, adjacent exchanges and the chosen local rules. Hence it also preserves distances. All counts identify different label realizations of the same profile.
+
+The results concern minimum reusable systems in the specified three ideals. Allowing every replacement of at most four steps on each side changes the graph. We leave that metric, the exact maximum in III alone, and the unrestricted diameter open. The checks share inherited premises. Independent scientific verification remains open.
+
+\subhead{References}
+\begingroup\fontsize{10}{12.5}\selectfont\setlength\parskip{5pt}
+[1] Okino, K. (2026). Generative Structural Theory v3.14 --- Minimum Witness Covers for Optimal Prefix Reads. SD Lab LLC. \bref{10.5281/zenodo.25093453}
+
+[2] Okino, K. (2026). Generative Structural Theory v3.17 --- One Minimum Witness Cover Can Reach 819,200 Reduced Profiles. SD Lab LLC. \bref{10.5281/zenodo.25107725}
+
+[3] Okino, K. (2026). Generative Structural Theory v3.18 --- 822,085,189,632,000 Minimum-Cover Profiles Below Three Starting Covers. SD Lab LLC. \bref{10.5281/zenodo.25107737}
+
+[4] Okino, K. (2026). Generative Structural Theory v3.19 --- Exact Reduction Histories: Twelve to Fifty-Eight Steps from One Minimum Cover. SD Lab LLC. \bref{10.5281/zenodo.25124126}
+
+[5] Okino, K. (2026). Generative Structural Theory v3.20 --- Rewriting Saturated Reduction Histories in Blocks of at Most Four Steps. SD Lab LLC. \bref{10.5281/zenodo.25124149}
+\endgroup
+\end{document}
