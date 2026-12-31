@@ -1,0 +1,376 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.62 — How Often Can a Triple Match Reach Zero Weight?},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25295966},pdfkeywords={Triple root, Weighted truncation, Integer determinants, Equidistribution, Square-root transition, Interval arithmetic}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.62}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 17 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{4.5pt}\setlength\emergencystretch{1.5em}\linespread{1.055}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.62\par}
+{\sffamily\bfseries\color{ink}\fontsize{17}{22}\selectfont
+How Often Can a Triple Match\\Reach Zero Weight?\par}
+\vspace{5pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25295966}\par}
+\subhead{Abstract}
+Fix the gap between two terms with variable weights in the expansion of the square-root transition. At the last order that permits a triple match, how small can the earlier weight be? Among the first 100,000 gaps the minimum is about $3.16\times10^{-14}$, attained only at gap $95{,}352$. We prove that the number of gaps up to $N$ for which this weight is exactly zero is $O_\varepsilon(N^\varepsilon)$ for every $\varepsilon>0$. Whether any such gap exists remains open. We construct smooth approximations of arbitrary order and use a nonzero integer determinant. The rescaled critical weights are uniformly distributed in the limit. Any two fixed positions in a block are independent in the limit, while three consecutive positions satisfy an exact constraint in the limiting law.
+
+\subhead{The last triple match}
+Let $h(u)=u(1-u)$, $x>0$ and
+\[
+ F(x)=\Psi(\sqrt{8x})=\int_0^1\max_{0\le u\le1}
+ \left\{2\log(1+e^{-4xh(u)})-4x\frac{(u-v)^2}{h(v)}\right\}\dd v
+ \sim\sum_{k\ge1} T_k,\qquad T_k=c_k x^{-k}.
+\]
+Endpoint values in $v$ are immaterial. Write $P_n=\sum_{k=1}^n T_k$. Truncate at term $j$ and vary only the nonnegative weights $a,b$ on terms $i=j-d$ and $j$, where $1\le d<j$. A triple match is a positive root of multiplicity three of
+\[
+ F(x)-P_{j-1}(x)-(a-1)T_i(x)-bT_j(x)=0.
+\]
+For each gap $d$, triple matches are possible up to a last order $n_d=J_d-1$ [3]. Let $a_d$ be the unique earlier weight giving a triple match at that order. Can the earlier term disappear entirely, with $a_d=0$?
+
+\panel{\key{Boundary contacts.} Put $E(N)=\#\{1\le d\le N:a_d=0\}$. Theorem 3 gives
+\[
+ \boxed{E(N)=O_\varepsilon(N^\varepsilon)\quad\text{for every }\varepsilon>0.}
+\]
+Theorem 6 gives $E(100{,}000)=0$. The unique minimum over this range satisfies
+\[
+ 3.16005462\times10^{-14}<a_{95352}<3.16005464\times10^{-14}.
+\]}
+\subhead{Why the scale matters}
+The critical weight $a_d$ tends to zero as $d$ grows. We scale by the leading term of the change in the maximum slope ratio over one order. Theorem 4 determines the distribution in this unit. At the next order, deleting the earlier term permits three simple matches. Theorem 5 gives a cubic limit that determines the width of the interval of $b$ values producing them.
+
+\sect{The slope ratio and a recurrence at the center}
+Put $p=j-1/2$, $C=c_i/c_j$, $H_j=(F-P_{j-1})/T_j$ and let $\xi_j$ maximize $H_j$. Define
+\[
+ A_{j,d}(x)=-\frac{H_j'(x)}{d C x^{d-1}}\quad (x>\xi_j),\qquad
+ M_{j,d}=\max_{x>\xi_j} A_{j,d}(x).
+\]
+The matching equation becomes $H_j(x)+C(1-a)x^d=b$. By [2, Theorems 1--3], a triple match occurs for some $a,b\ge0$ exactly when $M_{j,d}\le1$, and then $a=1-M_{j,d}$. A stationary point of $A_{j,d}$ at height at most one is its unique global maximizer. If $M_{j,d}>1$, the equation $A_{j,d}=1$ has exactly two solutions on this ray [2, Section 1].
+
+By [3, Theorems 1 and 5 and Section 3], $M_{j,d}>1$ holds exactly for $j\ge J_d$, equality to one is possible only at $n_d=J_d-1$, and
+\[
+ a_d=1-M_{n_d,d},\qquad J_d\sim d^2/(2\log d).
+\]
+All logarithms are natural.
+
+\subhead{The first branch}
+Let $\beta_k=(1/2)_{k-1}$ be a rising factorial and $\rho_k=c_k/\beta_k$. In $H_j$, replace $F$ by $\int_0^1 e^{-xz}(1-z)^{-1/2}\dd z$ and each $c_k$ by $\beta_k$ to obtain $g=g_{j-1}$. By [1, Section 3],
+\[
+ g'=1+(p/x-1)g,\qquad g_j(x)=\frac{x}{p}(g(x)-1),\qquad \rho_j H_j=g+E_j.
+\]
+Before the final relaxation in the proof of [1, Lemma 1], the bounds give, for $x\ge p-2/3$,
+\[
+ |1-\rho_j|+\sum_{\ell=0}^3 |E_j^{(\ell)}(x)|=O(j^2 2^{-j}).
+\]
+We need an expansion at the moving center $p$. The bound $0<g(p)<1$ for large $j$ [3, Section 1] selects the bounded solution.
+
+\panel{\key{Lemma 1.} For each integer $R\ge1$ there is a polynomial $B_R$ of degree at most $R-1$ with $B_R(0)=2/3$ such that $b_p:=g_{j-1}(p)=B_R(1/p)+O_R(p^{-R})$.}
+
+Set $h=1/p$, $K_h(s)=\exp\int_s^1((1+hv)^{-1}-1)\dd v$. Integrating to $p+1$ and then changing order gives $b_{p+1}=U(h)b_p+V(h)$, where
+\[
+ U=(1+h)K_h(0)=1+h/2+O(h^2),\qquad
+ V=(1+h)\left(\int_0^1 K_h(s)\dd s-1\right)=-h/3+O(h^2).
+\]
+Both are analytic near zero. Cancel powers $h$ through $h^R$ in $B_R(h/(1+h))-U B_R(h)-V$. The coefficient of $h^k$ in $B_R$ first enters at degree $k+1$ with multiplier $-k-1/2$, giving the constant $2/3$ and all further coefficients in order.
+
+The error $e_p=b_p-B_R(1/p)$ satisfies $e_{p+1}=U(1/p)e_p+O_R(p^{-R-1})$. Iterate backwards. Eventually $U(1/p)\ge1+1/(4p)$, so the product of the multipliers diverges and the bounded terminal error divided by it vanishes. The accumulated error is at most a constant times $\sum_{s\ge0}(p+s)^{-R-1}=O_R(p^{-R})$.\finish
+
+\sect{Approximating the threshold between integer orders}
+Let $t=\log d$, $y=d/\sqrt p\sim\sqrt{2t}$, $\delta=p^{-1/2}=y/d$, $q=1/y$ and $\eta=\delta y^3=y^4/d$. Use the function and unique positive constant of [3, Section 5],
+\[
+ W(u)=e^{-u^2/2}\int_0^u e^{s^2/2}\dd s,\qquad \alpha W(\alpha)=1.
+\]
+Write $m_{j,d}$ for the maximum of $A_{j,d}$ on the segment
+\[
+ x=p+u\sqrt p,\qquad u=\alpha+qv,\qquad 1/2\le v\le2 .
+\]
+Since $y\sim\sqrt{\log p}$, [3, Lemma 4] puts this segment to the right of $\xi_j$ for large $d$ and gives $\operatorname{sgn}(m_{j,d}-1)=\operatorname{sgn}(M_{j,d}-1)$.
+
+\panel{\key{Lemma 2.} Fix an integer $K\ge1$. There is a real analytic $R=R(q,\eta,v)$ near $\{(0,0)\}\times[1/2,2]$ with $R(0,0,v)=\log(v/\alpha)-v$ such that
+\[
+ \log A_{j,d}(x)=t-y^2/2-\alpha y-3\log y+R(q,\eta,v)+O_K(d^{-K-2}). \tag{1}
+\]
+The error holds through two $v$ derivatives. Put $R_*=\max_v R$ on the segment and
+\[
+ F_K(t,y)=t-y^2/2-\alpha y-3\log y+R_*(1/y,y^4e^{-t}).
+\]
+Then $R_*$ is analytic near zero and $\log m_{j,d}=F_K(t,y)+O_K(d^{-K-2})$. Solving $F_K=0$ gives a real order $f_K(d)$.}
+
+\subhead{The numerator}
+Take $r=K+5$. Let $Y_\delta$ solve
+\[
+ Y_\delta'=1-\frac{u}{1+\delta u}Y_\delta,\qquad Y_\delta(0)=\delta B_r(\delta^2).
+\]
+The integrating factor gives analytic dependence on $(\delta,u)$ near $\{0\}\times[0,\alpha+2]$. The function $\delta g(p+u\sqrt p)$ solves the same equation with initial error $O_r(\delta^{2r+1})$. This error is multiplied by $\exp(-\int_0^u s/(1+\delta s)\dd s)$, bounded with its first three derivatives. Section 1 therefore gives $H_j'(x)=Y_\delta'(u)+O_r(\delta^{2r+1})$ through two $u$ derivatives. The factors $\sqrt p$ from differentiating the branch error preserve exponential decay.
+
+As $Y_0=W$, $W'(\alpha)=0$ and $W''(\alpha)=-1/\alpha$, the quotient
+\[
+ D(q,\eta,v)=-Y_{\eta q^3}'(\alpha+qv)/q
+\]
+extends analytically to $q=0$ with value $v/\alpha$. It stays bounded away from zero. Hence $\log(-H_j')=-\log y+\log D+O_r(y\delta^{2r+1})$ through two $v$ derivatives.
+
+\subhead{The coefficient product}
+Since $\beta_j/\beta_i=\prod_{\ell=1}^d(p-\ell)$, the remaining part of $\log A_{j,d}$ is
+\[
+ t-2\log y+(1-d)\log(1+\delta u)+\sum_{\ell=1}^d\log(1-\ell\delta^2)+\log(\rho_j/\rho_i).
+\]
+As $i\sim j$, the last term is exponentially small. Write $S_k(d)=\sum_{\ell=1}^d\ell^k$, a polynomial of degree $k+1$ by telescoping powers. The sum of logarithms equals $-\sum_{k=1}^r \delta^{2k}S_k(d)/k$ up to $O_r(d^{-r}y^{2r+2})$, since $d\delta^2\to0$.
+
+\cont{The smooth zero and its derivatives}
+Substitute $\delta=\eta q^3$ and $d=1/(\eta q^4)$. The two expressions
+\[
+ L_1=(1-d)\log(1+\delta u)+u/q,\qquad
+ L_2=-\sum_{k=1}^r\frac{\delta^{2k}}{k}S_k(d)+\frac{1}{2q^2}
+\]
+extend analytically and vanish at $(q,\eta)=(0,0)$. In $L_1$ the only singular term is $-d\delta u=-u/q$. In $L_2$, $S_1(d)=d(d+1)/2$ gives the stated cancellation. For $k\ge2$ every monomial $\delta^{2k}d^\ell=\eta^{2k-\ell}q^{6k-4\ell}$ with $\ell\le k+1$ has nonnegative exponents and a positive power of $\eta$.
+
+Now $u/q=\alpha y+v$. Taking $R=\log D-v+L_1+L_2$ proves (1), since both errors are $O_K(d^{-K-2})$ for $r=K+5$. At the origin $R_{vv}=-1/v^2$ and $R_v$ has opposite signs at the endpoints. Strict concavity and the signs persist, so the implicit function theorem gives an analytic maximizer and maximum $R_*$. Taking maxima preserves the uniform error.
+
+\subhead{Solving for the order}
+For large $t$, the equation $F_K(t,y)=0$ has a unique solution with $y\sim\sqrt{2t}$. The corresponding real order is
+\[
+ f_K(d)=\tfrac12+d^2 h_K(\log d),\qquad h_K(t)=1/y^2.
+\]
+Indeed put $\lambda=(2t)^{-1/2}$, $\mu=\lambda^2\log\lambda$, $\sigma=e^{-t}\lambda^{-4}$ and $w=\lambda y$. Multiplying the equation by $2\lambda^2$ gives
+\[
+ 1-w^2-2\alpha\lambda w-6\lambda^2\log w+6\mu
+       +2\lambda^2 R_*(\lambda/w,\sigma w^4)=0.
+\]
+At $(\lambda,\mu,\sigma)=(0,0,0)$ the root $w=1$ is simple. Thus $w$ is analytic in these three independent variables near the origin. Along the specified curve all three have $k$th derivatives $O_k(t^{-1/2-k})$ for every fixed $k\ge0$. By the chain rule the same holds for $w^{-2}-1$. Since $h_K=\lambda^2 w^{-2}$ this gives
+\[
+ \left(\frac{\dd}{\dd t}\right)^k\left(h_K(t)-\frac1{2t}\right)
+ =O_{K,k}(t^{-3/2-k}). \tag{2}
+\]
+Writing $h=h_K$, $f=f_K$, we obtain
+\[
+ f''=2h+3h'+h''\sim1/t,\qquad
+ d f'''=2h'+3h''+h'''\sim-1/t^2 .
+\]
+
+\subhead{What the integer orders tell us}
+With $d$ fixed, let $G_d(j)=F_K(t,d/\sqrt{j-1/2})$ for real $j$ near the threshold. Since $\partial_y F_K=-y-\alpha+O_K(1/y)$,
+\[
+ G_d'(j)=\frac{y^2}{2p}(1+O_K(1/y))\sim\frac{2t^2}{d^2}.
+\]
+This holds uniformly between $n_d,J_d$ and $f(d)$ by [3, Theorem 5]. At $n_d$ the local log maximum is nonpositive and at $J_d$ it is positive. Apply the mean value theorem to $G_d$ between each endpoint and its zero, using the $O_K(d^{-K-2})$ error, to get
+\[
+ n_d-O_K(d^{-K})\le f_K(d)\le J_d+O_K(d^{-K}). \tag{3}
+\]
+This completes Lemma 2. The choice of $K$ is fixed before taking the limit.\finish
+
+\sect{Counting small weights with integer determinants}
+\panel{\key{Theorem 3.} Fix an integer $r\ge1$ and set
+\[
+ m=(r+1)^2,\quad \rho=\frac{8r+7}{3(r+1)(r+2)},\quad
+ \sigma=\frac{2(2r+1)}{3(r+1)(r+2)}.
+\]
+Then $\#\{d\le N:a_d\le d^{-m}\}=O_r(N^\rho/(\log N)^\sigma)$. In particular,
+$E(N)=O_\varepsilon(N^\varepsilon)$ for every $\varepsilon>0$ and $\sum_{a_d=0}d^{-s}<\infty$ for every $s>0$.}
+
+Take $K=m$ in Lemma 2. At $n_d$ the segment maximum is global by [2, Section 1] and [3, Lemma 4]. If $a_d\le d^{-m}$, then $G_d(n_d)=\log(1-a_d)+O_r(d^{-m-2})=O_r(d^{-m})$. Thus
+\[
+ |n_d-f_m(d)|=O_r(d^{2-m}/t^2),\qquad
+ \frac{2n_d-1}{2d^2}=h_m(t)+O_r(d^{-m}/t^2). \tag{4}
+\]
+Suppose $m$ such gaps $d_1<\cdots<d_m$ lie in an interval of length $H=o(N)$ in $[N,2N]$. Put $T=\log N$, $h=h_m$, $z_i=2n_{d_i}-1$ and $x_i=d_i/N$. By (2) and (4),
+\[
+ w_i=\frac{z_i/(2d_i^2)-h(T)}{h'(T)}
+ =W_T(x_i)+O_r(N^{-m}),\qquad
+ W_T(x)=\frac{h(T+\log x)-h(T)}{h'(T)}.
+\]
+Here $W_T\to\log x$ in $C^{m-1}[1,2]$. In the variable $\log x$ the first derivative tends uniformly to one and all higher fixed derivatives to zero by (2). The value at $x=1$ is zero.
+
+\subhead{An integer that cannot vanish}
+Use the $m$ columns indexed by $0\le k\le2r$, $0\le b\le\lfloor k/2\rfloor$. Expanding $z_i=2d_i^2(h(T)+h'(T)w_i)$ in powers of $w_i$ gives a triangular change for each $k$. Hence the integer determinant satisfies
+\[
+ \mathcal D=\det[d_i^{\,k-2b}z_i^b]=N^S(2h'(T))^B\det[x_i^kw_i^b],
+\]
+\[ S=\sum_{k,b} k=\frac{r(r+1)(8r+7)}6,\quad B=\sum_{k,b} b=\frac{r(r+1)(2r+1)}6.
+\]
+Divide the last determinant by $\prod_{i<j}(x_j-x_i)$ by replacing row $\ell+1$ with the divided difference on the first $\ell+1$ nodes, $0\le\ell<m$. This triangular row transformation divides out the product because the coefficient at node $i$ is $1/\prod_{j\ne i}(x_i-x_j)$ over these nodes. Since spacings are at least $1/N$, replacing $w_i$ by $W_T(x_i)$ costs $O_r(N^{\ell-m})=o(1)$ per entry. The mean value theorem for divided differences now gives the matrix of derivatives of $x^k(\log x)^b$ at $x_1$, of orders $\ell$ divided by $\ell!$, up to $o(1)$ uniformly in $x_1\in[1,2]$.
+
+This matrix is nonsingular. Put $x=x_1e^v$ and remove the constant factors and translations within each block by invertible triangular operations. The order-$\ell$ derivative of $e^{kv}v^b$ at zero is $\partial_k^b k^\ell$. A nontrivial row dependence would give a nonzero polynomial of degree below $m$ vanishing at each $k$ to order at least $1+\lfloor k/2\rfloor$, a total of $m$ zeros. Compactness gives uniform nonvanishing.
+
+Thus with $Q=m(m-1)/2$ we have $1\le|\mathcal D|\ll_r N^S T^{-2B}(H/N)^Q$. Since $S/Q=\rho$ and $2B/Q=\sigma$, taking $H=c_r N^{1-\rho}T^\sigma$ with $c_r$ small gives a contradiction. Covering $[N,2N]$ and summing dyadically proves the count. Let $r$ grow to make $\rho<\varepsilon$. The series follows by summing over dyadic blocks with $\varepsilon=s/2$.\finish
+
+\sect{A uniform law with dependence across gaps}
+Put $p_d=J_d-1/2$, $y_d=d/\sqrt{p_d}$ and
+\[
+ \lambda_d=\frac{d^2}{2p_d^2}\sim\frac{2(\log d)^2}{d^2},\qquad
+ X_d=\frac{a_d}{\lambda_d},\qquad Y_d=\frac{M_{J_d,d}-1}{\lambda_d}.
+\]
+\panel{\key{Theorem 4.} We have $X_d+Y_d=1+\alpha/y_d+O(y_d^{-2})$. Choose $d$ uniformly from $1,\ldots,N$. For each fixed block length $m$, as $N\to\infty$,
+\[
+ ((X_{d+k},Y_{d+k}))_{0\le k<m}
+ \ \Longrightarrow\ ((\{U+kV\},1-\{U+kV\}))_{0\le k<m},
+\]
+where $U,V$ are independent uniform variables on $[0,1)$ and braces denote fractional parts. Any two distinct limiting $X$ coordinates are independent. Three consecutive ones have integer second difference.}
+
+\subhead{Locating the critical weight within a step}
+Fix $K=4$ and write $f=f_K$. By (3) and the estimate for $G_d'$, for $j=n_d,J_d$ we have
+\[
+ \log m_{j,d}=\lambda_d(j-f(d))+o(\lambda_d).
+\]
+Subtracting this maximum from (1) in logarithmic form gives $A_{j,d}\to v e^{1-v}$ in $C^2$ on the segment. Thus $\log A_{j,d}$ is strictly concave there for large $d$, its unique maximizer tends to $v=1$, and both endpoint values of $A_{j,d}$ are below one. At $n_d$ the maximum is global. At $J_d$ it exceeds one, so both solutions of $A_{j,d}=1$ from Section 1 lie inside the segment. Outside it $A_{j,d}<1$. Thus $m_{j,d}=M_{j,d}$ at both orders. Exponentiating gives
+\[
+ X_d=f(d)-n_d+o(1),\qquad Y_d=J_d-f(d)+o(1). \tag{5}
+\]
+
+Over this step, $p=p_d+O(1)$ and $y=y_d(1+O(1/p_d))$. Hence Section 2 gives
+$G_d'/\lambda_d=1+\alpha/y_d+O(y_d^{-2})$. Subtract the two log maxima and exponentiate, incurring errors $O(d^{-6}/\lambda_d+\lambda_d)$ in the normalized difference. This proves the stated rate. Convergence is slow. Four extra tests with the bounds of Section 6 (\texttt{scale.py}) give
+$2.1576<X_d+Y_d<2.1577$ at $d=10{,}000$ and $1.8763<X_d+Y_d<1.8764$ at $d=100{,}000$.
+
+\subhead{Two fractional parts}
+Put $\Delta f(x)=f(x+1)-f(x)$, $e(w)=\exp(2\pi\mathrm i w)$. For integers $(h,k)\ne(0,0)$ let $g=hf+k\Delta f$. We show that the mean of $e(g(n))$ tends to zero. Any fixed initial segment can be omitted.
+
+If $b'$ is eventually monotone with $b'(x)\sim c/\log x$, $c\ne0$, then $\sum_{n\le N}e(b(n))=O(\log N)$. Indeed $w_n=b(n+1)-b(n)$ is eventually monotone of constant sign, with $1/\log N\ll|w_n|\le1/2$. Sum $e(b(n))=(e(b(n+1))-e(b(n)))/(e(w_n)-1)$ by parts. The multiplier $-1/2-(\mathrm i/2)\cot(\pi w_n)$ has size and total variation $O(\log N)$.
+
+For $h=0$, take $b=g$. For $h\ne0$ take $b(x)=g(x+r)-g(x)$ for fixed integer $r>0$. Integrating the estimates for $f''$ and $f'''$ gives $b'\sim c/\log x$ and $b''\sim-c/(x\log^2 x)$ with $c=k$ or $rh$, respectively. In the second case differences of the two shifted integrals from $k\Delta f$ cancel to lower order. Thus for $h\ne0$ every fixed positive shift has vanishing mean correlation. Replacing $e(g(n))$ by its average over $H$ successive shifts costs $O(H/N)$ in the mean. Write $z_n=e(g(n))$. Cauchy--Schwarz gives
+\[
+ \limsup_{N\to\infty}\left|\frac1N\sum_{n\le N}z_n\right|^2
+ \le\limsup_{N\to\infty}\frac1{NH^2}\sum_{n\le N}
+ \left|\sum_{s=0}^{H-1} z_{n+s}\right|^2=\frac1H .
+\]
+Only the diagonal terms survive. Let $H\to\infty$.
+
+\cont{From a pair to a block}
+It follows that $(\{f(d)\},\{\Delta f(d)\})$ is uniformly distributed on the unit square. Indeed the averages of all trigonometric polynomials tend to their integrals. The kernels $H^{-1}|\sum_{s=0}^{H-1}e(sw)|^2$ are nonnegative, have integral one over a period and are $O_\delta(1/H)$ at distance at least $\delta$ from the integers. Convolution with their product approximates continuous periodic functions uniformly. Regions bounded by finitely many line segments follow by continuous upper and lower approximations.
+
+For fixed $k$, $f(d+k)=f(d)+k\Delta f(d)+o(1)$ since $f''\to0$. By (5), $X_{d+k}$ agrees with the fractional part of this linear expression up to $o(1)$ away from the wrap at zero, as $0\le X_{d+k}\le1+o(1)$. The upper density of the excluded indices is at most $2m\delta$ for strips of width $\delta$ on either side. Let $\delta\downarrow0$ and use (5) for $Y$. For $k\ne l$ the pair of limiting phases has no nontrivial constant Fourier mode since $(a+b,ak+bl)\ne(0,0)$ for $(a,b)\ne(0,0)$. This proves Theorem 4.\finish
+
+\section{\textcolor{ink}{\sffamily The first interval after deleting the earlier term}}
+At $j=J_d$ let $K_d=H_j+Cx^d$. Its two turns on $x>\xi_j$ are $\ell_d<r_d$. With $a=0$, three simple matches occur precisely for $B_-<b<B_+$, where $B_-=K_d(r_d)$ and $B_+=K_d(\ell_d)$ [2, Theorem 1]. For large $d$ let $q_d$ maximize $A_{j,d}$.
+
+\panel{\key{Theorem 5.} Uniformly on compact $s$ intervals, including one derivative,
+\[
+ \frac{\alpha y_d}{\lambda_d Y_d^{3/2}}
+ \big[K_d(q_d+\sqrt{Y_d}\,s)-K_d(q_d)\big]\ \longrightarrow\ s^3/3-s .
+\]
+Consequently $r_d-\ell_d\sim2\sqrt{Y_d}$ and $W_d:=3\alpha y_d(B_+-B_-)/(4\lambda_d)\sim Y_d^{3/2}$. Under the sampling in Theorem 4 the limiting pair is $(2\sqrt T,T^{3/2})$ for one uniform variable $T$ on $[0,1]$.}
+
+Put $p=p_d$, $y=y_d$, $\tau=d/p$. Then $\tau^2=2\lambda_d$ and $v=\tau(x-p-\alpha\sqrt p)$. By Section 4, $v(q_d)\to1$ and $A_{j,d}''(q_d+h)=-\tau^2(1+o(1))$ uniformly for bounded $h$, since $(v e^{1-v})''=-1$ at $v=1$. Integrating twice from the exact maximum gives
+\[
+ A_{j,d}(q_d+h)=1+\lambda_d Y_d-\lambda_d h^2(1+o(1)).
+\]
+With $h=\sqrt{Y_d}\,s$ the error divided by $\lambda_d Y_d$ is $o(1)$ even along sequences with $Y_d\to0$. The numerator estimate in Section 2 gives $-H_j'\sim1/(\alpha y)$ there. As $A_{j,d}\to1$, we get $\alpha y\,dCx^{d-1}\to1$. Inserting this into $K_d'=dCx^{d-1}(1-A_{j,d})$ gives the limiting derivative $s^2-1$. Integrate from zero.
+
+The derivative changes sign across both $-1$ and $1$ in the limit. The two turns therefore approach those scaled positions. The limiting heights $2/3$ and $-2/3$ give the width. The limiting distribution functions are $t^2/4$ on $[0,2]$ and $t^{2/3}$ on $[0,1]$ by Theorem 4.\finish
+
+\begin{center}
+\begin{tikzpicture}[x=1.67cm,y=1.32cm,font=\small\sffamily]
+\draw[->,ink!65] (-2.26,0)--(2.3,0) node[right] {$s$};
+\draw[->,ink!65] (0,-1.07)--(0,1.13);
+\draw[ink!45,densely dashed] (-1,0)--(-1,2/3)--(0,2/3) (1,0)--(1,-2/3)--(0,-2/3);
+\draw[sea,very thick,domain=-2.06:2.06,samples=100] plot (\x,{\x*\x*\x/3-\x});
+\fill[rust] (-1,2/3) circle (1.7pt) (1,-2/3) circle (1.7pt);
+\node[above,ink] at (-1,2/3) {$(-1,2/3)$};
+\node[below,ink] at (1,-2/3) {$(1,-2/3)$};
+\end{tikzpicture}\hspace{4mm}
+\begin{minipage}[b]{.37\linewidth}\small
+\key{The limiting cubic}\\[2pt]
+The turns are two units apart horizontally. The drop of $4/3$ between them determines the coefficient in the width formula.\par\vspace{11pt}
+\end{minipage}
+\end{center}
+
+\sect{Certifying the smallest critical weight}
+\panel{\key{Theorem 6.} For every $1\le d\le100{,}000$, the entry \texttt{first\_j} in \texttt{thresholds.csv} equals $J_d$ and $M_{J_d,d}>1+1.8\times10^{-13}$. The smallest $a_d$ in this range occurs only at $d=95{,}352$. We have
+\[
+ 316005462<10^{22}a_{95352}<316005464,\qquad
+ a_d>4.99\times10^{-14}\quad(d\ne95{,}352).
+\]}
+
+The first four gaps follow from the table of strict enclosures in [3, Section 3]. For every other gap we test two successive orders. The smaller the critical weight, the closer the required upper bound on $M_{j,d}$ is to one.
+
+\subhead{Two bounds from a single point}
+Take $i=j-d\ge51$ and $x=p+z$ with $z>2$. Use [3, Sections 2 and 4] to set
+\[
+ B=d x^{d-1}/(p-d)_d,\qquad
+ \Delta=z(z+d-1)-p,\quad V=-g'/B,\quad U=p/(\Delta B).
+\]
+Here $(p-d)_d$ is a rising factorial. Require $\Delta>0$, $B\ge d/p$ and write $\epsilon_p=10^{-4}p^{-3}$. The two bounds used by the checker are
+\[
+ L=V-p\epsilon_p,\qquad R=\frac{U+p\epsilon_p}{1-\epsilon_{p-d}} .
+\]
+If $L>0$, then $M_{j,d}>L$. Indeed $-{\rho_j H_j'}/B> L$ by [1, Lemma 1]. We have $H_j>1$ since $x>p+2$ [3, Section 1], so $x>\xi_j$ and $A_{j,d}(x)>L$ as $\rho_i<1$.
+
+If also $V<U$, then $M_{j,d}<R$. To see this, $xzV'=p/B-\Delta V$ and $U$ is decreasing for $\Delta>0$. Thus $V-U$ can cross zero only upwards. Up to the test point $V$ increases wherever nonnegative, including the earlier portion with $\Delta\le0$. Afterwards its derivative is negative at the constant level $U(x)$, preventing an upward crossing. Hence $V$ on $[p,\infty)$ is bounded by $U(x)$. On the entire ray $x'>\xi_j>p+2$, $B(x')\ge1/p$. The error bound $|\rho_i A_{j,d}-V|<\epsilon_p/B$ and $\rho_i>1-\epsilon_{p-d}$ now give the claim.
+
+\subhead{Evaluating the branch}
+We use the degree-120 enclosure from [3, Section 4]. Set
+\[
+ c=p-\frac23+\frac{8}{405p}+\frac{1}{80p^2},\qquad
+ s=\frac{x-c}{\sqrt p},\quad \mu=\frac{c-p}{\sqrt p},\qquad D=\frac cp+\frac{s}{\sqrt p}.
+\]
+Then $Y=g(x)/\sqrt p$ solves $DY'=D-(\mu+s)Y$ with $|Y(0)|<1/(100p^{5/2})$. Indeed, the zero $z_*$ of $F-P_{j-1}$ satisfies $|z_*-c|<0.0035/p^2$ by [3, (2)] and $|g(z_*)|<\epsilon_p$. Between these points $|p/x-1|<1/(p-1)$, so the integrating factor gives $|g(c)|\le 2(\epsilon_p+0.0035/p^2)<0.01/p^2$.
+Choose $P(s)=\sum_{k=1}^{120}b_ks^k$ by cancelling the residual through degree 119. Each test verifies $0<s<3$ and
+\[
+ \mathcal R=3^{120}\left(\left|(\mu+120/\sqrt p)b_{120}+b_{119}\right|+3|b_{120}|\right)<10^{-18}.
+\]
+Here $b_0=0$, $b_1=1$. With $\delta=1/\sqrt p$, the remaining coefficients satisfy
+\[
+ (c/p)(k+1)b_{k+1}=\delta\,\mathbf{1}_{k=1}-(\mu+k\delta)b_k-b_{k-1}
+ \qquad (1\le k<120).
+\]
+Thus $\mathcal R$ bounds the absolute residual on $[0,3]$. As $D>1/2$ and the amplification is below two [3], $|Y-P|\le1/(50p^{5/2})+12\mathcal R$. The checker includes this error before computing $V$.
+
+\cont{The record gap and the numerical checks}
+For each row with $5\le d\le100{,}000$, let $j_0$ be the proposed first order. The columns \texttt{k\_before} and \texttt{k\_first} give integers $k$ specifying
+\[
+ x=p+\sqrt p\left(1+\frac{3k}{2^{61}}\right)
+\]
+at $j_0-1$ and $j_0$, respectively. The program \texttt{code/check.py} uses interval arithmetic throughout. At $j_0-1$ it verifies $0<L$, $V<U$ and $R<1-4.99\times10^{-14}$ except at the record gap, where it first verifies $R<1-3.159\times10^{-14}$. At $j_0$ it verifies $L>1+1.8\times10^{-13}$. By persistence in [3], these strict tests identify $J_d$.
+
+\panel{\key{The extra point.} At $d=95{,}352$ and $j=1{,}286{,}216{,}154$, use the same formula with $2^{110}$ in the denominator and
+\[
+ k=255022234291547326947035021538111.
+\]
+The extra point gives $V<U$ and
+\[
+ 1-316005464\times10^{-22}<L<M_{j,d}<R<1-316005462\times10^{-22}.
+\]
+The checker verifies the two outer inequalities. The bounds on the previous page give the two inner ones.}
+
+The resulting interval for $1-M_{j,d}$ lies below every other certified lower bound for $a_d$, proving Theorem 6.\finish
+
+\subhead{Selected thresholds}
+\begin{center}
+\begin{tabular}{@{}rr@{\hspace{34pt}}rr@{\hspace{34pt}}rr@{}}\toprule
+$d$&$J_d$&$d$&$J_d$&$d$&$J_d$\\\midrule
+1&8&1,000&346,838&50,000&391,020,432\\
+5&68&1,001&347,442&75,000&825,384,598\\
+10&188&10,000&20,758,184&95,352&1,286,216,155\\
+100&7,011&25,000&109,747,141&100,000&1,404,597,981\\\bottomrule
+\end{tabular}
+\end{center}
+Runs at 192 and 256 bits gave the same decisions at all $199{,}993$ threshold and record points. As a separate check, \texttt{code/record.py} reproduced the record bounds by integrating $e^{t-x}(x/t)^p$ from $c$ to $x$ and adding the propagated uncertainty in $g(c)$. The floating-point search only proposes integers.
+
+\subhead{What remains open}
+Theorem 3 controls the number of possible contacts for every fixed power of $N$. Its constants depend on the chosen power. It gives no finite cutoff beyond which a contact is impossible. Theorem 4 also explains why a positive lower bound on $a_d/\lambda_d$ cannot settle the question. This ratio enters every fixed open subinterval of $(0,1)$ infinitely often.
+
+\subhead{References}
+{\small
+[1] Okino, K. (2026). Generative Structural Theory v3.58 --- Interpolation Reversals at Order Two and Every Order from Nine Onward. SD Lab LLC. \bref{10.5281/zenodo.25258637}\par
+[2] Okino, K. (2026). Generative Structural Theory v3.60 --- One or Three Exact Matches with Two Variable Weights. SD Lab LLC. \bref{10.5281/zenodo.25258689}\par
+[3] Okino, K. (2026). Generative Structural Theory v3.61 --- When Triple Matches Disappear and Never Return. SD Lab LLC. \bref{10.5281/zenodo.25258715}\par}
+\end{document}
