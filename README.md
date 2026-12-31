@@ -22,15 +22,15 @@ Generative Structural Theory (GST) is a long-term mathematical research program 
 
 ## Latest Published Paper
 
-GST v3.193
+GST v3.194
 
-Cubic Bounds for Laurent Coefficients, Sharp Descent and Residual Stars
+Grouped Conductors, Equality in Semigroup Descent and Residual Stars
 
 Published: 2026-12-31
 
-https://doi.org/10.5281/zenodo.25778068
+https://doi.org/10.5281/zenodo.25783921
 
-[Research materials and reproducibility resources](./v3.193/)
+[Research materials and reproducibility resources](./v3.194/)
 
 ## Research Materials
 
