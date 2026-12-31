@@ -1,0 +1,163 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref}
+\DisableLigatures{encoding = T1, family = pcr}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.41 — The 15,204 Cost Traces of 84-Move Geodesics},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25193000},pdfkeywords={Reconfiguration graphs; Shortest paths; Cost traces; Catalan numbers; Order ideals; Path enumeration}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.41}
+\rhead{\sffamily\small\color{ink}COST TRACES}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 15 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.08}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\definecolor{rust}{HTML}{A04422}
+\newcommand{\pat}[1]{\texttt{#1}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Pset}{\mathcal P}
+\newcommand{\T}{\mathcal T}
+\newcommand{\sig}{\sigma}
+\newcommand{\vct}{\boldsymbol u}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.41\par}
+{\sffamily\bfseries\color{ink}\fontsize{20}{24}\selectfont
+The 15,204 Cost Traces of\\84-Move Geodesics\par}
+\vspace{6pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25193000}\par}
+\subhead{Abstract}
+GST v3.40 found a common distribution for the sum of the 85 vertex costs along a uniformly chosen shortest walk between cost-22 endpoints at distance 84. We retain all 85 costs in order. For every fixed endpoint pair the same 15,204 traces occur, with the same 2,096 distinct probabilities. The two reversal stages contribute 181 and 42 traces, respectively. A local interchange lowers one intermediate cost by two and weakly increases the number of walks realizing the trace.
+
+\panel{\key{Ten traces tie for the smallest probability.} Only two of them have the largest possible total cost. The other eight have totals 2,952, 2,954 or 2,956. The tie follows from a counting theorem for two-row rectangles.}
+
+For a $2\times b$ reversal we obtain the Catalan number $C_b$ of possible traces. For $b\ge3$ exactly $C_{b-2}$ traces attain the smallest multiplicity, each with $2\binom{b+2}{2}^2$ routes. For the $3\times4$ grid, Section 2 counts trace words using sharp bounds on each increase. Theorem 5 counts the routes realizing each word on either grid.
+
+\subhead{Setting inherited from [1]}
+Fix one profile $(a,36-a,a-5,5,5)$ with $a\in\{19,20,21\}$, a retained ordered pair at record 6, a local endpoint configuration and a common path at record 3. Choose any ordered pair of cost-22 path tuples at distance 84. We use the full feasible tuple graph. One move swaps adjacent incomparable events on one side of one record. Cost counts event pairs ordered differently on the two sides, summed over records.
+
+A geodesic is a shortest walk, distinguished by its tuple sequence. Complete-history choices add no multiplicity. A \emph{trace} is $(c_0,\ldots,c_{84})$. Since $c_0=22$, its 84 letters $D$ (cost decreases by one) and $U$ (cost increases by one) specify it uniquely. We sample geodesics uniformly for the chosen pair.
+
+\sect{From geodesics to traces}
+\subhead{Theorem 1. The joint law is independent of the endpoints}
+By the rigidity and counting results of [1, Theorems 2 and 3], every geodesic consists of a 20-step activation at record 15, two reversals in either order, and a 20-step deactivation at 15. The reversals at records 7 and 17 use grids $3\times4$ and $2\times5$. Within a component the event order is fixed. Every combination of local shortest routes is allowed.
+
+Write $M_{a,b}(x)$ for the number of reversal routes with trace word $x$ on an $a\times b$ grid and $R_{a,b}=\sum_x M_{a,b}(x)$. Exchanging sides identifies the two starting orientations without changing cost. For a word $x$ at 7 and a word $y$ at 17 the two full words are
+\[
+ U^{20}xyD^{20}\qquad\text{and}\qquad U^{20}yxD^{20}.
+\]
+Their middle visits to cost 42 occur at times 44 and 40 respectively [1]. Hence the word determines the schedule, and the lengths 24 and 20 then recover both factors. Neither concatenation creates a collision.
+
+The number of geodesics realizing either specified word is $A(w)A(z)M_{3,4}(x)M_{2,5}(y)$, where $A(w),A(z)$ count activations to a specified sign from the matched endpoint words at 15. Both signs have equal counts. Dividing by the number of geodesics gives
+\panel{\centering $\displaystyle
+ \Pr(\text{specified trace})=
+ \frac{M_{3,4}(x)M_{2,5}(y)}{2R_{3,4}R_{2,5}}.$}
+Thus the schedule is a fair choice independent of the two record traces, which are themselves independent. The entire vector law is common to all endpoint pairs.\finish
+
+\subhead{Grid formulation}
+Order the cells of $[a]\times[b]$ coordinatewise. A reversal grows an ideal $I$ and a filter $J$ from empty to full, adding one cell per step [1]. The two sets record cross pairs already swapped on each side. The moving cost is $ab-|I\triangle J|$. A first addition of a cell to either side \emph{opens} it ($D$), and the other addition \emph{closes} it ($U$). For a prefix, its height $h=\#D-\#U$ counts cells currently open. The total vertex cost during that reversal is $42-h$.
+
+\sect{An interchange and a sharp envelope}
+\subhead{Theorem 2. Lowering one cost cannot reduce multiplicity}
+On any rectangular grid replace consecutive $UD$ by $DU$. For every route with the original word the two additions can be interchanged. Indeed the closing cell $p$ and the new cell $q$ are distinct. On the same side, a prerequisite $p$ of $q$ would force $q$ to be present on the opposite side already, since that side contains $p$ and has the reverse order. This contradicts the opening of $q$. On different sides the operations have separate prerequisites. Thus the interchange is legal and preserves every other state. Swapping the two labeled moves back recovers the input. This injection lowers the intermediate cost by two.\finish
+
+\subhead{A bound on the position of every $U$}
+Let $d_k$ count the letters $D$ preceding the $k$th $U$. For cells $S$ let $B(S)$ be all cells comparable to at least one member, including the members themselves. At closure both sides contain the cell, so every comparable cell has opened. Consequently
+\[
+ d_k\ge m_k=\min_{|S|=k}|B(S)|.
+\]
+If a single route has $d_k=m_k$ for all $k$, the bounds characterize the support. Indeed any nondecreasing target list with $m_k\le d_k\le ab$ is reached by shifting the last $U$ right to its desired position, then the preceding one, and so on. Each shift uses Theorem 2. This statement presumes balanced words with $ab$ letters of each kind.
+
+\subhead{The $3\times4$ rectangle}
+Enumerating all $2^{12}$ subsets gives
+\[
+ (m_1,\ldots,m_{12})=(6,8,10,10,11,11,12,12,12,12,12,12).
+\]
+For reproducibility, form the union of the two coordinate quadrants at each selected cell and minimize its size separately for each subset size. A simultaneous witness follows, with $Iij$ denoting addition of row $i$, column $j$ to $I$, and similarly for $J$.
+\begin{verbatim}
+I11 I12 I13 I14 J34 J24 J14 J33 J23 J13 I21 I22
+I23 I24 J32 J22 J12 I31 J31 J21 J11 I32 I33 I34
+\end{verbatim}
+Here $H_k(r)$ counts lists of $k$ close positions with $d_k=r$, irrespective of route counts. Start with $H_0(0)=1$ and all other entries zero. Set $H_k(r)=\mathbf1_{m_k\le r\le12}\sum_{s=0}^r H_{k-1}(s)$. Thus $H_{12}(12)=181$.
+
+\sect{Two rows give Catalan numbers}
+\subhead{Theorem 3. Exactly $C_b$ traces occur on $2\times b$}
+Write $T_i$ and $B_i$ for the top and bottom cells in column $i$. If $k$ closed cells lie in one row, their comparable cells include that row and at least $k$ cells of the other row. If they meet both rows, both rows are covered. The last $k$ top cells attain the first bound for $k\le b$. Thus $m_k=\min(b+k,2b)$.
+
+Open all top cells in $I$ in increasing order and $B_b$ in $J$. In $J$ add $T_i,B_{i-1}$ for $i=b,b-1,\ldots,2$, then $T_1$. Finish the bottom row in $I$ in increasing order. This realizes the pointwise highest cost word
+\[
+ D^{b+1}(UD)^{b-1}U^{b+1}.
+\]
+The bounds of Section 2 are equivalent to writing the trace as $D^b W U^b$ with $W$ a Dyck word of semilength $b$ ($D$ increases height). Indeed the first $b$ closes require at least $k$ further opens after the initial $b$ and the $b$th close requires all opens. Conversely the prefix condition on $W$ gives every bound. Reflecting the prefix up to the first negative height counts the bad balanced words by $\binom{2b}{b-1}$. Subtraction gives $C_b=\binom{2b}{b}/(b+1)$.\finish
+
+\subhead{Theorem 4. A family of equally rare traces}
+For $b\ge3$ the minimum multiplicity is $2\binom{b+2}{2}^2$. It occurs precisely when $W=DU\,V\,DU$ for a Dyck word $V$ of semilength $b-2$. Hence $C_{b-2}$ words tie.
+
+\key{Proof.} Such a trace closes a cell at the earliest possible step $b+2$ and opens its last cell at the latest possible step $3b-1$. The first closed cell must have just $b+1$ comparable cells. Only $T_b$ and $B_1$ qualify. The last opened cell also has this property, by reversing the route and replacing $(I,J)$ by $(J^c,I^c)$ in reverse time. It must be the other corner since the first is already closed. Rotation by $180^\circ$ and exchange of sides identifies the two choices.
+
+Assume $T_b$ closes first. At that moment $I$ contains exactly the top row and $J$ exactly $B_b,T_b$. These additions are forced by closure and exhaust the $b+2$ moves. Every shuffle of the two chains works, since the only repeated cell is $T_b$, the last element of each chain. There are $\binom{b+2}{2}$ prefixes.
+
+\sect{Counting the tie and proving strictness}
+\subhead{Completion of Theorem 4}
+Until $B_1$ opens, $I$ cannot advance. The intervening $V$ forces a unique sequence in $J$. Each $D$ adds the next bottom cell from right to left, and each $U$ adds the next top cell in the same direction. The Dyck condition is exactly the requirement that the bottom cell in its column already be present. Columns $b-1$ down to 2 are exhausted on both rows. At this boundary $I$ is the top row and $J$ comprises columns 2 through $b$. Reversing and complementing as above gives $\binom{b+2}{2}$ independent suffixes. Including the two corners gives the stated count.
+
+It remains to exclude all other ties. Starting from the highest cost word, suppose the earliest close is delayed. The first interchange can be chosen to shift that close one place right. This is legal because the next letter is $D$. In the list of close positions only the first entry changes, and the new list still lies coordinatewise below the target list. Now apply Section 2 in reverse index order, moving the first close again if needed.
+
+This first interchange increases multiplicity strictly. In the witness of Theorem 3, replace the first $b+3$ moves with
+\[
+ I:T_1,\ldots,T_{b-1},\quad J:B_b,B_{b-1},\quad I:T_b,\quad J:T_b .
+\]
+The new prefix has word $D^{b+2}U$ and reaches the same state. The last two moves act on the same cell, so this route is outside the interchange image. If only the last opening is earlier, reverse and complement the route. This reverses the word and exchanges $D,U$, preserving multiplicity and reducing to the previous case. Thus every other word has strictly larger multiplicity.\finish
+
+\subhead{Specialization to record 17}
+For $b=5$ there are $C_5=42$ words. Exactly $C_3=5$ attain multiplicity $2\cdot21^2=882$. In the middle factor $V$, the possibilities are
+\[
+ \pat{DDDUUU},\quad\pat{DDUDUU},\quad\pat{DDUUDU},\quad
+ \pat{DUDDUU},\quad\pat{DUDUDU}.
+\]
+Although equally frequent, these words contribute different total costs. A single interchange changes the sum by two. Relative to the last word the respective losses are $6,4,2,2,0$.
+
+\sect{The 15,204 traces and their weights}
+\subhead{Theorem 5. Exact finite distribution}
+For a grid state $(I,J)$ start with unit mass on the empty word at the empty state. Write $F_s(w)$ for the count at state $s$ with word $w$. For each legal addition $s\xrightarrow{\ell}t$ with letter $\ell$, update
+\[
+ F_t(w\ell)\gets F_t(w\ell)+F_s(w).
+\]
+Process states by increasing $|I|+|J|$. Each route has a unique last addition, so induction counts all routes exactly once. The full state gives $M$. Equivalently, memoize suffix counts and prepend the outgoing letters.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Grid & Words & Minimum $M$ & Total routes $R$\\\midrule
+$3\times4$ &181&2,450&577,185,873,264\\
+$2\times5$ &42&882&325,909,584\\\bottomrule
+\end{tabular}
+\end{center}
+On $3\times4$ every one of the 470 single lowering operations increases multiplicity strictly. On $2\times5$ nine of 84 preserve it. The first grid thus has a unique least frequent word. By Theorem 1, Section 2 and Theorem 3, the $2\cdot181\cdot42=15{,}204$ full words have weights $M_{3,4}(x)M_{2,5}(y)$ with common denominator $376{,}220{,}815{,}692{,}293{,}924{,}352$. Collecting equal products yields 2,096 distinct probabilities.
+
+\panel{\key{Least frequent traces by sum over all 85 vertices}\par
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Total cost &2,952&2,954&2,956&2,958\\\midrule
+Number of traces &2&2&4&2\\\bottomrule
+\end{tabular}
+\end{center}
+Theorem 4 gives five minima at record 17, hence ten full traces. Each has weight $2{,}450\cdot882=2{,}160{,}900$. The two highest cost words, one per schedule, have sum 2,958 by [1]. The losses on the preceding page give the other totals.}
+The two most frequent traces both have total 2,906 and weight $31{,}281{,}148{,}705{,}955{,}613{,}696$. The weight counts reversal choices for a specified schedule. The factors at record 15 must be restored to count actual geodesics.\finish
+
+\subhead{Reproduction and scope}
+On Linux or WSL run \pat{python3 -B code/traces.py} and \pat{python3 -B code/words.py} with Python 3.11 or later and assertions enabled. The second calculation uses adjacent swaps of binary words. Aggregation by total cost recovers all 27 coefficients of [1] after dividing by two for the schedules. Both calculations assume the decomposition in [1]. The full trace law is asserted only at distance 84 between the specified cost-22 endpoints.
+
+\subhead{Reference}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.40 --- Every 84-Move Geodesic Reaches Cost 42 Exactly Three Times. SD Lab LLC. \bref{10.5281/zenodo.25192980}\par}
+\end{document}
