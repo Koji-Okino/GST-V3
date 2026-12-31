@@ -1,0 +1,376 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.25 — The Cost of Reordering Identical Local Histories},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25125069},pdfkeywords={Rewrite distance; Saturated chains; Shuffles; Graph diameter; Minimum witness covers; Exact enumeration}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.25}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 13 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt}\setlength\emergencystretch{1.5em}\linespread{1.14}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\definecolor{rust}{HTML}{A04422}
+\newcommand{\K}{K_{\rm bg}}
+\newcommand{\mL}{M_{\rm L}}
+\newcommand{\mS}{M_{\rm S}}
+\newcommand{\rL}{r_{\rm L}}
+\newcommand{\rS}{r_{\rm S}}
+\newcommand{\fpath}{\mathcal P}
+\newcommand{\sset}{\mathcal S}
+\newcommand{\costL}{C_{\rm L}}
+\newcommand{\costS}{C_{\rm S}}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.25\par}
+{\sffamily\bfseries\color{ink}\fontsize{22}{26}\selectfont
+The Cost of Reordering\newline Identical Local Histories\par}
+\vspace{4pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25125069}\par}
+
+\subhead{Abstract}
+Two saturated reduction histories can follow the same path at every position and still attain the diameter. For the focal interval $584\to443$ in ideal II, this happens exactly when all background intervals are chains and their total height is at least six for digit 0 in row 767 or at least seven for digit 1. Our formula for shuffles with matching paths on graded background intervals explains why two pairs with 54 inversions have distances 53 and 54.
+
+\panel{\key{Proposition 1. Exchange of two blocks}\par
+Let $P$ be path 0 of the interval $584\to443$. Choose digit 1 in row 767. Let $G$ be any history of length $m$ on the other positions, each with a graded interval. Compare $GP$ and $PG$ using the very same $G$. Then
+\[
+\boxed{d(GP,PG)=\min\{7m,\ 6m+8\}.}
+\]
+Every shortest transformation stays at focal length seven for $m<8$. At $m=8$ both kinds occur. For $m>8$ every shortest transformation visits a six-step focal path.}
+
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt,every node/.style={font=\sffamily\small}]
+\foreach \y/\label in {48/$GP$,6/$PG$}{
+\node[text=ink,anchor=east] at (44,\y+12){\label};}
+\foreach \x/\y in {54/48,207/6}{
+\fill[sea] (\x,\y) rectangle ++(193,24);
+\node[text=white] at (\x+96.5,\y+12){$G$ \quad nine background steps};}
+\foreach \x/\y in {249/48,54/6}{
+\foreach \i in {1,...,7}{
+\fill[ink] (\x+22*\i-22,\y) rectangle ++(20,24);
+\node[text=white] at (\x+22*\i-12,\y+12){$P_{\i}$};}}
+\end{tikzpicture}\par
+\small\textbf{Figure 1.} Nine background steps cross seven focal steps. Direct exchange costs 63 moves. Four substitutions, 54 exchanges and four reverse substitutions cost 62.
+\end{center}
+
+\subhead{Beyond blocks}
+Theorem 2 separates the costs of reordering background steps, changing the focal path and moving each background step across it. Theorem 3 treats permutations of blocks when several positions can shorten. Theorems 4 and 5 classify maximizing shuffles and identify when all local paths can agree at the diameter. For nine one-step background positions and digit 1 there are $10{,}160{,}640$ such pairs.
+
+{\small\key{Scope.} The metric counts edits to histories. No physical duration, spatial dimension or causal dynamics is assumed. Independent scientific verification is pending.}
+
+\sect{The block calculation}
+\subhead{Model and notation}
+In ideal II of [1], unordered violation profiles of minimum witness covers form a product of 65 local orders. Each vertex is a set of violations, ordered by inclusion. Choose comparable endpoints below each source. A saturated history is a shuffle of local paths of downward cover steps, preserving their internal order.
+
+Fix a minimum reusable rule system [2]. One move swaps adjacent steps at distinct positions or replaces a contiguous single-position block by the opposite side of a selected reversible rule. Distance counts the fewest moves between histories. Diameter maximizes distance over all histories for the same endpoints. We use the zero-based indices and local data of [3].
+
+At position 6, called the focal position, sort the paths from 584 to 443 lexicographically as vertex sequences. Paths 4, 5 and 6 are short (six steps). The other seven paths are long (seven steps). Write $\sset=\{4,5,6\}$. The only variable row here is 767. For either digit $z$ the long path
+\[
+ P=(584,581,515,514,497,489,479,443)
+\]
+has index 0. At $z=1$ its rewrite distance to $\sset$ is four via $0,1,2,8,5$. At $z=0$ it is three via $0,1,2,5$. In the undirected cover graph the distance from 584 to 443 is six. The first four rewrite layers from path 0 at $z=1$ are $\{0\},\{1\},\{2,7\},\{3,8\}$. In the cover graph the layers from 584 are
+\[
+\{584\},\{581,582,583\},\{515,522,575,580\},\{497,514,573\},\{489\},\{479\},\{443\}.
+\]
+
+\subhead{Proof of Proposition 1}
+A graded background interval has all saturated paths of the same length. Name each background step by its position and ordinal within that position. Even a substitution at that position preserves the ordinal slots. During a contiguous substitution, all replaced steps see the same focal vertex.
+
+If no short path is visited, the seven focal ordinals also persist. The order of every focal and background pair is reversed. Only a swap of those two ordinals can reverse their order. This forces $7m$ swaps. Direct exchange attains the bound.
+
+At $z=1$, a visit to a short path and back requires at least eight focal substitutions. For each background ordinal, record the focal vertex immediately before it. This vertex travels from 584 to 443. Only a swap of that ordinal with a focal step changes the vertex, along one cover edge. Each ordinal thus requires at least six such swaps. The $6m$ swaps are distinct from the eight substitutions. To attain this bound, change $P$ to path 5, exchange all six steps with $G$, then reverse the four substitutions. At $z=0$ the formula becomes $\min\{7m,6m+6\}$.\finish
+
+\subhead{Why grading matters}
+Use only background position 7, with interval $349\to299$. Use digit 1 only in row 767. Its path $(349,347,327,324,299)$ can change to $(349,308,306,299)$ in one move. Swapping the two blocks now costs at most $1+3\cdot7+1=23$ instead of the predicted 28. Direct search and Theorem 3 give 23. Here the background ordinal argument for four persistent steps fails.
+
+\sect{The distance between two specified shuffles}
+Fix the focal interval $584\to443$ in ideal II. Each background interval is graded, and its local path is the same in both inputs. Steps at different positions may occur in any order. The focal paths $p,q$ may differ. A background token $t$ is a position and ordinal. Put $i_t,j_t$ equal to the numbers of focal steps preceding $t$ in the respective histories. Let $\K$ count background token pairs whose order changes.
+
+\subhead{Two classes of transformations}
+Class L keeps the focal path long throughout. Class S visits a short focal path at least once, including the endpoints. Omit L if either endpoint is short. For class $c$ let $r_c(p,q)$ count the minimum focal substitutions in that class, without background steps. An augmented local graph with a bit recording a short visit gives these two numbers.
+
+Write $p_i$ for the vertex at cut $i$ of path $p$. Let $D$ be undirected cover distance in the union of all focal paths, and $D_{\rm L}$ the corresponding distance in the union of long paths. Let $U$ be the set of vertices of short paths. Define
+\begin{align*}
+\mL(i,j)&=D_{\rm L}(p_i,q_j),\\
+\mS(i,j)&=\min_{u\in U}\{D(p_i,u)+D(u,q_j)\}.
+\end{align*}
+The dependence on $p,q$ is implicit. Cut $i$ is just after $i$ focal steps. Both end cuts are allowed.
+
+\panel{\key{Theorem 2. Individual distances}\par
+For either row digit and each available class $c$, the minimum cost in the full history graph is
+\[
+\boxed{C_c=\K+r_c(p,q)+\sum_t M_c(i_t,j_t).}
+\]
+Take the minimum over available classes. Intermediate projections can change subject to the chosen class.}
+
+\subhead{Lower bounds}
+Background exchanges must account for at least $\K$ changed orders. Focal substitutions cost at least $r_c$. Follow each background token as in Section 1. In L its observed vertex moves in the union of long paths. In S it must at some time lie on a short path and therefore visit $U$. The corresponding focal exchanges cost at least $M_c$ per token.
+
+These categories are disjoint. Intermediate background substitutions preserve token order and observations and add their own cost. This proves the lower bound even with those substitutions allowed. Section 3 gives a simultaneous construction attaining it.
+
+\sect{Attaining all token bounds at once}
+\subhead{One common local walk}
+Fix a class and two focal paths. For a focal walk $W$, define $T_W(i,j)$ as the fewest exchanges of one marked token from cut $i$ to cut $j$ while following $W$. Initially $T(i,j)=|i-j|$. A substitution replaces the portion between cuts $a,b$ by one between $a,c$. Just before it, the mark must occupy a cut $k$ outside the open interval $(a,b)$. Set
+\[
+ \lambda(k)=
+ \begin{cases} k&k\le a,\\ k+c-b&k\ge b.\end{cases}
+ \qquad
+ T'(i,j)=\min_{k\le a\ \mathrm{or}\ k\ge b}
+     \{T(i,k)+|\lambda(k)-j|\}.
+\]
+The minimum runs over old cuts. This recurrence permits arbitrary exchanges before, between and after the prescribed substitutions.
+
+For each digit, class and endpoint pair, the file \texttt{data/walks.json} gives a single walk of length $r_c$ with $T_W=M_c$ at \emph{every} cut pair. The certificate check covers both digits, $2(7^2+10^2)=298$ walks and 18,130 entries. A second check uses a layered graph with a zero-cost arc for each legal layer change and unit cost for moving one cut. The equality is a finite property of this focal interval.
+
+\subhead{Removing unnecessary exchanges}
+For each named token choose its own optimal one-mark trajectory along the same $W$. Temporarily treat the background tokens as distinct labels that may swap at unit cost even within a position. This relaxed construction can be scheduled. Between substitutions move the tokens one at a time to their prescribed cuts, reordering at a shared cut as needed to reach the adjacent focal step. Every token clears each substituted block. At the end order the tokens at each cut as prescribed.
+
+Among relaxed schedules with this $W$, these endpoints and the minimum total number of focal exchanges, minimize background exchanges. Suppose two labels swap twice. Choose consecutive swaps of this pair. Omit them and interchange the roles of the two labels throughout the intervening schedule. This changes only the names in the intervening slots. All occupied cuts stay the same, even across a change of focal length. The final labels are restored. All focal substitutions stay legal and the total focal exchange count is unchanged. Two background swaps have been saved, a contradiction.
+
+Thus any pair swaps at most once, hence exactly once if its order changes. Two tokens at the same position never change order between inputs. The relaxed schedule therefore respects every local background path and uses only legal exchanges. Its cost is the lower bound of Section 2.\finish
+
+\sect{An explicit formula for path 0}
+For $p=q=0$, write $z$ for the digit in row 767 and $K=\K+\sum_t|i_t-j_t|$. This is the swap-only distance. Sorting labels by their target order uses one adjacent swap per inversion and preserves every within-position order.
+
+Let $N$ count tokens with one cut at 0 and the other at 4 or later. Put
+\[
+ B=2\sum_t\max\{0,\min(i_t,j_t,4-i_t,4-j_t)\}.
+\]
+The 64 entries in Figure 2 give a saving of one at each of the $N$ crossings and a total penalty of $B$ for clearing interior cuts. The two class minima from Theorem 2 are $K$ and $K+6+2z-N+B$. Therefore
+\[
+ \boxed{d=K-\max\{0,N-B-(6+2z)\}.}
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=23pt,y=18pt,every node/.style={font=\sffamily\small}]
+\node[text=ink] at (3.5,1.7){Final cut $j$};
+\node[rotate=90,text=ink] at (-2,-3.5){Initial cut $i$};
+\foreach \i in {0,...,7}{
+\node at (\i,.87){\i};\node at (-.93,-\i){\i};
+\foreach \j in {0,...,7}{
+\pgfmathtruncatemacro{\valuecell}{2*max(0,min(\i,\j,4-\i,4-\j))-(min(\i,\j)==0 && max(\i,\j)>=4 ? 1:0)}
+\def\bg{fog}\def\fg{ink}
+\ifnum\valuecell<0 \def\bg{sea}\def\fg{white}\fi
+\ifnum\valuecell>0 \def\bg{rust!18}\fi
+\ifnum\valuecell>2 \def\bg{rust}\def\fg{white}\fi
+\fill[\bg] (\j-.48,-\i-.48) rectangle (\j+.48,-\i+.48);
+\node[text=\fg] at (\j,-\i){$\valuecell$};
+}}
+\node[anchor=west,text=ink] at (8.3,-.5){Change per token};
+\node[anchor=west,text=sea] at (8.3,-2){$-1$ \quad saves one swap};
+\node[anchor=west,text=ink] at (8.3,-3.3){$0$ \quad no change};
+\node[anchor=west,text=rust] at (8.3,-4.6){$2$ \quad two extra swaps};
+\node[anchor=west,text=rust] at (8.3,-5.9){$4$ \quad four extra swaps};
+\end{tikzpicture}\par
+\small\textbf{Figure 2.} Each entry is $\mS(i,j)-|i-j|$. Add the round trip $6+2z$ only once.
+\end{center}
+
+\subhead{Equal inversion counts, unequal distances}
+Take digit 1 and the same ordered block of nine graded steps on both sides. Move that block between the indicated cuts. Each token changes its order relative to six focal steps in both examples.
+\begin{center}\small
+\begin{tabular}{@{}crrrrr@{}}\toprule
+Cuts & Swaps only & $N$ & $B$ & Via six steps & Distance\\\midrule
+$0\to6$ & 54 & 9 & 0 & 53 & 53\\
+$1\to7$ & 54 & 0 & 0 & 62 & 54\\
+\bottomrule\end{tabular}
+\end{center}
+For a realization in ideal II, use positions $2,3,9,12,14,15,16,17,18$. Take one step from each source to $432,36,469,28,286,144,44,407,283$, respectively. Fix all other background positions.
+
+Now move the nine steps from cut 0 to 7. Add $383\to320$ at position 7, after them at first and before them at the end. Keep its own cut fixed. Then $K=72$ and $N=9$. Holding it at cut 0 gives distance 71. Holding it at cut 2 adds four to the short route and gives distance 72.
+
+\sect{Permuting blocks when both sides can shorten}
+Consider any product of local intervals in the GST dictionary, with a fixed rule system. In each input, every position occupies one contiguous block. Ignore empty blocks. Let $I$ be the set of unordered position pairs whose block order changes. Even the two prescribed local paths at a position may differ. For position $i$ let $r_i(h)$ be the fewest local substitutions from its first path to its second with \emph{minimum length visited} exactly $h$, endpoints included. Discard infeasible $h$.
+
+\panel{\key{Theorem 3. Permutations of blocks}\par
+Allow all intermediate shuffles and substitutions, including changes in several path lengths. Then
+\[
+ \boxed{d=\min_{(h_i)}\left(\sum_i r_i(h_i)+
+              \sum_{\{i,j\}\in I} h_i h_j\right).}
+\]}
+
+\subhead{Proof by a signed sum}
+For each interval and attainable path length $h$, take the undirected union of the saturated paths of length at least $h$. Its endpoint distance equals $h$. This finite fact was checked by breadth-first search for all 5,823 interval and length combinations among 5,729 intervals on 593 vertices. The counts with one, two and three lengths are 5,640, 84 and 5.
+
+Fix any transformation and its actual minimum lengths $h_i$. Let $f_i$ be distance from the starting vertex in the corresponding union. Its values at the two endpoints are $0,h_i$. It changes by at most one along each used edge. For $\{i,j\}\in I$ define on each history
+\[
+ A_{ij}=\sum_{\text{steps at }j} f_i(\text{current vertex at }i)\,\Delta f_j.
+\]
+Here $\Delta f_j$ is the value after the step minus the value before it. Substitution at $j$ leaves the sum unchanged by telescoping. Substitution at $i$ changes no observation at a $j$ step. An exchange of $i,j$ changes the sum by at most $|\Delta f_i\Delta f_j|\le1$. All other moves preserve it. Its endpoint values are 0 and $h_i h_j$ in some order. These pairwise lower bounds charge distinct swaps. Add the local substitution bounds.
+
+Conversely, first follow each minimizing local walk up to a path of length $h_i$. Sort these blocks by adjacent block swaps, crossing each inverted pair once at cost $h_i h_j$. Finish the local walks. This realizes the stated cost for each feasible vector.\finish
+
+\subhead{The example of Section 1}
+At lengths $(7,4),(6,4),(7,3),(6,3)$ the costs are $28,32,23,28$. Shortening only the background wins. Separate graph searches checked 341,088 block pairs, including tests with the 388 focal paths of ideal III.
+
+\sect{All maximizing shuffles for prescribed paths}
+Keep the hypotheses of Theorem 2. Prescribe $p,q$ and one common path at each background position. Let $b_i$ be the lengths of the nonempty background paths, $s$ their number, $m=\sum_i b_i$ and $J=\sum_{i<j}b_i b_j$. The input pair is ordered. Write $n,n'$ for the step counts of $p,q$. Put $\epsilon_p=1$ for a long path and $0$ otherwise, and similarly for $q$.
+
+\panel{\key{Theorem 4. Maximum and equality cases}\par
+The maximum distance over the two shuffles is
+\[
+ J+\min\{7m+\rL,\ 6m+\rS\},
+\]
+omitting L if unavailable. Every maximizing pair is obtained exactly once by the construction below. When L is available put $t=m+\rL-\rS$.}
+
+\subhead{Construction}
+Order the $s$ positions and split the order into lists $X,Y$. Write $a$ for the sum of the lengths in $X$ and $b=m-a$. A list denotes the concatenation of its paths. The operation $\mathrm{rev}$ reverses the order of the paths and keeps each path intact.
+
+In the first input put $X$ before $p$ and $Y$ after $p$. In the second put $Y^{\rm rev}$ before $q$ and $X^{\rm rev}$ after $q$. In the first input move a suffix of $x$ steps of $X$ to cut 1. In the second move a suffix of $y$ steps of $Y^{\rm rev}$ to cut 1. A suffix may split a path. Choose
+\[
+ 0\le x\le\epsilon_p a,\qquad 0\le y\le\epsilon_q b.
+\]
+When both paths are long impose the additional condition $x+y\le\max(0,t)$.
+
+\subhead{Proof}
+The entries of $\mS$ are at most six, with equality exactly at
+\[
+ (0,n'),\ (n,0),\quad (1,n')\ \text{if }p\text{ is long},\quad
+ (n,1)\ \text{if }q\text{ is long}.
+\]
+For two long paths $\mL$ is at most seven, with equality only at $(0,7),(7,0)$. It equals six at $(1,7),(7,1)$. These statements follow by checking the 298 matrices. Since $\K\le J$, Theorem 2 gives the upper bound. Taking $x=y=0$ attains it.
+
+Equality requires $\K=J$. Two steps of one position cannot surround a step of a different position in the background subsequence. Reversing both cross orders would reverse the two ordinals of the first position. Thus each position is a block after deleting the focal steps, and the two lists are opposite. Section 7 completes the proof.
+
+\sect{Why only two suffixes can move}
+If L is available and $t\le0$, the long bound must be tight. Every token therefore goes between opposite end cuts, which forces $x=y=0$. Otherwise the short bound must be tight. Each token must use one of the listed extreme cut pairs. No position can contain both a token going from an early cut to the end and one going from the end to an early cut. Their order would reverse. Hence the two groups are exactly $X,Y$, uniquely determined in the first list.
+
+Within an early group, cuts can only increase from 0 to 1. Therefore the tokens at cut 1 form a suffix. When both paths are long the resulting costs are
+\[
+  \costL=J+7m+\rL-x-y,\qquad \costS=J+6m+\rS .
+\]
+This gives the stated bound on $x+y$. With a short endpoint, S alone applies and every allowed suffix attains its bound. At $m=0$ both lists are empty and $x=y=0$.\finish
+
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt,every node/.style={font=\sffamily\small}]
+\foreach \y/\tag in {46/First,12/Second}{\node[anchor=east,text=ink] at (48,\y+11){\tag};}
+\foreach \l/\r/\y/\lab in {52/130/46/$X_0$,162/210/46/$X_1$,324/430/46/$Y$,52/100/12/$Y_0'$,132/158/12/$Y_1'$,272/430/12/$X^{\rm rev}$}{
+\fill[sea] (\l,\y) rectangle (\r,\y+22);
+\node[text=white] at ({(\l+\r)/2},\y+11){\lab};}
+\foreach \l/\r/\y/\lab in {132/160/46/$p_1$,212/322/46/$p_2\cdots p_7$,102/130/12/$q_1$,160/270/12/$q_2\cdots q_7$}{
+\fill[ink] (\l,\y) rectangle (\r,\y+22);
+\node[text=white] at ({(\l+\r)/2},\y+11){\lab};}
+\end{tikzpicture}\par
+\small\textbf{Figure 3.} Two long paths. Here $X=X_0X_1$ and $Y^{\rm rev}=Y'_0Y'_1$. The two suffixes have lengths $x$ and $y$. In this diagram subscripts on $p,q$ label steps.
+\end{center}
+
+\subhead{Counting ordered pairs}
+For a subset $E$ of the $s$ positions put $k=|E|$, $a=\sum_{i\in E}b_i$ and $b=m-a$. There are $k!(s-k)!$ orders with $X$ consisting of the positions in $E$. For $u,v\ge0$ count integer pairs by
+\[
+ Q(u,v,w)=\#\{(x,y):0\le x\le u,\ 0\le y\le v,\ x+y\le w\}.
+\]
+If both paths are long, the contribution of this subset is
+\[
+ k!(s-k)!\,Q(a,b,\max(0,t)).
+\]
+If $t<0$, only L is optimal. If $t\ge0$, the pairs with $x+y<t$ force S and those with $x+y=t$ admit both classes. Replacing the last argument by $t-1$ counts the former. If either path is short, use $(1+\epsilon_p a)(1+\epsilon_q b)$ in place of $Q$. Only S is available.
+
+With $T(w)=(w+1)(w+2)/2$ for $w\ge0$ and zero otherwise, subtracting the two excluded regions and restoring their overlap gives
+\[
+ Q(u,v,w)=T(w)-T(w-u-1)-T(w-v-1)+T(w-u-v-2).
+\]
+Sum over all subsets. Each pair counts once, regardless of how many shortest transformations join it.
+
+\sect{When can every local path agree at the diameter?}
+Allow every background in ideal II below its source. Its endpoints are fixed when taking the diameter. Keep the focal interval $584\to443$. A pair has \emph{identical projections} if the two histories agree on every local path, including the focal one. A chain interval has exactly one saturated path. This includes an interval with equal endpoints.
+
+\panel{\key{Theorem 5. Diametral pairs with identical projections}\par
+Such a pair exists exactly when all background intervals are chains and the corresponding condition holds.
+\[
+\begin{array}{ccl}
+z&\text{Background height}&\text{Possible common focal paths}\\[2pt]
+0 & 6\le m\le27 & 0,\ 7\\
+1 & 7\le m\le27 & 0
+\end{array}
+\]
+For each listed path, all the pairs are given by Theorem 4 with $p=q$.}
+
+\subhead{The cost of local disagreement}
+For the proof use $b_i$ for background heights, including zeros. Let $e_i$ be the largest local distance between two paths of maximum length, allowing arbitrary intermediate paths. Write $F_*=J+\sum_i e_i$. Theorem 1 of [3] gives the maximum with the focal projections alone prescribed to be $p,p$ as
+\[
+ F_*+\min\{7m,6m+R_p\},\qquad R_p=2d_{\rm local}(p,\sset).
+\]
+This formula also holds for short $p$ with $R_p=0$. The ten round trips are
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}\toprule
+Path index &0&1&2&3&4&5&6&7&8&9\\\midrule
+$R_p$, digit 0&6&4&2&2&0&0&0&6&4&4\\
+$R_p$, digit 1&8&6&4&4&0&0&0&4&2&2\\
+\bottomrule\end{tabular}
+\end{center}
+For identical projections we can replace $F_*$ by $J$ in the upper bound, even for a nongraded background. Sort the two inputs into the same block order. Averaging over that order and its reverse charges one swap per cross-position pair, hence at most $J+7m$ for the cheaper order. All local paths already match. For the other bound use the common cut of [3, Lemma 3]. Gathering costs at most $6m+R_p$. Within the gathered background, reordering the same paths costs at most $J$. Any short background input only reduces these allowances.
+
+Thus any positive $e_i$ precludes the full diameter. A graded interval has $e_i=0$ exactly for a chain. The only possible nongraded background position is 7, where every nongraded interval has $e_7\ge5$ [3, Lemma 2]. This proves necessity of chains.
+
+For chains, $F_*=J$. The maximizing focal pairs in [3, Section 6] include a diagonal entry precisely as stated, subject to the chain height range computed in Section 9. Theorem 4 attains the required maximum and exhausts the possibilities.\finish
+
+For $z=1$ at height seven, $(0,0)$ ties with $(0,1)$ and $(0,3)$ up to reversal. From height eight onward, only $(0,0)$ attains the diameter [3, Section 6].
+
+\sect{Counting across all background endpoints}
+For each position $i\ne6$ count comparable endpoint choices below the source whose interval is a chain of length $h$. Denote the count by $c_i(h)$. The ten nontrivial rows are below. Every other position contributes one choice of length zero.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{\hspace{23pt}}rrrrr@{}}\toprule
+$i$&$0$&$1$&$2$&$3$&$i$&$0$&$1$&$2$&$3$\\\midrule
+2&12&12&8&4 & 14&4&3&1&0\\
+3&20&26&12&4 & 15&168&384&232&80\\
+7&98&227&116&28 & 16&4&3&1&0\\
+9&14&18&10&2 & 17&70&146&78&10\\
+12&12&12&8&4 & 18&5&4&2&0\\
+\bottomrule\end{tabular}
+\end{center}
+Multiplying $\sum_h c_i(h)w^h$ over the background gives positive coefficients exactly for $0\le m\le27$ and a total of $306{,}607{,}091{,}538{,}198{,}528$ chain backgrounds. Equal endpoints at different vertices are distinct choices.
+
+To count pairs at the diameter use
+\[
+ \prod_{i\ne6}\left(c_i(0)+\sum_{h>0}c_i(h)(u X^h+v Y^h)\right).
+\]
+A coefficient of $u^k v^\ell X^aY^b$ assigns $k,\ell$ positive positions to the two lists of Section 7. Multiply by $k!\ell!$, the suffix count and the number of allowed focal paths in Theorem 5. Keep only admissible heights $m=a+b$. Zero-length positions receive no list assignment.
+
+\subhead{Totals for a fixed rule system}
+The table sums over backgrounds, keeping the digit fixed. The first row counts backgrounds admitting identical projections at the diameter. All subsequent rows count ordered pairs of histories, with no multiplier for the number of rule systems.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Quantity & Digit 0 & Digit 1\\\midrule
+Backgrounds & 290,966,386,639,094,784 & 272,514,277,577,606,144\\
+L only & 0 & 162,154,807,471,989,080,064\\
+Both & 2,193,241,642,324,540,372,942,848 & 1,079,229,774,733,567,890,063,360\\
+S only & 13,346,185,552,528,441,801,605,120 & 4,487,742,747,276,144,028,237,824\\\midrule
+All pairs & 15,539,427,194,852,982,174,547,968 & 5,567,134,676,817,183,907,381,248\\
+\bottomrule\end{tabular}
+\end{center}
+
+\subhead{A single background with nine one-step positions}
+Take nine one-step positions as in Section 4 with $z=1$. Here $J=36$ and the diameter is $36+62=98$. There are $9!$ position orders and ten split points per order. For each split, $x=y=0$ forces shortening. With $x+y=1$, each of the eight interior splits gives two choices and each end split gives one, for 18 ties per order. Thus $3{,}628{,}800$ pairs force shortening and $6{,}531{,}840$ admit both classes. By [3] only $p=q=0$ can attain this diameter, so these $10{,}160{,}640$ pairs exhaust it.
+
+\sect{Verification and scope}
+\subhead{What the calculations check}
+The five inputs from the v3.24 release are the vertex sets, rule options, rule rows, source positions and focal data. We assume the product description [1] and rule model [2]. Paths and contextual substitutions are reconstructed by inclusion and matching both sides of each rule. The archive checks the two focal graphs against [3]. The model in [1] uses rings of 155 and 156 columns and storage times 62 and 63.
+
+The 298 walks are verified by a recurrence and a layered graph. Breadth-first searches with a short-visit flag on explicit histories compare 62,838,682 ordered pairs and 100,457,060 available class distances. The 1,200 groups for checking maxima, pair counts and route classes come from two digits, six backgrounds and 100 ordered focal path pairs. Five backgrounds are single chains of lengths zero through four. The sixth uses $441\to438$ and $273\to36$ at positions 2 and 3. Its two common paths at position 2 contribute a factor of two to the counts within each group. A further 768 placements use chain lengths five through ten.
+
+For Theorem 3 we check 5,823 length filters and 341,088 block comparisons. For Theorems 4 and 5, the maximum cut sets are checked directly. A second count tests comparability of all vertices inside each interval and groups chain backgrounds by 276 multisets of positive lengths. Explicit loops over $x,y$ reproduce the 56 height rows. The checks share finite inputs. Independent scientific verification is pending.
+
+\subhead{Scope}
+For the nine one-step positions in Section 9, keeping their order in Figure 1 gives distance 62. Reversing their order adds 36 exchanges and attains the diameter of 98. Theorem 5 characterizes diametral pairs agreeing at every position. Section 9 counts these pairs. An arbitrary pair with differing background paths or nongraded background intervals is outside Theorem 2. The diameter gaps in ideal III remain open in general.
+
+The order within each history follows directed cover steps. The symmetric distance between histories comes from reversible edits. These results do not establish a physical arrow of time, spatial dimension or a propagation law.
+
+\subhead{References}
+\begingroup\fontsize{9.5}{11.2}\selectfont\setlength\parskip{4pt}
+[1] Okino, K. (2026). Generative Structural Theory v3.18 --- 822,085,189,632,000 Minimum-Cover Profiles Below Three Starting Covers. SD Lab LLC. \bref{10.5281/zenodo.25107737}
+
+[2] Okino, K. (2026). Generative Structural Theory v3.20 --- Rewriting Saturated Reduction Histories in Blocks of at Most Four Steps. SD Lab LLC. \bref{10.5281/zenodo.25124149}
+
+[3] Okino, K. (2026). Generative Structural Theory v3.24 --- Identical Local Paths at Maximum Rewrite Distance. SD Lab LLC. \bref{10.5281/zenodo.25125048}
+\endgroup
+\end{document}
