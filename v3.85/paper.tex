@@ -1,0 +1,583 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.85 — A Differential Bound and the Twice-Degree Threshold for Five Binary Forms},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25327483},pdfkeywords={Binary forms, Vandermonde products, Polynomial gcd, Degree bounds, Differential forms, Residues, Quadrics}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.85}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 19 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.07}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.85\par}
+{\sffamily\bfseries\color{ink}\fontsize{19}{23}\selectfont A Differential Bound and the Twice-Degree\\Threshold for Five Binary Forms\par}
+\medskip
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25327483}\par}
+\subhead{Abstract}
+Let five distinct real binary forms of degree $n>0$ have gcd one, with one form zero. Write $v$ for the degree of the gcd of their ten triple Vandermonde products. The estimate $58v\le135n-32$ improves the coefficient $142/61$ by $1/3538$. A differential form uses the first derivatives at singleton splits. A separate count applies when the form vanishes identically. We also prove $v\le2n$ through degree six and for curves lying on a quadric in projective three-space.
+
+\subhead{Setting}
+Let $F_1,\ldots,F_5\in\R[X,Y]_n$ be distinct, with $n>0$, $F_1=0$ and $\gcd_i F_i=1$. Put
+
+\[
+ \mathcal V=\gcd_{i<j<k}\big((F_i-F_j)(F_i-F_k)(F_j-F_k)\big),\qquad v=\deg\mathcal V. \tag{1}
+\]
+
+\panel{\key{Theorem 1.} For every such tuple, including repeated roots,
+
+\[
+ 58v\le135n-32,\qquad v\le\left\lfloor\frac{135n-32}{58}\right\rfloor . \tag{2}
+\]
+
+Moreover $v\le2n$ if $n\le6$ or if the image of $[F_2:F_3:F_4:F_5]$ lies on a quadric. If $v>2n$, the image meets ten split points imposing independent conditions on quadrics.}
+
+The result includes rational coefficients. The family of [1, Section 12] attains $v=2n$ for every even $n$. The existence of a larger ratio remains open.
+
+\subhead{Guide to the proof}
+Sections 1--4 isolate the case of a small degree defect. Sections 5--8 construct a polynomial from a differential form. Its degree gives the bound unless it vanishes. Sections 9--11 handle that identity by counting zeros with multiplicity.
+
+Section 12 settles the first six degrees. Sections 13--14 treat quadrics by an exact finite classification. The uniform inequality and the low-degree result are independent of that classification.
+
+\sect{Split points and the degree defect}
+
+Use real coordinates so infinity avoids all ten differences. Set $x=X/Y$ and count finite roots over $\C$. All differences have degree $n$. A common complex zero would yield a common real factor by conjugation.
+
+\subhead{Two classes at a root}
+
+At a root $p$ of $\mathcal V$ of order $r$, set $t=x-p$. Choose a unit $F_j$. For $i\ne1,j$ the triple $1,j,i$ gives $t^r\mid F_i(F_i-F_j)$. Only one factor can vanish, so each value is congruent to $0$ or $F_j$ modulo $t^r$. Every triple contains a pair from the same class. Every such pair occurs with a label in the other class, so the least order among within-class differences is $r$.
+
+Assign $t^r$ to $D$ for sizes $1,4$ and to $B$ for sizes $2,3$. Take monic products, and let $d=\deg D$, $e=\deg B$. Then
+
+\[
+ v=d+e,\qquad R=\frac{\prod_{i<j}(F_i-F_j)}{D^6B^4},\qquad s=\deg R=10n-6d-4e. \tag{3}
+\]
+
+The exponents count differences within classes. Thus $R$ is a polynomial and $s$ is even. Call a split clean if $R(p)\ne0$. For a tuple $Z$ put $p_j(Z)=\sum_i(Z_i-\bar Z)^j$, with $\bar Z$ its mean. By [1, Section 1],
+
+\[
+ \ph(Z)=\frac{30p_4(Z)-7p_2(Z)^2}{8},\quad C=\ph(F)/B^2,\quad \deg C=2k,\quad k=2n-e\ge0 . \tag{4}
+\]
+
+The quartic vanishes to order at least two in the pair direction and is positive at the distinct real leading coefficients. Define the defect $\delta$ and the excess $g$ by
+
+\[
+ \begin{aligned}
+ \delta&=7n-3v=k+s/2,\qquad g=v-2n,\qquad n=3g+\delta,\\
+ d&=g+k=(n-\delta)/3+k,\qquad d\le n-2g .
+ \end{aligned} \tag{5}
+\]
+
+For $g\le0$ and $n\ge2$ use $116n\le135n-32$. At $n=1$ two distinct roots would give at most four ordered pairs of values. Evaluation at two points determines a linear form, and every root is simple. Thus $v\le1$.
+
+Now assume $g>0$. Then $0<d<n$ and $e>0$. If $d<\delta-1$, then $1\le g\le d\le\delta-2$, so $\delta\ge3$ and $n\le4\delta-6\le58\delta-96$. For the uniform bound it remains to treat
+
+\[
+ g>0,\qquad d\ge\delta-1,\qquad H=n-d>0 . \tag{6}
+\]
+
+\sect{Cubic interpolation and the order at infinity}
+
+We specify which parts of [1] apply under (6). The local Hermite interpolation of [1, Section 2] gives
+
+\[
+ D^4B^3\mid\det[1,F_i,F_i^2,F_i^3,F_i']_{i=1}^5,\qquad 4d+3e=7n-\delta+d>7n-2 . \tag{7}
+\]
+
+Subtracting $nF_i/x$ from the last column bounds the degree by $7n-2$, so the determinant vanishes. Take $L$ of degree below $d$ matching the four-label class at each singleton modulo its full power. The Chinese remainder theorem gives a unique $L$, real by conjugation. The first four columns are independent. Translation and division give
+
+\[
+ f_i=(F_i-L)/D,\qquad f_i'=Af_i^3+b_1 f_i^2+c_1 f_i+\ell_1. \tag{8}
+\]
+
+The local arguments of [1, Sections 3--6] use this cubic, $e,H>0$ and the full split orders. From [1, Section 6] we use (21)--(22) and the definition in (23). We do not assume $61\delta\le n$ or use the degree comparison in [1, (24)]. Put
+
+\[
+ \begin{aligned}
+ K_i&=\tfrac A2(f_i-\textstyle\sum_j f_j)-\tfrac23 b_1,\qquad S=\sum_i K_i,\\
+ U&=S^3-6S\sum_i K_i^2+8\sum_i K_i^3,\qquad \Delta=K_i-K_j,\\
+ W&=A(K_i'-K_i\Delta'/\Delta)+K_iK_j(4(K_i+K_j)-3S).
+ \end{aligned} \tag{9}
+\]
+
+Here $i\ne j$. Since $e>0$, the residue at a pair split in [1, (11)] gives $A\ne0$. By [1, (13)--(14)], $W$ is independent of the pair. The divided differences in [1, (9)--(10)] give $A=O(x^{-2H-2})$, $K_i=O(x^{-H-2})$. We gain one further order in $W$.
+
+\subhead{Cancellation at infinity}
+
+If $A=O(x^{-2H-3})$, the estimate below follows directly from (9). Otherwise $\Delta=A(f_i-f_j)/2$ has exact leading exponent $-H-2$ since $f_i-f_j$ has leading exponent $H$. Hence $K_i/\Delta$ is regular at infinity, and its derivative is $O(x^{-2})$. In both cases
+
+\[
+ W=A\Delta(K_i/\Delta)'+K_iK_j(4(K_i+K_j)-3S)=O(x^{-3H-6}). \tag{10}
+\]
+
+For the polynomials of [1, (19)] we now have
+
+\[
+ P=BR^2U,\quad M=BR^2W,\qquad
+ \deg P,\deg M\le a_0=k+3s/2-6 . \tag{11}
+\]
+
+Indeed $e-3H=k-s/2$. All degree upper bounds allow the zero polynomial.
+
+\sect{A divisibility at excess collisions}
+
+\subhead{Lemma 2}
+
+Under (6) we have
+
+\[
+ R\mid 66M-7P,\qquad \deg((66M-7P)/R)\le\delta-6 . \tag{12}
+\]
+
+At a zero of $R$ put $c=\ord_p R$, $r=\ord_p B$. The pole orders of $U,W$ are at most three by [1, Section 4]. Thus $66M-7P$ has order at least $r+2c-3$, enough when $r+c\ge3$. An unclean singleton has $c\ge3$. Away from both splits the only collisions have multiplicities $3,1,1$ or $2,2,1$ with $c\ge3$ or $c\ge2$, respectively. This leaves two cases.
+
+In either case use two labels of distinct limiting values in (9). The difference $\Delta$ has a simple pole. Since $K_i/\Delta$ is regular, the derivative term in (10) has pole order at most two. Write $k_i=\res_p K_i$. The coefficients of $t^{-3}$ are
+
+\[
+ U_3=U(k),\qquad W_3=k_i k_j\big(4(k_i+k_j)-3\textstyle\sum_l k_l\big). \tag{13}
+\]
+
+Constant affine changes of the $f_i$ rescale both coefficients by the same nonzero factor [1, Section 11].
+
+\subhead{A pair with one excess order}
+
+If $r=c=1$, take the two values to be $1,0$. By [1, (11)] the three differences in the triple have equal order. The internal orders on the pair and triple are therefore $2,1$. The residues of $A,b_1$ are $3,-4$. For a cross pair, (9) and (13) give
+
+\[
+ k=(7,7,-2,-2,-2)/6,\qquad U_3=22/9,\quad W_3=7/27 . \tag{14}
+\]
+
+\subhead{Two repeated values off the splits}
+
+For $r=0,c=2$ normalize to $0,0,\zeta,\zeta,1$. The residue cubic is $aZ(Z-\zeta)(Z-1)$ with $a=\res_p A$. Its derivatives at $0,\zeta$ are the two difference orders, both one. Their ratio gives $\zeta-1=1$. Thus $k$ is proportional to $(-1,-1,1,1,0)$ and $U_3=W_3=0$ by using the last label. In both cases $66W_3=7U_3$. This supplies the missing order. Subtract $s$ in (11) to obtain (12). \finish
+
+\sect{The special ratio and small defects}
+
+If $\delta\le5$, (12) forces $66W=7U$, even when $U=0$. We show that this identity implies $n\ge22g$, contradicting $n=3g+\delta$ and $g\ge1$. As in [1, (28)] put
+
+\[
+ \Omega=A\sum_{i<j}(f_i-f_j)^2=O(x^{-2}). \tag{15}
+\]
+
+The finite residues sum to zero. Pair splits contribute at least $12e$ by [1, (11)]. We bound the real parts of the other contributions.
+
+\subhead{Singletons}
+
+Let $f=f_i$ have a pole of order $h$. Write $a=K_i$, $z=\sum_{j\ne i}K_j/4$, $m=Af$, $G=f'/f^2$. By [1, (29)],
+
+\[
+ a=2(m-G)/3+O(t^{h-1}),\qquad z=(m-4G)/6+O(t^{h-1}). \tag{16}
+\]
+
+Both errors are $O(t^h)$ at clean roots. Suppose first $\nu=\ord_p m<h-1$. This includes every unclean singleton. Since $\ord_p G=h-1$ and outside differences are $O(A)$, the leading tuple at order $\nu$ is proportional to $(4,1,1,1,1)$. For an outside $j$, $\ord_p\Delta=\nu$, $K_i/\Delta$ is regular and $\ord_p A=\nu+h$. The derivative term in (10) has order at least $2\nu+h>3\nu$. The cubic terms alone give $66W-7U$ proportional at order $3\nu$ to $-1728$, a contradiction.
+
+Thus $Af^2$ has at worst a simple pole. Put $y=\res_p(Af^2)/h$. When $y\ne0$ we have $\nu=h-1$ and the same derivative estimate holds. By (16) the limiting tuple after multiplication by $6tf/h$ has entries $4(y+1),y+4,y+4,y+4,y+4$. On this tuple the cubic part of $66W-7U$ gives
+
+\[
+ -864(y+1)(2y^2+15y+42)=0,\qquad \Re y\ge-15/4 . \tag{17}
+\]
+
+For $y=0$ only the inequality is needed, and it holds directly. Only the four differences involving $f$ contribute, giving $\Re\res_p\Omega\ge-15h$.
+
+\subhead{Other collisions}
+
+The pattern $2,2,1$ has nonnegative residue by [1, Section 11]. For $0,0,0,\zeta,1$ of internal order $r$, the scaled residues $6k/\res_p A$ are $(1+\zeta,1+\zeta,1+\zeta,1+4\zeta,4+\zeta)$. Using the last two labels in (13) gives
+
+\[
+ (\zeta+1)(\zeta+2)(2\zeta+1)=0,\qquad
+ \res_p\Omega=r(4\zeta+4/\zeta-2)\ge-12r . \tag{18}
+\]
+
+Here $\ord_p R=3r$. Summing and using (3)--(5) gives
+
+\[
+ 12e\le15d+4s,\qquad 6(n-22g)\ge19s,\qquad \delta\ge19g . \tag{19}
+\]
+
+Hence under (6) we must have $\delta\ge6$.
+
+\sect{Three coordinates and a quartic}
+
+Assume (6), so $\delta\ge6$. We use the quintic of [1, (16)]. With $Y_j=10^j p_j(K)$ and $\tau=A/(2D)$ write
+
+\[
+ \begin{aligned}
+ 1200000 Q={}&240 S^3Y_2-720 S^2Y_3+129 S Y_2^2\\
+ &-450 S Y_4-86 Y_2Y_3+180Y_5,\quad Q_*=Q/\tau^2,\quad N=R^3 Q_* .
+ \end{aligned} \tag{20}
+\]
+
+The cancellation of the centered factors in [1, Section 5] gives a polynomial $N$ of degree at most $2k+5s/2-6$. Set
+
+\[
+ (X,Y,Z)=(R\sqrt C\,M,\ N,\ R\sqrt C\,P),\qquad b_0=a_0+k+s=2k+5s/2-6 . \tag{21}
+\]
+
+Here $X,Y,Z$ denote auxiliary coordinates, distinct from the two original variables. Each has degree at most $b_0$ with the radical counted as degree $k$. At infinity take $t=1/x$ and use $t^{b_0}(X,Y,Z)$. These local representatives are regular, allowing a local square root of $t$ at odd zeros of $C$. The sign change reverses both $X,Z$.
+
+\subhead{The quartic from the conic}
+
+Use the quadratics
+
+\[
+ L_0=z(a-8z),\qquad J=a^2-10az+11z^2,\qquad I=3(a^2-4az+8z^2). \tag{22}
+\]
+
+Put $\ell(a,z)=(L_0,J,I)$. This parametrizes the conic $72Y^2-(108X+21Z)Y+405X^2+198XZ-Z^2=0$. Multiplying by the equation with the other sign gives the quartic of [1, (23)],
+
+\[
+ T=(72Y^2+405X^2+198XZ-Z^2)^2-(108X+21Z)^2Y^2 . \tag{23}
+\]
+
+Its evaluation is a polynomial of degree at most $4b_0$. We use the same letter for a form and its evaluation. When $P\ne0$, define
+
+\[
+ w=X/Z=M/P,\qquad j=Y^2/Z^2=N^2/(R^2CP^2). \tag{24}
+\]
+
+The main step is to control $T$ when the loss $s$ is large. We retain a derivative that disappears when one reduces just the conic equation modulo a singleton factor.
+
+\sect{A differential form on the three coordinates}
+
+We need a form that vanishes on the local derivative at a singleton and also gains orders along $R$. Define
+
+\[
+ \begin{aligned}
+ A_*={}&(3X+Z)(15859800X^2+2147580XZ-158639Z^2-69696Y^2),\\
+ B_*={}&(405X^2+198XZ-Z^2)(29370X^2+4813XZ-336Z^2)\\
+ &-72(11X-6Z)(66X-7Z)Y^2,\qquad C_*=(4B_*-XA_*)/Z .
+ \end{aligned} \tag{25}
+\]
+
+The numerator of $C_*$ vanishes at $Z=0$. The polynomial differential form
+
+\[
+ \omega=Y A_*\,\dd X-4B_*\,\dd Y+Y C_*\,\dd Z \tag{26}
+\]
+
+annihilates the radial vector $(X,Y,Z)$. Thus $\omega(\rho V,(\rho V)')=\rho^5\omega(V,V')$ for any scalar function $\rho$, where the two arguments mean position and tangent. Use a prime for differentiation in the local coordinate.
+
+\subhead{The prescribed derivative}
+
+Let $V=a\ell(a,z)$ and $e_X=(1,0,0)$. Direct substitution gives the polynomial identity
+
+\[
+ \omega\big(V,V'-(a-4z)(az'-za')e_X\big)=0 . \tag{27}
+\]
+
+For a short verification put $r=a/z$, $H_r=r^2-4r+8$, $q=Y/Z$. In this chart the form is $q A_*(w,q,1)\,\dd w-4B_*(w,q,1)\,\dd q$. At $w=(r-8)/(3H_r)$ and $q=(r^2-10r+11)/(3H_r)$ the two corrected derivatives per unit $r'$ are
+
+\[
+ \frac{d}{dr}\frac{r-8}{3H_r}+\frac{r-4}{3rH_r}
+ =\frac{8(r^2-4)}{3rH_r^2},\qquad
+ \frac{d}{dr}\frac{r^2-10r+11}{3H_r}=\frac{2(r-3)(r+2)}{H_r^2}. \tag{28}
+\]
+
+The first correction comes from the $e_X$ term in (27). Substitution in the chart gives zero after clearing denominators. Polynomiality extends (27) to all $a,z$. The accompanying calculation also checks (27) directly with independent $a',z'$.
+
+\sect{Singleton values and their first derivatives}
+
+At a singleton of order $h$ use $a,z,f$ from Section 4. Let $u=F_i-\sum_{l\ne i}F_l/4$, a unit. Set $\eta=1$ at a clean root and $\eta=t$ otherwise. Put $\alpha=\eta a$, $\beta=\eta z$. These are regular. Choose $\sqrt{\ph(F)}=u^2+O(t^{2h})$, possible by [1, (22)], and use $\sqrt C=\sqrt{\ph(F)}/B$.
+
+\subhead{The local expansion}
+
+With $\mathbf X=(X,Y,Z)$ the three expansions in [1, (22)] give
+
+\[
+ \begin{aligned}
+ \mathbf X&=\rho V_1,\qquad \rho=R^3\sqrt{\ph(F)}/\eta^3,\qquad G_0=\eta D/u,\\
+ V_1&=\alpha\ell(\alpha,\beta)+2G_0(\alpha\beta'-\beta\alpha')e_X+O(t^{2h}).
+ \end{aligned} \tag{29}
+\]
+
+Indeed $V_1=\eta^3(W,Q_*/\sqrt{\ph(F)},U)$. Averaging over the four outside labels cancels their linear deviations, and the alternating derivative cancels the derivative of $\eta$. The factor $\rho$ is regular since an unclean singleton has $\ord_pR\ge3$.
+
+We claim
+
+\[
+ -2G_0'=\alpha-4\beta+O(t^h). \tag{30}
+\]
+
+At a clean root, $1/f=D/u+O(t^{2h})$ since $F_i-L=u+O(t^h)$. Use $2f'/f^2=-2(1/f)'$ and (16) with its improved errors. At an unclean root $G_0=O(t^{h+1})$, and (16) gives $\alpha-4\beta=O(t^h)$.
+
+\subhead{Keeping the derivative term}
+
+Modulo $t^h$, (29) gives $V_1=V$ for $V=\alpha\ell(\alpha,\beta)$. Differentiating before reduction gives
+
+\[
+ V_1'=V'-(\alpha-4\beta)(\alpha\beta'-\beta\alpha')e_X+O(t^h). \tag{31}
+\]
+
+Here $2h-1\ge h$ controls the differentiated remainder. Thus (27) proves $\omega(V_1,V_1')=O(t^h)$. Moreover $\rho^5/R^3$ is regular since its order is $12\ord_pR-15\ord_p\eta$. We obtain
+
+\[
+ \ord_p\!\left(\omega(\mathbf X,\mathbf X')/R^3\right)\ge h. \tag{32}
+\]
+
+\sect{Clearing the excess divisor}
+
+Put $H_0=(M-7P/66)/R$, a polynomial by (12), and shift the first coordinate.
+
+\[
+ K=X-7Z/66=R^2\sqrt C\, H_0,\qquad Z=R\sqrt C\,P . \tag{33}
+\]
+
+Here $K$ without a subscript is a scalar. We show that
+
+\[
+ \Psi=\omega(\mathbf X,\mathbf X')/R^3\in\R[x],\qquad D\mid\Psi,\qquad
+ \deg\Psi\le5b_0-2-3s. \tag{34}
+\]
+
+The form is invariant under simultaneous reversal of $K,Z$ and their differentials. Every term thus contains an even number of these factors. Differentiating the radical at most once leaves only polynomials in $C,C'$, since a second factor of the radical always accompanies its derivative.
+
+\subhead{The lowest terms}
+
+Count each of $K,Z,\dd K,\dd Z$ once. Terms with at least four such factors have at least four powers of $R$ before differentiation, which can cost at most one. In (26) the terms of count two are exactly
+
+\[
+ \begin{aligned}
+ &-91872Y^3(Z\,\dd K-2K\,\dd Z)-209088Y^3K\,\dd K\\
+ &\hspace{15mm}+Y^2(209088K^2-91872KZ)\,\dd Y .
+ \end{aligned} \tag{35}
+\]
+
+There are no terms of count zero. The last two parts already have $R^3$. In the first part the derivative of $R$ cancels exactly.
+
+\[
+ ZK'-2KZ'=R^3\big(C(PH_0'-2H_0P')-H_0PC'/2\big). \tag{36}
+\]
+
+This proves polynomiality. Divisibility by $D$ is (32). At infinity let $V(t)=t^{b_0}\mathbf X(1/t)$, regular since $\deg C=2k$. The radial identity gives
+
+\[
+ \omega(\mathbf X,\mathbf X')(1/t)=-t^{2-5b_0}\omega(V,dV/dt). \tag{37}
+\]
+
+Thus (34) holds. If $\Psi\ne0$, (5) yields
+
+\[
+ d\le10k+19s/2-32,\qquad n\le28k+29s-96\le58\delta-96 . \tag{38}
+\]
+
+It remains to handle the identity $\omega(\mathbf X,\mathbf X')=0$.
+
+\sect{Zeros of the normalized second coordinate}
+
+Suppose $\Psi=0$. We use the residue estimate $16n\le310\delta$ of [1, (41)] in two cases. The first is $U\equiv0$. The second requires $U\not\equiv0$, $T\equiv0$ and both ratios in (24) constant. The local proof of [1, Lemma 2] needs only the cubic and either $U\equiv0$ or constant ratios with $U\not\equiv0$. In the latter case the three-value calculation [1, (39)--(40)] also uses $T\equiv0$. We apply it in Section 10 only under that hypothesis.
+
+Assume $U\ne0$, so $Z\ne0$ as a function. At each point, including infinity with the convention of Section 5, set
+
+\[
+ m_p=\min(\ord_p X,\ord_p Y,\ord_p Z),\qquad m_*=\sum_p m_p . \tag{39}
+\]
+
+Allow half-orders and put $\ord_p0=+\infty$. For $Y\ne0$ consider points where $\ord_pY>m_p$. Remove the common order locally, passing to a square root parameter if necessary. In the resulting triple the last coordinate is a unit. Otherwise normalize $X=1$. Then $B_*(1,0,0)\ne0$ and (26) makes $\dd Y/Y$ regular, impossible at a zero.
+
+\subhead{Orders at the zero}
+
+Thus $w$ is finite and $u_p=\ord_p j=2(\ord_pY-m_p)>0$ is an integer. Write $A(w,j),B(w,j)$ here for $A_*,B_*$ at $(w,\sqrt j,1)$. The affine equation is
+
+\[
+ \begin{aligned}
+ j A(w,j)\,\dd w&=2B(w,j)\,\dd j,\qquad B(w,j)=B_0(w)+B_1(w)j,\\
+ B_0(w)&=F(w)G(w),\quad F=405w^2+198w-1,\quad G=29370w^2+4813w-336 .
+ \end{aligned} \tag{40}
+\]
+
+Divide by $j$. The pole of $\dd j/j$ forces $w(p)=\lambda$ with $B_0(\lambda)=0$. These four roots are simple and none kills $B_1$ or $A(w,0)$. Thus $w$ cannot be constant here. Set $l=\ord_p(w-\lambda)$. Both $w$ and $j$ are rational in the original coordinate, so $l,u_p$ are integers even at a branch point. If $l>u_p$, the term $B_1j$ leads in $B$. The two sides after division by $j$ would have orders $l-1$ and $u_p-1$. If $l<u_p$, comparing coefficients gives
+
+\[
+ \frac{u_p}{l}=\frac{A(\lambda,0)}{2B_0'(\lambda)}
+ \ \in\left\{\frac{19}{20}\pm\frac{9\sqrt{14}}{140},\
+ \frac1{20}\pm\frac{9047\sqrt{62638249}}{1252764980}\right\}. \tag{41}
+\]
+
+To check (41), eliminate $\lambda$ from $2tB_0'(\lambda)-A(\lambda,0)=0$ and $F(\lambda)=0$ or $G(\lambda)=0$. Up to nonzero factors the two resultants are $560t^2-1064t+473$ and $626382490t^2-62638249t-480249$. All four roots are irrational, whereas $u_p/l$ is rational. Hence $l=u_p$.
+
+When $F(\lambda)=0$, the square $(72j+F(w))^2$ in $T/Z^4$ has order at least $2u_p$. The other term has order $u_p$ since $108\lambda+21\ne0$. As $\ord_p Z=m_p$, this proves $\ord_p T=4m_p+u_p$.
+
+\sect{Counting the zeros of the quartic}
+
+Continue with $U\not\equiv0$. If $T=0$ identically, $j$ must be constant. Indeed a nonconstant rational $j$ has a zero. At that point $w$ cannot have a pole by the leading $w^4$ term of $T/Z^4$. Thus $\ord_pY>m_p$ and $F(w(p))=0$. The finite order just proved contradicts the identity. For constant $j$, (23) forces $w$ constant as well. The second case of Section 9 now gives $16n\le310\delta$. This estimate, also valid for $U\equiv0$, suffices since $\delta\ge6$.
+
+\subhead{Local cost of a singleton}
+
+Now let $T\ne0$. Write $h_p=\ord_p D$, counting $D$ as a section of degree $d$. At all points
+
+\[
+ \ord_p T\ge h_p+3m_p . \tag{42}
+\]
+
+This follows from homogeneity if $h_p\le m_p$. Otherwise (29) approximates the triple to order $h_p$ by a vector on the conic, all of whose entries have order at least $m_p$. In the quartic difference each term contains at least one error factor. If $Y=0$ identically then $m_*\ge s$ by (21), so $d\le4b_0-3s$.
+
+For $Y\ne0$ and a zero counted in Section 9 with $F(\lambda)=0$, we can add $3u_p/4$ to the right side of (42). It suffices to prove $h_p\le m_p+u_p/4$. Suppose $h_p>m_p$. The leading projective direction in (29) has second coordinate zero. Hence $\alpha,\beta$ have the same order $l_0$ and their leading ratio solves $J(r,1)=0$. To see this, divide the two entries by their common power first. The three quadratics have no common projective zero, and $J$ vanishes on neither axis.
+
+This ratio differs from $4$, so (30) yields $l_0\ge h_p-1$. Hence $m_p=\ord_p\rho+3l_0\ge3(h_p-1)$. At a singleton $C$ is a unit and $m_p$ is integral. Combining $3(h_p-1)\le m_p<h_p$ with integrality forces $h_p=1$ and $m_p=0$. In particular $\rho$ is a unit and $l_0=0$.
+
+Since $m_p=0$ and $Y=N$ is a polynomial, $u_p=2\ord_pY$ is a positive even integer. Hence $\ord_p(w-\lambda)=u_p\ge2$ by Section 9, so $w'(p)=0$. Put $r=\alpha/\beta$ and $q=Y/Z$. In (28)--(31) the coefficient of $r'$ in $w'$ is nonzero at $p$ because $J(r,1)$ is coprime to $r(r^2-4)H_r$. Thus $r'(p)=0$ and then $q'(p)=0$. Since $q(p)=0$ and $j=q^2$, we obtain $u_p\ge4$, as required.
+
+\sect{The global count and the uniform bound}
+
+Take $Y\ne0$ and $T\ne0$. Regard $Y,T$ as sections of degrees $b_0,4b_0$, including zeros at infinity. Since $\sum_p\ord_pY=b_0$, the orders at the points of Section 9 sum to
+
+\[
+ \sum_{\ord_p Y>m_p} u_p=2b_0-2m_* . \tag{43}
+\]
+
+If there is any such point, $w$ is nonconstant of degree at most $a_0$ by (11). At a root $\lambda$ of $G$, each $u_p$ is the local multiplicity of the fibre $w=\lambda$. The two roots of $G$ therefore account for at most $2a_0$. The same bound holds for the empty sum.
+
+Applying the stronger count of Section 10 to the remaining points gives
+
+\[
+ 4b_0\ge d+3m_*+\tfrac34(2b_0-2m_*-2a_0). \tag{44}
+\]
+
+Dropping the remaining nonnegative multiple of $m_*$ yields
+
+\[
+ d\le(5b_0+3a_0)/2=13k/2+17s/2-24,\qquad n\le52\delta-72. \tag{45}
+\]
+
+If $Y=0$ and $T\ne0$, the earlier estimate $d\le4b_0-3s$ gives $n\le22k+43s/2-72\le43\delta-72$. Together with the constant cases these bounds imply $n\le58\delta-96$ since $\delta\ge6$. Equation (38) treats the nonzero differential. Sections 1 and 4 cover the remaining possibilities.
+
+\subhead{Conclusion of the degree argument}
+
+Since $58\delta-n=3(135n-58v)$, we have proved
+
+\[
+ n\le58\delta-96\quad\Longleftrightarrow\quad 58v\le135n-32 . \tag{46}
+\]
+
+In particular the gain over [1] is uniform. The difference of the two real upper bounds before rounding is
+
+\[
+ \frac{142n}{61}-\frac{135n-32}{58}=\frac{n}{3538}+\frac{16}{29}. \tag{47}
+\]
+
+The argument for (46) uses no enumeration of point sets. We turn to the threshold $2n$, for which the geometry of the individual splits gives more information.
+
+\sect{Planes and the first six degrees}
+
+Let $s_A$ denote the class of the indicator of $A$ in $\PP(\C^5/\langle(1,1,1,1,1)\rangle)$, taking $|A|=1$ or $2$. A complement gives the same point. The tuple defines a morphism to this projective three-space. The preimages of the fifteen points are exactly the split roots. Let $m_A$ sum their orders over $s_A$. A plane through $s_A$ has a linear equation in the within-class differences. Unless the curve lies in the plane,
+
+\[
+ \sum_{s_A\in\Pi} m_A\le n . \tag{48}
+\]
+
+Any two split points lie on a diagonal $F_i=F_j$ since five labels have only four membership signatures in two subsets. Every diagonal avoids containing the curve. Thus four points can be covered by two such planes.
+
+\subhead{Planar images}
+
+A plane containing the image has coefficients $c_i$ summing to zero. It contains the singleton points with $c_i=0$ and pairs with $c_i=-c_j$. At least three coefficients are nonzero. With three there are only three points. With five, the graph of opposite pairs is a disjoint union of complete bipartite graphs. Five or more edges require a single group of sizes two and three, violating the zero sum. With four, the only case exceeding four points is $(1,1,-1,-1,0)$ up to scale and permutation. Its points $5,13,14,23,24$ are covered by $F_1=F_3$ and $F_1=F_4$. Thus $v\le2n$ for every planar image.
+
+\subhead{The remaining degree-six case}
+
+Suppose $n\le6$ and $g\ge1$. Then $\delta=n-3g\le3$. Section 4 excludes (6), so $1\le g\le d\le\delta-2$. Only $n=6$, $g=d=1$, $e=12$ remain. Relabel the singleton as $1$. Among labels $2$ to $5$ put $a_i=m_{1i}$, $A=\sum a_i$. For each partition $ij|kl$ let $p=m_{ij}+m_{kl}$. The diagonals for $ij,kl$ give
+
+\[
+ p+a_i+a_j\le5,\qquad p+a_k+a_l\le5,\qquad \sum_{ij|kl}p=12-A . \tag{49}
+\]
+
+Thus $p\le5-A/2$ and summation gives $A\le6$. Here $v=13>2n$, so the planar case above rules out containment in any plane. We may therefore apply (48) to each balanced plane $F_i+F_j=F_k+F_l$. It contains the singleton $1$ and the four pairs crossing the partition. Hence $1+12-A-p\le6$ for each partition. Summing gives $A\ge5$.
+
+ If $A=5$, each $p\le2$ while their sum is seven. If $A=6$, all $p=2$, forcing every $a_i+a_j=3$ and all $a_i=3/2$. Both are impossible.
+
+\sect{Quadratic conditions on occupied points}
+
+Call a point occupied if $m_A>0$. Represent a class by its first four entries minus the fifth and write the coordinates as $a,b,c,d_1$. For a point $s$ let $\nu(s)$ list the ten degree-two monomials in those coordinates. We prove a slightly stronger assertion.
+
+\[
+ \operatorname{rank}\{\nu(s_A):s_A\in E\}<10
+ \quad\Longrightarrow\quad \sum_{s_A\in E}m_A\le2n . \tag{50}
+\]
+
+Here $E$ is any subset of the fifteen points. The full rank is ten by the four coordinate points and their six pair sums. Any lower-rank set extends to a rank-nine set and is contained in the closure of nine independent rows, meaning all points whose rows belong to their span.
+
+\subhead{Finite classification}
+
+By Section 12 assume the image is nonplanar. The exact enumeration below groups the closures in the indicated order. A double cover counts each point at least twice, allowing repeated planes.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+First applicable test & Closures\\ \midrule
+Four diagonal or balanced planes, double cover & 775\\
+Two arbitrary spanned planes, ordinary cover & 20\\
+Pair points only & 10\\
+One orbit requiring a tangent plane & 60\\ \midrule
+Total & 865\\ \bottomrule
+\end{tabular}
+\end{center}
+
+The first two rows give (50) by summing (48). The third uses $e\le2n$. For reproducibility the following loops specify the classification, implemented with integer elimination in the accompanying program.
+
+Enumerate the independent triples of point vectors and retain distinct plane supports. There are 45, including ten diagonals and fifteen balanced planes. Enumerate all $\binom{15}{9}=5005$ nine-element subsets of the quadratic rows. The 4,630 independent subsets give 865 distinct closures. For each multiset of four of the 25 diagonal or balanced planes remove every closure covered twice. Next do the same for ordinary covers by any two of the 45 planes. Remove closures consisting entirely of pairs. The remaining sets are precisely the permutations of (51).
+
+\sect{The tangent plane and the remaining interval}
+
+With labels $1,\ldots,5$, take the representative
+
+\[
+ E=\{1,12,13,14,23,24,25,34,35\},\qquad
+ Q_0=a(b+c-d_1)-(b-c)^2+d_1^2 . \tag{51}
+\]
+
+The quadric $Q_0=0$ contains $E$. If $\sum_{s_A\in E}m_A>2n$, then the pullback of $Q_0$ is identically zero. Indeed, at each root mapping into $E$ the tuple differs from a local scalar multiple of that point by $O(t^r)$, so the pullback vanishes to order at least $r$.
+
+Consider the four linear forms
+
+\[
+ b-c+d_1,\qquad -a+b+c,\qquad c,\qquad -a-b+c+d_1 . \tag{52}
+\]
+
+Each point of $E$ except $34$ lies on at least two of their planes. At $s_{34}=(0,0,1,1)$ the differential of $Q_0$ is twice the first form. For a local vector $\lambda s_{34}+E_1$ with $\lambda$ a unit and $E_1=O(t^r)$, the vanishing of $Q_0$ gives $2\lambda(b-c+d_1)(E_1)=-Q_0(E_1)$. The first form thus vanishes to order at least $2r$. The product of the four nonzero pullbacks has degree $4n$ and covers every order twice, a contradiction. This proves (50).
+
+If the image lies on a quadric, that quadric vanishes at all occupied points, so (50) gives $v\le2n$. More generally, if $g>0$, deleting points of total weight less than $g$ must leave quadratic rank ten. This completes the proof of Theorem 1. \finish
+
+\subhead{The optimal coefficient}
+
+The family in [1, (42)--(43)] attains $2n$ for every even $n$. For the supremum over all degrees we have
+
+\[
+ 2\le c_*=\sup v/n\le135/58=\tfrac73-\tfrac1{174}. \tag{53}
+\]
+
+At $n=7$, (2) gives $v\le15$. Thus $v=15$ is the only possibility above $2n$ in that degree. Its existence remains open, as does the existence of any family above $2n$. The estimates allow a sequence approaching the new coefficient.
+
+\subhead{Reference}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.84 --- A Uniform Degree Bound for Five Binary Forms. SD Lab LLC. \bref{10.5281/zenodo.25327224}\par}
+\end{document}
