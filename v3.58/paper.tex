@@ -1,0 +1,397 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref}
+\usepackage{bookmark}
+\DisableLigatures{encoding = T1, family = pcr}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.58 — Interpolation Reversals at Order Two and Every Order from Nine Onward},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25258637},pdfkeywords={Optimal truncation, Linear interpolation, Borel transform, Laplace transform, Interval arithmetic, Square-root transition}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.58}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 17 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.08}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\dd}{\mathrm d}
+\definecolor{rust}{HTML}{AD4724}
+\newcommand{\bhead}[1]{\clearpage\noindent{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\half}{\tfrac12}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\code}[1]{\texttt{#1}}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.58\par}
+{\sffamily\bfseries\color{ink}\fontsize{17}{22}\selectfont
+Interpolation Reversals at Order Two\\and Every Order from Nine Onward\par}
+\vspace{5pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25258637}\par}
+\subhead{Abstract}
+How closely does linear interpolation predict the location of an exact match for the square-root transition? As the fraction of the next term increases from zero to one, the interpolation error changes sign exactly once at order 2 and at every order from 9 onward. It stays positive in the interior at orders 1 and 3 through 8. At every positive order, the graph of the normalized remainder meets the extended chord at exactly three points on the positive axis. At the seven orders without a reversal, the third point lies to the left of both endpoints. The proof combines differential inequalities, a bound on sign changes under the Laplace transform and validated interval computations.
+
+\subhead{What is being interpolated?}
+Put $b(u)=u(1-u)$ and $x=s^2/8>0$. The transition and its expansion at infinity are
+\[
+ F(x)=\Psi(\sqrt{8x})=\int_0^1\max_{0\le u\le1}
+ \left\{2\log(1+e^{-4xb(u)})-4x\frac{(u-v)^2}{b(v)}\right\}\dd v
+ \sim\sum_{k\ge1} c_k x^{-k}.
+\]
+The endpoints of the integral are immaterial. Set $T_k=c_k x^{-k}$ and $P_N=\sum_{k=1}^N T_k$.
+For integers $N\ge1$ and $0\le t\le1$ the equation $F=P_N+tT_{N+1}$ has a unique positive solution $X_N(t)$ by [4, Theorem~1]. Write $z_N=X_N(0)$, so $X_N(1)=z_{N+1}$. Following [3], put
+\[
+ d_N=z_{N+1}-z_N,\qquad C_N(t)=z_N+d_Nt,\qquad H_N(t)=C_N(t)-X_N(t). \tag{1}
+\]
+A positive $H_N$ means the exact match lies to the left of the interpolated location.
+
+\panel{\key{Theorem 1.} For $N=1$ and $3\le N\le8$, we have $H_N(t)>0$ throughout $0<t<1$.
+For $N=2$ and every $N\ge9$, there is exactly one zero $\tau_N$ in $(0,1)$. It is simple, and
+\[
+ H_N(t)<0\quad(0<t<\tau_N),\qquad
+ H_N(t)>0\quad(\tau_N<t<1).
+\]
+Thus 9 is the least order from which a reversal occurs at every order.}
+
+\subhead{Where the reversal occurs}
+Order 2 gives the largest fraction, $\tau_2\approx0.033437621$. For $N\ge9$, the fractions increase strictly through order 12 and then decrease strictly to zero. The peak is $\tau_{12}\approx0.004028548$. Every reversal precedes $t=1/2$. Hence the optimal switch $X_N(1/2)$ lies strictly to the left of $(z_N+z_{N+1})/2$ at every positive order. The empty sum has no exact match [4], so it supplies no left endpoint for (1).
+
+\sect{The third intersection}
+Define the normalized remainder and the line through $(z_N,0)$ and $(z_{N+1},1)$ by
+\[
+ G_N(x)=\frac{F(x)-P_N(x)}{T_{N+1}(x)},\qquad L_N(x)=\frac{x-z_N}{d_N}.
+\]
+By [4], $G_N(X_N(t))=t$ and $G_N'(X_N(t))>0$. On the chord, the sign of $G_N(C_N(t))-t$ is the sign of $H_N(t)$.
+
+\panel{\key{Theorem 2.} For every $N\ge1$, $G_N=L_N$ has exactly three positive solutions, all simple. Two are $z_N$ and $z_{N+1}$. The third is $z_N+d_N\theta_N$, where
+\[
+ -1/16<\theta_N<1/16,\qquad
+ \theta_N\begin{cases}
+ <0 & N=1\ \text{or}\ 3\le N\le8,\\
+ =\tau_N>0 & N=2\ \text{or}\ N\ge9 .
+ \end{cases}
+\]
+The signed fractions satisfy
+\[
+ \theta_1<\theta_2>\theta_3>\theta_4<\theta_5<\cdots<\theta_{12}>
+ \theta_{13}>\theta_{14}>\cdots .
+\]
+The global minimum occurs at 1 and the global maximum at 2.}
+
+\subhead{The location relative to the left endpoint}
+When $\theta_N<0$, the third intersection lies to the left of $z_N$ in the $(x,G_N)$ plane. The function $X_N$ is used only for $0\le t\le1$.
+\begin{center}
+\begin{tikzpicture}[x=7.4mm,y=1.06mm,font=\sffamily\footnotesize]
+\fill[fog] (8.5,-54) rectangle (16.55,39);
+\foreach \a in {-50,-25,0,25}{
+ \draw[ink!20] (.52,\a)--(16.55,\a);
+ \node[left,ink] at (.52,\a){$\a$};
+}
+\draw[ink,semithick] (.52,0)--(16.55,0);
+\node[left,ink] at (.55,37){$10^3\theta_N$};
+\foreach \n/\val in {1/-51.63449,2/33.43762,3/-34.99466,4/-38.51655,5/-29.13151,6/-16.73254,7/-7.39608,8/-1.59436,9/1.59477,10/3.16785,11/3.83478,12/4.02855,13/3.99147,14/3.85155,15/3.67324,16/3.48742}{
+ \ifdim\val pt>0pt\def\col{sea}\else\def\col{rust}\fi
+ \draw[\col,line width=1.3pt] (\n,0)--(\n,\val);
+ \fill[\col] (\n,\val) circle (2.1pt);
+ \node[below,text=ink] at (\n,-54){\n};
+}
+\node[right,ink] at (16.6,-57){$N$};
+\node[right,sea] at (2.25,33.44){$0.033437621$ at $N=2$};
+\draw[sea] (12,6)--(12,15);
+\node[above,sea] at (12,15){$0.004028548$ at $N=12$};
+\end{tikzpicture}
+\end{center}
+{\small The vertical scale is in thousandths. The two labels give the unscaled fractions. At orders 8 and 9 the signs differ, yet the magnitudes agree to three significant digits. Section 6 gives the enclosures.}
+
+\sect{Reducing the problem to derivatives and signs}
+\panel{\key{Theorem 3.} For every $N\ge1$, the function $X_N$ has strictly positive third derivative on $[0,1]$ and exactly one inflection point in $(0,1)$. The ratio
+\[
+ \frac{H_N(t)}{t(1-t)}
+\]
+is strictly increasing from $H_N'(0)$ to $-H_N'(1)$. Moreover $0<d_N<1$ for all $N$, and $d_{N+1}>d_N$ except at $N=2$, where $d_3<d_2$.}
+
+\subhead{A criterion on a single interval}
+Write $a=z_N$, $d=d_N$, $b=a+d$ locally. Sections 3--6 will prove
+\[
+ G_N'''<0\ \text{on }[a,b],\qquad G_N''(a)>0>G_N''(b),\qquad
+ H_N'(1)<0,\quad H_N'(0)\ne0. \tag{2}
+\]
+By [4] the interval is the image of $X_N$ and $G_N'>0$ there. With the derivatives of $G_N$ evaluated at $X_N(t)$, inverse differentiation gives
+\[
+ X_N''=-\frac{G_N''}{(G_N')^3},\qquad
+ X_N'''=\frac{3(G_N'')^2-G_N'G_N'''}{(G_N')^5}>0.
+\]
+Thus $X_N''$ changes sign exactly once. The secant slopes on $[0,t]$ and $[t,1]$ give
+\[
+ \frac{H_N(t)}{t(1-t)}
+ =\int_0^1\int_0^{1-u}X_N''(ut+v)\,\dd v\,\dd u. \tag{3}
+\]
+Integrating first in $v$ gives the difference of the two secant slopes,
+\[
+ \frac{X_N(1)-X_N(t)}{1-t}-\frac{X_N(t)-X_N(0)}{t}.
+\]
+Differentiating (3) in $t$ gives the integral of $uX_N'''(ut+v)$, which is strictly positive. The endpoint limits follow from (1). Since the right limit is positive, a reversal occurs exactly when $H_N'(0)<0$. At an interior zero the derivative of $H_N$ is $t(1-t)$ times the derivative of the ratio, so the zero is simple.
+
+\subhead{A global bound for the averaged Borel transform}
+Write $B=\sum_{m\ge1} U_m$ as in [4, (2)]. We shall use $-2\le B\le5$. For $k=\lfloor y\rfloor\ge1$ the first $k$ terms sum to $2\sum_{m=1}^k(-1)^{m-1}/m$. The absolute tail beyond $2k+2$ is at most $3/[4(k+1)]$ by [4, (4)], since $y/m<1/2$ there. For $k=1$ the middle terms cost at most $1+2/3+1/2$. For $k\ge2$ the initial sum lies in $[1,5/3]$ and the middle terms cost at most $2(k+2)/(k+1)$. These bounds suffice. On $[0,1]$ use the positive power series and continuity at one.
+
+\sect{An explicit error bound for the first branch}
+Let $a_k=(1/2)_{k-1}$, the rising factorial, so $a_1=1$. The first contribution is $U_1(y)=2(1-\sqrt{1-y})$ on $[0,1]$ and $2$ thereafter. Its Laplace reconstruction is
+\[
+ F_1(x)=\int_0^1\frac{e^{-xy}}{\sqrt{1-y}}\,\dd y,\qquad
+ U_1(y)=\sum_{k\ge1}\frac{a_k}{k!}y^k\quad(0\le y<1).
+\]
+The integral follows by parts. For $p=N+1/2$, $h=1/p$, define
+\[
+ g_N=\frac{x^{N+1}}{a_{N+1}}\left(F_1-\sum_{k=1}^N a_kx^{-k}\right),\qquad
+ r_N=\frac{c_{N+1}}{a_{N+1}},\qquad E_N=r_NG_N-g_N.
+\]
+Integrating the derivative of $e^{-xy}\sqrt{1-y}$ gives $xF_1'=1-(x+1/2)F_1$. Using $a_{k+1}=(k-1/2)a_k$, we obtain
+\[
+ g_N' = 1+(p/x-1)g_N,\qquad g_{N+1}=\frac{x}{p}(g_N-1). \tag{4}
+\]
+
+\panel{\key{Lemma 1.} For $N\ge50$ and $x\ge N-1/6$, with $\ee=10^{-4}h^3$,
+\[
+ 0<1-r_N<\ee,\qquad |E_N^{(j)}(x)|<\ee\quad(0\le j\le3).
+\]}
+
+\subhead{Summing the coefficient deficits}
+By [1, Theorem 1], $\delta_k=(a_k-c_k)/k!>0$. The series for $U_1-B$ continues up to the next branch point from the left. Indeed the bound in [1, Section 3] gives $\delta_k<2^{-k}a_k/k!$ for $k\ge26$. The germ agrees with $-\sum_{m\ge2}U_m$ on $(0,1)$ and the latter is analytic across 1 and up to 2 by [2, (4)--(5)]. By continuity and positivity,
+\[
+ \sum_{k\ge1}\delta_k2^k=2-B(2)\le 4.
+\]
+Thus $R=B-U_1+\sum_{k\le N}\delta_k y^k$ satisfies $|R|\le8(y/2)^{N+1}$ globally. For $y\le2$ bound the omitted tail. For $y\ge2$ use $|B-U_1|\le4$ and $(y/2)^k\le(y/2)^{N+1}$ for $k\le N$.
+
+\subhead{Derivatives under the integral}
+We have $E_N=x^{N+2}\int_0^\infty e^{-xy}R(y)\dd y/a_{N+1}$. Leibniz's rule and the gamma integrals bound its $j$th derivative in absolute value by
+\[
+ \frac{8(N+1)!}{2^{N+1}a_{N+1}}\left(\frac{2(N+4)}x\right)^j
+ \le \frac{14\cdot12(N+1)(2N+1)}{2^{N+1}}<\ee .
+\]
+Here $2(N+4)/x\le648/299<9/4$ and $(9/4)^3<12$. We relax 8 to 14 and use $(N+1)!/a_{N+1}=(N+1)4^N/\binom{2N}N\le(N+1)(2N+1)$. Divide the final upper bound by $\ee$ and denote the result by $\rho_N$. Direct substitution gives $\rho_{50}<0.495$, and for $N\ge50$,
+\[
+ \frac{\rho_{N+1}}{\rho_N}
+ =\frac{N+2}{2(N+1)}\left(\frac{2N+3}{2N+1}\right)^4
+ \le\frac12\left(\frac{51}{50}\right)^5<1 .
+\]
+The same bound covers $1-r_N$ by the single summand $\delta_{N+1}2^{N+1}$.\finish
+
+\sect{Rational bounds for one step}
+Throughout Sections 4--5, $N\ge50$. Put $A=8/405$ and set
+\[
+ m_N(\beta)=p-2/3+Ah+\beta h^2,\quad
+ \beta_-=.009,\quad \beta_+=.016,\quad \beta_-\le\beta\le\beta_+.
+\]
+For $0\le s\le1$ let $D=1+h(s-2/3)+Ah^2+\beta h^3$ and $q=1/D-1$. This is $p/x-1$ at $x=m_N(\beta)+s$. Write $f_\beta$ for the solution of
+\[
+ f'=1+q f,\qquad f(0)=0.
+\]
+Since $D>.986$ and $|q|<.7h$, the integrating factor formula gives $0<f(s)\le s e^{.7h}$ for $s>0$. Thus $f$ increases with $s$ and decreases with $\beta$ for $s>0$.
+
+\subhead{A polynomial with controlled residual}
+For each endpoint $\beta$ start with $W=s$. For $j=1,\ldots,6$, update
+\[
+ W\ \leftarrow\ W-h^j\int_0^s [h^j]\{D(W'-1+W)-W\}(u)\,\dd u .
+\]
+Each step cancels the indicated coefficient of the residual. With $\mathcal R=D(W'-1+W)-W$, exact rational arithmetic gives $\deg_s W\le13$ and
+\[
+ [h^j]\mathcal R=0\ (j<7),\quad
+ \sum_{j\ge7,k\ge0}|[h^j s^k]\mathcal R|50^{7-j}<9.
+\]
+Variation of constants therefore gives $|f_\beta(s)-W_\beta(s)|\le20s h^7$.
+
+\subhead{Six rational comparisons}
+Use $\Delta_\beta=m_{N+1}(\beta)-m_N(\beta)=1-Ah^2/(1+h)-\beta h^3(2+h)/(1+h)^2$ and
+\[
+ \ell_- =1-Ah^2-.009h^3,\quad \ell_+=1-Ah^2-.002h^3,\qquad
+ t_- =3Ah-.04h^2,\quad t_+=3Ah .
+\]
+The following entries bound each expression strictly. Here $W_\pm=W_{\beta_\pm}$.
+\begin{center}
+\begin{tabular}{@{}lrlr@{}}\toprule
+Expression & Bound & Expression & Bound\\\midrule
+$(1+h)^{26}(W_-(\Delta_{\beta_-})-1)$ & $>.002h^3$ &
+$(1+h)^{26}(W_+(\Delta_{\beta_+})-1)$ & $<-.002h^3$\\
+$W_-(\ell_-)-1$ & $<-.0015h^3$ &
+$W_+(\ell_+)-1$ & $>.0015h^3$\\
+$W_-(\ell_+t_-)-t_-$ & $<-.00013h^4$ &
+$W_+(\ell_-t_+)-t_+$ & $>.00013h^4$\\\bottomrule
+\end{tabular}
+\end{center}
+For each entry choose its sign $\sigma$ and power $m$ as displayed. For the polynomial $P$ in that entry, all lower coefficients vanish. The test in \code{tail.py} is
+\[
+ \sigma[h^m]P-\sum_{j>m}|[h^j]P|50^{m-j}>\text{stated positive margin}.
+\]
+This proves the bounds on the full interval $0<h\le1/50$. The factor $(1+h)^{26}<2$ clears the denominator in the first row.
+
+\sect{Locating the crossings for every order from 50}
+\subhead{Propagating signs backward}
+From [3, Theorem 2] at $t=0$,
+\[
+ z_N=p-2/3+Ah+(64/5103)h^2+O(h^3),\qquad
+ .009<64/5103<.016.
+\]
+Indeed $64/5103=A/2+68/25515$. Thus $G_N(m_N(\beta_-))<0<G_N(m_N(\beta_+))$ eventually, by [4]. Also $G_N'=1+O(h)$ there and between these points by [3, (2)]. At either barrier the distance to $z_N$ is asymptotic to $|\beta-64/5103|h^2$. The mean value theorem therefore gives $|G_N|$ of order $h^2$ there. Since $r_N\to1$ and $E_N=O(h^3)$, Lemma 1 transfers both signs to $g_N$ for all sufficiently large $N$. For either fixed endpoint put $m=m_N(\beta)$, $\Delta=\Delta_\beta$. Equation (4) gives
+\[
+ g_{N+1}(m+\Delta)=\frac{m+\Delta}{p}
+ \left(f_\beta(\Delta)-1+e^{\int_0^\Delta q}g_N(m)\right).
+\]
+The first row of Section 4 and $20h^7<.00001h^3$ give $f_{\beta_-}(\Delta_{\beta_-})-1>.00099h^3$ and the opposite strict bound at $\beta_+$. Hence a negative sign at the next lower barrier forces $g_N(m_N(\beta_-))<-.0009h^3$, and likewise the upper barrier gives $>.0009h^3$. Backward induction and Lemma 1 place $z_N=m_N(\beta)$ strictly between the barriers for every $N\ge50$.
+
+\subhead{The gap and the reversal}
+Use this $\beta$ and write $a=z_N$, $d=d_N$. For $0\le s\le1$ we have
+\[
+ r_NG_N(a+s)=f_\beta(s)+E_N(a+s)-e^{\int_0^s q}E_N(a).
+\]
+Since $|1-e^{\int_0^s q}|\le .014 e^{.014}s$, Lemma 1 bounds the last two terms together by $2\ee s$. The second row of Section 4, using the largest $f$ at $\ell_-$ and the smallest at $\ell_+$, gives
+\[
+ \ell_-<d<\ell_+ . \tag{5}
+\]
+Indeed the left value is below $r_N$ and the right value above it. At $t_-$ use $f_{\beta_-}(\ell_+t_-)$ as an upper bound for $f_\beta(dt_-)$. At $t_+$ use $f_{\beta_+}(\ell_-t_+)$ as a lower bound. The last row applies since $(3\ee+20h^7)t_\pm<.0001h^4$. Thus $G_N(C_N(t))-t$ is negative at $t_-$ and positive at $t_+$.
+
+\subhead{Checking the derivative criterion}
+Here $g_N(a+s)=f_\beta(s)-e^{\int_0^s q}E_N(a)$. We have $|g_N|<1.02$, $.985<g_N'<1.015$, $-1.03h<q'<-.98h$, $0<q''<2.09h^2$. Consequently $|g_N''|=|q'g_N+qg_N'|<1.77h$ and
+\[
+ g_N'''=q''g_N+2q'g_N'+qg_N''<-1.86h .
+\]
+At $s=0$, $q>.65h$ and $|g_N(a)|<\ee$. At $s=d$, $q<-.30h$ and $g_N(a+d)=r_N-E_N(a+d)>.99$. Thus $G_N''(a)>0>G_N''(a+d)$ by Lemma 1. Also $G_N'''<0$. The two test signs and (3) now give $H_N'(0)<0$, $H_N'(1)<0$ and $t_-<\tau_N<t_+$. In particular, for every $N\ge50$,
+\[
+ \frac{8}{135}h-.04h^2<\tau_N<\frac{8}{135}h,\qquad h=\frac1{N+1/2}.
+\]
+Replacing $h$ by $h/(1+h)$ puts the next upper bound below the current lower bound since $3A/(1+h)>.04$. Likewise, (5) gives $d_{N+1}>d_N$ since $A(2+h)/(1+h)^2>.009$.\finish
+
+\sect{Validated computation for orders 1 through 49}
+The following finite part of the proof uses 192-bit ball arithmetic in \code{certify.py}. We describe the analytic continuation, truncation bounds and comparisons needed to reproduce it. The sampling circle used to compute values is smaller than the disk used to bound Taylor coefficients.
+
+\subhead{The integral on the sampling circle}
+Let $c=N+3/8$, $H=5/8$ and $|x-c|\le H$. For $0\le u\le1$ set
+\[
+ U=(1-u)/2,\quad p_*=(1+e^{x(1-u^2)})^{-1},\quad w=up_*,\quad
+ V=\frac{2U}{1-w+\sqrt{(1-w)^2+4wU}} .
+\]
+Use principal branches. With $J=wV-U\log(1-w(1-V))-(1-U)\log(1+wV)$,
+\[
+ F(x)=8x\int_0^1 J\,\dd u+2\log(1+e^{-x}). \tag{6}
+\]
+For real $x$, split [2, (1)] at $v=1$. Above 1 the inverse is $1/2$, giving the last term. Below 1 set $v=1-u^2$. The inverse at parameter $p$ satisfies $V=U+upV(1-V)$. After the substitution $w=up$, integration in $w$ gives $J$ since $\partial_w J=V$ and $J(0)=0$. One may verify this by substituting $w=-U/V+(1-U)/(1-V)$ and integrating by parts. Use continuity at the endpoints.
+
+On the disk, $\Re x\ge3/4$ and $|\Im x|\le5/8$. For $v=1-u^2$,
+\[
+ \Re e^{xv}\ge (1+3v/4)(1-25v^2/128)\ge1 .
+\]
+Hence $|w|\le u/2$ and $A_*=\Re w\ge0$. The radicand has real part at least $3/4-2A_*+2A_*^2\ge1/4$. This gives $|V|\le1-u$, $|w(1-V)|\le u(2-u)/2$ and $|wV|\le1/2$. The logarithms avoid their cuts and (6) holds by analytic continuation. For the quadrature in $u$ we pass the analyticity flag to every inner square root and logarithm in the validated integrator [5].
+
+\subhead{The coefficient inputs}
+For clarity the formula used in the code follows from [1, Section 1]. With $b_j=4^{-j}\binom{2j}j$, $h_j=(2j+1)b_j$ and $\eta(s)=(1-2^{1-s})\zeta(s)$,
+\[
+ \frac{c_k}{(k-1)!}=h_{k-1}\eta(k+2)+
+ \sum_{j=1}^{k-1}(-1)^j b_j h_{k-1-j}
+ \sum_{i=0}^j\frac{\binom ji2^{j-i}}{(j+i)^{k+2}}.
+\]
+We enclose $c_1,\ldots,c_{50}$ directly. The only analytic input for the larger disk is $F(x)=x\int_0^\infty e^{-xy}B(y)\dd y$ from [4, (2)] continued to $\Re x>0$.
+
+\bhead{Enclosing a whole interval from circle values}
+Put $R=3c/4$, $q=H/R$ and $Y=c+R$. On $|x-c|\le R$, Section 2 gives $|F(x)|\le5Y/(c-R)$, so
+\[
+ |G_N(x)|\le M=\left(\frac{5Y^{N+2}}{c-R}+\sum_{k=1}^N c_kY^{N+1-k}\right)/c_{N+1}.
+\]
+For $G_N(c+Hu)=\sum_{k\ge0}\gamma_k u^k$, Cauchy's estimate gives $|\gamma_k|\le Mq^k$. Take the discrete Fourier transform at $L$th roots of unity in $u$, with negative exponent and factor $1/L$. Its coefficient at $k<L$ is $\sum_{j\ge0}\gamma_{k+jL}$. Thus every omitted monomial $u^m$ is replaced by $u^{m\bmod L}$. For $|u|\le1$, through three derivatives in $u$, the resulting polynomial error is at most
+\[
+ 2M\sum_{m\ge L}m^3 q^m
+ \le\frac{2ML^3q^L}{1-q(1+1/L)^3}<10^{-28}. \tag{7}
+\]
+Starting at 16, increase $L$ by two until the denominator is positive and the test passes. For the $j$th derivative in $x$, add $10^{-28}$ to the ball radius before dividing by $H^j$. The 49 orders use $36\le L\le176$. We integrate at $L/2+1$ points per order, including the two real points, for a total of 1,109 values. Complex conjugation supplies the rest.
+
+\subhead{Finite sign tests}
+Bisection in $u\in[-1,1]$ for the levels 0 and 1 encloses both endpoints. We check $0<d_N<1$, the signs of $G_N''$ at both ends, and $G_N'''<-.01$ by interval evaluation with Horner's rule over 64 closed subintervals of each chord, giving 3,136 tests in total. The endpoint slopes are $d_N-1/G_N'(z_{N+i})$ for $i=0,1$. The right slope is always negative. Each table entry for $H_N^\prime(0)$ or $\theta_N$ is a strict lower bound. Adding one unit in the last place gives a strict upper bound.
+\begin{center}
+\begin{tabular}{@{}r@{\hspace{12pt}}r@{\hspace{14pt}}r@{\hspace{30pt}}r@{\hspace{12pt}}r@{\hspace{14pt}}r@{}}\toprule
+$N$ & $H_N'(0)$ & $\theta_N$ & $N$ & $H_N'(0)$ & $\theta_N$\\\midrule
+1 & 0.0106405878 & -0.05163449230 & 8 & 0.0000667139 & -0.00159435740\\
+2 & -0.0053501158 & 0.03343762095 & 9 & -0.0000594022 & 0.00159477447\\
+3 & 0.0036518134 & -0.03499466016 & 10 & -0.0001062474 & 0.00316784975\\
+4 & 0.0031095090 & -0.03851655383 & 11 & -0.0001169235 & 0.00383478158\\
+5 & 0.0019111384 & -0.02913151156 & 12 & -0.0001125710 & 0.00402854768\\
+6 & 0.0009247702 & -0.01673253579 & 13 & -0.0001029244 & 0.00399147416\\
+7 & 0.0003525558 & -0.00739608378 & 14 & -0.0000921928 & 0.00385155025\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $N=2$ and $9\le N\le49$, the left slope is negative. In the other seven cases it is positive. We bisect $G_N(C_N(t))-t$ on $[1/4096,1/16]$ or its reflection for a negative fraction, checking opposite signs at the retained ends. Section 7 proves global uniqueness of this third intersection.
+
+The enclosed gaps and fractions give the stated comparisons through 49. For the join, $\theta_{49}>3A/50.5$ and $d_{49}<\ell_-$ evaluated at $h=1/50.5$. This proves Theorems 1 and 3 and the ordering in Theorem 2.\finish
+
+\sect{Counting intersections on the full positive axis}
+Fix $a=z_N$, $d=d_N$, $A_k=c_k/k!$, $Q_N(y)=\sum_{k=1}^N A_k y^k$ and $\sigma=(N+1)A_{N+1}/d$. Define
+\[
+ E(y)=B(y)-Q_N(y)+\sigma y^N\left(\frac{ay}{N+1}-1\right).
+\]
+By termwise integration of the polynomial,
+\[
+ G_N(x)-L_N(x)=\frac{x^{N+2}}{c_{N+1}}\int_0^\infty e^{-xy} E(y)\dd y . \tag{8}
+\]
+
+\subhead{Why three sign changes suffice}
+The Laplace transform of a nonzero continuous function of polynomial growth with $j$ sign changes has at most $j$ positive zeros counted with multiplicity. For $j=0$ integrate directly. At a change $\rho$ multiply the transform by $e^{\rho x}$ and differentiate. The result is $e^{\rho x}$ times the transform of $(\rho-y)E(y)$ with one fewer change. Induction and Rolle's theorem, including the multiplicities at repeated zeros, give the claim.
+
+There are at least three intersections. Two are $a$ and $a+d$. A reversal gives the third. If there is no reversal then $H_N'(0)>0$, hence $G_N'(a)-1/d=G_N'(a)H_N'(0)/d>0$. As $x\downarrow0$, boundedness of $F$ gives $G_N(x)\to0$ and $G_N(x)-L_N(x)\to a/d>0$. There must be a root before $a$. A bound of three sign changes for $E$ will therefore give exactly three simple intersections and exactly three sign changes.
+
+\subhead{The first two ranges for $N\ge30$}
+On $(0,1)$ the positive Taylor coefficients beyond $N$ make $E(y)/y^N$ strictly increasing from $-\sigma$. On $(1,3/2)$ we have $B'<.4$ and $|B''|<1.4$. Indeed the odd terms give $B'\le 2^{5/2}(1/27+1/36)$ by [4, (4)]. For $v=y/2$,
+\[
+ U'_2=-\frac{1+3v/2}{8\sqrt{1-v}},\qquad
+ |U''_2|=\frac{2-3v/4}{16(1-v)^{3/2}}\le23/32.
+\]
+For $m\ge3$, $v=y/m\le1/2$. Differentiating the convolution for $p_m$ in [4, Section 1] and using $\alpha=v+i\sqrt{v(1-v)}$, $|\alpha'|=1/(2\sqrt{v(1-v)})$ gives
+$|p'_m|\le m v^{(m-2)/2}/(2\sqrt{1-v})\le m/2$.
+Thus $|U''_m|\le(1.5m+17)/m^4$ by [4, (3)], summing to less than $.56$ by integral comparison. These bounds also justify termwise differentiation.
+
+For $T=yE'-NE$, the derivative of $E/y^N$ has the sign of $T$, and $c_1>.9$ gives
+\[
+ T'=yB''-(N-1)B'+\sum_{k=1}^{N-1}(N-k)k A_k y^{k-1}+\sigma a y^N
+ >-2.1+.5(N-1)>0 .
+\]
+Thus on this second range the derivative can change sign only from negative to positive.
+
+\bhead{Completing the sign count}
+\subhead{Positivity beyond $3/2$ for $N\ge30$}
+By [1, Theorem 1], $kA_k=b_{k-1}R_k$ with $R_k<1$ and $R_k\ge R_2>3/4$ for $k\ge2$. Indeed $R_2=3\eta(4)-2-1/16$ and $\eta(4)>1-1/16$. Put
+\[
+ u_n=\frac{2(2/3)^n+\sum_{k=1}^n(b_{k-1}/k)(2/3)^{n-k}}{b_n}.
+\]
+Then $u_0=2$, $u_n=((2n/3)u_{n-1}+1)/(n-1/2)$, and $u_{30}<.12$ by rational arithmetic. The recurrence preserves this bound thereafter. Since $a>N-1$ and $0<d<1$ by Sections 5--6, for $y\ge3/2$,
+\[
+ \frac{E(y)}{y^N b_N}\ge \frac34\left(\frac{3(N-1)}{2(N+1)}-1\right)-u_N>0 .
+\]
+Below $3/2$, the function $E/y^N$ first increases, then can decrease and increase again. Continuity at 1 thus allows at most three sign changes in all.
+
+\subhead{A finite test for $1\le N\le29$}
+Use the same argument below 1. On $[1,8]$ enclose the first 32 contributions between their monotone endpoint values from [4, Lemma 1]. For $v=\max(0,1-y/m)$, [2, (3)] gives
+\[
+ U_m(y)=\frac{2(-1)^{m-1}}m+
+ \sum_{\ell=1}^m \frac{(-1)^{m-\ell+1}C_{\ell-1}v^{\ell-1/2}}{m^2 4^{\ell-1}}
+ \sum_{j=0}^\ell\binom{\ell}{j}\binom{m+\ell-j}{m-\ell},
+\]
+where $C_i=\binom{2i}i/(i+1)$. Expand $(2+r)^\ell=(1+(1+r))^\ell$ to obtain the inner sum. The omitted tail costs at most $3y/32^2$ in value and $3/32^2$ in derivative by [4, (4)].
+
+Starting with unit intervals, \code{borel.py} certifies a strict sign of $E/y^N$ on each closed interval or of $T$ in its interior, bisecting if necessary. For $T$ retain only the parity needed to bound $B'$ on one side, using [4, (4)] and the exact $U'_2$. Each verified sequence starts with strict decrease from $E(1)>0$ to a negative interval. Every later zero lies in an increasing block. Continuity at the joins makes each such zero an upward crossing, so there is at most one. The last interval is positive, and $\sigma(8a/(N+1)-1)>(2+Q_N(8))/8^N$ ensures positivity thereafter. This completes the proof of Theorem 2.\finish
+
+\subhead{References}
+{\small
+[1] Okino, K. (2026). Generative Structural Theory v3.53 --- Factorial Growth and Borel Singularities of the Square-Root Transition. SD Lab LLC. \bref{10.5281/zenodo.25239665}\par
+[2] Okino, K. (2026). Generative Structural Theory v3.54 --- Recovering the Square-Root Transition from Its Borel Transform. SD Lab LLC. \bref{10.5281/zenodo.25239720}\par
+[3] Okino, K. (2026). Generative Structural Theory v3.56 --- Global Uniqueness and All-Order Expansions for Truncation Crossings. SD Lab LLC. \bref{10.5281/zenodo.25239782}\par
+[4] Okino, K. (2026). Generative Structural Theory v3.57 --- Exact Matches and Optimal Truncation at Every Order. SD Lab LLC. \bref{10.5281/zenodo.25258600}\par
+[5] Johansson, F. (2018). Numerical Integration in Arbitrary-Precision Ball Arithmetic. Mathematical Software -- ICMS 2018, pp. 255--263. Springer. \url{https://doi.org/10.1007/978-3-319-96418-8_30}\par
+}
+\end{document}
