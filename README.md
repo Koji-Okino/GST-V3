@@ -22,15 +22,15 @@ Generative Structural Theory (GST) is a long-term mathematical research program 
 
 ## Latest Published Paper
 
-GST v3.195
+GST v3.196
 
-Quadratic Bounds and Complete Tests for the Sixth and Seventh Laurent Coefficients
+Tensor Products of Rectangular Quotients and the Eighth Laurent Coefficient
 
 Published: 2026-12-31
 
-https://doi.org/10.5281/zenodo.25783939
+https://doi.org/10.5281/zenodo.25784011
 
-[Research materials and reproducibility resources](./v3.195/)
+[Research materials and reproducibility resources](./v3.196/)
 
 ## Research Materials
 
