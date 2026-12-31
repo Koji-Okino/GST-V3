@@ -1,0 +1,384 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.27 — Three Events Suffice to Detect Incompatible Crossing Minima},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25125092},pdfkeywords={Rewrite distance; Saturated chains; Simultaneous attainment; Pareto minima; Helly number; Minimum witness covers}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.27}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 13 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt}\setlength\emergencystretch{1.5em}\linespread{1.14}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\definecolor{rust}{HTML}{A04422}
+\newcommand{\DD}{\mathsf D}
+\newcommand{\EE}{\mathsf E}
+\newcommand{\NN}{\mathsf N}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+
+\newcommand{\st}{\star}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.27\par}
+{\sffamily\bfseries\color{ink}\fontsize{22}{26}\selectfont
+Three Events Suffice to Detect\newline Incompatible Crossing Minima\par}
+\vspace{4pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25125092}\par}
+
+\subhead{Abstract}
+Can one walk minimize every event's crossing count when arbitrarily many local rewrites are allowed? We study the 89 nongraded intervals of GST v3.26 with one record retained. A common walk exists if and only if every subcollection of at most three events admits one. Some triples fail even though every pair succeeds. This sharp bound holds for every minimum reusable rule system, whether the minimum path length visited by the walk is prescribed or free. With that length prescribed, conflicts persist on just five intervals. For a specified family in ideal III, we prove a sharp distance gap of 19 moves and identify all ten multiplicity triples attaining it.
+
+\panel{\key{Why checking pairs can miss a conflict}\par
+On $571\to530$, transform path 2 into path 31. The initial and final cuts of $A,B,C$ are $(0,4),(1,5),(3,2)$. Each event needs at least three crossings. Each pair can achieve six. The triple needs ten in total.}
+
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt,every node/.style={font=\sffamily\small}]
+\foreach \x/\lab in {146/$A$,214/$B$,282/$C$,360/Sum}{
+\node[text=ink] at (\x,91){\lab};}
+\foreach \y/\labelx/\a/\b/\c/\d in {66/4/3/4/3/10,39/9/4/3/3/10,12/11/3/3/5/11}{
+\node[anchor=east,text=ink] at (103,\y){\labelx\ rewrites};
+\foreach \x/\v in {146/\a,214/\b,282/\c}{
+\def\bg{sea}\ifnum\v>3 \def\bg{rust}\fi
+\fill[\bg] (\x-32,\y-11) rectangle ++(64,22);
+\node[text=white] at (\x,\y){\v};}
+\node[text=ink] at (360,\y){\d};}
+\end{tikzpicture}\par
+\small\textbf{Figure 1.} Three walks with zero rule digits and minimum visited length four. Green marks the individual minimum. Each row attains it for a different pair. Section 7 rules out a row with all three minima.
+\end{center}
+
+\subhead{What a detour can repair}
+The 1,520 height-four failures in [1] concern shortest local walks. With the minimum visited length fixed, all disappear after one, two or four extra rewrites. At height five, even an unlimited number of extra rewrites can leave a conflict unresolved.
+
+{\small\key{Scope.} Our finite, computer-assisted proof concerns crossing minima for one retained record. Total distance also counts substitutions. The 19-move bound applies only to the family in Section 8. We leave open the global maximum gap, a complete classification of shortest-walk failures above height four and a test for two retained records.}
+
+\sect{One retained record}
+\subhead{Histories and events}
+We use the three ideals of minimum witness covers in [1]. Fix one ideal, one minimum reusable system of reversible rules, and two saturated reduction histories with common endpoints on all 65 records. A local path reduces violation sets by cover steps. A history interleaves one such path per record, preserving the order on each path. One move swaps adjacent steps on distinct records or replaces a contiguous rule side on a single record by its selected alternative.
+
+Keep one record with a nongraded interval $[u,v]$, written in reduction order. Its saturated paths have more than one possible length. The height $H$ is the maximum number of steps. All other records must admit removal as events under [1]. This includes all class $\DD$ records and graded records whose two paths coincide. In class $\DD$ the interval is an order ideal lattice and the rules exchange exactly the adjacent incomparable events. Event names include their record. Indices start at zero. Local paths are ordered lexicographically by vertex sequence.
+
+Write $p,q$ for the initial and final retained paths. A cut counts the retained steps before an event. A path of length $n$ has cuts $0,\ldots,n$. An event's initial and final cuts form a \emph{mark} $(i,j)$. Several events may have the same mark. Let $K$ count event pairs with reversed order, including pairs within one record.
+
+\subhead{One walk shared by all marks}
+A walk $W$ from $p$ to $q$ consists of local substitutions. Let $T_W(i,j)$ be the fewest crossings of a single event with retained steps needed to follow $W$ from cut $i$ to cut $j$. By Theorem 2 of [1], simultaneous scheduling along the same walk gives
+\[
+ d=K+\min_W\left(|W|+\sum_t T_W(i_t,j_t)\right).
+\]
+Here $|W|$ counts substitutions. The sum counts events with multiplicity. Along a fixed $W$, the scheduling argument of [1, Section 4] realizes all single-event costs together. We ask whether one walk can attain the individual minima taken over all eligible walks. Sections 2--6 first ask which crossings can be minimized together, allowing any finite number of substitutions. Sections 7--8 restore the unit cost of each substitution.
+
+\panel{\key{Two choices of the walk family}\par
+Write $|s|$ for the number of steps of path $s$. For $W=(s_0,\ldots,s_r)$ define $h(W)=\min_k |s_k|$, including the endpoints. In the fixed case specify $h(W)=h$ exactly. In the free case, denoted by $\st$, allow any value. Write $\mathcal W_\eta$ for either nonempty family. Define
+\[
+ B_\eta(i,j)=\min_{W\in\mathcal W_\eta}T_W(i,j).
+\]
+A set of marks is compatible if a single $W\in\mathcal W_\eta$ realizes $B_\eta$ on that set. For this question repeated marks can be removed.}
+
+\sect{Changing a rule without increasing crossings}
+\subhead{The matrix update}
+The empty walk starts with $T(i,j)=|i-j|$. A local move replaces the block between cuts $a,b$ by a block between cuts $a,c$. The old interior cuts are forbidden at the instant of substitution. The new cut of a stationary event is $\lambda(k)=k$ for $k\le a$ and $\lambda(k)=k+c-b$ for $k\ge b$. Thus [1, Section 3] gives
+\[
+ T'(i,j)=\min_{\substack{k\text{ an old cut}\\ k\le a\ \mathrm{or}\ k\ge b}}
+               \{T(i,k)+|\lambda(k)-j|\}.
+\]
+The update preserves entrywise order. Let $\F_\eta$ be the set of distinct entrywise minimal matrices $T_W$ in $\mathcal W_\eta$. Here $A$ dominates $B$ if $A\le B$ entrywise.
+
+\panel{\key{Theorem 1. Rule independence}\par
+For fixed $[u,v],p,q$, the feasible values of $h$ and the sets $\F_h$ and $\F_\st$ are identical for all minimum systems in [1]. The number of substitutions needed for a given matrix can depend on the selected rules.}
+
+\subhead{Proof}
+There are 771 local rows. Exactly 23 have alternative choices. For each variable row, orient its two sides consistently across options. Within each side, any option can be connected to any other by edits strictly inside the row interval, at constant path length. An internal row has a proper subinterval as its domain and may share an endpoint. We check every choice of internal rows. Remove the row itself, restrict the local path graph to edges preserving length, and test reachability for each ordered pair on each side. The check covers 29 internal settings and 2,224 ordered tests, including identities. The maximum shortest connector length is five. These local tests cover all $4{,}458{,}050{,}224{,}128$ minimum systems because no exterior row is used.
+
+To simulate a move under another system, use a connector to its chosen input side, apply the chosen rule once and connect its output to the required output side. The outside context stays fixed. The internal paths have one of the two original lengths, so the minimum visited length is unchanged. Every event can remain outside this block during the simulation. Every old trajectory therefore has a simulated trajectory with the same crossing count.
+
+The simulated walk has a matrix no larger than the original, simultaneously at every entry. Simulate in the reverse direction as well. The two sets have the same upward closure, so have the same minimal elements. Taking the union over feasible $h$ and removing dominated matrices proves the free case.\finish
+
+{\small\key{Example.} On $521\to514$ take paths 0 and 1, namely $(521,515,514)$ and $(521,519,516,514)$. In row 626, digits $0,1,2,3$ give shortest walks
+\[
+(0,1),\quad(0,2,1),\quad(0,3,4,2,1),\quad(0,4,2,1),
+\]
+of lengths $1,2,4,3$. The first move clears the whole path and either end remains available. All four walks give $T(i,j)=\min(i+j,5-i-j)$. We use zero digits in the compatibility census.}
+
+\sect{A sharp test on at most three events}
+\panel{\key{Theorem 2. Compatibility of crossing minima}\par
+For each of the 89 nongraded intervals, every ordered pair $p,q$ and either choice of $\eta$, a set of marks is compatible if and only if every subset of at most three marks is compatible. In both settings, three is the smallest uniform bound. Whenever the full grid of marks is incompatible, it contains an incompatible pair.}
+
+The full grid is $\{0,\ldots,|p|\}\times\{0,\ldots,|q|\}$. A requested subset can omit one or both marks of every failing pair in that grid. Section 7 exhibits such a subset with three marks.
+
+\subhead{Finite proof by closure}
+Fix $p$. A state consists of a current path $s$, the minimum length $k$ visited so far, and a matrix $T$. A move to $s'$ updates $k$ to $\min(k,|s'|)$. Since either end cut can hold an event throughout a walk,
+\[
+ 0\le T(i,j)\le\min\{i+j,\ |p|+|s|-i-j\}\le 9.
+\]
+At a fixed $(s,k)$ discard any matrix dominated by another. This is safe because future updates preserve order and there is no bound on substitutions. There are finitely many states.
+
+For each $(s,k)$ the certificate gives a list of pairwise incomparable matrices, each recovered from an explicit walk. The checker verifies that a listed matrix dominates the initial matrix at the root and that every one-step image of every listed matrix is dominated at its destination. Induction on walk length now gives a listed lower representative for every attainable matrix. Conversely every listed matrix is attainable. The lists therefore equal the minimal sets. Pooling over $k$ and minimizing again gives the free lists.
+
+\subhead{Testing all subsets}
+A listed matrix dominating a compatible walk preserves every attained minimum. Number the matrices in one list. For each mark $e$ form the set of indices $S_e$ attaining the smallest entry at $e$. Compatibility is exactly $\bigcap_e S_e\ne\varnothing$ over the requested marks. Remove the full index set and keep one copy of each remaining set. A full set changes no intersection, and deleting one of two equal sets leaves their intersection unchanged.
+
+The lists have size at most four for fixed $h$ and nine for free $h$. At most eleven distinct nontrivial sets remain. The checker examines every subset and records an empty intersection as minimal exactly when deleting any member restores a nonempty intersection. The only possible collections of minimal failure sizes found are
+\[
+                     \varnothing,\qquad \{2\},\qquad \{2,3\}.
+\]
+This proves the upper bound and the full-grid assertion. The last outcome occurs in both settings, proving sharpness.\finish
+
+\sect{Which conflicts survive arbitrary detours?}
+\subhead{Separate bounds for a prescribed minimum}
+Let $D_h$ be undirected cover distance in the union of paths of length at least $h$. Let $U_h$ consist of all vertices on paths of length exactly $h$. Write $p_i$ for the vertex of $p$ at cut $i$. As in [1], put
+\[
+ M_h(i,j)=\min_{x\in U_h}\bigl(D_h(p_i,x)+D_h(x,q_j)\bigr).
+\]
+Each crossing moves the vertex just before the event by one cover edge. Each substitution preserves that vertex. When the retained path has length $h$, the observed vertex belongs to $U_h$. Splitting the trajectory there gives $T_W(i,j)\ge M_h(i,j)$ for $h(W)=h$.
+
+\panel{\key{Theorem 3. Persistent failures with fixed $h$}\par
+Every entry is individually attainable, so $B_h=M_h$. Of 1,270,438 cases, exactly 413,905 admit no single walk attaining the entire matrix. They occur precisely on five intervals from 571 to 530, 497, 489, 479 and 443. They first occur at height five.}
+
+\subhead{Proof and census}
+A case consists of an interval, an ordered pair of local paths and an exact minimum $h$. Theorem 1 allows us to count each case once. For every interval and pair, the certificate realizes each path length occurring in the interval that does not exceed either endpoint length. These are exactly the feasible values. The checker compares all 92,327,087 entrywise minima with $M_h$. The support test of Section 3 then gives the following exhaustive counts.\finish
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+Height & Intervals & Cases & All compatible & Pairs only & Triple present\\\midrule
+3 &11&311&311&0&0\\
+4 &23&5,092&5,092&0&0\\
+5 &20&43,625&41,566&1,409&650\\
+6 &16&196,550&168,110&18,364&10,076\\
+7 &13&370,038&308,381&38,031&23,626\\
+8 &5&271,740&154,396&70,308&47,036\\
+9 &1&383,082&178,677&119,983&84,422\\\midrule
+Total&89&1,270,438&856,533&248,095&165,810\\\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{Pairs only} means that minimal failures exist and all have size two. \emph{Triple present} means that a minimal incompatible triple exists. These cases also contain an incompatible pair somewhere in the full grid. The grid describes all possible cut pairs. Its size can exceed the number of events available in a single history.
+
+\sect{What changes when the minimum is free?}
+For free $h$, the individual target is $B_\st(i,j)=\min_h M_h(i,j)$. Two marks can favor different minimum lengths. Even if each fixed family admits one walk attaining its whole matrix, the entrywise minimum over those families may be unattainable.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Height & Ordered pairs & All compatible & Pairs only & Triple present\\\midrule
+3&195&91&104&0\\
+4&2,976&1,036&1,940&0\\
+5&23,664&5,504&18,009&151\\
+6&98,529&15,234&81,204&2,091\\
+7&181,542&23,919&152,388&5,235\\
+8&114,893&7,274&96,454&11,165\\
+9&150,544&3,209&126,194&21,141\\\midrule
+Total&572,343&56,267&476,293&39,783\\\bottomrule
+\end{tabular}
+\end{center}
+
+The full grid fails in 516,076 cases. Each of the 89 intervals now has at least one failing pair of marks for some ordered path pair. Minimal triples again occur on precisely the five intervals in Theorem 3. The largest list of minimal matrices grows from four to nine. The free test has 39,981,665 cut pairs counted across the 572,343 cases.
+
+\subhead{How many rule choices do the counts represent?}
+For an interval $I$ let $w(I)$ be the product of the numbers of options in the variable rows contained in $I$. An exterior row cannot be applied to a path inside $I$. Multiplying each case by $w(I)$ counts local rule settings as in [1]. This arithmetic uses Theorem 1.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Walk family & With local settings & Whole grid fails & Triple present\\\midrule
+Fixed $h$&35,548,474,008&6,749,793,280&2,706,647,040\\
+Free $h$&17,147,328,770&15,071,587,246&649,485,312\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{Revisiting the 1,520 failures at height four}
+The test in [1] asks whether any walk of minimum substitution count subject to $h(W)=h$ attains the whole matrix. Of the 64,300 height-four cases counted with local settings, 1,520 failed. For each failed class we retain its actual digits and search in increasing depth. At a given path and running minimum we discard a label if one of no greater depth has no larger entries. The first occurrence of $M_h$ gives the fewest substitutions attaining all entries. Compared with the shortest walk for that class, 832 cases need one extra substitution, 640 need two, and 48 need four.
+
+These detours eliminate the crossing conflict while charging extra substitutions. A gap in total rewrite distance can therefore remain, as in [1].
+
+\sect{A square of ordered pairs}
+\subhead{A criterion using just the two input paths}
+On each of the five exceptional intervals, prescribe the smallest path length in that interval as $h$. Write $S_v$ for the following subset of longest paths from 571 to $v$. A path is included if it satisfies either condition.
+\begin{itemize}\setlength\itemsep{1pt}
+\item The first step goes to 557 and the path visits neither 550 nor 514.
+\item The first step goes to 570 and the path visits 550 or 514, possibly both.
+\end{itemize}
+
+\panel{\key{Theorem 4. A product criterion at the smallest $h$}\par
+An ordered path pair admits an inclusion-minimal incompatible triple precisely when it belongs to $S_v\times S_v$. This includes the diagonal.}
+
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt,every node/.style={font=\sffamily\small}]
+\foreach \x/\name/\n/\pairs in {38/530/11/121,123/497/43/{1,849},208/489/69/{4,761},293/479/101/{10,201},378/443/139/{19,321}}{
+\pgfmathsetmacro{\a}{0.247*\n}
+\fill[sea] (\x-\a,25) rectangle (\x+\a,25+2*\a);
+\node[text=ink] at (\x,38+2*\a){\pairs};
+\node[text=ink] at (\x,10){$\name$};}
+\draw[ink!45] (0,25)--(416,25);
+\end{tikzpicture}\par
+\small\textbf{Figure 2.} Square area counts ordered pairs admitting a minimal triple. Each side is proportional to the number of qualifying paths. The horizontal labels give $v$.
+\end{center}
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}\toprule
+$v$ & $H$ & Smallest $h$ & Via 557 & Via 570 & $|S_v|$ & $|S_v|^2$\\\midrule
+530&5&3&5&6&11&121\\
+497&6&4&25&18&43&1,849\\
+489&7&5&51&18&69&4,761\\
+479&8&6&83&18&101&10,201\\
+443&9&7&121&18&139&19,321\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{Proof}
+For each interval, the verifier outputs every ordered pair with a minimal triple at the smallest $h$. A separate pass selects paths by length, first step and membership of the two vertices. It checks equality of the entire output relation with the Cartesian square of those paths. Thus both directions are verified pair by pair. The check is in \texttt{code/census.py}.\finish
+
+The restriction on $h$ matters. Even when $p=q$ is long, the empty walk does not visit a shortest path. The criterion here does not apply to the free case.
+
+\sect{A triple with three compatible pairs}
+Take $571\to530$ at position 6 of ideal III. Select digit zero in every variable row. The two paths have indices 2 and 31 out of 41.
+\[
+ p=(571,557,555,533,532,530),\qquad q=(571,570,556,554,532,530).
+\]
+Use the marks $A=(0,4)$, $B=(1,5)$ and $C=(3,2)$. The separate lower bounds in [1] combine the fewest substitutions $r_h$ in the given class with the three entries of $M_h$.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$h$&$r_h$&$M_h(A)$&$M_h(B)$&$M_h(C)$\\\midrule
+3&8&3&3&4\\
+4&4&3&3&3\\
+5&3&4&4&3\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{The four minimal cost vectors}
+Track the four costs in the order (substitutions, crossings of $A$, crossings of $B$, crossings of $C$). When $h$ is free, the following four vectors exhaust the entrywise minimal possibilities.
+\begin{center}\small
+\begin{tabular}{@{}cll@{}}\toprule
+$h$&Cost vector&One realizing walk, by path index\\\midrule
+5&$(3,4,4,3)$&$2,5,8,31$\\
+4&$(4,3,4,3)$&$2,11,13,33,31$\\
+4&$(9,4,3,3)$&$2,5,6,4,0,4,6,9,32,31$\\
+4&$(11,3,3,5)$&$2,5,6,4,0,4,6,9,32,31,33,31$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{Proof of completeness}
+Use the graph whose state consists of the current path and three labeled cuts. Each cut can move one step at unit cost in its own coordinate. A legal substitution adds one to the first coordinate and maps all three exterior cuts by $\lambda$. It is available only when every mark clears the block. No charge for event order is included here. That charge is $K$ in Section 1.
+
+There are two paths of length three, ten of length four and 29 of length five, giving $2\cdot4^3+10\cdot5^3+29\cdot6^3=7,642$ states. From $(p,0,1,3)$ propagate nondominated cost vectors. A cycle can only add cost. The checker tests closure under every edge, including edges leaving the target. It finds exactly the four vectors at $(q,4,5,2)$. The matrix recurrence verifies each walk.\finish
+
+Each pair of marks can attain $(3,3)$ at $h=4$, yet no walk attains $(3,3,3)$ even with $h$ free. Any such walk would have a dominating vector in the table. Theorem 1 extends this incompatibility and pairwise compatibility to every fixed rule system. The substitution counts in the table use the specified digits.
+
+{\small\key{The full grid.} At $h=4$ the three minimal matrices give attaining sets $S_A=\{0,2\}$, $S_B=\{1,2\}$ and $S_C=\{0,1\}$ in certificate order. Add $(1,2)$ to the test. For $A$ and this new mark, the only cost pairs on the minimal matrices are $(3,3)$ and $(4,1)$, both at $h=4$ and with $h$ free. This failing pair includes a mark absent from the original triple.}
+
+\sect{A sharp gap of nineteen moves in one family}
+Give $A,B,C$ nonnegative integer multiplicities $a,b,c$ and put $s=a+b+c$. Keep the paths and digits of Section 7. All other records are of class $\DD$ with marks drawn from these three types. Write $r_h=\min_{h(W)=h}|W|$. The separate lower bound of [1] is
+\[
+L=K+\min_h\left(r_h+\sum_t M_h(i_t,j_t)\right).
+\]
+It allows the substitution minimum and each crossing minimum to use different walks at the same $h$.
+
+\panel{\key{Theorem 5. Repeated marks in ideal III}\par
+For every realizable placement in this family,
+\begin{align*}
+ d&=K+3s+\min\{3+a+b,\ 4+b,\ 9+a,\ 11+2c\},\\
+ L&=K+3s+\min\{3+a+b,\ 4\}.
+\end{align*}
+The maximum of $d-L$ in this family is 19.}
+
+\subhead{Proof}
+Copies of a mark share its crossing cost on a fixed walk. By [1], add $K$ for event order. Minimizing the dot product of $(1,a,b,c)$ with the four vectors in Section 7 gives $d-K$. For $L-K-3s$ the three rows give $8+c,4,3+a+b$. The first term cannot improve the minimum.
+
+Take the maximum height of a $\DD$ interval at each other position in ideal III. Omitted positions have height zero.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}\toprule
+Position&2&3&7&12&14&15&16&17&18&Total\\\midrule
+Maximum&4&4&7&4&2&9&2&7&2&41\\\bottomrule
+\end{tabular}
+\end{center}
+For $a+b=0$ the gap vanishes. Otherwise the gap is $\min\{a+b-1,b,5+a,7+2c\}$. A gap of 20 or more would require $b\ge20$, $a\ge15$ and $c\ge7$, hence at least 42 events.
+
+For equality at 19 take $(a,b,c)=(14,19,6)$. Use positions $(7,17)$ for $A$, $(15,2,3,14)$ for $B$ and $(12,16)$ for $C$, each at its displayed maximum. On every background record choose path zero on both sides. Keep order within each group. The groups change from $ABC$ to $CAB$, giving $K=6(14+19)=198$. Thus $L=319$ and $d=338$.\finish
+
+\subhead{Equal multiplicities}
+For $a=b=c=m\ge1$ the gap is $\min\{2m-1,m,5+m,7+2m\}=m$. To realize $1\le m\le13$, fill $(7,17)$ for $A$, $(15,2)$ for $B$ and $(3,12,14,16,18)$ for $C$ up to $m$ steps per group, in the indicated order. Their capacities are $14,13,14$. The code finds a class $\DD$ interval of each required length. With the same group convention, $K=2m^2$ and $d=2m^2+10m+4$. The limit $3m\le41$ excludes $m=14$. Section 10 gives the full equality case for the gap of 19.
+
+\sect{Checking the finite proof}
+\subhead{A certificate of attainability and completeness}
+The five input tables and the height-four comparison table come from [1]. The programs reconstruct cover edges by strict inclusion, generate every local path and match selected rules on contiguous subsequences. The 5,729 intervals give 5,625 of class $\DD$, 15 other graded intervals and 89 nongraded intervals. Only the last group enters the main census.
+
+The compressed file \texttt{data/forest.zlib} records a root for each of 3,695 starting paths. Each subsequent node points to an earlier node and an outgoing substitution. A flag selects the matrices used in the final lists. A walk may use intermediate nodes that have lost this flag.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}\toprule
+Verification item&Count\\\midrule
+Walk prefixes including roots&1,971,843\\
+Matrices kept with fixed $h$&1,940,267\\
+One-step closure comparisons by edge&8,853,349\\
+Matrices kept after pooling over $h$&1,860,705\\
+Indexed families of attaining sets&243\\
+Families up to permutation of matrix indices&91\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{Two ways to propagate one row}
+The generator copies the legal entries into the next layer and fills the new interior with infinity. A left-to-right pass and a right-to-left pass propagate unit costs. The verifier reconstructs each row $R$ by a different formula. For a requested new cut $j$, set $\ell=\min(j,a)$ and $z=\max(j,c)$. Then
+\[
+ R'(j)=\min\{R(\ell)+j-\ell,\ R(z+b-c)+z-j\}.
+\]
+Adjacent old entries differ by at most one, since an event can always move one extra step. Thus, on either side of the forbidden block, the nearest legal image minimizes the cost over that side. This proves the formula. Both methods include shortening moves.
+
+\subhead{Counting the families}
+The 243 families retain the certificate's numbering of the matrices. Each consists of the list size and the distinct nontrivial sets $S_e$. For each index, sort the sizes of the sets containing it. Order indices by these size lists, try every permutation within ties, and take the least sorted list of bit masks. Relabeling preserves the size lists, so this gives a canonical form. Exactly 91 forms remain.
+
+\subhead{Reproduction}
+The normal check reconstructs all witnesses, verifies closure, and compares two subset tests. One test intersects bit sets. The second tests containment in the set of marks attained by each matrix. The rebuild option regenerates the entire uncompressed forest. The archive gives commands, checksums, the interval census and complete source code. These checks share the finite inputs. Independent scientific verification remains pending.
+
+\sect{Which multiplicities attain the maximum?}
+\panel{\key{Corollary to Theorem 5.} Exactly ten multiplicity triples attain a gap of 19. They are
+\[
+ (a,b,c)=(14+x,19+y,6+z),\qquad x,y,z\in\mathbb Z_{\ge0},\quad x+y+z\le2 .
+\]
+One triple uses 39 events, three use 40 and six use 41.}
+
+\subhead{Proof and construction}
+By Section 8, a gap of at least 19 requires $a\ge14$, $b\ge19$ and $c\ge6$. These inequalities also give $a+b-1\ge19$, so they suffice whenever the placement exists. Subtract the three thresholds from the capacity bound $s\le41$. The residual sum is 0, 1 or 2, giving the counts above.
+
+For $c=6,7,8$ reserve positions $\{12,16\}$, $\{7\}$ or $\{12,16,18\}$, respectively, for $C$. These supply $c$ steps. Take $a+b\le41-c$ steps from the remaining background records in a fixed order. Every length up to each capacity occurs. Use background path zero on both sides. Split the resulting word after $a$ steps into $A$ and $B$. Even if a record straddles the split, $A$ precedes $B$ on both sides. Placing the groups at the cuts of Section 7 moves $C$ from last to first and realizes all ten triples.\finish
+
+
+\subhead{A direct check of the triple}
+Use one event of each type at positions 7, 15 and 3, respectively. They are the steps $249\to246$, $31\to25$ and $36\to23$. Writing $x$ for a step at position 6, the two record words are
+\[
+              A\,x\,B\,x\,x\,C\,x\,x
+         \qquad\text{and}\qquad
+              x\,x\,C\,x\,x\,A\,x\,B .
+\]
+The two inversions involve $C$. With all digits zero, $K=2$, $L=15$ and $d=16$. Breadth-first search on the full graph of 12,084 histories gives 16. In this check each step is a triple of position and endpoint vertices. It uses no matrix update.
+
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt,every node/.style={font=\sffamily\small}]
+\fill[fog] (0,66) rectangle (448,89);
+\foreach \x/\lab in {48/{$(a,b,c)$},116/Events,164/$K$,208/$L$,252/$d$,303/{$d-L$}}{
+  \node[text=ink] at (\x,77){\lab};}
+\foreach \y/\lab/\s/\k/\l/\d/\m in {55/{$(1,1,1)$}/3/2/15/16/1,33/{$(13,13,13)$}/39/338/459/472/13,11/{$(14,19,6)$}/39/198/319/338/19}{
+  \node[text=ink] at (48,\y){\lab};
+  \node at (116,\y){\s};
+  \node at (164,\y){\k};
+  \node at (208,\y){\l};
+  \node at (252,\y){\d};
+  \node[text=sea,font=\sffamily\small\bfseries] at (303,\y){\m};
+  \foreach \j in {1,...,\m}{\fill[sea] (318+6.5*\j,\y-6) rectangle ++(5,12);}}
+\draw[ink!35] (0,0)--(448,0);
+\end{tikzpicture}\par
+\small\textbf{Figure 3.} Each block is one move above $L$. The last two rows both use 39 events.
+\end{center}
+
+{\small\key{Route checks.} For the ten maximizing triples and the thirteen equal triples, the archive gives complete histories and 6,252 moves. Each move was replayed on step triples. The solver in [1] returned the same distances on all 23 inputs. These replays verify upper bounds. Theorem 5 proves optimality.}
+
+\subhead{Reference}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.26 --- Exact Rewrite Distance by Searching at Most Two of 65 Records. SD Lab LLC. \bref{10.5281/zenodo.25125078}}
+\end{document}
