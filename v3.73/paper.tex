@@ -1,0 +1,164 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.73 — Ten Hankel Ranks Detect Common Factors in Degree-Thirty Completion},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25325974},pdfkeywords={Binary forms, Hankel matrices, Plücker relations, Polynomial congruences, Common factors, Petersen graph}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.73}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 18 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt}\setlength\emergencystretch{1.5em}\linespread{1.115}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.73\par}
+{\sffamily\bfseries\color{ink}\fontsize{18}{22}\selectfont Ten Hankel Ranks Detect Common Factors\\in Degree-Thirty Completion\par}
+\medskip
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25325974}\par}
+
+\subhead{Abstract}
+When the global quadratic system has a nonzero solution, its rank determines the least solution degree $\mu$. For each pair of labels, $\mu$ and four local Hankel ranks determine the degree of the common divisor of the corresponding entries of a minimal solution and its distribution among four sextics. A fixed selection of ten of the forty ranks suffices to decide completion once global solvability has been checked. The proof uses a change of pivot and a count on the Petersen graph. Whether any degree-thirty family exists remains open.
+
+\subhead{Input and conclusion}
+Write $S_d=\Q[X,Y]_d$. Fix ten nonzero pairwise coprime sextics $b_{ij}=b_{ji}$ on five labels. We use the completion problem of [1,2]. Seek five distinct $f_i\in S_{30}$ with $f_1=0$, $\gcd_i f_i=1$ and
+\[
+ \deg\gcd_{i<j<k}\big((f_j-f_i)(f_k-f_i)(f_k-f_j)\big)=70.
+\]
+For each irreducible power occurring to its exact exponent in this gcd, group the labels by equality modulo the power. The product of powers with smaller class $\{i,j\}$ must be $b_{ij}$ up to scale.
+
+Apply the constant test of [1]. Failure excludes completion. Otherwise fix the normalized constants $c_{1j}=c_{23}=1$ for $j>1$, with all $c_{ij}\in\Q^\times$ for $i<j$. Extend $c$ by antisymmetry and put $P_{ij}=c_{ij}b_{ij}^2$. Then
+\[
+ P_{ij}P_{kl}-P_{ik}P_{jl}+P_{il}P_{jk}=0\qquad(i<j<k<l). \tag{1}
+\]
+\panel{\key{Decision rule.} Require a nonzero solution of the degree-two system of [2] at pivot $12$. For each arrow $p\to e$ below require rank two at pivot $p$ modulo $b_e$.
+\[
+ 12\to34\to15\to23\to45\to12,\qquad
+ 13\to24\to35\to14\to25\to13.
+\]
+These conditions are necessary and sufficient. Section 4 proves the rule.}
+Here $ij$ abbreviates the unordered pair $\{i,j\}$. The global requirement is essential to the argument. We make no assertion that local ranks alone imply global solvability.
+
+\sect{Changing the pivot}
+Put $B=\prod_{i<j}b_{ij}$ and $B_i=\prod_{j\ne i} b_{ij}$. Define antisymmetric forms of degree 24 by
+\[
+ Q_{ij}=\frac{BP_{ij}}{B_iB_j}
+ =c_{ij}b_{ij}\prod_{\{k,l\}\cap\{i,j\}=\varnothing}b_{kl}, \tag{2}
+\]
+where the product uses unordered pairs. Each term of (1) acquires the same multiplier $B^2/(B_iB_jB_kB_l)$, so $Q$ satisfies (1) as well.
+
+For $d\ge0$ let $T_d\subset S_d^5$ consist of tuples satisfying
+\[
+ Q_{ij}a_k=Q_{ik}a_j-Q_{jk}a_i \quad(i,j,k\text{ distinct}). \tag{3}
+\]
+For $p=ij$ with $i<j$, let $E_p$ consist of $p$ and the three pairs disjoint from $p$. To define a congruence for $e\in E_p$, choose $k$ outside $p$, requiring $k\in e$ if $e\ne p$. In a chart preserving sextic degrees put
+\[
+ L=b_e,\qquad R_{p,e}=Q_{jk}/Q_{ik}\bmod L,\qquad
+ v\equiv R_{p,e}u\pmod L. \tag{4}
+\]
+Both entries of the ratio are units modulo $L$ by (2). For two permitted choices $k,l$, the cross difference is a signed multiple of $Q_{ij}Q_{kl}$ by (1) for $Q$. Thus the ratio is well defined even for repeated roots.
+
+\panel{\key{Lemma 1.} Projection onto $(a_i,a_j)$ identifies $T_d$ with the degree-at-most-$d$ solutions of all four conditions (4), for every pivot.}
+\subhead{Proof}
+Necessity follows from (3). Conversely reconstruct $a_k$ using (3). For each factor $b_e$ of (2) indexed by $E_p$, the numerator vanishes modulo $b_e$ by (4) when $k$ is permitted. Otherwise $e$ is disjoint from $p$ and misses $k$, so both coefficients contain $b_e$. Pairwise coprimality gives exact division by $Q_{ij}$. The quotient has degree at most $d$ and homogenizes to degree $d$. Over the fraction field the reconstructed vector is a linear combination of rows $i,j$ of $Q$. Both rows satisfy (3) by the Pl\"ucker relations, proving all remaining equations and uniqueness.\finish
+
+At pivot $12$, cancelling the common factor $b_{pq}$ in (3), where $\{k,p,q\}=\{3,4,5\}$, gives exactly [2, (2)]. Hence by [2, Section 3] completion is equivalent to a tuple in $T_2$ whose five entries and ten sextics are nonzero and pairwise coprime.
+
+\sect{What four local ranks measure}
+Let $\mu=\min\{d:T_d\ne0\}$. By Lemma 1 and [2, Theorem 3] this index is independent of the pivot and at most 12. From now on assume $T_2\ne0$, so $\mu\le2$. Fix a nonzero $a\in T_\mu$. It is unique up to scale by [2, (6)] and has no common homogeneous factor by minimality.
+
+Let $M_{24}$ be the $24\times6$ matrix of (4) at pivot $12$ for $d=2$. Lemma 1 and [2, (6)] give $\dim\ker M_{24}=\dim T_2=3-\mu$. Rank--nullity therefore gives
+\[
+ \mu=\operatorname{rank}M_{24}-3\qquad (T_2\ne0).
+\]
+
+No entry can vanish identically. If $a_i=0$, for each $j\ne i$ use (4) at the pair $\{i,j\}$ with modulus $b_{ij}$. The ratio is a unit, forcing $b_{ij}\mid a_j$, impossible for a nonzero component of degree at most two.
+
+For $p=ij$ put $g_p=\gcd(a_i,a_j)$, $h_p=\deg g_p$ and
+$h_{p,e}=\deg\gcd(g_p,b_e)$. Use a rational point at infinity avoiding all sextics and all components. Write $r_{p,e}$ for the rank of the matrix in [2, (5)],
+\[
+ H_{p,e}=(s_{m+n})_{0\le m,n\le2},\qquad
+ R_{p,e}(x)/b_e(x)=\sum_{j\ge0}s_j x^{-j-1},
+\]
+using the remainder of degree below six. The rank is intrinsic since its nullity is the dimension of homogeneous degree-two pairs satisfying (4).
+
+\panel{\key{Theorem 2.} For every pivot,
+\[
+ g_p\mid Q_{ij},\quad h_p=\sum_{e\in E_p} h_{p,e},\quad
+ r_{p,e}=\mu-h_p+h_{p,e}. \tag{5}
+\]
+In particular $3h_p=4\mu-\sum_e r_{p,e}$, and $h_{p,e}=r_{p,e}-\mu+h_p$.}
+
+\subhead{Proof}
+Write $(a_i,a_j)=g_p(u,v)$ in homogeneous coordinates. For each $e$ let
+\[
+ t_e=b_e/\gcd(b_e,v-R_{p,e}u)
+\]
+in the chosen chart. A polynomial multiple $w(u,v)$ satisfies (4) precisely when $t_e\mid w$. Thus $\prod_e t_e\mid g_p$. A strict degree drop would give a nonzero global pair of degree below $\mu$ by multiplying $(u,v)$ by this product, contradicting Lemma 1. Hence $g_p$ equals the product up to scale, with $\deg t_e=h_{p,e}$.
+
+Any local quadratic pair has zero determinant with $(a_i,a_j)$ since this determinant is divisible by $b_e$ and has degree at most four. It is therefore a multiple of the coprime pair $(u,v)$. The multiplier has degree at most $2-\mu+h_p$ and must contain $t_e$. The dimension is $3-\mu+h_p-h_{p,e}$, which equals $3-r_{p,e}$ by [2, (5)]. This proves (5).\finish
+
+\sect{Which components vanish together?}
+Work over an algebraic closure. At a point $z$ where $b_e$ vanishes, the labels split into $e$ and its three-element complement $e^c$. By (2), $Q_{ij}(z)$ vanishes exactly for pairs in the same class. At every other point away from all sextics, all entries off the diagonal are nonzero.
+
+\panel{\key{Lemma 3.} At a root of $b_e$, the zero entries of the minimal tuple form either the empty set, $e$, or $e^c$. Away from the sextics at most one entry vanishes.}
+\subhead{Proof}
+For $i,j$ in the same class take $k$ in the other class. Equation (3) gives $Q_{ik}(z)a_j(z)=Q_{jk}(z)a_i(z)$ with both coefficients nonzero. Zeros propagate within each class. The tuple cannot vanish everywhere at one point, since the rational irreducible factor of that point would divide every entry. Away from the sextics, two zeros would force all five by (3).\finish
+
+\subhead{Counting multiplicities}
+Let $s_e$ sum the orders of simultaneous vanishing in class $e$ over roots of $b_e$, taking the minimum order in the class at each root. Define $t'_e$ similarly for $e^c$. These counts include all conjugate roots.
+
+If $b_e$ has order $n$ at $z$, (3) for $i,j$ in one class and $k$ in the other identifies $a_i$ and $a_j$ up to a unit modulo the $n$th power of the local parameter. Their orders truncated at $n$ are equal. By (5) the minimum order for any such pair is at most $n$, since $g_p\mid Q_{ij}$. Thus the minimum for a pair equals the minimum for its class, even when $n>1$. Consequently
+\[
+ h_{p,e}=
+ \begin{cases}
+ s_e & p=e,\\
+ t'_e & p\cap e=\varnothing .
+ \end{cases} \tag{6}
+\]
+\subhead{Consequences for the factor checks}
+All five entries are nonzero. A shared root between an entry and a sextic forces at least two entries to vanish by Lemma 3. Conversely any two entries sharing a root do so on a sextic. Therefore the fifteen factors pass the coprimality test exactly when all $s_e,t'_e$ vanish.
+
+For example, if $\mu=2$ and a pivot has a linear common factor supported on a single modulus, the four ranks are $2,1,1,1$, with the two at that modulus. Testing only that modulus misses the common factor. This is a conditional rank pattern.
+
+\sect{Ten ranks suffice}
+The graph on the ten pairs with adjacency given by disjointness is the Petersen graph. Choose any permutation $\sigma$ of the pairs sending each pair to a disjoint pair. The cycles on page 1 give one such permutation.
+
+\panel{\key{Theorem 4.} If $T_2\ne0$, then
+\[
+ \boxed{\displaystyle\sum_p(2-r_{p,\sigma(p)})
+ =10(2-\mu)+\sum_e s_e+2\sum_e t'_e.} \tag{7}
+\]
+After the constant test, completion is equivalent to $T_2\ne0$ and all ten selected ranks being two.}
+
+\subhead{Proof}
+By (5), each summand equals $2-\mu+\sum_{e\in E_p\setminus\{\sigma(p)\}}h_{p,e}$. The term $s_e$ occurs at pivot $e$, where the selected modulus is disjoint from $e$. The term $t'_e$ occurs at the three pivots disjoint from $e$ except the unique one mapped to $e$. This gives (7).
+
+If all ten ranks are two, every term on the right vanishes. Thus $\mu=2$ and the minimal tuple passes all factor checks by Section 3. Conversely, a valid tuple in $T_2$ has no common factor. If $\mu<2$, [2, (6)] implies that all of $T_2$ consists of degree-$(2-\mu)$ multiples of the minimal tuple, a contradiction. Hence $\mu=2$ and every rank equals two by (5).\finish
+
+\subhead{Implementation and scope}
+Compute $\rho=\operatorname{rank}M_{24}$. Reject if $\rho=6$. Otherwise $\mu=\rho-3$, and (7) rules out $\rho<5$. For $\rho=5$, test the ten ranks using (4). No quadratic reconstruction is required for this decision. To produce the forms after acceptance, use [2, Section 3]. For any pivot, use $\mu=\rho-3$ together with its four local ranks in (5) to recover the common factor degrees whenever $\rho<6$.
+
+The count establishes sufficiency of ten choices. We do not claim optimality among tests on realizable sextics. The abstract examples in the accompanying code do not establish realizability under (1). Existence in degree thirty remains open.
+
+\subhead{References}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.71 --- A Six-Variable Test for Completing Ten Sextics at Degree Thirty. SD Lab LLC. \bref{10.5281/zenodo.25316032}\par
+[2] Okino, K. (2026). Generative Structural Theory v3.72 --- Recovering Two Quadratics from One Sextic Congruence. SD Lab LLC. \bref{10.5281/zenodo.25316040}\par}
+\end{document}
