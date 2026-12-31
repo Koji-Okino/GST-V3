@@ -1,0 +1,196 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref}
+\DisableLigatures{encoding = T1, family = pcr}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.45 — Counting All Cost Traces with the Fewest Grid Routes},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25193233},pdfkeywords={Cost traces, Rectangular grids, Route multiplicity, Pareto minima, Lattice paths}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.45}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 15 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.08}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\definecolor{rust}{HTML}{A04422}
+\newcommand{\pat}[1]{\texttt{#1}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Pset}{\mathcal P}
+\newcommand{\T}{\mathcal T}
+\newcommand{\sig}{\sigma}
+\newcommand{\vct}{\boldsymbol u}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.45\par}
+{\sffamily\bfseries\color{ink}\fontsize{17}{22}\selectfont
+Counting All Cost Traces with the Fewest Grid Routes\par}
+\vspace{6pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25193233}\par}
+\subhead{Abstract}
+On a $4\times8$ grid there are 13 coordinatewise minimal traces and 224 traces with the fewest routes. On an $8\times8$ grid the corresponding numbers are one and 405 million. We classify all minimizing traces for $3\le a\le b$. Each lies above a unique minimal trace. Its allowed delays form independent choices within the constant blocks of that trace. This gives a sum of products of binomial coefficients for any rectangle and explicit formulas for squares and four rows.
+
+\subhead{Routes and traces}
+Let $n=ab$. On the coordinatewise ordered grid $[a]\times[b]$, with rows increasing downwards, a move adds a cell to an order ideal $I$ or an order filter $F$, preserving its defining order condition. Both sets grow from empty to full. A cell's first addition opens it ($O$), its second closes it ($D$). Cost starts at $n$, falls by one on $O$ and rises by one on $D$.
+
+A trace $x$ records the number $x_k$ of openings before closure $k$, which thus occurs at move $k+x_k$. We use nondecreasing integer lists of length $n$ in $[0,n]$ ending in $n$. Let $N(x)$ count routes, distinguishing the side and cell at each move. Among realizable lists ($N>0$), let $\Pset$ denote the coordinatewise minimal ones and $\mathcal M$ those attaining the least positive count $L$.
+
+\subhead{The rule for simultaneous delays}
+For $p\in\Pset$, consider each maximal constant block of value $v<n$, length $\ell$, with next value $v+m$. Define $U(p)$ by replacing the block with
+\[
+                 v,\ \underbrace{v+m-1,\ldots,v+m-1}_{\ell-1}.
+\]
+Leave the final block of $n$'s unchanged. Intervals below are taken among nondecreasing lists.
+
+\panel{\key{Theorem 1.} For $3\le a\le b$ the following union is disjoint:
+\[
+ \mathcal M=\bigsqcup_{p\in\Pset}[p,U(p)],\qquad
+ |\mathcal M|=\sum_{p\in\Pset}\ \prod_{\text{blocks }v<n}
+ \binom{\ell+m-2}{\ell-1}.
+\]
+The first closure of each block stays fixed. All others may be delayed in order, provided they stay strictly below the next value.}
+
+For one row there is one trace. For two rows [1, Theorem 5] gives $|\mathcal M|=C_{b-2}$ by a different rule. On $2\times4$ all blocks below $n$ have length one, yet two traces minimize.
+
+\sect{Why each interval has only one path list}
+\subhead{Facts used from the preceding results}
+By [1, Lemma 3], moving $DO$ to $OD$ at a fixed position injects routes into routes of the new word. Equality holds exactly when every upper route permits the reverse exchange. Thus $N$ is nondecreasing above a realizable trace. By [1, Theorem 1] every $p\in\Pset$ has count $L$, equal to $\binom{a+b}{a}^2$ times $2$ for $a<b$ or $2^{a-1}$ for $a=b$.
+
+A dimension path starts at $(1,1)$ and adds a row ($R$) or column ($C$) until $(a,b)$. Its list has entry $f(r,c)=n-(a-r)(b-c)$ at the first point with $rc\ge k$ for index $k$. Each interior point gives a block ending at $rc$, and the first boundary point gives the value $n$ thereafter.
+
+Write $T=(a-1,b-1)$, $d=b-a$ and $h=c-r$. By [2, Theorem 1], for $d>0$ the prefixes to $T$ with $0\le h\le d$ give the minimal lists bijectively. For $d=0$ the prefixes built from pairs $RC$ or $CR$ give a single minimal list. The two steps after $T$ do not affect the list.
+
+\panel{\key{Lemma 2.} If a dimension path has list $q\le U(p)$ for $p\in\Pset$, then $q=p$.}
+
+\key{Proof.} At index $(a-1)(b-1)$ the upper bound is $n-1$. Only $T$ has this much area among interior points, so the path visits $T$.
+
+\subhead{First compare minimal lists}
+For a square there is only one. Otherwise suppose two strip paths for $q$ and $p$ first split at $(r,c)$. Both choices stay in the strip, so $0<h<d$. The column step gives the smaller rise, $a-r<b-c$. At index $rc+1$ the upper bound is exactly the new value of $p$. Hence $q$ must take the column and $p$ the row.
+
+At their next meeting $(u,v)$, $q$ enters by a row and $p$ by a column, since the column difference stays positive until they meet. The predecessor $(u,v-1)$ of $p$ gives $v>u$. Put $j=(u-1)v+1$. Then
+\[
+ j\le u(v-1),\qquad q_j=f(u,v),\qquad U(p)_j<f(u,v).
+\]
+Indeed every block of $p$ up to and including $(u,v-1)$ is capped strictly below $f(u,v)$. This contradiction proves uniqueness among minimal lists.
+
+\subhead{Reducing an arbitrary prefix}
+At a point of height $h$, the alternatives $RC$ and $CR$ have the same endpoint. Their first blocks have respectively
+\[
+  (\text{rise},\text{length})=(b-c,c)\quad\text{and}\quad(a-r,r).
+\]
+The rest of the two-step segment has the common endpoint value. This comparison controls both the reduction and its final step.
+
+\clearpage
+For $d>0$, replace $RC$ by $CR$ when $h\le0$, and $CR$ by $RC$ when $h\ge d$. For $d=0$ use only the strict inequalities $h<0$ and $h>0$, respectively. Each replacement lowers the list strictly in the coordinatewise order. The new first block has a smaller or equal rise and a greater or equal length, with at least one strict inequality.
+
+For $d>0$ an excursion below zero contains a valley $RC$ starting at $h\le0$, and one above $d$ contains a peak $CR$ starting at $h\ge d$. For a square the same argument eliminates excursions outside $[-1,1]$, leaving exactly pairs of opposite steps. Thus the finite reduction ends at a minimal list, necessarily $p$ by the preceding comparison.
+
+If there was a last replacement, its input violates at least one bound in $U(p)$. A larger rise violates the fixed first entry of the new block. With equal rises the old block ends sooner, so the old list already reaches the common endpoint value inside the new first block, above its cap. Both contradict the starting bound $q\le U(p)$. This proves Lemma 2.\finish
+
+\section{\textcolor{ink}{\sffamily From dimension paths to cell moves}}
+\subhead{What a route inside the interval must do}
+After each closure count the distinct rows and columns containing closed cells. Omit repetitions and split simultaneous increases after the first closure in either order. As in [1, Section 1], this gives a path list $q\le x$. Indeed every cell in a selected row or column is comparable with a closed cell and therefore belongs to $I\cup F$. The union of the selected rows and columns has size $f(r,c)$ and $rc$ bounds the number of closures.
+
+For $p\le x\le U(p)$, Lemma 2 forces $q=p$. At \emph{every} closure in a block below $n$, the actual dimensions equal the path point giving that block. They cannot be earlier by area, or later because the next point would require at least $v+m$ openings. Thus the selected row and column sets stay fixed throughout the block, even when $x_k>p_k$.
+
+\panel{\key{Lemma 3.} Every list in $[p,U(p)]$ has count $L$.}
+
+\key{Proof.} If $x$ differs from $p$, choose the first index $k$ with $x_k>p_k$. It is not the first index of its block. Since $x_{k-1}=p_k<x_k$, the word has $OD$ ending at closure $k$. After closure $k-1$ the selected rows and columns are already fully open. The extra opening is outside their union. The closing cell is at their intersection, and every immediate prerequisite of its addition is in its row or column. Thus the opening is neither the closing cell nor a required predecessor. The pair can be swapped back in every route.
+
+Decreasing $x_k$ by one stays in the interval. The injection criterion gives equality at each decrease down to $p$, proving the claim.\finish
+
+\sect{Why crossing either limit increases the route count}
+Fix a block $v<n$ of $p$, with length $\ell$ and next rise $m$. Its boundary in the word is $D^\ell O^m$. There are two tests, leaving the rest of the word unchanged.
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Test & Replacement & Change to the list\\\midrule
+First closure delayed & $O D^\ell O^{m-1}$ & Raise the entire block by one\\
+Last closure reaches the next value & $D^{\ell-1} O^m D$ & Raise its last entry by $m$\\\bottomrule
+\end{tabular}
+\end{center}
+\panel{\key{Lemma 4.} Both replacements give strictly more than $L$ routes.}
+
+\key{Proof.} If $\ell=1$ or $m=1$, the one-step delay of the last closure is strict by [1, Theorem 4]. Indeed a unit block is the initial block or comes from a step with $r=1$ or $c=1$. A unit next rise requires $a-r=1$ or $b-c=1$, including $T$. Both tests dominate this delay.
+
+\subhead{A route that cannot be swapped back}
+Let $\ell,m\ge2$. Use the top-right construction of [1, Section 2]. After the first block each row step fills an ideal row from the left, and each column step fills a filter column from below. Suppose the current block comes from a row step ending at $(r,c)$. It has $b-c$ openings then $c$ closures. Here $b-c\ge2$: if $c=b-1$, the next rise is one for a row, and no further interior column is possible. At $T$ it is also one.
+
+Take the first opening of the next step and insert it just before the last opening of the current row. If the next step is a row, its first cell $(r+1,1)$ is enabled because $(r,1)$ is already present. If it is a column, its bottom cell $(a,b-c)$ is enabled in the filter, and $m=a-r\ge2$ keeps it outside the row. All subsequent additions of the current row retain their labels. The state after these closures matches the ordinary state after the next opening.
+
+This realizes the first test. The last opening of the current row is now immediately followed by its first closure, which requires that opening as its left neighbor. They cannot be exchanged. The last injection in moving one $O$ left across all $\ell$ closures therefore misses this route.
+
+For a column step ending at $(r,c)$, put $j=b-c+1$. The filter opens $(r+1,j)$ last and closes $(r,j)$ first. The latter needs the former as its lower neighbor. Insert $(a,j-1)$ for a following column or $(r+1,1)$ for a following row just before $(r+1,j)$. Transposing and rotating by $180$ degrees exchanges ideal and filter and gives exactly the row argument above, which uses no assumption that $a\le b$.
+
+\subhead{Time reversal}
+Reverse the moves and replace $(I,F)$ by $(F^c,I^c)$. This bijection reverses the word and exchanges letters. It preserves minimality [1, Section 4] and sends the boundary to $D^m O^\ell$. The second test becomes the first there, so strictness follows.\finish
+
+\sect{Counting the intervals}
+\subhead{Completion of Theorem 1}
+Each realizable $x$ dominates a minimal $p$. If $x$ violates a bound in $U(p)$, then in some block either its first entry exceeds $v$ or an entry reaches $v+m$. Monotonicity of the list forces the entire block up by at least one in the first case, or its last entry up by at least $m$ in the second. Lemma 4 and monotonicity of $N$ imply $N(x)>L$. Lemma 3 gives the converse. Lemma 2 precludes any second minimal list below a member of the interval.
+
+The $\ell-1$ free entries are a weakly increasing selection from $m$ integers. Counting their multiplicities gives $\binom{\ell+m-2}{\ell-1}$ choices. Successive blocks have strictly separated ranges, so these counts multiply. Summing over distinct minimal lists proves Theorem 1.\finish
+
+\subhead{A worked example}
+On $4\times5$ the unique minimal list begins as follows. Vertical lines separate its blocks.
+\[
+ 8\mid11\mid14,14\mid16,16\mid18,18,18\mid19,19,19\mid20,\ldots,20.
+\]
+Only entries 4 and 6 can change. The four possible pairs $(x_4,x_6)$ are
+\[
+ (14,16),\quad(15,16),\quad(14,17),\quad(15,17).
+\]
+Each gives 31,752 routes. The fourth trace delays both closures. Raising entry 4 to 16 instead meets the next block and forces a strict increase.
+
+\panel{\key{Corollary 5.} For a square of side $a\ge3$,
+\[
+ |\mathcal M|=\prod_{h=1}^{a-2}
+ \binom{a-2}{h-1}\binom{a-3}{h-1}.
+\]}
+
+\key{Proof.} At $(h,h)$ the block has length $h$ and next rise $a-h$. At the intermediate point before $(h+1,h+1)$ it has length $h$ and next rise $a-h-1$, in either order of the two steps. The terminal point $T$ contributes one. All square prefixes give the same list, counted once.\finish
+
+\subhead{Computing without enumerating the traces}
+For a nonsquare, sum the products along strip paths to $T$. At each point retain the incoming step to determine $\ell$ and use the outgoing step to determine $m$. Initialize at $(1,1)$ with length one and weight one. Multiply by the block factor on departure and add weights with the same arrival point and step. Sum at $T$, whose factor is one. This uses $O(ab)$ arithmetic operations given the binomial coefficients, without a bound on integer bit lengths.
+
+\sect{Four rows and finite checks}
+\panel{\key{Corollary 6.} On $4\times4$ there are two minimizing traces. For $b\ge5$,
+\[
+ |\mathcal M|=11\cdot2^{b-3}-\frac{b^3+3b^2+8b}{6}.
+\]}
+\key{Proof.} The square follows from Corollary 5. Otherwise let $i$ and $j$ be the column counts at the two row additions on the prefix to $(3,b-1)$. The strip condition is exactly
+\[
+ 2\le i\le b-3,\qquad 3\le j\le b-2,\qquad i\le j.
+\]
+Each pair specifies a unique prefix. Blocks off row count two contribute one, by unit length or unit next rise. If $i=j$, the single factor is $\binom{b-2}{i-1}$. Summing for $3\le i\le b-3$ gives $2^{b-2}-2b+2$, also zero at $b=5$.
+
+For $i<j$ the first factor is $i$, each intervening factor is two and the last is $b-j$. With $u=i$, $w=b-j$ and $g=j-i$, the sum of $uw2^{g-1}$ over $u,w\ge2$, $g\ge1$, $u+w+g=b$ is the coefficient of $z^b$ in
+\[
+ \left(\sum_{u\ge2}uz^u\right)^2\frac{z}{1-2z}
+ =\frac{z^5(2-z)^2}{(1-z)^4(1-2z)}.
+\]
+For $b\ge5$ partial fractions give $9\cdot2^{b-3}-3+(b+1)+\binom{b+2}{2}-\binom{b+3}{3}$. Adding the diagonal sum gives the formula.\finish
+
+\subhead{Checks on cell moves}
+For $3\le a\le b\le8$ we formed minimal lists from unrestricted dimension paths. A dynamic program on cell masks counted routes at all 95 interval tops and 1,701 strict tests across 21 grids, merging identical tests within each minimum. We also checked Lemma 2 against all distinct path lists. On the six grids with $b\le5$ and on $4\times6,4\times7$, a traversal following all count-preserving covers found 139 minimizers in total. Larger counts below use the formula.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Grid & $4\times6$ & $4\times8$ & $5\times5$ & $5\times8$ & $6\times8$ & $8\times8$\\\midrule
+Minimal & 4&13&1&21&16&1\\
+Minimizing &26&224&18&16,300&917,720&405,000,000\\\bottomrule
+\end{tabular}
+\end{center}
+\subhead{References}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.44 --- Which Cost Traces Have the Fewest Grid Routes? SD Lab LLC. \bref{10.5281/zenodo.25193105}\par
+[2] Okino, K. (2026). Generative Structural Theory v3.43 --- Minimal Cost Traces on Every Rectangular Grid. SD Lab LLC. \bref{10.5281/zenodo.25193079}\par}
+\end{document}
