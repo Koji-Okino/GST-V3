@@ -1,0 +1,494 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=22mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{colortbl}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.96 — Reconstructing Five Binary Forms of Degree Nine from Five Real Parameters},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25416740},pdfkeywords={Binary forms, Vandermonde products, Polynomial gcd, Split multiplicities, Polynomial reconstruction, Signed cyclic orders, Residual roots, Determinant inequalities, Integer certificates}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.96}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 20 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt}\setlength\emergencystretch{1.5em}\linespread{1.07}\renewcommand{\arraystretch}{1.17}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.96\par}
+{\sffamily\bfseries\color{ink}\fontsize{19.4}{23}\selectfont Reconstructing Five Binary Forms of Degree Nine\\from Five Real Parameters\par}
+\medskip
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25416740}\par}
+
+
+
+\subhead{Abstract}
+
+Consider five distinct real binary forms of degree nine, including zero, with gcd one. Suppose the gcd of their ten triple Vandermonde products has degree greater than 18. We prove that five real numbers determine the normalized labelled forms. A sign rule selects a single square root. Two linear systems and interpolation recover the missing factors. Six divisibilities complete the test. We also exclude 18 of the 114 signed cyclic orders in GST v3.95 by evaluating linear relations at residual roots. The remaining 96 orders fall into 26 symmetry classes. Their realizability is open.
+
+\subhead{Two questions in degree nine}
+
+Let $F_1,\ldots,F_5$ be distinct real binary forms of degree nine with gcd one, including the zero form. With $T_{ij}=F_i-F_j$, write
+
+\[
+\mathcal V=\gcd_{i<j<k}(T_{ij}T_{ik}T_{jk}),\qquad v=\deg\mathcal V.\tag{1}
+\]
+
+Assume $v>18$. By [1, Theorem 1], $v=19$ and only one profile is possible up to relabelling. Can we recover a realization from part of that profile? Which signed cyclic orders can we exclude?
+
+\panel{\key{Theorem 1.} Under the normalization in Section 1, the root of the singleton factor for label 1 and the two monic pair factors for 15 and 25 determine at most one realization. Sections 2--4 give a necessary and sufficient test on these five real parameters. Repeated roots are allowed.}
+
+\key{Theorem 2.} Five of the 31 classes in [1, Theorem 2] are impossible. At most 96 orders in 26 classes remain. This conclusion uses neither the reconstruction algorithm nor a search over its parameters.
+
+Theorem 1 uses the 114 orders of [1] only to check signs. It gives an injection into $\mathbb R^5$. We make no claim about the dimension or nonemptiness of the image.
+
+\sect{The normalized forms}
+
+At each complex projective zero of $\mathcal V$ there are exactly two values among the forms. Three values would give a nonzero triple product, and a single value would give a common zero. Assign the full multiplicity to the factor for the smaller class. The factors are pairwise coprime. Within each class the values agree modulo the full local factor, by taking a third label from the opposite class in (1).
+
+For $v>18$ the nonconstant factors are as follows [1, Theorem 1].
+
+{\small
+\[
+\begin{array}{c|cc|cccccccccc}
+ &A&B&F&G&H&I&J&K&L&M&N&O\\ \hline
+ \text{Class}&1&2&12&13&14&15&23&24&25&34&35&45\\
+ \text{Degree}&1&1&2&1&2&2&2&1&2&1&2&2
+\end{array}\tag{2}
+\]}
+
+Fix this labelling. Send the roots of $M,G,K$ to $\infty,0,1$ respectively. Use monic finite factors. Subtract $F_5$, write the first four forms as $x,y,z,w$ and scale them together so that $z,w$ have leading coefficient one. The degree-nine coefficients of $x,y$ vanish. This fixes the source coordinate, translation and common scale.
+
+\[
+\begin{aligned}
+&A=t-a,\quad B=t-b,\quad G=t,\quad K=t-1,\\
+&I=t^2+i t+i_0,\qquad L=t^2+\ell t+\ell_0 .
+\end{aligned}\tag{3}
+\]
+
+For a split factor $P$, write $P_0=P(0)$ and $P_1=P(1)$. The factorizations in [1, (40)] give
+
+\[
+\begin{aligned}
+ z&=ABFHKN,& w&=ABFGJO,\\
+ x&=w-BHJLN,& y&=z-AHIJO,\\
+ HKN-GJO&=\lambda IL,& z-w&=\lambda ABFIL,\quad \lambda\ne0 .
+\end{aligned}\tag{4}
+\]
+
+\subhead{The sign information needed below}
+
+In all 114 input words, $F,H,J,N,O$ are positive at $a,0,1,b$. Start just after M, reverse if necessary to put G before K, and ignore case. Each of these five quadratic classes has an even number of marks before each test point. A mark records a real root of odd multiplicity. An unmarked monic quadratic is positive at every test point by coprimality, even with a double root elsewhere. Section 8 records the check. We impose no common sign on $I,L$.
+
+\sect{Choosing the second singleton root}
+
+Take $a,i,i_0,\ell,\ell_0$ as input. Reject any failure of the prescribed degrees or of pairwise coprimality among distinct split factors as they become available. Put $\Delta=x-y$. By [1, (41)--(46)],
+
+\[
+\begin{aligned}
+ \Delta-w&=FHLO W,& W&=\omega-t,& \omega&=X a^2,\\
+ \Delta+z&=FIJN Z,& Z&=t-1+\zeta,& \zeta&=Y(b-1)^2,\\
+ X&=I_0/L_0^2,& Y&=L_1/I_1^2 .
+\end{aligned}\tag{5}
+\]
+
+The double contact at M and the two finite endpoint equations give
+
+\[
+\deg(ILWZ+A^2B^2GK)\le4,\qquad GK\mid AIO+BLN.\tag{6}
+\]
+
+The coefficient of $t^5$ vanishes. Completing the square with $d=b-1$ gives
+
+\[
+\begin{aligned}
+ \omega-\zeta&=2a+2b+i+\ell,\\
+ (1+Yd)^2&=1+Y(\omega-2a-2-i-\ell)=:\mathcal R .
+\end{aligned}\tag{7}
+\]
+
+\subhead{Two signs that select one root}
+
+At $a$ we have $\Delta=x$, and at $b$ we have $\Delta=-y$. Substitution from (4) into (5) yields
+
+\[
+ W(a)=(b-a)\frac{J(a)N(a)}{F(a)O(a)},\qquad
+ Z(b)=(b-a)\frac{H(b)O(b)}{F(b)N(b)} .\tag{8}
+\]
+
+Both values are nonzero and have the sign of $b-a$ by Section 1. At $t=1$, (6) gives $d=(1-a)I_1O_1/(L_1N_1)$. Thus $d$ has the sign of $(1-a)I_1/L_1$. Since $Z(b)=d(1+Yd)$, the sign of $1+Yd$ is the product of the signs of $W(a)$ and $d$. In particular $\mathcal R>0$, and
+
+\[
+ \epsilon=\sgn\left((\omega-a)(1-a)\frac{I_1}{L_1}\right),\qquad
+ b=1+\frac{\epsilon\sqrt{\mathcal R}-1}{Y} .\tag{9}
+\]
+
+Reject a zero sign or a nonpositive radicand. This determines $B,W,Z$ without a choice of word. The same rule applies when a quadratic is negative at a test point, since the signs of $I_1,L_1$ are retained.
+
+\sect{Recovering the five missing quadratics}
+
+Modulo $I$, the split gives $x=0$, $y=z=w$, so $\Delta-w=-2z$. Modulo $L$, it gives $y=0$, $x=z=w$, so $\Delta+z=2w$. Use (4) and (5) and cancel units to get
+
+\[
+ I\mid LOW+2ABKN,\qquad L\mid INZ-2ABGO.\tag{10}
+\]
+
+Write $N=t^2+n_1t+n_0$ and $O=t^2+o_1t+o_0$. Each remainder supplies two scalar equations. The four unknowns enter linearly.
+
+\subhead{Why the matrix must be invertible}
+
+Suppose a realization exists and $(n,o)$ solves the homogeneous system, with degrees at most one. Modulo $I$, multiply the equation for $N,O$ by $o$ and the homogeneous equation by $O$, and subtract. Modulo $L$ multiply instead by $n$ and $N$ and subtract. Since $2ABK$ is a unit modulo $I$ and $2ABG$ is a unit modulo $L$,
+
+\[
+ IL\mid No-nO,\qquad \deg(No-nO)\le3 .\tag{11}
+\]
+
+Thus $No=nO$. Coprimality gives $N\mid n$ and $O\mid o$, hence both vanish. A singular system rejects the input. This argument uses full polynomial remainders and includes double roots.
+
+\subhead{Two coprime cubics and two values}
+
+Solve for $h,j$ of degree at most two. With $c$ the coefficient of $t^2$ in $h$, set
+
+\[
+ hKN-jGO=IL,\qquad H=h/c,\quad J=j/c,\quad\lambda=1/c .\tag{12}
+\]
+
+The linear map on the left has trivial kernel since the cubics $KN,GO$ are coprime. Both spaces have dimension six. The coefficient of $t^5$ forces the same quadratic coefficient in $h,j$. If $c=0$, (4) is impossible. Otherwise (12) is the unique monic solution. Finally [1, (45)] fixes $F$ by interpolation.
+
+\[
+ F=GK+(1-t)\frac{J_0L_0}{A_0}-t\frac{H_1I_1}{B_1} .\tag{13}
+\]
+
+\sect{Six final tests and the converse}
+
+After the preceding steps require all six divisibilities. The first can be tested as soon as $N,O$ are known.
+
+\[
+\begin{aligned}
+ GK&\mid AIO+BLN,& F&\mid AIO-BLN,\\
+ I&\mid JL-AFK,& L&\mid HI-BFG,\\
+ N&\mid HI+BFG,& O&\mid JL+AFK .
+\end{aligned}\tag{14}
+\]
+
+We prove that these tests are exact. Use (4) to define $x,y,z,w$. The products give $y=z=w=0$ modulo $A$ and $x=z=w=0$ modulo $B$. Modulo $H$ we have $x=w$ and $y=z=0$, while modulo $J$ we have $y=z$ and $x=w=0$. At $M$ the degree-nine coefficients are $0,0,1,1,0$ in label order.
+
+\subhead{The finite checks}
+
+At G, (13) gives $AF=JL$ and hence $x=z$. The remaining condition $y=0$ is $BFN+IJO=0$. At K, (13) gives $BF=-HI$ and $y=w$. The remaining condition $x=0$ is $AFO-HLN=0$. After substitution these are precisely the first test. For the second use
+
+\[
+ x-y=HJ(AIO-BLN)-(z-w).\tag{15}
+\]
+
+At $I$ only $x=0$ remains, and at $L$ only $y=0$ remains. Divide $x$ by $BJ$ and $y$ by $AH$, respectively, and use
+
+{\small
+\[
+\begin{aligned}
+ K(AFGO-HLN)&=GO(AFK-JL)-\lambda IL^2,\\
+ G(BFKN-IJO)&=KN(BFG-HI)+\lambda I^2L .
+\end{aligned}\tag{16}
+\]}
+
+At $N$ we have $z=0$, $x=w$ and need $y=w$. At $O$ we have $w=0$, $y=z$ and need $x=z$. The last two tests follow in both directions from
+
+{\small
+\[
+ y-w\equiv-AJO(HI+BFG)\pmod N,\qquad x-z\equiv-BHN(JL+AFK)\pmod O.\tag{17}
+\]}
+
+All cancelled factors are units. The gcd of $z,w$ is $ABF$. The form $x$ is a unit modulo $A$ and $F$, as is $y$ modulo $B$. Both $z$ and $w$ are nonzero at infinity. Thus the five forms have gcd one. The values at $A,B$ distinguish $x,y$ from each other and from $z,w,0$. The latter three are distinct by (4).
+
+Each triple contains a same-side pair for every split. The full split factor divides that pair's difference, even at a double root. The twelve coprime factors have total degree 19, so $v\ge19$. By [1, Theorem 1], $v=19$ and (2) is exact. This proves Theorem 1.\finish
+
+\cont{A tuple that passes both endpoint bounds}
+
+The reconstruction gives a test beyond the two necessary inequalities of [1, (48)]. Consider the five rational inputs
+
+\[
+ (a,i,i_0,\ell,\ell_0)=(-1,-3,3,1,1),\quad
+ I=t^2-3t+3,\quad L=t^2+t+1 .\tag{18}
+\]
+
+Both quadratics are positive on the real line. Here $X=Y=3$, $\mathcal R=16$, $\epsilon=1$. Formula (9) gives $b=2$, hence $W=3-t$ and $Z=t+2$. We have $a<0<1<b$ and
+
+\[
+ a^2 I_0=3>2=bL_0^2,\qquad (b-1)^2 L_1=3>2=(1-a)I_1^2 .\tag{19}
+\]
+
+Take the constant and linear coefficients of each remainder in (10), first modulo $I$, then modulo $L$. The equations become
+
+\[
+ \begin{pmatrix}
+ 6&-2&-6&6\\-8&-2&12&2\\2&8&-2&-4\\10&-2&-6&2
+ \end{pmatrix}
+ \begin{pmatrix}n_1\\n_0\\o_1\\o_0\end{pmatrix}
+ =\begin{pmatrix}12\\-12\\4\\4\end{pmatrix} .\tag{20}
+\]
+
+The determinant is 2880. The unique solution gives
+
+\[
+ N=t^2-\tfrac59 t+1,\qquad O=t^2-\tfrac{13}9t+\tfrac{13}9 .\tag{21}
+\]
+
+The first test in (14) now fails, since
+
+\[
+ (AIO+BLN)\bmod GK=\tfrac73-\tfrac{14}3t .\tag{22}
+\]
+
+This calculation rejects one tuple. It removes no word from the catalogue. For rational input the entire procedure uses rational arithmetic and at most one real quadratic extension. The supplied program also checks the original triple products on any accepted input. The theorem itself applies to real inputs.
+
+\sect{Evaluation at a residual root}
+
+We now prove Theorem 2. A signed word records the marks on a continuous lift over a half-turn. At a mark $g$ with smaller class $S_g$ the vector of values is $\alpha_g\mathbf1+\gamma_g\mathbf1_{S_g}$. Upper case means $\gamma_g>0$. The signs reverse on the next half-turn. Positions start at zero. Input rows start at one in the output list of [1].
+
+For an integer contrast $u=(u_1,\ldots,u_5)$ with sum zero, define
+
+{\small
+\[
+ u(S)=\sum_{i\in S}u_i,\quad P_u=\sum_i u_iF_i,\quad
+ Q_u=P_u\bigg/\prod_{u(S)=0}L_S .\tag{23}
+\]}
+
+Here $L_S$ is the homogeneous factor in (2) or 1 for an absent class. Section 1 proves the division. A mark is visible when $u(S_g)\ne0$. Between successive visible signs $\xi,\eta$ of $P_u$ with $k$ intervening invisible marks, the quotient has a real root if
+
+\[
+ \eta\ne(-1)^k\xi .\tag{24}
+\]
+
+Negate the first visible sign on closing the word. Only removed roots of odd multiplicity change sign. Every contrast used here has at least two visible marks, so its form is nonzero. We use saturated contrasts, for which the number of forced arcs equals $\deg Q_u$. Each such open arc then contains one simple residual root. Index the roots after the marks, in contrast order and then by increasing terminal mark of the arc.
+
+\subhead{Cancellation before evaluation}
+
+For three saturated contrasts with $\sum c_j u^{(j)}=0$ and all $c_j\ne0$, put
+
+\[
+ D=\prod_{S:\,u^{(j)}(S)=0\ \forall j}L_S,\qquad
+ R_j=c_jP_{u^{(j)}}/D,\qquad R_1+R_2+R_3=0 .\tag{25}
+\]
+
+A common zero of the three reduced forms must be a residual root of all three. If a remaining split factor vanishes, some contrast is visible for its class. That contrast is nonzero there and $D$ is a unit. At a zero of $D$, all the remaining split factors are units by coprimality. This also covers a double root of an unmarked quadratic.
+
+\cont{From a residual root to an equality or a strict order}
+
+Let $r$ be a residual root of the first contrast. Suppose its allowed arc has empty triple intersection with every choice of one residual arc from each of the other two. Then $R_1(r)=0$, and Section 5 gives
+
+\[
+ \log_2|R_2(r)|-\log_2|R_3(r)|=0 .\tag{26}
+\]
+
+Indeed, the two nonzero values are opposites. The equality holds with any common lift of $r$. It still holds if $r$ is also a zero of $D$. The intersection test uses one place for each mark and one for each intervening open gap, since membership in a given arc is constant within a gap.
+
+\subhead{Ordering two overlapping arcs}
+
+Let $r,s$ belong to different terms of (25). Lift their arcs to one period of length $n$ so that
+
+\[
+ r\in(a_1,b_1),\qquad s\in(a_2,b_2),\qquad
+ a_1\le a_2<b_1\le b_2<a_1+n .\tag{27}
+\]
+
+Suppose no residual arc of the third term meets $(a_2,b_1)$. A tie would give three vanishing reduced forms, which is impossible. For a reverse order $s<r$ choose a point $s<t<r$ off all roots and marks. It lies in a gap of the overlap. For each possible gap propagate signs backwards from the next visible mark of each contrast.
+
+Use the original weighted forms $c_jP_{u^{(j)}}$. Flip at each intervening invisible mark and each crossed residual root, with the half-turn adjustment. Within the overlap the only residual root crossed backwards to $t$ is $r$. If in every gap all three weighted signs agree, the dependence is impossible. Hence
+
+\[
+ r<s .\tag{28}
+\]
+
+The first verifier uses this test for 17 pairs. The second starts at the preceding visible sample and crosses $s$ instead. A repeated invisible root contributes no net sign change.
+
+\sect{Integer certificates}
+
+Fix a nonzero lift $p_k$ of each indexed point. At a mark $g$ use the lift defining $\gamma_g$ in Section 5. Represent each marked split factor by the product of its determinant factors and fix one representative for each unmarked quadratic. Write $V_j$ for a contrast form, with indices starting at zero. Let $B_j$ list its invisible marks and residual roots, and $\mathcal H_j$ its unmarked invisible quadratics. Saturation gives
+
+{\small
+\[
+ V_j(p)=s_j\prod_{k\in B_j}\det(p,p_k)\prod_{Q\in\mathcal H_j}Q(p),\qquad s_j\ne0 .\tag{29}
+\]}
+
+For a visible mark $g$ use the equality
+
+\[
+ \log_2|V_j(p_g)|-\log_2|\gamma_g|-\log_2|u^{(j)}(S_g)|=0 .\tag{30}
+\]
+
+Expand (26) and (30) by (29), omitting exactly the common factors of (25) in (26). Use $d_{ij}=\log_2|\det(p_i,p_j)|$ only for distinct points. For a cyclically ordered quadruple of distinct points put
+
+\[
+ \begin{aligned}
+ U&=d_{ik}+d_{jl}-d_{ij}-d_{kl},\\
+ V&=d_{ik}+d_{jl}-d_{il}-d_{jk}.
+ \end{aligned}\tag{31}
+\]
+
+The determinant identity on a half-circle gives $2^{-U}+2^{-V}=1$. Thus by the arithmetic--geometric mean inequality we may use
+
+\[
+ U>0,\qquad V>0,\qquad U+V-2\ge0 .\tag{32}
+\]
+
+\subhead{At a common simple zero}
+
+At an invisible mark common to three dependent terms, require every residual arc of the three to miss the mark. Then the three zeros are simple. Divide each weighted term by the split factor of that mark. Its value there differs from the corresponding derivative by a common nonzero multiplier. Determine relative signs immediately after the mark as in Section 5.
+
+If $L_q,L_h,L_k$ are the base-two log magnitudes and term $q$ has the opposite sign, $2^{L_q}=2^{L_h}+2^{L_k}$. This gives
+
+\[
+ L_q-L_h>0,\quad L_q-L_k>0,\quad 2L_q-L_h-L_k-2\ge0 .\tag{33}
+\]
+
+\cont{Three entries of the certificate for row 4}
+
+For $\mathtt{AGkbiiM}$ the mark indices are 0 through 6. The following rows of the contrast list illustrate both uses of cancellation. Dashes denote empty lists.
+
+{\small
+\[
+\begin{array}{c|l|l|l}
+ j&V_j&\text{Factors}&\text{Residual roots}\\ \hline
+ 0&w&ABFGJO&-\\
+ 1&z-w&ABFILM&-\\
+ 4&y&AGHLM&r_7\in(5,2),\ r_8\in(3,4)\\
+ 9&y+z-w&AKLMN&r_{13}\in(5,1),\ r_{14}\in(3,4)\\
+ 13&x-y+z-w&FHJM&r_{20}\in(5,0),\ r_{21}\in(3,4)\\
+ 14&x-y+z&FIJN&r_{22}\in(6,0)
+\end{array}\tag{34}
+\]}
+
+\key{Strict order.} Use $V_1+V_4-V_9=0$. Since $V_1$ has no residual root, the cancellation argument forbids $r_8=r_{14}$. In the gap $(3,4)$ the sign of $V_1$ is negative. It was positive at mark 2 and flipped at 3. At mark 4 the signs of $V_4,-V_9$ are $+,-$.
+
+If $r_{14}<t<r_8$, going back from 4 to $t$ flips only $V_4$ among those two terms. At a generic such point the three terms would all be negative. Hence the certificate uses
+
+\[
+ r_8<r_{14}\quad\text{in }(3,4).\tag{35}
+\]
+
+\key{Four points.} For the order $0,1,8,14$, use the second strict bound in (32) with weight~44.
+
+\[
+ 44(d_{0,8}+d_{1,14}-d_{0,14}-d_{1,8})>0 .\tag{36}
+\]
+
+\key{Residual evaluation.} In $V_0+V_{13}-V_{14}=0$ cancel $FJ$ and evaluate at $r_{20}$. The remaining terms are nonzero since $V_0$ has no residual root. With $h_{Q,k}=\log_2|Q(p_k)|$, the equality with multiplier $-14$ is
+
+{\small
+\[
+\begin{aligned}
+0=-14\big(&\log_2|s_0/s_{14}|+h_{O,20}-h_{N,20}+d_{0,20}+d_{1,20}\\
+          &+d_{3,20}-d_{4,20}-d_{5,20}-d_{20,22}\big).
+\end{aligned}\tag{37}
+\]}
+
+These are entries in a single certificate. The contradiction uses the entire sum.
+
+\sect{Five exclusions}
+
+The file \texttt{data/residual.jsonl} contains five records. Each specifies the contrasts, weighted equalities and weighted inequalities. Two also specify comparisons. For each row let $m,r$ count (30) and (26), $q,d$ count terms of (32) and (33), and $c$ count strict comparisons.
+
+{\small
+\[
+\begin{array}{r|l|rrrrr|rr}
+\text{Row}&\text{Word}&m&r&q&d&c&{>}&{\ge}\\ \hline
+4&\mathtt{AGkbiiM}&39&10&75&1&13&72&4\\
+6&\mathtt{AGkbloolM}&70&21&130&3&4&116&17\\
+17&\mathtt{AGkImBnHHni}&70&14&116&0&0&110&6\\
+21&\mathtt{AGNffNkbllM}&72&17&124&6&0&116&14\\
+28&\mathtt{AGNNookbM}&72&33&145&11&0&148&8\\ \hline
+ &\text{Total}&323&95&590&21&17&562&49
+\end{array}\tag{38}
+\]}
+
+In each record add the equalities with signed integer weights and the inequalities with positive integer weights. All coefficients vanish, including the constant from powers of two. Since each sum contains a strict term, it would give $0>0$. Only the exact integer data enter this argument.
+
+\subhead{Two ways to verify cyclic order}
+
+The first check represents each mark by a singleton. Traverse the four allowed arcs in the stated order, including the forward gaps between successive arcs. Total travel of one turn certifies disjoint interiors and the required order because residual arcs are open and marks are distinct. A consecutive pair proved in (28) may first be replaced by the open arc $(a_1,b_2)$ containing both.
+
+The second check allows four ordered positions in each mark gap, retaining marks separately. For each quadruple enumerate the assignments subject to any proved comparisons between its indices. Ties are included. Four positions model every weak order of at most four points in a gap. All 23,127 assignments checked give strict cyclic order. The second verifier balances integer exponents of absolute factors directly.
+
+The excluded input rows, grouped by representative, are
+
+{\small
+\[
+ \{4,13,56,92\},\ \{6,10,52,107\},\ \{17,50,94,108\},\
+ \{21,30,46,102\},\ \{28,86\} .\tag{39}
+\]}
+
+\sect{The remaining catalogue}
+
+The profile in (2) has just two label symmetries, the identity and $(1\,2)(3\,4)$. Also allow reversal, reading from positive A in the word followed by its case reversal. These operations preserve realizability [1]. They give 31 input classes. Removing four classes of size four and one of size two leaves 26.
+
+The parity check of Section 1 is given for every row in \texttt{results/endpoints.tsv}. Here the columns record the order of $A,G,K,B$ in the normalized affine chart.
+
+{\small
+\[
+\begin{array}{l|rrrrrr|r}
+ &AGKB&BAGK&GKBA&ABGK&BGKA&GKAB&\text{Total}\\ \hline
+ \text{Input}&80&14&14&2&2&2&114\\
+ \text{Left}&66&12&12&2&2&2&96
+\end{array}\tag{40}
+\]}
+
+The table gives the first input row and size of each surviving class. Full memberships are in \texttt{results/orbits.tsv}.
+
+{\small
+\[
+\begin{array}{rlr|rlr}
+\text{Row}&\text{Word}&\text{Size}&\text{Row}&\text{Word}&\text{Size}\\ \hline
+1&\mathtt{AGkbHHllM}&4&24&\mathtt{AGNNkbM}&4\\
+2&\mathtt{AGkbHHM}&4&25&\mathtt{AGNNkbMii}&4\\
+3&\mathtt{AGkbHnnHM}&4&26&\mathtt{AGNNkIIbM}&4\\
+5&\mathtt{AGkbllM}&4&27&\mathtt{AGNNkImBi}&4\\
+7&\mathtt{AGkbM}&2&34&\mathtt{AGookIIbM}&4\\
+14&\mathtt{AGkIIbllM}&4&35&\mathtt{AGookImBi}&4\\
+15&\mathtt{AGkIIbM}&4&36&\mathtt{AIblGkImL}&4\\
+16&\mathtt{AGkImBi}&4&38&\mathtt{AIbMiKgLL}&4\\
+18&\mathtt{AGkImBnni}&4&39&\mathtt{AIbMiKgOO}&4\\
+19&\mathtt{AGkNNbllM}&4&48&\mathtt{AIkGlbImL}&2\\
+20&\mathtt{AGkNNbM}&4&65&\mathtt{AllGkIIbM}&2\\
+22&\mathtt{AGNffNkbM}&4&67&\mathtt{AllGkNNbM}&4\\
+23&\mathtt{AGNNkbllM}&4&89&\mathtt{AmBnnKgOO}&2
+\end{array}\tag{41}
+\]}
+
+Thus $22\cdot4+4\cdot2=96$. This proves Theorem 2. Whether any five-tuple passes the entire test of Theorem 1 remains open.\finish
+
+\subhead{Reference}
+
+{\small [1] Okino, K. (2026). \emph{Generative Structural Theory v3.95 --- A Unique Candidate Profile in Degree Nine for Five Binary Forms}. SD Lab LLC. \bref{10.5281/zenodo.25384356}\par}
+
+\end{document}
