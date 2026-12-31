@@ -1,0 +1,165 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.72 — Recovering Two Quadratics from One Sextic Congruence},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25316040},pdfkeywords={Binary forms, Sextics, Hankel matrices, Rational interpolation, Plücker relations, Polynomial congruences}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.72}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 18 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt}\setlength\emergencystretch{1.5em}\linespread{1.115}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.72\par}
+{\sffamily\bfseries\color{ink}\fontsize{18}{22}\selectfont Recovering Two Quadratics from One\\Sextic Congruence\par}
+\medskip
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25316040}\par}
+\subhead{Abstract}
+The six-variable system of [1] reduces to four congruences. For a valid completion, any one of them determines the first two quadratics up to common scale. The determinant of a three-by-three Hankel matrix must vanish, and a nonzero minor of order two gives a candidate. We prove an exact completion test and compute the dimensions of the global solution spaces in all auxiliary degrees. Existence at degree thirty remains open.
+
+\subhead{The input and the question}
+Write $S_d=\Q[X,Y]_d$. Fix ten pairwise coprime nonzero sextics $b_{ij}=b_{ji}$ on five labels. A completion consists of distinct $f_i\in S_{30}$ with $f_1=0$, $\gcd_i f_i=1$ and
+\[
+ \deg\gcd_{i<j<k}(d_{ij}d_{ik}d_{jk})=70,\qquad d_{ij}=f_j-f_i.
+\]
+The prescribed pair factors are taken up to units as in [1]. For each exact irreducible power in this gcd, group the labels by their values modulo that power. The product for which the smaller class is $\{i,j\}$ must be $b_{ij}$ up to scale.
+
+First apply the constant test of [1, Section 1]. Reject failure. On success fix $c_{1j}=1$ for $j>1$, $c_{23}=1$ and the remaining nonzero rational constants so that $P_{ij}=c_{ij}b_{ij}^2$ for $i<j$ satisfies
+\[
+ P_{ij}P_{kl}-P_{ik}P_{jl}+P_{il}P_{jk}=0\qquad(i<j<k<l). \tag{1}
+\]
+\panel{\key{Main result.} With pivot $12$, use any one of $b_{12},b_{34},b_{35},b_{45}$ as the modulus in Section 2. If a completion exists, the local Hankel matrix has rank two and recovers the same projective pair $[a_1:a_2]$ for all four choices. Section 3 gives the remaining checks.}
+
+\sect{Four congruences replace forty-two rows}
+Let $K=\{3,4,5\}$. For $k\in K$ write $\{p,q\}=K\setminus\{k\}$ and put
+\[
+ C_k=b_{kp}b_{kq},\quad U_k=b_{1k}b_{2p}b_{2q},\quad
+ V_k=c_{2k}b_{2k}b_{1p}b_{1q},\quad N_k=U_k a_2-V_k a_1.
+\]
+By [1, Theorem 1 and equation (5)], we seek quadratics satisfying
+\[
+ b_{12}C_k a_k=N_k \quad(k\in K), \tag{2}
+\]
+with all fifteen factors nonzero and pairwise coprime. The 42 rows of [1] test $N_3$ modulo $b_{12}C_3$ and $N_4,N_5$ modulo $C_4,C_5$ respectively.
+
+Choose a rational point at infinity outside the zeros of all ten sextics. Use $x=X/Y$ in these coordinates. For the four moduli below, $U_k,V_k$ are units modulo $L$ by coprimality. Write $R_L=V_k/U_k\bmod L$.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Modulus $L$ & Permitted $k$ & Choice used below\\\midrule
+$b_{12}$ & $3,4,5$ & $3$\\
+$b_{34}$ & $3,4$ & $3$\\
+$b_{35}$ & $3,5$ & $3$\\
+$b_{45}$ & $4,5$ & $4$\\\bottomrule
+\end{tabular}
+\end{center}
+For $k<l$ in $K$, let $m$ be the remaining index. Direct multiplication and (1) give
+\[
+ V_kU_l-V_lU_k
+ =b_{1m}b_{2m}(P_{2k}P_{1l}-P_{2l}P_{1k})
+ =-b_{1m}b_{2m}P_{12}P_{kl}. \tag{3}
+\]
+Thus the permitted choices agree modulo both $b_{12}$ and $b_{kl}$, including all multiplicities. Each divisibility in (2) splits into three conditions on coprime sextics. Removing repetitions leaves exactly the four tests
+\[
+ a_2\equiv R_L a_1\pmod L. \tag{4}
+\]
+\panel{\key{Theorem 1.} The 24 coefficient rows of (4) have the same kernel and rank as the 42 rows of [1]. Equivalently require $b_{12}b_{34}b_{35}\mid N_3$ and $b_{45}\mid N_4$. This holds even when the kernel contains no valid completion.}
+
+\sect{One modulus determines a valid pair}
+Fix one $L$ in the table. Use the representative $R=R_L$ of degree below six. Define five rational numbers by expansion at infinity,
+\[
+ \frac{R(x)}{L(x)}=\sum_{j\ge0}s_j x^{-j-1},\qquad
+ H_L=\begin{pmatrix}s_0&s_1&s_2\\s_1&s_2&s_3\\s_2&s_3&s_4\end{pmatrix}.
+\]
+Only $s_0,\ldots,s_4$ are needed. If $u=u_0+u_1x+u_2x^2$ and $v$ is the remainder of $Ru$ modulo $L$, then
+\[
+ H_L (u_0,u_1,u_2)^{\mathsf T}=0
+ \quad\Longleftrightarrow\quad \deg v\le2. \tag{5}
+\]
+Indeed, the three entries on the left are the coefficients of $x^{-1},x^{-2},x^{-3}$ in $Ru/L$. Its negative powers come from $v/L$, which is $O(x^{-4})$ exactly under the degree bound. We include the zero remainder. Thus (5) identifies the local pair space with $\ker H_L$.
+
+\subhead{Why the rank must be two}
+Suppose a pair $(a_1,a_2)$ of coprime homogeneous quadratics satisfies (4) for this $L$. For any other local pair $(u,v)$, homogenized to degree two,
+\[
+ L\mid a_1 v-a_2 u,\qquad \deg(a_1 v-a_2 u)\le4<6.
+\]
+The determinant vanishes identically. Coprimality in $\Q[X,Y]$ now forces $(u,v)$ to be a constant multiple of $(a_1,a_2)$. The local space has dimension one. This argument includes roots at infinity of the quadratics.
+
+\panel{\key{Theorem 2.} In a completion, every $H_L$ has rank two. Take the cross product of two independent rows of any one $H_L$ to obtain the coefficients of $a_1$. Recover $a_2$ by the remainder in (5). The four resulting pairs coincide up to a common scalar for each pair.}
+\subhead{Scope of the determinant test}
+Rank three rules out every nonzero global pair. Rank zero or one rules out a coprime quadratic pair, even if the other moduli cut the global kernel down to a line. The argument applies after any relabeling with constants normalized again as in [1].
+
+\sect{The remaining checks}
+\panel{\key{Corollary.} After the constant test, choose any one local matrix. The following procedure accepts precisely the prescribed sextics admitting a completion.}
+\begin{enumerate}
+\item Require rank two. Recover $(a_1,a_2)$ as in Theorem 2. Homogenize both to degree two and require their gcd to be one.
+\item Test the remaining congruences of (4). Equivalently, including the chosen condition again, check the two divisibilities in Theorem 1.
+\item Take the three exact quotients in (2). Require all five quadratics to be nonzero and all fifteen factors to be pairwise coprime in homogeneous coordinates.
+\end{enumerate}
+Necessity follows from Theorems 1 and 2 and [1]. For sufficiency, the recovered nonzero pair spans its local space. It survives the other tests, so the global space is the same line. The matrix of [1] has rank five. Its factor checks hold by step 3. By [1, Theorem 1] we may set $f_1=0$ and
+\[
+ f_j=c_{1j}b_{1j}\prod_{u\notin\{1,j\}}a_u
+ \prod_{\{u,v\}\cap\{1,j\}=\varnothing} b_{uv}\qquad (j>1),
+\]
+where the second product runs over unordered pairs. This gives the required completion.\finish
+
+\subhead{An example with a repeated modulus}
+Take $L=x^6$ and $R=1+x-x^3+x^5$. Then
+\[
+ H_L=\begin{pmatrix}1&0&-1\\0&-1&0\\-1&0&1\end{pmatrix},
+ \qquad u=1+x^2,\qquad v=1+x+x^2.
+\]
+Indeed $Ru-v=x^7$. Replacing $R$ by $R+x^4$ makes the matrix invertible. Both residues are units. The calculation uses all six powers of the local parameter, even though $L$ has just one distinct root.
+
+\subhead{Why agreement still matters}
+For the abstract congruences take $L_i=(x-i)^6$ for $i=0,1,2,3$. Use the ratio $v/u$ above at the first three moduli and $(v+1)/u$ at the fourth. Each pair is coprime and each local rank is two. Their lines disagree, so there is no nonzero global pair. This example concerns interpolation alone. We do not assert that these residues come from ten sextics satisfying (1).
+
+\sect{The global rank in every auxiliary degree}
+Let $D=b_{12}b_{34}b_{35}b_{45}$. The Chinese remainder theorem combines (4) into $v\equiv Ru\bmod D$ with a unique residue $R$ of degree below 24. Write $W_d$ for the space of such pairs of degree at most $d$ in the affine chart, or equivalently homogeneous pairs of degree $d$. Put $\mu=\min\{d:W_d\ne0\}$ and $z_+=\max(z,0)$.
+
+\panel{\key{Theorem 3.} For all $d\ge0$,
+\[
+ 0\le\mu\le12,\qquad
+ \dim W_d=(d-\mu+1)_++(d-23+\mu)_+ . \tag{6}
+\]
+In particular, the rank in [1] is $3+\min(\mu,3)$.}
+
+\subhead{An elementary basis argument}
+The polynomial pairs form a free $\Q[x]$-module with basis $(1,R),(0,D)$ by division. Define row degree as the maximum component degree. If the two leading coefficient vectors are dependent, subtract a scalar times a power of $x$ times the lower-degree row from the higher-degree row to cancel the latter's leading term. Break ties arbitrarily. This preserves the basis and lowers the sum of row degrees. The determinant remains $\pm D$, so the process terminates.
+
+Order the resulting rows by degrees $\alpha\le\beta$. Their leading vectors are independent, hence $\alpha+\beta=24$. In a polynomial combination with coefficients $A,B$ the degree is exactly $\max(\deg A+\alpha,\deg B+\beta)$, taking $\deg0=-\infty$. Therefore $\mu=\alpha$ and counting coefficients gives (6). Put $d=2$ and use Theorem 1 for the rank.\finish
+
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$\mu$ & $\dim W_2$ & Rank of the 42 rows & Completion\\\midrule
+0 & 3 & 3 & Impossible\\
+1 & 2 & 4 & Impossible\\
+2 & 1 & 5 & Requires factor checks\\
+$3$ through $12$ & 0 & 6 & Impossible\\\bottomrule
+\end{tabular}
+\end{center}
+The table gives implications. It does not assert that each case occurs for sextics satisfying (1).
+
+\subhead{Reference}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.71 --- A Six-Variable Test for Completing Ten Sextics at Degree Thirty. SD Lab LLC. \bref{10.5281/zenodo.25316032}}
+\end{document}
