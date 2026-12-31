@@ -1,0 +1,191 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.74 — One Global Rank Test for Degree-Thirty Completion},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25325991},pdfkeywords={Binary forms, Quartic forms, Plücker relations, Hankel matrices, Polynomial congruences, Coprimality}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.74}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 18 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt}\setlength\emergencystretch{1.5em}\linespread{1.115}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.74\par}
+{\sffamily\bfseries\color{ink}\fontsize{18}{22}\selectfont One Global Rank Test for\\Degree-Thirty Completion\par}
+\medskip
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25325991}\par}
+
+\subhead{Abstract}
+For ten pairwise coprime rational binary sextics that pass the constant test, the global matrix of GST v3.73 has rank five or six. Rank five is equivalent to completion. In that case all forty local Hankel matrices have rank two, so the ten local checks can be omitted. The proof uses a quartic in the five centered values. The prescribed zeros, counted twice with multiplicity, account for its entire degree. A common factor of the differences would force extra vanishing. We also give a bound for arbitrary common input degree and an extension to unequal degrees. Existence in degree thirty remains open.
+
+\subhead{The completion problem}
+Write $S_d=\Q[X,Y]_d$ and let $E$ be the ten unordered pairs of labels in $\{1,\ldots,5\}$. Fix nonzero, pairwise coprime $b_{ij}=b_{ji}\in S_6$. We seek five distinct $F_i\in S_{30}$ with $F_1=0$, $\gcd_i F_i=1$ and
+\[
+ \deg\gcd_{i<j<k}\big((F_j-F_i)(F_k-F_i)(F_k-F_j)\big)=70.
+\]
+For each irreducible factor of this gcd, group the labels by equality modulo its full power in the gcd. The product of powers with smaller class $\{i,j\}$ must equal $b_{ij}$ up to scale, as in [1].
+
+\panel{\key{Theorem 1.} Apply the constant test of [1]. Failure excludes completion. On success, form the $24\times6$ matrix $M$ of Section 1. Then
+\[
+ \boxed{\ \text{completion}\ \Longleftrightarrow\ \ker M\ne0\
+             \Longleftrightarrow\ \operatorname{rank}M=5.\ }
+\]
+Every nonzero kernel vector yields a completion. If the kernel is zero, the rank is six.}
+
+The test in [2] checks ten local ranks once the global kernel is nonzero. We show that a local rank drop would force all five $F_i$ to coincide at some point. The quartic bound in Section 2 excludes that coincidence, even at a multiple root. Section 3 then recovers all forty local ranks without computing them.
+
+\sect{From six coefficients to five forms}
+The constant test seeks $c_{ij}\in\Q^\times$ for $i<j$, normalized by $c_{1j}=1$ for $j>1$ and $c_{23}=1$. Extend by antisymmetry. With $P_{ij}=c_{ij}b_{ij}^2$ require
+\[
+ P_{ij}P_{kl}-P_{ik}P_{jl}+P_{il}P_{jk}=0
+ \qquad(i<j<k<l). \tag{1}
+\]
+Use [1] to solve for the constants. For $p=ij$ let $E_p$ consist of $p$ and its three disjoint pairs. Put
+\[
+ B=\prod_{e\in E}b_e,\qquad Q_{ij}=c_{ij}\prod_{e\in E_p} b_e.
+\]
+Thus $Q_{ij}$ has degree 24. Define $T_d\subset S_d^5$ by
+\[
+ Q_{ij}a_k=Q_{ik}a_j-Q_{jk}a_i
+ \qquad(i,j,k\ \text{distinct}). \tag{2}
+\]
+
+\subhead{The global matrix}
+Use an affine chart preserving all ten degrees. For $p=ij$ with $i<j$ and $e\in E_p$, take $k$ outside $p$, requiring $k\in e$ when $e\ne p$. Both $Q_{ik}$ and $Q_{jk}$ are units modulo $b_e$. Set
+\[
+ R_{p,e}=Q_{jk}Q_{ik}^{-1}\bmod b_e,\qquad
+ v-R_{p,e}u\equiv0\pmod{b_e}. \tag{3}
+\]
+At $p=12$ the four moduli are $b_{12}, b_{34}, b_{35}, b_{45}$. Stack the six remainder coefficients for each of the four moduli. This gives $M$ on the six coefficients of two polynomials $u,v$ of degree at most two.
+
+The ratio in (3) is independent of the permitted choice of $k$ [2, paragraph preceding Lemma 1]. By [2, Lemma 1], projection onto the first two entries identifies $T_2$ with $\ker M$. By [2, Section 1], completion is equivalent to a tuple in $T_2$ for which the five entries and ten input forms are all nonzero and pairwise coprime.
+
+\subhead{Differences before any factor check}
+For $a\in T_d$ define
+\[
+ D_{ij}=Q_{ij}\prod_{\ell\notin\{i,j\}}a_\ell,\qquad
+ F_1=0,\quad F_j=D_{1j}\quad(j>1). \tag{4}
+\]
+Multiplying (2) by the two remaining entries gives $D_{ij}+D_{jk}=D_{ik}$, so $F_j-F_i=D_{ij}$. If $i,j$ lie in the same class of $e\mid e^c$, then $e\in E_{ij}$ and $b_e$ divides this difference.
+
+For $d=2$, suppose that all fifteen factors are nonzero and pairwise coprime. Each irreducible factor then occurs in the triple-product gcd with its full exponent. Every triple has two labels in the same class, and a triple meeting both classes has just one such pair. Here $a_i$ corresponds to the split of $i$ from the other four labels. Thus the gcd has degree $10\cdot6+5\cdot2=70$.
+
+\sect{A quartic bound for two-class congruences}
+For five distinct forms $F_i\in S_n$, put $y_i=F_i-\frac15\sum_jF_j$. Write $p_k(y)=\sum_i y_i^k$ and define
+\[
+ \Phi(y)=30p_4(y)-7p_2(y)^2,\qquad
+ H=\gcd_{i<j}(F_j-F_i).
+\]
+Let $b_e$ now be any nonzero pairwise coprime binary forms, allowing constants. Suppose $b_e\mid F_j-F_i$ whenever $i,j$ lie in the same class of $e\mid e^c$.
+
+\panel{\key{Lemma 2.} With $B=\prod_e b_e$ one has
+\[
+ B^2H^2\mid\Phi(y),\qquad \Phi(y)\ne0,\qquad
+ \deg B+\deg H\le 2n. \tag{5}
+\]
+If $\deg B=2n$, then $H$ is constant and $\Phi(y)=C B^2$ for some $C\in\Q_{>0}$.}
+
+\subhead{Nonvanishing over the reals}
+On the compact set $\sum y_i=0$, $p_2=1$, minimize $p_4$. The constraint gradients are independent. Each coordinate at an extremum solves the same equation $4x^3=\lambda x+\nu$. Thus the coordinates take two or three distinct values. For two values, the multiplicities $1+4$ and $2+3$ give $p_4=13/20$ and $7/30$, respectively.
+
+For three values, their unweighted sum is zero by the cubic, and their weighted sum is zero by centering. With multiplicities $3+1+1$ the tripled value is zero, giving $p_4=1/2$. With $2+2+1$ the singleton is zero, giving $p_4=1/4$. Thus $\Phi\ge0$ with strict inequality at five distinct real values. A rational specialization avoiding the finitely many difference zeros proves nonvanishing.
+
+\subhead{Divisibility, including repeated factors}
+Let $v_e$ have entries $3$ on $e$ and $-2$ elsewhere. Then $\Phi(v_e)=0$ and $\nabla\Phi(v_e)=720(1,1,1,1,1)$. A centered tuple constant within classes modulo $b_e$ has the form $u v_e+b_e w$ with $w$ centered, by taking $u$ to be the difference of the two class means (pair minus triple) divided by five. In the expansion of $\Phi$, the constant and linear terms in $b_e w$ vanish. Hence $b_e^2\mid\Phi$.
+
+Since $5y_i=\sum_j(F_i-F_j)$, each $y_i$ is divisible by $H$. For labels in the same class, $b_e\mid H(y_j/H-y_i/H)$, so the corresponding difference of the quotients is divisible by $b_e/\gcd(b_e,H)$. Apply the preceding argument to $y/H$ with these pairwise coprime moduli. By homogeneity,
+\[
+ H^4\big(B/\gcd(B,H)\big)^2\mid\Phi(y).
+\]
+Since $\gcd(B,H)\mid H$, this implies the divisibility in (5). The degree of $\Phi(y)$ is $4n$, and positivity at a specialization gives the sign of $C$ in the equality case.\finish
+
+\sect{Why every nonzero solution works}
+\subhead{Proof of Theorem 1}
+Take $0\ne a\in T_2$. No component vanishes identically. Indeed if $a_i=0$, choose any $j\ne i$ and a third label $k$. Equation (2) implies $b_{ij}\mid Q_{ik}a_j$. Since $b_{ij}$ is coprime to $Q_{ik}$, its degree forces $a_j=0$ for every $j$, a contradiction.
+
+All differences in (4) are therefore nonzero and have degree $24+3\cdot2=30$. They satisfy the congruences of Lemma 2. Since $\deg B=60=2\cdot30$, we obtain
+\[
+ \Phi(y)=C B^2,\qquad \gcd_{i<j}(F_j-F_i)=1. \tag{6}
+\]
+In particular the five values cannot all coincide at any point of the projective line over $\overline{\Q}$. Such a point would contribute a common factor over $\Q$ via its conjugates.
+
+\panel{\key{The two possible overlaps.} At a zero of $a_i$, all four $F_j$ with $j\ne i$ coincide by (4). If another $a_k$ vanishes, the two sets of four overlap and all five values coincide. If any $b_e$ vanishes, the class containing $i$ has a second label, so again all five coincide. Both cases contradict (6).}
+
+This proves pairwise coprimality of all fifteen forms, including at infinity. The criterion in Section 1 now gives completion. Conversely, any completion supplies a nonzero element of $T_2$ by the same criterion.
+
+If $\mu=\min\{d:T_d\ne0\}$ were below two, multiplying a nonzero minimal tuple by any form of degree $2-\mu$ would give an element of $T_2$ with a common factor. Hence $\mu=2$. The dimension formula in [2, Section 2] gives $\operatorname{rank}M=3+\mu=5$, leaving exactly one free scalar. A zero kernel gives rank six.\finish
+
+\subhead{Consequence for all forty local matrices}
+Write $R_{p,e}/b_e=\sum_{j\ge0}s_j x^{-j-1}$ at infinity using the remainder in (3). For $p=ij$ let $g_p=\gcd(a_i,a_j)$. By [2, Theorem 2], when the global kernel is nonzero,
+\[
+ \operatorname{rank}(s_{m+n})_{0\le m,n\le2}
+ =\mu-\deg g_p+\deg\gcd(g_p,b_e)=2. \tag{7}
+\]
+There are ten pivots and four moduli at each pivot. Thus all forty local ranks equal two whenever the global kernel is nonzero. This implication does not establish the existence of a rank-five input.
+
+\sect{Degree bounds beyond sextics}
+Keep the product definition of $Q_{ij}$ and equations (2), with arbitrary nonzero antisymmetric constants $c_{ij}$ and pairwise coprime nonzero forms $b_e$. The following statements concern solutions of (2) and do not require (1).
+
+\subhead{Equal input degrees}
+Suppose $\deg b_e=m>0$ for all $e$ and $0\ne a\in T_d$. If $d<m$, the first paragraph of Section 3 shows that every entry is nonzero. Lemma 2 gives
+\[
+ 10m\le 2(4m+3d),\qquad\text{so}\qquad d\ge\lceil m/3\rceil. \tag{8}
+\]
+The bound also holds for $d\ge m$. If $3d=m$, the argument of Section 3 forces pairwise coprimality of the fifteen forms.
+
+\panel{\key{Theorem 3.} Let $\alpha_i\ge0$ be integers with $q=\sum_i\alpha_i>0$, and prescribe $\deg b_{ij}=q-\alpha_i-\alpha_j$. For a nonnegative integer $r$, seek solutions of (2) with $a_i\in S_{\alpha_i-r}$, taking $S_j=0$ for $j<0$. There is no nonzero solution for $r>0$. At $r=0$ any nonzero solution has all fifteen factors nonzero and pairwise coprime, and is unique up to a common scalar.}
+
+\subhead{Proof}
+We have $\deg B=6q$ and $\deg Q_{ij}=2q+\alpha_i+\alpha_j$. For fixed $i$, the four $Q_{ij}$ have gcd one. Indeed, each $b_e$ is absent from a product $Q_{ij}$ with $ij$ meeting $e$ in exactly one label. If $a_i=0$, (2) gives $a_j=LQ_{ij}$ for all $j\ne i$ with a common rational function $L$. The gcd forces $L$ to be polynomial, impossible for nonzero $L$ by degree.
+
+For a nonzero tuple, (4) now gives distinct forms of degree $3q-3r$. Thus $6q\le 2(3q-3r)$, forcing $r=0$. Equality gives the coprimality conclusion exactly as in Section 3.
+
+For two nonzero solutions $a,a'$, the minors $a_i a'_j-a_j a'_i$ are a common rational multiple of $Q_{ij}$. Indeed (2) expresses $Q$ as the exterior product of $a$ and the row $(Q_{1j}/a_1)_j$, with $Q_{11}=0$, and expresses $a'$ in their span. The row gcd forces the multiplier to be polynomial. Each nonzero minor would have degree $\alpha_i+\alpha_j$, which is $2q$ less than $\deg Q_{ij}$. Hence all minors vanish. The two primitive tuples are therefore constant multiples of each other.\finish
+
+\sect{A square class and a test of the bound}
+\subhead{A restriction on the five quadratics}
+In Theorem 1 suppose the rank is five. Set $\delta=C/8$ using (6). At a root $z$ of $a_i$, the four other values coincide and their difference from $F_i$ is a nonzero number $w$ up to sign. Since $\Phi$ there equals $8w^4$ and $B(z)\ne0$,
+\[
+ \delta=\big(w^2/B(z)\big)^2. \tag{9}
+\]
+Both $w^2$ and $B(z)$ scale with degree $60$, so the ratio is independent of the representative of $z$. Thus if $\delta$ is nonsquare over $\Q$, each quadratic is irreducible, and all five split over the same real quadratic field $\Q(\sqrt\delta)$. Indeed each root field has degree at most two and contains this field.
+
+\subhead{An equality example for Lemma 2}
+Let $v_e$ be as in Section 2 and take
+\[
+ y=X^2v_{34}+XY(v_{13}-v_{24})+Y^2v_{12}.
+\]
+The five entries are distinct. The moduli at $12,34,13,24$ are $X,Y,X-Y,X+Y$, respectively, with all other moduli one. Substitution gives
+\[
+ \Phi(y)=75000\,X^2Y^2(X-Y)^2(X+Y)^2.
+\]
+Replacing $X,Y$ by $X^s,Y^s$ for $s\ge2$ also tests repeated factors. This illustrates equality in (5) without supplying a sextic completion.
+
+\subhead{Verification and scope}
+The quartic on the centered hyperplane is unique up to scale among quartics singular at all ten $v_e$. To check this, eliminate $y_5$ and use the 35 monomials in four variables of degree four in ascending lexicographic exponent order. Stack the four partials at each $v_e$ in lexicographic pair order. The first 34 columns and rows $1$--$29,31,32,33,35,37$ (one-based) have determinant $-2^{26}5^{77}$. The nonzero quartic $\Phi$ lies in the kernel, so the rank is exactly 34. The code verifies the minor and kernel vector. Theorem 1 is independent of this calculation.
+
+The decision code uses only the constant test and $M$ after input validation. The matrix tests use synthetic data. We have no example of ten sextics passing both stages.
+
+\subhead{References}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.71 --- A Six-Variable Test for Completing Ten Sextics at Degree Thirty. SD Lab LLC. \bref{10.5281/zenodo.25316032}\par
+[2] Okino, K. (2026). Generative Structural Theory v3.73 --- Ten Hankel Ranks Detect Common Factors in Degree-Thirty Completion. SD Lab LLC. \bref{10.5281/zenodo.25325974}\par}
+\end{document}
