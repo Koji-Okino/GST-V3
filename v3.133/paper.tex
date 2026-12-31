@@ -1,0 +1,843 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=29mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{colortbl}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.133 — A Nonreal Split and Bounds on Endpoint Directions for Five Binary Forms of Degree Nine},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25560155},pdfkeywords={Binary forms, Vandermonde products, Nonreal roots, Scale fibers, Resultants, Intersection multiplicity}}
+% Preserve large parentheses when the PDF is copied as text.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.133}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 24 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{7pt}\setlength\emergencystretch{1.5em}\linespread{1.24}\raggedbottom\renewcommand{\arraystretch}{1.23}
+\setlength\abovedisplayskip{9pt}\setlength\belowdisplayskip{9pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{\mbox{DOI #1}}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Res}{\operatorname{res}}
+\setcounter{MaxMatrixCols}{13}\begin{document}
+\righthyphenmin=2\relax
+\frenchspacing\clubpenalty=9000\widowpenalty=9000\displaywidowpenalty=9000
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.133\par}
+
+
+{\sffamily\bfseries\color{ink}\fontsize{15}{20}\selectfont A Nonreal Split and Bounds on Endpoint Directions\\for Five Binary Forms of Degree Nine\par}
+\medskip
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25560155}\par}
+
+\subhead{Abstract}
+Consider five distinct real binary forms of degree nine, including zero, with gcd one. Suppose the gcd of their ten triple Vandermonde products has degree greater than 18. We prove that the quadratic split with smaller block $\{1,2\}$ has two nonreal conjugate roots. If one split is double, comparison in reciprocal coordinates reduces 73 signed orders to 52 in the chosen representatives, with at most 46 reflection classes.
+
+For complex scale fibers of length three with constant auxiliary polynomial, fixing $t=p/x$ and $w=q/y$ leaves at most two endpoint directions. Without fixing ratios, we lower the bound from 734 to 606. A rational curve contributes eight units of intersection multiplicity and two coordinate boundaries contribute 60 each after perturbation. The bounds include nonreduced fibers. Realizability remains open.
+
+\section{\textcolor{ink}{\sffamily Which split must be nonreal?}}
+
+Let $F_1,\ldots,F_5$ be the forms in the abstract. Our degree hypothesis is
+
+{\small
+\[
+\deg\gcd_{i<j<k}\big((F_i-F_j)(F_i-F_k)(F_j-F_k)\big)>18.\tag{1}
+\]}
+
+The split with block $\{1,2\}$ is distinguished by the two singleton splits. Its simple real roots are already ruled out by the odd orders. A double root is invisible in those orders. We exclude it using a simple pole in one chart and the proposed double in the other.
+
+The complex bounds concern the same split degrees. The arguments in Sections 3--5 use no real order assumption.
+
+\cont{The profile and its symmetries}
+
+Use the pairwise coprime split factors of [2, Section 1]. At a root of a factor $C$, the forms agree within each of two blocks to at least the multiplicity of the root. The two block values are distinct. Digits denote the labels in the smaller block $B_C$.
+
+{\small
+\[
+\begin{array}{c|cccccccccccc}
+C&A&B&F&G&H&I&J&K&L&M&N&O\\\hline
+B_C&1&2&12&13&14&15&23&24&25&34&35&45\\
+\deg C&1&1&2&1&2&2&2&1&2&1&2&2
+\end{array}\tag{2}
+\]}
+
+\panel{\key{Theorem 1.} The quadratic split $F$ has two nonreal conjugate roots. If exactly one split is double, at most 52 signed orders remain in the chosen representatives, giving at most 46 reflection classes. With ten distinct real marks the doubled block contains label 5.}
+
+\key{Proof.} On a continuous half-turn of lifts, use upper case when the smaller block takes the higher value and lower case otherwise. On the next half-turn all signs reverse. The 48 candidate orders of real marks of odd multiplicity have fourteen representatives [1, Section 7 and the orbit table]. None contains $F$ in either case.
+
+Every permutation preserving (2) preserves $\{1,2\}$, the set of labels of singleton splits. In fact the only permutations are the identity and $(12)(34)$. Reversal and lift changes also preserve absence. Thus $F$ cannot have a simple real root.
+
+By [4, Theorem 1] at most one split is double. In that case list the double once as well. We start from the 73 words of [5, (28)]. Each missing quadratic is now a conjugate pair. We call such pairs hidden.
+
+\panel{The double case is the only remaining obstruction to a nonreal pair for $F$. In [5] it occurs in three words. The proof below supplies a separate integer identity for each.}
+
+\sect{Comparing two affine coordinates}
+
+Use the 165 primitive vectors $v\in\{-2,-1,0,1,2\}^5$ of sum zero with first nonzero entry positive. As in [5, (3)] put
+
+{\small
+\[
+P_v=\sum_{i=1}^5 v_iF_i,\qquad b_C=\sum_{i\in B_C}v_i,\qquad
+ e=9-\sum_{b_C=0}\deg C .\tag{3}
+\]}
+
+We call $C$ invisible to $v$ when $b_C=0$. The corresponding factors divide $P_v$ with full multiplicity. At a visible mark the row value equals $b_C$ times the difference between the two block values, smaller block first. Some linear mark is visible since $b_A=b_B=b_G=b_K=0$ would imply $v=0$.
+
+Number slots from zero and choose distinct positions $p,q$. As in the two-double calculation [2, (28)], choose an increasing chart $X$ with $p$ at infinity and $q$ at zero, and use $Y=-1/X$. We now allow either or both poles to be simple.
+
+In one chart, still denoted by $X$, write $b=b_{C_p}$ and let $c_9\ne0$ be the difference between the two degree-nine block coefficients, smaller block first. Then
+
+{\small
+\[
+\begin{aligned}
+ P_v/c_9&=bX^9-W_vX^8+\cdots,\\
+ W_v&=\sum_{i=1}^4 v_iW_i,\qquad
+ W_i=-[X^8](F_i-F_5)/c_9 .
+\end{aligned}\tag{4}
+\]}
+
+The four variables are common to all rows because $\sum v_i=0$. At a double pole, agreement also holds at degree eight. If $c_8$ is the analogous difference, we use just one variable [5, (5)].
+
+{\small
+\[
+W_v=bS,\qquad S=-c_8/c_9\qquad(\text{double pole}).\tag{5}
+\]}
+
+At a simple pole only degree nine is forced to agree within each block. Replacing the four $W_i$ by the single $S$ there would impose an unwarranted first derivative condition. The variables in the two charts are separate.
+
+\cont{Signs after a cut at the pole}
+
+Read after $p$, reversing case when wrapping to the start. Write $\eta_i$ for a finite sign in this list and $\eta_p^0$ for the original sign at $p$. Choose the chart lift accordingly. Positive infinity ends the half-turn from $p$, so $\sgn c_9=-\eta_p^0$. Use the analogous choice independently at the other pole.
+
+Let $D_v$ be the monic product of all finite invisible factors. Include the other root of an invisible simple quadratic pole. Let $r_i$ count invisible real roots to the right of $x_i$, with multiplicities. The monic hidden quadratics are positive on the real line. At every visible finite mark,
+
+{\small
+\[
+\sigma_i=\operatorname{sgn}\frac{P_v(x_i)}{c_9D_v(x_i)}
+ =-\eta_i\eta_p^0\operatorname{sgn}(b_{C_i})(-1)^{r_i}.\tag{6}
+\]}
+
+\key{Invisible simple pole.} Here $b=0$ and $\deg D_v=8-e$. The quotient $P_v/(c_9D_v)$ has degree at most $e$. If the list of finite visible signs $\sigma_i$ has $e$ changes and is nonempty, all $e$ roots are forced into bounded gaps. The quotient has degree exactly $e$ and leading coefficient $-W_v$. Thus
+
+{\small
+\[
+-\sigma_{\rm last} W_v>0 .\tag{7}
+\]}
+
+This also covers $e=0$. We impose no such condition at an invisible double pole, where the next coefficient would be needed.
+
+\key{Visible pole.} Now $b\ne0$ and $P_v/(bc_9D_v)$ is monic of degree $e$. Write $T_v$ for the sum of the roots of $D_v$. Its hidden contributions are the two-root sums. The residual root sum is
+
+{\small
+\[
+z_v=W_v/b-T_v,\qquad Z_v=|b|z_v=\operatorname{sgn}(b) W_v-|b|T_v .\tag{8}
+\]}
+
+\cont{Root sums in reciprocal charts}
+
+For a visible pole insert the end signs $(-1)^e,1$ before and after the finite list $\sigma_i\sgn b$. Each change forces a root in the open gap. If there are $e$ changes, each such gap contains one simple root, which can coincide with an invisible mark. For $e>0$ use each bound with all its endpoints finite, writing the forced gaps as $(l_j,r_j)$. For $e=0$ use $Z_v=0$.
+
+{\small
+\[
+Z_v-|b|\sum_j l_j>0,\qquad |b|\sum_j r_j-Z_v>0 .\tag{9}
+\]}
+
+Include the positive adjacent coordinate differences. Multiply every strict linear inequality in $X$ by every one in $Y$. Multiply each linear equality, including $X_q=Y_p=0$ in the respective charts, by each variable of the other chart.
+
+Write $C_0$ for $X_iY_i$ at the first common finite mark after $p$. Every such product is $-1$. For the two sums $s_X,s_Y$ of a hidden pair $\xi,\bar\xi$ in the two charts we have
+
+{\small
+\[
+\begin{gathered}
+ X_iY_i=C_0<0\quad(i\ne p,q),\\
+ 4C_0<s_Xs_Y=-4(\operatorname{Re}\xi)^2/|\xi|^2\le0 .
+\end{gathered}\tag{10}
+\]}
+
+For a row visible at both poles the same residual divisor is read in both charts. A linear residual has $z_X z_Y=C_0$. For a quadratic residual with roots $\rho_1,\rho_2$ in $X$ neither root is zero or infinite. Thus
+
+{\small
+\[
+z_X z_Y=-\frac{(\rho_1+\rho_2)^2}{\rho_1\rho_2}.\tag{11}
+\]}
+
+Both sums $z_X,z_Y$ refer to the same row $v$. Multiplying the row polynomial by a nonzero scalar in either chart changes neither sum. The product formula uses the fact that division by the full invisible divisor commutes with the projective change of coordinate, up to a scalar.
+
+\cont{Three tests for a quadratic residual}
+
+Since $q$ is visible, zero cannot be interior to a forced gap. When both roots are forced their signs are known. With no change the monic residual is positive at the visible mark $X_q=0$, so $\rho_1\rho_2>0$. We impose
+
+{\small
+\[
+\begin{array}{l|l}
+ \text{forced gaps}&\text{condition}\\\hline
+ \text{two on the same side of zero}&z_X z_Y<4C_0\\
+ \text{one on each side}&z_X z_Y\ge0\\
+ \text{none}&z_X z_Y\le0
+\end{array}\tag{12}
+\]}
+
+The first inequality is strict since $(\rho_1-\rho_2)^2>0$ in that case. In the last case we need no distinction between real and conjugate roots. In all tests we clear only positive denominators $\lvert b\rvert$ using the scaled sums.
+
+\subhead{How to read a certificate}
+
+Write the bilinear tests as $D_i>0$, $E_j=0$, $N_k\ge0$. For each word on the next page the archive gives integers with
+
+{\small
+\[
+\begin{gathered}
+ \sum_i a_i D_i+\sum_j b_j E_j+\sum_k c_k N_k\equiv0,\\
+ a_i,c_k\ge0,\qquad \sum_i a_i>0 .
+\end{gathered}\tag{13}
+\]}
+
+The verifier checks every coefficient of the identity. At a realization the left side would be positive. This excludes the word. The coefficients of equalities may have either sign.
+
+The programs \texttt{bilinear133.py} and \texttt{second133.py} expand sparse products and dense matrices, respectively. The latter computes signs again with projective lifts $(1,i)$ for slot $i$. Their positions serve only to read cyclic order and signs. All identities retain formal variables.
+
+\subhead{A sign in the first certificate}
+
+In the first word of (14) put $G$ at infinity and $F$ at zero. For $v=(0,0,0,1,-1)$ the pole is invisible and $e=0$. The finite list reads $\mathrm{k\,b\,M\,f\,a}$. At the last visible mark $M$ there are three invisible real roots to its right, counting the double twice. Thus $\sigma_M=1$ and (7) gives $-W_4>0$.
+
+\cont{The 21 excluded orders}
+
+Here $Q$ is the doubled letter. The two slot numbers count from zero, and the final column counts nonzero integer weights.
+
+{\footnotesize
+\[
+\begin{array}{r|l|c|rr|r}
+\text{seed}&\text{order}&Q&p&q&\text{weights}\\\hline
+2&\mathtt{AGkbMf}&F&1&5&142\\
+2&\mathtt{AGkbfM}&F&2&4&137\\
+4&\mathtt{AGkIIbfM}&F&2&6&178\\\hline
+22&\mathtt{AllGNkIIbM}&N&5&4&237\\
+22&\mathtt{AllGkIINbM}&N&4&7&218\\
+22&\mathtt{AllGokIIbM}&O&3&4&225\\
+22&\mathtt{AollGkIIbM}&O&4&1&213\\
+23&\mathtt{AollGkNNbM}&O&4&1&210\\
+39&\mathtt{AmBinnKgOO}&I&5&3&152\\
+39&\mathtt{AmBnnKgOOL}&L&5&9&218\\\hline
+6&\mathtt{AGkNNIbllM}&I&1&3&238\\
+6&\mathtt{AGkNNblolM}&O&2&3&258\\
+13&\mathtt{AIbMiKgOOL}&L&5&6&275\\
+23&\mathtt{AllGkNNIbM}&I&3&4&276\\
+39&\mathtt{AjmBnnKgOO}&J&6&7&290\\
+39&\mathtt{AmBnHnKgOO}&H&6&7&290\\
+39&\mathtt{AmBnnKgOjO}&J&5&6&289\\
+39&\mathtt{AmhBnnKgOO}&H&6&7&290\\\hline
+11&\mathtt{AINblGkImL}&N&2&5&115\\
+16&\mathtt{AIkGlbImLO}&O&2&9&138\\
+16&\mathtt{AIkGlbNImL}&N&3&6&129
+\end{array}\tag{14}
+\]}
+
+There are $2039+2474+5=4518$ weights on strict tests, equalities and weak tests. The first three rows exhaust the proposed doubles of $F$. Since $F$ also has no simple real root, it has a nonreal conjugate pair in every case.
+
+\cont{The remaining orders}
+
+The doubled letter is the unique quadratic label occurring once. The seed indices are those of [1].
+
+{\footnotesize
+\[
+\begin{array}{r|l}
+\text{seed}&\text{orders}\\\hline
+1&\mathtt{AGNkbllM}\quad \mathtt{AGkIbllM}\quad \mathtt{AGkNbllM}\quad \mathtt{AGkblolM}\\
+&\mathtt{AGokbllM}\quad \mathtt{AoGkbllM}\\
+2&\mathtt{AGNkbM}\quad \mathtt{AGkIbM}\quad \mathtt{AGkNbM}\quad \mathtt{AGkbHM}\\
+&\mathtt{AGkbMJ}\quad \mathtt{AGkbMi}\quad \mathtt{AGkbMl}\quad \mathtt{AGkbiM}\\
+&\mathtt{AGkblM}\quad \mathtt{AGokbM}\quad \mathtt{AlGkbM}\quad \mathtt{AoGkbM}\\
+4&\mathtt{AGNkIIbM}\quad \mathtt{AGkIINbM}\quad \mathtt{AGkIIbMJ}\quad \mathtt{AGkIIblM}\\
+&\mathtt{AGkNIIbM}\quad \mathtt{AGokIIbM}\quad \mathtt{AlGkIIbM}\quad \mathtt{AoGkIIbM}\\
+5&\mathtt{AGNkImBi}\quad \mathtt{AGkImBiJ}\quad \mathtt{AGkImBil}\quad \mathtt{AGkImBni}\\
+&\mathtt{AGkNImBi}\quad \mathtt{AGokImBi}\quad \mathtt{AlGkImBi}\quad \mathtt{AoGkImBi}\\
+7&\mathtt{AGkNNIbM}\quad \mathtt{AGkNNbHM}\quad \mathtt{AGkNNbMJ}\quad \mathtt{AGkNNblM}\\
+&\mathtt{AGkNhNbM}\quad \mathtt{AGokNNbM}\quad \mathtt{AlGkNNbM}\quad \mathtt{AoGkNNbM}\\
+8&\mathtt{AGNNkIbM}\quad \mathtt{AGNNkbMi}\quad \mathtt{AGNNkbMl}\quad \mathtt{AGNNkblM}\\
+&\mathtt{AGNNokbM}\quad \mathtt{AlGNNkbM}\\
+10&\mathtt{AGNookIIbM}\quad \mathtt{AGookIIblM}\quad \mathtt{AlGookIIbM}\\
+13&\mathtt{AINbMiKgOO}
+\end{array}\tag{15}
+\]}
+
+Read backwards from $B$, switching case across the seam. Apply $(12)(34)$ and take the lift starting at upper-case $A$. The twelve words in seed 2 form six disjoint pairs, leaving at most $52-6=46$ classes. Counts by number of real marks and doubled letter are
+
+{\footnotesize
+\[
+\begin{array}{c|rrrrrrr|r}
+ &F&H&I&J&L&N&O&\text{total}\\\hline
+ 6&0&1&3&1&3&2&2&12\\
+ 8&0&2&4&3&9&8&10&36\\
+ 10&0&0&0&0&2&2&0&4\\\hline
+ &0&3&7&4&14&12&12&52
+\end{array}\tag{16}
+\]}
+
+In the last row of cases only $L,N$ occur in this choice of representatives. Both blocks contain 5, fixed under the profile symmetries. This proves Theorem 1. \finish
+
+\sect{Two directions at fixed ratios}
+
+We now work over $\mathbb C$ with the scale construction of [3, Sections 3--6]. The letters below refer to this complex problem. A direction is $(u,v,[x:p:y:q])$. At scale $\rho\ne0$ the endpoint values $(I(0),L(0),L(1),I(1))$ equal $\rho(x,p,y,q)$. We consider fibers of scheme length three whose auxiliary polynomial is constant, that is, $h_1=0$.
+
+{\small
+\[
+t=p/x,\qquad w=q/y,\qquad R=v^2/u^2,\qquad z=y/x.\tag{17}
+\]}
+
+\panel{\key{Theorem 2.} For fixed $t,w$ at most two pairs $(R,z)$ occur on $\mathcal X$ below. In particular at most two endpoint directions with these ratios support such fibers, including nonreduced fibers.}
+
+The necessary system [5, (30)--(33)] consists of four quadratics in $z$.
+
+{\small
+\[
+\begin{gathered}
+T=t-1,\quad W=w-1,\quad J=T^2,\quad K=W^2,\quad q_*=tw-2,\\
+m=tw-1,\qquad n=(tw)^2-3tw+1,\\
+P=R+t(2-tw),\quad Q=1+Rw(2-tw),\quad D=P+RQ,\quad S=Q+Pz .
+\end{gathered}\tag{18}
+\]}
+
+{\small
+\[
+\begin{gathered}
+C=PQ(2-t+z(2-w)),\\
+U=C+tTD-PS,\qquad V=C+wWDz-QS,\\
+a=(1+t)JD+U-JC,\qquad b=(1+w)KDz+V-KC .
+\end{gathered}\tag{19}
+\]}
+
+{\footnotesize
+\[
+\begin{aligned}
+F&=a^2-4t^2DJU,\qquad G=b^2-4w^2DKzV,\\
+H&=KzRU-JV,\\
+L&=-JKS(P+Qz)+2KzU+2JV-wKza-tJb+2(t+w)zJKD .
+\end{aligned}\tag{20}
+\]}
+
+{\footnotesize
+\[
+\mathcal X=\{(t,w,R,z)\in\mathbb C^4:F=G=H=L=0,\ \ twRPQTWmnDz\ne0\}.\tag{21}
+\]}
+
+\cont{The nine coefficient rows}
+
+Every required direction maps to $\mathcal X$. There $tw\ne2$ by [3, Theorem 3] and $t^2\ne w^2$ by [4, Theorem 2]. For the determinant of three coefficient rows in $1,z,z^2$ use square brackets. The following divisions are exact [5, (34)].
+
+{\small
+\[
+f=\frac{[F,H,L]}{PJKm^2T},\qquad g=\frac{[G,H,L]}{QJKm^2W},\qquad
+ h_*=\frac{\operatorname{Res}_z(H,L)}{mPQJ^2K^2}.\tag{22}
+\]}
+
+All three have degree at most eight in $R$. They vanish at every required point by the common vector $(1,z,z^2)^{\mathsf t}$ and the common root of $H,L$. We work under the following open conditions.
+
+{\small
+\[
+s=t+w,\quad d=tw,\quad twTW(t-w)(d-1)(d-2)(d^2-3d+1)\ne0 .\tag{23}
+\]}
+
+\panel{\key{Lemma 1.} Under these open conditions the nine coefficient rows below, in columns $1,R,\ldots,R^{10}$, have rank nine.}
+
+{\small
+\[
+f,Rf,R^2 f,\quad g,Rg,R^2g,\quad h_*,Rh_*,R^2h_* .\tag{24}
+\]}
+
+\key{Proof.} Suppose the rank is at most eight. Interchanging $t,w$ reverses the nine slots of each octic, exchanges $f,g$ and fixes $h_*$ after reversal [3, (44)]. On eleven slots, reversal changes the shift $i$ to $2-i$. All maximal minors must vanish at both ordered pairs.
+
+We shall use three minors. Two suffice to restrict the product $d$ to a finite list. The third will rule out a degree-nine exceptional factor.
+
+\cont{From maximal minors to two resultants}
+
+Delete the indicated columns starting at zero. Divide by the listed powers of $t,w,T,W,m,q_*,n$ in this order, then take primitive parts. All divisions are exact and the factors are units on our open set.
+
+{\small
+\[
+\begin{array}{c|c|c|c}
+ &\text{deleted}&\text{exponents}&(\deg_t,\deg_w)\\\hline
+ A_0&4,5&(2,2,5,5,1,2,8)&(80,81)\\
+ B_0&3,4&(2,2,5,5,1,2,8)&(79,83)\\
+ C_0&5,10&(2,0,5,3,1,1,8)&(89,88)
+\end{array}\tag{25}
+\]}
+
+Let $Y^\circ(t,w)=Y(w,t)$. Convert the following primitive parts to symmetric coordinates $s,d$. Denote the results by $\mathcal A,\mathcal B,\mathcal C,\mathcal E$, respectively. They all vanish since $t\ne w$.
+
+{\small
+\[
+\frac{A_0-A_0^\circ}{t-w},\quad A_0+A_0^\circ,\quad
+ \frac{B_0-B_0^\circ}{t-w},\quad \frac{C_0-C_0^\circ}{t-w}.\tag{26}
+\]}
+
+Compute $t^i+w^i$ from $p_0=2,p_1=s,p_i=sp_{i-1}-dp_{i-2}$. Back substitution checks the conversion. Degrees in $s,d$ and total degree are
+
+{\small
+\[
+(44,73,80),\quad (45,74,81),\quad (46,73,82),\quad (46,80,88).\tag{27}
+\]}
+
+We obtain two univariate polynomials vanishing at $d$. Even if the $s$-degrees drop after specialization, the vector of powers at the common finite root kills the shifted rows of the Sylvester matrix.
+
+{\small
+\[
+U_1=\operatorname{Res}_s(\mathcal A,\mathcal B),\qquad
+ V_1=\operatorname{Res}_s(\mathcal A,\mathcal C).\tag{28}
+\]}
+
+\cont{The integer calculation}
+
+If the $s$-degrees are $a,b$ and total degrees are $e,l$, each Sylvester determinant term takes $b$ coefficients from the first input and $a$ from the second. The selected $s$-indices sum to $ab$, by subtracting the row shifts from the sum of all column indices. Thus the degree in $d$ is at most $be+al-ab$.
+
+{\small
+\[
+\begin{array}{c|rr}
+ &U_1&V_1\\\hline
+ \text{degree bound }N&5184&5264\\
+ \text{degree attained}&4965&5096
+\end{array}\tag{29}
+\]}
+
+At $d=7,\ldots,7+N$ the program \texttt{rank133.py} checks both input degrees in $s$, computes the integer resultants and interpolates exactly. It checks one further value at $8+N$. To describe the gcd set
+
+{\small
+\[
+\begin{gathered}
+ r=(d-3)(d^2-d-1)(2d^3-6d^2+4d-1),\\
+ k=2d-3,\qquad l=d^2-d+1,\\
+ \begin{aligned}
+ J_9={}&16d^9-288d^8+2164d^7-8888d^6+21860d^5\\
+ &-33128d^4+30620d^3-16369d^2+4421d-421 .
+ \end{aligned}
+\end{gathered}\tag{30}
+\]}
+
+Up to a nonzero rational constant, the degree-1116 gcd is
+
+{\small
+\[
+\gcd(U_1,V_1)\doteq d^{17}(d-1)^{401}(d-2)^{198}n^{228}(d-4)r k^2 l^4 J_9^3 .\tag{31}
+\]}
+
+The verifier checks the product identity directly, without needing irreducibility. The open conditions leave three possible vanishing factors.
+
+{\small
+\[
+D_1=d-4,\qquad D_2=rkl,\qquad D_3=J_9 .\tag{32}
+\]}
+
+\cont{Excluding the three exceptional sets}
+
+Suppose $D_i(d)=0$ for $i=1$ or $2$. Set $\kappa_1=4$, $\kappa_2=d+1$. For $Y=\mathcal A,\mathcal B$ exact division gives the first relation below. At a candidate point $Y_i$ must therefore vanish.
+
+{\small
+\[
+D_i\mid Y(\kappa_i,d),\qquad Y_i=\frac{Y(s,d)-Y(\kappa_i,d)}{s-\kappa_i}.\tag{33}
+\]}
+
+Indeed $s=d=4$ would force $t=w=2$. Also $s=d+1$ would give $TW=0$. This justifies both divisions at the corresponding points.
+
+For each pair below form $W_i=\operatorname{Res}_s(X,Y)$. At the prime $p_0=1\,000\,003$ the first three degrees are preserved. Bars denote reduction. The fourth degree refers only to the reduced resultant.
+
+{\footnotesize
+\[
+\begin{array}{c|c|rrr|r|c}
+ i&(X,Y)&\deg D_i&\deg_s X&\deg_s Y&\deg_d\overline W_i&\gcd(\overline D_i,\overline W_i)\\\hline
+ 1&(\mathcal A_1,\mathcal B_1)&1&43&44&4856&1\\
+ 2&(\mathcal A_2,\mathcal B_2)&9&43&44&4827&1\\
+ 3&(\mathcal A,\mathcal E)&9&44&46&5376&1
+\end{array}\tag{34}
+\]}
+
+The preserved $s$-degrees identify the reduced Sylvester determinant with the resultant of the reductions. A common complex root of $D_i,W_i$ would give a nonconstant primitive integral factor of both by Gauss's lemma. Since the leading coefficient of $D_i$ survives, this factor would still have positive degree modulo $p_0$. That contradicts the last column.
+
+This proves coprimality in characteristic zero in each case. The nine rows are independent, proving Lemma 1. \finish
+
+\cont{Eliminating eight coefficients}
+
+\key{Proof of Theorem 2.} Fix $t,w$ occurring on $\mathcal X$. In the nine-dimensional span of (24), impose the eight homogeneous conditions
+
+{\small
+\[
+[R^j]B_*(R)=0\qquad (j=3,4,\ldots,10).\tag{35}
+\]}
+
+The kernel has dimension at least one. Every nonzero member has degree at most two and vanishes at every required $R$. This gives at most two distinct values, including when some octic has lost degree.
+
+Each $R$ gives at most one $z$ by [3, Theorem 3]. With $x=1$ the reconstruction in [4, (53)] reads
+
+{\small
+\[
+p=t,\qquad y=z,\qquad q=wz,\qquad u=\frac{a}{2tDJ},\qquad v=\frac{b}{2wDKz}.\tag{36}
+\]}
+
+All denominators are nonzero on $\mathcal X$. This determines at most one direction per pair $(R,z)$. No step requires the three units of length to come from distinct scale values. \finish
+
+\subhead{A separate finite-field computation}
+
+The program \texttt{modular133.py} starts again from the quadratics, uses a cross product for the octics, expands the minors by Laplace expansion and solves for symmetric coefficients by triangular elimination. Direct resultants at both primes reproduce the monic gcd and the three coprimality tests.
+
+{\small
+\[
+\begin{gathered}
+ p_0=1\,000\,003,\quad p_1=998\,244\,353,\\
+ (\deg\overline U_1,\deg\overline V_1,\deg\gcd)=(4965,5096,1116).
+\end{gathered}\tag{37}
+\]}
+
+\sect{Counting directions without fixed ratios}
+
+\panel{\key{Theorem 3.} At most 606 complex endpoint directions support a scale fiber of length three with $h_1=0$. They give at most 303 reflection orbits and contribute at most 1818 to the sum of the scale fiber lengths.}
+
+\key{Proof.} We return to the torus with coordinates $(u,v,t,w,z)$. Symbols in Sections 4 and 5 refer to the system [3, (53)--(54)] in the notation of [5, (44)--(45)].
+
+{\small
+\[
+\begin{aligned}
+ a_0&=1+u^2+(1-2u)t,& b_0&=1+v^2+(1-2v)w,\\
+ A&=(u^2-1)t^2+2u(1-u)t-1,& B&=(v^2-1)w^2+2v(1-v)w-1,\\
+ M&=u^2t(2-tw)+v^2,& N&=v^2w(2-tw)+u^2,\\
+ X&=u^2A+zM,& Y&=v^2zB+N,\\
+ \Delta&=u^2-v^2z,& d_0&=2-t+z(2-w).
+\end{aligned}\tag{38}
+\]}
+
+{\small
+\[
+\begin{aligned}
+ K'&=a_0-zb_0=0,\\
+ h'&=A+z^2B+2z\big(u^2+v^2-(u+v)tw+t+w\big)=0,\\
+ H'&=X+Y=0,\qquad T'=AN-zBM=0,\\
+ P'&=a_0\Delta+d_0X=0 .
+\end{aligned}\tag{39}
+\]}
+
+By [3, Section 6] the required directions with $x=1$ give distinct isolated zeros off $\Delta=0$. They satisfy $t\ne w$ by [4, Theorem 2]. Fix disjoint small closed balls around them avoiding both loci and containing no other zeros.
+
+The family of [3, (58)] varies the coefficients on the supports of the following eight polynomials independently. It keeps $\Delta$ fixed and rebuilds $X,Y,H',T',P'$ as above.
+
+{\small
+\[
+K',\quad h',\quad A,\quad B,\quad M,\quad N,\quad a_0,\quad d_0 .\tag{40}
+\]}
+
+The argument counts solutions of a larger system. We shall identify solutions of a common perturbation that lie outside all the balls just chosen and subtract their multiplicities from the mixed volume.
+
+\cont{The first perturbation and a moving quartic}
+
+The five supports in this family have mixed volume 860 [3, Section 6]. By Bernshtein [6, Theorems A and B] the total multiplicity of isolated torus zeros is at most 860 even if there are other components.
+
+Use exactly the first perturbation of [5, (47)]. Both monomials are in the support of $h'$. Throughout, take $\varepsilon\ne0$ sufficiently small.
+
+{\small
+\[
+h'\longmapsto h'+\varepsilon\Theta,\qquad \Theta=1+v^2w^2z^2 .\tag{41}
+\]}
+
+The two curves and four lines of [5, (48)--(58)] give sixteen isolated points on $t=w$, off $\Delta=0$, of total length $8+8+12=28$. All have $M=0$, by direct substitution. The following curve lies in the zero set of the four unchanged equations $\mathcal G=(K',H',T',P')^{\mathsf t}$.
+
+{\small
+\[
+\gamma(u)=\big(u,(u-2)/(u-1),1,1,(u-1)^2\big),\qquad \Delta=4(u-1).\tag{42}
+\]}
+
+{\small
+\[
+\begin{aligned}
+ h'&=p=u^4-2u^3+2u^2-4u+4,\\
+ \Theta&=q=1+(u-1)^2(u-2)^2,\qquad M=N=p/(u-1)^2,\\
+ \operatorname{disc}p&=2304,\qquad \operatorname{Res}_u(p,q)=925 .
+\end{aligned}\tag{43}
+\]}
+
+For sufficiently small $\varepsilon$ the four roots of $p+\varepsilon q$ are simple. They avoid any prescribed finite set for all sufficiently small nonzero $\varepsilon$, since each fixed value can be a root for at most one parameter. Exclude $0,1,2$ and the roots of $p$. These four points are in the torus, have $M\ne0$ and stay off $\Delta=0$.
+
+\key{Separation.} The limiting points can meet the old curves. The strict separation $M\ne0$ is used only after choosing $\varepsilon\ne0$. No claim of disjointness at the limit is needed.
+
+\cont{Local multiplicity on the rational curve}
+
+Let $J$ be the Jacobian of $\mathcal G$ in the five ambient variables, evaluated on $\gamma$. The minor in the first three rows and columns $u,v,w$ is $-16(u-1)p$. The vector $L$ below spans the left kernel. The vectors $\gamma'$ and $W$ span the right kernel.
+
+{\small
+\[
+\begin{aligned}
+ L&=((u-2)^2,-(u-1)^2,0,1)^{\mathsf t},\\
+ W&=(u^2-1,3-2u,2(u-1),-2(u-1),0)^{\mathsf t},\\
+ L^{\mathsf t}J&=0,\qquad J\gamma'=JW=0 .
+\end{aligned}\tag{44}
+\]}
+
+Indeed the minor is nonzero and the two right vectors are independent by their $t$ entries. Freeze $L$ at the point when taking the weighted sum of Hessians. Direct substitution gives
+
+{\small
+\[
+\begin{gathered}
+ Q=\sum_{j=1}^4 L_j\,\operatorname{Hess}(\mathcal G_j),\qquad
+ Q[\gamma',\gamma']=Q[\gamma',W]=0,\\
+ Q[W,W]=16(u-1)^2(u^2-2u+2)(u^2+2u-4)\ne0 .
+\end{gathered}\tag{45}
+\]}
+
+The last nonvanishing uses the same finite avoidance. The derivative of $h'+\varepsilon\Theta$ on $\gamma'$ is nonzero by simplicity of the quartic roots. Therefore $K'=H'=T'=h'+\varepsilon\Theta=0$ cuts out a smooth curve locally. Parametrize it with velocity $W+c\gamma'$ for some $c$.
+
+Along this curve $P'$ has first derivative zero. Its second derivative is $Q[W,W]$, since $L^{\mathsf t}J=0$ cancels the acceleration term and $L_4=1$. The order is exactly two. Thus the four points contribute eight. The program \texttt{check133.py} verifies the identities over the rationals.
+
+Equivalently, after solving the four regular equations the last local equation is a square of the curve parameter times a unit. Its local algebra thus has basis $1,s$ for a parameter $s$ at the point.
+
+\sect{Solutions near the coordinate boundary}
+
+We obtain $60$ more units of multiplicity near $z=0$ and another $60$ near $z=\infty$. Only solutions with $z\ne0$ at a fixed small nonzero $\varepsilon$ will enter the torus count. Write
+
+{\small
+\[
+C=u^2+v^2-(u+v)tw+t+w,\qquad V=u^2\alpha+M,
+ \qquad \lambda=\alpha+2C+zB.\tag{46}
+\]}
+
+In the variable order $(u,v,t,w,\alpha,\eta,z)$ impose the six equations
+
+{\small
+\[
+\begin{aligned}
+ \mathcal F=\big(&K',\ A-z\alpha,\ N-z\eta,\ z\alpha\eta-BM,\\
+ &b_0\Delta+d_0 V,\ V+v^2B+\eta\big)=0 .
+\end{aligned}\tag{47}
+\]}
+
+For $z\ne0$, eliminating $\alpha,\eta$ recovers $K',T',P',H'$ since the last three entries become $T'/z,(P'-K'\Delta)/z,H'/z$. The last equation of the perturbed system is
+
+{\small
+\[
+z\lambda+\varepsilon\Theta=0.\tag{48}
+\]}
+
+At $z=0$ we first impose
+
+{\small
+\[
+a_0=A=N=BM=0 .\tag{49}
+\]}
+
+We use only points with $uvtw\ne0$. If $u(2-t)\ne0$, the last two entries of $\mathcal F$ then determine $\alpha,\eta$ successively. A nonsingular solution of the first four equations in $u,t,v,w$ therefore gives a smooth local curve $\mathcal F=0$ parametrized by $z$. Along this curve $\Theta(0)=1$. If $z\lambda$ has order $k$, the last equation has $k$ nearby roots with multiplicities for sufficiently small nonzero $\varepsilon$, by the one-variable argument principle. They are off $z=0$ and off $\Delta=0$ since $\Delta(0)=u^2\ne0$.
+
+\cont{Reduction to univariate polynomials}
+
+Solving $a_0=0$ gives $t=(1+u^2)/(2u-1)$. On substitution we obtain
+
+{\small
+\[
+(2u-1)^2 A=(u^2-2u+2)(u^2-u-1)(u^2-u+1).\tag{50}
+\]}
+
+The six roots are simple and satisfy $u t (2-t)(2u-1)\ne0$. For each root set
+
+{\small
+\[
+\begin{gathered}
+ \delta=w(2-tw),\quad n=-u^2,\quad G=t\delta(2-tw)-1,\\
+ L=(2-t)(2u^2 C-M)-u^2 b_0.
+\end{gathered}\tag{51}
+\]}
+
+We require $\delta\ne0$. Then $N=0$ means $v^2=n/\delta$, and $\delta M=u^2 G$. At $z=0$ on $\mathcal F=0$ we have $L=(2-t)u^2\lambda$. Reduce $\delta B,\delta L$ using $v^2=n/\delta$ to obtain $j_0+j_1v,\ell_0+\ell_1v$, respectively. These coefficients are polynomials in $w$ and $j_1=2w\delta$. Define
+
+{\small
+\[
+R_b=\frac{j_0^2-4nw^2\delta}{w^2},\quad
+ J_b=\delta\ell_0^2-n\ell_1^2,\quad
+ I_b=j_1\ell_0-j_0\ell_1.\tag{52}
+\]}
+
+Here $w\mid j_0$. With primes denoting differentiation in $w$, put
+
+{\small
+\[
+g_M=\gcd(G,R_b J_b),\qquad
+ g_B=\gcd(R_b,R_b'G\delta I_b).\tag{53}
+\]}
+
+The two products over the signs of $v$ make the exclusions transparent. A right-hand side is nonzero precisely when neither of the two corresponding values on the left vanishes.
+
+{\small
+\[
+\prod_{v^2=n/\delta}(\delta B)=w^2R_b,\qquad
+ \prod_{v^2=n/\delta}(\delta L)=J_b/\delta .\tag{54}
+\]}
+
+In the $B=0$ case the linear reduction instead gives $j_1\delta L=I_b$. These tests will keep the two sets of simple points separate.
+
+\cont{Fifty-six simple points}
+
+In each quadratic field $G$ is a squarefree cubic coprime to $\delta$, and $\deg R_b=6$ with $\gcd(R_b/g_B,g_B)=1$. The exact computations in \texttt{boundary133.py} give the following counts per root $u$.
+
+{\small
+\[
+\begin{array}{c|cc|cc}
+ \text{factor}&\deg g_M&\deg g_B&M=0&B=0\\\hline
+ u^2-2u+2&1&2&4&4\\
+ u^2-u-1&1&3&4&3\\
+ u^2-u+1&0&0&6&6
+\end{array}\tag{55}
+\]}
+
+Indeed each root of $G$ outside $g_M=0$ gives two nonzero $v$ with $B L\ne0$ by the two products over the signs of $v$. Each root of $R_b$ outside $g_B=0$ gives just $v=-j_0/j_1$, with $M L\ne0$. These roots are simple. In the first case one eliminates $v$ by $N$ and uses $G$. In the second case one eliminates $v$ by the linear reduction of $B$ and uses $R_b$. The two groups are disjoint. In the middle row $g_M=w-u$, and the omitted value $w=u=t$ also allows $v=-u$. Here $B=L=-4(u+1)\ne0$, so this adds one simple point per conjugate. Altogether $2(8+7+12+1)=56$ points have $k=1$.
+
+\subhead{A rational check of the count}
+
+Let $\mathcal D$ be the affine quotient by (49) in $u,t,v,w$ over $\mathbb Q$ and let $J_b^*$ denote the Jacobian determinant of those four equations. The program \texttt{quotient133.py} computes a monomial basis and multiplication matrices. For multiplication $m$ by $LJ_b^*$ it gives
+
+{\small
+\[
+\dim_{\mathbb Q}\mathcal D=70,\qquad \operatorname{rank}m=\operatorname{rank}m^2=56 .\tag{56}
+\]}
+
+The stable image keeps exactly the local factors where both multipliers are units. These factors are simple by the Jacobian test. This recovers the count over the algebraic closure.
+
+\cont{Two zeros of order two}
+
+For each root $\xi$ of $\xi^2-\xi-1=0$ take
+
+{\small
+\[
+(u,v,t,w,\alpha,\eta,z)=(\xi,\xi,\xi,\xi-2,-8\xi-4,14\xi+8,0).\tag{57}
+\]}
+
+At these points $\mathcal F=\lambda=0$. In the indicated order of variables the leading six by six minor and the full determinant of the Jacobian of $(\mathcal F,\lambda)$ are
+
+{\small
+\[
+-128\xi-96,\qquad -18432\xi-11264,\tag{58}
+\]}
+
+respectively. Both are nonzero. Hence $z$ is a local parameter and $\lambda$ has a simple zero on the curve. These points contribute $2\cdot2=4$ more units.
+
+More explicitly, solve the first six equations for the first six variables. The derivative of $\lambda$ along this solution is the Schur complement of their Jacobian. With $z$ as parameter we obtain
+
+{\small
+\[
+z\lambda(z)=\frac{-18432\xi-11264}{-128\xi-96}z^2+O(z^3).\tag{59}
+\]}
+
+These two points have $\lambda=0$ and are separate from the previous 56. The six-equation lift preserves local multiplicity whenever $z\ne0$, since the two auxiliary variables are eliminated with unit coefficients and the other equations differ by invertible operations.
+
+\panel{The contribution near zero is $56\cdot1+2\cdot2=60$. The number 60 counts multiplicity in the perturbed torus, using the boundary only to locate the solutions.}
+
+\cont{Reflection and separation}
+
+Under $(u,v,t,w,z)\mapsto(v,u,w,t,1/z)$ the five unperturbed equations transform to
+
+{\small
+\[
+-K'/z,\quad h'/z^2,\quad H'/z,\quad -T'/z,\quad
+ (-P'+K'\Delta+d_0H')/z^2 .\tag{60}
+\]}
+
+After clearing $z^{-2}$ from the second equation its perturbing term becomes $\varepsilon(z^2+u^2t^2)$. This coefficient of $\varepsilon$ is still a unit at each boundary point. The same argument therefore gives $60$ further units near $z=\infty$ for the very same perturbation. Each chart uses disjoint small neighborhoods in the lifted variables, which count disjoint solutions because $\alpha,\eta$ are unique for $z\ne0$. All other points already counted off $\Delta=0$ stay in an annulus $0<c\le \lvert z\rvert\le C_0$. Taking $\varepsilon$ small enough separates both boundary groups from this annulus and from each other.
+
+In particular the four points moving with the quartic have finite nonzero limiting $z$, since $p(1)\ne0$. The original balls can be kept in the same annulus. All the new solutions approach the boundaries only in the limit. For the fixed nonzero perturbation they are isolated torus solutions off $\Delta=0$.
+
+{\small
+\[
+\begin{array}{l|r}
+ \text{source off }\Delta=0\text{ outside the original balls}&\text{multiplicity}\\\hline
+ \text{two curves and four lines of [5]}&28\\
+ \text{moving quartic}&8\\
+ z\to 0&60\\
+ z\to\infty&60\\\hline
+ \text{total}&156
+ \end{array}\tag{61}
+\]}
+
+\cont{Preserving all contributions}
+
+Fix this first perturbation. Around the additional isolated zeros choose disjoint closed balls off $\Delta=0$ avoiding the original balls. Now perturb again, sufficiently little, within the coefficient family (40).
+
+As in [3, (59)--(61)] and [5, Section 5], one can obtain 98 isolated torus zeros counted with multiplicity on $\Delta=0$. Indeed at $z=u^2/v^2$ the projection to the coefficients of $K',h',X,Y$ is surjective, with generic count 98. The shifts of [3, (61)] keep this projection fixed and allow $AB\ne0$ at its solutions. Varying the constant of $d_0$ then ensures
+
+{\small
+\[
+a_0(A+B)+d_0AB\ne0 .\tag{62}
+\]}
+
+This is the determinant identifying the local ideals in [3, (60)]. These choices are available arbitrarily near the first perturbation since the coefficients of $h'$ vary independently.
+
+For each perturbation the normalized map on each relevant boundary sphere varies by a homotopy. Its degree is the sum of local complex multiplicities. A positive-dimensional component inside a ball would have to meet the boundary, since a compact analytic subset of an open set in $\mathbb C^5$ is finite. Thus the original balls retain at least one unit per direction, and the new balls retain 156 in the same system.
+
+{\small
+\[
+\#\{\text{required directions}\}\le 860-98-28-8-60-60=606 .\tag{63}
+\]}
+
+Reflection has no fixed direction on this branch [3, Section 6]. Each orbit has size two and each fiber has length three, giving $606/2=303$ and $3\cdot606=1818$. This proves Theorem 3. \finish
+
+\cont{Scope of the bounds}
+
+The 52 words are necessary candidates. Distinct realizations could have the same word. The last double root has yet to be excluded. Neither existence of a real configuration nor existence of a length-three fiber on the constant branch follows from the counts.
+
+{\small
+\[
+\begin{array}{l|rr}
+  &\text{v3.132}&\text{v3.133}\\\hline
+  \text{orders with one double}&73&52\\
+  \text{reflection class bound}&60&46\\
+  \text{directions at fixed }t,w&\le4&\le2\\
+  \text{directions without fixed ratios}&\le734&\le606
+ \end{array}\tag{64}
+\]}
+
+\subhead{References}
+{\small\raggedright
+
+[1] Okino, K. (2026). Generative Structural Theory v3.119 --- Five Coordinates and Residual Surfaces for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25507250}\par
+
+[2] Okino, K. (2026). Generative Structural Theory v3.123 --- Seventeen Distinct Split Roots for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25530280}\par
+
+[3] Okino, K. (2026). Generative Structural Theory v3.130 --- Endpoint Directions and Real Root Spacing for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25560087}\par
+
+[4] Okino, K. (2026). Generative Structural Theory v3.131 --- Eighteen Distinct Split Roots for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25560112}\par
+
+[5] Okino, K. (2026). Generative Structural Theory v3.132 --- Signed Orders and Endpoint Directions for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25560129}\par
+
+[6] Bernshtein, D. N. (1975). The number of roots of a system of equations. Functional Analysis and Its Applications, 9(3), 183--185. \url{https://doi.org/10.1007/BF01075595}\par
+
+}
+\end{document}
