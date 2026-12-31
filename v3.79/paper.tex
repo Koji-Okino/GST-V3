@@ -1,0 +1,431 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.79 — Any Six Pairs and at Most One Scalar Test for Degree-Thirty Completion},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25326555},pdfkeywords={Binary sextics, Polynomial congruences, Plücker relations, Wronskians, Syzygies, Residues, Bipartite graphs}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.79}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 18 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt}\setlength\emergencystretch{1.5em}\linespread{1.115}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.79\par}
+{\sffamily\bfseries\color{ink}\fontsize{18}{22}\selectfont Any Six Pairs and at Most One Scalar Test\\for Degree-Thirty Completion\par}
+\medskip
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25326555}\par}
+
+
+\subhead{Abstract}
+Any six pairs give a quartic syzygy space of dimension at most one after the constant test and the six congruences. We give a linear equation at one rational point that makes the test exact for all 210 selections. For the ten complete bipartite graphs $K_{2,3}$ the congruences alone suffice. The proof uses all five choices of center in a residue calculation and gives a signed identity on the edges. For any five pairs at most seven scalar equations suffice. We allow repeated roots throughout.
+
+\subhead{The linear system}
+Write $S_d=\Q[X,Y]_d$, $I=\{1,2,3,4,5\}$ and $E=\binom I2$. Prescribe nonzero pairwise coprime $b_{ij}=b_{ji}\in S_6$. Failure of the constant test [1, Section 1] excludes completion. On success take its nonzero skew rational constants $c_{ij}$, with $c_{1j}=1$ for $j>1$ and $c_{23}=1$. Set $P_{ii}=0$. For distinct indices,
+\[
+ P_{ij}=c_{ij}b_{ij}^2,\qquad P_{ij}P_{kl}-P_{ik}P_{jl}+P_{il}P_{jk}=0. \tag{1}
+\]
+For $T\subseteq E$ let $K_T$ consist of $s\in S_4^5$ satisfying
+\[
+ Ps=0,\qquad P_{ki}s_i+P_{kj}s_j\equiv0\pmod{b_{ij}}
+       \quad(ij\in T). \tag{2}
+\]
+One arbitrary $k\notin\{i,j\}$ per tested pair suffices [2, Section 3].
+
+\panel{\key{Theorem 1.} For every six-pair set $T$, $\dim K_T\le1$. The rule in Section 2 cuts out exactly the completion line, or zero if there is no completion, using at most one scalar equation on $K_T$. No extra equation is needed if the tested graph is $K_{2,3}$ or a complete graph on four labels with the fifth isolated.}
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\small,vertex/.style={draw=sea,fill=white,circle,inner sep=1pt,minimum size=13pt,text=ink}]
+\foreach \i/\y in {1/1.3,2/.65,3/0}{\coordinate (v\i) at (0,\y);}
+\foreach \i/\y in {4/1.1,5/.2}{\coordinate (v\i) at (2,\y);}
+\foreach \i in {1,2,3}{\foreach \j in {4,5}{\draw[sea,thick] (v\i)--(v\j);}}
+\foreach \i in {1,...,5}{\node[vertex] at (v\i){\i};}
+\node[anchor=west,align=left,text=ink] at (2.45,.65){\textbf{Test all cross pairs}\\$14,15,24,25,34,35$};
+\begin{scope}[xshift=7.8cm]
+\foreach \i/\y in {1/1.3,2/.65,3/0}{\coordinate (v\i) at (0,\y);}
+\coordinate (v2) at (1.15,.65);
+\coordinate (v4) at (2,1.1);\coordinate (v5) at (2,.2);
+\draw[rust,thick,dashed] (v1)--(v2)--(v3)--cycle (v4)--(v5);
+\foreach \i in {1,...,5}{\node[vertex,draw=rust] at (v\i){\i};}
+\node[anchor=west,align=left,text=ink] at (2.45,.65){\textbf{Omit the internal pairs}\\$12,13,23,45$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+The ten bipartitions extend the five selections of [4, Theorem 1]. All ten sextics still enter $Ps=0$. We do not claim that the extra row is necessary for any of the other 195 selections.
+
+\sect{The plane behind the syzygy}
+Set $B=\prod_{e\in E} b_e$, $B_i=\prod_{j\ne i}b_{ij}$ and $\kappa_i=\prod_{j\ne i}c_{ij}$. Define
+\[
+ Q_{ij}=\frac{BP_{ij}}{B_i B_j},\qquad
+ Q_{ij}a_k=Q_{ik}a_j-Q_{jk}a_i\quad (i,j,k\ \text{distinct}). \tag{3}
+\]
+Here $Q_{ij}$ is $c_{ij}b_{ij}$ times the three factors disjoint from $ij$. At a projective root of $b_e$ of multiplicity $r$, its order is $r$ within either class of the split $e\mid e^c$, and zero across classes. Every row has gcd one. Orders are geometric and include infinity.
+
+\subhead{What completion means}
+We seek five distinct forms $F_i\in S_{30}$ with $F_1=0$ and gcd one. The gcd of their ten triple Vandermonde products must have degree 70. Each exact prime power of this gcd partitions the labels by equality of the forms modulo that power. For each pair $ij$ the product for which the smaller class is $ij$ must be $b_{ij}$ up to scale. By [1, Theorems 1 and 3] this is equivalent to a nonzero solution $a\in S_2^5$ of (3). All fifteen factors are then nonzero and pairwise coprime. The solution is unique up to scale. Recover the differences by
+\[
+ F_j-F_i=Q_{ij}\prod_{k\notin\{i,j\}}a_k. \tag{4}
+\]
+
+\subhead{The discriminant}
+On an affine chart over $\Q(x)$ choose columns $V_i$ with $\det(V_i,V_j)=Q_{ij}$. By [2, Sections 2--3], $Ps=0$ means that $t_i=\kappa_i s_i=q(V_i)$ for a unique binary quadratic $q$. Use its symmetric polar values $E_{ij}$, including $E_{ii}=t_i$. Then
+\[
+ \begin{aligned}
+ 2Q_{ik}Q_{jk}E_{ij}&=Q_{ik}^2t_j+Q_{jk}^2t_i-Q_{ij}^2t_k,\\
+ \Delta&=4B^2(E_{ij}^2-t_it_j)/Q_{ij}^2\in S_{80}.
+ \end{aligned} \tag{5}
+\]
+The second expression is independent of the pair. The congruence at $e$ in (2) is equivalent to $b_e^2\mid\Delta$ with multiplicities.
+
+\panel{By [2, proof of Theorem 2], a nonzero syzygy with $\Delta=0$ gives completion. All such syzygies lie on the line $s_i=\rho a_i^2/\kappa_i$, $\rho\in\Q$. Conversely this entire line satisfies every congruence. We call it the \emph{completion line}.}
+
+\sect{How to choose the extra rows}
+For the labels other than $i$ in order $j<k<l<n$, put $U=b_{jk}b_{ln}$, $V=b_{jl}b_{kn}$ and $Z=b_{jn}b_{kl}$. Use the normalized Wronskians of [3, Lemma 2],
+\[
+ w_i=(-1)^{i-1}\kappa_i c_{jk}c_{ln}c_{jl}c_{kn}
+       \frac{U_X V_Y-U_Y V_X}{12Z}. \tag{6}
+\]
+Each $w_i$ is nonzero of degree ten. The tuple solves (3) in place of $a$. At a root of $b_e$ of multiplicity $r$, $\ord w_i=r-1$ for $i\notin e$. Put $G=\gcd_i w_i$ and $g=\deg G$. By [3, Section 2], $g\le8$. At completion $g=8$ and $w_i$ is proportional to $G a_i$ with a common constant.
+
+\subhead{The input statistic}
+Let $O=E\setminus T$ be the omitted pairs. For five or six tested pairs define
+\[
+ D=\prod_{e\in O} b_e,\quad d=\deg D,\quad
+ M=\mathop{\rm lcm}_{i\in I}\gcd(D,w_i),\quad m=\deg M. \tag{7}
+\]
+Use homogeneous gcds. At a root of $D$ of order $r$, the order of $M$ is $\max_i\min(r,\ord w_i)$. Truncated orders agree within each class, by (3) with a third label across classes. Thus at least two entries contribute at least this order each. Summing gives $2m\le50$. Also $m\le d$ since $M\mid D$.
+
+\subhead{Two kinds of linear rows}
+At distinct rational points off $B\prod_iw_i$, impose the vanishing of the indicated expression, using one point per row. Fix $i=1,j=2,k=3$ in (5), or use any distinct triple.
+\[
+ A_{ij}=t_i w_j^2-2E_{ij}w_iw_j+t_jw_i^2,\qquad
+ C_{ij}=t_iw_j-E_{ij}w_i. \tag{8}
+\]
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Tested pairs & Range of $m$ & Expression & Rows\\
+\midrule
+Six & $0$ & $A_{ij}$ & 1\\
+    & $1$ to $19$ & none & 0\\
+    & $20$ to $24$ & $C_{ij}$ & 1\\
+\midrule
+Five & $0$ to $6$ & $A_{ij}$ & $7-m$\\
+     & $7$ to $19$ & none & 0\\
+     & $20$ to $25$ & $C_{ij}$ & $m-19$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\panel{\key{Theorem 2.} For any five tested pairs, the rows in the table cut out precisely the completion line when it exists and zero otherwise. In particular, for $7\le m\le19$ the five congruences alone suffice.}
+
+\sect{Two alternatives for a nonzero discriminant}
+Suppose $s\in K_T$ with $\Delta\ne0$. Put $H=\Delta/(4(B/D)^2)$, a form of degree $2(d-20)$ by (5). With the present $D$ the identities of [4, Sections 2--3] give
+\[
+ (DE_{ij})^2=D^2t_it_j+H Q_{ij}^2,\qquad
+ \Lambda=D A_{ij}/Q_{ij}^2. \tag{9}
+\]
+The first proves polynomiality of $DE_{ij}$. The second is independent of the pair. Indeed let $w(V_i)=w_i$ for a linear form $w$. Then $u=(w_jV_i-w_iV_j)/Q_{ij}$ is independent of the pair and $\Lambda=Dq(u)$. A unit minor at each point proves regularity. The degree is $d-24$.
+
+\panel{\key{Lemma 3.} If $\Lambda\ne0$, then $M\mid\Lambda$ and $m\le d-24$. If $\Lambda=0$, then $m\ge20$ and there is a nonzero form $L$ of degree $d-20$ with
+\[
+ L^2=4H,\qquad D/M\mid L,\qquad
+ D C_{ij}/Q_{ij}=-w_iL/2. \tag{10}
+\]}
+For the first assertion take a label attaining the maximum in (7) and a second label across the classes. In $D A_{ij}$ the first term contains $D$ and the other terms contain $w_i$ after clearing $E_{ij}$. The denominator is a unit.
+
+\subhead{Proof for zero scalar}
+Set $x_i=w_i/G$ and $n=10-g$. The quadratic $Dq$ vanishes on the kernel of the linear form giving $x_i$ on $V_i$. It has this linear factor. Let $y_i$ be the other factor evaluated on $V_i$. Polarization and determinants give
+\[
+ x_i y_i=Dt_i,\quad x_i y_j+x_j y_i=2DE_{ij},\quad
+ x_i y_j-x_j y_i=LQ_{ij}. \tag{11}
+\]
+At each point some $x_i$ is a unit. The first two equations give regularity of all $y_j$ in degree $d+4-n$. A unit minor gives polynomiality of $L$. Squaring the last equation gives $L^2=4H$. Substitution gives the last identity in (10).
+
+Put $F=\gcd(D,L)$, $f=\deg F$, $D'=D/F$, $L'=L/F$ and $y'_i=y_i/F$. By (9), $F\mid DE_{ij}$, so the same unit argument applies to $y'_i$. At a root of $D'$ of order $a$, $L'$ is a unit. The columns $(x_i,y'_i)^t$ have unit determinants across classes and $x_i y'_i=D't_i$. Each column therefore lies on an axis and is nonzero. The cross determinants put the two classes on opposite axes. A partial deletion is allowed, so the root may still belong to $F$. On one class the $x_i$ vanish to order at least $a$, so $D'\mid M$. This proves (10) and $m\ge d-f\ge20$.\finish
+
+\sect{Four omitted edges}
+We now assume $d=24$, $\Lambda=0$ and $\Delta\ne0$. At each retained root of $D'$ assign its full retained order to the class on which $x_i$ vanishes. Write $f_e=\deg\gcd(F,b_e)$. On edge $e$, let $U_e$ count orders assigned to the pair and $V_e$ those assigned to the complementary triple. Here $V_e$ has an edge subscript, distinct from the column $V_i$. Set
+\[
+ \begin{aligned}
+ U_e+V_e&=6-f_e,\qquad V_*=\sum_{e\in O}V_e,\qquad h_e=f_e+2V_e,\\
+ X_i&=\sum_{e\ni i} U_e+\sum_{e\not\ni i}V_e
+      =6\deg_O(i)+V_*-\sum_{e\ni i} h_e .
+ \end{aligned} \tag{12}
+\]
+All edge sums here are over $O$. A triple assignment requires a partial deletion at that root. Indeed (6) bounds the outside order of $x_i$ by $r-1$. In particular $V_e>0$ implies $f_e>0$.
+
+We have $\sum_iX_i=2(24-f)+V_*\ge40$ and $X_i\le n$, hence $n\ge8$. No $y'_i$ is zero, since otherwise (11) and the row gcd give $x_i\mid L'$ of degree at most four. The opposite assignments to $y'_i$ give $24-f-X_i\le28-f-n$. Thus
+\[
+ 6-g\le X_i\le10-g,\qquad 0\le g\le2,\qquad f\le4. \tag{13}
+\]
+If $f_e$ or $V_e$ is odd, the edge has a real root by conjugation. All such edges lie on one pentagon. To see this, at a real point off $B$ order the five column directions of the two-row representation of $P$ cyclically. In any four, the crossing term is the only term of its sign in (1), by taking affine differences. The signs are fixed off the roots. A real zero on a diagonal would leave two nonzero terms of the same sign. In particular three edges of a triangle cannot all have real roots.
+
+\panel{\key{Lemma 4.} In this branch $f=4$. Except for a triangle and a disjoint edge one has $g=0$. For that exceptional graph the only further possibility, up to relabelling, is
+\[
+ \begin{array}{c|rrrr}
+ e&12&13&23&45\\ \hline
+ f_e&1&1&2&0\\
+ V_e&1&1&0&0
+ \end{array}
+ \qquad g=1. \tag{14}
+\]
+A star and a triangle with one pendant edge are impossible.}
+
+\cont{The six shapes of the omitted graph}
+\subhead{Proof of Lemma 4}
+The six representatives and their labelled counts are listed below. A connected graph here is a tree. With an isolated vertex the other four form a four-cycle or a triangle with a pendant edge. The only remaining component sizes are three and two.
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Omitted graph & Edges & Copies & Degree lists\\
+\midrule
+Star & $12,13,14,15$ & 5 & 0\\
+Triangle with pendant & $12,13,14,23$ & 60 & 0\\
+Tree with degrees $3,2,1,1,1$ & $12,13,14,25$ & 60 & 14\\
+Triangle and edge & $12,13,23,45$ & 10 & 39\\
+Four-cycle & $12,13,24,34$ & 15 & 8\\
+Path & $12,13,24,35$ & 60 & 25\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column counts assignments $(f_e,V_e,g)$ per representative under (12)--(13), $V_e>0\Rightarrow f_e>0$ and the pentagon condition. It is a check only. The proof below needs no enumeration.
+
+The star is excluded by [4, Lemma 2]. For the other two trees and the four-cycle, two vertices meet each omitted edge exactly once between them. Use $1,5$ for the tree of maximum degree three, $2,3$ for the path and $1,4$ for the cycle. Their two $X_i$ sum to $24-f\le20-2g$, forcing $f=4$ and $g=0$.
+
+For the triangle with pendant, each assignment uses two of the first four labels. Hence $2(24-f)\le40-4g$, again forcing $f=4$, $g=0$, and $X_1=\cdots=X_4=10$. By (12), $h_{14}=V_*-4$ and $h_{12}=h_{13}=6$. On each of the latter edges $f_e>0$ because $h_e>0$. Since $h_e-f_e$ is even, each costs at least two degrees. But $X_5=V_*\ge6$ forces $h_{14}>0$, exceeding the budget.
+
+\subhead{Triangle and disjoint edge}
+For $i=1,2,3$, denote by $H_i$ the $h_e$ opposite $i$ in the triangle, and put $H_4=h_{45}$. Equation (12) gives
+\[
+ X_i=12-f-V_*+H_i+H_4,\qquad X_4=X_5=6+V_*-H_4. \tag{15}
+\]
+If $H_i=0$, the other two triangle vertices have sum $24-f+H_4\le20-2g$, so $f=4$, $g=0$. Otherwise all three triangle edges require a deletion. Three odd deletion degrees are impossible. Hence the list is $(1,1,2,0)$ in the order of (14).
+
+\cont{The exceptional list and the five residue identities}
+\subhead{End of the proof of Lemma 4}
+Suppose $g\ge1$ for the deletion degrees $(1,1,2,0)$ in (14). Since $f_{45}=0$ and $V_e>0$ implies $f_e>0$, we have $V_{45}=0$ and $H_4=h_{45}=0$. Edges $12,13$ both have real roots, so $23$ has none. Thus $V_{23}$ is even. By (15),
+\[
+ 14+h_{23}=X_1+X_4\le20-2g.
+\]
+Hence $h_{23}=2+2V_{23}\le4$, forcing $V_{23}=0$ and $h_{23}=2$.
+
+Now $V_*=V_{12}+V_{13}$, so $h_{12}+h_{13}=2+2V_*$. Since $H_4=0$, (15) gives $X_2=8-V_*+h_{13}$ and $X_3=8-V_*+h_{12}$. Thus both summands are at most $2+V_*-g$ by (13). Their sum forces $g=1$ and $h_{12}=h_{13}=1+V_*$. In particular $V_*$ is even.
+
+Finally, (15) with $H_4=0$ gives $X_1=10-V_*$ and $X_4=6+V_*$. Both are at most nine, so $1\le V_*\le3$. Hence $V_*=2$ and $V_{12}=V_{13}=1$, proving (14).\finish
+
+\subhead{One calculation for all centers}
+We now drop the restrictions on $d,\Lambda,\Delta$ at the start of Section 4. Let $x_i=w_i/G$ and suppose there are forms $z_i$ of degree $14+g$ with
+\[
+ z_i x_j-z_j x_i=Q_{ij},\qquad
+ f_i=-z_i/x_i,\qquad \delta=4+2g. \tag{16}
+\]
+Take infinity off $B\prod w_i$ by a rational determinant-one change. Here $x$ without an index is the affine variable. At a root $p$ of $b_e$ of multiplicity $r$ define $\theta_p$ as follows.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Local behavior & $\theta_p$\\
+\midrule
+Finite nodes, pair value $u$, triple value $v$ & $(u+v)/(u-v)$\\
+Both pair nodes have poles & $1$\\
+All three outside nodes have poles & $-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The list is exhaustive. A zero of $x_i$ forces $z_i$ to be a unit by (16). Within-class determinants then force the whole class to have poles, and cross determinants exclude poles in the other class. For finite nodes the two values are distinct.
+
+\panel{\key{Lemma 5.} Put $\Theta_e=\sum_{p:\,b_e(p)=0} r_p\theta_p$, with $r_p$ the multiplicity. For each of the five labels $c$,
+\[
+ \sum_{e\ni c}\Theta_e=\frac{24+2\delta}{3}. \tag{17}
+\]
+This remains valid after adding a common polynomial of degree at most $\delta$ to the $f_i$.}
+
+\cont{Calculating the contribution of an edge}
+\subhead{Proof of Lemma 5}
+Write $C_0=\prod_{i<j} c_{ij}$. The interpolation in [4, Lemma 4 and (28)] gives a single cubic over $\Q(x)$ satisfying
+\[
+ f_i'=a f_i^3+b f_i^2+\lambda f_i+\mu,\qquad
+ a=\frac{2G\prod_i x_i}{C_0 B},\qquad
+ J_c=\frac{a\sum_{i<j,\ i,j\ne c}f_if_j-2\lambda}{4}. \tag{18}
+\]
+Indeed $f_j-f_i=Q_{ij}/(x_i x_j)$, so the determinant calculation [4, (18)] with $x_i$ replacing $w_i$ picks up one factor $G$ from (6). All four-node cubics then have the same leading coefficient and agree at three common nodes. This uses only (16) and the Wronskians. Off $B$, at most one node has a pole. Interpolation on four regular distinct nodes and the zeros of $a$ make $J_c$ regular there.
+
+\subhead{Finite residues}
+Let $L_{ij}=(f_i'-f_j')/(f_i-f_j)$. Its residue is $\ord Q_{ij}-\ord x_i-\ord x_j$. The last two identities in [4, (19)] read
+\[
+ \begin{aligned}
+ (L_{ij}-L_{jk})/(f_i-f_k)&=a(f_i+f_j+f_k)+b,\\
+ L_{ij}+L_{kl}-L_{il}-L_{kj}&=a(f_i-f_k)(f_j-f_l).
+ \end{aligned} \tag{19}
+\]
+At finite nodes, take $i,j$ in the pair and $k,l$ outside. The residues of $a,b,\lambda$ are respectively $2r/(u-v)^2$, $-3r(u+v)/(u-v)^2$ and $r(u^2+4uv+v^2)/(u-v)^2$ by (19) and $L_{ij}$. The six-product sum takes the value $3uv+3v^2$ if $c\in e$ and $u^2+4uv+v^2$ otherwise. To recover $\lambda$ and to bound its pole order in all three cases use
+\[
+ L_{ij}=a(f_i^2+f_i f_j+f_j^2)+b(f_i+f_j)+\lambda.
+\]
+
+For pair poles of orders $p,q$, the outside order of $x_k$ is zero, so $\ord G=r-1$. Then $\ord a=p+q-1$. The first line of (19) with a pole of order $p$ first and two finite nodes gives regular $b$. The quotient has order at least $p-1$, and the term multiplied by $a$ has order at least $q-1$. Using a finite pair of nodes in the triple gives $\operatorname{res}\lambda=r$. The second line gives residue $2r$ for the product of the pole nodes times $a$, since $(r-p-q)+r+p+q=2r$.
+
+For triple poles of order $l=r-1-\ord G>0$, $\ord a=2l-1$. The same first line gives $\ord b\ge l-1$ and the finite pair gives $\operatorname{res}\lambda=r$. Any two pole nodes give residue $2r$ after multiplication by $a$, since $r+(r-2l)+2l=2r$. In both cases all terms with at most one pole node are regular after multiplication by $a$.
+
+\cont{Signed cancellation across a bipartition}
+In the pair-pole case, the number of products of two pole nodes in (18) is zero for $c\in e$ and one otherwise. In the triple-pole case these counts are three and one. Thus in all cases the poles are at most simple and
+\[
+ \operatorname{res}_p J_c=
+ \begin{cases}
+ r(1-3\theta_p)/4 & c\in e,\\
+ 0 & c\notin e .
+ \end{cases} \tag{20}
+\]
+At infinity $f_i=x^\delta \sigma_i(1/x)$ with regular nodes $\sigma_i$ distinct at zero. Differentiation as in [4, Section 6] gives $a=O(x^{-2\delta-2})$ and $\lambda=\delta/x+O(x^{-2})$. Hence $J_c=-\delta/(2x)+O(x^{-2})$. The finite residues sum to $-\delta/2$. Each label meets degree 24, proving (17). A common shift by $h$ of degree at most $\delta$ replaces $z_i$ by $z_i-h x_i$ after homogenization, preserving (16).\finish
+
+\subhead{The complete bipartite graph}
+Take $O=\{12,13,23,45\}$. Add (17) for labels $1,2,3$ and subtract it for $4,5$. The coefficients on the edges are the sums of the endpoint signs.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Edges & Endpoint signs & Coefficient\\
+\midrule
+$12,13,23$ & $+1,+1$ & $2$\\
+$14,15,24,25,34,35$ & $+1,-1$ & $0$\\
+$45$ & $-1,-1$ & $-2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All six tested pairs cancel. The five signs sum to one. Dividing by two gives
+\[
+ \Theta_{12}+\Theta_{13}+\Theta_{23}-\Theta_{45}
+       =4+\delta/3. \tag{21}
+\]
+Suppose first $\Lambda=0$, $\Delta\ne0$. By Lemma 4, $f=4$, so $L'$ is a nonzero constant. Put $z_i=-y'_i/L'$ in (16). Every retained root gives $\theta_p=1$ for a pair assignment or $-1$ for a triple assignment. Use a common polynomial shift to make $u+v=0$ at every fully deleted root with finite nodes. There are at most four such points, since $f=4$. At each prescribe the shift $-(u+v)/2$, so degree at most three suffices. Interpolation over the algebraic closure suffices, and the prescribed shifts are invariant as data under conjugation over $\Q$. Other pole types are unchanged.
+
+The left side of (21) is now an integer. For $g=0$ the right side is $16/3$, impossible. In the only remaining case (14), each of $12,13$ has one retained triple degree and one deletion. Both must occur at the same double root. The other four degrees on that edge are pair assignments. Hence $\Theta_{12}=\Theta_{13}=2$, $\Theta_{45}=6$ and $\Theta_{23}\le6$. The left side is at most four, whereas $g=1$ requires six. This excludes the zero-scalar branch for $K_{2,3}$.
+
+\sect{The six-pair decision}
+\subhead{A constant after removing the common divisor}
+We give one argument that will also apply to five pairs. Write $\Lambda_x=\Lambda/G^2$, obtained by using $x_i=w_i/G$ in (8)--(9). The unit-minor argument again proves regularity. Suppose
+\[
+ d-24-2g=0,\qquad \Lambda_x\ne0. \tag{22}
+\]
+Normalize $s$ to make $\Lambda_x=1$ and recompute $H$. Put
+\[
+ z_i=\frac{D(t_i x_j-E_{ij} x_i)}{Q_{ij}},\qquad
+ z_i x_j-z_j x_i=Q_{ij},\qquad z_i^2-Hx_i^2=Dt_i. \tag{23}
+\]
+Indeed the first expression is the polar value of $Dq$ at $V_i$ and $u_x=(x_j V_i-x_i V_j)/Q_{ij}$. The second follows from $Dq(u_x)=1$. For the last, the determinant of $Dq$ is $-H$ by (9) and $\det(V_i,u_x)=-x_i$. Each row has a unit minor at every point, so $z_i$ is regular of degree $d-10-g=14+g$. At each root of $D$ a zero of $x_i$ would force $z_i=0$ and contradict a unit minor. The ratios $z_i/x_i$ have equal squares and differ across classes. They are opposite and nonzero. Thus $\Theta_e=0$ for all omitted edges, even when the roots have multiplicities.
+
+\subhead{Proof of Theorem 1}
+Take $d=24$. If $\Lambda\ne0$, regularity of $\Lambda_x$ forces $g=0$, so (22) applies. For $K_{2,3}$ the left side of (21) vanishes, a contradiction. Section 4 already excluded the zero-scalar alternative for this graph. For the complete graph on four labels with an isolate use [4, Theorem 1].
+
+For any six pairs, a nonzero $\Lambda$ requires $m=0$ by Lemma 3. It is a constant detected by a single $A_{ij}$ row. With $\Lambda=0$ and $\Delta\ne0$, Lemmas 3 and 4 give $m\ge20$ and $L\mid D$ up to scale, since $\deg L=f=4$. Thus $C_{ij}$ cannot vanish at any allowed point by (10). At completion both rows vanish on the completion line by $w_i\sim G a_i$ with common scale and $E_{ij}=\rho a_i a_j$.
+
+If there is no completion, the kernel of the extra row on $K_T$ is zero, so $\dim K_T\le1$. At completion $g=8$, so $\deg\Lambda_x<0$ forces $\Lambda=0$ and Lemma 4 excludes $\Delta\ne0$. Hence $K_T$ itself is the completion line.\finish
+
+\subhead{Two consequences for the input}
+For six pairs, any false positive in (2) requires $g=0$. Indeed Lemma 4 leaves $g=1$ only for the graph already excluded by (21), and $\Lambda\ne0$ requires $g=0$. Thus even one common projective zero of the five Wronskians makes the six congruences sufficient for every selection.
+
+For either size of $T$, completion implies $\gcd(D,w_i)=\gcd(D,G)$ up to scale for every $i$, since $a_i$ is coprime to $D$. In particular $m\le8$. One may reject larger $m$ immediately. The row rule retains these cases to obtain a statement about the actual kernel of a linear system.
+
+\sect{Five pairs and the common divisor}
+\subhead{Proof of Theorem 2}
+Take $d=30$. If $\Lambda\ne0$, Lemma 3 gives $m\le6$. The form $\Lambda/M$ has degree $6-m$, so its vanishing at $7-m$ distinct allowed points is impossible. If $\Lambda=0$ and $\Delta\ne0$, then $m\ge20$ and
+\[
+ \deg\bigl(L/(D/M)\bigr)=10-(30-m)=m-20. \tag{24}
+\]
+At an allowed point, (10) makes a $C_{ij}$ row equivalent to vanishing of this nonzero form. The $m-19$ rows exclude this alternative. Both kinds of rows preserve the completion line as before.\finish
+
+\panel{\key{Corollary 6.} If $g\ge4$, any five pairs suffice without extra rows. If $g=3$, this conclusion holds for 90 specified choices. For $g\ge3$ every five-pair kernel has dimension at most one.}
+
+\subhead{Proof}
+With $\Lambda=0$ and $\Delta\ne0$, the assignments in the proof of Lemma 3 give
+\[
+ 5(10-g)\ge2\deg D'\ge40. \tag{25}
+\]
+Thus $g\le2$ in that case. If $\Lambda\ne0$, then $\deg\Lambda_x=6-2g\ge0$. Only $g=3$ remains when $g\ge3$, and (22) holds. Since completion would require $g=8$, the constant $\Lambda_x$ defines an injection of $K_T$ into $\Q$ at $g=3$.
+
+Under (22), all omitted $\Theta_e$ vanish. By (17) there can be no vertex weights $\eta_i$ with
+\[
+ \eta_i+\eta_j=0\quad(ij\in T),\qquad \sum_i\eta_i\ne0. \tag{26}
+\]
+Indeed multiply each vertex equation by its weight and sum. Every edge contribution cancels, but the right side is nonzero.
+
+A disconnected graph with five edges must have one isolate and a complete graph on four vertices minus one edge. Give just the isolate weight one. This gives $5\cdot6=30$ choices. A connected graph with five edges has one cycle. An odd cycle forces every weight to be zero. An even cycle gives a four-cycle and a pendant edge, with opposite signs on parts of sizes two and three. There are $5\cdot3\cdot4=60$ such choices, according to the leaf, the cycle on the other labels and the attachment vertex.\finish
+
+At $g=3$, (23) forces every $x_i$ to be a unit at every root of $D$ if a nonzero syzygy exists. Thus $M=\gcd(D,G)$ up to scale and $m\le3$. In particular when $g=3$ and $m\ge4$, the five-pair kernel for that selection is zero.
+
+\sect{What two congruences determine}
+There is a separate rigidity property even with just two tested pairs. It concerns ratios of entries over the rational function field. Polynomial multiples can still affect the dimension over $\Q$.
+
+\panel{\key{Proposition 7.} If $|T|\ge2$, every two elements of $K_T$ are proportional over $\Q(x)$ when both are nonzero. When completion exists, $K_T$ is the completion line already for any such $T$.}
+
+\subhead{Proof}
+At a tested pair $e$ use any $i,j$ in the same class of $e\mid e^c$ and any $k$ in the other. By [2, Section 3, (8)--(9)], including the within-triple case,
+\[
+ Q_{ik}^2 t_j\equiv Q_{jk}^2 t_i\pmod{b_e}. \tag{27}
+\]
+If $s_i$ vanishes identically, choose another label $j$ in its class. Since $Q_{ik}$ is a unit at every root of $b_e$, (27) gives $b_e\mid s_j$. Thus $s_j=0$ because $4<6$.
+
+Consider any polynomial syzygy of $P$ supported on at most three labels $a,b,c$. The three corresponding rows of $P$ force its entries there to be a multiple of $(P_{bc},P_{ca},P_{ab})$ over $\Q(X,Y)$. A reduced denominator must divide all three of these coprime degree-twelve forms, so it is constant. A syzygy of degree below twelve with two zero entries is therefore zero. In particular, every component of a nonzero $s\in K_T$ is a nonzero polynomial.
+
+Choose distinct tested pairs $e,e'$. If they meet, use the two labels outside their union for $i,j$. If disjoint, take the two labels of $e$. In both cases $i,j$ are in the same class for both splits. For two nonzero syzygies $s,\widetilde s$ in $K_T$, (27) gives
+\[
+ b_e b_{e'}\mid s_i\widetilde s_j-s_j\widetilde s_i. \tag{28}
+\]
+The right side vanishes since its degree is at most eight and the modulus has degree twelve. Thus $\widetilde s_i s-s_i\widetilde s$ is a degree-eight syzygy with two zero entries. It vanishes by the same support argument. Since $s_i\ne0$, we obtain $\widetilde s=(\widetilde s_i/s_i)s$. The ratio has degree zero and lies in $\Q(x)$. At completion we may take $s$ to be the primitive tuple $a_i^2/\kappa_i$. Homogeneous coprimality and equal degrees force the multiplier to be constant.\finish
+
+\subhead{Polynomial multiples}
+More explicitly, remove the homogeneous gcd of any nonzero member to get a primitive tuple $\pi$ of degree $h$. Every member then has the form $u\pi$ with $u\in S_{4-h}$. Put $N_e=P_{ki}\pi_i+P_{kj}\pi_j$ at $e=ij$. The exact remaining condition is
+\[
+ R=\prod_{e\in T}\frac{b_e}{\gcd(b_e,N_e)},\qquad
+ R\mid u,\qquad \dim K_T=5-h-\deg R. \tag{29}
+\]
+Indeed the conditions on $u$ have pairwise coprime moduli and at least one nonzero multiplier exists by assumption. In particular, for two or more pairs a kernel of dimension greater than one excludes completion. Proportionality alone does not prove that two pairs suffice.
+
+\sect{Matrices, verification and scope}
+\subhead{Decision and recovery}
+Use a rational affine chart preserving all ten sextic degrees. Input the upper-triangular constants after the constant test. The program checks their nonvanishing, the degrees, coprimality and all five identities (1). It retains all $5\cdot17=85$ coefficient rows of $Ps=0$ and six remainder rows per tested pair. With 25 quartic coefficients the dimensions are as follows.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Choice & Base rows & Extra rows & Total rows\\
+\midrule
+$K_{2,3}$ or four labels complete & 121 & 0 & 121\\
+Other six-pair sets & 121 & 0 or 1 & 121 or 122\\
+Any five-pair set & 115 & 0 to 7 & 115 to 122\\
+\bottomrule
+\end{tabular}
+\end{center}
+Rank 24 of the resulting matrix is equivalent to completion. Rank 25 excludes it. At rank 24 recover the five quadratics from one polar row by dividing by its homogeneous gcd [2, Section 2], then use (4). The code for the fifteen unconditional six-pair choices skips Wronskians. For the other choices it uses (7), without computing the common divisor $G$.
+
+\subhead{Exact checks}
+The programs classify 210 six-pair sets and 252 five-pair sets. The table in Section 4 follows from integer counts and a check against the twelve cyclic orders up to reversal. A separate calculation verifies 690 residues in 138 local models and tests polynomial shifts at up to four points. The local models use four nodes for interpolation and the fifth in the symmetric sums. They need not solve a global five-node equation.
+
+The implementation checks all $462\cdot26=12{,}012$ formal row plans for $0\le m\le25$, including values outside the attainable range for a given graph. Tests of synthetic inputs check 725 coefficients of additional rows. The proofs are independent of these computations.
+
+\panel{\key{Open questions.} We do not know whether any of the remaining 195 six-pair sets actually requires an extra equation, or whether five pairs suffice unconditionally. No global degree-thirty example or optimality assertion is given.}
+
+\subhead{References}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.74 --- One Global Rank Test for Degree-Thirty Completion. SD Lab LLC. \bref{10.5281/zenodo.25325991}\par
+[2] Okino, K. (2026). Generative Structural Theory v3.76 --- Six Linear Congruences and One Scalar Test for Degree-Thirty Completion. SD Lab LLC. \bref{10.5281/zenodo.25326340}\par
+[3] Okino, K. (2026). Generative Structural Theory v3.77 --- A Two-Thirds Degree Bound for Linear Congruences on Five Labels. SD Lab LLC. \bref{10.5281/zenodo.25326380}\par
+[4] Okino, K. (2026). Generative Structural Theory v3.78 --- Six Linear Congruences Suffice for Degree-Thirty Completion. SD Lab LLC. \bref{10.5281/zenodo.25326522}\par}
+\end{document}
