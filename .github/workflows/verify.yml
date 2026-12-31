@@ -134,7 +134,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
-          python-version: ${{ contains(fromJSON('["v3.81","v3.82","v3.83","v3.84","v3.85","v3.86","v3.87","v3.88","v3.89","v3.90"]'), matrix.version) && '3.12.16' || '3.12' }}
+          python-version: ${{ contains(fromJSON('["v3.71","v3.72","v3.73","v3.74","v3.75","v3.76","v3.77","v3.78","v3.79","v3.80","v3.81","v3.82","v3.83","v3.84","v3.85","v3.86","v3.87","v3.88","v3.89","v3.90"]'), matrix.version) && '3.12.16' || '3.12' }}
 
       - name: Install dependencies
         run: |
@@ -167,6 +167,170 @@ jobs:
         run: |
           set -euo pipefail
           case "$GST_VERSION" in
+            v3.71)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              for name in check; do
+                python -B "code/$name.py" > "$out/$name.log"
+                cmp "results/$name.log" "$out/$name.log"
+                echo "$name matched"
+              done
+              PYTHONPATH=code python -B -c 'from complete import E,x,complete; assert complete({e:(x+i)**6 for i,e in enumerate(E,1)}) == ('"'"'constants'"'"', None); print('"'"'Decision example matched'"'"')'
+              # Earlier pdf_check.py requires a fresh TeX output.
+              # Check the distributed PDF against its archived page fingerprints here.
+              python -B - <<'PY_PDF'
+          import hashlib, json, os
+          from pathlib import Path
+          import fitz
+          record = json.loads(Path("results/pdf_check.json").read_text())
+          pdf = Path("GST_" + os.environ["GST_VERSION"] + "_EN.pdf")
+          def digest(data):
+              return hashlib.sha256(data).hexdigest()
+          assert record["equal"] is True
+          assert (fitz.VersionBind, fitz.VersionFitz) == (record["pymupdf"], record["mupdf"])
+          assert digest(pdf.read_bytes()) == record["sha256"][0]
+          with fitz.open(pdf) as doc:
+              pages = [dict(page=p.number+1, text=digest(p.get_text().encode()),
+                            rgb100=digest(p.get_pixmap(dpi=100, alpha=False).samples))
+                       for p in doc]
+          assert pages == record["pages"] and len(pages) == 5
+          print("Archived PDF page fingerprints matched (5 pages; no TeX rebuild)")
+          PY_PDF
+              ;;
+            v3.72)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              for name in check; do
+                python -B "code/$name.py" > "$out/$name.log"
+                cmp "results/$name.log" "$out/$name.log"
+                echo "$name matched"
+              done
+              PYTHONPATH=code python -B -c 'from local72 import E,x,complete; assert complete({e:(x+i)**6 for i,e in enumerate(E,1)}) == ('"'"'constants'"'"', None); print('"'"'Decision example matched'"'"')'
+              # Earlier pdf_check.py requires a fresh TeX output.
+              # Check the distributed PDF against its archived page fingerprints here.
+              python -B - <<'PY_PDF'
+          import hashlib, json, os
+          from pathlib import Path
+          import fitz
+          record = json.loads(Path("results/pdf_check.json").read_text())
+          pdf = Path("GST_" + os.environ["GST_VERSION"] + "_EN.pdf")
+          def digest(data):
+              return hashlib.sha256(data).hexdigest()
+          assert record["equal"] is True
+          assert (fitz.VersionBind, fitz.VersionFitz) == (record["pymupdf"], record["mupdf"])
+          assert digest(pdf.read_bytes()) == record["sha256"][0]
+          with fitz.open(pdf) as doc:
+              pages = [dict(page=p.number+1, text=digest(p.get_text().encode()),
+                            rgb100=digest(p.get_pixmap(dpi=100, alpha=False).samples))
+                       for p in doc]
+          assert pages == record["pages"] and len(pages) == 5
+          print("Archived PDF page fingerprints matched (5 pages; no TeX rebuild)")
+          PY_PDF
+              ;;
+            v3.73)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              for name in check; do
+                python -B "code/$name.py" > "$out/$name.log"
+                cmp "results/$name.log" "$out/$name.log"
+                echo "$name matched"
+              done
+              PYTHONPATH=code python -B -c 'from rank73 import E,x,decide; assert decide({e:(x+i)**6 for i,e in enumerate(E,1)}) == ('"'"'constants'"'"', None); print('"'"'Decision example matched'"'"')'
+              # Earlier pdf_check.py requires a fresh TeX output.
+              # Check the distributed PDF against its archived page fingerprints here.
+              python -B - <<'PY_PDF'
+          import hashlib, json, os
+          from pathlib import Path
+          import fitz
+          record = json.loads(Path("results/pdf_check.json").read_text())
+          pdf = Path("GST_" + os.environ["GST_VERSION"] + "_EN.pdf")
+          def digest(data):
+              return hashlib.sha256(data).hexdigest()
+          assert record["equal"] is True
+          assert (fitz.VersionBind, fitz.VersionFitz) == (record["pymupdf"], record["mupdf"])
+          assert digest(pdf.read_bytes()) == record["sha256"][0]
+          with fitz.open(pdf) as doc:
+              pages = [dict(page=p.number+1, text=digest(p.get_text().encode()),
+                            rgb100=digest(p.get_pixmap(dpi=100, alpha=False).samples))
+                       for p in doc]
+          assert pages == record["pages"] and len(pages) == 5
+          print("Archived PDF page fingerprints matched (5 pages; no TeX rebuild)")
+          PY_PDF
+              ;;
+            v3.74)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              for name in check; do
+                python -B "code/$name.py" > "$out/$name.log"
+                cmp "results/$name.log" "$out/$name.log"
+                echo "$name matched"
+              done
+              PYTHONPATH=code python -B -c 'from rank74 import E,x,decide; assert decide({e:(x+i)**6 for i,e in enumerate(E,1)}) == ('"'"'constants'"'"', None); print('"'"'Decision example matched'"'"')'
+              python -B code/pdf_check.py
+              ;;
+            v3.75)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              for name in check local_jets; do
+                python -B "code/$name.py" > "$out/$name.log"
+                cmp "results/$name.log" "$out/$name.log"
+                echo "$name matched"
+              done
+              PYTHONPATH=code python -B -c 'from wronskian75 import E,x,decide; assert decide({e:(x+i)**6 for i,e in enumerate(E,1)}) == ('"'"'constants'"'"', None); print('"'"'Decision example matched'"'"')'
+              python -B code/pdf_check.py
+              ;;
+            v3.76)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              for name in check ratio76 local76 hankel76; do
+                python -B "code/$name.py" > "$out/$name.log"
+                cmp "results/$name.log" "$out/$name.log"
+                echo "$name matched"
+              done
+              PYTHONPATH=code python -B -c 'from linear76 import E,x,decide,seven,reconstruct; b={e:(x+j)**6 for j,e in enumerate(E,1)}; assert (decide(b),seven(b),reconstruct(b)) == (('"'"'constants'"'"', None),('"'"'constants'"'"', None),None); print('"'"'Decision examples matched'"'"')'
+              python -B code/pdf_check.py
+              ;;
+            v3.77)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              for name in check77 local77 graph77 path77; do
+                python -B "code/$name.py" > "$out/$name.log"
+                cmp "results/$name.log" "$out/$name.log"
+                echo "$name matched"
+              done
+              PYTHONPATH=code python -B -c 'from weighted77 import best_pairs,degrees; a=(4,2,2,2,2); T=best_pairs(a); assert set(T)=={(i,j) for i in range(2,6) for j in range(i+1,6)} and sum(degrees(a)[e] for e in T)==48; print('"'"'Selection example matched'"'"')'
+              python -B code/pdf_check.py
+              ;;
+            v3.78)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              for name in local78 count78 cubic78 residue78 check_fixed78 doc78; do
+                python -B "code/$name.py" > "$out/$name.log"
+                cmp "results/$name.log" "$out/$name.log"
+                echo "$name matched"
+              done
+              python -B code/pdf_check.py
+              ;;
+            v3.79)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              for name in count79 branch79 trace79 check_solver79 doc79; do
+                python -B "code/$name.py" > "$out/$name.log"
+                cmp "results/$name.log" "$out/$name.log"
+                echo "$name matched"
+              done
+              python -B code/pdf_check.py
+              ;;
+            v3.80)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              for name in remainder80 check_adaptive80 check_pair80 obstruction80 interpolate80 doc80; do
+                python -B "code/$name.py" > "$out/$name.log"
+                cmp "results/$name.log" "$out/$name.log"
+                echo "$name matched"
+              done
+              python -B code/pdf_check.py
+              ;;
             v3.81)
               out=$(mktemp -d)
               trap 'rm -rf "$out"' EXIT

@@ -1,0 +1,90 @@
+"""Check the distributed PDF, build log digests and optional fresh builds."""
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+from rebuild import ROOT, PDF, digest  # sets the same address-space limit
+import fitz
+
+RESULTS = ROOT / "results"
+RECORD = RESULTS / "pdf_check.json"
+
+
+def require(test, message):
+    if not test:
+        raise SystemExit(message)
+
+
+def pages(path):
+    with fitz.open(path) as pdf:
+        require(len(pdf) == 13, "Expected thirteen pages in " + str(path))
+        return [dict(page=p.number + 1,
+                     text=hashlib.sha256(p.get_text().encode("utf-8")).hexdigest(),
+                     rgb100=hashlib.sha256(p.get_pixmap(dpi=100, colorspace=fitz.csRGB,
+                                                       alpha=False).samples).hexdigest())
+                for p in pdf]
+
+
+def build_info(folder, label, source):
+    log = folder / f"tex_build_{label}.log"
+    lines = log.read_text(encoding="utf-8").splitlines()
+
+    def field(prefix):
+        found = [s[len(prefix):] for s in lines if s.startswith(prefix)]
+        require(len(found) == 1, "Missing or duplicate " + prefix + log.name)
+        return found[0]
+
+    require(lines[0] == "Clean build " + label, "Wrong build identifier")
+    require(field("Source SHA-256: ") == source, "Source digest mismatch")
+    require(field("Output file: ") == PDF, "Unexpected output filename")
+    for n in (1, 2):
+        require(field(f"Pass {n} exit: ") == "0", "Unsuccessful TeX pass")
+    sha = field("Output SHA-256: ")
+    require(field("Pass 2 PDF SHA-256: ") == sha, "Second pass digest mismatch")
+    return dict(label=label, log=log.name, log_sha256=digest(log),
+                bytes=int(field("Output bytes: ")), sha256=sha)
+
+
+def inspect(logs, fresh):
+    source = digest(ROOT / "paper.tex")
+    doc = ROOT / PDF
+    evidence = [build_info(logs, label, source) for label in ("A", "B")]
+    a, b = evidence
+    require((a["sha256"], a["bytes"]) == (b["sha256"], b["bytes"]),
+            "The two build logs disagree on the output")
+    common = pages(doc)
+    if fresh:
+        paths = [logs / info["label"] / PDF for info in evidence]
+        require(paths[0].read_bytes() == paths[1].read_bytes(), "Builds differ")
+        for path, info in zip(paths, evidence):
+            require(digest(path) == info["sha256"] and path.stat().st_size == info["bytes"],
+                    "Output does not match log for " + info["label"])
+            require(pages(path) == common, "Text or rendered pixels differ in " + str(path))
+    return dict(pymupdf=fitz.VersionBind, mupdf=fitz.VersionFitz,
+                source_sha256=source, distributed=dict(file=PDF, bytes=doc.stat().st_size,
+                                                      sha256=digest(doc)),
+                builds=evidence, pages=common)
+
+
+def main():
+    args = sys.argv[1:]
+    if len(args) == 2 and args[0] == "--record":
+        # Maintainer mode. Generate the record only after checking both PDFs.
+        print(json.dumps(inspect(Path(args[1]), True), indent=2))
+        return
+    if len(args) > 1:
+        raise SystemExit("Usage: python3 -B code/pdf_check.py [BUILD_DIRECTORY]")
+    record = json.loads(RECORD.read_text(encoding="utf-8"))
+    require(inspect(RESULTS, False) == record, "Distribution or log mismatch. Check renderer versions.")
+    print("Verified paper.tex, both archived logs and the distributed PDF (thirteen pages).")
+    if args:
+        fresh = inspect(Path(args[0]), True)
+        require(fresh["builds"][0]["sha256"] == record["builds"][0]["sha256"],
+                "Fresh builds agree visually but differ from the archived build digest.")
+        print("Both new builds match the recorded TeX output byte for byte.")
+        print("Extracted text and RGB pixels at 100 dpi match the distribution on all thirteen pages.")
+
+
+if __name__ == "__main__":
+    main()

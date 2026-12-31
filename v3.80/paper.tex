@@ -1,0 +1,402 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.80 — Two Wronskians and One Sextic Remainder for Degree-Thirty Completion},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25326634},pdfkeywords={Binary sextics, Wronskians, Polynomial remainders, Plücker relations, Syzygies, Repeated roots, Polynomial congruences}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.80}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 18 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt}\setlength\emergencystretch{1.5em}\linespread{1.10}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.80\par}
+{\sffamily\bfseries\color{ink}\fontsize{18}{22}\selectfont Two Wronskians and One Sextic Remainder\\for Degree-Thirty Completion\par}
+\medskip
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25326634}\par}
+
+
+\subhead{Abstract}
+After the constant test, two Wronskians and at most two coefficients of one sextic remainder decide whether ten pairwise coprime rational binary sextics admit a degree-thirty completion. A count of repeated roots selects the two Wronskians. We also give a test with any two prescribed congruences after fixing two entries up to scale. For any five or six pairs a suitable two-Wronskian gcd check suffices before the original linear system. We characterize the possible failures of the six-pair system used alone.
+
+\subhead{The decision in four steps}
+Let $I=\{1,2,3,4,5\}$, $E=\binom I2$ and $S_d=\Q[X,Y]_d$. Use nonzero pairwise coprime $b_e\in S_6$ and the constants of Section 1. Work on a rational chart $x=X/Y$ preserving all ten degrees. Count projective roots over the algebraic closure. For $p=ij$ define
+\[
+ \blk_p=\{ij\}\cup\binom{I\setminus\{i,j\}}2,\qquad
+ d_e=6-\deg\rad b_e,\qquad h_p=\sum_{e\in\blk_p} d_e. \tag{1}
+\]
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\small,vertex/.style={circle,draw=sea,fill=white,inner sep=1pt,minimum size=14pt}]
+\foreach \i/\a/\b in {1/0/1,2/0/0,3/2.2/.5,4/3.5/1,5/3.5/0}{\coordinate (v\i) at (\a,\b);}
+\draw[sea,thick](v1)--(v2) (v4)--(v3)--(v5);
+\draw[line width=1.8pt,rust](v4)--(v5);
+\foreach \i in {1,...,5}{\node[vertex] at (v\i){\i};}
+\node[anchor=west,align=left,text=ink] at (4.1,.5){\textbf{Example with pivot 12}\\Score the four edges $12,34,35,45$.\\If $b_{45}$ is squarefree, use it as the modulus.};
+\end{tikzpicture}
+\end{center}
+\key{1.} Reject if $\sum_e d_e>8$. Choose $p=ij$ minimizing $h_p$. Then $h_p\le2$. Among the three remaining labels choose $l,m$ with $b_{lm}$ squarefree. Call the last label $k$.
+
+\key{2.} Compute $w_i,w_j$ and $Q_{ij}$ by (5) and (3). Form homogeneous gcds
+\[
+ W=\gcd(w_i,w_j),\quad C=\gcd(W,Q_{ij}),\quad c=\deg C. \tag{2}
+\]
+Reject unless $\deg W=8$ and $c\le2$. Put $u=w_i/W$ and $v=w_j/W$.
+
+\key{3.} If $c=0$, accept. Otherwise form $R=\rem_{b_{lm}}(uQ_{kl}Q_{il}^{-1})$.
+
+\key{4.} For $c=1$, accept exactly when $[x^5]R=0$. For $c=2$, accept exactly when $[x^5]R=[x^4]R=0$.
+
+\panel{\key{Theorem 1.} These steps decide completion for every allowed input. All ties may be resolved arbitrarily. At acceptance, $u,v$ are the two missing quadratics at the pivot, up to common scale.}
+
+\sect{The two planes and the completion problem}
+The constant test [1, Section 1] seeks nonzero rational $c_{ij}=-c_{ji}$ with $c_{1j}=1$ for $j>1$ and $c_{23}=1$. Failure excludes completion. Write $b_{ji}=b_{ij}$. Set the diagonal entries of $P,Q$ to zero and require the five Pl\"ucker identities on increasing quadruples. Thus
+\[
+ \begin{aligned}
+ P_{ij}&=c_{ij}b_{ij}^2,& P_{ij}P_{kl}-P_{ik}P_{jl}+P_{il}P_{jk}&=0,\\
+ Q_{ij}&=c_{ij}\prod_{e\in\blk_{ij}} b_e,& \kappa_i&=\prod_{j\ne i}c_{ij}.
+ \end{aligned}\tag{3}
+\]
+At a root of $b_e$ of multiplicity $r$, $Q_{ij}$ has order $r$ if $i,j$ are in the same class of $e\mid e^c$ and order zero otherwise. In particular some minor in every row is a unit at every point. The identities for $Q$ follow by multiplying those for $P$ by the common product of the four $b$'s incident with the omitted label. Both matrices have rank two over the function field.
+
+\subhead{What is being completed}
+We seek five distinct $F_i\in S_{30}$ with $F_1=0$ and gcd one. The ten Vandermonde products $(F_i-F_j)(F_i-F_k)(F_j-F_k)$ for $i<j<k$ must have a gcd of degree 70. Each exact prime power in this gcd partitions the labels by equality modulo that power. For each pair $ij$ the product of the powers with smaller class $ij$ must be $b_{ij}$ up to scale.
+
+By [1, Theorems 1 and 3], completion is equivalent to a nonzero tuple $a\in S_2^5$ solving the first equation below. The second then recovers the differences.
+\[
+ Q_{ij}a_k=Q_{ik}a_j-Q_{jk}a_i,\qquad
+ F_j-F_i=Q_{ij}\prod_{t\notin\{i,j\}}a_t. \tag{4}
+\]
+We call the first identity in (4), for distinct labels, the plane equation. All five $a_i$ and ten $b_e$ are then nonzero and pairwise coprime. The tuple $a$ is unique up to common scale.
+
+\subhead{The residual Wronskians}
+For each $i$, order the other labels $j<k<l<n$. Let $U=b_{jk}b_{ln}$, $V=b_{jl}b_{kn}$, $Z=b_{jn}b_{kl}$. Use [3, Lemma 2 and Section 2],
+\[
+ w_i=(-1)^{i-1}\kappa_i c_{jk}c_{ln}c_{jl}c_{kn}
+ \frac{U_XV_Y-U_YV_X}{12Z},\qquad G=\gcd_i w_i,\quad g=\deg G. \tag{5}
+\]
+The $w_i$ are nonzero decics satisfying the first equation of (4). At a root of $b_e$ of multiplicity $r$, each $w_i$ with $i\notin e$ has order $r-1$. One has $g\le8$, with equality precisely at completion. Then $w_i=G a_i$ after a common rescaling. The proofs below use $G$ even when the decision computes only two entries.
+
+\sect{Why one remainder suffices}
+\subhead{Choosing the pivot}
+At completion, (4)--(5) show that $G$ has order exactly $r-1$ at each root of $b_e$ of multiplicity $r$. Thus $\sum d_e\le8$. For every pivot $W\sim G$ by coprimality of $a_i,a_j$, where $\sim$ means proportional over $\Q$. Consequently $c=h_p$ at completion.
+
+\panel{\key{Lemma 2.} For nonnegative integer edge weights of sum $s\le8$, some $h_p$ is at most two. The bound is sharp for formal weights.}
+Write $d_i^*=\sum_{e\ni i}d_e$. Each edge belongs to four blocks, and
+\[
+ \sum_p h_p=4s,\qquad h_{ij}=s-d_i^*-d_j^*+2d_{ij}. \tag{6}
+\]
+If all scores are at least three, then $s=8$. Formula (6) makes the sum of the three scores on each triangle even, hence at least ten. Summing over ten triangles gives $3\cdot32\ge100$, a contradiction. To attain two with formal weights, give edges $12,34$ weight zero and all others weight one. Every block has weight at least two and $h_{12}=2$.\finish
+
+\subhead{Proof of Theorem 1}
+Since $h_p\le2$, at least one edge $lm$ of the complementary triangle has $d_{lm}=0$. At every root of this squarefree $b_{lm}$, (5) gives order zero for both $w_i$ and $w_j$ because $i,j\notin\{l,m\}$. In particular $C$ is coprime to $b_{lm}$. Put
+\[
+ D_0=W/C,\qquad x_t=w_t/D_0,\qquad x_i=C u,\quad x_j=C v. \tag{7}
+\]
+Each $x_t$ is a form of degree $2+c$. Indeed the plane equation (4) gives $W\mid Q_{ij}w_t$. Cancelling $C$ leaves $D_0$ coprime to $Q_{ij}/C$, so $D_0\mid w_t$ with full multiplicities. The minor $Q_{il}$ is a unit modulo $b_{lm}$. The minor $Q_{ik}$ is divisible by $b_{lm}$. For $(x_t)_t$, the plane equation reads $Q_{il}x_k=Q_{ik}x_l+Q_{kl}x_i$. Therefore
+\[
+ x_k\equiv C u Q_{kl}Q_{il}^{-1}\equiv C R\pmod{b_{lm}}. \tag{8}
+\]
+When $c>0$ and the indicated coefficients vanish, $\deg_x R\le5-c$. Both sides of (8) then have degree below six, so $x_k=CR$. As $b_{lm}$ has degree six the calculation uses the full affine modulus. Also $C$ has affine degree $c$ since $Q_{ij}$ has full degree. Thus $R$ has degree at most two and $C\mid x_k$ homogeneously. For $c=0$ this divisibility holds automatically.
+
+\cont{Propagation and the linear tests}
+At each root of $C$, the labels $i,j,k$ meet both classes of the split. The only split putting all three together is $lm$, already excluded. Choose two of the three labels across the split. Their minor is a unit, so the plane equation (4) propagates divisibility by the full local power of $C$ to the other entries. Thus $W$ divides all five $w_t$, giving $g=8$.
+
+Conversely, at completion $W\sim G$ and $w_t/W$ is a quadratic for every $t$. Applying (4) to this tuple modulo $b_{lm}$ gives $R=w_k/W$ on the chart, so the required coefficients vanish. For direct recovery use
+\[
+ a_i=u,\qquad a_j=v,\qquad a_t=(Q_{it}v-Q_{jt}u)/Q_{ij}\quad(t\ne i,j).\tag{9}
+\]
+These are exact divisions after acceptance. Formula (4) then gives all five forms.\finish
+
+\subhead{The quartic system}
+We next allow the user to specify pairs in advance. For $T\subseteq E$ let $K_T$ be the space of tuples $s\in S_4^5$ satisfying
+\[
+ Ps=0,\qquad P_{hi}s_i+P_{hj}s_j\equiv0\pmod{b_{ij}}\quad(ij\in T).\tag{10}
+\]
+One arbitrary $h$ outside each tested pair suffices. We call (10) the raw system. Put $t_i=\kappa_i s_i$. By [2, Sections 2--3], writing $Q_{ij}=\det(V_i,V_j)$ on the chart, $Ps=0$ means that $t_i=q(V_i)$ for a unique binary quadratic over $\Q(x)$. Tuples satisfying the plane equation (4) are evaluations of linear forms. In particular $(w_i^2/\kappa_i)_i$ is a syzygy of degree 20 and satisfies all congruences by the same within-class calculation.
+
+For any tested $e$, any two labels $i,j$ in one class and $h$ across it,
+\[
+ Q_{ih}^2t_j\equiv Q_{jh}^2t_i\pmod{b_e}.\tag{11}
+\]
+This includes the triple class [2, Section 3]. For the endpoints of $e$ the relation is also sufficient. At completion the tuple $(a_i^2/\kappa_i)_i$ spans the completion line. By [4, Proposition 7], any two or more tests already give exactly this line when completion exists.
+
+\panel{For a pivot $p=ij$, we call $\blk_p$ the four internal pairs and $\cross_p=E\setminus\blk_p$ the six crossing pairs. A crossing pair contains exactly one pivot label.}
+
+\sect{Two prescribed crossing pairs}
+Choose any pivot $p=ij$ and require $\deg W=8$ as in (2). No bound on $c$ is needed in this section. Restrict the syzygies by
+\[
+ (t_i,t_j)=\rho(u^2,v^2),\qquad \rho\in\Q.\tag{12}
+\]
+This leaves sixteen coefficients, namely $\rho$ and the coefficients of three quartics.
+
+\panel{\key{Theorem 3.} With the degree-eight gcd check and (12), any two distinct crossing pairs in (10) decide completion. The kernel is zero or the completion line.}
+
+\subhead{The residual polynomial}
+Write $k,l,m$ for the remaining labels, in that order. A polynomial syzygy supported on them has entries proportional to $(P_{lm},P_{mk},P_{kl})$ by the three corresponding rows. The denominator of the multiplier in lowest terms divides all three coprime entries, so it is constant. In particular a syzygy of degree below twelve with two zero entries is zero.
+
+Consequently a nonzero solution in (12) has $\rho\ne0$. Normalize to $\rho=1$. The degree-twenty syzygy $r$ below has two zero entries. Its remaining entries have the stated form by the support argument.
+\[
+ r_a=\frac{w_a^2}{\kappa_a}-W^2s_a,\qquad
+ (r_k,r_l,r_m)=L(P_{lm},P_{mk},P_{kl}),\quad L\in S_8.\tag{13}
+\]
+Since $G$ divides $W$ and every $w_a$, we have $G^2\mid L$. More precisely, $r/G^2$ still satisfies each tested congruence. Indeed the tuple $w/G$ solves (4), so its scaled squares satisfy all congruences, and the other term is $(W/G)^2s$.
+
+For a tested crossing pair, say $ik$, the $i$ entry of $r/G^2$ is zero. In its congruence the multiplier of the $k$ entry is a unit at every root of $b_{ik}$. Also $P_{lm}$ is a unit there. Relabelling gives
+\[
+ \prod_{e\in T\cap\cross_p} b_e\ \Bigm|\ L/G^2.\tag{14}
+\]
+If $L\ne0$, then $6|T\cap\cross_p|+2g\le8$. Two crossing pairs force $L=0$. In that case $W^2\mid w_a^2$ for every $a$, giving $g=8$. Conversely completion passes the gcd check and supplies the line in (12). This proves Theorem 3.\finish
+
+\cont{Choosing two pairs before or after the pivot}
+\subhead{Any two given pairs}
+Any two different edges can both cross a suitable pivot split. For $12,13$ the pivots are $14,15,23$. For $12,34$ take one endpoint of each edge. These cases exhaust all choices up to relabelling. The 30 adjacent and 15 disjoint pairs of edges thus give $30\cdot3+15\cdot4=150$ choices including the pivot. Formula (12) is part of this test.
+
+\subhead{When internal congruences force (12)}
+For a set $T$ of tests and pivot $p=ij$, put
+\[
+ J=\prod_{e\in T\cap\blk_p} b_e,\qquad J_0=J/\gcd(J,W).\tag{15}
+\]
+\panel{\key{Lemma 4.} If $\deg W=8$ and $\deg J_0>8$, then every member of $K_T$ satisfies (12).}
+At a tested internal edge $e$, the labels $i,j$ are in one class. Choose $h$ across the split. The plane equation for $w$ gives
+\[
+ W(Q_{ih}v-Q_{jh}u)=Q_{ij}w_h.\tag{16}
+\]
+Thus $Q_{ih}v\equiv Q_{jh}u$ modulo $b_e/\gcd(b_e,W)$, even for repeated roots. Squaring and using (11), with $Q_{ih}$ a local unit, gives
+\[
+ J_0\mid t_i v^2-t_j u^2.\tag{17}
+\]
+The right side has degree at most eight. Its vanishing gives (12) by homogeneous coprimality of $u,v$ and equality of degrees.\finish
+
+\subhead{Two internal pairs chosen from the minimum block}
+After Steps 1 and 2 of Theorem 1, any two internal pairs give $\deg J_0\ge12-c\ge10$. Also $D_0\mid G$ by (7), so $g\ge8-c\ge6$. Now (13) forces $L=0$ without any crossing test.
+
+\panel{\key{Corollary 5.} After these two preliminary steps, the raw system on any two internal pairs decides completion. One may instead impose (12) and use $Ps=0$ alone.}
+
+This gives two distinct reasons for a two-pair test to work. Internal pairs can force the prescribed ratio. Crossing pairs force zeros of the residual polynomial once that ratio is prescribed.
+
+\sect{The raw system for five or six pairs}
+Here the choice of pivot depends only on the tested graph. It requires no count of distinct roots. Put $q_p=|T\cap\blk_p|$.
+
+\panel{\key{Theorem 6.} For any five or six tests, choose any $p$ with $q_p\ge3$. Such a pivot always exists. Completion is equivalent to
+\[
+ \deg\gcd(w_i,w_j)=8\quad\text{and}\quad K_T\ne0.\tag{18}
+\]
+The same criterion holds for a tested triangle and one crossing edge, with the two labels outside the triangle as pivot. In all cases that pass the gcd check, the raw kernel is zero or the completion line.}
+
+\subhead{Existence of a pivot}
+Let $n=|T|$ and $d(i)$ denote the tested degree at vertex $i$. Then
+\[
+ q_{ij}=n-d(i)-d(j)+2\mathbf 1_{ij\in T},\qquad
+ \sum_p q_p=4n,\qquad \sum_{j\ne i} q_{ij}=2n-d(i).\tag{19}
+\]
+For six tests the mean exceeds two. For five, if all counts were at most two, they would all be two. The last identity would give $d(i)=2$ everywhere, making every count one or three by the first identity.
+
+\subhead{Proof of the criterion}
+Necessity follows from completion. Suppose the gcd check passes and $0\ne s\in K_T$. Since $\deg J_0\ge18-8=10$, Lemma 4 gives (12). The support argument of Section 3 gives $\rho\ne0$, so normalize to $\rho=1$. Two crossing tests suffice by Theorem 3. With just one crossing test, all three edges of the complementary triangle are tested. This covers the four-pair case and the five-pair case with $q_p=4$.
+
+Write $x_a=w_a/G$ and $W'=W/G$. By the plane equation, $W'\mid Q_{ij}$ since the $x_a$ have gcd one. We show that $W'$ is coprime to each $b_e$ on the complementary triangle. Fix such an edge $e$ and a root of $b_e$ of multiplicity $r$. The orders of $w_i,w_j$ are exactly $r-1$, so $u,v$ are units. For either endpoint $h$ of $e$, (16) gives $Q_{ih}v\equiv Q_{jh}u$ at that point modulo the local parameter. Equations (11)--(12) give equality of their squares modulo the full power $r$. The sum is a unit, so their difference vanishes to order at least $r$.
+
+\cont{The one-crossing case and the six-pair question}
+By (16), $w_h$ therefore vanishes to order at least $r-1$ for both endpoints. The three outside entries have order exactly $r-1$. Hence $G$ absorbs the full order of $W$ on $e$. This proves $W'\mid b_{ij}$, so $8-g\le6$. Now $g\ge2$ and one crossing test contradicts $6+2g\le8$ unless $L=0$. This proves (18).\finish
+
+\subhead{Counting the choices}
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Tested graph & Sets & Set--pivot pairs & Pivots per set (frequency)\\
+\midrule
+Triangle with a pendant & 60 & 60 & 1 (60)\\
+Any five edges & 252 & 660 & 2 (120), 3 (120), 5 (12)\\
+Any six edges & 210 & 950 & 2 (15), 4 (65), 5 (120), 6 (10)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a fixed pivot choose $q$ of four internal and $n-q$ of six crossing pairs. The last two totals are $10\sum_{q=3}^4\binom4q\binom6{n-q}$. For the first row choose a triangle and one of its six crossing edges. The frequencies follow by enumerating the labelled sets using (19).
+
+\subhead{What can go wrong without the gcd check?}
+Call a nonzero $K_T$ without completion a \emph{false positive}. For six tests, [4, Theorem 1] excludes this for the five complete graphs on four labels and the ten complete bipartite graphs $K_{2,3}$. We now give exact conditions on the input for the other 195 sets.
+
+Let $O=E\setminus T$ be the four omitted edges. A pivot with $q_p=4$ exists precisely when every omitted edge crosses that pivot. The six shapes of [4, Section 4] give the following division.
+\begin{center}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Omitted graph & Copies & Criterion\\
+\midrule
+Star or triangle and disjoint edge & 15 & No false positive [4]\\
+Tree of maximum degree three & 60 & Theorem 7\\
+Path on five labels & 60 & Theorem 7\\
+Four-cycle and isolate & 15 & Theorem 7\\
+Triangle with pendant and isolate & 60 & Theorem 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the middle three rows the bipartition of the omitted edges has a side of size two. The four-cycle admits two choices of this side. The triangle with a pendant edge admits none.
+
+\sect{A criterion using two decics for 135 selections}
+Fix one of the pivots with $q_p=4$. For this section abbreviate
+\[
+ U=w_i,\quad V=w_j,\quad Q=Q_{ij},\quad D=\prod_{e\in O}b_e.\tag{20}
+\]
+Here $D,Q$ are coprime of degree 24. There is no preliminary gcd rejection in the definition of a false positive.
+
+\panel{\key{Theorem 7.} A false positive occurs exactly when $\gcd(U,V)=1$ and there are quartics $A,B$ with
+\[
+ Q=A V^2-B U^2,\tag{21}
+\]
+and satisfying one of the two conditions in (22).
+\[
+ \begin{aligned}
+ &UV\mid D, & &\text{or}\\
+ &\gamma D=A V^2+B U^2+2hUV, & &\gamma\in\Q^\times,\quad h\in S_4.
+ \end{aligned}\tag{22}
+\]
+The two alternatives are disjoint. The quartics in (21) are unique.}
+
+\subhead{Facts from the preceding degree argument}
+Write $\mathcal P=\prod_{e\in E}b_e$. For a nonzero $s\in K_T$, let $E_{ij}$ be the symmetric polar value of $q$ on the columns of Section 2. Use [4, (5), (8)--(11), Lemma 4 and Section 5],
+\[
+ \Delta=\frac{4\mathcal P^2(E_{ij}^2-t_i t_j)}{Q_{ij}^2},\qquad
+ \Lambda=\frac{D(t_i V^2-2E_{ij}UV+t_j U^2)}{Q^2}.\tag{23}
+\]
+Both expressions are independent of the chosen pair when the entries in the formulas are changed together. A false positive has $\Delta\ne0$ and $g=0$. We choose $G=1$. The scalar $\Lambda$ is constant.
+
+For $\Lambda\ne0$, scale the syzygy to $\Lambda=1$. By [4, (22)--(23)] there are forms $z_a\in S_{14}$ and $H\in S_8$ such that
+\[
+ z_a w_b-z_b w_a=Q_{ab},\qquad z_a^2-Hw_a^2=D t_a.\tag{24}
+\]
+At every omitted root all $w_a$ are units and the ratios $z_a/w_a$ are opposite and nonzero on the two classes. In particular all omitted roots are simple by (5).
+
+\cont{Necessity of the two alternatives}
+\subhead{Nonzero scalar}
+The pivot labels are across at every omitted root. By (24) and degree,
+\[
+ z_i V+z_j U=\gamma D,\qquad z_i V-z_j U=Q.\tag{25}
+\]
+We must have $\gamma\ne0$. Otherwise $z_iV=-z_jU=Q/2$. At any zero of $U$ the entry $z_i$ is a unit by a unit minor in its row, and likewise for $V,z_j$. Hence the two decics have identical zero divisors and each zero has the full order of $Q$. At a root of multiplicity $r$ on the complementary triangle, (5) gives $\ord U=r-1$. All ten degrees would therefore have to lie on $b_{ij}$ of degree six.
+
+Any common root of $U,V$ would now be a common root of $D,Q$, impossible. Subtracting the two square equations in (24) after multiplication by $V^2,U^2$, respectively, gives
+\[
+ t_i V^2-t_j U^2=\gamma Q.\tag{26}
+\]
+Take $A=t_i/\gamma$, $B=t_j/\gamma$. Comparing (21) and (25) shows that $(z_i-AV)V=(z_j-BU)U$. Coprimality gives $z_i=AV+hU$ and $z_j=BU+hV$. Adding the two products in (25) proves the second alternative.
+
+\subhead{Zero scalar}
+Here [4, (10)--(14) and Lemma 4] gives a divisor $D'$ of $D$ of degree 20 and forms $z_a$ of degree 14 with the determinant identities in (24). More explicitly, in the notation of [4] one has $\deg F=4$, $D'=D/F$, $L'=L/F\in\Q^\times$, $z_a=-y'_a/L'$ and
+\[
+ t_a=-L' w_a z_a/D'.\tag{27}
+\]
+At each retained root of order $b$ in $D'$, one class has its $w$ entries divisible by the local power $b$ and the other has its $z$ entries divisible by that power. The complementary entries are units. This uses the retained order even if a root was only partially deleted.
+
+Since $i,j$ are across, $D'\mid UV$. Equality of degrees gives $D'\sim UV$ and leaves no common zero of $U,V$. The opposite assignments give $V\mid z_i$ and $U\mid z_j$. Write $z_i=AV$, $z_j=BU$ to obtain (21) and the first alternative in (22).
+
+\cont{Reconstructing the syzygy from the certificate}
+\subhead{Sufficiency in Theorem 7}
+Suppose (21) holds with $U,V$ coprime. For the first alternative set $z_i=AV$, $z_j=BU$. For the second set $z_i=AV+hU$, $z_j=BU+hV$. In either case $z_iV-z_jU=Q$. For every remaining label $a$ set
+\[
+ z_a=\frac{z_i w_a-Q_{ia}}{U}=\frac{z_j w_a-Q_{ja}}{V}.\tag{28}
+\]
+The fractions agree by (4). At each point one denominator is a unit, giving forms of degree 14. For any $a,b$, (28) and the plane equation (4) for $w$ give
+\[
+ w_i(z_a w_b-z_b w_a)=Q_{ib}w_a-Q_{ia}w_b=Q_{ab}w_i.
+\]
+Cancel the nonzero form $w_i$ to obtain every determinant in (24). Thus $z$ and $w$ both solve the plane equation.
+
+If $UV\mid D$, define $t_a=w_a z_a/(UV)$. At a zero of $U$ of order $b$, the determinant with the $i$ column shows that the $w$ entries on its class vanish to order at least $b$, since $z_i$ is a unit there. On the other class use the $j$ column, $V$ a unit and $U\mid z_j$, to obtain the analogous vanishing of the $z$ entries. Here the same-class minors vanish to order at least $b$ because $UV\mid D$. At a zero of $V$ interchange the pivot labels. Hence each $t_a$ is a quartic.
+
+In the second alternative $D$ is coprime to $UV$. For example, a common zero of $D$ and $U$ would force $AV^2=0$ and then $Q=0$. Put
+\[
+ H=h^2-AB,\qquad t_a=(z_a^2-Hw_a^2)/D.\tag{29}
+\]
+Expansion gives $z_i^2-HU^2=\gamma AD$ and $z_j^2-HV^2=\gamma BD$. At each root of $D$, every column is proportional modulo the full local power to the pivot column in its class, by the determinant and the pivot unit. This proves divisibility for all five entries.
+
+In each case $s_a=t_a/\kappa_a$ solves $Ps=0$ by the quadratic representation. At each tested root the denominator is a unit, so the plane relations for $z,w$ give (11) for the tested endpoints with full multiplicity. The pivot values are $(A,B)$ or $\gamma(A,B)$, hence nonzero as a tuple. Coprimality of $U,V$ excludes completion. The alternatives are disjoint and (21) has unique coefficients because the degree-ten forms are coprime and $4<20$.\finish
+
+\panel{\key{One evaluation.} For any nonzero solution in these 135 selections, put $M=t_iV^2-t_jU^2$. At a false positive, (26) gives $M=\gamma Q$ in the nonzero branch. In the zero branch, (27) gives $M=-L'\,(UV/D')\,Q$. Both multipliers are nonzero constants. At completion $M$ vanishes identically. Evaluating $M$ at one rational point off the zeros of $Q$ therefore suffices.}
+
+\sect{The remaining sixty selections}
+Suppose the omitted graph is a triangle with a pendant edge and an isolated vertex. By [4, Lemma 4] a false positive with zero scalar is impossible. We give a direct criterion using ordinary polynomial remainders. It applies to the nonzero-scalar case for any six pairs.
+
+\panel{\key{Theorem 8.} On these sixty selections, a false positive occurs if and only if all the following steps succeed. More generally, for any six pairs they detect exactly the false positives with nonzero scalar.}
+
+\key{1.} Set $D=\prod_{e\in O} b_e$. Require $\gcd(D,w_a)=1$ for every label. Thus $D$ is squarefree by (5). Use a chart preserving all ten sextic degrees.
+
+\key{2.} Fix label 1. For each omitted edge $e$ take any $k$ across its split from 1. Use the Chinese remainder theorem to compute the unique representative $Z$ of degree below 24 with
+\[
+ 2 Z w_k\equiv Q_{1k}\pmod{b_e}\quad(e\in O).\tag{30}
+\]
+Require $\deg_x Z\le14$ and homogenize it to $z_1\in S_{14}$.
+
+\key{3.} Require exact homogeneous quotients $z_a=(z_1w_a-Q_{1a})/w_1$ in degree 14 for $a\ne1$. When $w_1$ drops degree on the chart, check the degree bound on every quotient as well as the affine division.
+
+\key{4.} Require the representative below to be nonzero and of degree at most eight, and homogenize it to $H\in S_8$.
+\[
+ H(x,1)=\rem_D\big((Z w_1^{-1})^2\big).\tag{31}
+\]
+\subhead{Proof}
+Necessity follows from (24). Across a split the two ratios are opposite and nonzero. Thus $2z_1w_k=Q_{1k}$ at that root and $H=(z_1/w_1)^2$. The degree bounds force the two representatives.
+
+Conversely, Step 3 and the plane equation (4) for $w$ give
+\[
+ w_1(z_a w_b-z_b w_a)=Q_{1b}w_a-Q_{1a}w_b=Q_{ab}w_1.
+\]
+Cancel $w_1\ne0$ as a polynomial. At each omitted root the ratios $z_a/w_a$ agree within each class, and (30) makes them opposite across the split. They are nonzero because the cross determinant is a unit.
+
+With $H$ from (31), every $z_a^2-Hw_a^2$ vanishes at all roots of the squarefree $D$. Thus $t_a=(z_a^2-Hw_a^2)/D$ is a quartic. As in Theorem 7, $s_a=t_a/\kappa_a$ satisfies (10). Using $E_{ab}=(z_a z_b-Hw_aw_b)/D$ in (23) gives $\Lambda=(z_a w_b-z_b w_a)^2/Q_{ab}^2=1$ for $a\ne b$, so the tuple is nonzero. Any common divisor of the $w_a$ divides every $Q_{ab}$. Their gcd is one, so $g=0$. Completion is impossible.\finish
+
+\sect{Implementation, checks and limits}
+All matrix dimensions below include redundant coefficient rows unless indicated. The input consists of the ten sextics and the constants after the constant test. The programs check exact rational coefficients, the degrees, coprimality and the five Pl\"ucker identities. They use the affine chart $x=X/Y$ with no input degree drop. For two nonzero decics $w_i,w_j$ the degree of the homogeneous gcd is the affine gcd degree plus
+\[
+ \min\{10-\deg_x w_i(x,1),\ 10-\deg_x w_j(x,1)\}.\tag{32}
+\]
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+After the stated preliminary checks & Rows & Columns & Accepting rank\\
+\midrule
+Two crossing pairs with (12) & 97 & 16 & 15\\
+Two internal pairs, Corollary 5 & 46 & 25 & 24\\
+Only $Ps=0$ with (12), Corollary 5 & 34 & 16 & 15\\
+Four pairs, Theorem 6 & 109 & 25 & 24\\
+Any five pairs, Theorem 6 & 115 & 25 & 24\\
+Any six pairs, Theorem 6 & 121 & 25 & 24\\
+\bottomrule
+\end{tabular}
+\end{center}
+One row of $Ps$ gives 17 coefficients. Two rows span the row space over $\Q(x)$ since their mutual minor is nonzero. The two implementations of Corollary 5 keep just those 34 equations. Each congruence gives six further rows. Full column rank rejects. For recovery from a kernel generator use one polar row [2, Section 2] and then (4).
+
+\subhead{Verification and scope}
+The checks enumerate 43,098 formal excess vectors of sum at most eight with entries from zero to five. They verify the graph counts, two-pair choices and degree checks at infinity. Synthetic tests exercise the remainder rule, matrix actions, both certificates of Theorem 7 and the interpolation in Theorem 8. They supply no global realization of ten admissible sextics.
+
+\panel{The two-Wronskian pretest removes the extra scalar rows of [4] for five or six pairs. Whether any of the 195 raw six-pair systems actually has a false positive remains open. We make no claim of minimality, and the existence of a degree-thirty completion remains open.}
+\subhead{References}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.74 --- One Global Rank Test for Degree-Thirty Completion. SD Lab LLC. \bref{10.5281/zenodo.25325991}\par
+[2] Okino, K. (2026). Generative Structural Theory v3.76 --- Six Linear Congruences and One Scalar Test for Degree-Thirty Completion. SD Lab LLC. \bref{10.5281/zenodo.25326340}\par
+[3] Okino, K. (2026). Generative Structural Theory v3.77 --- A Two-Thirds Degree Bound for Linear Congruences on Five Labels. SD Lab LLC. \bref{10.5281/zenodo.25326380}\par
+[4] Okino, K. (2026). Generative Structural Theory v3.79 --- Any Six Pairs and at Most One Scalar Test for Degree-Thirty Completion. SD Lab LLC. \bref{10.5281/zenodo.25326555}\par}
+\end{document}
