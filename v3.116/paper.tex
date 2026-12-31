@@ -1,0 +1,839 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{colortbl}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.116 — Common Pole Sets and Height Bounds for Five Binary Forms of Degree Nine},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25492388},pdfkeywords={Binary forms, Vandermonde products, Moving roots, Valuations, Function field heights, Intersection multiplicity, Bézout bounds}}
+% Preserve large parentheses when the PDF is copied as text.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.116}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 23 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{10pt}\setlength\emergencystretch{1.5em}\linespread{1.54}\renewcommand{\arraystretch}{1.23}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{\mbox{DOI #1}}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Res}{\operatorname{res}}
+\begin{document}
+\frenchspacing
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.116\par}
+{\sffamily\bfseries\color{ink}\fontsize{19}{24}\selectfont Common Pole Sets and Height Bounds\\for Five Binary Forms of Degree Nine\par}
+\medskip
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25492388}\par}
+
+
+
+
+
+\subhead{Abstract}
+
+Let five distinct real binary forms of degree nine include zero and have gcd one. Assume that the gcd of the ten triple Vandermonde products has degree greater than eighteen. At transcendence degree one, the remaining problem concerns sixteen moving roots.
+
+\panel{Three quadratic factors $F,H,J$ have the same set of coefficient poles. Two more, $N,O$, share a nonempty subset of it. Thus all five have a pole at some common place.}
+
+We compare reductions at zero, one and infinity simultaneously. Of 4,558 nonzero feasible local assignments, 1,161 remain after the tests. They give twelve strict height bounds. We also exhibit positive rational weights satisfying every tracked contact balance, which explains a limitation of the method.
+
+\subhead{Degree bound}
+
+Without any transcendence assumption, four planes on previously counted boundary quadrics lower the degree bound to $16\,152$. The full local length at each plane is three. Two units have already been counted.
+
+\sect{Common poles}
+
+For the five forms of the abstract suppose
+
+{\small
+\[
+\mathcal V=\gcd_{i<j<k}\big((F_i-F_j)(F_i-F_k)(F_j-F_k)\big),\qquad\deg\mathcal V>18.\tag{1}
+\]}
+
+By [1, Section 1], $\deg\mathcal V=19$. The five values at a split root form two blocks. Label its factor by the smaller block. Factors with different labels are coprime. The degrees are as follows.
+
+{\small
+\[
+\begin{array}{c|cc|cccccccccc}X&A&B&F&G&H&I&J&K&L&M&N&O\\\hline \text{block}&1&2&12&13&14&15&23&24&25&34&35&45\\d_X&1&1&2&1&2&2&2&1&2&1&2&2\end{array}\tag{2}
+\]}
+
+Fix $G,K,M$ at $0,1,\infty$ and make the finite factors monic. Let $k$ be generated over $\mathbb Q$ by the sixteen remaining coefficients. Through Section 6 assume $\operatorname{trdeg}_{\mathbb Q}k=1$. By [1, Theorem 1], all roots are simple and the roots of the nine factors in $\mathcal D=\{A,B,F,H,I,J,L,N,O\}$ are transcendental over $\mathbb Q$.
+
+On the smooth projective curve of $\overline{\mathbb Q}k$ over $\overline{\mathbb Q}$ let $\mathcal P_Y$ be the set of places where at least one coefficient of $Y$ has a pole.
+
+\subhead{Theorem 1}
+
+{\small
+\[
+\boxed{\begin{gathered}
+\varnothing\ne\mathcal P_N=\mathcal P_O\subseteq
+\mathcal P_F=\mathcal P_H=\mathcal P_J,\\
+\mathcal P_A\subseteq\mathcal P_L,\qquad \mathcal P_B\subseteq\mathcal P_I .
+\end{gathered}}\tag{3}
+\]}
+
+The equalities concern sets. Polar multiplicities are not asserted to agree. We prove the theorem in Sections 2--5 and derive strict height inequalities in Section 6.
+
+\cont{Contacts and heights}
+
+At a place $v$ write $\nu=-\operatorname{ord}_v$, with $\nu(0)=-\infty$. Use the original homogeneous degree of a factor $Y$ even when its reduction loses degree in $t$. At a mark $C$ with nonzero evaluation in the function field put
+
+{\small
+\[
+\begin{aligned}
+x_Y&=\max_i\nu([t^i]Y),& u_{CY}&=x_Y-\nu(Y(C)),\\
+\mathcal S_C(Y)&=\{v:u_{CY}>0\},& h_Y&=\sum_v x_Y(v)=\sum_v u_{CY}(v).
+\end{aligned}\tag{4}
+\]}
+
+The last equality is the product formula. Divide $Y$ by a coefficient of order $x_Y$ and reduce. The multiplicity $\delta_{CY}$ of the primitive reduction at $C$ is positive exactly when $u_{CY}>0$. For $Y\in\mathcal D$ monicity gives $u_{MY}=x_Y$ and $\mathcal S_M(Y)=\mathcal P_Y$. Each such $h_Y$ is positive since some coefficient is nonconstant.
+
+\subhead{The finite marks}
+
+The proof of Theorem 1 also gives the following relations at zero.
+
+{\small
+\[
+\begin{aligned}
+\mathcal S_G(I)=\mathcal S_G(N)&\subseteq\mathcal S_G(F)\subseteq\mathcal S_G(J),\\
+\mathcal S_G(L)&\subseteq\mathcal S_G(H)\cap\mathcal S_G(I),\\
+\mathcal S_G(A)&\subseteq\mathcal S_G(F).
+\end{aligned}\tag{5}
+\]}
+
+Reflection $t\mapsto1-t$ with the permutation $(12)(34)$ gives the statement at one. It interchanges $G,K$ and the pairs $A,B$ and $H,J$ and $I,L$ and $N,O$. In particular there is a place where all of $F,H,I,J,L,N$ have positive contact at zero, by $h_L>0$. This argument and (3) may select different places.
+
+\sect{Eleven projections}
+
+Subtract the fifth form, omit it and normalize $\mathbf F=(x,y,z,w)^{\mathsf T}$ to $(0,0,1,1)^{\mathsf T}$ at infinity. Its value at a split on $Y$ is proportional to the indicator $e_Y$ of the block away from 5. Each entry at left equals the product of the factors in the middle times the last entry [2, (3)--(5)]. In affine formulas $G=t$, $K=t-1$, $M=1$.
+
+{\small
+\[
+\begin{array}{c|l|c}r_j\mathbf F&\Pi_j&\text{factor}\\\hline w&ABFGJO&1\\ z&ABFHKN&1\\ z-w&ABFILM&\lambda\\ z-y&AHIJO&1\\ w-x&BHJLN&1\\ z-y+w&AJKNO&Q\\ z-y-w&AJLMO&Z\\ w-x+z&BGHNO&P\\ w-x-z&BHIMN&S\\ x-y-w&FHLO&W\\ x-y+z&FIJN&V\end{array}\tag{6}
+\]}
+
+Write $A=t-a$, $B=t-b$. Use $f,h,i,j,\ell,n,o$ for the linear coefficients of $F,H,I,J,L,N,O$. The six residuals have homogeneous degree one.
+
+{\small
+\[
+\begin{aligned}D&=n-o,\qquad \lambda=h-j-1+D,\\ Q&=2t+h+i+f-b+2-2n,\\ P&=2t+j+\ell+f-a-1-2o,\\ W&=-t+i+2b+1-2D,\qquad V=t-\ell-2D-2a,\\ {}[t]Z&=h+i-f+b,\qquad [t]S=j+\ell-f+a+1.\end{aligned}\tag{7}
+\]}
+
+\cont{Identities at the two endpoints}
+
+Use [2, (5)--(6)]. The polynomial $T$ has degree at most two. Reflection exchanges $Q,P$ and $Z,S$ and $W,V$ up to signs. On row indices it acts by $(1\,2)(4\,5)(6\,8)(7\,9)(10\,11)$.
+
+{\small
+\[
+\begin{aligned}HKN-GJO&=\lambda IL,& HI+BFG&=KNQ,\\ JL+AFK&=GOP,&HI-BFG&=LZ,\\JL-AFK&=IS,&FT&=AIO-BLN,\\JT&=ABKN+LOW,&HT&=-ABGO+INV .\end{aligned}\tag{8}
+\]}
+
+Use subscripts 0 and 1 for evaluation. Set $r=H_0/Q_0$ and $p=J_1/P_1$. We need the following relations.
+
+{\small
+\[
+\begin{aligned}
+2r(h-r)&=\lambda\ell,&2p(j+2-p)&=-\lambda(i+2),\\
+rH_0&=\lambda L_0,&O_1&=pL_1,\\
+N_0&=-rI_0,&aO_0&=brL_0,\\
+J_0L_0&=-aF_0,&W_0L_0^2&=a^2I_0 .
+\end{aligned}\tag{9}
+\]}
+
+At zero, $JL-AFK=IS$ gives the first identity below. Evaluating $FT$ at zero gives $F_0T_0=-2aI_0O_0$ by (9). Substitution into $HT$ gives the second.
+
+{\small
+\[
+S_0=-2aF_0/I_0,\qquad I_0F_0V_0=-2B_0L_0H_0.\tag{10}
+\]}
+
+All splits in $\mathcal D$ are coprime to the marks. For a residual, an evaluation is tracked when the mark is absent from its row in (6). It is then nonzero since the row does not annihilate the indicator at that mark. Only $GP,KQ,MZ,MS$ are untracked. Their multiplicities will still be used.
+
+\cont{The 41 coordinates}
+
+Use $Y_g=\nu(Y_0)$ and $Y_k=\nu(Y_1)$, hence $Y_g=x_Y-u_{GY}$ and similarly at one. Put $\Lambda=\nu(\lambda)$. Equations [1, (9)--(11)] read
+
+{\small
+\[
+\begin{aligned}
+ J_g+L_g&=A_g+F_g,& H_k+I_k&=B_k+F_k,\\
+ A_g+O_g&=B_g+N_g-I_g+L_g,\\
+ B_k+N_k&=A_k+O_k-L_k+I_k,\\
+ \Lambda&=N_g-I_g+H_g-L_g=O_k-L_k+J_k-I_k .
+\end{aligned}\tag{11}
+\]}
+
+{\small
+\[
+\begin{aligned}
+ (Q)_g&=H_g-N_g+I_g,&(P)_k&=J_k-O_k+L_k,\\
+ W_g&=2A_g+I_g-2L_g,& W_k&=A_k+I_k+J_k-L_k-F_k,\\
+ V_g&=B_g+L_g+H_g-I_g-F_g,& V_k&=2B_k+L_k-2I_k,\\
+ S_g&=A_g+F_g-I_g,& S_k&=J_k+L_k-I_k,\\
+ Z_g&=H_g+I_g-L_g,& Z_k&=B_k+F_k-L_k .
+\end{aligned}\tag{12}
+\]}
+
+For splits in $\mathcal D$ and for $Q,P,W,V$ take $x_Y=u_{MY}$. The last two residuals require $x_Z=Z_g+u_{GZ}$ and $x_S=S_g+u_{GS}$. Define $\Lambda$ by the first expression in (11). This leaves thirteen endpoint equations.
+
+Let $\tau_j$ be the coefficient order of $r_j\mathbf F$. Let $R_j$ be the residual in row $j$, or 1 if absent. Fixed factors have order zero and zero contact away from their own marks. For $\mathbf F(C)=\kappa_C e_C$ multiplicativity of the coefficient norm and evaluation yield
+
+{\small
+\[
+\begin{aligned}
+\tau_j &=\mathbf1_{j=3}\Lambda+x_{R_j}+\sum_{Y\in\Pi_j}x_Y,\\
+D_C=\nu(\kappa_C)&=\tau_j-u_{CR_j}-\sum_{Y\in\Pi_j}u_{CY}\qquad (C\notin\Pi_j).
+\end{aligned}\tag{13}
+\]}
+
+Subtract the first eligible expression for $D_C$ at each mark. Together with the thirteen equations this gives $Eu=0$ with 27 nonzero rows, rank 13 and $14+14+13=41$ columns.
+
+\sect{Enumeration at all three marks}
+
+Apply [1, Section 3] to the rows $r_j$ in (6). A flat contains every row in the rational span of its members. A rational combination has coefficient order at most the largest order among its terms. Thus lower sets of the $\tau_j$ are flats. Write the nonempty proper lower sets in increasing order as a flag $D_1,\ldots,D_q$. With successive positive gaps $\gamma_b$ one has
+
+{\small
+\[
+\Delta_j=\tau_j-\tau_1=\sum_{b=1}^q(\mathbf1_{1\in D_b}-\mathbf1_{j\in D_b})\gamma_b\qquad (2\le j\le11).\tag{14}
+\]}
+
+There are $11,39,38$ proper nonempty flats by rank and $1,88,392,353$ flags by length from zero to three. Stack a basis of $E$ with the ten equations for $\Delta_j$ as independent new variables. Eliminate the contacts at omitted marks by left kernels. Before substitution of (14), the ranks are
+
+{\small
+\[
+\begin{array}{c|rrrr}
+\text{marks kept}&G&K&M&GKM\\\hline
+\text{rank}&8&8&7&23
+\end{array}\tag{15}
+\]}
+
+For one mark at a time, relax all signs on the eliminated contacts. In the remaining contacts and gaps intersect the nonnegative orthant with the equations. A shorter flag extends to a length-three flag. Set the extra gaps to zero, a face operation preserving precisely the rays on that face.
+
+For each new equation retain the rays on it. For each pair on opposite sides add its primitive positive cancellation if no third current ray is supported on their union. This is the two-dimensional face test, since faces here are specified by zero coordinates. Any union of ray supports occurs by addition. Conversely, a nonnegative combination has precisely the union of the supports used with positive weights. Read the flag from the positive gaps.
+
+\cont{Multiplicity within a layer}
+
+Give each positive contact one copy and allow a second copy for a quadratic. Give each untracked residual zero or one. At mark $C$ the multiplicity of the reduced row, after primitive normalization, is
+
+{\small
+\[
+a_j(C)=\mathbf1_{C\in\Pi_j}+\sum_{Y\in\Pi_j\cap\mathcal D}\delta_{CY}+\delta_{CR_j},\qquad \delta_{C,1}=0.\tag{16}
+\]}
+
+Include the empty set and the full set at the ends of the flag. For consecutive sets $D\subsetneq D'$ and every integer $k$ require
+
+{\small
+\[
+D\cup\{j\in D'\setminus D:a_j(C)>k\}\quad\text{is a flat}.\tag{17}
+\]}
+
+Indeed, normalize the entire layer by the same scalar. Lower rows vanish and any row in the indicated span has reduction vanishing to order greater than $k$. No row outside $D'$ can enter the span. It suffices to check the distinct thresholds of a degree-nine form.
+
+{\small
+\[
+\begin{array}{l|rrr}
+ &G&K&M\\\hline
+\text{distinct tracked supports}&7055&7055&4613\\
+\text{flag and multiplicity pairs}&19345&19345&29826
+\end{array}\tag{18}
+\]}
+
+The first line takes the union across flags. In the second, precompute the flags satisfying (17) for each threshold mask and intersect them with those allowing the support. Join triples with the same flag and impose $\sum_C\delta_{CY}\le\deg Y$ for each factor, including residuals. This gives 4,588 assignments across 147 flags.
+
+\sect{Joint positivity and plane bounds}
+
+Recompute rays jointly, retaining exactly the indicated contacts and the flag gaps as coordinates. Sixteen assignments have no such coordinates. These represent zero tracked data and make no contribution to (4). Set them aside. For a nonempty list of coordinates require each coordinate to be positive on some ray. This eliminates 14 further assignments, leaving 4,558.
+
+The sum of all rays then has every coordinate positive. Conversely, from any strictly positive solution subtract a sufficiently small multiple of this sum and decompose the remainder. Every such solution therefore uses all rays with positive weights. For a linear form $b$ use
+
+{\small
+\[
+\bigl(\min_{\rho} b(\rho)\ge0,\quad\max_{\rho} b(\rho)>0\bigr)
+\ \Longrightarrow\ b(u)>0.\tag{19}
+\]}
+
+\subhead{Using the first available layer}
+
+Take the zero sets $\Pi$ on the twelve indicators of nonzero integer normals in $[-2,2]^4$ and keep those of rank three. This gives 45 planes. For each take the first layer up to which the row span contains its normal. Let $\theta_\Pi$ be that layer's order. Whenever $C\notin\Pi$ one has
+
+{\small
+\[
+D_C+\sum_{Y\in\Pi\cap\mathcal D}u_{CY}\le\theta_\Pi.\tag{20}
+\]}
+
+Indeed, the projection is divisible by the split factors in the plane since all their roots are simple. Its remaining factor has nonnegative contact. The row span bounds its coefficient order from above. This refines [1, (25)]. Test layers in increasing order, then plane label strings in lexicographic order, then marks $G,K,M$. Counting the first violation gives $653+593+187=1\,433$ exclusions. Of these, 168 violate bounds at both $G$ and $K$.
+
+\cont{Differentiation at three marks}
+
+Take local variables $t,t-1,1/t$, respectively. At infinity reverse each polynomial in its full homogeneous degree. Put $U_C=\mathbf F'(C)/\kappa_C$ and $L_Y=Y'(C)/Y(C)$ for tracked factors. In the function field modulo the valuation ring, viewed as a vector space over the constants, use
+
+{\small
+\[
+r_jU_C=\begin{cases}
+(r_je_C)\sum_{Y\in B_j}L_Y&C\notin\Pi_j,\\
+L_{\Pi_j}&C\in\Pi_j,
+\end{cases}\qquad B_j=(\Pi_j\cap\mathcal D)\cup(\{R_j\}\setminus\{1\}).\tag{21}
+\]}
+
+The second line defines a new coordinate. The first follows by logarithmic differentiation since derivatives of fixed factors contribute only constants. Representatives have upper bounds
+
+{\small
+\[
+b_Y=u_{CY},\qquad b_{\Pi_j}=\tau_j-D_C-
+\sum_{Y\in B_j\ \text{tracked at } C}u_{CY}.\tag{22}
+\]}
+
+For positive $b_Y$ the derivative of the primitive reduction gives equality at multiplicity one and strict inequality at two. For a row containing the mark, only the derivative of the fixed simple factor contributes. Its bound is exact unless an untracked residual vanishes on reduction at the mark, when it is strict.
+
+Restrict the coordinate functionals to the rational solution space of (21). Reject a target with exact positive bound if its functional is spanned by those with smaller bounds, including equal bounds known to be strict. Indeed a sum of such terms and an integral term cannot attain the target. A zero contact gives an integral logarithmic derivative, whose class is zero. The empty family spans the zero subspace. The test removes 1,651 assignments.
+
+\cont{Two reductions from the preceding version}
+
+First apply [1, Lemma 2] at zero and by reflection at one. Its proof requires only (8)--(10) and the following conditions with $d>0$.
+
+{\small
+\[
+\begin{aligned}
+ u_{GY}=d,\quad \delta_{GY}&=1 &&(Y=F,H,I,J,L),\\
+ u_{GY}&=0 &&(Y=A,B,N,O,W,V),\\
+ x_B+x_F&=x_H+x_I .
+\end{aligned}\tag{23}
+\]}
+
+For clarity, scale $t=\rho s$ with $\operatorname{ord}\rho=d$ and divide the factors by their constant terms. The residue $u$ of $\rho B_0F_0/(H_0I_0)$ is nonzero. The five quadratics reduce to linear polynomials. With $T$ normalized by $F_0/(A_0I_0O_0)$, the reduced equations are
+
+{\small
+\[
+\begin{gathered}
+ H-usJ=IL,\qquad HI+usF=Q,\\
+ FT=I+L,\qquad JT=1+L,\qquad HT=-us+2I .
+\end{gathered}\tag{24}
+\]}
+
+The unit constant terms of the normalized $F$ and $(1-\rho s)N$ give integrality of the scaled $T,Q$ by power series division. As in [1, (32)--(36)] the third equation forces $T=2$ and then $[s^2](HI+usF)=-u^2/2$, impossible for $Q$. This removes 30 assignments at each end.
+
+Next suppose $L$ alone among the splits has a pole, $x_Z=-x_L$ and $u_{GL}>0$. As in [1, (41)--(42)], $L/\ell,V/\ell,\ell Z$ reduce to $t,-1,Z'$ with $Z'\ne0$. The sum of rows 5 and 11 in (6) equals the sum of rows 1 and 4. Divide by $\ell$, reduce and cancel $JN$ to get $FI=tBH$. Now $HI-tBF=tZ'$ gives $FZ'=B(H+F)(H-F)$. Degrees force $H-F$ to be a nonzero constant, so $F\mid tB$. This gives $F=tB$, $I=H$ and $H(0)=F(0)=0$, a contradiction. With reflection this removes $12+12$ more. There are 1,390 assignments left.
+
+\cont{Forty-eight linear forms}
+
+We now work in the field itself. Take the nineteen coordinates consisting of 1, $a,b$, the seven linear and seven constant coefficients of the quadratics, and $r,p$. Using (7), form the following list of rational linear forms.
+
+{\small
+\[
+\begin{array}{l|r}
+1,r,p,\lambda&4\\
+Y_0,Y_1\quad (Y\in\mathcal D\cup\{Q,P,W,V\})&26\\
+Y'(0),Y'(1)\quad(Y=F,H,I,J,L,N,O)&14\\
+h-r,\ j+2-p,\ [t]Z,\ [t]S&4
+\end{array}\tag{25}
+\]}
+
+Use exact orders $0,H_g-Q_g,J_k-P_k,\Lambda$ for the first four. Evaluations have their tracked orders. At $GP,KQ$ the bound $x_Y$ is exact at multiplicity zero and strict at one. The same rule at $M$ applies to the slopes of $Z,S$.
+
+Bound each derivative by $x_Y$. A simple zero of the primitive quadratic at that end or at infinity gives equality. A double zero at either makes the inequality strict. Otherwise use only the weak bound. This follows by reading the linear term in a translated quadratic. By (9) transfer the bounds and their equality status from $\ell$ and $i+2$ to
+
+{\small
+\[
+\nu(h-r)=\Lambda+\nu(\ell)-\nu(r),\qquad
+\nu(j+2-p)=\Lambda+\nu(i+2)-\nu(p).\tag{26}
+\]}
+
+A form attaining its bound cannot lie in the rational span of forms of strictly smaller order. Here even a nonpositive target order works. Comparing bounds by (19), including strict ties, removes 207 assignments and leaves 1,183.
+
+\sect{Three exceptional configurations}
+
+Among the 1,183 assignments we isolate 22 by their split support at infinity. The table gives representatives up to reflection. In the three mark columns include residuals, write an exponent for a second copy and omit fixed factors. The first two rows have one flat $\{2,10\}$ and the third has $\{2\}$.
+
+{\footnotesize
+\[
+\begin{array}{c|ccc|r}
+\text{split poles}&G&K&M&\text{rays}\\\hline
+J&BI^2JLNOQZ&AN&JP&1\\
+J&BI^2JLNOQZ&AFHLNOSWV&JP&3\\
+JLO&AFH^2I^2JLNOQZ&-&JLOPSWV&6\\
+ABILNO&-&-&ABILNOWV&1
+\end{array}\tag{27}
+\]}
+
+In the last row the flag is empty. Only in this row allow the four independent extra copies at $GP,KQ,MZ,MS$. This gives sixteen assignments, closed under reflection. The first three rows contribute six including reflection. By (19), the strict inequalities in (28) and (35) hold for positive combinations of all joint rays. An individual ray can give equality.
+
+\subhead{A pole on J alone}
+
+For either of the first two rows put $d=\operatorname{ord} b=u_{GB}$. We have
+
+{\small
+\[
+\begin{gathered}
+u_{GY}=d>0\quad(Y=B,J,L,N,O,Q,Z),\\
+u_{GI}=\Lambda=x_J=x_S=x_P=2d .
+\end{gathered}\tag{28}
+\]}
+
+Write a bar for reduction. By the multiplicities, $\bar A=t-1$, $\bar B=t$, $\bar N=t(t-1)$, $\bar I=t^2$, $\bar L=t(t-c)$ with $c\ne0$. Since $J$ meets both zero and infinity simply, $\overline{b^2J}=ut$ with $u\ne0$.
+
+\cont{Two successive reductions}
+
+In (7) only the coefficient $j$ contributes to $b^2\lambda$ and $b^2P$ upon reduction. Multiply the first equation of (8) by $b^2$ to get $\bar O=\bar L$. Now $V_0$ reduces to $-c$ by (7). From $JL-AFK=IS$ obtain the last equality below.
+
+{\small
+\[
+\overline{b^2\lambda}=-u,\qquad \overline{b^2P}=u,\qquad
+\overline{b^2S(t)}=u(t-c).\tag{29}
+\]}
+
+Next put $t=bs$. Through (34), the following lower-case letters denote residues. The tracked orders give
+
+{\small
+\[
+\begin{aligned}
+\overline{bJ(bs)}&=us+v,&\overline{N(bs)/b}&=n-s,\\
+\overline{L(bs)/b}&=l-cs,&\overline{O(bs)/b}&=o-cs,\\
+\overline{F(bs)}&=f,&\overline{H(bs)}&=h .
+\end{aligned}\tag{30}
+\]}
+
+All six constant terms in (30) are nonzero. In $JL-AFK=IS$ the left side after substitution is integral and $b^2S(bs)$ reduces to $-uc$. By multiplicativity of the coefficient norm, $I(bs)/b^2$ is integral. Its reduction is $R=s^2+is+D$. Since $x_I=0$ and $u_{GI}=2d$, the constant term $I_0/b^2$ is a unit, so $D\ne0$. Divide $HKN-tJO=\lambda IL$ by $b$ and use both equations for $JL\pm AFK$. They give
+
+{\small
+\[
+\begin{aligned}
+-h(n-s)-s(us+v)(o-cs)&=-uR(l-cs),\\
+(us+v)(l-cs)+f&=us(o-cs),\\
+(us+v)(l-cs)-f&=-ucR .
+\end{aligned}\tag{31}
+\]}
+
+\cont{The contradiction in the scaled equations}
+
+The last two lines of (31) give the following four relations by comparing constant and linear coefficients.
+
+{\small
+\[
+vl=-f,\qquad cv=u(l-o),\qquad ci=-o,\qquad cuD=2f.\tag{32}
+\]}
+
+The quadratic coefficient of the first line is equivalent to $cv-uo+ul-uci=0$. Thus $cv=-ul$, giving $o=2l$ and $cf=ul^2$. The linear coefficient gives $h-ov+uil-ucD=0$. Using (32), and then the constant term, we find
+
+{\small
+\[
+h=2f,\qquad hn=uDl.\tag{33}
+\]}
+
+For the linear coefficient, $-ov=2f$, $uil=-2f$ and $-ucD=-2f$. These signs use the reduction $-uc$ after scaling, as distinct from the polynomial $u(t-c)$ in (29).
+
+By $aO_0=brL_0$ we have $\overline{br}=o/l=2$ since $\bar a=1$. Hence $N_0=-rI_0$ gives $n=-2D$ and (33) gives $ul=-2h$. Divide the second identity of (10) by $b^2$. Since $B_0=-b$, the result is
+
+{\small
+\[
+-cfD=2lh,\qquad f^2=-ulh=2h^2.\tag{34}
+\]}
+
+\panel{This contradicts $h=2f\ne0$ in characteristic zero. For an algebraic check, take the coefficients of (31), $Do+nl$, $-cfD-2lh$ and $mDlchfu-1$ in a polynomial ring with an extra variable $m$. The reduced Gr\"obner basis over $\mathbb Q$ is $\{1\}$.}
+
+This disposes of both assignments and their two reflections. We return to the original meaning of the lower-case letters.
+
+\cont{The three poles J, L and O}
+
+In the third row of (27) the six rays give
+
+{\small
+\[
+\begin{gathered}
+d=x_J=\Lambda>e=x_L=x_O>0,\\
+x_W=d-e,\qquad x_V=e,\qquad x_S=d+e .
+\end{gathered}\tag{35}
+\]}
+
+The simple roots at infinity give $\nu(o)=\nu(\ell)=e$. In $W$ the unique pole term is $2o$. So $d-e=x_W=e$, giving $d=2e$. This equality uses (7) in addition to the ray bounds. As $h$ is integral, $2r(h-r)=\lambda\ell$ forces $\nu(r)=3e/2$. Now use ordinary orders, writing $\alpha=\operatorname{ord}a>0$ and $H_*=\operatorname{ord}H_0$. Since $W,V,S$ have no contact at zero, (9)--(10) give successively
+
+{\small
+\[
+\begin{aligned}
+\operatorname{ord} L_0&=H_*+e/2,&\operatorname{ord} I_0&=2H_*-2\alpha,\\
+\operatorname{ord} F_0&=2\alpha+3e/2,&H_*&=5\alpha/2+9e/4,\\
+\operatorname{ord} N_0&=3\alpha+3e,&\operatorname{ord} Q_0&=H_*+3e/2 .
+\end{aligned}\tag{36}
+\]}
+
+In detail, $rH_0$ and $W_0L_0^2$ give the first line. The identity for $V_0$ gives the order of $F_0$, and the one for $S_0$ gives $H_*$. Equate the linear terms of $HI+tBF=KNQ$.
+
+{\small
+\[
+hI_0+iH_0+B_0F_0=N_0Q_0-nQ_0-2N_0.\tag{37}
+\]}
+
+Here $h,i,n$ are integral and $B_0$ is a unit. By (36) the term $B_0F_0$ has uniquely smallest order. This contradiction and its reflection eliminate the two triple supports.
+
+\cont{Six poles with no tracked finite contact}
+
+In the last row of (27), each of the sixteen assignments has just one joint ray. For some $d>0$ the orders are
+
+{\small
+\[
+\begin{gathered}
+x_Y=d\quad(Y=A,B,I,L,N,O,W,V),\qquad\Lambda=-d,\\
+x_Y=0\quad(Y=F,H,J,Q,Z,P,S).
+\end{gathered}\tag{38}
+\]}
+
+The simple root of $N$ at infinity gives $\nu(n)=d$. Divide $\lambda,[t]Z,[t]S,Q_0,P_0$ by $n$ and reduce using (7). They vanish by (38). For the residues of $o,i,\ell,a,b$ divided by $n$, indicated by primes, this reads
+
+{\small
+\[
+o'=1,\quad i'+b'=0,\quad \ell'+a'=0,\quad i'-b'=2,\quad \ell'-a'=2o'.\tag{39}
+\]}
+
+Thus $i'=\ell'=o'=1$ and $a'=b'=-1$. Both $A/n$ and $B/n$ reduce to 1. Each of $I,L,N,O$ divided by $n$ reduces to a monic linear polynomial. By (8),
+
+{\small
+\[
+\frac{FT}{n^3}=\frac A n\frac I n\frac O n-\frac B n\frac L n\frac N n.\tag{40}
+\]}
+
+The two leading terms cancel on reduction. The left side is integral with reduction of degree at most one. Since $F$ is an integral monic quadratic, $T/n^3$ is integral and reduces to zero.
+
+\panel{At one, $J_1T_1/n^3=L_1O_1W_1/n^3$ by (8). The left side reduces to zero. The right side is a unit since $L,O$ have no contact there and $\overline{W_1/n}=-1$. This excludes all sixteen assignments.}
+
+\cont{The surviving supports}
+
+There remain $1\,183-4-2-16=1\,161$ assignments. They use 36 flags of respective lengths zero to three in counts $1,13,16,6$. Forgetting multiplicities and untracked residuals leaves 298 pairs of a flag and tracked support. Keeping only the three split supports gives 71 triples. Their projections have sizes $16,16,13$ at $G,K,M$.
+
+At infinity the table lists each support with the number of retained assignments projecting to it. A string denotes a set of labels.
+
+{\small
+\[
+\begin{array}{lr|lr|lr}
+\varnothing&705&I&6&L&6\\
+AL&49&BI&49&ABIL&4\\
+FHJ&188&FHIJLNO&8&ABFHIJLNO&78\\
+AFHJLNO&28&BFHIJNO&28&&\\
+AFHIJLNO&6&BFHIJLNO&6&&
+\end{array}\tag{41}
+\]}
+
+At zero the sixteen supports are
+
+{\small
+\[
+\begin{array}{llll}
+\varnothing&H&J&O\\
+BO&BFJ&FJO&BFJO\\
+ABFJ&BFIJNO&AFHIJLN&FHIJLNO\\
+ABFHIJLN&AFHIJLNO&BFHIJLNO&ABFHIJLNO
+\end{array}\tag{42}
+\]}
+
+The zero tracked vector set aside in Section 4 adds only empty supports at all marks. Reading (41) and (42) proves (3) and (5), since $h_N>0$. Reflection gives the list at one. These tables are necessary conditions. They do not count realizations or reduce the upper bound of forty signed orders in [1].\finish
+
+\sect{Strict bounds for the heights}
+
+For a set $S$ of labels write $h(S)=\sum_{Y\in S}h_Y$ and $\mathcal H=h(\mathcal D)>0$. The set in the last line below consists of all six residuals. Their heights also use (4), with a tracked evaluation.
+
+\subhead{Theorem 2}
+
+Every row gives $h(S)/\mathcal H<p/q$. The inequalities also hold after reflection. The remaining columns specify the certificates used in the proof.
+
+{\small
+\[
+\begin{array}{l|c|r|c|rr}
+S&p/q&b&\text{contact}&z_1&z_2\\\hline
+A&1/3&1&GA&113&108\\
+F&3/11&3&GA&42&24\\
+H&26/75&2&GA&19&3\\
+I&7/27&8&GA&13&2\\
+N&7/27&3&GA&27&13\\\hline
+ABF&1/2&1&GH&57&25\\
+ABFNO&2/3&2&GA&63&40\\
+NO&2/5&2&GA&27&9\\
+IL&21/47&15&GA&17&0\\
+HJ&8/13&1&GH&23&8\\
+FHIJL&44/47&1&GA&16&1\\
+QZPSWV&9/5&1&GA&29&7
+\end{array}\tag{43}
+\]}
+
+\panel{For example, $h_A+h_B+h_F<\mathcal H/2$ and $h_A+h_B+h_F+h_N+h_O<2\mathcal H/3$. The second bound also gives $h_H+h_I+h_J+h_L>\mathcal H/3$.}
+
+\cont{Integer certificates}
+
+Write $U(S)=\sum_{Y\in S}u_{GY}$, replacing $u_{GP}$ by $u_{KP}$, and $[CDY]=u_{CY}-u_{DY}$ for tracked pairs. The latter has sum zero over the curve. For each row of (43) form
+
+{\small
+\[
+L_S=b\bigl(pU(\mathcal D)-qU(S)\bigr)+\sum_{C,D,Y}d_{CDY}[CDY].\tag{44}
+\]}
+
+The complete integer lists are in \texttt{heights116.py}. For $A$ the correction is zero. For $ABF$ and $ABFNO$, respectively, the corrections are
+
+{\small
+\[
+\begin{gathered}
+-[KGB]+[KGH]+[KGI],\\
+-2[MGB]+2[MGH]+[MGI]+2[MGL]-2[MGO]+[MGW].
+\end{gathered}\tag{45}
+\]}
+
+There are 431 distinct primitive rays in the retained cones, recorded by their 41 contacts. The gaps are recovered by (14) for the given flag. For each row, evaluate (44) on every ray. All values are nonnegative. The count $z_1$ is the number of zeros. Among those rays, $z_2$ counts the distinct rays belonging to at least one cone on which every ray has value zero.
+
+For example, the $ABF$ certificate vanishes on 57 rays. Only 25 of these occur in cones where equality is possible. Each of the 25 has $u_{GH}=0$. Hence any place with $u_{GH}>0$ makes a strictly positive contribution.
+
+On all $z_2$ rays the indicated contact vanishes. A place of equality must lie in such a cone or have zero tracked vector, by joint positivity. Equality globally would therefore force $h_A=0$ or $h_H=0$, contrary to (4). Summation gives the strict inequality, proving Theorem 2.\finish
+
+\cont{What the balance equations allow}
+
+Put the 431 rays in lexicographic order as columns. For each of the fifteen labels subtract the first tracked mark row from each later one in the order $G,K,M$. Let $B_0^{\rm bal}$ be the resulting matrix and $H^{\rm bal}$ the nine $G$ rows for $\mathcal D$. Exact row reduction gives
+
+{\small
+\[
+\begin{gathered}
+B_0^{\rm bal}\in\mathbb Z^{26\times431},\qquad
+\operatorname{rank} B_0^{\rm bal}=13,\qquad
+\operatorname{rank}\binom{B_0^{\rm bal}}{H^{\rm bal}}=22.
+\end{gathered}\tag{46}
+\]}
+
+Start with weight one on every ray. Increase the weights at the following one-based indices in \texttt{rays.tsv}.
+
+{\small
+\[
+J_*=(54,55,56,107,115,126,191,197,198,199,267,275,289).\tag{47}
+\]}
+
+Use the order of columns in the file, with tracked labels in $ABFHIJLNOQZPSWV$ order inside each mark. The 26 differences consist of two for each split and eight for the residuals.
+
+The submatrix on $J_*$ has full column rank. Solving $B^{\rm bal}_{0,J_*}e=-B_0^{\rm bal}\mathbf1$ gives thirteen strictly positive rationals, recorded in \texttt{balance116.log}. For example the first is $38602355/712108$. This gives strictly positive balanced weights. Distribute each weight equally among occurrences of its ray to give positive combinations in all cones.
+
+\panel{By (46) the split height image of this linear relaxation contains an open subset of $\mathbb R^9$. Indeed the image of the kernel has dimension $22-13=9$ and the positive weights give a relative interior point. This computation makes no assertion that any of these combinations comes from a coefficient curve.}
+
+\sect{Four planes on two boundary quadrics}
+
+Drop the transcendence assumption. Use [1, Sections 7--8] over $\mathbb C$. The coordinates of $\mathbf P^{13}$ are $(z,a,b,f,h,i,X,j,\ell,Y,n,o,r,p)$ with $X=I_0$, $Y=L_0$. In this section $z$ homogenizes and $P,Q$ denote the homogenized values at one and zero, respectively.
+
+{\small
+\[
+\begin{aligned}I_1&=X+i+z,&L_1&=Y+\ell+z,\\ A'&=h-r,& B'&=j+2z-p,\\d&=i+2z,&\lambda&=h-j-z+n-o,\\P&=j+\ell+f-a+z-2o,& Q&=h+i+f-b+2z-2n.\end{aligned}\tag{48}
+\]}
+
+On $\lambda YI_1\ne0$ the six closure equations are
+
+{\small
+\[
+\begin{aligned}
+ k_1&=2rA'-\lambda\ell,&k_2&=2pB'+\lambda d,\\
+ X_1&=r^2Q-\lambda Yz,&X_2&=p^2P+\lambda I_1z,\\
+ D_0&=rQX-YZ,&D_1&=pPL_1-I_1S .
+\end{aligned}\tag{49}
+\]}
+
+Here $Z,S$ denote the homogenizations in degree two of the affine residual values $Z_0,S_1$. For reproducibility the affine substitutions for the constant terms are
+
+{\small
+\[
+\begin{aligned}
+H_0&=rQ,\qquad J_0=pP-j-1,\\
+N_0&=-rX,\qquad O_0=pL_1-o-1,\\
+F_0&=2O_0-J_0-Y-j\ell+af-a+f+o(P-2).
+\end{aligned}\tag{50}
+\]}
+
+For $Z(t)$ and $S(t)$ use the slopes in (7) and determine their constants by the quadratic coefficients in $HI-tBF=LZ$ and $JL-AFK=IS$. This fixes the polynomials even away from a realization.
+
+\cont{The cuts and the four centers}
+
+On the affine chart let $U_1,U_2,U_3,U_4$ be the left sides minus the right sides of the identities for $JL+AFK,HI+tBF,JL-AFK,HI-tBF$ in that order. In these formulas use the affine residuals of Section 2. Put
+
+{\small
+\[
+\begin{aligned}
+E&=HKN-tJO-\lambda IL,&D&=AIO-BLN,\\
+R_J&=JD-ABFKN-LOFW,&R_H&=HD+tABFO-INFV .
+\end{aligned}\tag{51}
+\]}
+
+Use the homogenizations of $[t^2]U_2,[t^3]E,[t^5]R_J,[t^5]R_H$ for the four quadrics $u,e,v,w$. The nine cubics are the homogenizations of
+
+{\small
+\[
+\begin{gathered}
+ U_1(0),\quad U_2(1),\quad [t^a]U_3,\quad [t^a]U_4\quad (a=0,1),\\
+ [t^2]E,\qquad [t^4]R_J,\qquad [t^4]R_H .
+\end{gathered}\tag{52}
+\]}
+
+On $\Sigma_2,\Sigma_3$ of [2, (52)] set $z=r=p=i=\ell=f=0$ and work in the following charts. In both put $y=(3x-4)/(x+3)$.
+
+{\small
+\[
+\begin{array}{c|rrrrrr}
+ &n&o&h&j&a&b\\\hline
+\Sigma_2&1&0&0&y&x&-2\\
+\Sigma_3&0&1&y&0&-2&x
+\end{array}\tag{53}
+\]}
+
+At each $\chi=\pm2\sqrt{-1}$ put $x=\chi$. Then $y=\chi$ and the free coordinates are $X,Y$. Each closure is a degree-one plane. Substitution gives $P=Q=0$, $\lambda=\pm(1-\chi)$ in row order. All six equations (49), all four quadrics and all nine cubics vanish identically in $X,Y$.
+
+\cont{A local length of three}
+
+Append a general cubic $C$ in the span of (52) to the ten rows. For the nonvanishing checks use $C_*$ given by the homogenized $[t^4](R_J+R_H)$. Its restrictions to (53) are
+
+{\small
+\[
+C_*|_{\Sigma_2}=2(x^2+4)/(x+3),\qquad
+ C_*|_{\Sigma_3}=-2(x^2+4)/(x+3).\tag{54}
+\]}
+
+Both restrictions have simple zeros at the two values of $\chi$. For formal elimination keep the following ten rows, in order, with the listed columns. Hold $X,Y$ fixed. The last transverse coordinate $s$ is $o$ on the first chart and $n$ on the second.
+
+{\small
+\[
+\begin{gathered}
+k_1,\ k_2,\ X_1,\ u,\ e,\ v,\ w,\ D_0,\ D_1,\ C,\\
+r,\ p,\ z,\ i,\ \ell,\ f,\ h,\ j,\ a,\ b .
+\end{gathered}\tag{55}
+\]}
+
+At $X=2,Y=3,C=C_*$ the Jacobian determinants and first derivatives in $s$ are as follows. Compute the derivative column by solving against the negative $s$ column of the Jacobian.
+
+{\small
+\[
+\begin{array}{c|r|cc}
+&\det&r'(0)&p'(0)\\\hline
+\Sigma_2&334080+155520\chi&-(4+\chi)/5&0\\
+\Sigma_3&-103680+190080\chi&0&2(4+\chi)/15
+\end{array}\tag{56}
+\]}
+
+Here $P'(0)=Q'(0)=-4(4+\chi)/5$ in both charts. The nonzero minors give formal solutions in one variable for general $X,Y,C$.
+
+\cont{The residual contribution}
+
+On $X_1=0$ the remaining equation satisfies
+
+{\small
+\[
+X_2=p^2P+(I_1/Y)r^2Q.\tag{57}
+\]}
+
+The four factors $p,r,P,Q$ vanish on every plane for all parameters. The order is therefore at least three identically. With the data in (56) and $I_1/Y=2/3$ at the sample origin, the cubic coefficients are
+
+{\small
+\[
+[s^3]X_2=\begin{cases}
+-(128+352\chi)/375&\Sigma_2,\\
+-(256+704\chi)/1125&\Sigma_3 .
+\end{cases}\tag{58}
+\]}
+
+Nonvanishing persists generically by rational dependence. Completion preserves length, so the eleven equations are parameters in a regular local ring of dimension eleven. They form a regular sequence in the cut order, even after invertible recombination of the quadrics.
+
+After the first nine rows of (55), (56) gives the completed ring $\mathbb C(X,Y)[[s,C]]$. Here $\Sigma_i$ is $s=0$ by (53) and the simple cut (54). Thus $p,r\in(s)$ and (57) is $s^2g(s,C)$. The weight two in [2, (55)--(56)] gives $s\nmid g$. By (58), $g(s,0)$ has order one. Cutting the residual cycle by $C$ therefore gives
+
+{\small
+\[
+\text{residual weight per plane}=3-2\cdot1=1.\tag{59}
+\]}
+
+The four planes are distinct. On the earlier four-plane and on $\Sigma_1$ both $n,o$ vanish. Equation (53) separates the other two quadrics here. The fourteen older threefolds have $\lambda=0$. The plane of [1, (46)] has both $n,o$ nonzero generically. None contributes here.
+
+\sect{Degree and fiber bounds}
+
+As in [1, Section 8] retain components meeting the normalized open set and those through the generic points of centers still to be counted. In particular retain residual components through the four planes until the first general cubic. All prefixes cut properly there by Section 7. After that cubic remove the plane of weight twelve in [1] and the four residual planes. The second general cubic gives
+
+{\small
+\[
+\begin{aligned}
+2(8\cdot117-4)-52-12&=1\,800,\\
+3\cdot1\,800-12-4&=5\,384,\\
+B=3\cdot5\,384&=\boxed{16\,152}.
+\end{aligned}\tag{60}
+\]}
+
+Fix one pencil hyperplane at a time. By [1, Section 8], after the four quadrics the open part in this hyperplane has dimension at most two and the cubic base locus there has dimension at most zero. A general first cubic therefore leaves dimension at most one there. Its parameter space is irreducible, so this choice is compatible with Section 7. Discard surfaces disjoint from the open set. The hyperplane cuts each remaining surface properly before the last cubic.
+
+\subhead{Theorem 3}
+
+For the normalized labelled real set $\mathcal X$ and the projections of [1, Theorem 3], under (1) alone the bounds are
+
+{\small
+\[
+\begin{aligned}
+\#g^{-1}(\eta),\ \#q^{-1}(\eta)&\le7B/2=56\,532,\\
+\#g^{-1}(1),\ \#q^{-1}(1)&\le3B=48\,456,\\
+\#\pi_M^{-1}(\xi)&\le B=16\,152,\\
+\#\mathcal X<\infty\quad&\Longrightarrow\quad \#\mathcal X\le9B/2=72\,684.
+\end{aligned}\tag{61}
+\]}
+
+\cont{Consequences and verification}
+
+In the notation of [1, (54)--(56)] let $I_*$ count points isolated over $\mathbb C$ in the real set, and $S_6,S_{<6}$ denote degree sums for curves meeting it, classified by the generic rank of the six quadrics. A further general cubic gives
+
+{\small
+\[
+I_*+3(S_6+2S_{<6})\le3B.\tag{62}
+\]}
+
+The three estimates for a tangent level, level one and the finite real set are respectively
+
+{\small
+\[
+I_*+\tfrac72(S_6+S_{<6}),\qquad I_*+2(S_6+S_{<6}),\qquad I_*+\tfrac92S_6+6S_{<6}.\tag{63}
+\]}
+
+These yield (61) with the pencil bound. As in [1, Section 8], the part with a double split outside $F$ has at most $10B=161\,520$ points. At original Jacobian rank fifteen the real arc test runs through order $3B=48\,456$ modulo $s^{48\,457}$.\finish
+
+\subhead{Verification}
+
+Run \texttt{python -B code/replay.py} in the archive. The program regenerates the assignments, the rays and their incidence lists. It checks the local algebra, the integer certificates, the positive weights and the four transverse lengths. Additional checks repeat the join, the tests in Section 4 and the weight calculation for both quadrics.
+
+\panel{The sixteen-root case remains open, as do existence and finiteness of the normalized real set and the universal bound $\deg\mathcal V\le18$.}
+
+\subhead{References}
+
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.115 — Sixteen Moving Roots for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25476455}\par}
+
+{\small [2] Okino, K. (2026). Generative Structural Theory v3.114 — Two Classes of Stationary Roots for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25476445}\par}
+\end{document}
