@@ -1,0 +1,762 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=29mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{colortbl}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.151 — Birational Projections, the All-Even Profile and Opposite Endpoints for Five Binary Forms of Degree Nine},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25626492},pdfkeywords={Binary forms, Vandermonde products, Birational projections, Plane quartics, Double covers, Binary sextics, Scale fibers, Resultants}}
+% Preserve large parentheses when the PDF is copied as text.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.151}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 26 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{7pt}\setlength\emergencystretch{1.5em}\linespread{1.23}\raggedbottom\renewcommand{\arraystretch}{1.23}
+\setlength\abovedisplayskip{9pt}\setlength\belowdisplayskip{9pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{\mbox{DOI #1}}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Res}{\operatorname{res}}
+\hyphenation{dif-fer-en-tial real non-ic non-ics}
+\setcounter{MaxMatrixCols}{13}\begin{document}
+\righthyphenmin=3\relax\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax
+\frenchspacing\clubpenalty=9000\widowpenalty=9000\displaywidowpenalty=9000
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.151\par}
+
+
+{\sffamily\bfseries\color{ink}\fontsize{15}{19}\selectfont Birational Projections, the All-Even Profile and\\Opposite Endpoints for Five Binary Forms of Degree Nine\par}
+\medskip
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25626492}\par}
+
+\subhead{Abstract}
+
+{\small Let five distinct real binary forms of degree nine include zero and have gcd one. If the gcd of the ten triple Vandermonde products has degree 18, every projection from a supported split is birational onto its image. We exclude the last seven double covers by parametrizing the quartic through ten marks and testing the heights. This accounts for all 10,940 projections in the 964 candidate profiles.
+
+In the absence of real projective roots of the gcd, we exclude the negative branch below the threshold 7/4. Among normalized triples satisfying the preliminary conditions, at most 11,652 pass the sextic square test, with at most 30 for each fixed first parameter. Whether any such triple exists remains open.
+
+For the separate normalized complex scheme with prescribed split degrees, opposite endpoints force scale fiber length at most one, including the nonreduced case.}
+
+\subhead{Scope}
+
+Sections 1, 3 and 4 concern the real equality problem. Section 2 uses different split degrees. The birationality assertion is conditional and leaves all 964 profiles as candidates.
+
+\subhead{Guide to the proofs}
+
+\begingroup\small\sffamily
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lrr@{}}
+\toprule
+\key{Theorem}&\key{Main step}&\key{Equations}&\key{Pages}\\
+\midrule
+1&Interpolation and cyclic relabeling&(1)--(17)&2--9\\
+2&Opposite endpoints and local lengths&(18)--(29)&10--14\\
+3&Three zero levels on a quartic&(30)--(42)&15--18\\
+4&Two tests for the last seven centers&(43)--(55)&19--23\\
+\bottomrule
+\end{tabular*}
+\endgroup
+
+\sect{Finiteness in the all-even case}
+
+Let $D$ be the gcd of $(F_i-F_j)(F_j-F_k)(F_k-F_i)$ for $i<j<k$. For $\deg D=18$ with no real projective zero, consider the profile $\mathtt{000002222222220}$ of [5, Theorem 1]. Keep the notation there, in particular the three parameters $(h,t_2,t_3)$ with $|t_1|=1$. Write $\theta=\gamma^2=16(\lambda-3/16)/25$. Call $Q<0,\ \theta<1$ case I and combine all other ranges into case II.
+
+\panel{\key{Theorem 1.} Case I is impossible. In case II at most 11,652 triples pass the test of [5], at most 30 for any fixed $h$. They satisfy $t_2^2\ne t_1t_3$. Existence in case II remains open.}
+
+\key{Proof.} Divide all three $b_i$ by $t_2$. This common scaling by a negative number is used only for interpolation. It preserves the square condition since the sextic scales by a sixth power. Put
+{\small
+\[
+\begin{gathered}
+k=t_1/t_2,\quad l=t_2/t_3,\quad
+r=\rho_1=\rho_3,\quad \rho_2=z/y,\\
+\begin{array}{c|ccc}
+ &r&(y,z)&k,l\\\hline
+{\rm I}&1<r<3&(1,r)&>0\\
+{\rm II}&0<r<1&(1-3r,3-r)&<0
+\end{array}\\
+A=r^2-1,\quad B=r^2-6r+1,\quad \gamma=A/B .
+\end{gathered}\tag{1}
+\]}
+These formulas follow from [5, (4)--(6)]. The ratios are $\frac{h-1}{h+1}$ and $\frac{2+h}{2-h}$. We have $rAB(r-3)(3r-1)\ne0$, and $r$ determines finitely many $h$. The pair $(k,l)$ recovers $t_2,t_3$.
+
+In the chart $x=u/v$, the following representatives have the prescribed three values at $0,1,\infty$. Each row gives $(f_i,g_i)$ with $b_i/t_2=g_i/f_i$ in terms of the original $b_i$.
+{\small
+\[
+\begin{gathered}
+a=ly-rz,\quad b=y+kz,\quad c=ky-rz,\quad d=y+lz,\\
+\begin{pmatrix}
+a-lbx & ka+rbx\\
+rl(1+rk)x-(1+rl)& rk(1+rl)-(1+rk)x\\
+rd+lcx& cx-kd
+\end{pmatrix}.
+\end{gathered}\tag{2}
+\]}
+Distinct values ensure nonzero determinants. No entry vanishes at a marked point. In particular $r^2kl\ne1$ by the second row.
+
+\cont{The reciprocal locus}
+
+Use cyclic indices. After clearing denominators, the square condition becomes
+{\small
+\[
+\begin{gathered}
+X_i=f_jg_k-f_kg_j,\quad X=\prod X_i,\quad L=\prod(f_ig_i),\quad N=x(x-1),\\
+E_0=2A\sum X_i^2 f_i g_i+BX,\quad P=BE_0+A^2X,\\
+J_0=(P^2-64A^3E_0 L)/N^2=K_0^2,\qquad \deg K_0\le3 .
+\end{gathered}\tag{3}
+\]}
+Indeed $J_0$ includes the square factor $(AB)^2$ relative to [5, (8)] in these representatives. Changes of row representatives multiply it by a fourth power. The quadratics $X_i$ are definite and pairwise coprime.
+
+Suppose $k=l$. Substitution gives a reciprocal binary sextic. Write
+{\small
+\[
+J_0=x^3 U(x+1/x),\qquad U(w)=a_3w^3+a_2w^2+a_1w+a_0 .
+\tag{4}
+\]}
+A cubic square root is fixed or negated by interchanging $u,v$. Hence it has the factor $u-v$ or $u+v$, with symmetric quadratic quotient. For one $t\in\{2,-2\}$ we must have
+{\small
+\[
+J_0(t/2)=0,\qquad
+(a_2+ta_3)^2-4a_3(a_1+ta_2+t^2a_3)=0 .
+\tag{5}
+\]}
+This includes degree drops. Let $\Omega_0$ be the nonzero product of $rAB(r-3)(3r-1)$, the three discriminants and the pairwise resultants of the $X_i$. From each equation in (5) remove every power of every factor of $\Omega_0$. In case II at $t=2$ the two original polynomials and $\Omega_0$ have orders $2,6,6$ in $k$. At $k=0$ the reduced polynomials are coprime in $r$. Thus the excluded value $k=0$ contributes no record. For each distinct irreducible factor of the reduced first equation take its resultant in $k$ with the reduced second equation.
+
+The exact checks in \texttt{even151.py} isolate real roots in (1). Case I gives none. In case II the record for $t=2$ has degree seven in $r$ and forces $k>0$. The three records for $t=-2$ each have degree three. Two give $k>0$ and one gives $\operatorname{disc} X_2>0$. In each record the gcd in $k$ over the corresponding number field is linear. Rational intervals certify the signs after reduction in that field. This excludes $k=l$.
+
+\cont{The signs of the six linear factors}
+
+Use the reconstruction in [5, (7)--(11)] before division by $t_2$, so $q=X/\gamma$. At either root of $f_i g_i$ we have $S_i=0$. Substitution into (9)--(11) there gives
+{\small
+\[
+Na_i=C_i(C_j+C_k)-C_jC_k=q(E+\gamma X)/4,\qquad H=XK/(4\gamma).
+\tag{6}
+\]}
+Since $a_i^2-H^2$ has a simple zero, $a_i=\pm H\ne0$ there. Each of $F_i,F_i-H$ has odd degree and exactly one of the two roots. Thus the signs of $H/a_i$ are opposite. In (3), absorbing a common sign into $K_0$, we obtain
+{\small
+\[
+NK_0=\sigma_i P\ \bmod f_i,\qquad NK_0=-\sigma_i P\ \bmod g_i,\qquad \sigma_i=\pm1 .
+\tag{7}
+\]}
+Indeed $NK$ and $E+\gamma X$ scale alike under the common scaling and row changes. In particular $P$ is nonzero at all six roots.
+
+We claim that all $\sigma_i$ agree. For $Q>0$ this follows from [3, proof of (9)] and for $Q<0,\theta>1$ from [4, (4) and its proof]. In the latter range the leading signs of the $F_i$ agree, adjacent intervals overlap, and $H$ never vanishes on their union. Its sign at a left endpoint determines which of $F_i,F_i-H$ vanishes there. For clarity, in the chart with a real root of $H$ at infinity the $f_i$ roots must be all left endpoints or all right endpoints. At infinity the signs of the three ratios agree since $a_i^2=4TX_i^2f_i g_i$ there, with no zero by simplicity of the endpoints. The fractional linear maps have the same orientation since two with opposite orientations would coincide somewhere, contradicting definiteness. Hence their poles lie on the same side of their respective zeros.
+
+In case I, cyclic relabeling preserves (1) after renormalizing the source and values. If signs differ we may therefore assume $(+,-,+)$. We exclude this by interpolation.
+
+\cont{Interpolation with possible coincidences}
+
+Group the six factors by the signs in (7). Opposite groups have disjoint roots since $P\ne0$ there. At a shared root within a group the corresponding difference $NK_0\mp P$ vanishes to at least the full multiplicity in $L$, by (3) and nonvanishing of the other difference. Thus (7) holds modulo each group product.
+
+When the roots $w$ of $L$ are distinct let $\epsilon_w$ be the assigned sign. Define
+{\small
+\[
+M_j=\sum_w\frac{\epsilon_w P(w)}{N(w)L'(w)}\,j(w),\qquad
+M_x=M_1=0,\qquad K_0(1)=L(1) M_{x/(1-x)} .
+\tag{8}
+\]}
+Here the subscript $1$ denotes the constant function. The two zero conditions follow by expanding $K_0/L$ at infinity. Evaluation at one gives the last equality since $1/(1-x)=1+x/(1-x)$. The two zero conditions are also sufficient for degree at most three of the interpolating remainder of degree below six.
+
+These identities extend across allowed coincidences. Indeed the unique remainder prescribed by (7) modulo the two group products is regular in the coefficients wherever the products are coprime, $N$ is invertible modulo $L$ and the leading coefficient of $L$ is nonzero. This follows by solving the invertible linear system for its six coefficients. Expansion at infinity and evaluation at one are regular there. This justifies using the simplified rational expressions even when individual summands have poles.
+
+Clear a common denominator of the first two moments and cancel common factors with it. From each numerator remove all factors of the following nonzero product. Brackets denote determinants of linear forms.
+{\small
+\[
+\begin{aligned}
+\Omega={}&rAB(r-3)(3r-1)\prod_{p=f_i,g_i}p(0)p(1)p'(x)\\
+&{}\cdot\prod_i[f_i,g_i][f_i,f_j][g_i,g_j].
+\end{aligned}\tag{9}
+\]}
+The last two types of brackets are nonzero by definiteness of the $X_i$. For $(+,-,+)$ the reduced denominator divides a power of $\Omega[f_1,g_3][f_3,g_1]$. Both extra brackets join opposite groups. Thus no coincidence within a group is lost.
+
+\cont{Two equations and a scalar test}
+
+For $(+,-,+)$ in case I the two resulting numerators sum, up to a nonzero constant, to
+{\small
+\[
+(k-l)(3r-1)^2(r^2-rkl-k-l),\qquad
+[f_1,g_3]=-r(r+kl)(r^2-rkl-k-l).
+\tag{10}
+\]}
+The bracket joins opposite groups. Thus $k=l$, already excluded. This proves the claim. All six roots are distinct, so we can use ordinary interpolation for the rest of the proof.
+
+Set all $\sigma_i=1$. Write the three moments in the order of (8) over a common denominator $q_0$, canceling their joint gcd with it. Write $d_1,d_2,d_3$ for the numerators. Define $[p]$ by removing all factors of $\Omega$ from $p$ using monic gcds in lexicographic order $r,k,l$. Set
+{\small
+\[
+\begin{gathered}
+D_1=[d_1],\quad D_2=[d_2],\quad s=k+l,\quad p=kl,\\
+U=(D_1+D_2)/(k-l),\qquad V=D_1-D_2,\\
+W=[J_0(1)q_0^2-L(1)^2d_3^2],\qquad U=V=W=0 .
+\end{gathered}\tag{11}
+\]}
+These polynomials and $q_0$ are symmetric. Every factor of $q_0$ divides $\Omega$ or a bracket $[f_i,g_j]$ between opposite groups. Thus $q_0\ne0$. The last equation suffices once interpolation holds since $J_0-K_0^2$ is then a constant times $L$ by (3) and (7). Direct expansion gives the following degrees in $(r,s,p)$ and the bidegree in $(r,p)$ of $R=\Res_s(U,V)$.
+{\small
+\[
+\begin{array}{c|cccc}
+&U&V&W&R\\\hline
+{\rm I}&(9,4,6)&(9,5,7)&(30,10,18)&(75,33)\\
+{\rm II}&(17,5,9)&(17,5,10)&(44,14,23)&(168,64)
+\end{array}\tag{12}
+\]}
+
+\cont{Removing components and bounding the fibers}
+
+Work over $\C$ on the open set where $q_0$ and
+$rAB(r-3)(3r-1)(r^2-r+1)(3r^2-2r+3)p(r+p)(r^2p-1)(rp^2+1)$
+are nonzero. This includes the admissible points. After removing these displayed factors from $R$ the irreducible bidegrees over $\Q$ are
+{\small
+\[
+\begin{array}{c|cc}
+&\text{excluded by }q_0 &\text{retained}\\\hline
+{\rm I}&(1,1),\,2(2,3)&(3,3),(5,5)\\
+{\rm II}&(1,1),\,2(3,1),\,2(8,4),\,2(9,2)&(28,15)
+\end{array}\tag{13}
+\]}
+Prefixes count distinct factors. Only the two $(9,2)$ factors are repeated, each twice. Each fixed $r$ gives finitely many $(s,p)$ with $U=V=0$. Indeed $R$ has no remaining factor in $r$ alone. The coefficients in $s$ cannot all vanish together. Taking the $p$-resultants of the leading $s$-coefficient of $U$ with every coefficient of $U,V$ gives a gcd supported on excluded $r$.
+
+For each left factor $F$ in (13), work over $\operatorname{Frac}(\Q[r,p]/F)$. The Euclidean algorithm finds a linear factor common to $U,V,q_0$. It suffices to try the factors of $q_0$ separately. The gcd of $U,V$ has degree one, certified by specializing $r=2$ at a factor of $F(2,p)$ where at least one leading coefficient survives and the gcd is linear. This bounds the generic Sylvester corank from above.
+
+Every point of $U=V=0$ on the open set lies on a curve, by the dimension bound for two equations in three variables. Each curve dominates the $r$-line by finiteness of the fibers. On every complex component of a left factor the generic common root would force $q_0=0$, as the field computation persists after extension of constants. Thus only right factors are possible, even over intersections with excluded components.
+
+\cont{Cyclic relabeling excludes case I}
+
+A factor of multiplicity one in $R$ has generic Sylvester corank one. Indeed over the local ring at the factor, corank at least two would give two rows divisible by the factor after invertible row operations. The determinant would then be divisible by its square.
+
+In case I we may apply the exclusion $k=l$ to all cyclic relabelings. Consequently none of $t_i^2=t_jt_k$ is possible. Besides $k-l$ this excludes the vanishing of
+\[
+ps-p^3-1=-(k^2l-1)(kl^2-1).\tag{14}
+\]
+Reduce $U,V$ modulo the right factor of bidegree $(5,5)$ in (13). Both are divisible by $ps-p^3-1$ as polynomials in $s$ over the fraction field. The code checks both pseudo-remainders. Since the generic corank is one, this linear equation holds on every curve projecting to that factor, hence at every point of such a curve. An admissible point must therefore lie over the factor of bidegree $(3,3)$, given by
+\[
+(r-1)(3r^2-2r+3)(p^3-1)-(r+1)^2(p^2+rp)=0 .\tag{15}
+\]
+For $r>1$ the coefficients have one sign change. Thus there is only one positive root. Applying the argument to all three cyclic labelings, $p,1/k,1/l$ are positive roots of this same cubic. This contradicts $k\ne l$.
+
+\subhead{The remaining parameter set}
+
+In case II the factor of bidegree $(28,15)$ has multiplicity one. By the corank argument there are at most 15 points $(s,p)$ of $U=V=0$ for generic $r$ in our open set. The same bound holds at special fibers. Indeed, take disjoint neighborhoods of the distinct points of such a fiber. The projection from a local normalized complex curve branch at each point is nonconstant, hence open. Every sufficiently close generic fiber meets each neighborhood. Passing to ordered $(k,l)$ doubles the bound.
+
+Finally the factor does not divide $\Res_s(U,W)$. At $r=2$ it retains its $p$-degree and is coprime to the resultant computed with unchanged degrees in $s$. This specialization tests a polynomial identity and need not belong to case II. Only finitely many pairs $(r,p)$ remain. All checks use \texttt{even151.py}. \finish
+
+\cont{An upper bound for all normalized triples}
+
+\key{Quantitative conclusion.} In case II the number of admissible triples $(h,t_2,t_3)$ is at most $11{,}652$ in total.
+
+\key{Proof.} Take the closures in $(\PP^1)^3$ of the distinct complex curve components of $U=V=0$ meeting the open set used above. For each of $r,s,p$ let $d_r,d_s,d_p$ be the total degrees of the corresponding functions on the normalizations, counting a constant function as degree zero. We have
+{\small
+\[
+ d_r\le15,\qquad d_p\le28,\qquad d_s\le17\cdot10+17\cdot9=323 .\tag{16}
+\]}
+Indeed all these components project onto components of the $(28,15)$ factor. Each generic projected point has at most one lift by the corank argument. This gives the first two bounds by taking a generic value of the indicated coordinate.
+
+For the third, fix generic $s$. The points in the open set are isolated intersections in $(r,p)$ of bidegrees at most $(17,9)$ and $(17,10)$. Any common curve in this slice misses the open set, since a component there would have constant $s$ equal to our generic value. Remove common factors and apply the intersection bound on $\PP^1\times\PP^1$. The two ruling classes have square zero and mutual intersection one. This gives the last bound. Generic fibers avoid boundary points and singularities.
+
+If $W$ vanished identically on one component, $\Res_s(U,W)$ would vanish on its projected curve and all its conjugates over $\Q$. The entire irreducible factor of bidegree $(28,15)$ would then divide the resultant, contrary to the test at $r=2$. On each normalization its zeros have total order equal to its poles. Using its three degrees to bound the latter gives
+{\small
+\[
+ \#\{(r,s,p)\}_{\rm open}\ \text{with }U=V=W=0
+ \ \le\ 44\cdot15+14\cdot323+23\cdot28=5826 .\tag{17}
+\]}
+Each triple gives at most two ordered pairs $(k,l)$. In case II, $t_1=1$. The sign of $A/B$ determines the formula for $h$, namely $(1+r)/(1-r)$ for positive sign and $2(r-1)/(r+1)$ for negative sign. This proves the stated bound. Positivity, distinctness and the square test of [5] are still required. \finish
+
+
+\sect{Opposite endpoints of a scale fiber}
+
+Reset the notation. Use the normalized complex split scheme and the direction map of [1, (1)--(3)]. We retain all its open conditions.
+
+\panel{\key{Theorem 2.} If $u+v=0$, every geometric scale fiber has length at most one. Thus length two implies $u^2\ne v^2$, even for a double scale.}
+
+\key{Proof.} By [1, Theorem 1] it suffices to exclude length two. The diagonal is already excluded by [3, Theorem 2]. Assume $v=-u$. We have $u\ne0,\pm1$ by the open conditions and [5, Theorem 2]. As recalled in [5, Section 2], length two forces $K_0\ne0$. Use [3, (18)--(23)] with $K_0=5$.
+
+{\small
+\[
+\begin{aligned}
+x&=4+(2u-1)m,&p&=2u+1+(1+u^2)m,\\
+y&=4-(2u+1)n,&q&=1-2u+(1+u^2)n .
+\end{aligned}\tag{18}
+\]}
+
+Use the direction minors $K_{ij}$ and the two determinants of [3, (23)--(24)], specialized here to $v=-u$. Hats delete columns numbered from zero. All four polynomials in the next display must vanish.
+
+{\small
+\[
+K=K_{01},\qquad L=K_{02}/u^2,\qquad
+(V,W)=\frac{(\det T_2^{\widehat 5},\det T_2^{\widehat 8})}{xyu^7} .\tag{19}
+\]}
+
+Indeed the minor identities precede any restriction on $u,v$. The kernel column of $T_2$ contains $1,r$ in the quadratic scale algebra, giving two independent coefficient columns even with nilpotents. This gives rank at most seven. The divisions are exact, and $xypqu\ne0$ by the open conditions.
+
+Before eliminating $m$, apply $(u,m,n)\mapsto(-u,n,m)$. Substitution in (18) exchanges $(x,p)$ with $(y,q)$, and each of $K,L,V,W$ in (19) changes sign. Hence this necessary system and the nonvanishing condition are invariant. We use reflection only at this stage.
+
+Write $[F,J]=\operatorname{Res}_m(F,J)$. Up to nonzero constants put
+
+{\small
+\[
+\begin{gathered}
+G=[K,V]/u^{13},\qquad H=[K,W]/u^5,\\
+\deg_{u,n}(G),\deg_{u,n}(H)=(317,75),(291,68).
+\end{gathered}\tag{20}
+\]}
+
+Take primitive parts. Both vanish. All projections use full Sylvester determinants, so finite common roots are retained when leading coefficients vanish.
+
+\cont{Six factors and five direct calculations}
+
+Introduce four quadratics and two quintics, all irreducible over $\Q$.
+
+{\small
+\[
+\begin{aligned}
+A&=u^2-u+1,&B&=u^2+u+1,\\
+C&=u^2-u-1,&E&=u^2+u-1,\\
+P&=u^5-u^4+u^3+2u^2+2u+4,&T&=-P(-u).
+\end{aligned}\tag{21}
+\]}
+
+Exact factorization gives the following identity up to a constant. The $D_i$ are primitive irreducible factors identified by their bidegrees in $(u,n)$.
+
+{\small
+\[
+\begin{gathered}
+[K,L]\doteq u^{17}(u-3)(u-1)(u+1)^2 EC^5 A^5 q
+ (D_3D_5D_{12})^2 D_8D_{20}D_{119},\\
+(3,1),\ (5,2),\ (8,2),\ (12,3),\ (20,5),\ (119,27).
+\end{gathered}\tag{22}
+\]}
+
+For the first elimination \texttt{scale151.py} substitutes $u=z$, $n=z^b$, choosing $b$ one more than the Sylvester bound on the $u$-degree. Each final exponent recovers both indices by Euclidean division. The substitution preserves the input degrees in $m$.
+
+Put $R_i=\operatorname{Res}_n(D_i,G)$ and $S_i=\operatorname{Res}_n(D_i,H)$. Write $a=u-1$, $b=u+1$. Exact scaled polynomial remainders as in [5, Section 2] give
+
+{\footnotesize
+\[
+\begin{array}{c|rr|l}
+ i&\deg R_i&\deg S_i&\gcd(R_i,S_i)\\\hline
+3&272&245&u^6(u^2-4)a^9B^{12}\\
+5&471&424&(u+3)^4 b^5 a^{21}B^{16}E^{17}\\
+8&749&679&b^7 u^{12}a^{21}(u^2+1)^2 B^{16}E^{17}\\
+12&1053&951&b^2 u^6 a^9 B^{24} C^{12} E^{26}\\
+20&2081&1900&b^8 (u+3)^8 u^{18}a^{18} E^8 C^{24}
+\end{array}\tag{23}
+\]}
+
+The last component requires a much larger elimination. We bound its common divisor from both sides, counting points on the exceptional line by univariate gcds.
+
+\cont{The large component and the upper bound}
+
+Write $D=D_{119}$. Substitute $u=1/s$, $n=sz$ and clear the least powers making the polynomials integral at $s=0$. A star denotes this transform.
+
+{\small
+\[
+\begin{gathered}
+D^*=s^{92}D(1/s,sz),\quad G^*=s^{242}G(1/s,sz),\quad
+H^*=s^{223}H(1/s,sz),\\
+\operatorname{Res}_z(D^*,H^*)=s^{14113} S_{119}(1/s).
+\end{gathered}\tag{24}
+\]}
+
+Indeed the exponent is $68\cdot92+27\cdot223+27\cdot68$. Apply the local intersection rules of [5, (16)--(17)]. Starting with $D^*,H^*$, translate $z$ by each listed center, substitute $z=c+sz'$ and divide by the exceptional powers. Continue with $z'$ as the next coordinate. The orders before division give
+
+{\small
+\[
+\begin{array}{c|rrrr}
+c&2&-1&-2&1\\\hline
+\operatorname{ord}D&27&25&25&1\\
+\operatorname{ord}H&67&61&50&4
+\end{array}
+\qquad
+\deg S_{119}\le14113-4588=9525 .\tag{25}
+\]}
+
+The sum of the four products is a lower bound on the order at $s=0$. The two initial reductions are nonzero.
+
+Modulo $1000000007$, interpolate the two resultants at consecutive values of $u$ starting at nine. Use one more point than the respective degree bounds $15459,14113$ from the same substitution. The code checks primality and the full input degrees at every node. It gives
+
+{\small
+\[
+\deg\overline R_{119}=10532,\quad
+\deg\overline S_{119}=9525,\quad
+\deg\gcd(\overline R_{119},\overline S_{119})=1134 .\tag{26}
+\]}
+
+Thus $S_{119}$ retains its degree. By Gauss's lemma any primitive common divisor retains its degree too and divides both reductions. This gives the upper bound $1134$ over $\Q$ without needing the characteristic-zero degree of $R_{119}$.
+
+\cont{Counting common directions after one blowup}
+
+At a finite base point $u=\alpha$, take $s=u-\alpha$ and $z$ a local fiber coordinate centered at the point. For a polynomial of order $d$, write its homogeneous pieces in these variables as $F_{d+j}$. The strict transform in $z=sw$ is
+
+{\small
+\[
+\sum_{j\ge0}s^j p_j(w),\qquad p_j(w)=F_{d+j}(1,w),\qquad
+L_a=\gcd_{j+k<a} p_j^{(k)}\quad(a\ge1).\tag{27}
+\]}
+
+The roots of $L_a$ are exactly the finite directions at which the strict transform has order at least $a$. For two polynomials, put tildes on the second list. The sum over finite directions of the products of orders is
+
+{\small
+\[
+\sum_{a,b\ge1}\deg\rad\gcd(L_a,\widetilde L_b) .\tag{28}
+\]}
+
+Each common direction is counted once for each pair of thresholds it meets. The lists stop at a constant gcd. For the missing direction use $s=zw'$ at $w'=0$. Its order is $\min_j(d+2j-\deg p_j)$ over nonzero terms. Indeed a monomial $s^{d+j-k}z^k$ becomes $z^j(w')^{d+j-k}$ after division. The order is at most $d$ by $j=0$, so $j>d$ can be ignored.
+
+This computes the first two levels of the intersection bound over the field $\Q(\alpha)$, including directions outside that field. No factorization of tangent polynomials over extensions is needed. For the extra contributions used below the largest initial order is fourteen. In the missing direction the $j=0$ term already gives an upper bound of three, and the finite gcd lists reach constants by threshold six. The code uses terms of total degree below twenty-four. For a moving center $c(u)$ we expand in $z=b(n-c(u))$ with $b$ a nonzero constant clearing denominators modulo the minimal polynomial of $\alpha$.
+
+\cont{The exact common divisor and the final tests}
+
+For each root $\alpha$ of $f$ use the listed $n$-centers, evaluating $u$ at $\alpha$. At infinity reverse in $n$ at full degree. The reductions of $D,G,H$ are nonzero. For each pair $(D,G),(D,H)$ add the products of orders at these centers and the indicated extra contributions from (27)--(28) including the missing direction.
+
+{\footnotesize
+\[
+\begin{array}{c|l|rr|rr}
+ f&n&\multicolumn{2}{c|}{\text{extra}}&\multicolumn{2}{c}{\text{total}}\\\hline
+ u&-1,3/2,4,\infty&0&0&132&121\\
+ u-1&1/2,4/3&14&10&124&109\\
+ u+1&-3/2,-4,\infty&6&4&32&24\\
+ A&\infty&0&0&15&12\\
+ B&\infty&27&24&131&120\\
+ C&u-1,\infty&0&0&155&132\\
+ E&(8u+4)/5,\infty&27&24&185&166\\
+ P&4/(2u+1)&0&0&3&2\\
+ T&(2u-1)/(u^2+1)&0&0&3&2
+\end{array}\tag{29}
+\]}
+
+Use both centers for $u-1$, only $-4$ for $u+1$, and infinity for $B,E$ when counting children. Each smaller total bounds the exponent of $f$ in the gcd from below by [5, (16)--(17)]. Weighted by $\deg f$ the sum is $1134$, proving equality by (26).
+
+Since $q\ne0$, (22), (23) and (29) leave only $u=2,3$ and roots of $B,E,P,u^2+1$ up to the reflection of (19). It exchanges $A,B$ and $C,E$ and sends $P$ to $-T$. For $u^2+1=0$ only $D_8$ could vanish together with $G,H$, but the three have gcd one in $n$ over $\Q(i)$.
+
+For $f=u-2,u-3,B,E,P$ in this order, the $n$-degrees of $(G,H)$ over $\Q[u]/(f)$ are $(74,67)$, $(75,68)$, $(62,56)$, $(61,55)$ and $(75,68)$. Reduction at $u=2,3,634,626,349$ respectively preserves these specialized degrees. Use the prime $1009$ for the first four and $1013$ for the last. Sylvester rank cannot increase under reduction, so gcd degrees are bounded above by $0,0,0,4,2$. In the last two cases $y^4,y^2$ respectively divide both polynomials in the number field by direct differentiation. Thus the only possible roots force $y=0$, excluded. This proves the theorem. \finish
+
+
+\sect{Three zero levels on the quartic}
+
+In the seven choices left by [5, Theorem 3] the projected marks are $O=[0:0:1]$ and the nine points $[X:Y:Z]$ with $(X,Y)=(0,1),(1,0),(1,1)$ and $Z=-1,0,1$. By [5, Proposition] these marks are smooth, the three lines are transverse there and $O$ is an ordinary flex. We work on the real rational normalization of the quartic.
+
+\panel{\key{Theorem 3.} Send $O$ to infinity and the zero levels on $X=0$, $Y=0$, $X=Y$ to $0,1,m$, respectively. After translating the parameter to make the sum of the three finite roots on each line zero, let $a,b,c$ be the translated zero levels. With $s_i$ their elementary symmetric functions,}
+{\small
+\[
+ 27s_1s_2s_3-8s_2^3-27s_3^2=0,\qquad
+ \frac{P(m)}{Q(m)}=\frac{a+c}{b+c} .\tag{30}
+\]}
+Here $P,Q$ are the monic quadratics of the two nonzero levels on the first and second lines, in the original parameter.
+
+\key{Proof.} Take primitive quartics and scale to make $Z$ monic. In the affine parameter $t$, all of $X,Y,X-Y$ have degree three. A linear combination giving the tangent has degree one. Thus the cubics have a common root sum $r$. Write
+{\small
+\[
+\begin{gathered}
+ X=k tP,\quad Y=l(t-1)Q,\quad Z=t(t-1)R,\quad R=t^2+wt+u,\\
+ P=t^2-rt+p,\qquad Q=t^2-(r-1)t+q,\qquad R(m)=0,\\
+ (a,b,c)=(-r/3,1-r/3,m-r/3) .
+\end{gathered}\tag{31}
+\]}
+The finite preimages are distinct, so $P,Q$ are nonzero at $0,1,m$. The grid gives
+{\small
+\[
+ tR/Q=\pm l\ \text{on }P=0,\qquad (t-1)R/P=\pm k\ \text{on }Q=0 .\tag{32}
+\]}
+Each sign occurs once on each pair.
+
+\cont{Two sums and two divided differences}
+
+Let $B=\operatorname{Res}_t(P,Q)\ne0$. Multiply the sum and the divided difference of the two values in each pair in (32) by $B$. Call the results $T_1,A_1$ and $T_2,A_2$. These are affine linear in $w,u$. Indeed $B$ is the product of the two denominator values in either pair. For remainders $it+j,dt+e$ of numerator and denominator, respectively, and root sum and product $x,y$, the two expressions are $2idy+x(ie+jd)+2je$ and $ie-jd$.
+
+Write $T_1=T_2=0$ as $M(w,u)^{\mathsf T}=b_0$. Expanding gives
+{\small
+\[
+\begin{gathered}
+ H=2p(r-3)-2qr+r(r-1),\qquad \det M=BH,\\
+ (W,U)^{\mathsf T}=B^{-1}\operatorname{adj}(M)b_0=H(w,u)^{\mathsf T},\\
+ H A_1=2Bp(r-3),\qquad H A_2=-2BrQ(1) .
+\end{gathered}\tag{33}
+\]}
+The last row follows by replacing $Hw,Hu$ with $W,U$, valid even at $H=0$. If $H=0$ it would force both $r=3$ and $r=0$. Hence $H\ne0$. Squaring the differences in (32), with $\Delta$ denoting quadratic discriminant, gives
+{\small
+\[
+ H^2 l^2=p^2(r-3)^2\Delta(P),\qquad H^2 k^2=Q(1)^2 r^2\Delta(Q) .\tag{34}
+\]}
+In particular $r(r-3)\ne0$.
+
+Set $C=P(m)$, $J=Q(m)$ and $z=C/J$. Expansion of $HR(m)$ using (33) gives
+{\small
+\[
+\begin{gathered}
+ E=(r-2m)(r-m)(r-3),\qquad I=r(r-1-2m)(r-2-m),\\
+ 0=Hm^2+Wm+U=-6CJ+CI-JE,\qquad C=(zI-E)/6 .
+\end{gathered}\tag{35}
+\]}
+Thus $p=C+m(r-m)$ and $q=C/z+m(r-1-m)$.
+
+\cont{Comparing two choices of lines}
+
+By $X(m)=Y(m)$ we have $\delta=l/k=mz/(m-1)$. Since $X-Y$ is cubic, $\delta\ne1$. Write
+{\small
+\[
+ X-Y=k(1-\delta)(t-m)S,\qquad S=t^2-(r-m)t-\frac{\delta q}{m(1-\delta)} .\tag{36}
+\]}
+The constant term follows by evaluating at zero. Replace $Y$ by $X-Y$ and use $t/m$ as parameter. The grid is unchanged, with the last two lines exchanged. Now the root sum is $r/m$, so $r-3m\ne0$. Taking the ratio in (34) before and after the change gives
+{\small
+\[
+\begin{aligned}
+ f&=\delta^2 Q(1)^2 r^2\Delta(Q)-p^2(r-3)^2\Delta(P)=0,\\
+ g&=p^2(r-3m)^2\Delta(P)-(1-\delta)^2 S(m)^2 r^2\Delta(S)=0 .
+\end{aligned}\tag{37}
+\]}
+Indeed in the second ratio the leading coefficient ratio is $1-\delta$, the quadratic values are $p/m^2,S(m)/m^2$ and both discriminants scale by $1/m^2$.
+
+Use (35) in the following expressions. They are polynomials of degrees $(3,6,4)$ in $(z,m,r)$.
+{\small
+\[
+ F=\frac{18z(m-1)^2 f}{r^2(r-3)^2 C},\qquad
+ G=\frac{-18(m-1)^2(mz-m+1)g}{mr^2(r-3m)^2P(1)} .\tag{38}
+\]}
+With $d=2r-3m$, expansion yields
+{\small
+\[
+\begin{aligned}
+ F-G&=-18(m-1)zq\big((d-3)z-d\big),\\
+ (d-3)^3 F\vert_{z=d/(d-3)}&=729s_1s_2s_3-216s_2^3-729s_3^2 .
+\end{aligned}\tag{39}
+\]}
+The denominators in (38) are nonzero. Hence $F=G=0$. As $(m-1)zq\ne0$, we obtain $(d-3)z=d$, which gives $d-3\ne0$. This proves (30). The script \texttt{grid151.py} verifies the expansions. \finish
+
+\cont{The quartics in a centered coordinate}
+
+Allow an arbitrary nonzero rescaling after the translation in (31). Keep $a,b,c$ for the resulting three zero levels and $s_i$ for their elementary symmetric functions. Let $h=b-a$. Denote the new coordinate by $t$ and the former one by $x=(t-a)/h$. Thus $r=-3a/h$ and $m=(c-a)/h$. The symmetric equation in (30) is homogeneous. Since $r(r-3)(r-3m)\ne0$, we have $s_3\ne0$ and hence $s_2\ne0$ by (30).
+
+\key{Corollary.} Set $\lambda=s_3/s_2$ and $u_0=s_2/\lambda^2$. With $Z$ monic in $t$ the three quartics have affine expressions
+{\small
+\[
+\begin{gathered}
+ P_a(t)=t^2+at+\frac{s_3}{2(b+c)}=t^2+at+\frac{\lambda a^2}{2(a-\lambda)},\\
+ X=k_0(t-a)P_a(t),\quad Y=l_0(t-b)P_b(t),\\
+ Z=(t-a)(t-b)(t-c)(t+3\lambda/2) .
+\end{gathered}\tag{40}
+\]}
+Here $P_b$ interchanges $a,b$. The leading coefficients satisfy
+{\small
+\[
+ k_0=w_0(b^2-c^2),\quad l_0=w_0(a^2-c^2),\quad
+ 16\lambda^2 w_0^2u_0(u_0-27)=729 .\tag{41}
+\]}
+
+\key{Proof.} Both $a+c$ and $b+c$ are nonzero by (39). Substitute $z=(a+c)/(b+c)$ in (35). Then $h^2P(x)=P_a(t)$ and $h^2 Q(x)=P_b(t)$. Use $(a-\lambda)s_2=a^2(b+c)$ for the second expression. The leading coefficients are $k_0=hk$ and $l_0=hl$, with ratio $l_0/k_0=\delta=(a^2-c^2)/(b^2-c^2)$. From (33)--(34),
+{\small
+\[
+\begin{gathered}
+ H_0=h^3H=\frac{3abh s_2}{(a+c)(b+c)},\qquad
+ hw=2a-c+3\lambda/2,\\
+ k_0^2 H_0^2=9a^2 P_b(b)^2\Delta(P_b) .
+\end{gathered}\tag{42}
+\]}
+Thus $h^2R(x)$ has roots $c,-3\lambda/2$. Substituting (42) in the last identity of (41) and clearing denominators gives a difference divisible by the sextic of (30), as checked in \texttt{grid151.py}. \finish
+
+
+\sect{Birationality at every supported center}
+
+\panel{\key{Theorem 4.} Suppose five distinct real binary nonics, including zero, have gcd one and their triple Vandermonde gcd has degree 18. Projection from every supported split is birational onto its image. This accounts for all 10,940 centers in the 964 candidate profiles, conditional on realization.}
+
+\key{Proof.} A split is the smaller block of indices at a point where the five values form two groups. Its weight is the sum of the orders of the gcd at all points with this split. A positive weight gives a supported center, the class of the block indicator modulo constant vectors. By [5, (67)--(68)] only the seven pair centers listed below still require a test, each for a double cover of a quartic. Work with the coordinates of Section 3.
+
+\subhead{A single real parameter and two signs}
+
+Divide the centered parameter by $\lambda$ in (40), and again make $Z$ monic. Reuse $a,b,c$ for the scaled roots. Now $\lambda=1$ and $s_2=s_3=u$. From (30) the three roots have monic polynomial
+{\small
+\[
+\begin{gathered}
+C(t)=t^3-(1+8u/27)t^2+ut-u,\\
+\operatorname{disc} C=-4u(u-27)^2(80u+27)/19683,\qquad -27/80<u<0 .
+\end{gathered}\tag{43}
+\]}
+The bounds follow from three distinct real roots. Write $g(t)=8t^2-27t+27$, positive on the real line. Solving $C(a)=0$ gives
+{\small
+\[
+ u=\frac{27a^2(a-1)}{g(a)},\quad
+ u-27=\frac{27(a-3)^3}{g(a)},\quad
+ 80u+27=\frac{27(4a-3)^2(5a+3)}{g(a)} .\tag{44}
+\]}
+Thus $-3/5<a<1$ with $a\ne0,3/4$, and the same restrictions hold for $b,c$. No ordering of the three zero levels is imposed.
+
+\cont{Locating all ten marks}
+
+The remaining roots and the common scale in (41) take the form
+{\small
+\[
+\begin{aligned}
+ d^2&=-27(a-1)(5a+3),& e^2&=(a-3)(a-1),\\
+ b,c&=\frac{27(a-1)^2\pm(a-3)d}{2g(a)},&
+ w&=\frac{g(a)e}{4a(a-3)^2(a-1)} .
+\end{aligned}\tag{45}
+\]}
+Use the plus sign for $b$. The two choices for $d$ exchange $b,c$ and those for $e$ give both values of $w$. Indeed these expressions give $b+c$, $bc$ from (43) and $16w^2u(u-27)=729$. In the affine coordinate put
+{\small
+\[
+\begin{gathered}
+ A_x(t)=(t-x)\left(t^2+xt+\frac{x^2}{2(x-1)}\right),\\
+ X=w(b^2-c^2)A_a,\qquad Y=w(a^2-c^2)A_b,\\
+ Z=(t-a)(t-b)(t-c)(t+3/2).
+\end{gathered}\tag{46}
+\]}
+These are binary quartics after homogenization. The point $O$ has parameter $[1:0]$. For $x=a,b,c$ respectively use $(X,Y)$ directions $(0,1),(1,0),(1,1)$ and set
+{\small
+\[
+ h_x=\frac{g(x)}{4wx(x-3)(x-1)},\quad
+ t_\pm(x)=\frac{x}{2}(-1\pm\eta_x h_x),\qquad
+ (\eta_a,\eta_b,\eta_c)=(1,1,-1).\tag{47}
+\]}
+Since $h_x^2=(x-3)/(x-1)$, these are the roots of the quadratic factor of $A_x$. Substitution in (46), reducing by the two squares in (45), gives the levels $-1,0,1$ in order $t_-(x),x,t_+(x)$ after division by $Y$ for $a$ and by $X$ for $b,c$. This verifies the sign on the third line as well. Use this order after $O$ throughout.
+
+The norm test in (53) verifies that all 45 pairwise brackets of these parameters and all nine finite coordinate values used for division are nonzero. Their numerator norms and denominators have only the factors listed after (54). At $O$ the chosen coordinate is $Z(1,0)=1$.
+
+\cont{The height obstruction in eighteen columns}
+
+At mark $i$ use the parameter $p_i=[x_i:y_i]$, represented by $(t,1)$ or $(1,0)$, and let $z_i$ be the value in (46) of the coordinate of the first unit entry of the mark. A digit $h$ means height $hz_i$, in the convention of [2, (46)--(50)]. The strings in each group are ordered by level. A star marks a required global reflection.
+{\small
+\[
+\begin{array}{c|c|c|ccc}
+\text{profile}&J&O&X=0&Y=0&X=Y\\\hline
+111101122112121&45&1&00,01,1&00,01,11&0,01,11\\
+111101122212111&12&01&0,01,11&00,01,1&00,0,11\\
+111101221221111&12^*&01&00,01,11&00,01,11&0,0,1\\
+111101221221111&34^*&01&00,01,11&00,01,11&0,0,1\\
+111111222211110&12&01&0,01,11&00,0,11&00,01,1\\
+111112221111111&15&01&0,01,11&0,01,11&00,01,1\\
+211101111112122&15&11&00,01,1&00,01,1&0,01,11
+\end{array}\tag{48}
+\]}
+A cover requires binary forms $M,T,L$ of degrees $9,5,1$ with $L\ne0$. At $p_i$ impose the first row below for the first digit, add the second for any pair and the third for equal digits, as in [3, (35)--(37)].
+{\small
+\[
+\begin{aligned}
+ M-hz_iT+h^2z_i^2L&=0,\\
+ T-(h+h')z_iL&=0,\\
+ M'-hz_i T'+h^2z_i^2L'&=0 .
+\end{aligned}\tag{49}
+\]}
+Differentiate in the local affine coordinate, using $y/x$ at infinity. The trace cancels the derivative of the coordinate multiplying the height. This includes ramified points. There are seven pairs and three singles. The number $j$ of equal pairs is four except in row six, where it is three. Thus (49) has $17+j$ rows in 18 columns.
+
+\cont{A second test by interpolation}
+
+Set $[i,k]=x_i y_k-y_i x_k$ and $B_i(S)=\prod_{k\in S}[i,k]$. Write $I$ for the seven paired indices, $E$ for the equal pairs and $v_i=(h+h')z_i$ on $I$. Let $H$ be the product of $xy_k-yx_k$ for $k\in E$. By (49) the decic $T^2-4LM$ has a double zero at every such point, so
+{\small
+\[
+ T^2-4LM=H^2Q,\quad \deg Q=10-2j,\quad
+ Q(p_i)=\frac{(T(p_i)-2hz_i L(p_i))^2}{H(p_i)^2}\quad(i\notin E) .\tag{50}
+\]}
+For the unstarred rows, write $L=\alpha x+\beta y$. The seven trace values must interpolate a quintic. Thus
+{\small
+\[
+ (s,t)=\sum_{i\in I}\frac{v_i(x_i,y_i)}{B_i(I\setminus\{i\})},\qquad
+ s\alpha+t\beta=0 .\tag{51}
+\]}
+This is the unique dependence of the seven evaluations, seen by sending one point to infinity and comparing the leading coefficient at the other six. Use $(\alpha,\beta)=(t,-s)$ and interpolate $T$ on the first six pairs. If both cofactors vanish, the tests vanish automatically. In the list of mixed pairs followed by singles, interpolate $Q$ on the first $11-2j$ entries and take the differences at the others.
+
+For the starred rows all seven values agree with $\ell=X+Y+Z$, so $T=L\ell$. Since $L$ is nonzero at every paired mark by [2, (49)--(50)], $L$ is coprime to $H$. Thus $Q=L L_1$ with $L_1$ linear. Cancel $L$ in the polynomial identity before evaluating. By (49) we obtain
+{\small
+\[
+ (\ell(p_i)-2hz_i)^2L(p_i)=H(p_i)^2 L_1(p_i)\qquad (i\notin E) .\tag{52}
+\]}
+Use all fifteen maximal minors of these six equations in four coefficients. This also handles a zero of $L$ at a single mark.
+
+\cont{Two exact certificates for the seven centers}
+
+In $\Q(a)[d,e]$ reduce by (45) in the basis $1,d,e,de$. The two square classes are independent by the simple factors $5a+3,a-3$. For each residual or minor clear a common polynomial denominator, removing joint content. For the numerator $A+Bd+Ce+Fde$ take the product over all sign choices. With $D=d^2$ and $U=e^2$ this is
+{\small
+\[
+ \big(A^2+DB^2-U(C^2+DF^2)\big)^2-4D(AB-UCF)^2 .\tag{53}
+\]}
+A zero on any allowed branch forces a zero of this product. Take the gcd over the tests for each row. In \texttt{rank151.py} use increasing powers of $x$ in each block $M,T,L$. Process (49) mark by mark. At each of the first 17 columns swap in the first available nonzero pivot and take all extending minors. These are determinants up to sign, so exceptional pivot zeros require no division after specialization.
+{\small
+\[
+\begin{array}{c|rrrrrrr}
+\text{row of (48)}&1&2&3&4&5&6&7\\\hline
+\text{gcd degree, interpolation}&76&48&78&78&68&92&38\\
+\text{gcd degree, linear system}&421&348&449&449&366&344&339
+\end{array}\tag{54}
+\]}
+The second row depends on the choice of extending minors. For each starred center the first such minor vanishes identically and the other three suffice. Reversing the input rows before pivot selection gives degrees $399,358,430,430,361,348,338$ and the same exclusion.
+
+Each gcd and each final denominator has factors only among the five linear factors excluded in (44), $g(a)$, $4a^2+3a+9$ and
+{\small
+\[
+\begin{gathered}
+ 68a^4-249a^3+405a^2-378a+162,\\
+ 352a^6-936a^5+1431a^4-1998a^3+1944a^2-1458a+729 .
+\end{gathered}\tag{55}
+\]}
+Both polynomials have no real roots by exact root counts in \texttt{lift151.py}. Thus interpolation excludes all seven covers. The second calculation gives rank 18 everywhere on the allowed domain. \finish
+
+The counts by split weight $3,2,1$ are $975,4462,5503$. The number of profiles with no open center rises from 958 to 964. No profile has been excluded by this argument.
+
+
+\sect{References and reproducibility}
+
+\begingroup\small\raggedright\linespread{1.1}\selectfont
+
+\hangindent=1.8em\hangafter=1\noindent [1] Okino, K. (2026). Generative Structural Theory v3.143 — Complex Scale Fibers of Length at Most Two for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25603211}
+
+\hangindent=1.8em\hangafter=1\noindent [2] Okino, K. (2026). Generative Structural Theory v3.146 — A Quartic Pencil, Scale Directions and Double Covers for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25626420}
+
+\hangindent=1.8em\hangafter=1\noindent [3] Okino, K. (2026). Generative Structural Theory v3.148 — Independent Quadratics, Distinct Endpoints and Double Covers for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25626456}
+
+\hangindent=1.8em\hangafter=1\noindent [4] Okino, K. (2026). Generative Structural Theory v3.149 — Root Orders, an Excluded Endpoint and Seven Projected Marks for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25626471}
+
+\hangindent=1.8em\hangafter=1\noindent [5] Okino, K. (2026). Generative Structural Theory v3.150 — A Sextic Square Test, Scale Fibers and Birational Projections for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25626481}
+
+\endgroup
+
+\subhead{Reproducing the calculations}
+
+Use Python 3.12, python-flint 0.9.0, SymPy 1.14.0 and PyMuPDF 1.26.6. In the extracted directory run
+
+\begin{verbatim}
+python -B code/replay.py --full
+\end{verbatim}
+
+The full run checks both certificates in Section 4. They share the same quartic parametrization and use different tests for the heights. The README explains how to run the checks when Python omits the script directory from its search path. It also describes the logs, the PDF comparison and the optional check of the five cited archives.
+
+\subhead{Open questions}
+
+Does any remaining parameter triple pass all the real tests? Is degree 18 attainable with real projective roots? Can endpoints with distinct squares outside $\{0,1\}$ support a scale fiber of length two?
+
+\end{document}
