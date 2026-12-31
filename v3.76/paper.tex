@@ -1,0 +1,249 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.76 — Six Linear Congruences and One Scalar Test for Degree-Thirty Completion},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25326340},pdfkeywords={Binary forms, Polynomial congruences, Quartic syzygies, Plücker relations, Wronskians, Hankel matrices}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.76}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 18 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt}\setlength\emergencystretch{1.5em}\linespread{1.115}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.76\par}
+{\sffamily\bfseries\color{ink}\fontsize{18}{22}\selectfont Six Linear Congruences and One Scalar Test\\for Degree-Thirty Completion\par}
+\medskip
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25326340}\par}
+
+\subhead{Abstract}
+We give two linear tests for completing ten prescribed pairwise coprime rational binary sextics to five forms of degree thirty. After the constant test, we seek a nonzero quartic syzygy. Congruences on any seven pairs force a discriminant of degree 80 to vanish. After a preliminary root count, six pairs avoiding one label and a single scalar equation also suffice. If a sextic has a repeated root, choosing either of its labels makes the scalar equation automatic. Both tests use three homogeneous unknowns. We recover the five quadratics without choosing square roots and extend the seven-pair test to unequal degrees.
+
+\subhead{Prescribed pair factors}
+Write $S_d=\Q[X,Y]_d$, with $S_d=0$ for $d<0$. Let $E$ be the ten pairs in $I=\{1,2,3,4,5\}$. Given nonzero pairwise coprime $b_{ij}=b_{ji}\in S_6$, seek distinct $F_i\in S_{30}$ with $F_1=0$, $\gcd_i F_i=1$ and
+\[
+ \deg\gcd_{i<j<k}\big((F_j-F_i)(F_k-F_i)(F_k-F_j)\big)=70.
+\]
+For each exact irreducible power in this gcd, group the labels by equality modulo that power. The product of the powers whose smaller class is $\{i,j\}$ must equal $b_{ij}$ up to scale.
+
+Apply the constant test of [1, Section 1]. Reject the input if it fails. Otherwise take the resulting nonzero rational constants $c_{ij}=-c_{ji}$, normalized by $c_{1j}=1$ for $j>1$ and $c_{23}=1$. The matrix $P$ with $P_{ii}=0$ and $P_{ij}=c_{ij}b_{ij}^2$ for $i\ne j$ satisfies the Pl\"ucker identities $P_{ij}P_{kl}-P_{ik}P_{jl}+P_{il}P_{jk}=0$ for $i<j<k<l$.
+
+In [3, Theorem 6] a quartic syzygy must also satisfy a quadratic identity. We replace that identity by linear conditions on the syzygy.
+
+\panel{\key{Theorem 1.} Count the distinct projective roots $N$ of the ten sextics over $\overline{\Q}$. Reject $N<52$. Fix any label $c$. Completion is equivalent to a nonzero $s\in S_4^5$ with $Ps=0$, the following congruence for each of the six pairs avoiding $c$
+\[
+ \boxed{\quad P_{ki}s_i+P_{kj}s_j\equiv0\pmod{b_{ij}}\quad}
+ \qquad(i<j) \tag{1}
+\]
+and the single scalar equation (12). In each congruence take any $k\notin\{i,j\}$. If some $b_{cj}$ has a repeated root, omit (12). The solution is unique up to scale.}
+
+Alternatively, impose (1) on any seven pairs together with $Ps=0$ and $s\ne0$. This test needs no root count or scalar equation. Whether any degree-thirty completion exists remains open.
+
+\sect{The plane and the unequal-degree criterion}
+Choose integers $\alpha_i\ge0$ with $A=\sum_i\alpha_i>0$. Allow nonzero pairwise coprime inputs of degrees $d_{ij}=A-\alpha_i-\alpha_j$, including constants. Assume the same Pl\"ucker identities with nonzero antisymmetric constants. Set
+\[
+ B=\prod_{e\in E}b_e,\quad B_i=\prod_{j\ne i}b_{ij},\quad
+ \kappa_i=\prod_{j\ne i}c_{ij},\quad Q_{ij}=\frac{BP_{ij}}{B_iB_j}. \tag{2}
+\]
+Thus $Q_{ii}=0$ and $Q_{ij}$ is $c_{ij}$ times $b_{ij}$ and the three disjoint factors for $i\ne j$. We have $\deg B=6A$, $\deg B_i=3(A-\alpha_i)$ and $\deg Q_{ij}=2A+\alpha_i+\alpha_j$ off the diagonal. The same Pl\"ucker identities hold for $Q$.
+
+We seek a nonzero tuple $a_i\in S_{\alpha_i}$ satisfying
+\[
+ Q_{ij}a_k=Q_{ik}a_j-Q_{jk}a_i
+ \quad(i,j,k\text{ distinct}). \tag{3}
+\]
+By [2, Theorem 3], the tuple is unique up to scale, all fifteen factors are nonzero and pairwise coprime, and lowering all five target degrees by the same positive integer gives no nonzero solution. For $\alpha_i=2$, (3) is exactly the completion criterion of [2, Theorem 1 and Section 1].
+
+\panel{\key{Theorem 2.} Fix any set $T\subseteq E$ with
+\[
+ \sum_{e\in T}d_e>4A. \tag{4}
+\]
+A nonzero solution of (3) exists exactly when there is a nonzero tuple $s_i\in S_{2\alpha_i}$ with $Ps=0$ and (1) for $ij\in T$. When a solution exists, the syzygies satisfying these conditions form the line generated by $s_i=a_i^2/\kappa_i$.}
+
+The seven largest degrees sum to at least $7(6A)/10>4A$. For sextics any seven have sum $42>40$. For unequal degrees the choice can affect whether (4) holds. With weights $(4,2,2,2,0)$ the sorted degrees are $4,4,4,6,6,6,6,8,8,8$. The seven largest sum to $48$ and the seven smallest to $36$. This compares degrees only.
+
+\subhead{How a solution gives a completion}
+For sextics set $F_1=0$ and $F_j=Q_{1j}\prod_{k\notin\{1,j\}}a_k$ for $j>1$. Equation (3) gives $F_j-F_i=Q_{ij}\prod_{k\notin\{i,j\}}a_k$. This is the reconstruction in [2]. In the unequal case our assertion concerns the prescribed degrees in (3).
+
+\sect{A discriminant independent of the triple}
+Work on an affine chart over $K=\Q(x)$. Write $Q_{ij}=\det(V_i,V_j)$ for two-component columns $V_i$. For example, take $V_1=(1,0)^t$, $V_2=(0,Q_{12})^t$ and $V_j=(-Q_{2j}/Q_{12},Q_{1j})^t$ for $j>2$. Any two columns are a basis. The solutions of (3) over $K$ are the evaluations $\ell(V_i)$ of linear forms.
+
+\subhead{Quadratic evaluations}
+Put $t_i=\kappa_i s_i$. The argument of [3, Section 6] gives
+\[
+ Ps=0\quad\Longleftrightarrow\quad
+ t_i=q(V_i)\quad(i\in I)\text{ for a binary quadratic }q\text{ over }K. \tag{5}
+\]
+For clarity, $\prod_{k\ne j}Q_{jk}=\kappa_j B^2/B_j$ and
+\[
+ \frac{(Ps)_i}{B B_i}=\sum_{j\ne i}\frac{Q_{ij}t_j}{\prod_{k\ne j}Q_{jk}}.
+\]
+After a common determinant-one basis change write $V_j=v_j(1,z_j)^t$ with $v_j\ne0$. For $t_j=v_j^2q(1,z_j)$ the sum is $v_i/\prod_k v_k$ times the coefficient of $z^4$ in the five-point interpolation of $(z-z_i)q(1,z)$. This coefficient vanishes. The evaluation map is injective and $\dim_K\ker P=3$, proving (5).
+
+Let $E_{ij}$ denote the value of the symmetric polar form of $q$ on $V_i,V_j$. For any third label $k$, the column identity $Q_{ij}V_k=Q_{ik}V_j-Q_{jk}V_i$ gives
+\[
+ 2Q_{ik}Q_{jk}E_{ij}=Q_{ik}^2t_j+Q_{jk}^2t_i-Q_{ij}^2t_k=:L_{ijk}. \tag{6}
+\]
+Thus $E_{ij}$ is homogeneous rational of degree $\alpha_i+\alpha_j$. Define
+\[
+ \begin{aligned}
+ \Delta&=4B^2\frac{E_{ij}^2-t_it_j}{Q_{ij}^2}\\
+ &=\frac{B^2(L_{ijk}^2-4Q_{ik}^2Q_{jk}^2t_it_j)}
+              {(Q_{ij}Q_{ik}Q_{jk})^2}.
+ \end{aligned} \tag{7}
+\]
+On the chart this is $-4B^2$ times the determinant of the matrix of $q$. Hence it is independent of all three labels. The homogeneous degree is $8A$. The next section proves polynomiality, including at infinity.
+
+\subhead{Recovering the factors without choosing square roots}
+For an accepted solution, the rank-one argument below gives $t_j=\rho a_j^2$ with $\rho$ a nonzero rational constant. Fix $i$, set $E_{ii}=t_i$ and compute $E_{ij}$ by (6). Since $a_j=\ell(V_j)$ and (5) is injective, $E_{ij}=\rho a_i a_j$. Thus the divisions in (6) are exact, and the homogeneous gcd of that row is $a_i$ up to scale. Dividing the row by its gcd recovers all five factors at once.
+
+\sect{What one congruence forces}
+At a root $z$ of $b_e$, $e=\{i,j\}$, put $r=\ord_z b_e$. Use a local chart at $z$. A minor $Q_{uv}$ has order $r$ within either class of $e\mid e^c$ and order zero across classes. For a cross pair $u,v$, take $k$ in the class of $u$ distinct from $u$ in (6). Then $E_{uv}$ has pole order at most $r$. Thus (7) has no pole here. Away from $B$ all denominators are units. This proves $\Delta\in S_{8A}$.
+
+\subhead{The two versions of the linear test}
+For distinct $l,m\notin e$, the Pl\"ucker identity gives
+\[
+ P_{jl}P_{im}-P_{jm}P_{il}=-P_{ij}P_{lm}=-c_{ij}b_e^2P_{lm}.
+\]
+Since $P_{il}$ and $P_{im}$ are units at every root of $b_e$, the three ratios $P_{jl}/P_{il}$ agree modulo $b_e^2$. This proves that the choice of $k$ in (1) is immaterial. Fix $k\notin e$ and write $R=P_{jk}/P_{ik}$. Since $\kappa_iB_i^2=\prod_{l\ne i}P_{il}$, we have
+\[
+ \frac{\kappa_i Q_{jk}^2}{\kappa_j Q_{ik}^2}
+ =-\frac{R^2}{\prod_{l\notin e}(P_{jl}/P_{il})}
+ \equiv -R^{-1}\pmod{b_e}.
+\]
+All quotients here use units after cancellation. Thus (1) is equivalent to
+\[
+ Q_{ik}^2t_j-Q_{jk}^2t_i\equiv0\pmod{b_e}. \tag{8}
+\]
+The numerator in parentheses in (7) is congruent to the square of the left side of (8) modulo $b_e^2$. The factor $B^2/(Q_{ij}Q_{ik}Q_{jk})^2$ is a local unit. Consequently
+\[
+ \boxed{\quad (1)\text{ at }e\quad\Longleftrightarrow\quad b_e^2\mid\Delta.\quad} \tag{9}
+\]
+Indeed a square has order at least $2r$ precisely when its base has order at least $r$. The argument for (7) works for any within-class pair with a third label across the classes. Thus (8) holds for all these choices once (1) holds, with modulus $b_e$ throughout. For a cross pair, (7) now gives $E_{uv}^2=t_ut_v+\Delta Q_{uv}^2/(4B^2)$, which is regular, so $E_{uv}$ is regular too. Constant moduli impose no condition.
+
+\subhead{Proof of Theorem 2}
+By (9) and pairwise coprimality, $\prod_{e\in T} b_e^2$ divides $\Delta$. Its degree is $2\sum_{e\in T}d_e>8A$, so $\Delta=0$. For any seven sextics the comparison is $84>80$. For nonzero $s$, $q$ has rank one and is a field scalar times $\ell^2$. Clear denominators of $\ell(V_i)$ and remove their affine gcd to get $u_i$. Then $t_i=\rho u_i^2$ with $\rho$ polynomial by primitivity. Put $h=\min_{u_i\ne0}(\alpha_i-\deg u_i)\ge0$. Homogenizing to $\alpha_i-h$ gives a solution of (3) in the shifted degrees. By [2, Theorem 3], $h=0$. Since $\deg\rho\le2h$, the scalar is constant. Conversely, squaring a solution gives (5) and $\Delta=0$, hence all congruences. Uniqueness follows from [2].\finish
+
+\sect{Six pairs and one scalar}
+Return to sextics and suppose $N\ge52$ as required by [3, Theorem 4]. Take the six pairs avoiding $c$ and put $D=B_c$ of degree 24. For $i$ omitted, order the four other labels as $j<k<l<n$. Write $U=b_{jk}b_{ln}$, $V=b_{jl}b_{kn}$, $Z=b_{jn}b_{kl}$. Use the normalized forms of [3, (3)]
+\[
+ w_i=(-1)^{i-1}\kappa_i c_{jk}c_{ln}c_{jl}c_{kn}
+             \frac{U_XV_Y-U_YV_X}{12Z}. \tag{10}
+\]
+They are nonzero of degree ten, satisfy (3) and have order $r-1$ at every root of multiplicity $r$ of a factor whose pair omits $i$ [3, Lemma 2 and (4)].
+
+\panel{\key{Lemma 3.} For a syzygy passing the six congruences, the following expression is constant and independent of $i\ne j$:
+\[
+ \Lambda=D\,\frac{t_iw_j^2-2E_{ij}w_iw_j+t_jw_i^2}{Q_{ij}^2}. \tag{11}
+\]}
+
+Indeed $(w_jV_i-w_iV_j)/Q_{ij}$ is independent of $i,j$ by (3), and the fraction in (11) is $q$ evaluated on it. At a root of $B$ use a cross pair. Section 3 gives regularity at a tested root, and $D$ clears the possible pole at an untested root. The total degree is $24+4+20-48=0$. If an untested factor has a repeated root, take $i=c$ and $j$ outside its pair there. Now $w_j=0$ there and $D E_{ij}$ is regular, so $\Lambda=0$.\finish
+
+\subhead{Proof of Theorem 1}
+Take a rational point $p$ away from $B$. For any fixed $i\ne j$ require
+\[
+ \boxed{\ (t_iw_j^2-2E_{ij}w_iw_j+t_jw_i^2)(p)=0.\ } \tag{12}
+\]
+This is linear by (6) and equivalent to $\Lambda=0$. Let $G=\gcd_i w_i$. At completion $w_i=Ga_i$ up to common scale by [3, Theorem 3]. Substitution of $t_i=a_i^2$ and $E_{ij}=a_i a_j$ gives (12).
+
+Conversely, at an untested root take $i=c$ and $j$ outside its pair. As a rational identity, (11) with $\Lambda=0$ gives
+\[
+ 2E_{cj}=t_c w_j/w_c+t_j w_c/w_j.
+\]
+Since $\ord_z w_j=r-1$, the pole order of $E_{cj}$ is at most $\ord_z w_c+r-1$. Although $j$ can depend on the root, $w_c$ is fixed. Thus the sum of these bounds is at most $10+(60-N)\le18$. Hence (7) gives $\Delta$ at least $2(60-18)=84$ zeros counted with multiplicity, since a pole of order $h$ costs at most $2h$ zeros from $B^2$. Its degree is 80. The rank-one argument in Section 3 finishes the proof.\finish
+
+\sect{Three homogeneous unknowns}
+Use a rational chart preserving degree six for every input. At $p=[1:0]$ equation (12) needs just the two leading coefficients of each sextic. In (10) the value of the quotient is $(U_{12}V_{11}-U_{11}V_{12})/Z_{12}$, where subscripts denote affine coefficients. The initial count is $N=60-\sum_e\deg\gcd(b_e,b_e')$.
+
+\subhead{Two independent equations on a quartic}
+Choose one tested pair $e=\{i,j\}$ and $k\notin e$. Put $L=b_e(x,1)$ and $R=Q_{jk}/Q_{ik}\bmod L$. In $\Q[x]/(L)$ let $\tau$ extract the coefficient of $x^5$ from the remainder. For $u$ of degree at most four require
+\[
+ \tau(Ru)=\tau(R^2u)=0. \tag{13}
+\]
+At completion $u=a_i^2$ works, since $Ra_i\equiv a_j$ by (3). The two remainders are $a_i a_j$ and $a_j^2$. Reject if the two linear functionals in (13) are dependent.
+
+\panel{\key{Proposition 4.} The rejection is necessary. Otherwise the remaining test is a homogeneous system with three columns. Completion is equivalent to rank two.}
+
+\subhead{Proof}
+The pairing $\tau(fg)$ is nondegenerate. For nonzero $f$ of degree $d<6$ multiply by $x^{5-d}$. The annihilator of the quartics is the line of constants. Dependence in (13) would therefore give a rational relation among $1,R,R^2$. Multiplying by $a_i^2$ at completion gives an identity among $a_i^2,a_i a_j,a_j^2$ modulo $L$, hence globally by degree. This contradicts the nonconstant ratio $a_j/a_i$.
+
+For each $l\ne i$ choose a tested $f$ with $i,l$ in the same class and $h$ across the classes. The eligible pairs are $\{i,l\}$ and the three pairs disjoint from it. Any seven retain at least one. The six pairs avoiding $c$ retain three if $c\in\{i,l\}$ and two otherwise. Set $t_i=u$ and require
+\[
+ t_l=\operatorname{rem}_{b_f}\big((Q_{lh}/Q_{ih})^2u\big),\qquad \deg t_l\le4. \tag{14}
+\]
+Use $e$ for $l=j$. These lifts follow from (8) and are unique by degree. Keep each degree-five coefficient as a zero constraint. With $s_l=t_l/\kappa_l$ impose the first two rows of $Ps=0$, which span its row space over $K$, then (1) and, when required, (12). Every condition is linear on the three-dimensional space in (13). Projection to $u$ is injective. By Theorems 1 and 2 the kernel is a line at completion and zero otherwise.\finish
+
+The implementation keeps four lift constraints and 34 coefficient rows for $Ps=0$. This gives 74 rows with six congruences, 75 with the extra scalar and 80 with seven congruences. Redundant rows are retained.
+
+\sect{A square determinant from two moduli}
+Keep the degree-preserving chart of Section 5. Fix $i\ne j$ and choose two distinct factors for which $i,j$ are in the same class. Let $M$ be their monic product on the chart. Combine the two ratios $Q_{jk}/Q_{ik}$ by the Chinese remainder theorem, taking $k$ across the classes for each factor. Write $R$ for the resulting residue. Define
+\[
+ h_n=[x^{11}]\operatorname{rem}_M(x^nR^2),\quad
+ H=(h_{r+s})_{0\le r\le6,\,0\le s\le4},\quad
+ H_4=(h_{r+s})_{0\le r,s<4}. \tag{15}
+\]
+
+\panel{\key{Proposition 5.} At completion $H$ has rank four. The determinant of $H_4$ is a rational square. It is zero exactly when $a_i$ loses affine degree. At least one of the two orientations $R,R^{-1}$ gives a positive square.}
+
+\subhead{Proof}
+Write $a=a_i$, $b=a_j$ on the chart. Then $R^2a^2\equiv b^2\bmod M$. A coefficient vector $u$ of degree at most four lies in $\ker H$ exactly when $v=\operatorname{rem}_M(R^2u)$ has degree at most four. Indeed the seven rows successively kill coefficients of degrees 11 down to 5. Then $M\mid a^2v-b^2u$ and the degree is at most eight. Homogenizing to degree eight and using homogeneous coprimality shows that $(u,v)$ is a scalar multiple of $(a^2,b^2)$. This gives rank four.
+
+For $\deg u\le3$ the first four rows impose $\deg v\le7$. Again $M\mid a^2v-b^2u$, now of degree at most eleven. If $\deg a=2$, then $a^2\mid u$ forces $u=0$. If $\deg a<2$, then $a^2$ itself gives a nonzero kernel vector of $H_4$.
+
+When $\deg a=2$, let $L$ have columns the coefficient vectors of $1,x,a,xa$ in degrees zero through three. Since $R^2 a^2\equiv b^2$ and $\deg(x^2b^2)\le6$,
+\[
+ L^tH_4L=\begin{pmatrix} * & C\\ C^t & 0\end{pmatrix},
+ \qquad \det H_4=\left(\frac{\det C}{\det L}\right)^2. \tag{16}
+\]
+The two quadratics cannot both vanish at infinity, so one orientation works.\finish
+
+\subhead{Recovery with four coefficients}
+In a nonsingular orientation make $u$ monic of degree four and solve the first four rows for its other coefficients. Check the remaining three rows. This recovers a candidate pair of quartics. The global conditions are still required.
+
+\sect{Examples and verification}
+\subhead{What squaring loses}
+Let $M=(x^6-1)(x^6+1)=x^{12}-1$. Consider the two residues
+\[
+ R=x^{10},\qquad S=x^4,\qquad R^2\equiv S^2\equiv x^8\pmod M. \tag{17}
+\]
+They agree on the first factor and have opposite signs on the second. For both, $H_4$ is the matrix with ones on the antidiagonal and zeros elsewhere. Its determinant is one, $H$ has rank four and the recovered quartics are $x^4,1$.
+
+The unsquared congruence $v\equiv Ru\bmod M$ admits the quadratic pair $u=x^2,v=1$. For $S$, the product $x^4u$ has degree between four and six for nonzero $u$ of degree at most two. It cannot reduce to a quadratic. This example concerns two residues only.
+
+\subhead{Exact checks}
+The code verifies the polarization, determinant, contraction and local square identities symbolically. It checks the scaling from $P$ to $Q$, the evaluations in (5) and recovery from 50 synthetic polar rows.
+
+In 180 product checks the three outside ratios have a common residue by construction. A separate test derives all three ratios from minors of polynomial columns in 180 local models. They agree modulo $z^{2r}$ in every model. Perturbing one minor breaks agreement even modulo $z^r$ in all 180 controls.
+
+For the discriminant checks put $h=z^r$, with $1\le r\le6$. Take columns $(1,ih)^t$ on a pair and $(ih,1)^t$ outside it. The two classes coalesce separately at $z=0$. Testing quadratic forms whose mixed coefficient has various pole orders gives 330 cases, including 150 partial poles.
+
+For the three-column construction, 100 synthetic seeds give 500 lifted quartics. The coverage check runs over all 120 seven-pair choices and all five centers. The two-modulus tests include 40 ordered examples, 30 with repeated roots. A further example with $M=x^{12}-1$ and $R=x^9+x^5+x+1$ gives rank four but determinant 65, which fails the square condition.
+
+\panel{\key{Scope.} Local models and synthetic residues do not provide a ten-sextic completion. The proofs do not depend on these computations. Whether six congruences alone suffice for all squarefree inputs and whether the lower bound $N=52$ can be attained remain open.}
+
+\subhead{References}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.71 --- A Six-Variable Test for Completing Ten Sextics at Degree Thirty. SD Lab LLC. \bref{10.5281/zenodo.25316032}\par
+[2] Okino, K. (2026). Generative Structural Theory v3.74 --- One Global Rank Test for Degree-Thirty Completion. SD Lab LLC. \bref{10.5281/zenodo.25325991}\par
+[3] Okino, K. (2026). Generative Structural Theory v3.75 --- Three Wronskians Decide Degree-Thirty Completion. SD Lab LLC. \bref{10.5281/zenodo.25326114}\par}
+\end{document}
