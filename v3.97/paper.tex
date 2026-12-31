@@ -1,0 +1,571 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=22mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{colortbl}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.97 — A Finite-to-One Projection to the Real Projective Plane for Five Binary Forms of Degree Nine},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25416757},pdfkeywords={Binary forms, Vandermonde products, Polynomial gcd, Real projective plane, Finite fibers, Resultants, Reflection symmetry, Signed cyclic orders, Integer certificates}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.97}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 20 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt}\setlength\emergencystretch{1.5em}\linespread{1.09}\renewcommand{\arraystretch}{1.17}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.97\par}
+{\sffamily\bfseries\color{ink}\fontsize{18.4}{22}\selectfont A Finite-to-One Projection to the Real Projective Plane\\for Five Binary Forms of Degree Nine\par}
+\medskip
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25416757}\par}
+
+\subhead{Abstract}
+
+For five distinct real binary forms of degree nine, suppose one is zero and their gcd is one. If the gcd of the ten triple Vandermonde products has degree greater than 18, we map the normalized labelled realizations to the real projective plane with finite fibers. The proof uses two polynomials of degree at most three, an endpoint determinant and three resultants. We also rule out reflection of one specified pair factor into another. Evaluation at the roots of unmarked quadratics excludes eight of the 96 signed cyclic orders of GST v3.96. The remaining 88 orders fall into 24 classes. Whether any is realizable remains open.
+
+\subhead{Three results}
+
+Write $T_{ij}=F_i-F_j$ for the differences of the five forms in the abstract. Set
+
+\[
+\mathcal V=\gcd_{i<j<k}(T_{ij}T_{ik}T_{jk}),\qquad v=\deg\mathcal V.\tag{1}
+\]
+
+Assume $v>18$ throughout. By GST v3.96 [1], $v=19$ and five real numbers determine at most one normalized labelled realization. Can we reduce the number of continuous parameters if we allow finitely many choices?
+
+\panel{\key{Theorem 1.} The map in (4) to $\mathbf P^2(\mathbb R)$ is defined on every normalized labelled realization and has finite fibers. For each point, univariate equations yield at most $11{,}388{,}657$ candidate triples. The test of [1] and a coordinate check recover the fiber. Repeated roots are allowed.}
+
+\key{Theorem 2.} In the same normalization the monic quadratic pair factors $I$ for 15 and $L$ for 25 cannot satisfy $L(t)=I(1-t)$.
+
+\key{Theorem 3.} Two classes in [1] are impossible. At most 88 signed cyclic orders in 24 classes remain.
+
+Each proof uses [1] separately. We claim neither uniqueness over a projective point nor the existence of any nonempty fiber.
+
+\sect{The projection}
+
+Each zero of $\mathcal V$ splits the labels into two classes of equal values. The factor for the smaller class collects such roots with their full multiplicities. Different factors are coprime. We use [1, Section 1] and its labelling.
+
+{\small
+\[
+\begin{array}{c|cc|cccccccccc}
+ &A&B&F&G&H&I&J&K&L&M&N&O\\ \hline
+ \text{Class}&1&2&12&13&14&15&23&24&25&34&35&45\\
+ \text{Degree}&1&1&2&1&2&2&2&1&2&1&2&2
+\end{array}\tag{2}
+\]}
+
+Send the roots of $M,G,K$ to $\infty,0,1$. Make the finite factors monic and put $A=t-a$, $B=t-b$, $G=t$, $K=t-1$. Subtract the fifth form from all five, then apply a common scale making the third and fourth monic. Use subscripts on split factors for evaluation. Our coordinates are
+
+\[
+\begin{aligned}
+ \mathbf w&=(u,v',x,p,q)=(a/L_0,(1-b)/I_1,I_0,L_0,I_1),\\
+ D&=1+(v')^2,\quad Y=(1+u^2)x+(1-2u)p-(1-2v')q,\\
+ I&=GK+x(1-t)+qt,\qquad L=GK+p(1-t)+(Y/D)t .
+\end{aligned}\tag{3}
+\]
+
+Indeed, [1, (5)--(7)] gives $W=u^2x-t$, $Z=t-1+(v')^2L_1$ and $DL_1=Y$ by comparing the coefficient of degree five. Thus $\mathbf w$ recovers $a=up$, $b=1-v'q$ and both quadratics. Theorem 1 of [1] gives uniqueness for these data. Coprimality with $G,K$ gives $xpqY\ne0$, and $D>0$.
+
+\subhead{Two coordinates on each chart}
+
+Let $U_0$ be the subspace of vectors with first two entries zero. Decompose uniquely as follows and take the indicated projective point.
+
+\[
+\begin{aligned}
+ c&=(1,-4,3,-1,5),\quad d=(2,3,5,7,11),\\
+ e&=(11,7,-3,2,-5),\\
+ \mathbf w&=c+zd+se+n,\quad n\in U_0,\qquad \pi(\mathbf w)=[n].
+\end{aligned}\tag{4}
+\]
+
+The first two coordinates of $d,e$ have determinant $-19$. We will exclude $n=0$. For a chosen direction with representative $b_*\in U_0$, the remaining unknowns are $z,s,\tau$ with $n=\tau b_*$. One nonzero coordinate of $b_*$ can be set to one.
+
+\subhead{What the projection forgets}
+
+For example, $z=(11(v'+4)-7(u-1))/19$ and $s=(3(u-1)-2(v'+4))/19$. Subtracting $c+zd+se$ leaves three entries. Their ratios give the projective point. To reverse this operation one must recover the scale of those entries as well as both discarded coordinates.
+
+\sect{A common factor and a rank condition}
+
+Use $W,Z$ as in Section 1. The following quotients are polynomials by [1, (13)--(14)]. The endpoint identities $A_0F_0=J_0L_0$ and $B_1F_1=-H_1I_1$ supply $G$ and $K$ in the last two denominators.
+
+\[
+ C=\frac{AIO-BLN}{F},\qquad P=\frac{JL+AFK}{GO},\qquad R=\frac{HI+BFG}{KN}.\tag{5}
+\]
+
+We have $\deg C\le2$ by cancellation, and $P,R$ are linear with leading coefficient two. Expanding [1, (4)--(5)] gives $JC=LOW+ABKN$ and $HC=INZ-ABGO$. Multiply the first by $L$ and add $AFKC$. Multiply the second by $I$ and add $BFGC$. Cancel $O,N$ respectively to obtain
+
+\[
+ L^2W+A^2IK=GCP,\qquad I^2Z-B^2LG=KCR.\tag{6}
+\]
+
+Define polynomials in the five coordinates using $\bar L=DL$ and $\bar Z=DZ$.
+
+\[
+ T=\frac{\bar L^2W+D^2A^2IK}{G},\quad
+ U=\frac{I^2\bar Z-B^2\bar L G}{K},\quad V=t(T-DU).\tag{7}
+\]
+
+The divisions follow by evaluation at 0 and 1. The leading terms of degree five cancel. The cubic coefficients of $T,DU$ agree by (3). Thus all three columns have degree at most three in $t$. On a realization they are $D^2CP,DCR,D^2Ct(P-R)$, so they span at most two dimensions, even if $P=R$ or $\deg C<2$.
+
+Let $m_{ijk}$ select rows $i,j,k$ from the coefficient matrix of $T,U,V$, starting at the constant row. We use three vanishing minors.
+
+\[
+ f=m_{023},\qquad g=m_{012},\qquad h=m_{123},\qquad f=g=h=0.\tag{8}
+\]
+
+\subhead{Why the rank test is useful}
+
+The five coordinates suffice to compute these minors before solving for $N,O$. Neither division by a leading coefficient of $C$ nor a choice of one of its roots enters the test.
+
+For instance, the first column has $T(0)=2\bar L(0)\bar L'(0)W(0)-\bar L(0)^2+D^2(A^2IK)'(0)$. This expression will vanish to order at least two at two of the loci in Section 4. The second column has $U(0)=-x^2\bar Z(0)$.
+
+\sect{Eliminating the two quadratics}
+
+Write $N=t^2+n_1t+n_0$, $O=t^2+o_1t+o_0$. For a quadratic $Q$ with leading coefficient $d_Q$ let $[S]_Q$ denote the constant and linear coefficients of $S\bmod Q$, in that order. Form five affine equations from [1, (10) and (14)].
+
+\[
+\begin{aligned}
+ {}[\bar L OW+2DABKN]_I&=0,\\
+ D^4[IN\bar Z-2DABGO]_{\bar L}&=0,\\
+ (DAIO+B\bar L N)(0)&=0.
+\end{aligned}\tag{9}
+\]
+
+Let $E$ be their determinant with columns $n_1,n_0,o_1,o_0,1$. The last column consists of the constant terms. Thus $E=0$. The last equation uses only one endpoint. If the first four rows are invertible in the four unknowns, $E$ is their determinant times the last expression at their solution. Vanishing is necessary in either case.
+
+The inputs to division have degree at most five in $t$. Four reductions suffice. Each multiplication by $t$ sends a remainder $a+bt$ to a pair with numerator $(-Q_0b,d_Q a-Q_{\rm lin} b)$ and denominator $d_Q$, where $Q_{\rm lin}$ is the linear coefficient. Hence the second pair in (9) is polynomial even at $D=0$ by extension.
+
+\subhead{Total degrees in the five coordinates}
+
+Before reduction the first two expressions have coefficient degrees at most six. Each reduction adds at most one for $I$ or three for $\bar L$. The last row has degree at most five. Exact expansion of (7)--(8) gives the other entries.
+
+\[
+\begin{array}{c|rrrr}
+ & f&g&h&E\\ \hline
+ \text{Degree bound}&23&25&23&2(10)+2(18)+5=61\\
+ \text{Monomials}&3800&5483&4876&-
+\end{array}\tag{10}
+\]
+
+The first three bounds are attained, as verified by \texttt{support.py} over the integers. Expanding the five rows in (9) gives maximum entry degrees $8,8,16,16,5$ respectively (\texttt{centers.py}). Their sum gives the sharper bound $\deg E\le53$. We retain 61 as the fixed degree for padding the Sylvester determinants throughout. This convention fixes the numerical values in (18).
+
+\subhead{A numerical check over the integers}
+
+Take $a=-1$, $I=t^2-3t+3$, $L=t^2+t+1$ as in [1, (18)--(22)]. Its selected root is $b=2$. Thus $\mathbf w=(-1,-1,3,1,1)$ and $D=2$. The three minors $(f,g,h)$ are $(576,-39168,-1152)$. Already $f\ne0$ rules out this input. The endpoint determinant gives a separate check. Its value is $55050240$, equal to $2^{13}\cdot2880\cdot(7/3)$, since the five rows of the unscaled system acquire factors $D,D,D^5,D^5,D$.
+
+\sect{Removing extraneous factors}
+
+Temporarily let $w_0$ be an arbitrary base point and $d'$ a variable direction near $d$. Substitute $\mathbf w=w_0+zd'+se$. Write $[A,B]_z$ for the resultant with $A$ first, using the indicated degree bounds even if coefficients vanish. Define
+
+\[
+\begin{aligned}
+ R_j&=[f,j]_z\quad(j=g,h,E),\\
+ (B_1,B_2,B_3,B_4)&=([x,p]_z,[x,D]_z,[q,Y]_z,[D,Y]_z),\\
+ \mathcal B&=B_1^2 B_2^2 B_3^2 B_4^{25},\qquad Q_j=R_j/\mathcal B .
+\end{aligned}\tag{11}
+\]
+
+Here $x,p,q,D,Y$ have degrees $1,1,1,2,3$. For polynomials of total degrees bounded by $m,n$, the resultant has degree at most $mn$ in the remaining coordinates. Indeed, on replacing the variables by their values divided by $\lambda$, homogenize the two polynomials to degrees $m,n$. Changing $z$ to $Z/\lambda$ then multiplies the original resultant by $\lambda^{mn}$ after homogenization. This follows from the product formula, and hence holds as a polynomial identity.
+
+Thus the four $s$-degree bounds are $1,2,3,6$. Their top coefficients are independent of $w_0$. Section 6 verifies at $w_0=c,d'=d$ that all four bounds are attained, their product is squarefree and the leading $z$-coefficient of $f$ is nonzero. Hence for generic parameters the twelve roots in $s$ are simple and distinct. At $d'=d$ the leading $z$-coefficients of $x,p,q,D,Y$ are $5,7,11,9,20$. They stay nonzero for generic $d'$, so every such root comes from a finite common $z$ of the corresponding pair.
+
+\subhead{How to count multiplicities}
+
+Work over $\mathbb C[[\sigma]]$ at $s=s_0+\sigma$. For a first polynomial with unit leading coefficient, the order of the resultant is at least the dimension of any finite quotient of the local equations in $z-z_0,\sigma$. Contributions at distinct $z_0$ add.
+
+Indeed, modulo the monic first polynomial, multiplication by the second has determinant equal to the resultant up to a unit. This follows by triangularizing over a splitting field, counting repeated roots. Choosing an entry of lowest order as pivot diagonalizes the matrix by invertible row and column operations, one pivot at a time. Its cokernel has dimension equal to the sum of the orders, or infinite dimension for zero determinant. It maps onto the finite local quotients jointly by the Chinese remainder theorem.
+
+\cont{Four sources of common zeros}
+
+We prove the exponents in (11). At a common zero in the $(z,s)$ plane let $\mathfrak m$ be the ideal of functions vanishing there. All orders below are lower bounds. For $j=g,h,E$ the last column applies to the pair $f,j$.
+
+\[
+\begin{array}{c|ccc|r}
+ \text{Zero pair}&\operatorname{ord} f&\operatorname{ord}(g,h)&
+ \operatorname{ord} E&\text{Contribution}\\ \hline
+ x,p&2&1&1&2\\
+ x,D&2&1&1&2\\
+ q,Y&1&1&2&2\\
+ D,Y&5&5&5&25
+\end{array}\tag{12}
+\]
+
+\key{The first two pairs.} At either center all three columns of (7) are multiples of $t^2$. In fact, $I(0)=A(0)=\bar L(0)=W(0)=0$ in the first case. In the second, $I(0)=W(0)=D=0$ and $\bar L=Yt$. The constant row lies in $\mathfrak m^2$ in both cases. For $T$ take the linear coefficient of its numerator, for $U$ use its factor $I_0^2$ at zero, and $V(0)=0$. Thus $f$ has order at least two. The last row of (9) vanishes.
+
+\key{The third pair.} Here $D$ is a unit for generic parameters. Each column is divisible by $K^2$ at the center and has value in $\mathfrak m^2$ at $t=1$. For $U$ take the derivative of the numerator there, using $I(1)=q$, $\bar Z(1)=(v')^2Y$, $B(1)=v'q$ and $\bar L(1)=Y$. At the center the divisors and both dividends in (9) vanish at 1. Thus each pair of remainder rows sums to zero. Hence $E$ has order at least two.
+
+The linear parts of all three-row minors are proportional. Indeed, they are coordinates of the first variation of the exterior product of three columns. Two unchanged columns belong to the two-dimensional space of cubics divisible by $K^2$. The varied column lies in the three-dimensional space divisible by $K$. Their exterior products lie on a single line. Equivalently, in the basis $1,K,K^2,K^3$, the constant row belongs to $\mathfrak m^2$. Only the minor omitting it can have a linear part. Changing back to the original basis preserves this bound on the dimension of the linear parts.
+
+Thus in each of the first three cases $f,j$ impose at most one linear relation modulo $\mathfrak m^2$, leaving dimension at least $3-1=2$.
+
+\key{The fourth pair.} The columns in (7) have orders at least $2,1,2$. Both dividends and the endpoint row in (9) vanish. The cleared remainder maps are polynomial in the divisor coefficients and linear in the dividend, so every entry vanishes. Modulo $\mathfrak m^9$ there are 45 monomials. Each equation of order at least five removes at most ten, by multiplication with monomials of degree at most three. This leaves at least $45-20=25$.
+
+The script \texttt{centers.py} checks the ideal containments before restriction to a line. It treats $D,Y$ as indeterminates, then applies (3).
+
+\cont{Why division preserves every realization}
+
+For generic $w_0,d'$ the local bounds prove $\mathcal B\mid R_j$. Divide as polynomials in $s$. The only possible denominators are powers of the leading coefficient of $\mathcal B$, which depends only on $d'$ and is nonzero at $d$. The remainder vanishes identically since it vanishes for generic parameters. Thus each quotient specializes at every $w_0$ with $d'=d$.
+
+Take a realization $w_0=\mathbf w$ and set $s=0$. For generic $d'$ the line through $\mathbf w$ avoids the four centers in (12), even over $\mathbb C$. Each center has codimension at least two and misses $\mathbf w$ since $xpqDY\ne0$. Indeed the first three pairs impose two independent equations, using $1+u^2$ or $1-2u$ to solve for $x$ or $p$ in $Y$. These coefficients cannot both vanish. The same observation works on either component of $D=0$. Directions from a fixed point to any center depend on at most three free coordinates in a four-dimensional projective space.
+
+\subhead{Avoidance in coordinates}
+
+More explicitly, each center has a finite cover by rational parametrizations with at most three parameters. For $x=p=0$ take $u,v',q$. For $x=D=0$ take $u,p,q$ and either root of $D$. For $q=Y=0$ take $u,v'$ and whichever of $x,p$ is free. For $D=Y=0$ fix $v'$ and take $u,q$ and the same free coordinate.
+
+On a chart the four ratios of a direction from $\mathbf w$ to a parametrized point are therefore algebraically dependent. For example, clear a common denominator in their monomials of degree at most $k$. The number of monomials grows as $k^4$ but the numerator space has dimension at most a constant times $k^3$. Each image lies in a proper zero set. The finite union is still proper.
+
+\subhead{Returning to the fixed direction}
+
+Thus $R_j(0)=0$ because $z=0$ is a common root, while $\mathcal B(0)\ne0$ for these directions. Let $l(d')$ be the leading coefficient of $\mathcal B$ in $s$. For large enough $k$, the expression $l(d')^kQ_j(0)$ is a polynomial in $d'$ vanishing on a dense open set. It therefore vanishes at $d$. Since $l(d)\ne0$, we get $Q_j(0)=0$ even if the final line meets a center. Translation of $z$ preserves the resultants. Translation of $s$ translates them, and both facts pass to the quotients by the polynomial identities. With direction $d$ fixed, write $Q_j(s;w_0)$ for the quotient. We have proved
+
+\[
+ \mathbf w=w_0+zd+se\text{ realized}\quad\Longrightarrow\quad
+ Q_g(s;w_0)=Q_h(s;w_0)=Q_E(s;w_0)=0 .\tag{13}
+\]
+
+These are necessary conditions. The full reconstruction test of [1] will be used at the end.
+
+\sect{The degree at infinity}
+
+The crude bound on $\deg R_g$ is $23\cdot25=575$. We need a sharper bound in order to keep the leading coefficient under specialization. For a monomial of a polynomial of degree $m$ call $m$ minus its total degree its deficit. Direct expansion over the integers gives the minimum deficits at the following exponents.
+
+\[
+\begin{array}{c|rrrr}
+ &u^0&u^1&(v')^0&(v')^1\\ \hline
+ f&3&2&4&5\\
+ g&3&2&5&6
+\end{array}\tag{14}
+\]
+
+For reproducibility, multiply coefficient lists in (7) by convolution, drop the constant entry for division by $G$, and take negative prefix sums for division by $K$. Expand the minors in (8) and group like terms before computing the minima. The integer script for (10) checks each monomial.
+
+For generic $r$ homogenize $f,g$ separately at $Zd+r+\lambda w_0$, with homogenizing variable $\lambda$. Denote the results by $f^*,g^*$. The scaling identity in Section 4 gives
+
+\[
+ [f^*,g^*]_Z=\lambda^{575} R_g(0;w_0+r/\lambda).\tag{15}
+\]
+
+The first two coordinates $U_*,V_*$ of this argument vanish at distinct points of the line $\lambda=0$. The leading $Z$-coefficient of $f^*$ is a unit. At $U_*=0$ use $U_*,\lambda$ as local coordinates. By (14) both forms lie in
+
+\[
+ \mathcal J=(U_*^2,U_*\lambda^2,\lambda^3).\tag{16}
+\]
+
+The quotient by $\mathcal J$ has basis $1,\lambda,\lambda^2,U_*,U_*\lambda$. Modulo $\mathfrak m\mathcal J$ the three generators contribute three further independent classes, of which two equations remove at most two. This gives at least six. At $V_*=0$ both forms lie in $(V_*^2,\lambda^4)$, contributing at least eight. Section 4 gives order at least 14 in (15). Thus $\deg R_g\le561$ in the base point, including the variable $s$ through $w_0+se$. Dividing by $\mathcal B$ of total degree 162 yields
+
+\[
+ \deg Q_g\le399,\qquad \deg Q_h\le367,\qquad \deg Q_E\le1241.\tag{17}
+\]
+
+\sect{A certificate over a finite field}
+
+Set $w_0=c$ and $d'=d$ as in (4). Work in $\mathbb F_{65537}$. The leading coefficient of $f$ in $z$ is 51760. The four factors $B_i$ have degrees $1,2,3,6$ in $s$. Their product is squarefree. The powered product $\mathcal B$ has degree 162, leading coefficient 27520 and constant term 13055. In particular the degree and simplicity tests in Section 4 hold in characteristic zero as well.
+
+\[
+\begin{array}{c|rr|rr}
+ j&\deg_s R_j&\deg_s Q_j&\operatorname{lc}_s Q_j& Q_j(0;c)\\ \hline
+ g&561&399&27230&53410\\
+ h&513&351&26125&47950\\
+ E&992&830&43612&37079
+\end{array}\tag{18}
+\]
+
+Taking the monic gcd gives
+
+\[
+ \gcd_{\mathbb F_{65537}[s]}\big(Q_g(s;c),Q_h(s;c)+Q_E(s;c)\big)=1 .\tag{19}
+\]
+
+\subhead{Reproducing the calculation}
+
+For each integer $s$ from 0 through 1403, compute (7)--(9) in $z$. Evaluate the three resultants by Euclidean division. For a nonzero second input of actual degree $r$ and bound $m$, multiply the ordinary resultant by $51760^{m-r}$. For zero input return zero. Interpolate in $s$. This is exact by the bounds $575,529,1403$. Divide by $\mathcal B$ and apply Euclidean division again.
+
+The program \texttt{projection.py} works with coefficient lists and Newton interpolation. A second implementation, \texttt{check\_alt.py}, evaluates at the 64th roots of unity for $z$, then uses Lagrange interpolation for $s$. The degree bound 61 suffices for the first step. Both include the four degree checks and the squarefreeness check.
+
+\subhead{Lifting the conclusion}
+
+Division by $\mathcal B$ uses only denominators prime to 65537. By the total degree bound (17), the coefficient of $s^{399}$ in $Q_g$ has degree zero in $w_0$. Its reduction is 27230 by (18), so it is a nonzero rational constant.
+
+At $c$ the two inputs in (19) have degrees 399 and 830 modulo 65537. Both programs give 7588 for their ordinary resultant. Padding the second degree to 1241 gives the Sylvester determinant $7588\cdot27230^{1241-830}\equiv12151\pmod{65537}$. This is the reduction of the determinant with the same fixed degrees over $\mathbb Q$. It is therefore nonzero in characteristic zero. The pair has no common complex root, so by (13) the plane $c+zd+se$ contains no realization.
+
+\cont{Recovering a fiber}
+
+The projection (4) is now defined everywhere on the realization set. Fix a nonzero real representative $b_*\in U_0$ of a projective point. Use degrees $399,1241$ as above and form
+
+\[
+\begin{aligned}
+ w_\tau&=c+\tau b_*,\\
+ P_{b_*}(\tau)&=[Q_g(s;w_\tau),Q_h(s;w_\tau)+Q_E(s;w_\tau)]_s ,\\
+ P_{b_*}(0)&\ne0,\qquad \deg P_{b_*}\le399\cdot1241=495159 .
+\end{aligned}\tag{20}
+\]
+
+Every direction has $w_\tau=c$ at $\tau=0$. Thus the constant term is the same nonzero rational determinant for all $b_*$. The degree bound follows by the same scaling identity as in Section 4, using total degrees in $(s,\tau)$. In particular this works for every direction, including those with one or two zero coordinates in $U_0$.
+
+\subhead{Finite choices and the final test}
+
+Take each real root $\tau$ of (20) and each real common root $s$ of the two inputs to its resultant. The first input has degree 399 for every $\tau$. Retain only common roots of all three quotients in (13). Solve $f(w_\tau+zd+se)=0$ for real $z$. Its degree is always 23. Form $\mathbf w$ from each solution.
+
+Recover $a,I,L$ by (3) and apply the complete test of [1, Theorem 1], including the sign choice, nonvanishing, degree, coprimality and divisibility checks. Recompute (3) using the returned $b$ and keep the output only if all five coordinates agree. This last comparison excludes an incorrect branch for $b$. Necessity follows from (13) and sufficiency from [1]. These steps use exact real arithmetic, comparisons and univariate root extraction.
+
+At any fixed $\tau$ each distinct common $s$ contributes at least one to the order in (20), by Section 4 with variables interchanged. This holds even if the second input specializes to zero. Thus at most 495159 pairs $(\tau,s)$ occur, giving at most $11388657$ triples before the final test. This bound need not be sharp.
+
+Normalize one entry of $b_*$ to one. The successive equations for $\tau,s,z$ have nonzero leading coefficients at the steps where they are solved. The reconstruction in [1] uses only field operations and a square root. Hence all normalized coefficients are algebraic over the field generated over $\mathbb Q$ by the two remaining chart coordinates. In particular their transcendence degree is at most two. This proves Theorem 1.\finish
+
+\sect{Excluding reflected quadratic factors}
+
+\panel{\key{Theorem 2.} Every normalized realization satisfies $L(t)\ne I(1-t)$ as polynomials. In particular, the label symmetry $(1\,2)(3\,4)$ fixes no normalized realization.}
+
+This section uses fresh scalar notation. Write $(x,y,z,w,0)$ for the forms. Suppose $L(t)=I(1-t)$. The endpoint signs in the list of [1] leave only AGKB and BGKA. Indeed, in each other order $I$ has one sign at both $0,1$ and $L$ has the opposite sign at both. Thus $a$ and $b-1$ have opposite signs. Put $X=I(0)/L(0)^2=L(1)/I(1)^2$. Equation (7) of [1] becomes
+
+\[
+ (a+b-1)\big(X(a-b+1)-2\big)=0 .\tag{21}
+\]
+
+If the second factor vanished, $Xa-1=1+X(b-1)$. Then $W(a)=a(Xa-1)$ and $Z(b)=(b-1)(1+X(b-1))$ could not have equal nonzero signs as required by [1, (8)]. Thus $b=1-a$. Relabel by $(1\,2)(3\,4)$, reflect $t$ to $1-t$ and reverse the common sign to restore the monic normalization. The input of [1, Theorem 1] is unchanged, so the entire realization is fixed.
+
+\subhead{Centered coordinates}
+
+Use $u=2t-1$ and $r=1-2a=2b-1$. Replace each factor $P$ of degree $d$ by $2^dP((u+1)/2)$, including $W$ of slope $-1$. Apply the same rule with $d=9$ to all five forms. Keep the same notation. We have
+
+\[
+\begin{aligned}
+ A&=u+r,\quad B=u-r,\quad G=u+1,\quad K=u-1,\\
+ I&=u^2+pu+q,\quad H=u^2+hu+k,\quad N=u^2+nu+m,\\
+ L&=I(-u),\quad J=H(-u),\quad O=N(-u),\\
+ F&=u^2+f,\quad W=c-u.
+\end{aligned}\tag{22}
+\]
+
+Coprimality gives $pqm\ne0$. At $u=r$ the split $B$ gives $x=z=w=0$ and $y\ne0$. Since $x-y-w=FHLO W$ by [1, (4)--(5)], this gives $W(r)\ne0$. Define
+
+\[
+ \xi=\frac{r-1}{I(1)},\qquad \eta=\frac{I(-1)}{I(1)},\qquad \tau=I(1).\tag{23}
+\]
+
+Here $\eta>0$ by the endpoint signs and $\eta\ne1$ since $p\ne0$. At $K$ we have $HI+BFG=0$. As $F(1),H(1)>0$ by [1, Section 1], we get $\xi=H(1)/(2F(1))>0$.
+
+\cont{Four polynomials in three variables}
+
+In this chart $W(-1)=2(r-1)^2 I(-1)/I(1)^2$ by [1, (5)]. Hence
+
+\[
+\begin{aligned}
+ r&=1+\xi\tau,& p&=\tau(1-\eta)/2,\\
+ q&=\tau(1+\eta)/2-1,& c&=2\xi^2\eta\tau-1 .
+\end{aligned}\tag{24}
+\]
+
+Put $C=(AIO-BLN)/F$. It is polynomial by [1, (14)], even by reflection and has degree at most two. By [1, (4)--(5)], $LOW=JC-ABKN$, obtained by expanding $x-y-w$ and cancelling $FH$. Thus $(L^2 W+A^2 I K)O=C(JL+AFK)$. The last parenthesis is divisible by $O$ by [1, (14)] and by $G$ since $K(-1)=-2$ and $JL=2AF$ there. Write
+
+\[
+ \sum_{j=0}^3 d_j u^j=\frac{L^2W+A^2 I K}{G}=C\,\frac{JL+AFK}{GO} .\tag{25}
+\]
+
+The last quotient is linear, so $d_3d_0-d_1d_2=0$.
+
+Write $[P]_I$ for the constant and linear coefficients of the remainder modulo $I$, in that order. Let $\det_{v}$ take the coefficient determinant of affine equations in the variables $v$, with constants in the last column. Define the three rows $\mathcal B=([JL-AFK]_I,(HI+BFG)(1))$. Four expressions vanish.
+
+{\small
+\[
+\begin{aligned}
+ M_0&=d_3d_0-d_1d_2,\\
+ M_1&=\det_{n,m}\big([LOW+2ABKN]_I,(AIO+BLN)(1)\big),\\
+ M_2&=\det_{h,k,f}\big(\mathcal B,(qc+r^2)f-2rqk\big),\\
+ M_3&=\det_{h,k,f}\big(\mathcal B,[HL^2W+2A^2BFGK]_I^{(0)}\big).
+\end{aligned}\tag{26}
+\]}
+
+Here $(0)$ selects just the constant coefficient. The equations in $M_1$ and $\mathcal B$ follow from [1, (10), (13)--(14)]. For $M_2$, use $C(0)f=2rqm$ and $qmc=kC(0)-r^2m$, then cancel $m$. For $M_3$, multiply the first congruence of [1, (10)] by $GJL$ and use $GJO=HKN$ and $JL=AFK$ modulo $I$. Cancel the unit $KN$. The determinants vanish since the affine equations have a common solution.
+
+\cont{Exact elimination and the last two cases}
+
+Set $D=(1+\eta)\tau-2=2q$ and $S=2\xi+\eta+1$. Substitute (24) into (26). Divide the four polynomials in order by
+
+\[
+ \tau^3(\eta-1),\quad \eta\tau^5,\quad
+ \tau^3(\eta-1)D,\quad \tau^6(\eta-1)^2D .\tag{27}
+\]
+
+Ignore nonzero rational scalar factors. Call the results $E_0,\ldots,E_3$. Take $\operatorname{Res}_\tau(E_j,E_0)$ for $j=1,2,3$ and divide in order by
+
+\[
+ (\eta-1)^4 S^2\xi^5,\qquad S^2\xi^2,\qquad
+ (\eta-1)^2 S\xi .\tag{28}
+\]
+
+All divisions are exact and the divisors are nonzero here. Denote these last polynomials by $R_1,R_2,R_3$. Their respective degrees in $(\xi,\eta)$ are $(12,11),(12,12),(16,15)$. Write $B_j=\operatorname{Res}_\eta(R_2,R_j)$ for $j=1,3$. Their degrees are 276 and 372. Up to a nonzero constant,
+
+\[
+ \gcd(B_1,B_3)=\xi^{12}(\xi+1)^8(2\xi+1)^4(4\xi^2+2\xi-1)^{41} .\tag{29}
+\]
+
+Only necessity of resultant vanishing is used. A common finite root forces the Sylvester determinant to vanish even if a leading coefficient specializes to zero. Positivity gives $\xi=(\sqrt5-1)/4$. Set $\phi=(1+\sqrt5)/2$ and $\rho=(37+\sqrt5)/31$. At this value of $\xi$ the monic gcd in $\mathbb Q(\sqrt5)[\eta]$ is
+
+\[
+ \gcd(R_2,R_3)=(\eta-\phi)^2(\eta-\rho)^2(\eta+\phi-1)^3(\eta+\phi)^4 .\tag{30}
+\]
+
+Since $\eta>0$, only two cases remain. Taking the monic gcd of $E_0,\ldots,E_3$ as polynomials in $\tau$ gives
+
+\[
+ \gcd_{0\le j\le3} E_j=
+ \begin{cases}
+ 1 & \eta=\phi,\\
+ \tau+(274+130\sqrt5)/19 & \eta=\rho .
+ \end{cases}\tag{31}
+\]
+
+The first case is impossible. In the second, substitution into (24) gives $c=r$, contradicting $W(r)\ne0$. The script \texttt{symmetry.py} checks the divisions and gcds over $\mathbb Q$ and $\mathbb Q(\sqrt5)$.
+
+For a second check, \texttt{symmetry\_alt.py} recovers $B_1,B_3$ by integer interpolation. The degree-106 polynomial in (29) divides both exactly. The cofactors retain degrees 170 and 266 modulo 65537 and are coprime there. Their resultant is therefore nonzero over $\mathbb Q$, proving that (29) accounts for the full gcd.\finish
+
+\sect{Both roots of an unmarked quadratic}
+
+We prove Theorem 3. Use the signs and the contrast method of [1, Sections 5--6]. A mark records a real root of odd multiplicity in (2). On a continuous lift over a half-turn, at a split with smaller class $S$ the value vector is $\alpha\mathbf1+\gamma\mathbf1_S$. Upper case means $\gamma>0$. Signs reverse in the next half-turn. Mark and contrast indices start at zero.
+
+For an integer vector $u^{(j)}$ of sum zero put $V_j=\sum_i u^{(j)}_i F_i$ and $u^{(j)}(S)=\sum_{i\in S}u^{(j)}_i$. Divide out every invisible split factor, one for which this sum is zero. Between successive visible signs $\xi,\eta$ of $V_j$ separated by $k$ invisible marks, a root of the quotient is forced if $\eta\ne(-1)^k\xi$. Here each contrast is saturated. The forced open arcs account for the degree of the quotient, one simple residual root per arc.
+
+Let $B_j$ index the invisible marks and residual roots, with fixed lifts $p_k$. Let $\mathcal H_j$ contain the unmarked invisible monic quadratics. Then
+
+{\small
+\[
+ V_j(p)=s_j\prod_{k\in B_j}\det(p,p_k)\prod_{Q\in\mathcal H_j}Q(p),\qquad s_j\ne0 .\tag{32}
+\]}
+
+\subhead{The new equality}
+
+For a visible unmarked quadratic, write $S$ also for its monic factor. Its two roots, with multiplicity, are finite since $M$ is coprime to $S$. Use lifts $(\alpha_i,1)$ and denote their nonzero class differences by $\gamma_{S,i}$. Visibility gives $V_j(\alpha_i,1)\ne0$ at both roots. Thus (32) gives $S(p_k)\ne0$ for $k\in B_j$. Distinct split factors are coprime, so the resultants below are also nonzero. Put
+
+{\small
+\[
+\begin{aligned}
+ h_{S,k}&=\log_2|S(p_k)|,\qquad b_S=\log_2|\gamma_{S,1}\gamma_{S,2}|,\\
+ \rho_{SQ}&=\log_2|\operatorname{Res}(S,Q)|=\rho_{QS}.
+\end{aligned}\tag{33}
+\]}
+
+Multiply (32) at the two roots. The determinant pair gives $S(p_k)$, the quadratic pair gives a resultant and the left side is $u^{(j)}(S)^2\gamma_{S,1}\gamma_{S,2}\ne0$. Thus
+
+{\small
+\[
+ 2\log_2|s_j|+\sum_{k\in B_j}h_{S,k}+\sum_{Q\in\mathcal H_j}\rho_{SQ}
+ -b_S-2\log_2|u^{(j)}(S)|=0 .\tag{34}
+\]}
+
+This includes a conjugate pair and a real double root. In the latter case the same evaluation occurs twice. No derivative is required.
+
+\cont{An example and the integer check}
+
+In row 3 of the 96 orders of [1], the word is $\mathtt{AGkbHnnHM}$. The contrast $u^{(3)}=(0,1,-1,0,0)$ gives $V_3=F_2-F_3=y-z$. Its invisible factors are $A,H,I,J,O$ and it has no residual root. The marked ones occur at positions $0,4,7$. Factor $F$ is unmarked and $u^{(3)}(12)=1$. The certificate uses (34) with weight 234.
+
+{\small
+\[
+ 234\big(2\log_2|s_3|-b_F+h_{F,0}+h_{F,4}+h_{F,7}
+  +\rho_{FI}+\rho_{FJ}+\rho_{FO}\big)=0 .\tag{35}
+\]}
+
+\subhead{Other terms of the certificates}
+
+At a visible mark use [1, (30)]. At a residual root of one term of a three-term dependence, cancel the common split factors first. If the selected arc has empty triple intersection with every choice of one residual arc from each of the other two terms, the other two reduced values are nonzero and opposite. Use [1, (26)]. For overlapping arcs test a tie by the same cancellation and test the reverse order by signs in each possible gap as in [1, (27)--(28)].
+
+Use the four-point and simple-zero derivative inequalities [1, (31)--(33)]. For the former, the two log ratios $U,V$ satisfy $2^{-U}+2^{-V}=1$ by the determinant identity. Hence $U,V>0$ and $U+V-2\ge0$. At a common simple zero the largest absolute derivative of the weighted terms is the sum of the other two, giving the same inequalities for its log ratios.
+
+\subhead{Two certificates}
+
+Count mark, residual and unmarked equations by $m,r,h$, four-point and derivative inequalities by $q,d$, and proved comparisons by $c$.
+
+{\small
+\[
+\begin{array}{r|rrr|rr|r|rr}
+\text{Row}&m&r&h&q&d&c&{>}&{\ge}\\ \hline
+3&70&42&18&168&3&12&158&13\\
+16&74&29&30&188&5&13&179&14\\ \hline
+\text{Total}&144&71&48&356&8&25&337&27
+\end{array}\tag{36}
+\]}
+
+In each record of \texttt{data/residual.jsonl}, signed integer weights for equations and positive integer weights for inequalities cancel all coefficients, including prime exponents from constants. A strict term remains in each sum, giving $0>0$. No numerical logarithms enter the proof.
+
+\sect{The remaining orders}
+
+The first verifier checks cyclic order by traversing the arcs once, merging a proved consecutive pair when needed. The second enumerates the allowed positions in each gap, using four slots for at most four points, including ties. The 23646 assignments all give strict cyclic order. The two verifiers also check the integer cancellations separately.
+
+The label permutation $(1\,2)(3\,4)$ and reversal generate the classes of [1]. The excluded rows of its output list are
+
+\[
+\begin{array}{l|l}
+\mathtt{AGkbHnnHM}&\{3,9,44,78\}\\
+\mathtt{AGNffNkbM}&\{16,22,68,71\}
+\end{array}\tag{37}
+\]
+
+Removing two classes of size four leaves 20 of size four and four of size two. This proves Theorem 3. A symmetry of a word alone does not imply a fixed realization in Theorem 2. The counts by finite order are
+
+{\small
+\[
+\begin{array}{l|rrrrrr|r}
+ &AGKB&BAGK&GKBA&ABGK&BGKA&GKAB&\text{Total}\\ \hline
+ \text{Input}&66&12&12&2&2&2&96\\
+ \text{Left}&58&12&12&2&2&2&88
+\end{array}\tag{38}
+\]}
+
+Here are the first input row and size of each remaining class. The full list is in \texttt{results/orbits.tsv}. Realizability remains open.
+
+{\small
+\[
+\begin{array}{rlr|rlr}
+\text{Row}&\text{Word}&\text{Size}&\text{Row}&\text{Word}&\text{Size}\\ \hline
+1&\mathtt{AGkbHHllM}&4&19&\mathtt{AGNNkbMii}&4\\
+2&\mathtt{AGkbHHM}&4&20&\mathtt{AGNNkIIbM}&4\\
+4&\mathtt{AGkbllM}&4&21&\mathtt{AGNNkImBi}&4\\
+5&\mathtt{AGkbM}&2&26&\mathtt{AGookIIbM}&4\\
+10&\mathtt{AGkIIbllM}&4&27&\mathtt{AGookImBi}&4\\
+11&\mathtt{AGkIIbM}&4&28&\mathtt{AIblGkImL}&4\\
+12&\mathtt{AGkImBi}&4&30&\mathtt{AIbMiKgLL}&4\\
+13&\mathtt{AGkImBnni}&4&31&\mathtt{AIbMiKgOO}&4\\
+14&\mathtt{AGkNNbllM}&4&39&\mathtt{AIkGlbImL}&2\\
+15&\mathtt{AGkNNbM}&4&53&\mathtt{AllGkIIbM}&2\\
+17&\mathtt{AGNNkbllM}&4&55&\mathtt{AllGkNNbM}&4\\
+18&\mathtt{AGNNkbM}&4&76&\mathtt{AmBnnKgOO}&2
+\end{array}\tag{39}
+\]}
+
+\subhead{Reference}
+
+{\small [1] Okino, K. (2026). \emph{Generative Structural Theory v3.96 --- Reconstructing Five Binary Forms of Degree Nine from Five Real Parameters}. SD Lab LLC. \bref{10.5281/zenodo.25416740}\par}
+
+\end{document}
