@@ -1,0 +1,572 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=22mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{colortbl}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.100 — Three Fixed Tangent Projections and a Two-by-Two Determinant for Five Binary Forms of Degree Nine},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25416809},pdfkeywords={Binary forms, Vandermonde products, Tangent ratios, Polynomial interpolation, Determinant factorization, Derivations, Finite fibers, Real algebraic geometry}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.100}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 21 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{7pt}\setlength\emergencystretch{1.5em}\linespread{1.105}\renewcommand{\arraystretch}{1.17}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Res}{\operatorname{res}}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.100\par}
+{\sffamily\bfseries\color{ink}\fontsize{17.2}{22}\selectfont Three Fixed Tangent Projections and a Two-by-Two\\Determinant for Five Binary Forms of Degree Nine\par}
+\medskip
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25416809}\par}
+
+
+
+\subhead{Abstract}
+
+Consider five distinct real binary forms of degree nine, including zero, with gcd one. Suppose the gcd of the ten triple Vandermonde products has degree greater than 18. Each of the three fixed marks gives a projection with finite fibers. At the two finite marks we use ordinary tangent ratios. At infinity the two tangent coordinates are affine linear in the parameters. A factorization of the interpolation determinant reduces a necessary condition for transcendence degree one to a two-by-two determinant. We also give an exact test for lifting an interpolation pair to a sextic row. Repeated roots are allowed.
+
+\subhead{Three fixed marks}
+
+Write $\mathcal X$ for the normalized labelled set of Section 1. Let $x_8,y_8$ denote the coefficients of $t^8$ in its first two forms. GST v3.99 [4] selected one of two slopes by testing the input. Here either slope works on the whole set.
+
+{\small
+\[
+\displaystyle g=\frac{y'(0)}{w'(0)},\qquad q=\frac{x'(1)}{z'(1)},\qquad
+ \pi_M=\begin{cases}{[x_8:y_8]}&y_8\ne0,\\{[1:0]}&y_8=0.\end{cases}\tag{1}
+\]}
+
+\panel{\key{Theorem 1.} Each fiber of $g$ and each fiber of $q$ has size at most $7^{16}$. Every line through the origin in the $(x_8,y_8)$ plane contains the images of at most $7^{15}$ realizations, counting all preimages. This bounds every fiber of $\pi_M$, including the assigned value at $(0,0)$.}
+
+\panel{\key{Theorem 2.} The interpolation matrix $\Phi$ of [4] satisfies $\operatorname{rank}\Phi=15+\operatorname{rank}E$ for the matrix $E$ of (9). Its determinant factors as in (13). Every nonzero kernel pair has $\beta(0)\beta(1)\beta(\infty)\ne0$.}
+
+We prove Theorem 2 first. Section 6 gives an additional divisibility test. The existence of a realization and the finiteness of $\mathcal X$ remain open.
+
+\sect{Normalization and interpolation}
+
+For the five forms in the abstract define
+
+{\small
+\[
+\mathcal V=\gcd_{i<j<k}\big((F_i-F_j)(F_i-F_k)(F_j-F_k)\big),
+ \qquad v=\deg\mathcal V>18.\tag{2}
+\]}
+
+At a root of $\mathcal V$ the labels take exactly two values. Three distinct values would give a nonzero triple product and one value would give a common zero. The smaller block names the split. By [1, Section 1] and [4, Section 1], $v=19$ and the full factors, pairwise coprime, have the following degrees.
+
+{\small
+\[
+\begin{array}{c|cc|cccccccccc}
+ & A&B&F&G&H&I&J&K&L&M&N&O\\ \hline
+ \text{Block}&1&2&12&13&14&15&23&24&25&34&35&45\\
+ \text{Degree}&1&1&2&1&2&2&2&1&2&1&2&2
+\end{array}\tag{3}
+\]}
+
+Send the roots of $G,K,M$ to $0,1,\infty$. Use $M$ as the homogenizing variable. In the chart $M=1$ take monic factors. Set $A=t-a,B=t-b,G=t,K=t-1$. The coefficients of $t$ in $F,H,I,J,L,N,O$ are $f,h,i,j,\ell,n,o$, respectively. For a polynomial $C$ put $C_0=C(0)$ and $C_1=C(1)$.
+
+Subtract the fifth form and scale to give $(0,0,1,1,0)$ at infinity. The resulting tuples $\mathbf F=(x,y,z,w,0)$ form $\mathcal X$. The identities of [4, (4)] read
+
+{\small
+\[
+\begin{aligned}
+ z&=ABFHKN,&w&=ABFGJO,\\
+ x&=w-BHJLN,&y&=z-AHIJO,\\
+ HKN-GJO&=\lambda IL,&z-w&=\lambda ABFIL,\\
+ D&=n-o,&\lambda&=h-j-1+D\ne0 .
+\end{aligned}\tag{4}
+\]}
+
+\subhead{The coefficient field}
+
+Let $k$ be generated over $\mathbb Q$ by the coefficients of $\mathbf F$. Internal gcds recover all the split factors over $k$. By [3, Theorem 1] the transcendence degree of $k$ is at most one. We normalize $\mathcal V$ to be the product of the factors in (3), including $M$. Throughout, evaluation at infinity means the leading coefficient in the assigned homogeneous degree.
+
+\cont{The kernel and its four cofactors}
+
+For each split factor $C$, choose an entry $c_C$ of $\mathbf F$ in the block away from label 5. It is a unit modulo $C$. In (5) we use only the ten pair factors. Let $\Phi$ send a pair $(\beta,\alpha)$ of homogeneous degrees 3 and 12 to the coefficients of the following remainders.
+
+{\small
+\[
+\Phi:k^{4+13}\longrightarrow k^{17},\qquad
+ (\beta,\alpha)\longmapsto\big((\alpha-c_C\beta)\bmod C\big)_C .\tag{5}
+\]}
+
+At $M$ take $\alpha(\infty)-\beta(\infty)$. Coefficients are in ascending order, first those of $\beta$, then those of $\alpha$. For the determinant use the row order $F,H,I,K,L,O,G,J,N,M$, with ascending remainder coefficients within each factor. Relative to [4, (24)] this changes the sign of the determinant. Among the three one-row blocks only $G,K$ reverse order. Each quadratic contributes two rows even at a double root.
+
+In the kernel write $d=\alpha(\infty)=\beta(\infty)$. If $\beta=0$ then $\alpha=0$ by $17>12$. Put $W_i=\beta F_i-\alpha$ and $\Theta_i=\beta\sum_{j\ne i}F_j-2\alpha$. In [4, (16)--(20)] the second expression is denoted by $D_i$. The product identities give
+
+{\small
+\[
+\begin{aligned}
+ W_1&=-uFGHLNO,& W_2&=-v_*FIJKNO,\\
+ \Theta_3&=-rFHIKLO,& \Theta_4&=-sFGIJLN .
+\end{aligned}\tag{6}
+\]}
+
+A factor divides $W_i$ if the nonzero block contains $i$. It divides $\Theta_i$ if exactly two other labels lie in that block. Each product has degree 11. The four cofactors are affine with slope $d$. Comparing coefficients at infinity and evaluating at zero and one gives
+
+{\small
+\[
+\begin{aligned}
+ r-s&=2dD,& v_*-u&=d(2+b-a-2D),\\
+ r(0)&=C_Gv_*(0),&s(1)&=C_Ku(1),\\
+ C_G&=\frac{J_0N_0}{H_0L_0},&C_K&=\frac{H_1O_1}{I_1J_1}.
+\end{aligned}\tag{7}
+\]}
+
+All these facts use only the pair congruences. No derivation is needed until Section 5.
+
+\sect{A two-by-two test at the singleton roots}
+
+Use the following products in the finite chart.
+
+{\small
+\[
+\begin{aligned}
+ S&=FIL,&P&=HKO,&Q&=GJN,\\
+ U&=P-Q,&V&=tU+2DQ,&T&=2\alpha-\beta(x+y+w).
+\end{aligned}\tag{8}
+\]}
+
+Thus $U$ has degree at most four and $[t^5]V=\lambda$. The kernel conditions are exactly $SP\mid T$, $Q\mid T-\lambda AB S\beta$ and $\alpha(\infty)=\beta(\infty)$. Indeed $T=-\Theta_3$ and $T-\lambda AB S\beta=-\Theta_4$. For each factor of $SP$ or $Q$ the relevant sum of three forms is twice $c_C$ modulo that factor. The two groups cover all finite pair factors.
+
+\panel{\key{Proposition 1.} The kernel of $\Phi$ is isomorphic over $k$ to the kernel of the following matrix.}
+
+{\small
+\[
+E=\begin{pmatrix}U(a)&V(a)\\ U(b)&V(b)\end{pmatrix},\qquad
+ \operatorname{rank}\Phi=15+\operatorname{rank}E.\tag{9}
+\]}
+
+Indeed $T=SP(r_0+dt)$ by (6). Subtract the two expressions for $-\Theta_3,-\Theta_4$ and cancel $S$. From (7) we obtain
+
+{\small
+\[
+\lambda AB\beta=(r_0+dt)P-(r_0+dt-2dD)Q=r_0U+dV .\tag{10}
+\]}
+
+Evaluation at $a,b$ gives $E(r_0,d)^{\mathsf T}=0$. Conversely take any vector in this kernel. The numerator below is divisible by $AB$ because $a\ne b$. Define
+
+{\small
+\[
+\beta=\frac{r_0U+dV}{\lambda AB},\qquad
+ \alpha=\frac{\beta(x+y+w)+SP(r_0+dt)}2 .\tag{11}
+\]}
+
+The degrees are at most 3 and 12, with prescribed leading coefficients both $d$. Equation (10) gives both finite divisibilities. These constructions are inverse and linear. Rank-nullity proves (9).\finish
+
+\cont{The determinant including its scalar factor}
+
+For an ordered list of monic polynomials $\mathcal L=(C_i)$ define
+
+{\small
+\[
+\mathfrak c(\mathcal L)=\prod_{i<j}\operatorname{Res}(C_j,C_i),\quad
+ \mathcal L_1=(F,H,I,K,L,O),\quad \mathcal L_2=(G,J,N).\tag{12}
+\]}
+
+Here $\operatorname{Res}(C_j,C_i)$ is the product of the values of $C_i$ at the roots of $C_j$, with multiplicity. The determinant of the simultaneous remainder map in ascending bases is $\mathfrak c$. To see this, use the monic basis $(\prod_{i<j} C_i)t^k$, with $0\le k<\deg C_j$ in each successive block $j$. The change of basis has determinant one. The block triangular matrix has diagonal blocks of multiplication modulo $C_j$. Their determinants are the products of the multiplier over the roots, since in powers of a local parameter at a root the multiplication matrix is triangular.
+
+With the row order of Section 1 we have the exact identity
+
+{\small
+\[
+\boxed{\displaystyle \det\Phi=
+ \frac{\lambda^3\,\mathfrak c(\mathcal L_1)\mathfrak c(\mathcal L_2)
+ \operatorname{Res}(Q,S)}{16(b-a)}\det E .}\tag{13}
+\]}
+
+Change the input from $(\beta,\alpha)$ to $(\beta,T)$, a transformation of determinant $2^{13}$. Each of the 17 output rows carries a factor $1/2$, including $(T_{12}-d)/2$ at infinity, where $T_{12}=[t^{12}]T$ and $d=[t^3]\beta$. Write $T=T_{<11}+SP(r_0+r_1t)$. Monic division has determinant one. Move the 11 remainder columns past the four cubic columns, an even permutation. The first 11 rows now contribute $\mathfrak c(\mathcal L_1)$. The remaining columns correspond to $(\beta_0,\beta_1,\beta_2,d,r_0,r_1)$, where $\beta_j=[t^j]\beta$. The last row gives $r_1-d$. Add the sixth column to the fourth and expand at the bottom right entry $+1$. This sets $r_1=d$ without changing the sign.
+
+Modulo $Q$, multiplication by $S$ followed by the simultaneous remainders for $\mathcal L_2$ contributes $\operatorname{Res}(Q,S)\mathfrak c(\mathcal L_2)$. Factoring this out leaves the following five columns in ascending coefficients.
+
+{\small
+\[
+-\lambda AB,\quad -\lambda tAB,\quad -\lambda t^2AB,\quad
+ V-\lambda t^3AB,\quad U .\tag{14}
+\]}
+
+For the fourth column use $tP-\lambda t^3AB=(V-\lambda t^3AB)+(t-2D)Q$. By (8) the first term has degree at most four, so it is the remainder. The fifth column is $P\bmod Q=U$. Use the basis $(AB,tAB,t^2AB,1,t)$ of determinant one. The last two columns reduce modulo $AB$ to $V,U$ in that order. Evaluation at $a,b$ has determinant $b-a$. The last minor is $-\det E/(b-a)$, cancelling the sign of $(-\lambda)^3$. The net power of two is $2^{13-17}=1/16$. This proves (13).\finish
+
+\sect{Nonvanishing at zero and one}
+
+Suppose a nonzero kernel pair has $\beta(0)=0$. By (5) also $\alpha(0)=0$. Divide both forms by $G$ to obtain $(B_2,A_{11})$ of degrees 2 and 11 satisfying all remaining pair congruences. For a subset of labels $S_*$ use $\widehat W_{S_*}=B_2\sum_{i\in S_*}F_i-A_{11}$. A remaining pair factor divides this expression if exactly one selected label lies on the nonzero side. Counting in (3) gives constants $m_2,v_2$ with
+
+{\small
+\[
+\widehat W_{24}=m_2 FHJLMO,\qquad \widehat W_2=-v_2 FIJKNO .\tag{15}
+\]}
+
+Both products have homogeneous degree 11. Subtract, return to $M=1$ and cancel $FJO$. If instead $\beta(1)=0$, divide by $K$ and use $\widehat W_{13}=m_1 FHIJMN$ and $\widehat W_1=-v_1 FGHLNO$. Subtract and cancel $FHN$. The respective equations are
+
+{\small
+\[
+\begin{aligned}
+ B_2 ABG&=m_2 HL+v_2 IKN,\\
+ B_2 ABK&=m_1 IJ+v_1 GLO .
+\end{aligned}\tag{16}
+\]}
+
+In either case the constants cannot both vanish since $B_2\ne0$. At $a,b$ every factor on the right is a unit. Thus both constants are nonzero, and their ratio must equal $-IKN/(HL)$ in the first case or $-GLO/(IJ)$ in the second, at both points. In each column of (17), rows $a$ and $b$ give the signs shared by the two ratios at the indicated roots.
+
+{\small
+\[
+\begin{array}{c|rrrrrr}
+ &\mathrm{AGKB}&\mathrm{BAGK}&\mathrm{GKBA}&\mathrm{ABGK}&\mathrm{BGKA}&\mathrm{GKAB}\\ \hline
+ a&+&-&-&-&+&-\\
+ b&-&+&+&+&-&+\\
+ C_G&+&+&-&+&-&-\\
+ C_K&+&-&+&-&-&+\\
+ \text{Orders}&54&10&10&2&2&2
+\end{array}\tag{17}
+\]}
+
+Use the 80 words of [4]. Cut at $M$, ignore case and orient with $G$ before $K$. Each monic quadratic is negative precisely when an odd number of its marks lie to the right. A double root gives no sign change. The files \texttt{code/catalogue.py} and \texttt{code/fixed\_marks.py} count from opposite directions. The two signs at $a,b$ always differ. This excludes both vanishings.\finish
+
+\sect{Nonvanishing at infinity}
+
+Suppose now that a nonzero kernel pair has $d=0$. By (7), $r=s$ and $u=v_*$ are constants. From (10) the first constant is nonzero. Scale to obtain
+
+{\small
+\[
+r=s=1,\qquad u=v_*=c\ne0,\qquad C_G=C_K=1/c .\tag{18}
+\]}
+
+Only AGKB and BGKA have matching signs in (17). We first exclude BGKA. The identities $\Theta_3-W_1-W_2=\beta w$ and $\Theta_4-W_1-W_2=\beta z$ give, after cancellation,
+
+{\small
+\[
+\begin{aligned}
+ \beta ABGJ&=-HKIL+c(GHL+IJK)N,\\
+ \beta ABHK&=-GJIL+c(GHL+IJK)O .
+\end{aligned}\tag{19}
+\]}
+
+Multiply the first by $HK$ and the second by $GJ$, subtract and use (4). Compare the coefficients of $t^5$ in the result.
+
+{\small
+\[
+\begin{aligned}
+ (HK)^2-(GJ)^2&=\lambda c(GHL+IJK),\\
+ h-j-1&=\lambda c,\qquad D=\lambda(1-c).
+\end{aligned}\tag{20}
+\]}
+
+At each singleton root, (10) gives $HKO=GJN$. Multiplying the third line of (4) by $O$ and using this equality yields
+
+{\small
+\[
+\lambda ILO=GJ(N-O)(N+O)\qquad(t=a,b).\tag{21}
+\]}
+
+\subhead{The order BGKA}
+
+Here $b<0<1<a$, $c<0$, $I_0L_0>0$, and $I L$ is negative at both $a,b$. In all 80 words the factors $F,H,J,N,O$ are positive at all four marks. These signs follow from the same count as (17). At zero (4) gives $-H_0N_0=\lambda I_0L_0$, so $\lambda<0$. Equation (21) gives $(N-O)(a)>0>(N-O)(b)$. Since $N-O$ is affine with slope $D$, we get $D>0$. This contradicts (20).
+
+\cont{A monic quadratic in the order AGKB}
+
+Now $a<0<1<b$, $c>0$ and all seven quadratics are positive at the four marks. By (20) the following polynomial is monic of degree two.
+
+{\small
+\[
+P_*=\frac{HK-GJ}{\lambda c},\qquad P_*(HK+GJ)=GHL+IJK .\tag{22}
+\]}
+
+Rearrangement gives $H(KP_*-GL)=J(KI-GP_*)$. The parenthesized differences have degree at most two. Since $H,J$ are coprime, a common constant $m$ satisfies
+
+{\small
+\[
+KI-GP_*=mH,\qquad KP_*-GL=mJ,\qquad i+\ell=2[t]P_* .\tag{23}
+\]}
+
+The last equality follows by comparing the two quadratic coefficients. At zero $-I_0=mH_0$, so $m\ne0$. Write $p=\lambda m,\ q_*=cp$ and $P_{*j}=P_*(j)$ for $j=0,1$. Evaluating (23), (4) and (22) at the endpoints gives
+
+{\small
+\[
+\begin{aligned}
+ H_0&=-I_0/m,&J_0&=-P_{*0}/m,&N_0&=pL_0,&I_0&=q_*P_{*0},\\
+ J_1&=-L_1/m,&H_1&=-P_{*1}/m,&O_1&=pI_1,&L_1&=q_*P_{*1}.
+\end{aligned}\tag{24}
+\]}
+
+\subhead{Two affine quotients}
+
+Modulo $H$ we have $KI=GP_*$ and $\lambda cP_*=-GJ$, so (4) gives $cP_*O=IL$. Modulo $J$ we have $KP_*=GL$ and $cP_*N=IL$. All cancellations of $P_*$ are legal since (22) makes it coprime to $HJ$. Thus $H\mid cKO-GL$ and $J\mid cGN-KI$. Both quotients have slope $c-1$, so they may be constant. Evaluate the first at one and the second at zero using (24).
+
+{\small
+\[
+\frac{cKO-GL}{H}=(c-1)K+mq_*,\qquad
+ \frac{cGN-KI}{J}=(c-1)G-mq_* .\tag{25}
+\]}
+
+Evaluation at the opposite endpoints gives the same positive ratio.
+
+{\small
+\[
+\sigma=\frac{cO_0}{I_0}=\frac{cN_1}{L_1}=q_*+\frac{1-c}{m}>0 .\tag{26}
+\]}
+
+\cont{Reduction to reflection}
+
+Let $\Delta_0=x-y$. We use the identities [1, (5)--(7)] in the same normalization.
+
+{\small
+\[
+\begin{aligned}
+ \Delta_0-w&=FHLO(\omega-t),& \omega&=a^2I_0/L_0^2,\\
+ \Delta_0+z&=FIJN(t-1+\zeta),& \zeta&=(b-1)^2L_1/I_1^2,\\
+ GK&\mid AIO+BLN,& \omega-\zeta&=2a+2b+i+\ell .
+\end{aligned}\tag{27}
+\]}
+
+Expand $2W_1-\Theta_3=\beta(\Delta_0-w)$ and $\Theta_4-2W_2=\beta(\Delta_0+z)$ using (6) and (18). Cancel the common products in (27). The identities and their endpoint consequences are
+
+{\small
+\[
+\begin{aligned}
+ \beta(\omega-t)&=KI-2cGN,& \beta(t-1+\zeta)&=2cKO-GL,\\
+ \beta(0)&=-I_0/\omega,& \beta(1)&=-L_1/\zeta,\\
+ \zeta-1&=2\sigma\omega,& \omega-1&=2\sigma\zeta .
+\end{aligned}\tag{28}
+\]}
+
+Subtracting the last two equations gives $(1+2\sigma)(\omega-\zeta)=0$. Since $\sigma,\omega,\zeta>0$, we obtain $\omega=\zeta=1/(1-2\sigma)>1$. The $GK$ divisibility in (27) and (24) give the first line below. Substitute in (28), using $q_*=cp$.
+
+{\small
+\[
+\begin{aligned}
+ O_0&=-abp/\omega,&N_1&=(1-a)(b-1)p/\zeta,\\
+ P_{*0}&=-2ab/(\omega-1),& P_{*1}&=2(1-a)(b-1)/(\omega-1).
+\end{aligned}\tag{29}
+\]}
+
+By (29), $P_{*1}-P_{*0}=2(a+b-1)/(\omega-1)$. Monicity gives $[t]P_*=P_{*1}-P_{*0}-1$. Substitution into (23) and (27) yields
+
+{\small
+\[
+0=2a+2b+i+\ell=2(a+b-1)\frac{\omega+1}{\omega-1} .\tag{30}
+\]}
+
+Hence $a+b=1$ and $P_{*0}=P_{*1}$. Thus $i+\ell=-2$ and $I_0=L_1$. The monic quadratics $L(t)$ and $I(1-t)$ have the same linear coefficient and the same value at one. They coincide, contrary to [2, Theorem 2]. This proves $d\ne0$ and completes Theorem 2.\finish
+
+\sect{Three tangent projections}
+
+Let $\delta:k\to k$ be a nonzero $\mathbb Q$-derivation fixing $t$. By [4, Section 3], the following row of sextics gives a nonzero pair in $\ker\Phi$. Powers of $\mathbf F$ are entrywise. In (31) and (41), $\mathbf Y$ is an arbitrary column of length five.
+
+{\small
+\[
+\begin{aligned}
+ \mathcal V\mathcal R\cdot\mathbf Y&=\det(\mathbf1,\mathbf F,\mathbf F',\delta\mathbf F,\mathbf Y),\\
+ \beta&=\frac{\mathcal R\cdot\mathbf F^2}{AB\mathcal V},\qquad
+ \alpha=\frac{2\mathcal R\cdot\mathbf F^3}{3AB\mathcal V}.
+\end{aligned}\tag{31}
+\]}
+
+At $G,K,M$ take the local coordinate $\rho$ to be $t,t-1,1/t$, respectively. At infinity use $\widetilde{\mathbf F}=\rho^9\mathbf F(1/\rho)$ and the corresponding homogeneous representatives of the factors. Let $e$ indicate the nonzero block and let $\gamma$ be its common value at the mark. In each chart we write
+
+{\small
+\[
+\mathbf F=\gamma e+\rho T_*+O(\rho^2),\qquad \mathcal V=\rho V_*,\qquad V_*(0)\ne0.\tag{32}
+\]}
+
+At infinity the derivative of $\widetilde{\mathbf F}$ is $-\rho^7\mathbf F'(1/\rho)$ modulo the column $\widetilde{\mathbf F}$. Thus the row obtained by applying (31) in this chart is $-\rho^6\mathcal R(1/\rho)$ and its cubic is $-\rho^3\beta(1/\rho)$. Its value at the mark is $-\beta(\infty)$.
+
+In each chart $\delta\rho=0$. Subtract $(\delta\gamma/\gamma)\mathbf F$ from column four of (31). After division by $\rho$, its multiple of $T_*$ drops out of the determinant at the mark. The row there is therefore given by $\gamma\det(\mathbf1,e,T_*,\delta T_*,\mathbf Y)/V_*(0)$. By [4, (9)], $\rho^2\mid\mathcal R\cdot e$. The linear term of the second moment thus comes from $2\gamma\rho(e\odot T_*)$. Dividing by $AB\mathcal V$ gives the local cubic value
+
+{\small
+\[
+\frac{2\gamma^2}{A(0)B(0)V_*(0)^2}
+ \det(\mathbf1,e,T_*,\delta T_*,e\odot T_*) .\tag{33}
+\]}
+
+Here $A(0),B(0)$ refer to the local chart and $\odot$ is entrywise multiplication. Let $s_1<s_2$ be the nonzero labels and $k_1<k_2$ the other labels apart from 5. At $G,K,M$ respectively, $(k_1,k_2)=(2,4),(1,3),(1,2)$. The determinant in (33) equals
+
+{\small
+\[
+\epsilon_C(T_{*s_2}-T_{*s_1})(T_{*k_1}\delta T_{*k_2}-T_{*k_2}\delta T_{*k_1}),
+ \quad(\epsilon_G,\epsilon_K,\epsilon_M)=(-1,-1,1).\tag{34}
+\]}
+
+By Theorem 2 all three determinants are nonzero. Thus $\delta g,\delta q$ are nonzero. At infinity the complementary entries are $x_8,y_8$. Neither can vanish, since its derivative under $\delta$ would vanish too. In particular $\delta(x_8/y_8)\ne0$. These last assertions concern points admitting a nonzero derivation.
+
+\cont{Counting the three kinds of fibers}
+
+The factors of $w,z$ in (4) make $w'(0)$ and $z'(1)$ nonzero. Fix $\eta\in\mathbb R$. If $g=\eta$ and $k$ were transcendental over $\mathbb Q(\eta)$, a partial derivative in a transcendence basis would extend to a nonzero derivation of $k$ killing $g$, by separability. This contradicts (33)--(34). The same argument applies to $q$ and to the ratio $x_8/y_8$ when defined. At $y_8=0$ it shows directly that $k$ is algebraic over $\mathbb Q$.
+
+Consequently each of the following sets is countable, including common zeros in each of the last two equations. Each is semialgebraic by [4, Section 4], hence finite by [3, Section 5].
+
+{\small
+\[
+g=\eta,\qquad q=\eta,\qquad x_8-\eta y_8=0,\qquad y_8=0 .\tag{35}
+\]}
+
+The open model [4, (25)--(27)] uses 16 variables and 18 equations of degree at most four. On this open set a finite zero set of equations of degree at most $d_0$ in $\nu$ variables has size at most $(2d_0-1)^\nu$ by the lemma in [4, Section 4]. At zero write $y=AH\,Y_G$ with $Y_G=BFKN-IJO$. At one write $x=BJ\,X_K$ with $X_K=AFGO-HLN$. Since $Y_G(0)=X_K(1)=0$, cancellation gives
+
+{\small
+\[
+g=\frac{H_0Y_G'(0)}{B_0F_0J_0O_0},\qquad
+ q=\frac{J_1X_K'(1)}{A_1F_1H_1N_1} .\tag{36}
+\]}
+
+Each derivative in the numerators has parameter degree at most three because $G,K$ are fixed. The cleared equation for either slope therefore has degree at most four. This yields
+
+{\small
+\[
+\#g^{-1}(\eta),\ \#q^{-1}(\eta)\ \le 7^{16}=33\,232\,930\,569\,601 .\tag{37}
+\]}
+
+\subhead{An affine pencil with small integer coefficients}
+
+Taking the degree-eight coefficients of (4) gives
+
+{\small
+\[
+x_8=f-a-h-\ell-D,\qquad y_8=f-b-1-i-j+D .\tag{38}
+\]}
+
+The third equation of (35) eliminates $a$ with coefficient $-1$. The fourth eliminates $b$ with coefficient $-1$. Either substitution preserves degree at most four in 15 variables. This proves Theorem 1.
+
+{\small
+\[
+\#\pi_M^{-1}(\xi)\le 7^{15}=4\,747\,561\,509\,943\qquad(\xi\in\mathbf P^1(\mathbb R)).\tag{39}
+\]}
+
+For a single real output send a finite slope $s_*$ to $s_* /(1+|s_*|)$ and the infinite direction to 1. This injection preserves the bound.
+
+\sect{An exact test for a sextic row}
+
+Call a row $\mathcal R$ of homogeneous sextics admissible if it satisfies the conditions below. For every split factor $C$, including both singletons, let $e_C$ indicate the block away from label 5.
+
+{\small
+\[
+\mathcal R\cdot\mathbf1=\mathcal R\cdot\mathbf F=\mathcal R\cdot\mathbf F'=0,\qquad
+ C^2\mid\mathcal R\cdot e_C\quad\text{for every }C .\tag{40}
+\]}
+
+Let $(\beta,\alpha)\in\ker\Phi$. Form a scalar determinant and a row by
+
+{\small
+\[
+\begin{aligned}
+ \Delta&=\det(\mathbf1,\mathbf F,\mathbf F',\mathbf F^2,\mathbf F^3),\\
+ C_*&=\tfrac32\alpha\mathbf F^2-\beta\mathbf F^3,\\
+ \mathcal B\cdot\mathbf Y&=\det(\mathbf1,\mathbf F,\mathbf F',C_*,\mathbf Y).
+\end{aligned}\tag{41}
+\]}
+
+The determinant $\Delta$ is nonzero. Otherwise the four independent powers of $\mathbf F$ of exponents 0 through 3 would span $\mathbf F'$ over $k(t)$. Since $F_5=0$, the interpolating cubic has zero constant term. The residue calculation in [3, Section 4] applies to precisely this interpolation. The local linear coefficient contributes at least 19 at the splits and at least $-1$ in total elsewhere. The sum would be at least 18, but reversal at infinity makes it exactly 9.
+
+As in Section 5, the derivative contributes degree seven after the repeated column drops out. Thus $\Delta$ has homogeneous degree $9+7+18+27=61$ and $\mathcal B$ has degree $9+7+30=46$. Under reversal both determinants acquire the same minus sign, which cancels in the row quotient.
+
+\panel{\key{Proposition 2.} The quotients in (42) are polynomial of homogeneous degrees two and eight respectively. There is an admissible row with the two moments of (31) if and only if $\mathcal Q$ divides every entry of $\mathcal N$. That row is unique.}
+
+{\small
+\[
+\mathcal Q=\frac{\Delta}{AB\mathcal V^3},\qquad
+ \mathcal N=\frac{\mathcal B}{\mathcal V^2},\qquad
+ \mathcal R=\frac{\mathcal N}{\mathcal Q}\quad\text{when divisible}.\tag{42}
+\]}
+
+For the polynomial claim, work at a root with full local split factor $C$. Write $\mathbf F=c_C e_C+C U_*$ using the entry chosen in Section 1. Subtract $(c_C'/c_C)\mathbf F$ from $\mathbf F'$. The resulting column is $C'U_*$ modulo $C$. The argument applies in the reciprocal chart as well.
+
+\cont{Divisibility with full multiplicity}
+
+After removing multiples of $\mathbf F$ from the two power columns, divide each by $C$. Modulo $C$ the reduced columns satisfy
+
+{\small
+\[
+\begin{aligned}
+ U_2&=(\mathbf F^2-c_C\mathbf F)/C\equiv2c_C(e_C\odot U_*)-c_C U_*,\\
+ U_3&=(\mathbf F^3-c_C^2\mathbf F)/C\equiv3c_C^2(e_C\odot U_*)-c_C^2U_*,\\
+ U_3-\tfrac32c_C U_2&\equiv\tfrac12c_C^2U_* .
+\end{aligned}\tag{43}
+\]}
+
+The reduced derivative and these two columns lie in a span of two generators modulo $C$. Their wedge is divisible by $C$. At a singleton the sole entry on the nonzero side is $c_C$ itself. Thus $e_C\odot U_*=0$, so the three columns are multiples of a single vector modulo $C$ and their wedge contains $C^2$. Restoring the two removed factors gives $C^3\mid\Delta$ at pairs and $C^4\mid\Delta$ at singletons.
+
+For $\mathcal B$, the reduced fourth column after division by $C$ is $\tfrac32\alpha U_2-\beta U_3$. It is a multiple of $U_*$ modulo $C$ by the pair congruence, or directly at a singleton. Hence $C^2\mid\mathcal B$. This proves polynomiality in (42), since $61-2-3\cdot19=2$ and $46-2\cdot19=8$.
+
+\subhead{Recovering the row}
+
+Substitution of the five basis columns of (41) determines the only possible row over $k(t)$. In particular
+
+{\small
+\[
+\mathcal B\cdot\mathbf F^2=\beta\Delta,\qquad
+ \mathcal B\cdot\mathbf F^3=\tfrac32\alpha\Delta .\tag{44}
+\]}
+
+Thus the specified moments force (42). Conversely if the division is exact, the row kills the first three columns and has the two moments. Expand $3c_C\mathbf F^2-2\mathbf F^3$ modulo $C^2$. The linear terms in $C$ cancel because $e_C\odot e_C=e_C$.
+
+{\small
+\[
+c_C^3\mathcal R\cdot e_C\equiv
+ \mathcal R\cdot(3c_C\mathbf F^2-2\mathbf F^3)
+ =3AB\mathcal V(c_C\beta-\alpha)\equiv0\pmod{C^2} .\tag{45}
+\]}
+
+The last step uses $C\mid AB$ at a singleton and (5) at a pair. Since $c_C$ is a unit, (40) follows even when $\mathcal Q$ shares a root with a split.\finish
+
+\cont{An algebraicity test and its limits}
+
+If $\det E\ne0$, every normalized coefficient is algebraic over $\mathbb Q$ by (9) and (31). If $\det E=0$, Theorem 2 forces the first column of $E$ to be nonzero. Otherwise $(1,0)$ would give a nonzero kernel pair with $d=0$. There is therefore a unique pair with $\beta(\infty)=1$, given by (11) with $d=1$ and
+
+{\small
+\[
+r_0=-V(\tau)/U(\tau),\qquad \tau\in\{a,b\},\quad U(\tau)\ne0 .\tag{46}
+\]}
+
+\panel{\key{Necessary conditions.} If $\operatorname{trdeg}_{\mathbb Q} k=1$, then $\operatorname{rank} E=1$ and $\mathcal Q\mid\mathcal N_i$ for all five entries computed from (46). Failure of any division proves algebraicity. Passing the test produces an admissible row. Whether it comes from a nonzero derivation is a further question.}
+
+Each division can be tested by solving for a homogeneous sextic multiplier of the nonzero quadratic. This also tests roots at infinity. The condition leaves two scalar tests per entry, with no claim of independence.
+
+\subhead{Scope of the computations}
+
+The five synthetic tests in \texttt{code/compress.py} give rank pairs $(17,2)$ twice, $(16,1)$ twice and $(15,0)$ once. In each test the code recovers all five columns of (14) from the original matrix and checks the signed determinant formula. It also lifts all four kernel basis vectors across the singular tests by (11). The last case is impossible on $\mathcal X$. None of these systems is asserted to be a realization. The same 80 signed cyclic orders in 22 classes remain candidates.
+
+\subhead{References}
+\begingroup\small
+
+\hangindent=1.6em [1] Okino, K. (2026). Generative Structural Theory v3.96 --- Reconstructing Five Binary Forms of Degree Nine from Five Real Parameters. SD Lab LLC. \bref{10.5281/zenodo.25416740}\par
+
+\hangindent=1.6em [2] Okino, K. (2026). Generative Structural Theory v3.97 --- A Finite-to-One Projection to the Real Projective Plane for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25416757}\par
+
+\hangindent=1.6em [3] Okino, K. (2026). Generative Structural Theory v3.98 --- A Finite-to-One Projection to the Real Projective Line for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25416775}\par
+
+\hangindent=1.6em [4] Okino, K. (2026). Generative Structural Theory v3.99 --- Tangent Ratios and an Explicit Integer Projection for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25416790}\par
+
+\endgroup
+\end{document}
