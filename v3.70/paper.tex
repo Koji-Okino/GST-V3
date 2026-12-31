@@ -1,0 +1,160 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.70 — Even Split Degrees and a Lower Bound of Thirty for Five Binary Forms},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25316015},pdfkeywords={Binary forms, Vandermonde determinants, Polynomial gcd, Real projective line, Degree parity}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.70}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 17 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt}\setlength\emergencystretch{1.5em}\linespread{1.115}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.70\par}
+{\sffamily\bfseries\color{ink}\fontsize{18}{22}\selectfont Even Split Degrees and a Lower Bound of Thirty\\for Five Binary Forms\par}
+\medskip
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25316015}\par}
+\subhead{Abstract}
+The only degree-fifteen profile left in [2] requires ten cubic pair factors. We show that five of these factors must have no real projective zeros. More generally, a sign argument for four labels and a parity argument on five labels force every split degree to be even. This doubles the lower bound on the common degree. We also classify the common degrees allowed by the resulting numerical constraints.
+
+\subhead{Setting}
+Let $f_1,\ldots,f_5\in\mathbb Q[X,Y]$ be distinct, with one zero form and four homogeneous forms of degree $n>0$. Assume $\gcd(f_1,\ldots,f_5)=1$. Put $d_{ij}=f_j-f_i$ and
+\[
+ G=\gcd_{i<j<k}\big(d_{ij}d_{ik}d_{jk}\big).
+\]
+For each irreducible $p$ with $p^e\parallel G$, choose $f_v$ with $p\nmid f_v$ by primitivity. The zero form gives $p^e\mid f_v f_i(f_i-f_v)$ for every $i$. Since $p$ cannot divide both $f_i$ and $f_i-f_v$, each $f_i$ is congruent to $0$ or $f_v$ modulo $p^e$. Both classes occur. Group the powers by the smaller class, writing $a_i$ for a singleton and $b_{ij}=b_{ji}$ for a pair. Empty products are one. These fifteen forms are pairwise coprime.
+
+\panel{\key{Theorem 1.} Suppose $\deg G=7n/3$. Then all fifteen split degrees are positive and even. In particular $6\mid n$ and $n\ge30$. At $n=30$ the singleton degrees are all two and the pair degrees are all six.}
+
+\subhead{Inputs from earlier work}
+Write $\alpha_i=\deg a_i$, $\beta_{ij}=\deg b_{ij}$ and $m=n/3$, an integer by the equality hypothesis. By [1, Section 3] and [2, Theorem 3],
+\[
+ \sum_i\alpha_i=m,\qquad
+ \beta_{ij}=m-\alpha_i-\alpha_j,\qquad
+ \alpha_i+\alpha_j\le m/2,\qquad \alpha_i>0. \tag{1}
+\]
+We use the pair bound for distinct indices. The parity argument uses the two equalities and the coprime split decomposition. Positivity then gives the lower bound.
+
+\sect{The crossing pair factors have no real zeros}
+For each edge $ij$, the product of the split factors placing its ends together divides $d_{ij}$. In fact
+\[
+ d_{ij}=c_{ij}\,b_{ij}
+ \prod_{u\notin\{i,j\}} a_u
+ \prod_{\{u,v\}\cap\{i,j\}=\varnothing} b_{uv},
+ \qquad c_{ij}\in\mathbb Q^\times, \tag{2}
+\]
+where the last product runs over unordered pairs. To see saturation, let $s=\alpha_i+\alpha_j$. The three contributions on the right have degrees $m-s$, $m-s$ and $3m-2(m-s)$ by (1). Their sum is $3m=n$.
+
+Choose a real projective point outside the zeros of all differences. Fix a representative and relabel so that $f_1<\cdots<f_5$ there. Keep this order throughout. For $i<j<k<l$ let $t$ be the omitted label and set
+\[
+ U=b_{ij}b_{kl},\qquad V=b_{ik}b_{jl},\qquad W=b_{il}b_{jk}.
+\]
+In a product of opposite differences the common factor is
+\[
+ R_t=a_t^2\prod_{u\ne t}a_u\prod_{u\ne t}b_{tu}.
+\]
+Indeed each internal matched pair occurs twice, each unmatched internal pair zero times and each pair through $t$ once. Thus (2) gives
+\[
+ d_{ij}d_{kl}=c_U R_t U^2,\quad
+ d_{ik}d_{jl}=c_V R_t V^2,\quad
+ d_{il}d_{jk}=c_W R_t W^2
+\]
+for nonzero rational constants. All three left sides are positive at the chosen representative. The constants therefore have the same sign, regardless of the sign of $R_t$.
+
+\panel{\key{Crossing identity.} The equality $d_{ik}d_{jl}=d_{ij}d_{kl}+d_{il}d_{jk}$ gives, after polynomial cancellation,
+\[
+ V^2=\lambda U^2+\mu W^2,\qquad
+ \lambda=c_U/c_V>0,\quad\mu=c_W/c_V>0. \tag{3}
+\]}
+A real projective zero of $V$ would be a common zero of $U,W$. These coprime binary forms have no common projective zero even over $\mathbb C$, since a shared algebraic root would give a common rational irreducible factor. The point at infinity is covered by the same argument in the other chart. Thus neither $b_{ik}$ nor $b_{jl}$ has a real projective zero. Cancellation before evaluation makes this valid even at zeros of $R_t$.
+
+\sect{An odd cycle forces even degrees}
+Place the labels around a pentagon in the order chosen on the preceding page. The crossing factors in (3) run through precisely the five diagonals.
+
+\begin{center}
+\begin{minipage}{.42\linewidth}\centering
+\begin{tikzpicture}[scale=1.03]
+\foreach \i in {1,...,5} \coordinate (P\i) at ({90-72*(\i-1)}:1.9);
+\draw[ink!40,thick] (P1)--(P2)--(P3)--(P4)--(P5)--cycle;
+\draw[sea,very thick] (P1)--(P3)--(P5)--(P2)--(P4)--cycle;
+\foreach \i in {1,...,5} \node[draw=sea,fill=white,circle,inner sep=3pt,font=\sffamily\bfseries] at (P\i) {\i};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.54\linewidth}\centering
+\begin{tabular}{ccc}
+\toprule
+Omitted & Quartet & Crossing pairs\\\midrule
+1 & 2345 & $24,\ 35$\\
+2 & 1345 & $14,\ 35$\\
+3 & 1245 & $14,\ 25$\\
+4 & 1235 & $13,\ 25$\\
+5 & 1234 & $13,\ 24$\\\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+Every real homogeneous binary form of odd degree vanishes on the real projective line. Its values at antipodal points on the unit circle have opposite signs unless already zero. Hence the five diagonal degrees are even. In fact every rational irreducible factor of a diagonal has even degree.
+
+\subhead{Proof of Theorem 1}
+For each edge of the cycle $1,3,5,2,4,1$, equation (1) yields
+\[
+ \alpha_i+\alpha_j\equiv m\pmod 2.
+\]
+Summing around the cycle counts each vertex twice, so $5m\equiv0\pmod2$. Thus $m$ is even. Adjacent vertices on this connected cycle have the same parity. All five $\alpha_i$ therefore have that parity, which must be even because their sum is even and there are five of them. Formula (1) now makes every $\beta_{ij}$ even.
+
+By [2] each $\alpha_i$ is positive, so $m\ge 5\cdot2=10$ and $n=3m\ge30$. Equality forces $\alpha_i=2$ for every $i$, whence $\beta_{ij}=10-2-2=6$.\finish
+
+\subhead{A direct contradiction at degree fifteen}
+At $n=15$ all ten pair factors would be cubic by [2]. Even one quartet gives a contradiction to (3). The full cycle is what extends this obstruction to every degree and to the singleton factors.
+
+\sect{Which degrees pass the numerical test?}
+Put $q=n/6$ and $u_i=\alpha_i/2$. The remaining numerical problem is to find positive integers with
+\[
+ \sum_i u_i=q,\qquad 2(u_i+u_j)\le q\quad(i\ne j).
+ \tag{4}
+\]
+Then $\beta_{ij}=2(q-u_i-u_j)$. These tests concern degrees only.
+
+\panel{\key{Proposition 2.} System (4) has a solution exactly for $q\ge5$ with $q\ne7$. Thus equality $\deg G=7n/3$ is impossible at $n=42$, even though $42$ is a multiple of six above the lower bound.}
+
+\subhead{Proof}
+Five positive entries require $q\ge5$. At $q=7$ the two largest entries sum to at least four. Otherwise the second largest is one and the largest at most two, giving total at most six. A pair sum of at least four violates (4).
+
+For existence in the numerical problem, the table gives one seed for each residue class modulo five. Adding one to all entries increases $q$ by five and the left side of each inequality by four. Thus every translate remains feasible. These progressions cover all the stated values.\finish
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$q$ & $n$ & Sorted $u_i$ & Twice the largest pair sum\\\midrule
+5 & 30 & $(1,1,1,1,1)$ & 4\\
+6 & 36 & $(1,1,1,1,2)$ & 6\\
+8 & 48 & $(1,1,2,2,2)$ & 8\\
+9 & 54 & $(1,2,2,2,2)$ & 8\\
+12 & 72 & $(2,2,2,3,3)$ & 12\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{What remains open}
+At degree thirty the degrees add to $5\cdot2+10\cdot6=70$. Any degree-thirty construction must satisfy the five identities (3) with the same ten sextics, as well as the difference identities in (2). We do not know whether any admissible profile is realized. The argument gives no new bound for unrestricted integer configurations.
+
+\subhead{References}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.68 --- Fourteen Necessary Splits for Five Near-Zero Weights. SD Lab LLC. \bref{10.5281/zenodo.25315973}\par
+[2] Okino, K. (2026). Generative Structural Theory v3.69 --- All Fifteen Splits Are Necessary for Five Near-Zero Weights. SD Lab LLC. \bref{10.5281/zenodo.25315989}}
+\end{document}

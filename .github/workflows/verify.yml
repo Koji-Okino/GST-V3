@@ -134,7 +134,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
-          python-version: ${{ contains(fromJSON('["v3.71","v3.72","v3.73","v3.74","v3.75","v3.76","v3.77","v3.78","v3.79","v3.80","v3.81","v3.82","v3.83","v3.84","v3.85","v3.86","v3.87","v3.88","v3.89","v3.90"]'), matrix.version) && '3.12.16' || '3.12' }}
+          python-version: ${{ contains(fromJSON('["v3.61","v3.62","v3.63","v3.64","v3.65","v3.66","v3.67","v3.68","v3.69","v3.70","v3.71","v3.72","v3.73","v3.74","v3.75","v3.76","v3.77","v3.78","v3.79","v3.80","v3.81","v3.82","v3.83","v3.84","v3.85","v3.86","v3.87","v3.88","v3.89","v3.90"]'), matrix.version) && '3.12.16' || '3.12' }}
 
       - name: Install dependencies
         run: |
@@ -167,6 +167,84 @@ jobs:
         run: |
           set -euo pipefail
           case "$GST_VERSION" in
+            v3.61)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              python -B code/finite.py 256 > "$out/finite256.local"
+              python -B code/finite.py 288 > "$out/finite288.local"
+              cmp "$out/finite256.local" "$out/finite288.local"
+              cmp "$out/finite256.local" "results/finite.csv"
+              echo "finite matched"
+              python -B code/orders.py 192 > "$out/orders192.local"
+              python -B code/orders.py 256 > "$out/orders256.local"
+              cmp "$out/orders192.local" "$out/orders256.local"
+              cmp "$out/orders192.local" "results/thresholds.csv"
+              echo "orders matched"
+              ;;
+            v3.62)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              python -B code/check.py 192 > "$out/check192.local"
+              python -B code/check.py 256 > "$out/check256.local"
+              cmp "$out/check192.local" "$out/check256.local"
+              cmp "$out/check192.local" "results/check.log"
+              echo "check matched"
+              python -B code/scale.py 192 > "$out/scale192.local"
+              python -B code/scale.py 256 > "$out/scale256.local"
+              cmp "$out/scale192.local" "$out/scale256.local"
+              cmp "$out/scale192.local" "results/scale.log"
+              echo "scale matched"
+              python -B code/shift.py 192 > "$out/shift192.local"
+              cmp "$out/shift192.local" "results/shift.log"
+              echo "shift matched"
+              python -B code/record.py 192 > "$out/record192.local"
+              python -B code/record.py 256 > "$out/record256.local"
+              cmp "$out/record192.local" "$out/record256.local"
+              cmp "$out/record192.local" "results/record.log"
+              echo "record matched"
+              ;;
+            v3.63)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              python -B code/verify.py 192 > "$out/verify192.local"
+              python -B code/verify.py 256 > "$out/verify256.local"
+              cmp "$out/verify192.local" "$out/verify256.local"
+              cmp "$out/verify192.local" "results/enclosures.csv"
+              echo "verify matched"
+              for name in blocks; do
+                python -B "code/$name.py" > "$out/$name.log"
+                cmp "results/$name.log" "$out/$name.log"
+                echo "$name matched"
+              done
+              ;;
+            v3.64)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              for name in identities check; do
+                python -B "code/$name.py" > "$out/$name.log"
+                cmp "results/$name.log" "$out/$name.log"
+                echo "$name matched"
+              done
+              ;;
+            v3.65|v3.67|v3.68|v3.69|v3.70)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              for name in check; do
+                python -B "code/$name.py" > "$out/$name.log"
+                cmp "results/$name.log" "$out/$name.log"
+                echo "$name matched"
+              done
+              ;;
+            v3.66)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              export OPENBLAS_NUM_THREADS=1
+              for name in check; do
+                python -B "code/$name.py" > "$out/$name.log"
+                cmp "results/$name.log" "$out/$name.log"
+                echo "$name matched"
+              done
+              ;;
             v3.71)
               out=$(mktemp -d)
               trap 'rm -rf "$out"' EXIT
@@ -400,6 +478,35 @@ jobs:
               ;;
             *)
               python -B code/replay.py --full
+              ;;
+          esac
+          # Earlier distributions require a new TeX output for pdf_check.py.
+          # On CI verify every stored page fingerprint without rebuilding TeX.
+          case "$GST_VERSION" in
+            v3.61|v3.62|v3.63|v3.64|v3.65|v3.66|v3.67|v3.68|v3.69|v3.70)
+              python -B - <<'PY_PDF'
+          import hashlib, json, os
+          from pathlib import Path
+          import fitz
+          version = os.environ["GST_VERSION"]
+          record = json.loads(Path("results/pdf_check.json").read_text())
+          suffix = "_final_EN.pdf" if version == "v3.63" else "_EN.pdf"
+          pdf = Path("GST_" + version + suffix)
+          def digest(data):
+              return hashlib.sha256(data).hexdigest()
+          assert record["equal"] is True
+          assert (fitz.VersionBind, fitz.VersionFitz) == (record["pymupdf"], record["mupdf"])
+          # The manifest authenticates the actual archive member. Some distributions
+          # contain the identical clean TeX build instead of the standalone PDF.
+          assert digest(pdf.read_bytes()) in record["sha256"]
+          expected = dict(zip(range(61, 71), (8, 9, 7, 7, 5, 5, 4, 4, 5, 4)))
+          with fitz.open(pdf) as doc:
+              pages = [dict(page=p.number+1, text=digest(p.get_text().encode()),
+                            rgb100=digest(p.get_pixmap(dpi=100, alpha=False).samples))
+                       for p in doc]
+          assert pages == record["pages"] and len(pages) == expected[int(version[3:])]
+          print("Archived PDF page fingerprints matched (%d pages; no TeX rebuild)" % len(pages))
+          PY_PDF
               ;;
           esac
 
