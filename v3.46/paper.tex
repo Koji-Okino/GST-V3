@@ -1,0 +1,217 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref}
+\DisableLigatures{encoding = T1, family = pcr}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.46 — How Fast Do Minimizing Cost Traces Grow on Squares?},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25194666},pdfkeywords={Cost traces, Square grids, Binomial products, Asymptotic expansions, Error bounds}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.46}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 16 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.08}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\definecolor{rust}{HTML}{A04422}
+\newcommand{\pat}[1]{\texttt{#1}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Pset}{\mathcal P}
+\newcommand{\T}{\mathcal T}
+\newcommand{\sig}{\sigma}
+\newcommand{\vct}{\boldsymbol u}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.46\par}
+{\sffamily\bfseries\color{ink}\fontsize{16}{22}\selectfont
+How Fast Do Minimizing Cost Traces Grow on Squares?\par}
+\vspace{6pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25194666}\par}
+\subhead{Abstract}
+On an $8\times8$ grid, 405 million cost traces attain the fewest routes. On a $1000\times1000$ grid their number has 429,203 decimal digits. We prove that the logarithm of the total count divided by the grid area tends to one. We also give an expansion whose error has the sign of the first omitted term and is strictly smaller in magnitude for every side length at least three. The same error bounds apply when one side is one cell longer.
+
+\subhead{Which objects are counted?}
+Order the cells of $[a]\times[b]$ coordinatewise. A route grows an order ideal and an order filter from empty to full, adding one cell to one set at each move. A cell opens on its first addition and closes on its second. Cost starts at $ab$, falls by one on opening and rises by one on closing. Thus the trace of costs is equivalent to the list of opening counts before successive closures.
+
+Count routes by their sequences of sets chosen and cells added. A trace is \emph{minimizing} if its route count is the least positive count on its grid. We count distinct minimizing traces, giving each weight one. Put $a=n+2$ with $n\ge1$. Write $S_n$ for the count on $a\times a$ and $T_n$ for the count on $a\times(a+1)$. All logarithms are natural unless marked otherwise.
+
+\panel{\key{Main result.} Define
+\[
+ H_n=\frac{e^{n^2}}{(2\pi)^n(n-1)!\,n^{2/3}}.
+\]
+There is a constant $C=2.2895407267974707\ldots$ such that
+\[
+ S_n=C H_n e^{R_n},\qquad T_n=C H_n\frac{n^n}{n!}e^{R_n},
+ \qquad \frac1{90n^2}-\frac1{420n^4}<R_n<\frac1{90n^2}.
+\]
+The normalized counts $S_n/H_n$ decrease strictly to $C$. Theorem 2 extends the bounds to every truncation order.}
+
+\subhead{What the scale means}
+Both $S_n^{1/a^2}$ and $T_n^{1/[a(a+1)]}$ tend to $e$. Yet adding one column multiplies the number of minimizing traces by a factor asymptotic to $e^n/\sqrt{2\pi n}$. The exact ratio and the error estimate separate these two scales.
+
+\sect{Two grids and one recurrence}
+\subhead{The counting input}
+Let $B_m=\prod_{i=0}^m\binom mi$ for $m\ge0$. For a square, the product in [1, Corollary 5] contains all factors of $B_{n-1}$ and all but the last factor of $B_n$. The missing factor is one.
+
+For a rectangle with $b=a+1$, use the strip characterization recalled in [1, Section 1] and the block weights of [1, Theorem 1]. From $(1,1)$ to $(a-1,b-1)$ the difference between the column and row counts stays in $\{0,1\}$. The path must alternate column and row steps, beginning and ending with a column. A block of length $\ell$ followed by a rise $m$ contributes $\binom{\ell+m-2}{\ell-1}$.
+
+At $(h,h)$ the length is $h$ and the next rise is $a-h$. At $(h,h+1)$ the same pair occurs for $1\le h\le a-2$. Indeed the column step adds $h$ positions to the block list, and the next row step raises the opening count by $b-(h+1)=a-h$. At $(a-1,a-1)$ the next rise is one, and the terminal point also has weight one. Each factor $\binom n{h-1}$ for $1\le h\le n$ therefore occurs twice.
+
+\panel{\key{Proposition 1.} For every $n\ge1$,
+\[
+ S_n=B_nB_{n-1},\qquad T_n=B_n^2,\qquad
+ \frac{T_n}{S_n}=\frac{n^n}{n!},\qquad
+ \frac{S_{n+1}}{S_n}=\frac{[n(n+1)]^n}{(n!)^2}.
+\]}
+
+\key{Proof.} The block products give the first two identities. Divide the $i$th factor of $B_n$ by that of $B_{n-1}$ for $0\le i<n$. The ratios are $n/(n-i)$, whose product gives $n^n/n!$. Multiplying two successive ratios gives $B_{n+1}/B_{n-1}$ and proves the last identity.\finish
+
+\subhead{Removing the leading growth}
+Set $A_n=\log(S_n/H_n)$ and define the factorial remainder
+\[
+ r_n=\log(n!)-(n+\tfrac12)\log n+n-\tfrac12\log(2\pi).
+\]
+Subtracting the logarithms of the consecutive ratios of $S_n$ and $H_n$ gives
+\[
+ A_{n+1}-A_n=(n+\tfrac23)\log(1+1/n)-1-2r_n. \tag{1}
+\]
+The coefficient $2/3$ cancels the term of order $1/n$ in this difference. We next obtain a positive integral for its negative, including the full tail of the series.
+
+\subhead{Identifying the constant}
+Write
+\[
+ Q_n=\prod_{k=1}^n k^k,\qquad
+ D_n=\frac{Q_n e^{n^2/4}}{n^{n^2/2+n/2+1/12}}.
+\]
+Multiplying the factorials in $B_n$ gives $B_n=Q_n^2/(n!)^{n+1}$. Substituting $S_n=B_n^2 n!/n^n$ gives the exact identity $A_n=4\log D_n-2nr_n$. Section 2 shows $A_n\to\log C$ and gives $nr_n=\int_0^\infty e^{-s}h(s/n)\,ds\to1/12$ by boundedness of $h$ and dominated convergence. Thus $D_n$ converges. Its limit is the Glaisher--Kinkelin constant $A$ by definition, so $C=A^4 e^{-1/6}$.
+
+\sect{An integral for the normalized count}
+\subhead{The factorial remainder}
+For $t>0$ put $u(t)=(1-e^{-t})/t$ and
+\[
+ h(t)=\frac1t\left(\frac1{e^t-1}-\frac1t+\frac12\right).
+\]
+We show $r_n=\int_0^\infty e^{-nt}h(t)\,dt$. First, $r_n-r_{n+1}=(n+\tfrac12)\log(1+1/n)-1=O(n^{-2})$, so $r_n$ has a finite limit $l$. To determine it, let $I_k=\int_0^{\pi/2}\sin^k x\,dx$. Integration by parts gives $kI_k=(k-1)I_{k-2}$ for $k\ge2$. With $p_n=4^{-n}\binom{2n}n$, this gives
+\[
+ I_{2n}=\tfrac{\pi}{2}p_n,\qquad I_{2n+1}=\frac1{(2n+1)p_n}.
+\]
+Since $I_{2n+2}\le I_{2n+1}\le I_{2n}$, consecutive integrals have ratio tending to one. Hence $\sqrt{\pi n}\,p_n\to1$. The definition of $r_n$ gives this same expression as $\exp(r_{2n}-2r_n)$, so $l=0$.
+
+Now $\int_0^\infty e^{-nt}u(t)\,dt=\log(1+1/n)$ by integrating $u(t)=\int_0^1 e^{-st}\,ds$. The identity $(1-e^{-t})h(t)=u'(t)+u(t)/2$ and integration by parts show that the proposed integral has the same consecutive differences as $r_n$. It tends to zero since $h$ is bounded, with $h(0+)=1/12$. This proves the representation.
+
+\subhead{Summing the differences}
+Equation (1) now gives
+\[
+ A_n-A_{n+1}=\int_0^\infty e^{-nt}(1-e^{-t})K(t)\,dt,
+\quad
+ K(t)=\frac{2h(t)-u'(t)-2u(t)/3}{1-e^{-t}}.
+\]
+Writing $g(t)=\coth(t/2)$ and simplifying yields
+\[
+ K(t)=\frac1{3t}-\frac{g(t)}{t^2}-\frac{g'(t)}t.
+ \tag{2}
+\]
+Taylor expansion at zero gives $K(t)=t/90+O(t^3)$, and $K(t)=O(1/t)$ at infinity. Thus $e^{-t}|K(t)|$ is integrable. By dominated convergence, $J_n=\int_0^\infty e^{-nt}K(t)\,dt$ exists and tends to zero. Since $A_n-J_n$ is constant, we can define
+\[
+ \log C=A_1-J_1=\log(2\pi)-1-J_1,\qquad R_n=A_n-\log C=J_n.
+\]
+This fixes the constant independently of any numerical fit. Positivity and the error bounds will follow from a series for $K$.
+
+\sect{Strict bounds at every order}
+Define the Bernoulli numbers $\beta_k$ by $t/(e^t-1)=\sum_{k\ge0}\beta_k t^k/k!$ near zero. Write
+\[
+ c_j=-\frac{\beta_{2j+2}}{j(2j+1)},\qquad P_m(n)=\sum_{j=1}^m c_j n^{-2j},\qquad P_0(n)=0.
+\]
+\panel{\key{Theorem 2.} For all integers $n\ge1$ and $m\ge0$,
+\[
+ 0<(-1)^m\bigl(R_n-P_m(n)\bigr)<|c_{m+1}|\,n^{-2m-2}.
+\]
+Moreover $R_n$ decreases strictly to zero.}
+
+\key{Proof.} Set $w_k=2\pi k$. We first justify the expansion
+\[
+ g(t)=\frac2t+4t\sum_{k\ge1}\frac1{t^2+w_k^2}. \tag{3}
+\]
+Let $N\ge3$ be odd. The polynomial $(1+t/(2N))^N-(1-t/(2N))^N$ has roots zero and $\pm 2Ni\tan(\pi k/N)$ for $1\le k\le(N-1)/2$, by taking $N$th roots of unity. Its logarithmic derivative tends to $g(t)/2$ for $t>0$ by direct differentiation. Each paired contribution is $2t/(t^2+4N^2\tan^2(\pi k/N))$, bounded by $2t/w_k^2$. Summing the limits proves (3).
+
+The series and its differentiated terms converge uniformly on compact positive intervals by comparison with $\sum k^{-2}$. The coefficient of $t$ in $g$ gives $8\sum w_k^{-2}=1/3$. Substitution in (2) gives
+\[
+ K(t)=\frac8t\sum_{k\ge1}\frac1{w_k^2}
+ \left[1-\left(1+\frac{t^2}{w_k^2}\right)^{-2}\right]>0.
+\]
+This proves strict decrease of $J_n$. For $x>0$ the degree-$m$ Taylor polynomial of $1-(1+x)^{-2}$ is $\sum_{j=1}^m(-1)^{j+1}(j+1)x^j$. Its remainder has sign $(-1)^m$ and absolute value strictly below $(m+2)x^{m+1}$ by Taylor's theorem on $[0,x]$.
+
+Sum these bounds and integrate against $e^{-nt}$. Each power $t^{2j-1}$ integrates to $(2j-1)!/n^{2j}$ by parts. The coefficient is $8(-1)^{j+1}(j+1)(2j-1)!\sum w_k^{-2j-2}$. Comparing the $t^{2j+1}$ terms in (3) and $g(t)=1+2/(e^t-1)$ gives exactly $c_j$ (the geometric expansions converge absolutely for $|t|<2\pi$). All sums of the bounding powers converge. This proves both strict inequalities.\finish
+
+\sect{Growth and finite differences}
+\subhead{What a truncation guarantees}
+The first four terms of the logarithmic correction are
+\[
+ P_4(n)=\frac1{90n^2}-\frac1{420n^4}+\frac1{630n^6}-\frac5{2376n^8}.
+\]
+Theorem 2 places $R_n$ strictly between any two consecutive truncations. This is an asymptotic expansion for fixed order as $n$ grows. It does not require convergence as the number of terms grows. For instance, using $C H_n e^{P_1(n)}$ overestimates $S_n$ by a relative amount less than $\exp(1/(420n^4))-1$. At side eight this is below two parts per million.
+
+\subhead{The leading exponential rate}
+Since $r_n\to0$, the definition of $H_n$ gives
+\[
+ S_n\sim \frac{C}{\sqrt{2\pi}}\,n^{-1/6}
+ \left(\frac{e^{n+1}}{2\pi n}\right)^n,\qquad
+ \frac{T_n}{S_n}\sim\frac{e^n}{\sqrt{2\pi n}}.
+\]
+Thus both logarithms are $n^2-n\log n+O(n)$. Dividing by their respective areas proves the two root limits on the first page. For example, increasing the width of an eight-row square from eight to nine changes the count from $405{,}000{,}000$ to $26{,}244{,}000{,}000$. The ratio is $6^6/6!=64.8$.
+
+\panel{\key{Corollary 3.} Let $\Delta f_n=f_{n+1}-f_n$. For all integers $q\ge0$,
+\[
+ (-1)^q\Delta^q R_n>0,\qquad
+ (-1)^q\Delta^q\left(\frac{S_n}{H_n}-C\right)>0.
+\]}
+\key{Proof.} Each difference under the integral for $R_n$ introduces a factor $e^{-t}-1$. The signed integrand is strictly positive. For the second claim expand $C(e^{R_n}-1)$ as $C\sum_{j\ge1}R_n^j/j!$. In the $j$-fold integral for $R_n^j$, a signed difference introduces $1-\exp(-\sum_i t_i)>0$. The products are integrable since $R_n$ is finite. Each finite difference is a finite linear combination of absolutely convergent series, so the termwise calculation is valid.\finish
+
+In particular $A_n$ is strictly convex in the discrete sense, and $S_n/H_n$ approaches its limit from above with successively smaller drops. The identical conclusions hold for $T_n$ normalized by $H_n n^n/n!$.
+
+\sect{Determining digits without writing the count}
+\subhead{Enclosing the constant}
+At $n=100$ compute $S_n$ directly from the two binomial products. Theorem 2 yields
+\[
+ A_{100}-P_9(100)<\log C<A_{100}-P_{10}(100).
+\]
+A second enclosure at $n=120$ overlaps the first. The first interval alone gives the decimal prefixes
+\[
+ \log C=0.8283512414684703835223453076\ldots,\quad
+ C=2.2895407267974707247315666620\ldots.
+\]
+For each grid below, add $[\ P_4(n),P_3(n)\ ]$ to the enclosures of $\log H_n$ and $\log C$. For $T_n$ also add $n\log n-\log(n!)$. Divide by $\log 10$. Both endpoints have the same integer part in every case, giving the digit count after adding one.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}\toprule
+Side $a$ & $\log_{10}S_{a-2}$ (truncated) & Digits on $a\times a$ & Digits on $a\times(a+1)$\\\midrule
+8&8.6074&9&11\\
+10&17.4647&18&21\\
+20&111.3160&112&119\\
+50&902.1281&903&922\\
+100&3,939.7916&3,940&3,981\\
+1,000&429,202.2120&429,203&429,634\\
+10,000&43,368,448.1846&43,368,449&43,372,788\\
+100,000&4,342,234,725.1619&4,342,234,726&4,342,278,151\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{Reproducible bounds}
+The supplied Python code uses rational endpoints. It brackets each correctly rounded decimal logarithm by its adjacent values at precision 85. Large positive integers are bounded by successive 320-bit prefixes times a power of two. The code similarly brackets the conversion and exponential for $C$. For $\pi$ it uses 70 and 71 terms of the alternating series in $\pi=16\arctan(1/5)-4\arctan(1/239)$. Indeed twice doubling the first angle gives tangent $120/119$, and subtracting the second gives tangent one in the first quadrant.
+
+The 1,600 tests at $1\le n\le200$ and $0\le m\le7$ reuse the enclosure of $\log C$ from Theorem 2 at $n=100$. They check numerical consistency and provide no independent proof. For $n\le40$ we also compare the square product of [1] and the strip recurrence for the grid one column wider. 
+
+\subhead{Reference}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.45 --- Counting All Cost Traces with the Fewest Grid Routes. SD Lab LLC. \bref{10.5281/zenodo.25193233}\par}
+\end{document}
