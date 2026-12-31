@@ -134,7 +134,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
-          python-version: ${{ contains(fromJSON('["v3.31","v3.32","v3.33","v3.34","v3.35","v3.36","v3.37","v3.38","v3.39","v3.40","v3.41","v3.42","v3.43","v3.44","v3.45","v3.46","v3.47","v3.48","v3.49","v3.50","v3.51","v3.52","v3.53","v3.54","v3.55","v3.56","v3.57","v3.58","v3.59","v3.60","v3.61","v3.62","v3.63","v3.64","v3.65","v3.66","v3.67","v3.68","v3.69","v3.70","v3.71","v3.72","v3.73","v3.74","v3.75","v3.76","v3.77","v3.78","v3.79","v3.80","v3.81","v3.82","v3.83","v3.84","v3.85","v3.86","v3.87","v3.88","v3.89","v3.90"]'), matrix.version) && '3.12.16' || '3.12' }}
+          python-version: ${{ contains(fromJSON('["v3.21","v3.22","v3.23","v3.24","v3.25","v3.26","v3.27","v3.28","v3.29","v3.30","v3.31","v3.32","v3.33","v3.34","v3.35","v3.36","v3.37","v3.38","v3.39","v3.40","v3.41","v3.42","v3.43","v3.44","v3.45","v3.46","v3.47","v3.48","v3.49","v3.50","v3.51","v3.52","v3.53","v3.54","v3.55","v3.56","v3.57","v3.58","v3.59","v3.60","v3.61","v3.62","v3.63","v3.64","v3.65","v3.66","v3.67","v3.68","v3.69","v3.70","v3.71","v3.72","v3.73","v3.74","v3.75","v3.76","v3.77","v3.78","v3.79","v3.80","v3.81","v3.82","v3.83","v3.84","v3.85","v3.86","v3.87","v3.88","v3.89","v3.90"]'), matrix.version) && '3.12.16' || '3.12' }}
 
       - name: Install dependencies
         run: |
@@ -151,6 +151,14 @@ jobs:
       - name: Pin legacy mpmath
         if: ${{ contains(fromJSON('["v3.49","v3.50","v3.51","v3.52","v3.55","v3.56","v3.57","v3.58"]'), matrix.version) }}
         run: python -m pip install mpmath==1.3.0
+
+      - name: Ensure GMP headers for GST v3.21–v3.24
+        if: ${{ contains(fromJSON('["v3.21","v3.22","v3.23","v3.24"]'), matrix.version) }}
+        run: |
+          if ! dpkg-query -W -f='${Status}' libgmp-dev 2>/dev/null | grep -qx 'install ok installed'; then
+            sudo apt-get update
+            sudo apt-get install -y libgmp-dev
+          fi
 
       - name: Check NumPy
         run: |
@@ -175,6 +183,74 @@ jobs:
         run: |
           set -euo pipefail
           case "$GST_VERSION" in
+            v3.21)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              bash run.sh full > "$out/full.log"
+              cmp results/final_replay_full.log "$out/full.log"
+              python -B validation/check_records.py --replay
+              ;;
+            v3.22)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              bash run.sh full > "$out/full.log"
+              cmp results/full.log "$out/full.log"
+              python -B validation/records.py --replay
+              python -B validation/bfs.py > "$out/bfs.log"
+              cmp results/bfs.log "$out/bfs.log"
+              ;;
+            v3.23)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              bash run.sh full > "$out/full.log"
+              cmp results/full.log "$out/full.log"
+              python -B validation/records.py
+              python -B validation/masks.py > "$out/masks.log"
+              cmp results/masks.log "$out/masks.log"
+              python -B validation/document.py > "$out/documents.log"
+              cmp results/documents.log "$out/documents.log"
+              python -B validation/description.py
+              ;;
+            v3.24)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              bash run.sh full > "$out/full.log"
+              cmp results/full.log "$out/full.log"
+              python -B validation/records.py
+              for name in direct two_chains position example bounds; do
+                python -B "validation/$name.py" > "$out/$name.log"
+                cmp "results/$name.log" "$out/$name.log"
+              done
+              python -B parent/validation/masks.py > "$out/masks.log"
+              cmp results/masks.log "$out/masks.log"
+              ;;
+            v3.25|v3.26)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              bash run.sh > "$out/full.log"
+              if [ "$GST_VERSION" = v3.25 ]; then
+                cmp results/replay.log "$out/full.log"
+              else
+                cmp results/full.log "$out/full.log"
+              fi
+              python -B code/records.py
+              ;;
+            v3.27|v3.28|v3.29)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              python -B code/records.py
+              bash run.sh --rebuild > "$out/rebuild.log"
+              cmp results/rebuild.log "$out/rebuild.log"
+              if [ "$GST_VERSION" = v3.29 ]; then
+                OPENBLAS_NUM_THREADS=1 python -B code/all_splits.py > "$out/all_splits.log"
+                cmp results/all_splits.log "$out/all_splits.log"
+                python -B code/nine_rows.py > "$out/nine_rows.log"
+                cmp results/nine_rows.log "$out/nine_rows.log"
+              fi
+              ;;
+            v3.30)
+              python -B code/run.py --rebuild
+              ;;
             v3.31|v3.32|v3.33|v3.34|v3.35|v3.36)
               python -B code/run.py --rebuild
               ;;
@@ -757,6 +833,29 @@ jobs:
                       assert digest(p.get_pixmap(dpi=100, alpha=False).samples) == r["pixels_sha256"]
                       assert digest(p.get_text().encode()) == r["text_sha256"]
           print("Archived PDF identity and available audit fields matched (%d pages; no TeX rebuild)" % expected[n])
+          PY_PDF
+              ;;
+          esac
+
+          case "$GST_VERSION" in
+            v3.21|v3.22|v3.23|v3.24|v3.25|v3.26|v3.27|v3.28|v3.29|v3.30)
+              python -B - <<'PY_PDF'
+          import hashlib, json, os
+          from pathlib import Path
+          import fitz
+          n = int(os.environ["GST_VERSION"][3:])
+          record = json.loads(Path("results", "final_pdf_check.json" if n == 21 else "pdf_check.json").read_text())
+          pdf = Path("GST_v3.%d_EN.pdf" % n)
+          data = pdf.read_bytes()
+          assert len(data) == record["bytes"]
+          assert hashlib.sha256(data).hexdigest() == record["sha256"]
+          if "md5" in record:
+              assert hashlib.md5(data).hexdigest() == record["md5"]
+          if "tex_sha256" in record:
+              assert hashlib.sha256(Path("paper.tex").read_bytes()).hexdigest() == record["tex_sha256"]
+          with fitz.open(pdf) as doc:
+              assert len(doc) == record["pages"]
+          print("Archived PDF identity and page count matched (%d pages; no TeX rebuild)" % record["pages"])
           PY_PDF
               ;;
           esac

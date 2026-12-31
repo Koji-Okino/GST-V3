@@ -1,0 +1,416 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.30 — Two Rule Systems Test Whether the Same Histories Always Maximize the Gap},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25149690},pdfkeywords={Rewrite distance; Universal extremal histories; Finite certificates; Rule-system tests; Saturated chains; Lower bounds}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.30}
+\rhead{\sffamily\small\color{ink}FINAL PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 14 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt}\setlength\emergencystretch{1.5em}\linespread{1.14}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\definecolor{rust}{HTML}{A04422}
+\newcommand{\DD}{\mathsf D}
+\newcommand{\EE}{\mathsf E}
+\newcommand{\NN}{\mathsf N}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+
+\newcommand{\st}{\star}
+\newcommand{\gap}{\Delta}
+\newcommand{\sig}{\sigma}
+\newcommand{\win}{\mathcal W}
+\newcommand{\codes}[1]{\texttt{#1}}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.30\par}
+{\sffamily\bfseries\color{ink}\fontsize{20}{24}\selectfont
+Two Rule Systems Test Whether the Same\newline
+Histories Always Maximize the Gap\par}
+\vspace{5pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25149690}\par}
+
+\subhead{Abstract}
+Can two fixed choices of rewrite rules test a claim about all $4{,}458{,}050{,}224{,}128$ minimum systems? For pairs of saturated reduction histories with one nongraded record retained, they can. A pair attains every system's maximum gap between distance and a separate lower bound exactly when its gaps are 41 in the all-zero system and 43 in one specified system. No single test of maximum attainment suffices over this domain.
+
+We also classify all admissible placements on the twenty universal local path pairs of GST v3.29. Every event must lie in one of two rectangles of cut pairs, and five event counts must satisfy two integer inequalities. A finite certificate closed under every union-graph transition proves sufficiency for walks of arbitrary length. Two walks available in the same fixed system prove necessity. The resulting exact distance is independent of the rule system. At most nineteen events can lie outside the designated central marks, and at most twelve can lie on two specified boundary sets. A sharp tradeoff between these counts is realized at each of thirteen integer values.
+
+\panel{\key{Two tests, one fixed pair of histories}\par
+Let $\sigma^0$ have all digits zero. Let $\sigma^*$ have digits 1, 1 and 2 in rows 626, 725 and 756, respectively, and zero elsewhere. Then
+\[
+ \boxed{\gap_{\sigma^0}(X)=41\quad\hbox{and}\quad\gap_{\sigma^*}(X)=43}
+\]
+holds exactly when $\gap_\sigma(X)=G(\sigma)$ for every system. The histories $X$ are unchanged between the two tests.}
+
+\subhead{From examples to a complete placement test}
+GST v3.29 [3] found twenty local pairs with thirteen universal placements each. Its sharp multiplicity range fixed two mark types. Here the marks may occupy the whole cut grid, provided the input histories are admissible. The classification includes their event orders and record constraints through the given histories. It does not assert that every formal integer array is realizable.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}\toprule
+Question&Answer\\\midrule
+Which actual history pairs work in every system?&The four conditions of Theorem 1\\
+How many fixed rule tests suffice?&Exactly two, in Theorem 2's sense\\
+How much freedom remains outside central marks?&The sharp bounds of Theorem 3\\
+What certifies arbitrary-length walks?&45,050 labels and 225,532 closures\\\bottomrule
+\end{tabular}
+\end{center}
+
+\sect{Domain, distance and the separate bound}
+\subhead{The inherited finite family}
+Use the three ideals of minimum witness covers and the $4{,}458{,}050{,}224{,}128$ minimum reusable rule systems in [1--3]. A history interleaves saturated local paths on 65 records. Two histories share endpoints on every record. A move either exchanges adjacent steps on distinct records or substitutes the selected alternative for one contiguous rule side. Every move costs one. A digit is fixed for a rule row throughout a transformation.
+
+Retain exactly one nongraded interval. All other records have the event representation of [1]; a remaining graded record with matching input paths may instead be treated as a chain of fixed steps. Inputs with two nongraded retained records are outside this paper's domain. Paths, rows, positions and cuts use zero-based indices. Paths are indexed lexicographically by vertex sequence.
+
+For retained paths $p,q$, an event has mark $(i,j)$ if it follows $i$ retained steps initially and $j$ finally. Let $m_{ij}$ be its multiplicity, $s=\sum m_{ij}$, and $K$ the number of background event pairs whose order reverses. Event identities, including on a record whose paths differ, are recovered as in [1, Section 2].
+
+For a local substitution walk $W$, let $T_W(i,j)$ be the minimum crossings of a single such event. Simultaneous scheduling [1, Theorem 2] gives
+\[
+ d_\sigma(X)=K+\min_W\left(|W|+\sum_{i,j}m_{ij}T_W(i,j)\right).
+\]
+Write $h(W)$ for the smallest visited path length. At each feasible exact minimum $h$, let $r_h^\sigma$ minimize $|W|$. Let $M_h(i,j)$ minimize the corresponding crossing entry. The latter is rule independent [2, Theorems 1 and 3]. Define
+\[
+ L_h^\sigma=K+r_h^\sigma+\sum_{i,j}m_{ij}M_h(i,j),\quad
+ L_\sigma=\min_h L_h^\sigma,\quad
+ \gap_\sigma=d_\sigma-L_\sigma,\quad G(\sigma)=\max_X\gap_\sigma(X).
+\]
+The inversion term cancels from the gap. A pair and its reversal are identified; reversing transposes the marks.
+
+\subhead{What is inherited from v3.29}
+The global maxima are 40, 41, 42 and 43. Any maximizing input uses all 41 background events; its retained interval is one of five intervals at position 6 of ideal III, and its minimizing level is uniquely $H-1$, where $H$ is the largest path length. Exactly twenty local pairs can support a fixed placement maximizing every system. They are listed in Section 3.
+
+For each listed pair, let $t$ be the shortest walk length using only paths of length $H$. All its edges have a single option. The score identity from [3] is
+\[
+                 G(\sigma)=41+t-r_{H-1}^\sigma .
+\]
+Every other level for these pairs gives $d_\sigma-L_h^\sigma\le39$ [3, Sections 4--7]. We use these established exclusions; we do not repeat their full upper-certificate search.
+
+\sect{The complete test for a placement}
+For a pair in Section 3 put
+\[
+ A_H=\{0,1,2\}\times\{3,\ldots,H\},\qquad
+ B_H=\{4,\ldots,H\}\times\{0,1,2\}.
+\]
+Let $J=\{k:p_k\in\{499,491,481,445\}\}$ and $r=\max J$. Each listed $J$ is a nonempty integer interval. Define the following counts, all for the given actual histories.
+\begin{center}\small
+\begin{tabular}{@{}cl@{}}\toprule
+Count&Marks counted\\\midrule
+$a$&All of $A_H$\\
+$b$&$J\times\{1\}$\\
+$c$&$\{(1,4),(2,4)\}$\\
+$e$&$\{r+1,\ldots,H\}\times\{0\}$\\
+$f$&$\{0\}\times\{5,\ldots,H\}$\\\bottomrule
+\end{tabular}
+\end{center}
+We call the marks counted by $b,c$ central and those counted by $e,f$ boundary marks. These names refer only to the displayed subsets, not to every geometric boundary of the grid.
+
+\panel{\key{Theorem 1. All universal placements}\par
+An admissible history pair maximizes the gap in every rule system if and only if, after possible reversal:
+\begin{enumerate}
+\item its retained local pair is one of the twenty in Section 3;
+\item it has exactly 41 background events;
+\item every event mark lies in $A_H\cup B_H$;
+\item its counts satisfy
+\[
+               \boxed{2b\ge a+e+2,\qquad 2c\ge42-a+f.}
+\]
+\end{enumerate}}
+Neither inequality can be omitted. Necessity is proved in Section 4 and sufficiency in Sections 5--6.
+
+\begin{center}
+\begin{tikzpicture}[x=.51cm,y=.43cm,every node/.style={font=\sffamily\scriptsize}]
+\foreach \i in {0,...,6}\foreach \j in {0,...,6}{
+ \fill[black!3] (\j,-\i) rectangle ++(1,-1);
+ \ifnum\i<3\ifnum\j>2\fill[sea!18] (\j,-\i) rectangle ++(1,-1);\fi\fi
+ \ifnum\i>3\ifnum\j<3\fill[sea!18] (\j,-\i) rectangle ++(1,-1);\fi\fi
+ \draw[white] (\j,-\i) rectangle ++(1,-1);}
+\foreach \i/\j in {1/4,2/4,5/1}{\fill[sea] (\j,-\i) rectangle ++(1,-1);}
+\foreach \i/\j in {0/5,0/6,6/0}{\fill[rust!65] (\j,-\i) rectangle ++(1,-1);}
+\foreach \i in {0,...,6}{\node at (-.5,-\i-.5){\i};\node at (\i+.5,.4){\i};}
+\node at (3.5,1.15){Final cut $j$};\node[rotate=90] at (-1.3,-3.5){Initial cut $i$};
+\node[anchor=west] at (8,-1){Pale: permitted marks};
+\node[anchor=west,text=sea] at (8,-2){Dark: central marks};
+\node[anchor=west,text=rust] at (8,-3){Rust: boundary marks};
+\node[anchor=west] at (8,-4){Gray: excluded};
+\end{tikzpicture}\par
+\small\textbf{Figure 1.} The pair $571\to497$, paths 2 and 139, has $H=6$ and $J=\{5\}$. Permitted support: 21 marks.
+\end{center}
+
+\sect{The twenty local pairs and the common walk}
+All pairs lie at position 6 of ideal III on $571\to v$. Path $p$ begins with $(571,557,521,519,500)$ and visits at least one of $499,491,481,445$. Path $q$ begins with $(571,570,567,564,550,530)$. The table gives every case; $[l,r]$ means all integers from $l$ to $r$.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+$v$&$p$&$q$&$H$&$J$&$t$\\\midrule
+497&2&139&6&$[5,5]$&11\\
+489&2&203&7&$[6,6]$&13\\
+489&5&203&7&$[5,6]$&12\\
+489&6&203&7&$[5,5]$&11\\
+479&2&281&8&$[7,7]$&15\\
+479&5&281&8&$[6,7]$&14\\
+479&6&281&8&$[6,6]$&13\\
+479&10&281&8&$[5,7]$&13\\
+479&11&281&8&$[5,6]$&12\\
+479&12&281&8&$[5,5]$&11\\
+443&2&373&9&$[8,8]$&17\\
+443&5&373&9&$[7,8]$&16\\
+443&6&373&9&$[7,7]$&15\\
+443&10&373&9&$[6,8]$&15\\
+443&11&373&9&$[6,7]$&14\\
+443&12&373&9&$[6,6]$&13\\
+443&17&373&9&$[5,8]$&14\\
+443&18&373&9&$[5,7]$&13\\
+443&19&373&9&$[5,6]$&12\\
+443&20&373&9&$[5,5]$&11\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{A specified walk, independent of all digits}
+Let $W_0$ be the first shortest walk found by breadth-first search in the height-$H$ graph, with neighbors visited in increasing path index. Put $C_{ij}=T_{W_0}(i,j)$. The graph contains only single-option edges, so $W_0$ is available in every system. The checks give
+\[
+ C_{ij}-M_{H-1}(i,j)\le1,\qquad
+ C_{ij}-M_{H-1}(i,j)=1\ \Longleftrightarrow\ (i,j)\in A_H\cup B_H.
+\]
+The support sizes are $6H-15$, namely 21, 27, 33 and 39. This checks the entire grid, including cuts zero and $H$.
+
+For the first row, the local vertex sequences are
+\[
+ p=(571,557,521,519,500,499,497),\quad
+ q=(571,570,567,564,550,530,497).
+\]
+The common walk has indices $2,5,6,9,7,37,40,41,42,120,135,139$. The tables and walks are reconstructed from the five finite input tables rather than inferred from the illustration.
+
+\sect{Why the support and both inequalities are necessary}
+Suppose an input is universal. The first two conditions of Theorem 1 follow from [3, Theorems 3 and 4]. At level $h=H-1$, the common walk gives
+\[
+ d_\sigma-L_h^\sigma
+ \le t-r_h^\sigma+\sum_{i,j}m_{ij}(C_{ij}-M_h(i,j)).
+\]
+If a positive multiplicity lies outside the specified support, the right side is at most $40+t-r_h^\sigma=G(\sigma)-1$. Other levels have gap at most 39. This excludes universality.
+
+\subhead{Two competing walks in one fixed system}
+Set $\sigma^*_{626}=1$, $\sigma^*_{725}=1$, $\sigma^*_{756}=2$ and every other digit to zero. For each table row there are two walks $W_1,W_2$ available in this one system. On the permitted support they satisfy
+\[
+\begin{array}{c|c|l}
+ &|W|&T_W(i,j)-C_{ij}\\\hline
+W_1&t-2&2\mathbf1_{J\times\{1\}}-\mathbf1_{A_H}-\mathbf1_{\{r+1,\ldots,H\}\times\{0\}}\\
+W_2&t-1&2\mathbf1_{\{(1,4),(2,4)\}}-\mathbf1_{B_H}-\mathbf1_{\{0\}\times\{5,\ldots,H\}}
+\end{array}
+\]
+Thus their costs relative to $t+\sum m_{ij}C_{ij}$ are
+\[
+                 u=2b-a-e-2,\qquad v=2c+a-f-42.
+\]
+If either is negative, $d_{\sigma^*}-L_{H-1}^{\sigma^*}<G(\sigma^*)=43$; the other levels remain bounded by 39. This proves necessity of both inequalities.
+
+For the representative pair, the two walks are
+\[
+\begin{aligned}
+W_1&=(2,5,6,0,10,68,69,73,138,139),\\
+W_2&=(2,14,20,55,58,64,129,130,132,137,139).
+\end{aligned}
+\]
+The first uses variable choices only in rows 626 and 756; the second only in rows 725 and 745, with digits 1 and 0. All forty walks are checked edge by edge, including the common choice at repeated uses of a row.
+
+\subhead{The crossing matrix is not absolute cut displacement}
+For this pair, $C_{1,3}=4$ even though $|1-3|=2$, and $C_{4,1}=5$ even though $|4-1|=3$. Arbitrary permitted marks cannot be evaluated by replacing $C_{ij}$ with $|i-j|$. The matrix update is retained in both the proof and the classifier.
+
+The archive also gives realizable placements on this pair with $(u,v)=(-2,0)$ and $(0,-2)$. Each satisfies the support and event-count conditions. Their gaps in $\sigma^*$ are 41. Hence neither inequality follows from the other conditions.
+
+\sect{A finite certificate for walks of arbitrary length}
+Allow every option at every occurrence, obtaining the union graph of local paths. A walk may now switch digits and need not belong to any fixed system. This enlarges the allowed walk family and is used only for a lower bound.
+
+For each starting path $p$ and current path $x$, a certificate list contains labels $(\ell,B)$, with a nonnegative integer cost and a crossing matrix. A label dominates a walk prefix if its cost and every matrix entry are no greater. A substitution between old cuts $a,b$ and new cuts $a,c$ acts by
+\[
+ \Phi(B)_{ij}=\min_{k\le a\ \mathrm{or}\ k\ge b}
+ \left(B_{ik}+|\lambda(k)-j|\right),\qquad
+ \lambda(k)=\begin{cases}k&k\le a,\\k+c-b&k\ge b.\end{cases}
+\]
+Only valid old cuts enter the minimum. This map preserves entrywise order.
+
+\panel{\key{Lemma 1. Closure certifies every walk}\par
+Suppose the initial list contains a label dominating $(0,(|i-j|)_{ij})$. For every listed $(\ell,B)$ at $x$ and every union edge $x\to y$, suppose the list at $y$ contains $(\ell',B')$ with
+\[
+                    \ell'\le\ell+1,\qquad B'\le\Phi(B).
+\]
+Then every finite union walk has a dominating certificate label at its endpoint.}
+\subhead{Proof}
+Use induction on the number of substitutions. The first condition starts the induction. If a label dominates a prefix, monotonicity implies that its transformed matrix dominates the next prefix matrix. The closure condition supplies a listed label of no larger cost and entries. Composing the two inequalities proves the next induction step. There is no bound on walk length.\finish
+
+For the twenty starting paths the certificate has 45,050 labels. The verifier checks the initial condition twenty times and every one of 225,532 label-edge transitions. Exactly eight labels remain at each target, for 160 terminal labels. All byte counts and the end of the stream are checked.
+
+The generator evaluates the minimum directly over exterior old cuts. The verifier places every legal image into an array and propagates unit costs from left and right. The proof needs the verified closure, not a claim that the generator's search was exhaustive or optimal. The lists may contain labels associated with incompatible rule choices: their role is to bound the larger union-walk family. Necessity uses only the coherent walks of Section 4.
+
+\sect{Sufficiency and the exact common distance}
+Fix a listed local pair and multiplicities supported in $A_H\cup B_H$, with total 41. For a terminal label $(\ell,B)$ define its excess above the common-walk cost by
+\[
+               E(\ell,B)=\ell-t+\sum_{i,j}m_{ij}(B_{ij}-C_{ij}).
+\]
+The following relations hold for all nonnegative multiplicities. Indices follow the deterministic certificate order.
+\begin{center}\small
+\begin{tabular}{@{}rrl@{}}\toprule
+Terminal label&$\ell-t$&Verified excess\\\midrule
+0&$-2$&$E\ge u+v+1$\\
+1&$-2$&$E=u$\\
+2&$-1$&$E=v$\\
+3&$-1$&$E\ge u+v+2$\\
+4&$-1$&$E\ge u+v+2$\\
+5&0&$E=0$\\
+6&0&$E\ge u+v+3$\\
+7&1&$E\ge u+v+4$\\\bottomrule
+\end{tabular}
+\end{center}
+For the five inequalities, subtract the two coefficient vectors of labels 1 and 2. Every remaining mark coefficient is nonnegative and the constant is the displayed positive integer. Labels 1, 2 and 5 give the three exact identities. All 5,520 coefficient comparisons are checked directly on the twenty support grids.
+
+If $u,v\ge0$, every terminal label has nonnegative excess. By Lemma 1 every union walk has cost at least $t+\sum m_{ij}C_{ij}$. Every fixed system is a subgraph, whereas $W_0$ is available in every system. The lower and upper bounds therefore agree:
+\[
+ \boxed{d_\sigma=K+t+\sum_{i,j}m_{ij}C_{ij}.}
+\]
+On the support, $M_{H-1}=C-1$. Consequently
+\[
+ L_{H-1}^\sigma=K+r_{H-1}^\sigma+\sum m_{ij}(C_{ij}-1),\qquad
+ d_\sigma-L_{H-1}^\sigma=41+t-r_{H-1}^\sigma=G(\sigma).
+\]
+Other levels give at most 39 and $G(\sigma)\ge40$, so this is the unique minimizing level and $L_\sigma=L_{H-1}^\sigma$. This proves Theorem 1.\finish
+
+The same exact distance thus works in all rule systems for every classified placement, not only the original 575-move example. The distance still depends on the placement and on $K$. No independence of the event order is claimed for the distance itself.
+
+\sect{Two fixed systems are sufficient and necessary}
+Use $\sigma^0,\sigma^*$ from the first page. Let $\win(\sigma)$ denote the local pairs admitting some placement attaining $G(\sigma)$, as in [3]. Recomputing its six-row score array gives
+\[
+ |\win(\sigma^0)|=252,\qquad |\win(\sigma^*)|=60,\qquad
+ \win(\sigma^0)\cap\win(\sigma^*)=\mathcal U,
+\]
+where $\mathcal U$ is exactly the twenty-pair list. Every system has at least sixty eligible pairs.
+
+\panel{\key{Theorem 2. A sharp two-system test}\par
+For any admissible history pair in the domain of Section 1,
+\[
+ \bigl[\ \gap_\sigma(X)=G(\sigma)\text{ for every }\sigma\ \bigr]
+ \quad\Longleftrightarrow\quad
+ \bigl[\ \gap_{\sigma^0}(X)=41\text{ and }\gap_{\sigma^*}(X)=43\ \bigr].
+\]
+No single fixed rule system's maximum-attainment test has this property over the entire domain.}
+\subhead{Proof}
+The forward implication is immediate. For the reverse, the local pair lies in the displayed intersection and hence in $\mathcal U$. Maximum attainment forces 41 events. The common-walk bound in Section 4 excludes all marks outside the support. Its two necessity walks both belong to $\sigma^*$, so its gap of 43 forces $u,v\ge0$. Theorem 1 now proves universality.
+
+For any one fixed system, choose a pair in $\win(\sigma)\setminus\mathcal U$; this is possible because $60>20$. By [3, Lemma 1] it has a placement attaining that system's maximum. By [3, Theorem 4] this placement cannot be universal. Thus a single maximum-attainment test is insufficient. The claim concerns these attainment tests, not arbitrary procedures that inspect additional properties of the histories.\finish
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\sffamily\small}]
+\fill[sea!12] (-1,0) ellipse (2.1 and .95);
+\fill[rust!12] (1,0) ellipse (2.1 and .95);
+\draw[sea] (-1,0) ellipse (2.1 and .95);\draw[rust] (1,0) ellipse (2.1 and .95);
+\node at (-1.8,0){232};\node[font=\sffamily\bfseries] at (0,0){20};\node at (1.8,0){40};
+\node[text=sea] at (-1.5,1.35){$\sigma^0$: 252 pairs};\node[text=rust] at (1.5,1.35){$\sigma^*$: 60 pairs};
+\end{tikzpicture}\par
+\small\textbf{Figure 2.} Membership counts for local pairs. The overlap is the universal local family; the same full histories must also pass both gap tests.
+\end{center}
+For explicit failures of either single test, the archive gives a pair on $571\to530$ with paths $(2,37)$ and gaps $(41,42)$, and a pair on $571\to497$ with paths $(2,138)$ and gaps $(39,43)$, in $(\sigma^0,\sigma^*)$ order.
+
+\sect{Sharp bounds on events outside the central marks}
+Let $z=e+f$ count events on the two boundary sets, and let $n=41-b-c$ count events outside the central marks. These quantities count events with multiplicity.
+
+\panel{\key{Theorem 3. A sharp tradeoff}\par
+Every universal placement satisfies
+\[
+ 14\le a\le26,\qquad 0\le z\le12,\qquad
+ \boxed{n\le19-\left\lceil z/2\right\rceil.}
+\]
+For every integer $z=0,\ldots,12$, an admissible placement on the representative pair attains equality in the last bound. Both endpoints of the range for $a$ are attained.}
+\subhead{Proof of the bounds}
+Since $b\le41-a$ and $c\le a$, the two inequalities imply $3a\le80$ and $3a\ge42$. Add the inequalities to obtain
+\[
+                       2(b+c)\ge44+z.
+\]
+The central and boundary mark sets are disjoint, so $b+c+z\le41$. Hence $3z\le38$, giving $z\le12$. Integer rounding in $b+c\ge22+z/2$ gives the displayed bound on $n$. The construction in Section 9 proves sharpness for all thirteen values.
+
+If only marks $(1,4)$ and $(5,1)$ occur on the representative pair, then $b=41-a$, $c=a$ and $e=f=0$. The two inequalities reduce exactly to $14\le a\le26$, recovering the sharp result of [3, Theorem 5] and its realizable endpoint placements.\finish
+
+\begin{center}
+\begin{tikzpicture}[x=.38cm,y=.32cm,every node/.style={font=\sffamily\scriptsize}]
+\draw[->] (-.4,0)--(13,0) node[right]{$z$};\draw[->] (0,-.4)--(0,8.4);
+\foreach \x in {0,2,4,6,8,10,12}{\draw (\x,0)--(\x,-.13);\node[below] at (\x,-.13){\x};}
+\foreach \y/\lab in {1/13,3/15,5/17,7/19}{\draw (-.13,\y)--(12.3,\y);\node[left] at (-.13,\y){\lab};}
+\draw[sea,thick] (0,7)--(1,6)--(2,6)--(3,5)--(4,5)--(5,4)--(6,4)--(7,3)--(8,3)--(9,2)--(10,2)--(11,1)--(12,1);
+\foreach \x/\y in {0/7,1/6,2/6,3/5,4/5,5/4,6/4,7/3,8/3,9/2,10/2,11/1,12/1}{\fill[sea] (\x,\y) circle (.10);}
+\node[anchor=west] at (1,8.1){Maximum events outside central marks};
+\end{tikzpicture}\par
+\small\textbf{Figure 3.} The bound $19-\lceil z/2\rceil$ is attained at every integer $z$ shown. The vertical scale starts at twelve.
+\end{center}
+Thus at least 22 events must occupy the central marks. Up to nineteen events can use other permitted marks, a freedom absent from the two-mark construction.
+
+\sect{Realizing the tradeoff and checking the examples}
+Use matching background path zero on the following intervals, all in class $\DD$. Other background records remain fixed at their source vertices.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+Position&2&3&7&12&14&15&16&17&18\\\midrule
+Upper&441&273&383&57&289&242&47&428&285\\
+Lower&435&247&255&49&287&93&45&72&281\\
+Events&4&4&7&4&2&9&2&7&2\\\bottomrule
+\end{tabular}
+\end{center}
+Take paths 2 and 139 on $571\to497$. Assign all events on records $2,3,7,12,17$ to $A_H$, giving $a=26$. The remaining four records supply fifteen events to $B_H$.
+
+For a chosen $z\in\{0,\ldots,12\}$, let $k=\lceil z/4\rceil$. Choose the first $k$ records from $(2,3,12)$. Assign exactly $z$ of their events to $(0,5)$, filling the selected records in that order. On a partially filled record, place its remaining events first, at $(0,4)$. Those records contain no central events.
+
+On the remaining $A_H$ records assign exactly
+\[
+                         c=8+\lceil z/2\rceil
+\]
+events to $(1,4)$, with all other events at $(1,3)$. There is enough capacity because $26-4\lceil z/4\rceil\ge8+\lceil z/2\rceil$ for these thirteen values. On each record put the $(1,3)$ events before its $(1,4)$ events. Allocate the central events in increasing record order.
+
+In $B_H$, place the first event of record 15 at $(4,1)$ and its other eight events at $(5,1)$. Put all six events of records 14, 16 and 18 at $(5,1)$. Thus $b=14$ and $e=0$. Every record's two cut coordinates are nondecreasing along its fixed path, so the assignments define actual histories. Within each cut use increasing record and event order.
+
+The resulting counts satisfy
+\[
+ a=26,\quad b=14,\quad c=8+\lceil z/2\rceil,\quad e=0,\quad f=z,
+\]
+and $(u,v)=(0,2\lceil z/2\rceil-z)$. They are universal by Theorem 1 and attain $n=19-\lceil z/2\rceil$.
+
+\subhead{Distance comparisons with the earlier solver}
+The archive specifies nineteen histories: the thirteen constructions, the original balanced example, a split with $a=14$, two inequalities' counterexamples, and the two single-test counterexamples. The final distance solver of [1] is run on each in both fixed systems, giving 38 comparisons. One additional input changes the final background path on record 2. Its event marks remain the same, but its inversion count increases from 420 to 421; its distance is 576 instead of 575. This gives 39 solver comparisons and checks that the classifier uses event identities rather than ordinal positions when background paths differ.
+
+These examples check realizability and selected distances. The completeness of the classification comes from Theorem 1 and the closure certificate, not from enumerating these examples.
+
+\sect{Reproduction, limits and references}
+The package reconstructs covers and local paths from the five input tables of [3]. It retains exact digests of the source ZIP, standalone PDF and eight inherited data files. The previous six-row score array is recomputed, yielding all 1,304,064 entries and the two-system intersection. The local proof is new.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}\toprule
+Check&Count\\\midrule
+Universal local pairs&20\\
+Closure-certificate bytes, uncompressed&4,057,772\\
+Certificate labels&45,050\\
+Initial states and label-edge closures&20 / 225,532\\
+Terminal labels and coefficient comparisons&160 / 5,520\\
+Coherent necessity walks&40\\
+Edges in all terminal witness walks&2,000\\
+Recomputed inherited scores&1,304,064\\
+Aggregate count tuples checked&1,370,754\\
+Tuples satisfying the two inequalities&12,656\\
+Earlier-solver distance comparisons&39\\\bottomrule
+\end{tabular}
+\end{center}
+The aggregate tuples specify the six counts of central, boundary and other events in the two support rectangles. They are formal nonnegative counts summing to 41; the number 12,656 is not a count of realizable full histories. The actual-history classifier validates the stated domain, extracts marks and tests Theorem 1 without choosing any rule digits.
+
+The code uses integer arithmetic, Python's standard library and a C++17 compiler. Verification processes inherit an address-space ceiling of 27,500,000,000 bytes. Normal verification checks the supplied certificate. A separate option regenerates it and compares all bytes. The archive gives the format, programs, execution logs and a review record. The computations share finite inputs; independent scientific verification remains open.
+
+The two-retained-record case is still open. The present classification decides universality for a supplied admissible history pair. Counting all labeled histories or all realizable multiplicity arrays is a separate question.
+
+\subhead{References}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.26 --- Exact Rewrite Distance by Searching at Most Two of 65 Records. SD Lab LLC. \bref{10.5281/zenodo.25125078}\par
+[2] Okino, K. (2026). Generative Structural Theory v3.27 --- Three Events Suffice to Detect Incompatible Crossing Minima. SD Lab LLC. \bref{10.5281/zenodo.25125092}\par
+[3] Okino, K. (2026). Generative Structural Theory v3.29 --- One Pair of Histories Attains the Maximum Rewrite Gap in Every Rule System. SD Lab LLC. \bref{10.5281/zenodo.25149677}\par}
+\end{document}
