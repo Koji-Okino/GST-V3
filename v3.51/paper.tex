@@ -1,0 +1,228 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref}
+\DisableLigatures{encoding = T1, family = pcr}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.51 — Two Scales in the Linear Correction to Cost Trace Counts},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25215076},pdfkeywords={Cost traces, Rectangular grids, Asymptotic enumeration, Weighted lattice paths, Path entropy, Transition scales, Variational formula}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.51}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 16 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.08}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.51\par}
+{\sffamily\bfseries\color{ink}\fontsize{16}{21}\selectfont
+Two Scales in the Linear Correction\\to Cost Trace Counts\par}
+\vspace{5pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25215076}\par}
+\subhead{Abstract}
+Adding one column to a square changes the logarithmic deficit by $O(\log n)$. Adding two lowers it by $n\log 2+o(n)$. We resolve the linear term left open by [2]. Path multiplicity competes with turn costs at width $\sqrt n$. At width $n^{3/4}$, the geometric loss contributes on the same linear scale, but the paths of relevant weight are already subexponential in number.
+
+\subhead{The count}
+Order $[n+2]\times[m+2]$ coordinatewise, $m=n+d$, $n\ge2$, $d\ge0$ integers. A route grows an order ideal and an order filter from empty to full, adding a cell to one set per move. Cost starts at the area, falls by one on each cell's first addition and rises by one on its second. A trace records every cost including the initial one. Routes distinguish the set and cell at each move. Let $M(n,m)$ count traces with the smallest positive number of routes. With natural logs write
+\[
+ \Delta=nm-\log M(n,m),\quad F_n(d)=(\Delta-n\log n)/n,\quad C_0=\log(2\pi)-1 .
+\]
+\panel{\key{Main consequence.} If $d/n^{3/4}\to t\in(0,\infty)$, then
+\[
+ F_n(d)\longrightarrow C_0+\kappa t^{4/3},\qquad
+ \kappa=\frac{3}{96^{1/3}}\int_0^1[x(1-x)]^{1/3}\dd x.
+\]
+For $t=0$ there is no common limit. Even the fixed gaps $0,1,2$ give $C_0,C_0,C_0-\log 2$, respectively.}
+The scale $n^{3/4}$ concerns the residual after subtracting $n\log n$. The leading deficit changes scale at $(n\log n)^{3/4}$ as proved in [2]. Theorem 1 below includes the smaller transition and gives a single uniform estimate.
+
+\sect{The uniform expansion}
+Put $b(x)=x(1-x)$. For $s\ge0$, $0<x<1$ and $0\le u\le1$, define
+\[
+ L_s(u)=\log(1+e^{-s^2 b(u)/2}),\quad
+ B_s(x,u)=\frac{s^2(u-x)^2}{2b(x)},\quad
+ \Psi(s)=\int_0^1\max_{0\le u\le1}\{2L_s(u)-B_s(x,u)\}\dd x .
+\]
+Here $u$ is height divided by strip width. Write $h_0=0$ and
+\[
+ h_d=2\log\left(2\cos\frac{\pi}{d+2}\right)\quad(d\ge1).
+\]
+\panel{\key{Theorem 1.} For every fixed $C>0$, uniformly over integers $0\le d\le Cn^{3/4}$,
+\[
+ \boxed{\displaystyle F_n(d)=C_0+\kappa\,\frac{d^{4/3}}n-\Psi(d/\sqrt n)+\log4-h_d+o(1).}
+\]}
+\subhead{Reading the formula}
+The maximum lies in $[0,\log4]$ by testing $u=x$ and dropping the penalty. It is continuous in $s$ for each interior $x$. At $s=0$ it equals $\log4$. As $s\to\infty$ a maximizing $u$ must approach $x$ because the penalty stays bounded, so $L_s(u)\to0$. For $s>0$ every fixed choice of $u$ gives a strictly decreasing objective in $s$ at interior $x$, including $u=0,1$ by the penalty. Testing the later maximizer at an earlier argument proves strict decrease of the maximum. Dominated convergence gives continuity and the two limits for $\Psi$.
+\begin{center}\begin{tabular}{ll}
+\toprule Gap regime & Limit of $F_n(d)$\\\midrule
+Fixed $d$ & $C_0-h_d$\\
+$1\ll d\ll\sqrt n$ & $C_0-\log4$\\
+$d/\sqrt n\to s\in(0,\infty)$ & $C_0-\Psi(s)$\\
+$\sqrt n\ll d\ll n^{3/4}$ & $C_0$\\
+$d/n^{3/4}\to t\in(0,\infty)$ & $C_0+\kappa t^{4/3}$\\\bottomrule
+\end{tabular}\end{center}
+It suffices to prove these five rows. From any sequence violating uniformity one can extract a constant gap or a diverging gap, then limits of $d/\sqrt n$ in $[0,\infty]$ and $d/n^{3/4}$ in $[0,C]$. Since $h_d\to\log4$, the corresponding row contradicts the violation.
+
+\sect{A path-independent term to linear accuracy}
+For $d>0$ use the exact decomposition of [1, Sections 1--2] and [2, Sections 1--2]. Paths $P$ take horizontal and vertical steps from $(0,0)$ to $(n,m)$ in $0\le j-i\le d$. Interpolate $x=i/n$ on horizontal steps with $y=j/m$ constant. Write
+\[
+ D(y\Vert x)=y\log(y/x)+(1-y)\log((1-y)/(1-x)),\quad J=\int_0^1D(y\Vert x)\dd x.
+\]
+Use continuous endpoint conventions in $y$. We have $2(y-x)^2\le D\le(y-x)^2/b(x)$. For each maximal horizontal run $(l,j)\to(r,j)$ put $a=j-r$, $v=m-j$, $w=n-r$. Then
+\[
+ M=\sum_P W(P),\qquad nm-\log W=E+A+nmJ+R ,
+\]
+\[
+ A=\sum_{\rm runs}\sum_{k=l+1}^r\log((k+v)/k),\quad
+ R=\sum_{\rm runs}R_{lrj},\quad R_{lrj}=\sum_{k=r+1}^j\log((k+v)/(k+w)).
+\]
+By [2], $a(d-a)/m\le R_{lrj}\le a(d-a)/n$. Also $n+1\le k+v\le m$ in $A$ since $j\le l+d$. Thus $A=n+O(d+\log n)$ by Stirling's formula.
+
+\subhead{Binomial errors}
+With $H(p)=-p\log p-(1-p)\log(1-p)$, $E$ sums $e_B(k)=BH(k/B)-\log\binom Bk$ with $(B,k)=(n,i)$ on vertical and $(m,j)$ on horizontal steps. The sequence has variation $O(\log B)$ since it is symmetric, zero at the ends and increasing to the center. Indeed the forward difference equals $g(B-k-1)-g(k)$ with $g(z)=z\log(1+1/z)$ increasing and $g(0)=0$. Stirling gives, for $0<k<B$,
+\[
+ e_B(k)=\tfrac12\log(2\pi B b(k/B))+O(1/k+1/(B-k)).
+\]
+Summing via $\log((B-1)!)$ gives $\sum_{k=0}^B e_B(k)=\tfrac B2(\log B+\log(2\pi)-2)+O(\log B)$. On vertical steps compare $i$ to $\min(j,n)$, on horizontal steps compare $j$ to $i$. Each shift is at most $d$ and crosses each index boundary at most $d$ times per direction of step. The missing tail costs $O((d+1)\log m)$. Thus uniformly in our range
+\[
+ E+A=n\log n+C_0n+O((d+1)\log m),\quad
+ F_n(d)=C_0-n^{-1}\log Z+o(1),\quad Z=\sum_P e^{-nmJ-R}. \tag{1}
+\]
+
+\sect{Widths below the square root}
+\subhead{Fixed gaps}
+For bounded positive $d$, $|y-x|\le(d+1)/n$ and $nmJ=O_d(\log n)$. Indeed integrate the quadratic upper bound on $[1/n,1-1/n]$. At the left end, if $x,y\le h=O(1/n)$, then $D\le h\log(h/x)+2x$, with integral $O(n^{-2})$ on the first cell. Reflect at the right end. Also $R\le d^2/4$ since there are at most $n$ runs.
+
+Hence $\log Z$ differs by $O_d(\log n)$ from the log count of walks of length $2n+d$ from 0 to $d$ on the chain $0,\ldots,d$. Its adjacency matrix has orthogonal eigenvectors with entries $\sin((j+1)k\pi/(d+2))$ and eigenvalues $2\cos(k\pi/(d+2))$, $1\le k\le d+1$, by the sine addition formula. The two extreme eigenvalues contribute equally by parity and with positive sign to the endpoint entry. All others have strictly smaller modulus. Thus $\log Z=nh_d+O_d(\log n)$.
+
+For $d=1$ the unique path alternates, starting and ending vertically. With $B_l=\prod_{i=0}^l\binom li$, the binomial product is $B_n B_{n+1}$ and the run divisors multiply to $(n+1)^n/n!$. Since $B_{n+1}/B_n=(n+1)^n/n!$, this gives $M(n,n+1)=B_n^2$. By [1, Section 4], $M(n,n)=B_nB_{n-1}$. The ratio is $n^n/n!$, so the two deficits differ by $\tfrac12\log(2\pi n)+O(1/n)$, proving the square assertion.
+
+\subhead{Growing gaps with $d=o(\sqrt n)$}
+The trivial count gives $\log Z\le(2n+d)\log2$. Fix an integer $w\ge1$. At each level $k=0,\ldots,d-w$ insert a return walk in $[k,k+w]$, then step up to the next level. After the last return climb $w$ steps to $d$. Distribute the $n$ horizontal steps as equally as possible among these $d-w+1$ returns, with cumulative boundaries $\lfloor kn/(d-w+1)\rfloor$.
+
+On block $k$, $|d x-k|=O_w(1)$, so $|y-x|=O_w(1/n)$ and $nmJ=O_w(\log n)$. Also $R\le d^2/4=o(n)$. The same spectral argument gives at least $c_w e^{rh_w}$ returns of length $2r$ for some $c_w>0$ independent of $r$. Block lengths are prescribed, so choices are injective. Consequently $\liminf n^{-1}\log Z\ge h_w$. Let $w\to\infty$.
+
+\sect{An upper bound at the square-root scale}
+Suppose $d/\sqrt n\to s\in(0,\infty)$. At each step use the starting height $h=j-i$ and $u=h/d$. Let $p(h)=s^2 b(h/d)$. All error terms below are uniform over paths for this sequence.
+
+\subhead{Charging changes of direction}
+Every horizontal run ends with a change to a vertical step, including the last run by the strip constraint. At that change $h=a$, so
+\[
+ R=\sum_{H\to V}p(h)+o(n)
+   =\tfrac12\sum_{\rm changes}p(h)+o(n). \tag{2}
+\]
+The first equality follows from the two run bounds since $d^2/n,d^2/m\to s^2$. For the second, changes alternate in type and the total variation of $p$ along the path is at most $(2n+d)s^2/d=o(n)$. Pair consecutive changes and allow one bounded unpaired term.
+
+Starting vertically, give each next step probability proportional to $1$ for continuing or $\exp(-p(h)/2)$ for changing. At a boundary keep both probabilities and kill any walk that leaves the strip. The sum of probabilities $Q(P)$ for our paths is at most one. Hence
+\[
+ -R=\log Q(P)+\sum_{\rm steps} L_s(h/d)+o(n).
+\]
+The first step changes this formula by at most $\log2$. For each level edge $k\to k+1$ there is exactly one more ascent than descent. Matching opposite crossings changes their $L_s$ values by $O_s(1/d)$ per pair. The $d$ unmatched steps cost $O(d)$. Thus the sum equals twice the horizontal sum up to $o(n)$.
+
+\subhead{Localizing the displacement}
+Fix $I=[\delta,1-\delta]$, $0<\delta<1/4$. On each horizontal cell starting at $x=i/n\in I$,
+\[
+ nm\int_x^{x+1/n}D(y\Vert z)\dd z=B_s(x,u)+o(1).
+\]
+Indeed $y-x=d(u-x)/m$ and the quadratic Taylor term in $D$ has coefficient $1/(2b(x))$ with uniformly bounded cubic remainder on a compact interior interval. Discarding the nonnegative displacement outside $I$ and bounding $2L_s$ there by $\log4$ gives
+\[
+ \limsup n^{-1}\log Z\le\int_I\max_u(2L_s(u)-B_s(x,u))\dd x+2\delta\log4 .
+\]
+Here we summed $Q(P)$ after bounding every remaining exponent by the same Riemann sum. Send $\delta\downarrow0$.
+
+\sect{A matching family at the square-root scale}
+Partition $I$ into finitely many intervals. On each interval choose a constant $u$ maximizing $2L_s(u)-B_s(x,u)$ at its midpoint. Uniform continuity on $I\times[0,1]$ lets these choices approximate the integral of the maximum arbitrarily well as the mesh decreases. We construct paths realizing this lower bound.
+
+\subhead{Balanced words}
+Fix $q\ge1$ and put $\rho=e^{-s^2 b(u)/2}$. For words of length $q$ in two directions weight every internal change by $\rho$. Let $a_k$ be their total weight at $k$ horizontal letters. Then $\sum a_k=2(1+\rho)^{q-1}$. Concatenate two words with $k$ and $q-k$ horizontal letters. Symmetry and Cauchy--Schwarz give total weight for balanced words of length $2q$ at least
+\[
+ \rho\sum_{k=0}^q a_k^2\ge\frac{4\rho(1+\rho)^{2q-2}}{q+1}.
+\]
+Including an incoming change costs at most one more factor $\rho$. Thus the log weight per horizontal step is at least $2L_s(u)-O_s(\log(q+1)/q)$.
+
+\subhead{Embedding the words}
+Round interval boundaries to horizontal indices. Choose the starting height nearest $du$ clipped to $[q,d-q]$. Every balanced word stays inside the strip and returns to this height. Reserve $d$ horizontal steps at the start of each interval for a connector. Descend by horizontal steps or ascend vertically to the new height, then fill the remaining horizontal budget with two-step returns. Fill the rest of the interval by arbitrary balanced words and fewer than $q$ two-step returns. These choices give distinct paths. For fixed partition and $q$ the connectors and remainders use $O(d+q)$ steps per interval at bounded interior cost per step.
+
+Throughout each word $h/d=u+O(q/d)$. By (2) and the cell estimate, the log contribution per $n$ from the interior is bounded below by the integral of $2L_s(u)-B_s(x,u)$ with these piecewise choices, up to $O_s(\log(q+1)/q)+o(1)$.
+
+At the left end use vertical-horizontal pairs at height zero. At the right end climb to $d$ and use horizontal-vertical pairs. On the left $|y-x|\le (dx+2)/n$, with the reflected bound on the right. As in Section 3 the first and last cells cost $O(1)$ each in $nmJ$. The remaining end cells cost $O(d^2\delta^2+\log n)$ by integration, and end turns cost $O_s(\delta n+1)$ in $R$. Let $n\to\infty$, then $q\to\infty$, refine the partition and send $\delta\downarrow0$. This proves $n^{-1}\log Z\to\Psi(s)$.
+
+\sect{Counting paths above the square-root scale}
+Assume $\sqrt n\ll d\le Cn^{3/4}$. Write $S=nmJ+R$ and $S_*=\min_P S$. The construction of [2, Section 2] gives $S_*=O_C(n)$. We first show
+\[
+ \log Z=-S_*+o(n). \tag{3}
+\]
+\subhead{Few runs at bounded linear cost}
+Fix $A>0$ and consider paths with $S\le An$. Then $J\le A/m$. Put $\eta=(\sqrt n/d)^{1/2}\to0$. Discard maximal horizontal runs of normalized length $\ell>\eta d/n$, and runs containing no point with $|y-x|\le\eta d/n$. Since a run costs at least $\ell^3/6$ in $J$ by integrating $2(y-x)^2$, the total discarded length is
+\[
+ O_A\left(\frac{n}{\eta^2d^2}\right)=o(1).
+\]
+Fix $I=[\delta,1-\delta]$ as before. A remaining run wholly inside $I$ with midpoint $x_0$ satisfies
+\[
+ \frac{a}{d}=x_0+\frac{m(y-x_0)-n\ell/2}{d}=x_0+O(\eta).
+\]
+It pays at least $c_\delta d^2/n$ in $R$ for large $n$. Thus there are $O_{A,\delta}(n^2/d^2)=o(n)$ such runs. Discarded runs number $o(n)$ since each has length at least $1/n$. The rest number at most $2\delta n+O(1)$, including boundary crossings. Letting $\delta$ decrease proves that the maximum number of runs is $o(n)$ uniformly on this family.
+
+A path with $k$ horizontal runs has $2k$ changes because it starts and ends vertically. Choosing the change locations gives at most $\binom{2n+d}{2k}$ words. Summing for $k=o(n)$ gives $\exp(o(n))$ by $\binom Nj\le(eN/j)^j$ for $j>0$.
+\subhead{Removing the tail}
+Choose $A$ so large that $An>S_*+(2n+d)\log2+n$ eventually. The remaining paths contribute at most $e^{-S_*-n}$, while one minimizing path gives $e^{-S_*}$. This proves (3). It remains to find $S_*/n$.
+
+\sect{The geometric cost at linear precision}
+Pass to $d/n^{3/4}\to t\in[0,C]$ while $d/\sqrt n\to\infty$. Set $\alpha=t^2$. We show
+\[
+ S_*/n\longrightarrow \kappa t^{4/3}.
+\]
+For $t>0$ use the retained runs of Section 6 on a minimizing path. The missed length in $I$ is $o(1)$, including at most two short crossing pieces. Uniformly on the retained runs, with $z=\sqrt n\,\ell$,
+\[
+ \frac{nm}{n}\int_{\rm run}D\dd x\ge(1-o(1))\ell\frac{z^2}{24b(x_0)},\qquad
+ \frac{R_{lrj}}n=(1+o(1))\ell\,\frac{\alpha b(x_0)}z .
+\]
+The first bound uses Taylor expansion and $\int(y-x)^2\dd x\ge\ell^3/12$. The second uses $a/d=x_0+o(1)$. Minimize the sum of the two densities at $z=(12\alpha b(x)^2)^{1/3}$ to get $3(\alpha^2 b(x)/96)^{1/3}$. Integration and $\delta\downarrow0$ give the lower bound. For $t=0$ use nonnegativity.
+
+\subhead{Construction including the rounded endpoints}
+Fix any positive continuous $z$ on $I$. Divide $I$ into $\lceil\sqrt n\int_I 1/z\rceil$ intervals of equal mass for density $1/z$. On the left use nodes $\delta(i/L)^2$ with $L=\lfloor\sqrt{n\delta}/2\rfloor$, $0\le i\le L$, for sufficiently large $n$. Reflect on the right. Round all nodes down to multiples of $1/n$. For each interval $[l/n,r/n]$ of midpoint $x_0$ choose $j=\max(r,\min(l+d,\lfloor mx_0\rfloor))$. All gaps have $O(\sqrt n)$ rows, hence fit. Heights $j$ are nondecreasing, so vertical connectors stay in the strip.
+
+On $I$, $\sqrt n\,\ell=z(x_0)+o(1)$ uniformly by the mean value theorem. Clipping is inactive there and on the adjacent end intervals since $d\gg\sqrt n$. Midpoints there are separated by $\Omega_\delta(n^{-1/2})$ for fixed $z$, so no interior runs merge. The midpoint error is $O(1/n)$. Thus the interior limit is the integral of $z^2/(24b)+\alpha b/z$, also for $\alpha=0$ by the direct run bound.
+
+At each end gap $i$ has width $O(i/n)$ and distance at least a constant times $(i-1)^2/n$ from the endpoint for $i\ge2$, since $4/n\le\delta/L^2\le16/n$ eventually. Clipping gives $l/n-1/m\le y\le r/n$. Thus $D=O(1/n)$ except on the outermost cells of total width $O(1/n)$ handled as in Section 3. The ends cost $O(\delta+1/n)$ in $mJ$ and $O_C(\sqrt\delta)$ in $R/n$ even after mergers. For $t>0$ take the minimizing $z$ and send $\delta$ to zero. For $t=0$ first send a constant $z$ to zero at fixed $\delta$, then take $\delta\downarrow0$. This proves the claim and completes Theorem 1.\finish
+
+\sect{Finite examples and checks}
+At $n=256$, the two-column gap has a smaller normalized residual than the square. The gap $d=16$ is exactly $\sqrt n$ and $d=64$ is exactly $n^{3/4}$. The last column gives the limiting expression along the indicated sequence.
+\begin{center}
+\begin{tabular}{rrll}
+\toprule $d$ & $F_{256}(d)$ & Sequence & Limit\\\midrule
+0 & 0.841842 & square & $C_0$\\
+1 & 0.856264 & fixed & $C_0$\\
+2 & 0.193453 & fixed & $C_0-\log 2$\\
+3 & $-0.042264$ & fixed & $C_0-h_3$\\
+16 & $-0.092993$ & $d\sim\sqrt n$ & $C_0-\Psi(1)$\\
+64 & 1.286484 & $d\sim n^{3/4}$ & $C_0+\kappa$\\\bottomrule
+\end{tabular}
+\end{center}
+\subhead{Evaluating the smaller transition}
+For $x\le1/2$ reflect any $u>1/2$ to $1-u$, then clip to $x$ if larger. Neither operation decreases the objective. By symmetry $\Psi(s)$ is the average over $0<x<1/2$ of the maximum over $0\le r\le1$ of
+\[
+ 2L_s(rx)-s^2x(1-r)^2/(2(1-x)).
+\]
+The absolute partial derivatives in $x,r$ are at most $3s^2,3s^2/2$, respectively. With $N$ midpoint cells in $x$ and $r=k/N$ for $0\le k\le N$, the error in exact arithmetic is at most $3s^2/(2N)$ by nearest-point distances. At $s=1$, $N=2048$ gives $\Psi(1)\approx1.30958$ and $C_0-\Psi(1)\approx-0.47170$. The difference from the finite row at 16 is substantial.
+\subhead{Reproducible checks}
+The grid table uses exact integer sums followed by 50-digit arithmetic. At state $(i,j,u)$, $u$ stores the previous dimension, initially zero. A horizontal step multiplies the weight by $\binom{u+m-j}{u}$ and sets $u=j$. A vertical step multiplies by $\binom{u+n-i}{u}$ and sets $u=i$ [1]. The program compares this recursion against enumeration of 5,794 paths on 30 grids, checks 315,315 local products with rational arithmetic and checks the one-column ratio at six sizes.
+
+For the strip count it compares 300 integer recursions against the sine expansion. It also enumerates all binary words of lengths one through eight at three rational change weights to check the total weight and the Cauchy--Schwarz estimate in Section 5. The finite tables illustrate the scales. They give no bound on convergence rates or certified decimal rounding.
+\subhead{Scope}
+The error in Theorem 1 is uniform on every fixed multiple of $n^{3/4}$. The proof does not estimate an order-$n$ remainder for $d/n^{3/4}\to\infty$. The larger leading transition is treated in [2].
+\subhead{References}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.48 --- Growth per Cell on Rectangular Grids of Arbitrary Aspect Ratio. SD Lab LLC. \bref{10.5281/zenodo.25198475}\par
+[2] Okino, K. (2026). Generative Structural Theory v3.50 --- The Transition from Squares to Rectangles in Cost Trace Counts. SD Lab LLC. \bref{10.5281/zenodo.25198545}\par}
+\end{document}
