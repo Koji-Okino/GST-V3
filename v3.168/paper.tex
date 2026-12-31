@@ -1,0 +1,815 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=29mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{colortbl}
+\usepackage[protrusion=false]{microtype}
+\usepackage{booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.168 — A Linear Differential System for Five Binary Forms and the Exclusion of Degree 23 at Gap Two},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25687352},pdfkeywords={Binary forms, Vandermonde products, Linear differential systems, Riccati equations, Polynomial identities, Interpolation, Reconstruction}}
+% Preserve large parentheses when the PDF is copied as text.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.168}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 28 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt}\setlength\emergencystretch{1.5em}\linespread{1.46}\raggedbottom\renewcommand{\arraystretch}{1.14}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{\mbox{DOI #1}}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Res}{\operatorname{res}}
+\hyphenation{dif-fer-en-tial real non-ic non-ics}
+\setcounter{MaxMatrixCols}{13}\begin{document}
+\righthyphenmin=3\relax\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax
+% Keep the cases delimiters when copying text.
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\disc}{\operatorname{disc}}
+\frenchspacing
+{\sffamily\bfseries\large\color{sea}Generative Structural Theory v3.168\par}
+\medskip
+{\sffamily\bfseries\LARGE\color{ink}\raggedright A Linear Differential System for Five\\Binary Forms and the Exclusion of\\Degree 23 at Gap Two\par}
+\medskip
+Koji Okino $\cdot$ SD Lab LLC\quad 28 December 2026\\
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\quad \bref{10.5281/zenodo.25687352}
+\begingroup\linespread{1.30}\selectfont\subhead{Abstract}
+
+Let five distinct real binary forms of degree n include zero and have gcd one. Let d be the degree of the gcd of their ten triple Vandermonde products. When the differences span four dimensions, we prove that a gap of two between 7n and 3d requires n at least 26. In degree 23 this gives d at most 52. A linear differential system for three labels and polynomial square conditions exclude the remaining cases.
+
+At gap two, local data at three labels give a stronger dimension bound. In degree 26 a pole count and a conic identity for three products of split factors leave two integer patterns up to relabelling.
+
+For nonics with d equal to 18, we give an explicit reconstruction over an extension of degree at most two for the 18 unresolved choices of six records. For two profiles at total real multiplicity two, the dimension bounds for the normalized inputs decrease to two and three.
+
+\subhead{Keywords}\raggedright
+
+Binary forms, Vandermonde products, Linear differential systems, Riccati equations, Polynomial identities, Interpolation, Reconstruction.
+
+\par\endgroup
+
+\sect{Three labels at gap two}
+
+Let five distinct real binary forms of degree $n$ include zero and have gcd one. Take their class $F$ modulo common translation, in the quotient of $\R^5$ by the constant vector. Identify nonzero common scalings. Suppose the differences span four dimensions. Put
+
+\[
+\begin{gathered}
+d_{ij}=F_i-F_j,\quad
+\mathcal D=\gcd_{i<j<k}(d_{ij}d_{jk}d_{ki}),\quad
+d=\deg\mathcal D,\qquad g=7n-3d .
+\end{gathered}\tag{1}
+\]
+
+At a geometric root of $\mathcal D$ there are exactly two values. Index the split by the smaller block $s$. For its indicator class $v_s$ take $P_s$ to be the gcd of the entries after projection modulo $v_s$. Its order is the minimum order of a difference inside a block. As in [1, (1)--(2)], adding a label from the other block gives that order in $\mathcal D$. Use the following notation up to constant factors.
+
+\[
+\begin{gathered}
+P=\prod_i P_i,\qquad B=\prod_{i<j}P_{ij},\qquad \mathcal D\sim PB,\\
+Q_{ij}=d_{ij}/\prod_{s:\,|s\cap\{i,j\}|\ne1} P_s,\qquad Q=\prod_{i<j}Q_{ij},\\
+a_i=\deg P_i,\quad A=\sum_i a_i,\quad w_{ij}=\deg P_{ij},\\
+e_{ij}=\deg Q_{ij},\qquad r_i=\sum_{j\ne i}e_{ij}.
+\end{gathered}\tag{2}
+\]
+
+\panel{\key{Theorem 1.} At gap two each triple gives a linear differential system. The family modulo source projectivity has dimension at most $\lfloor(12A-23)/10\rfloor$. In addition $3e_{ij}\le a_i+a_j+r_i+r_j-2$ for every pair.}
+
+\cont{The differential data}
+
+Assume $g=2$ through Section 3. By [1, Theorems 1 and 2] and [2, (58)--(62)], $n=3A+2\ge23$, $\deg B=2n$, $a_i\ge1$, and $Q$ is squarefree of degree four with $Q_{ij}\mid P_{ij}$. We have
+
+\[
+\begin{gathered}
+w_{ij}=A-1-a_i-a_j+(r_i+r_j-e_{ij})/2,\\
+f_i'=a+b_1 f_i+c f_i^2+u f_i^3,\qquad x_i=f_i+c/(3u),\\
+U=uPB,\qquad \deg U=A-2,\qquad U\ne0 .
+\end{gathered}\tag{3}
+\]
+
+Here $f_i$ are local representatives. Derivatives and differential coefficients use the source coordinate. The form $U$ uses the original frame. Scaling all entries by a function scales $u$ by its inverse square. The differential $T_{ij}=u(x_i^2-x_j^2)$ is invariant under this scaling and common translation. For distinct $i,j,k$ write $l,m$ for the other labels. Set $D=PQ$, $Y_{ij}=DT_{ij}$. By [1, (11)],
+
+\[
+\begin{aligned}
+ W_{ijk}&=Y_{ij}Y_{ik}'-Y_{ik}Y_{ij}'+2Y_{ij}Y_{ik}Y_{jk}/D\\
+ &\sim(P_l P_m P_{lm})^2 Q_{ij}Q_{ik}Q_{jk}.
+\end{aligned}\tag{4}
+\]
+
+Choose infinity off the splits and take monic factors. The principal parts give [1, (10)]
+
+\[
+\begin{gathered}
+3T_{ij}=\Omega_i-\Omega_j,\qquad
+\Omega_i=H_i/P_i+\sum_{h\ne i} Q_{ih}'/Q_{ih},\\
+\deg H_i=a_i-1,\qquad [t^{a_i-1}]H_i=-4A-2-r_i .
+\end{gathered}\tag{5}
+\]
+
+By (4), $T_{ij}$ cannot vanish identically. It vanishes at every root of $Q_{ij}$ by [1, Section 1]. Those logarithmic poles cancel in (5). The remaining pole degree is at most $a_i+a_j+r_i+r_j-2e_{ij}$. The differential has degree $-2$, proving the pair inequality.
+
+\cont{A polynomial solution for every triple}
+
+Put $G=P_lP_mP_{lm}$, $p=d_{kj}/G$, $q=d_{ij}/G$, and $R=(\log(Q_{ij}Q_{ik}Q_{jk}))'$. The two forms $p,q$ are coprime. Indeed a common zero of the differences puts the triple together, with the minimum order precisely that of $G$ by (2) and the support of $Q$. We claim
+
+\[
+6\binom{p}{q}'=
+\left[
+\begin{pmatrix}
+-2\Omega_i-\Omega_j&\Omega_j-\Omega_k\\
+\Omega_j-\Omega_i&-\Omega_j-2\Omega_k
+\end{pmatrix}
++3R I_2\right]\binom{p}{q}.\tag{6}
+\]
+
+Normalize $f_i=1,f_j=0$, so $f_k=z=p/q$. In this frame $a=0,c=-b_1-u$. Put $L=3T_{ij}$ and $M=3T_{ik}$. Direct substitution gives
+
+\[
+\begin{gathered}
+L=u-2b_1,\qquad M=(1-z)(L+3zu),\\
+6z'=6z(z-1)(uz-b_1)=Lz^2-2Mz+M-L .
+\end{gathered}\tag{7}
+\]
+
+This is the quotient equation of (6), so the discrepancy is a rational scalar times the column. At a singleton of order $m_0$ the polar matrix multiplies $p$, $p-q$ or $q$ according to the label $i,j,k$, respectively. That difference vanishes to order at least $m_0$. An outside singleton contributes no pole.
+
+At a residual root with one endpoint in the triple the same argument applies with order one. With two endpoints the residue of the displayed matrix before adding $3R I_2$ acts by $-3$ on the collision line. The added term cancels this residue. Thus the scalar is regular at all finite points by coprimality. At infinity it is $O(1/t)$ by a component of full degree. It vanishes. The same proof works with one simple marked point at infinity, omitting its partial fraction in (5).
+
+\cont{How much data determine the other two entries?}
+
+Let $T=\{i,j,k\}$ and let $e_T$ count residual roots with at least one endpoint in $T$. If $e_T>0$ there is at most one polynomial solution line of (6). In fact, two independent columns would have a nonzero determinant whose logarithmic derivative is the trace of the coefficient matrix divided by six. At an incident residual root its residue would be $-1/3$ or $1/3$. A logarithmic derivative of a rational function has integer residues. Proportional solutions have constant ratio by differentiation.
+
+Even for $e_T=0$ the solution space has dimension at most two by evaluation at an ordinary point. For fixed $z$ the first line of (7) recovers the normalized $u,b_1$. Each missing entry $y$ must solve
+
+\[
+y'=y(y-1)(uy-b_1),\qquad
+ u=\frac{M-(1-z)L}{3z(1-z)} .\tag{8}
+\]
+
+We show that only finitely many rational functions $y$ can occur as the entry of a realization. Each has a distinguished pole among the zeros of $u$. For a missing label $l$, at a root of $P_l$ of multiplicity $m_0$ the denominator $d_{ij}$ has order $m_0$, so $y$ has a pole of that order. Return locally to the frame that divides the normalized entries by $y$. In this frame label $l$ is one and label $j$ is zero. The cubic and linear coefficients are $\widehat u=u y^2$ and $\widehat b=b_1-y'/y$.
+
+By [1, (5)--(8)] and [2, (52)--(58)], $\widehat b$ has residue $m_0$ and at most a simple pole. For $m_0>1$, $\widehat u$ has pole order exactly $m_0$. Otherwise $\widehat c=-\widehat b-\widehat u$ would also have pole order at most $m_0-1$. Every term of the cubic differential in [2, (52)] would then have pole order at most $3m_0-3$, contradicting equality in its pole bound.
+
+\cont{Uniqueness at a selected pole}
+
+Choose a multiple root if available. Otherwise the residues $\mu$ of $\widehat u$ at the $a_l$ simple roots sum to $2a_l-r_l-4A-2<-a_l$ by [1, (8)]. Choose a root with $\operatorname{Re}\mu<-1$. In either case the order of the zero of $u$ is exactly $m_0$.
+
+If a second candidate $\widetilde y$ selects the same point, the orders agree. The quotient $v=\widetilde y/y$ is a local unit satisfying $v'=v(v-1)(\widehat u v-\widehat b)$. Its value must be one at a multiple root by the highest pole. At a simple root $p$ a different value would satisfy $v(p)=1/\mu$. The second residue would be $v(p)^2\mu=1/\mu$. Its modulus is less than one, contradicting the selection rule.
+
+If $v-1$ were nonzero, its logarithmic derivative would now have a higher pole or a residue $\mu-1$ of negative real part at its zero. Both are impossible. Thus $v=1$. There are finitely many choices because $u\ne0$. The normalized entries recover the primitive tuple by clearing denominators and removing the gcd.
+
+For fixed degrees let $s_T=\sum_{i\in T}a_i$. The data in (5) for $T$ cost $s_T$ singleton roots, $e_T$ residual roots and $s_T-3$ free coefficients. Fix three distinct singleton points from these labels by projectivity over the complex numbers. Allow an extra scalar if $e_T=0$. Thus
+
+\[
+\dim\le\min_T\{2s_T+\max(1,e_T)-6\}
+\le\lfloor(12A-23)/10\rfloor .\tag{9}
+\]
+
+Indeed each label occurs six times and each residual edge meets nine triples. At most one triple misses all edges. The sum of the ten bounds is therefore at most $12A+4\cdot9+1-60=12A-23$. The data are algebraic on multiplicity strata and their fibers after specifying the solution line are finite, so the dimension estimate applies to the Zariski closure. This proves Theorem 1. \finish
+
+\cont{The two smallest degrees to be tested}
+
+To fix the three points in the count one can use finite target values for them and choose infinity away from the other marked points on finitely many charts. All degree and incidence conditions above admit polynomial descriptions after clearing unit denominators. The choice by real part was used only to prove finiteness for actual tuples. The argument works for complex tuples satisfying the inherited algebraic conditions as well. The orbit bound therefore applies to real tuples by restriction, since their stabilizers are finite.
+
+Use the four residual graphs of [2, (59)]. Run the sign tests [2, (60)--(64)] with $a_i>0$ as in [1, (42)]. For each fixed graph the first pair of columns counts labelled vectors and orbits under its automorphisms. The next pair adds the pole inequality of Theorem 1.
+
+\[
+\begin{array}{c|c|c|rr|rr}
+ n& &\text{residual edges}&\text{vectors}&\text{orbits}&\text{vectors}&\text{orbits}\\ \hline
+23&{\rm I}&12,13,14,15&5&2&5&2\\
+&{\rm II}&12,12,12,12&3&2&0&0\\
+&{\rm III}&12,12,13,13&4&3&4&3\\
+&{\rm IV}&12,12,34,34&4&1&0&0\\ \hline
+26&{\rm I}&12,13,14,15&10&2&10&2\\
+&{\rm II}&12,12,12,12&3&1&0&0\\
+&{\rm III}&12,12,13,13&7&3&7&3\\
+&{\rm IV}&12,12,34,34&10&3&0&0
+\end{array}\tag{10}
+\]
+
+The script \texttt{system168.py} uses the enumeration in \texttt{gap166.py}. A vector is counted once if any sign allocation passes. We now reduce these lists further.
+
+\sect{A conic from four labels}
+
+\panel{\key{Theorem 2.} Suppose all residual edges meet one label $i$. Then $A+a_i$ is even. Among the three matchings on the other four labels, some matching has both split factors without real projective roots. In particular row I is impossible in degree 23.}
+
+The cancellation in [3, (53)] also applies here because the four remaining labels have no residual edges among them. Name them $j,k,l,m$ and put
+
+\[
+C=P_{jk}P_{lm},\qquad D_1=P_{jl}P_{km},\qquad E=P_{jm}P_{kl}.\tag{11}
+\]
+
+They are pairwise coprime by the split definition. In each product of two matched differences a singleton outside $i$ occurs once and $P_i$ twice. A pair meeting $i$ occurs once. A pair inside the four occurs twice if matched and zero times otherwise. Thus, with $B_i=\prod_{j\ne i}P_{ij}$,
+
+\[
+\begin{gathered}
+ d_{jk}d_{lm}\sim PP_i B_i C^2,\quad
+ d_{jl}d_{km}\sim PP_i B_i D_1^2,\\
+ d_{jm}d_{kl}\sim PP_i B_i E^2,\qquad
+ \deg C=\deg D_1=\deg E=A+a_i .
+\end{gathered}\tag{12}
+\]
+
+The degree formula uses (3) and $r_i=4$. Cancel the common factor in the elementary identity
+
+\[
+d_{jk}d_{lm}-d_{jl}d_{km}+d_{jm}d_{kl}=0 .\tag{13}
+\]
+
+This gives a relation among the three squares with nonzero real constant coefficients. They cannot all have the same sign.
+
+\cont{The map to a conic and its critical divisor}
+
+Permute the four labels and rescale the three products by real constants so that
+
+\[
+C^2+D_1^2=E^2 .\tag{14}
+\]
+
+A real zero of $E$ would force both other products to vanish, contrary to coprimality. Each factor of $E$ has even degree. Moreover $E+D_1$ and $E-D_1$ are coprime and their product is a square. Factoring into real irreducibles and choosing signs gives, up to a common scalar,
+
+\[
+C=2ab,\quad D_1=a^2-b^2,\quad E=a^2+b^2,\quad
+ \deg a=\deg b=(A+a_i)/2 .\tag{15}
+\]
+
+Here $a,b$ are coprime forms. The critical divisor of their ratio can also be read from (3). In an affine coordinate take the logarithmic derivative of a cross ratio. The constant, linear and quadratic parts of the original equation cancel in the sum.
+
+\[
+\begin{aligned}
+ 2\frac{C'D_1-CD_1'}{CD_1}
+ &=\left(\log\frac{d_{jk}d_{lm}}{d_{jl}d_{km}}\right)'\\
+ &=u\,d_{jm}d_{kl}\sim\frac{U P_i E}{CD_1}.
+\end{aligned}\tag{16}
+\]
+
+Indeed $B\sim B_i C D_1 E$. Substitution of (15) and cancellation of $E$ now yield
+
+\[
+a'b-ab'\sim U P_i .\tag{17}
+\]
+
+Both sides have homogeneous degree $A+a_i-2$ with the left side interpreted as the binary Wronskian. This also records its roots at infinity.
+
+\cont{Two patterns left in degree 26}
+
+Apply the necessary conditions of Theorem 2 with $i=1$ in rows I and III. In the table a string lists $a_1,\ldots,a_5$. A dash denotes failure of the parity condition. Otherwise the last column counts the matchings whose two degrees are even.
+
+\[
+\begin{array}{c|c|c|c|c}
+n& &a_1\cdots a_5&A+a_1&\text{even matchings}\\ \hline
+23&{\rm I}&21112&9&-\\
+&{\rm I}&31111&10&0\\
+&{\rm III}&12211&8&3\\
+&{\rm III}&21211&9&-\\
+&{\rm III}&31111&10&1\\ \hline
+26&{\rm I}&11222&9&-\\
+&{\rm I}&21122&10&1\\
+&{\rm III}&12212&9&-\\
+&{\rm III}&21212&10&2\\
+&{\rm III}&22211&10&0
+\end{array}\tag{18}
+\]
+
+For example in row I at $n=23$ with $a_1=3$, all six outside degrees are five. Each of the three products therefore has a real root, contradicting (14). This proves the last assertion of Theorem 2. \finish
+
+In degree 26 only the following two patterns pass. In each the map (15) has degree five. We list the possible products without real roots forced by (14).
+
+\[
+\begin{array}{c|c|l}
+ {\rm I}&21122&P_{23}P_{45}\\
+ {\rm III}&21212&P_{23}P_{45}\ \text{or}\ P_{24}P_{35}
+\end{array}\tag{19}
+\]
+
+Formula (9) gives dimension at most five in row I using $T=\{2,3,4\}$ and at most four in row III using $T=\{2,4,5\}$. The ten labelled vectors comprise six in I and four in III. Existence in degree 26 remains open.
+
+\sect{The degree bound in rank four}
+
+\panel{\key{Theorem 3.} For five real forms under the hypotheses of Section 1, $g=2$ implies $n\ge26$. In particular, $d\le52$ for $n=23$.}
+
+Only the two patterns $31111$ and $12211$ in row III of (18) remain at $n=23$. The residual factors $Q_{12},Q_{13}$ are quadratics. Place the roots of $P_4,P_5$ at $0,\infty$. Select $i=2$ in the first pattern and $i=1$ in the second. In each case $P_i$ is linear. Put its root at 1 and take $V_0=Q_{12}$ or $Q_{12}Q_{13}$ respectively. With $s=\deg V_0$, equation (5) gives
+
+\[
+\begin{gathered}
+ L=3T_{54}=30/t,\qquad M=3T_{5i}=J/R,\\
+ R=(t-1)V_0,\qquad J=(30+s)V_0-(t-1)V_0' .
+\end{gathered}\tag{20}
+\]
+
+Apply (4) to $5,4,i$. Substituting $Y_{54}=DL/3$ and $Y_{5i}=DM/3$ gives
+
+\[
+\begin{aligned}
+ N&=3t(J'R-JR')+3JR+2J(tJ-30R)\\
+ &=27t^2R^2W_{54i}/(30D^2)\\
+ &\sim\begin{cases}
+ (P_{13}/Q_{13})^2&i=2,\\
+ P_{23}^2&i=1 .
+ \end{cases}
+\end{aligned}\tag{21}
+\]
+
+Indeed $D/(tR)$ is proportional to $P_1P_3 Q_{13}$ or $P_2P_3$. The required degrees of $N$ are four and eight. The indicated pair factors avoid infinity. We first recover the possible residual quadratic from a quartic square.
+
+\cont{The quartic in the first pattern}
+
+For $i=2$ write $V_0=t^2+at+b$. Let $f_0,\ldots,f_4$ be the descending coefficients of $N$, so $f_0=57(a+32)\ne0$. Define, for $1\le k\le4$,
+
+\[
+z_k=4^{k-1}f_0^{k-1}f_k-
+ \sum_{\substack{r+s=k\\1\le r,s\le2}}z_rz_s .\tag{22}
+\]
+
+Comparing a square with $N/f_0$ gives $z_3=z_4=0$ as in [1, (31)]. Take their resultant in $b$. Its factors over the rationals, up to content, are listed with multiplicities below. The last column belongs to the ideal generated by the factor and $z_3,z_4$ in $\Q[a,b]$.
+
+\[
+\begin{array}{l|r|l}
+\text{factor}&\text{order}&\text{member}\\ \hline
+a+2&6&(b-1)^2\\
+a+32&8&f_0\\
+32a^2+299a+128&1&a^2-4b\\
+31a^2+295a+295&2&1+a+b\\
+961a^2+5482a-14759&1&b-1\\
+123008a^2+1709171a+445568&1&491a+128b+128
+\end{array}\tag{23}
+\]
+
+The script \texttt{riccati168.py} recomputes the resultant and reduces each member by a Gr\"obner basis. The first row forces $V_0=(t-1)^2$, the second loses the leading term and the next two contradict simplicity or disjointness. The final two irreducible quadratics leave four pairs over the algebraic closure.
+
+\cont{A local rationality test}
+
+Let $x=t-1$ and put $y=(F_4-F_5)/(F_2-F_5)$. At $x=0$ we have $y=0$. In the frame $f_5=0,f_2=1$ we have $M=2b_1-u$ and $L=yM+3uy(1-y)$. Elimination using (8) gives
+
+\[
+6y'=(1-2y)L+y(2-y)M,\qquad M=32/x-V_0'/V_0 .\tag{24}
+\]
+
+For $y=\sum_{j\ge1}c_jx^j$ the multiplier of the new coefficient $c_j$ is $6j-64$, always nonzero. Only the inverses of these integers and of $V_0(1)$ are needed through order 31. By (2), on removing $P_1P_3P_{13}$ of degree eight the numerator and denominator have degrees at most fifteen. The denominator is a unit at $x=0$.
+
+\[
+\det(c_{r+s+1})_{0\le r,s\le15}=0 .\tag{25}
+\]
+
+Indeed the reversed coefficient vector of the denominator padded to degree fifteen kills this matrix by the coefficient equations in degrees 16 through 31. Reduce the four cases of (23) modulo 317. The script obtains the following values.
+
+\[
+\begin{array}{r|r|r}
+ a& b&\text{determinant}\\ \hline
+107&1&231\\169&1&19\\138&277&44\\266&103&44
+\end{array}\tag{26}
+\]
+
+The two irreducible factors split modulo 317, with leading coefficients prime to 317. In each reduction the evaluation map extends to the ring generated by $a,b$ and the inverses above, since all denominators are units. A zero in this ring must map to zero. The four nonzero results contradict (25), excluding $31111$. This argument also works for $21211$ in (18).
+
+\cont{A weighted system for the last pattern}
+
+In $12211$ take $i=1$ in (20) and scale the residual quartic so that $V_0(1)=1$. Write
+
+\[
+\begin{gathered}
+x=t-1,\qquad V_0=1+ax+bx^2+cx^3+dx^4,\\
+R=xV_0,\qquad J=34V_0-xV_0',\qquad
+ N=\sum_{k=0}^8 f_k x^k,\quad f_0=2210 .
+\end{gathered}\tag{27}
+\]
+
+The letters $a,b,c,d$ in this calculation are local coefficients. Assign them weights $1,2,3,4$. By (21), $N/2210$ must be the square of a quartic with constant coefficient one. Clear the denominators in the square root recursion by setting
+
+\[
+s_k=4420^{2k-2}f_k-2210\!
+ \sum_{\substack{i+j=k\\1\le i,j\le4}}s_i s_j\qquad(1\le k\le8).\tag{28}
+\]
+
+For $k\le4$, $s_k$ is $4420^{2k-1}$ times the coefficient of $x^k$ in the square root. Thus $s_5,\ldots,s_8$ must vanish. Four more equations come from the linear system.
+
+Set $G=P_2P_3P_{23}$ of degree eight. Use (6) for $(5,4,1)$ with $p=(F_1-F_4)/G$ and $q=(F_5-F_4)/G$. Both have degree at most fifteen and $R\mid q$ by (2). Since $P_1$ has a simple root at 1 and $Q_{45}$ is constant, $q/R$ is a unit there.
+
+\[
+6p'=L(p-q)+Mq,\qquad 6q'=-L(p-q)+2Mq .\tag{29}
+\]
+
+\cont{Full rank in weight eighteen}
+
+Write $q=RV$ with $\deg V\le10$ and normalize $V(0)=1$ in the $x$ coordinate. The second equation of (29) gives $15p=A_0$. The first then gives $\mathcal L(V)=0$, where
+
+\[
+\begin{aligned}
+ A_0&=15q+t(JV-3q'),\\
+ \mathcal L(V)&=6A_0'-30(JV-3q')-15JV .
+\end{aligned}\tag{30}
+\]
+
+The operator has degree at most thirteen on this space. Indeed the coefficient in degree fourteen for $V=x^{10}$ is $6\cdot15(15-15)d-30(-15)d-15\cdot30d=0$. Lower powers cannot reach degree fourteen. For $1\le k\le10$, the coefficient of $x^{k-1}$ in $\mathcal L(x^k)$ is $6k(31-3k)$, and higher input powers make no contribution there. Degrees zero through nine determine $V$ with constant denominators. Require the four remaining coefficients to vanish.
+
+Clear constants and take primitive parts of the eight equations. For each, multiply by every monomial that keeps the maximum weight at most 18. The script \texttt{weighted168.py} checks
+
+\[
+\begin{gathered}
+\text{weights}\quad 5,6,7,8,11,12,13,14,\\
+ M_*\in\operatorname{Mat}_{659\times515}(\mathbf Z),\qquad
+ \operatorname{rank}_{\mathbf F_{10007}} M_*=515 .
+\end{gathered}\tag{31}
+\]
+
+The columns are all monomials of weight at most 18, including one. Their evaluations at a common zero would give a nonzero kernel vector. A full minor is nonzero modulo 10007 and hence over the rationals. This excludes $12211$.
+
+\[
+g=2\ \Longrightarrow\ n\ge26,\qquad
+ n=23\ \Longrightarrow\ d\le52 .\tag{32}
+\]
+
+Indeed $n=3A+2$ and the earlier bound $3d\le7n-2$ of [2, Theorem 5] leaves only $d=53$ to exclude at $n=23$. This proves Theorem 3. \finish
+
+\sect{Reconstruction over a quadratic extension}
+
+We now take $n=9$, $d=18$ over a field $K$ of characteristic zero. We fix labels, a profile of split degrees and source coordinates. A split is heavy if its factor has degree at least two and light if it has degree one. A record specifies a heavy split and a quadratic divisor of its factor, up to scale. A choice consists of the profile and six distinct heavy splits, before taking orbits under the profile stabilizer [3, Section 1]. We seek primitive tuples of rank four modulo common translation and scaling. We call each such solution over an algebraic closure a geometric completion.
+
+\panel{\key{Theorem 4.} For the 18 unresolved choices of [1, Theorem 4], six records over $K$ determine a linear reconstruction followed by a single quadratic equation and exact tests. If a geometric completion exists, its projective field of definition over $K$ is precisely the field of a chosen root. An irreducible quadratic then gives two conjugate completions.}
+
+Write $\mathcal O$ for the six observed splits. Each has degree two. The omitted heavy split $u=ij$ has degree three. The remaining positive degrees are one at $a,b,c$. With $i<j$ and the other three labels $r<s<t$, use linear coordinates on the quotient by constants
+
+\[
+\begin{aligned}
+ \pi V&=(V_r-V_t,V_s-V_t,V_i-V_j),\\
+ H(V)&=V_i+V_j-2V_t,\qquad
+ w_e=\pi v_e,\quad h_e=H(v_e).
+\end{aligned}\tag{33}
+\]
+
+The kernel of $\pi$ is the line of $v_u$. Label the light splits so that $w_a,w_b$ are proportional. The six observed points and the points of $w_a,w_c$ are distinct in the plane by [1, Section 4]. Denote the records by $D_e$ and reject any common roots between records.
+
+\cont{First recover the sextic}
+
+Any completion satisfies $\pi F=R q$ with $R=P_u$ and $q$ a primitive triple of sextics spanning the plane. The factors $D_e$ are prime to $R$. First solve for the coefficients of $q$ alone.
+
+\[
+q\bmod D_e\ \in\langle w_e\rangle\quad(e\in\mathcal O),\qquad
+ D_*=\prod_{e\in\mathcal O}D_e .\tag{34}
+\]
+
+Here and below congruences use the residue ring, including at double roots. Two independent linear forms killing each $w_e$ give four scalar equations per record, hence 24 rows in 21 unknowns. For any other solution $q_1$,
+
+\[
+q\times q_1=D_* v,\qquad v\text{ constant},\qquad q\cdot v=0 .\tag{35}
+\]
+
+The first identity follows by divisibility and degree twelve. As $q$ spans, $v=0$. Primitivity and equal degrees then make $q_1$ a constant multiple of $q$. Thus a one-dimensional kernel is necessary. Take its generator over $K$ and check primitivity and span.
+
+Let $D_7$ be the gcd of the two independent linear equations cutting out $[w_a]$ evaluated on $q$. A completion supplies two distinct roots, one each from $P_a,P_b$. A line through this point and two observed points pulls back to a nonzero sextic divisible by the two records and $D_7$. Such a line exists in every row of the table supplied with the paper. Hence
+
+\[
+D_7\sim P_aP_b,\qquad \deg D_7=2,\qquad \operatorname{disc} D_7\ne0 .\tag{36}
+\]
+
+\cont{A pencil of lifts by interpolation}
+
+For every choice one can take a linear form $h_0$ on the plane coordinates with $h_0(w_e)=h_e$ for exactly four observed splits. Enumerate the four-element subsets, solve the four equations in three variables and check the other two values. The complete table is in \texttt{lifts168.tsv}. The middle column records whether some such form also agrees at $a$.
+
+\[
+\begin{array}{c|c|r}
+ \text{number of forms}&\text{agreement at }a\text{ possible}&\text{choices}\\ \hline
+ 1&0&2\\2&1&11\\3&1&3\\4&1&2
+\end{array}\tag{37}
+\]
+
+Choose infinity away from the records. Let $U_0$ be the product of the four matched records. For each other observed split choose a linear form $\lambda_e$ satisfying $\lambda_e(w_e)=h_e$. For a binary linear form $L$ set
+
+\[
+\begin{aligned}
+ H_L&=R_L h_0(q)+L U_0,\\
+ R_L&\equiv L U_0/(\lambda_e-h_0)(q)\pmod {D_e}
+ \quad(D_e\nmid U_0).
+\end{aligned}\tag{38}
+\]
+
+The denominators are units by primitivity and the mismatch. Interpolate the two residues by a polynomial of degree at most three. It is unique by the Chinese remainder theorem. Homogenize to degree three. This gives every lift satisfying the observed linear conditions, since $H_L-R_L h_0(q)$ must be divisible by $U_0$ of degree eight. The dependence on $L$ is linear and injective.
+
+For example, in the first row of the file the omitted split is 24. The negative of the third coordinate in (33) matches the four splits $13,14,25,34$ and also the light split $a=1$.
+
+\cont{One root identifies the completion}
+
+For a basis of linear forms use subscripts 1 and 2 for the two lifts. If a primitive completion exists, then
+
+\[
+R_1 H_2-R_2 H_1\sim D_* .\tag{39}
+\]
+
+All six records divide the left side. If it vanished, every lift would be rationally proportional to a primitive one. Primitivity and equal degrees force constant proportionality, contradicting injectivity. Reject the data if (39) fails.
+
+Take a root $x$ of $D_7$ and require $P_a(x)=0$. As $D_*(x)\ne0$, evaluation of $(R_L,H_L)$ at $x$ is invertible by (39). For any $\lambda_a$ with $\lambda_a(w_a)=h_a$ impose
+
+\[
+H_L(x)=R_L(x)\lambda_a(q(x)).\tag{40}
+\]
+
+This gives exactly one projective $L$ over $K(x)$. In 16 choices we can simply take $L(x)=0$ by (37). Invert (33), set one entry to zero and check that the tuple is primitive with distinct entries and rank four. Recompute every split gcd, check the full profile and six records, and check $P_a(x)=0$. These tests are sufficient by definition. Try both roots.
+
+Conversely $x$ is recovered from the linear factor $P_a$ of a valid tuple. Thus the field is exactly $K(x)$. For irreducible $D_7$, conjugation exchanges the roots and the two valid lifts if either exists. If $D_7$ splits, all lifts that pass are defined over $K$. This proves Theorem~4. \finish
+
+Suppose two completions exist. A line through $[w_c]$ and two observed points exists in all 18 cases, so the fiber $D_8$ over $[w_c]$ has degree at most two as in (36). The two lifts have distinct roots for their respective linear factors $P_c$. Indeed, (39) and (40) with $c$ in place of $a$ determine the lift from the root. This recovers [1, (62)]. Matching roots of $D_7$ and $D_8$ by their lifts commutes with Galois action. Hence the two quadratic discriminants must have the same class in $K^\times/(K^\times)^2$.
+
+\sect{Two profiles at real multiplicity two}
+
+Take real nonics with $d=18$ and total real multiplicity two. Use the two profiles of [1, Section 5]. Each profile lists singleton degrees in order $1$ to $5$, then pair degrees in lexicographic order. The order column lists the old labels in their new order. Translate to $F_5=0$ and set $H=F_4$.
+
+\[
+\begin{array}{c|c|c|c}
+ &\text{profile}&\text{order}&\text{linear splits}\\ \hline
+{\rm D}&\mathtt{000001222222122}&12534&45,12\\
+{\rm A}&\mathtt{000002221221222}&23451&45,14
+\end{array}\tag{41}
+\]
+
+For cyclic $i,j,k$ in $1,2,3$ put $W_i=P_{i4}P_{i5}$. Use the normalized chart $r=1,z=t$ of [1, (72)--(74)]. The inputs are the coefficients of the monic $X_i$ below. The last equation defines the nodes.
+
+\[
+ X_i=P_{jk},\qquad X=X_1X_2X_3,\qquad
+ F_j+F_k-H=W_jW_kN_i .\tag{42}
+\]
+
+\panel{\key{Theorem 5.} The Zariski closure of the normalized inputs admitting a realization has dimension at most two for the disjoint pairs D and at most three for the adjacent pairs A.}
+
+The previous bounds were three and four [1, Theorem 5]. We use the primitive rows $R_i$ there, with $s_i=X_i^2h_{ii}$ by [3, (25)]. Write $[R,U]$ for the determinant of two rows. The coefficient pairs $p_i$ in the prescribed top degrees form a clockwise unit equilateral triangle. Put $\eta=\sqrt3$. Then
+
+\[
+ X_i=-2[R_j,R_k]/\eta,\qquad \sum_i X_iR_i=0,\qquad
+ h_{ij}=R_i Q R_j^{\mathsf T}.\tag{43}
+\]
+
+We bound the dimensions using algebraic necessary conditions over the complex numbers. No existence claim follows from these bounds.
+
+\cont{Three interpolation conditions in D}
+
+Use $Q=\operatorname{diag}(1,t^2-1)$ and $R=R_1,U=R_2,V=R_3$. The first two rows have degrees $(1,0)$, the third $(2,1)$. The triangle and the constant terms of the first entries of $R,U$ form an irreducible base of dimension three. Set $i=h_{11},j=h_{22},h=h_{12},K=X_3$. By [1, (75)--(77)] the three distinct nodes $x,y,z$ of $N_1,N_2,N_3$ satisfy
+
+\[
+\begin{aligned}
+ P(x)=P(y)&=S(z)=0,\\
+ P&=h^2-3thK/4+3(t^2-1)K^2/8,\\
+ S&=h^2-3thK/8+(18t^2-27)K^2/32 .
+\end{aligned}\tag{44}
+\]
+
+Restrict first to the open set where the two monic quartics have eight distinct roots avoiding the zeros of $K,h,i,j,t^2-1$. For each of the $4\cdot3\cdot4=48$ assignments require $V$ to be parallel at $x,y,z$, respectively, to
+
+\[
+ -2hR+iU,\qquad -jR+2hU,\qquad
+ -(h/3+tK/2)R+iU .\tag{45}
+\]
+
+The first two directions follow from [1, (75), (79)]. At $z$ put $u=X_1^2i/X$. Then $X_1i=X_2Ku$ and $Ku=-h/3-tK/2$ by [1, (75)--(77)]. The row sum gives the last direction.
+
+Write $V=((p_3)_1t^2+\alpha t+\beta,(p_3)_2t+\gamma)$. For a direction $L$ at a node $s$, the equation $[V,L]=0$ has coefficient row $(sL_2,L_2,-L_1)$ in $\alpha,\beta,\gamma$. Require the product of the 48 determinants to be nonzero and solve all systems.
+
+\cont{A square test on all 48 assignments}
+
+For each assignment compute the $X_i$ by (43) and use [2, (32), (35)--(36)] with $r=1$. Put $N=(t-x)(t-y)(t-z)$ and
+
+\[
+\begin{aligned}
+ e&=\sum_i X_i^2h_{ii},\qquad R_0=3\big(2et+X(2t^2+1)\big),\\
+ \Delta&=R_0^2-64(2e+3Xt)\prod_i h_{ii}.
+\end{aligned}\tag{46}
+\]
+
+Let $G$ be the polynomial quotient on division of $\Delta$ by the monic $N^2$. For a realization the remainder vanishes and $G$ is a square up to scale of degree at most six. Thus a sextic quotient of nonzero discriminant excludes the assignment.
+
+The products of the determinants, the coefficients of $t^6$ in $G$ and the sextic discriminants are symmetric separately in the roots of $P,S$. The determinant product is polynomial on the base. The other products are regular where it is nonzero, since Cramer's rule introduces only these denominators up to constants. Here $\deg\Delta\le12$ follows by cancellation of the top two terms, or by the calculation below.
+
+Take $R=(19,1),U=(\eta t/2+8,-1/2)$ and $p_3=(-\eta/2,-1/2)$. Modulo 397 with $\eta=20$, the script \texttt{nodes168.py} gives
+
+\[
+\begin{array}{c|c}
+ P\text{ roots}&14,46,164,243\\
+ S\text{ roots}&140,178,183,248\\
+ \text{determinant product}&45\\
+ \text{discriminant product}&342
+\end{array}\tag{47}
+\]
+
+The initial open conditions hold and all 48 quotients have degree six. These nonvanishings persist in characteristic zero.
+
+\cont{The dimension in D and the rotation in A}
+
+For the degree assertion in D set $s_i=X_i^2 h_{ii}$. The leading terms of all three $s_i$ are $t^6$. The identity of [2, (32)] follows for arbitrary rows by taking the Gram determinant of $X_1R_1,X_2R_2$ and using (43). With $X=t^5+\xi t^4+\cdots$ it gives
+
+\[
+ 2\sum_i s_i^2-e^2=3X^2(1-t^2),\qquad
+ e=3t^6+3\xi t^5+\cdots .\tag{48}
+\]
+
+Hence $\prod h_{ii}=\prod s_i/X^2=t^8+\xi t^7+\cdots$. Both terms subtracted in (46) start with $576(t^{14}+2\xi t^{13})$. This proves the degree assertion.
+
+Thus a nonempty open subset of the base is excluded. Over the complement the third row has only finitely many choices except in the exceptional case of [1, Section 5], whose total dimension including the third row is already at most two. The inputs are polynomial in the rows. This proves the bound for D.
+
+For A cycle the rows to $R=R_2,U=R_3,V=R_1$, so the first two nodes $N_R=N_2,N_U=N_3$ are both quadratic. Write $Y=t p_Y+q_Y$ for each row. Rotate the leading triangle to
+
+\[
+ p_R=(1,0),\quad p_U=(-1/2,-\eta/2),\quad p_V=-p_R-p_U .
+ \tag{49}
+\]
+
+The rotation conjugates $\operatorname{diag}(t+1,t-1)$ to $tI+M$ with $M$ symmetric of trace zero and eigenvalues $\pm1$. The two unit eigenvectors of eigenvalue one give only two choices of rotation for fixed $M$.
+
+\cont{Two products of divided determinants}
+
+Use the following homogeneous coordinates on $\mathbf P^5$.
+
+\[
+ M=\begin{pmatrix}m&n\\n&-m\end{pmatrix},\quad w=m^2+n^2,\quad
+ q_R=(a,b),\quad q_U=(d,e).\tag{50}
+\]
+
+Initially $w=1$. Passing to $[m:n:a:b:d:e]$ has finite fibers since $w\ne0$ allows two normalizations. Give $t$ weight one as well. Use $Q=tI+M$, $i=RQR^{\mathsf T}$, $j=UQU^{\mathsf T}$ and $h=RQU^{\mathsf T}$. Put
+
+\[
+\begin{gathered}
+ K=-2[R,U]/\eta,\quad P=h^2-3thK/4+3(t^2-w)K^2/8,\\
+ L_R=-2hR+iU,\qquad L_U=-jR+2hU,\\
+ \ell_Y(t)=\big((L_Y)_2,-(L_Y)_1,t[p_V,L_Y]\big),\quad Y=R,U .
+\end{gathered}\tag{51}
+\]
+
+By [1, (75)--(80)] in cyclic order, $N_RN_U$ divides the monic sextic $P$. The two divisors are coprime by [2, Theorem 3]. Both avoid $t^2=w$ since in the original chart every real node satisfies $|t|<1$ by [3, (30) and the following paragraph]. The row $\ell_Y$ kills $(q_V,1)^{\mathsf T}$ modulo the whole divisor $N_Y$. The uniqueness argument of [1] for a given quadratic applies here, so there are at most 15 choices for $V$.
+
+For the six roots $t_1,\ldots,t_6$ of $P$ counted with multiplicity put
+
+\[
+ \Theta_R=\prod_{i<j,\ k\notin\{i,j\}}
+ \frac{\det\begin{pmatrix}
+ \ell_R(t_i)\\ \ell_R(t_j)\\ \ell_U(t_k)
+ \end{pmatrix}}{t_i-t_j} .\tag{52}
+\]
+
+Use indices from 1 to 6. Exchange the two row subscripts to define $\Theta_U$.
+
+\cont{A calculation on a projective line}
+
+Each divided determinant is polynomial and symmetric in its first two arguments by alternation. Both products are symmetric in all six roots. Their columns have weights $4,4,5$, so by monicity the products are homogeneous polynomials of degree $60(4+4+5-1)=720$.
+
+A realization kills both products. Take the two indices of the first divisor and one of the second. At a double root division gives a derivative row up to sign. The full congruence kills the same vector for this row as well.
+
+For $Y=R,U$ set $z_Y=q_Y+Mp_Y$, with vectors taken as columns for the action of $M$. Define
+
+\[
+ C=\operatorname{Res}_t(K,h),\quad
+ B=\prod_Y[p_Y,q_Y],\quad E=\prod_Y[z_Y,Mz_Y] .\tag{53}
+\]
+
+Their degrees are $6,2,6$. We have $B\mid C$ since the vanishing of one linear factor of $B$ gives a zero row at some $t$, killing both $K,h$. On a general projective line we claim
+
+\[
+\begin{gathered}
+ \deg\gcd(\Theta_R,\Theta_U)\le484,\qquad CE\text{ squarefree},\\
+ \gcd\big(CE,w\,\operatorname{disc}_t K\,\operatorname{Res}_t(K,P'')\big)=1,\\
+ \gcd\big(CE,(\operatorname{disc}_t P)/C^2\big)=1 .
+\end{gathered}\tag{54}
+\]
+
+The divisibility for the last test will follow from the earlier tests. Use the line with affine parameter $x$ given by
+
+\[
+ (m,n,a,b,d,e)=(3,5,1,4,6,8)x+(5,9,2,17,12,8) .\tag{55}
+\]
+
+\cont{Specialization and the collisions of roots}
+
+Reduce modulo 10009 with $\eta=3766$. At 721 distinct values of $x$ with simple roots of $P$, \texttt{nodes168.py} uses the splitting field whose extension degree is the least common multiple of the irreducible factor degrees. It evaluates both products there and interpolates over the prime field. The results, with $\sim$ denoting equality up to nonzero scale, are
+
+\[
+\begin{gathered}
+ \deg\Theta_R=\deg\Theta_U=720,\quad \deg CE=12,\\
+ \gcd(\Theta_R,\Theta_U)\sim B^{76}(C/B)^{68}E^{10}.
+\end{gathered}\tag{56}
+\]
+
+The script also verifies the coprimalities in (54). The full degrees rule out a common root at infinity. Nonzero Sylvester minors remain nonzero on a general line in characteristic zero. This gives the upper bound and the first coprimalities. For the final quotient, polynomial division only inverts the leading coefficient of $C$.
+
+At each zero of $C$ on a general line let $s$ be a local parameter. The common root $\tau$ of $K,h$ is unique since $K$ has distinct roots and $C$ is simple. At $s=0$ it is a double root of $P$ since $P''(\tau)\ne0$. At fixed $\tau$ equation (51) gives
+
+\[
+ P(\tau)=O(s^2),\qquad P'(\tau)=O(s).\tag{57}
+\]
+
+The monic quadratic factor near $\tau$ in the variable $t-\tau$ has constant term $O(s^2)$ and linear coefficient $O(s)$, since the other factor is a unit there. Both roots are $\tau+O(s)$. Hence $C^2\mid\operatorname{disc}_t P$. The final test in (54) now shows that the difference of the two roots has order one and the other roots remain simple.
+
+\cont{The common orders on the line}
+
+In each product a given root occurs 20 times in the paired rows and 10 times in the other row. The two merging roots occur together in 12 determinants, four with the two roots paired and eight with one in each kind of row. The denominators cost four orders.
+
+At either zero of $B$ one of $R,U$ vanishes at $\tau$. At both merging roots the corresponding $L$ is $O(s^2)$ and the other is $O(s)$. The order of each product is at least $2(20+2\cdot10)-4=76$.
+
+At the four zeros of $C/B$ the two rows are nonzero and proportional at $\tau$. Since $h=0$, we have $i=j=0$ there. At both roots the two $L$ are $O(s)$, with first coefficients in the common row direction by (51). After division by $s$ the limiting coefficient rows $\ell$ are therefore proportional or zero. The 12 determinants using both roots gain at least one further order each. This gives $2(20+10)+12-4=68$.
+
+At any of the six zeros of $E$ there is a row $Y$ and a value $\tau^2=w$ with $Q(\tau)Y(\tau)=0$. In column notation,
+
+\[
+ (tI+M)Y=(tI+M)z_Y+(t^2-w)p_Y .\tag{58}
+\]
+
+Indeed $z_Y$ is zero or an eigenvector. Thus $h(\tau)=0$, $P(\tau)=0$ and $L_Y(\tau)=0$. All roots are simple here. The vanishing row gives at least ten orders in both products. The common orders already total
+
+\[
+ 2\cdot76+4\cdot68+6\cdot10=484 .\tag{59}
+\]
+
+\cont{Why the common divisors do not give realizations}
+
+Divide both products by their homogeneous gcd. The quotients have no common hypersurface, so a general projective line misses their common zero set of codimension at least two. It meets each component of the gcd transversely at general points. The gcd on the line is therefore the restriction of the homogeneous gcd up to scale. By (54) and (59) the latter is $B^{76}(C/B)^{68}E^{10}$ up to scale. In particular its order along each component of $E$ is exactly ten.
+
+A realization has $B\ne0$ by primitivity. At a root of $K=X_1=P_{23}$ we have $F_2=F_3\ne0$ and $F_1=F_4=F_5=0$. All the other split factors are units there. By [2, (32)] the values $s_2=X_2^2 i$ and $s_3=X_3^2 j$ are nonzero. As $R,U$ are proportional there, $h$ is nonzero. Thus $C\ne0$.
+
+At a general point of a component of $E$ the roots of $P$ are simple. The assigned roots of $N_R,N_U$ avoid $t^2=w$. Hence the vanishing determinant required in each product by these assignments does not use the root $\tau$ in (58). It contributes an additional order in both products on a transverse line. The shared order would exceed ten.
+
+More explicitly, on the simple-root locus one can order the roots by a finite cover. Choosing four distinct indices away from $t^2=w$ and imposing the two determinant equations gives a constructible condition. If realizations were dense on a component, this condition would hold on a dense open subset there. A general line would meet it, contradicting the common order count.
+
+The projected base of realizations therefore has dimension at most three in $\mathbf P^5$. The choices of scale, rotation and missing row are finite. Formula (43) transfers the same bound to the closure of the normalized inputs. This proves Theorem~5. \finish
+
+\clearpage\linespread{1.34}\selectfont
+
+\sect{Counts and open cases}
+
+The nonic counts in [1, (83)] are unchanged. The 196 real candidate profiles with at least seven heavy splits give 2016 choices of six records. Of these, 1998 admit at most one completion. For the other 18, existence of two completions is open. Pairs have dimension at most one modulo source projectivity [1, Theorem 4].
+
+\[
+\begin{array}{l|r|r|r}
+ &\text{profiles}&\text{allocations}&\text{orbits}\\ \hline
+ \text{real}&961&49644&40352\\
+ \text{real, at least seven heavy}&196&20890&15066\\
+ \text{rational}&939&49579&40310\\
+ \text{rational, at least seven heavy}&188&20852&15050
+\end{array}\tag{60}
+\]
+
+Rows two and four count profiles with at least seven split factors of degree at least two. At real multiplicity two, all 392 choices for the 14 candidates have at most one completion. Multiplicities two, four and six remain open. In rank four the first open degree at gap two is 26, with the two patterns in (19).
+
+\subhead{Reproduction}From a clean extraction run
+
+\noindent\texttt{python -B code/replay.py -{}-full}
+
+The scripts check the listed identities, finite computations, tables and documents. General arguments are given in the proofs.
+
+\subhead{References}
+
+{\small\raggedright [1] Okino, K. (2026). Generative Structural Theory v3.167 — Residues and Square Identities for Five Binary Forms and Recovery from Six Quadratic Factors. SD Lab LLC. \bref{10.5281/zenodo.25687317}\par}
+
+{\small\raggedright [2] Okino, K. (2026). Generative Structural Theory v3.166 — A Differential Degree Bound for Five Binary Forms and Recovery from Six Quadratic Factors. SD Lab LLC. \bref{10.5281/zenodo.25687292}\par}
+
+{\small\raggedright [3] Okino, K. (2026). Generative Structural Theory v3.165 — Recovery from Six Quadratic Factors for Five Binary Nonics and Degree Bounds in Rank Four. SD Lab LLC. \bref{10.5281/zenodo.25687252}\par}
+
+\end{document}
