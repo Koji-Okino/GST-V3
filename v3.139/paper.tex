@@ -1,0 +1,698 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=29mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{colortbl}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.139 — Cubic Reconstruction and Endpoint Bounds for Five Binary Forms of Degree Nine},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25583365},pdfkeywords={Binary forms, Vandermonde products, Real roots, Scale fibers, Subresultants, Polynomial interpolation}}
+% Preserve large parentheses when the PDF is copied as text.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.139}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 25 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{7pt}\setlength\emergencystretch{1.5em}\linespread{1.19}\raggedbottom\renewcommand{\arraystretch}{1.23}
+\setlength\abovedisplayskip{9pt}\setlength\belowdisplayskip{9pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{\mbox{DOI #1}}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Res}{\operatorname{res}}
+\setcounter{MaxMatrixCols}{13}\begin{document}
+\righthyphenmin=2\relax
+\frenchspacing\clubpenalty=9000\widowpenalty=9000\displaywidowpenalty=9000
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.139\par}
+
+
+{\sffamily\bfseries\color{ink}\fontsize{16}{20}\selectfont Cubic Reconstruction and Endpoint Bounds\\for Five Binary Forms of Degree Nine\par}
+\medskip
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25583365}\par}
+
+\subhead{Abstract}
+Consider five distinct real binary forms of degree nine, including zero, with gcd one. Suppose the gcd of their ten triple Vandermonde products has degree greater than 18. In the remaining signed order, fixing the position of $A$ and the monic quadratic factors $F$ and $J$ leaves at most three normalized configurations. A polynomial of degree at most three gives the candidates.
+
+For the associated complex scale fibers of length three, the auxiliary polynomial $h$ is a unit in the scale algebra, including in the nonreduced case. Three cubics determine this algebra. After removing a further factor from the endpoint equation, we bound the degree of the common divisor of two specialized binary forms by 212. Fixing either endpoint parameter leaves at most 212 values of the other, at most 26 of which can support eight or more distinct directions. Realizability remains open.
+
+\section{\textcolor{ink}{\sffamily Five real marks}}
+
+Let $F_1,\ldots,F_5$ be as in the abstract. Throughout the real argument assume
+
+{\small
+\[
+\deg\gcd_{i<j<k}\big((F_i-F_j)(F_i-F_k)(F_j-F_k)\big)>18.\tag{1}
+\]}
+
+By [4, Theorem 1], use the representative $\mathtt{AGkbM}$. Send $G,K,M$ to $\infty,0,1$ respectively. The finite order is $\mathtt{kbMa}$. Write $B=X-b$, $A=X-a$, so $0<b<1<a$. Subtract $F_5$ and divide by the leading block difference at $G$. We count the resulting labelled differences.
+
+\panel{\key{Theorem 1.} Fix $a$ and the two monic quadratics $F,J$. At most three normalized real configurations have these data. Each admissible root of one polynomial of degree at most three determines at most one configuration.}
+
+\cont{Five linear residuals}
+
+Write $K=X$, $M=X-1$ and $C=X^2-s_C X+p_C$ for $C=F,H,I,J,L,N,O$. All seven satisfy $4p_C>s_C^2$ by [4]. Denote their products $p_C$ in this order by $f,h,i,j,l,n,o$. In products, a capital letter denotes the split polynomial. At a real mark the forms take two values. Upper case means the smaller block has the larger value before division by $c_9$, and lower case means the reverse. The smaller blocks and degrees are
+
+{\small
+\[
+\begin{array}{c|cccccccccccc}C&A&B&F&G&H&I&J&K&L&M&N&O\\\hline B_C&1&2&12&13&14&15&23&24&25&34&35&45\\ \deg C&1&1&2&1&2&2&2&1&2&1&2&2\end{array}\tag{2}
+\]}
+
+Put $P_i=(F_i-F_5)/c_9$, where $c_9<0$ is the leading difference, smaller block first. For $v$ of sum zero write $P_v=\sum v_iP_i$. Use the 165 primitive rows of [4, (4)--(7)] in lexicographic order from zero. The entries lie between $-2$ and $2$ with first nonzero entry positive. Each finite factor with block sum zero divides $P_v$. Rows $0,2,3,12,80$ give
+
+{\small
+\[
+\begin{gathered}
+P_4=d ABFJO,\qquad P_3-P_4=ABFILM,\qquad P_3=ABFHKN,\\
+P_2=P_3-AHIJO,\qquad P_1=P_4+BHJLN .
+\end{gathered}\tag{3}
+\]}
+
+The leading coefficient is $v_1+v_3$ in degree nine. Row 0 instead has degree eight, with $d>0$ by evaluation at $K$. Cancelling $ABF$ and comparing coefficients gives
+
+{\small
+\[
+XHN-dJO=MIL,\qquad d=1+s_I+s_L-s_H-s_N.\tag{4}
+\]}
+
+The next five rows have the form $P_v=cD(X-t)$. The signs are those of $P_v/D$ at the indicated marks. They follow by multiplying the block sum by the mark sign after division by $c_9$, then reversing for each invisible real root to the right.
+
+{\small
+\[
+\begin{array}{c|rcl|l}
+ &c&D&t&\text{signs}\\\hline
+11&-1&AJKNO&\lambda&B-\\
+13&-1&AJLMO&\mu&B+\\
+59&1&FHLO&\rho&B-,\ M+\\
+65&2&FIJN&\sigma&M-,\ A+\\
+84&2&BHIMN&\tau&K-,\ A+
+\end{array}\tag{5}
+\]}
+
+For instance row 59 has $v=(1,-1,0,-1,1)$. Its finite invisible product $FHLO$ is positive everywhere on the real line.
+
+\cont{Determining the seven products}
+
+Comparing the coefficients of $X^8$ in (3) and (5), with (4), yields
+
+{\small
+\[
+\begin{aligned}
+\lambda&=2s_H-s_L-1,&\mu&=2s_I-s_N,\\
+\rho&=s_I+2s_J-2s_F,\\
+2\sigma&=a+b-2s_F+3s_H-2s_I-1+s_O,\\
+2\tau&=a+s_F-2s_I+s_J+s_L-2 .
+\end{aligned}\tag{6}
+\]}
+
+{\small
+\[
+\lambda<b<\mu,\qquad b<\rho<1<\sigma<a,\qquad 0<\tau<a.\tag{7}
+\]}
+
+The inequalities follow from the last column of (5), including the sign of $c$. At zero the four differences are $(0,V,0,V)$ with $V=abd fjo>0$. Rows $13,59,65,84$ take the values $2V,-2V,-V,-V$. Substitution and cancellation of positive factors give
+
+{\small
+\[
+\begin{gathered}
+ il=djo,\qquad hi=bdf,\qquad adfo=hln,\qquad \mu l=2bdf,\\
+ \rho hl=2abd j,\qquad 2\sigma in=abd o,\qquad 2\tau hin=adfjo .
+\end{gathered}\tag{8}
+\]}
+
+Thus $jl=2\tau i$ and $n=aio/(bl)$. Substitution gives $hj=\mu\tau$, $bh^2=\mu\sigma f$ and $\rho h^2 f=a\mu^2\tau$. In particular
+
+{\small
+\[
+\boxed{\rho\tau f=a j^2},\qquad jl=2\tau i .\tag{9}
+\]}
+
+The complete solution in positive products is
+
+{\small
+\[
+\begin{gathered}
+ f^2=\frac{ab\mu\tau}{\rho\sigma},\quad h^2=\frac{\mu\sigma f}{b},\quad
+ i=\frac{bdf}{h},\quad l=\frac{2bdf}{\mu},\\
+ j=\frac{\mu\tau}{h},\quad o=\frac{2ab^3d}{\mu\rho\sigma},\qquad
+ n=\frac{aio}{bl}.
+\end{gathered}\tag{10}
+\]}
+
+Take the positive square roots. By (7), $b<\rho\sigma<a$ and $\mu\rho\sigma>b^2$. These bounds and $hj=\mu\tau$ give the first chain in (11) and the upper bound on $o$ by (10). The lower bound on $o$ follows from the negative discriminant of $O$.
+
+{\small
+\[
+b<\frac{f^2}{hj}=\frac{ab}{\rho\sigma}<a,\qquad \frac{s_O^2}{4}<o<2abd.\tag{11}
+\]}
+
+\sect{Reconstruction from a position and two factors}
+
+\key{Proof of Theorem 1.} Substituting (3) in rows 84 and 75 and cancelling the common factors gives
+
+{\small
+\[
+\begin{aligned}
+ JL+XAF&=2IM(X-\tau),\\
+ JL-XAF&=O(\alpha X+c),\qquad \alpha=a+s_F-s_J-s_L,\quad c=jl/o .
+\end{aligned}\tag{12}
+\]}
+
+Indeed the two rows are $P_1+P_3-P_4$ and $P_1-P_3-P_4$. The latter equals $BHN(JL-XAF)$ and is divisible by $O$. Since $\gcd(O,BHN)=1$, $O$ divides $JL-XAF$. The quartic terms cancel in this difference, whose constant term is positive. At $X=1$ the first equation gives $J(1)L(1)=(a-1)F(1)$.
+
+Fix $a,F,J$. Define four known constants and let $T$ be a candidate for $\tau$.
+
+{\small
+\[
+\begin{gathered}
+R=aj^2/f,\qquad C=2(s_F-s_J),\qquad D=2-a-s_F+2C-s_J,\\
+e=(a-1)F(1)/J(1)-1+D .
+\end{gathered}\tag{13}
+\]}
+
+By (6), (9) and the evaluation at 1, the coefficients of $I,L$ are forced.
+
+{\small
+\[
+\begin{aligned}
+s_I&=C+R/T,& s_L&=2T+D+2R/T,\\
+l&=2T+e+2R/T,& i&=jl/(2T).
+\end{aligned}\tag{14}
+\]}
+
+After this substitution the first line of (12), left minus right, multiplied by $T^2$, is $X(X-1)P(T)$, where
+
+{\footnotesize
+\[
+\begin{aligned}
+P(T)={}&2(s_J-C)T^3+(e-j+s_J D+f+a s_F-2C-2R)T^2\\
+       &+(2s_JR-je)T-2jR .
+\end{aligned}\tag{15}
+\]}
+
+The terms of degrees four and three in $X$ cancel, and the difference vanishes at 0 and 1. Its quadratic coefficient gives (15). As $P(0)=-2jR<0$, there are at most three candidates in $(0,a)$. If $3s_J\le2s_F$, there are at most two. Either the degree drops or the leading coefficient is negative, forcing a negative root.
+
+\cont{A positive determinant for the remaining position}
+
+For any candidate giving positive quadratics $I,L$ with negative discriminants, examine $JL-XAF$. Its degree is at most three and its constant term is $jl>0$. Hence it has at most one monic real irreducible quadratic factor. By (12) this factor must exist and be $O$. This also covers $\alpha=0$. Now $d=il/(jo)$ is known.
+
+Row 13 reads $P_2-P_3+P_4=-AJLMO(X-\mu)$. Cancelling $-AJO$ gives
+
+{\small
+\[
+HI=d(X-b)F+LM(X-\mu).\tag{16}
+\]}
+
+Use the basis $1,X$ for remainders modulo $I$. Set $U=[dF]_I$, $W=[LM]_I$, and $V=U+W=p+qX$. Then $b,\mu$ solve
+
+{\small
+\[
+bU+\mu W=[XV]_I .\tag{17}
+\]}
+
+We have $W\ne0$ by coprimality. If $V=0$, (17) gives $(\mu-b)W=0$, contrary to (7). Take determinants with first column $V$. As $X^2=s_I X-i$ in the quotient,
+
+{\small
+\[
+\begin{aligned}
+4(\mu-b)\det(U,W)&=4\det(V,[XV]_I)\\
+&=(2p+s_Iq)^2+(4i-s_I^2)q^2>0 .
+\end{aligned}\tag{18}
+\]}
+
+Thus the determinant is strictly positive at every realization. Equation (16) gives $H$ by monic division, and (4) gives $N$ by division by $XH$. Finally (3) recovers every normalized difference. This proves the theorem. \finish
+
+\subhead{Checking a candidate}
+
+A failed division or sign test rejects the candidate. To test a survivor one can homogenize the four differences to degree nine, append zero, and check distinctness, the common gcd, (1) and the prescribed labelled splits directly. No existence conclusion follows from a root of (15) alone.
+
+\cont{A second reconstruction using root sums}
+
+\panel{\key{Proposition 1.} Fix $a,b$ and the root sums of $F,H,I,J,L$. Either $s_N$ or $s_O$ then determines the configuration. For any two distinct configurations with these fixed data, $(s_N-s_N^\prime)(s_O-s_O^\prime)>0$.}
+
+\key{Proof.} Put $g=1-b$, $q=a-1$, $x=1-\lambda$, $y=1-\rho$, $z=\sigma-1$ and $C_1=\alpha+c$. These are positive by (7) and (12). Use hats for the values of the factors at 1, for instance $\hat f=F(1)$. The four differences at 1 are $(0,0,-W,-W)$ with $W=qg\hat f\hat h\hat n$. Equations (3) and rows $11,65,59,75$ give in order
+
+{\small
+\[
+\begin{gathered}
+\hat h\hat n=d\hat j\hat o,\quad gd\hat f=\hat i\hat h,\quad qd\hat f\hat o=\hat h\hat l\hat n,\\
+\hat n x=2dg\hat f,\quad qg\hat h=2\hat i\hat j z,\quad
+ qg\hat n=\hat l\hat o y,\quad \hat o C_1=2q\hat f .
+\end{gathered}\tag{19}
+\]}
+
+Raise the seven left-to-right ratios to powers $(1,1,-1,-3,-1,1,3)$ and multiply. For $c=jl/o$ use (10). This gives
+
+{\small
+\[
+2d^2g^4 z C_1^3=q^4x^3y,\qquad c^4=\frac{\mu^3\rho^3\tau^5\sigma}{a^3b^5}.\tag{20}
+\]}
+
+Here $d=\mu+1-s_I+s_L-s_H$. The left side increases strictly with either $\mu$ or $\sigma$ on $\mu>0,\sigma>1,d>0,C_1>0$, a domain which is preserved on increasing either variable. The right side is fixed. Equal values of one variable thus force equality of both. Formulae (6), (10) and (3) finish the reconstruction. Otherwise the two variables change in opposite directions. The signs in (6) prove the claim. \finish
+
+With $\mu$ fixed, (20) is a degree-seven equation in $\sigma^{1/4}$. With $\sigma$ fixed it has degree 17 in $\mu^{1/4}$. Only the positive fourth roots are used.
+
+\sect{A unit in the scale algebra}
+
+We now work over $\mathbb C$ with the split degrees in (2), independently of the real order. All letters are reset. Use $G=\xi$, $K=\xi-1$, $M=\infty$ and a direction $(u,v,[x:p:y:q])$ as in [2, Section 3]. At length three the scale algebra and endpoint relation are
+
+{\small
+\[
+\begin{gathered}
+ R=\mathbb C[r]/(\Gamma),\qquad \Gamma\text{ monic},\quad \deg\Gamma=3,\quad \Gamma(0)\ne0,\\
+ K_0=(1+u^2)x+(1-2u)p=(1+v^2)y+(1-2v)q,\\
+ \ell=K_0+p+q-2x-2y,\qquad uvxpyqK_0\ell\ne0 .
+\end{gathered}\tag{21}
+\]}
+
+Recall [4, (16)--(19)]. Set $\alpha=rup$, $\beta=1-rvq$, $A=\xi-\alpha$, $B=\xi-\beta$. The subscript star on $P_*,Q_*$ distinguishes these cubics in $\xi$ from the differences used earlier.
+
+{\footnotesize
+\[
+\begin{gathered}
+ I=\xi K+r((1-\xi)x+\xi q),\quad L=\xi K+r((1-\xi)p+\xi y),\\
+ W=ru^2x-\xi,\qquad V=K+rv^2y,\\
+ P_*=\frac{L^2W+A^2IK}{r\xi},\qquad Q_*=\frac{I^2V-B^2L\xi}{rK},\qquad D=P_*-Q_* .
+\end{gathered}\tag{22}
+\]}
+
+Evaluations at 0 and 1 in the next line are in $\xi$. The quantities $a,b,c,d,h,j$ are affine in $r$. Subscripts on these and the calligraphic polynomials refer to coefficients of $r$.
+
+{\footnotesize
+\[
+\begin{gathered}
+(a,b,c,d)=r^{-1}(D(0),D(1),Q_*(0),Q_*(1)),\\
+h=[\xi^2]D=-K_0+h_1r,\quad j=[\xi^2]Q_*,\quad Z=h(j+\ell)-\ell r(b-a),\\
+\mathcal F=h(ad-bc)-\ell ab,\quad
+\mathcal G=aZ-h^2c,\quad \mathcal J=b(Z+\ell h)-h^2d .
+\end{gathered}\tag{23}
+\]}
+
+All three calligraphic polynomials are scalar multiples of $\Gamma$. By [4, Theorem 2 and its proof], $h_1\mathcal G_0\mathcal J_0\ne0$.
+
+\panel{\key{Theorem 2.} On every complex scale fiber of length three, $h$ is a unit in $R$. This includes nonreduced fibers.}
+
+\cont{The common monic quadratic}
+
+\key{Proof.} In $R[\xi]$ let $T=(AIO-BLN)/F$ as in [1, (6)--(8)]. By [1, (3)], $JL+AFK$ is divisible by $\xi$ and $O$, while $HI+BF\xi$ is divisible by $K$ and $N$. Each pair is comaximal. Comparing leading terms gives
+
+{\footnotesize
+\[
+JL+AFK=\xi O(2\xi+c_P),\qquad HI+BF\xi=KN(2\xi+c_Q).\tag{24}
+\]}
+
+Substitute in [1, (8)] and cancel only monic factors. Direct expansion of (22) using (21) gives the common leading coefficient.
+
+{\small
+\[
+\begin{gathered}
+ rP_*=T(2\xi+c_P),\qquad rQ_*=T(2\xi+c_Q),\\
+ [\xi^3]P_*=[\xi^3]Q_*=\ell,\qquad [\xi^2]T=r\ell/2 .
+\end{gathered}\tag{25}
+\]}
+
+Put $U=2T/(r\ell)$ and $C=\ell c_Q/2$. Then $U$ is monic quadratic. For $f=U(0)$ and $g=U(1)$, comparison in (23) gives
+
+{\small
+\[
+\begin{gathered}
+ D=hU,\quad Q_*=U(\ell\xi+C),\quad h=\ell(c_P-c_Q)/2,\\
+ hf=ra,\quad hg=rb,\quad fC=rc,\quad j=C+\ell(g-f-1),\\
+ Z=hC,\qquad hc=aC .
+\end{gathered}\tag{26}
+\]}
+
+The last identity uses only the unit $r$. If $h$ is a nonunit, its zero $r_*=K_0/h_1$ is a root of $\Gamma$. Evaluating $hf=ra$ there gives $a(r_*)=0$. In the polynomial ring $\mathbb C[r]$ write $a=hA_*$ and form
+
+{\small
+\[
+S=A_*Z-hc,\qquad hS=\mathcal G .\tag{27}
+\]}
+
+The polynomial $S$ is a nonzero quadratic since $\mathcal G$ is a nonzero cubic. But in $R$, (26) gives $S=A_*hC-hc=aC-hc=0$. This forces $\Gamma$ to divide $S$, a contradiction. This argument uses no cancellation of $h$ in $R$. \finish
+
+\cont{Three cubics determine the same algebra}
+
+\panel{\key{Corollary 1.} The three affine forms $a,b,h$ are pairwise linearly independent over $\mathbb C$. The following nonvanishing and reconstruction formulae hold.}
+
+{\small
+\[
+\begin{gathered}
+ \mathcal F_0\mathcal G_0\mathcal J_0(\mathcal J_0-\mathcal G_0)\ne0,\qquad
+ \Gamma=\frac{\mathcal F}{\mathcal F_3}=\frac{\mathcal G}{\mathcal G_3}
+ =\frac{\mathcal J}{\mathcal J_3},\\
+ K_0\mathcal F_0(\mathcal J_0-\mathcal G_0)=h_1\mathcal G_0\mathcal J_0 .
+\end{gathered}\tag{28}
+\]}
+
+\key{Proof.} By Theorem 2, $\Gamma(r_*)\ne0$. Thus $\mathcal G,\mathcal J$ are nonzero at $r_*$, since each is a nonzero scalar multiple of $\Gamma$. At $r_*$, (23) gives $(\mathcal F,\mathcal G,\mathcal J)=-\ell(ab,r_*a(b-a),r_*b(b-a))$. Hence $a,b,b-a$ and $\mathcal F$ are nonzero there. All three cubics are nonzero multiples of $\Gamma$. Thus for $m=\mathcal J_0/\mathcal G_0$, $n=\mathcal F_0/\mathcal G_0$ we have
+
+{\small
+\[
+m=\frac{b(r_*)}{a(r_*)}\ne0,1,\qquad
+ n=\frac{m}{r_*(m-1)},\qquad b=ma+nh .\tag{29}
+\]}
+
+For the last equality, substitute $\mathcal J=m\mathcal G$ and $\mathcal F=n\mathcal G$ in the identity $b\mathcal G-a\mathcal J=h\mathcal F$ from (23). Cancel $\mathcal G$ in $\mathbb C[r]$. Since $a(r_*)\ne0$ and $mn\ne0$, every pair is independent. The formula for $n$ gives $K_0 n(m-1)=m h_1$, proving (28). \finish
+
+\subhead{An affine identity}
+
+With $P=h(d-mc)-\ell b-nZ$, substitution gives $\mathcal J-m\mathcal G=-hP$. Thus $P=0$ in $\mathbb C[r]$. Using $K_0 n(m-1)=m h_1$ in this identity gives
+
+{\small
+\[
+d-mc=nj+\ell(2n-n^2r-ma/K_0).\tag{30}
+\]}
+
+In fact $b-nr(b-a)=h[-ma/K_0+n(1-nr)]$, which verifies the cancellation. In $R$ we now recover $U$ and $C$ without a case distinction.
+
+{\small
+\[
+U=\xi K+rh^{-1}((1-\xi)a+\xi b),\qquad C=Zh^{-1}.\tag{31}
+\]}
+
+\sect{Reconstruction at the endpoints}
+
+\panel{\key{Proposition 2.} At length three the classes of $a,b,c,d+b,C,C+h+\ell$ are units in $R$. Neither of the following scale values can occur.}
+
+{\small
+\[
+\Gamma(1/(v^2y))\,\Gamma(1/(u^2x))\ne0.\tag{32}
+\]}
+
+\key{Proof.} The open conditions in [1, (3)] make the pairwise resultants of the finite factors units. Thus all evaluations at 0 and 1 of the other factors are units. Since $\xi K$ divides $AIO+BLN$, we have $FT\equiv2AIO$ modulo $\xi K$. Hence $T(0),T(1)$ are units. By (26) and Theorem 2, $a,b$ are units. Now [1, (6)] reads
+
+{\small
+\[
+HT=INV-AB\xi O,\qquad JT=ABKN+LOW .\tag{33}
+\]}
+
+Evaluating the first identity at 0 and the second at 1 proves that $V(0)$ and $W(1)$ are units, giving (32). From (22), $c=-x^2 V(0)$ and $d+b=y^2 W(1)$. Finally (26) gives $rc=fC$ and $r(d+b)=g(C+h+\ell)$, as required. \finish
+
+\subhead{The coefficient of the basic identity}
+
+Use $i,l,n,o,H_s,J_s,F_s$ for the coefficients of $\xi$ in $I,L,N,O,H,J,F$ respectively. Here $n$ is local to this section. By [1, (3)] the scalar $\lambda$ is a unit satisfying
+
+{\small
+\[
+HKN-\xi JO=\lambda IL,\qquad \lambda=H_s-J_s-1+n-o .\tag{34}
+\]}
+
+\cont{Two square relations}
+
+Compare the cubic terms in (24) and the fourth-degree terms in $FT=AIO-BLN$. With $i=r(q-x)-1$, $l=r(y-p)-1$, one obtains
+
+{\small
+\[
+\begin{aligned}
+ c_P&=J_s+l+F_s-\alpha-1-2o,\\
+ c_Q&=H_s+i+F_s-\beta-2n+2,\\
+ \Delta&=n-o=i-l-\alpha+\beta-r\ell/2 .
+\end{aligned}\tag{35}
+\]}
+
+Eliminating the slopes in (34) with (35) gives a known affine polynomial in $r$.
+
+{\footnotesize
+\[
+\lambda=-2h/\ell+r\big(2(q-x-y+p)-4up-4vq-3\ell/2\big).\tag{36}
+\]}
+
+Use the units $s,\tau$ of [1, (14)], with the endpoint coordinates multiplied by $r$. These parameters exist by the congruence modulo $\xi K$ and are units by the open conditions.
+
+{\small
+\[
+\begin{array}{c|cc}
+ &0&1\\\hline
+ N&-ruxs&(\alpha-1)\tau\\
+ O&\beta s&rvy\tau
+\end{array}\tag{37}
+\]}
+
+Evaluating the second identity of (24) at 0 and the first at 1 gives $H(0)=us c_Q$ and $J(1)=v\tau(2+c_P)$. Substitution in (34) gives
+
+{\small
+\[
+s^2=\eta=\frac{\ell\lambda rp}{2Cu^2},\qquad \tau^2=\zeta=-\frac{\ell\lambda rq}{2(C+h+\ell)v^2}.\tag{38}
+\]}
+
+The sign in the second formula comes from $-J(1)O(1)$ in (34). Proposition 2 justifies the divisions. All quantities on the right can be computed from the direction in the quotient by the cubic in (28).
+
+\cont{Eliminating the two endpoint units}
+
+Let $S=rux+\beta$ and $T_1=\alpha-1-rvy$. By (37) the difference of the slopes of $N,O$ is $Ss+T_1\tau$. Squaring twice as indicated removes both unknowns.
+
+{\small
+\[
+\Delta=Ss+T_1\tau,\qquad (\Delta^2-S^2\eta-T_1^2\zeta)^2=4S^2T_1^2\eta\zeta .\tag{39}
+\]}
+
+A second test uses the signs before squaring. By $FT\equiv2AIO$ and (26), $F(0)=f_0s$, $F(1)=f_1\tau$, where
+
+{\small
+\[
+f_0=-\frac{4upx\beta h}{\ell a},\qquad f_1=\frac{4(1-\alpha)qvyh}{\ell b}.\tag{40}
+\]}
+
+By [1, (3)], $J(0)=-uF(0)$ and $H(1)=-vF(1)$. The slope of any monic quadratic $Q$ is $Q(1)-Q(0)-1$. Substituting in the first two equations of (35), and adjoining (39), gives
+
+{\footnotesize
+\[
+\begin{gathered}
+ \mathcal M\,(s,\tau,-1)^{\mathsf t}=0,\qquad \det\mathcal M=0,\\
+ \mathcal M=\begin{pmatrix}
+ (u-1)f_0+2\beta & v(2+c_P-2ry)+f_1 & c_P-l+\alpha+1\\
+ -u(c_Q+2rx)-f_0 &(1-v)f_1+2(1-\alpha)&c_Q-i+\beta-2\\
+ S&T_1&\Delta
+ \end{pmatrix}.
+\end{gathered}\tag{41}
+\]}
+
+Multiply by the adjugate and take the last component. This proves the determinant equation even with nilpotents. Both (39) and (41) are necessary tests in $R$, so all three coefficients of each reduced remainder must vanish. We do not assume the tests to be independent.
+
+\sect{A uniform bound for the common divisor}
+
+Normalize $K_0=5$. The unique coordinates $X,Y$ of [4, (31)] satisfy
+
+{\small
+\[
+\begin{aligned}
+x&=4+(2u-1)X,&p&=2u+1+(1+u^2)X,\\
+y&=4+(2v-1)Y,&q&=2v+1+(1+v^2)Y .
+\end{aligned}\tag{42}
+\]}
+
+Take the 26 polynomials of [3, (31)--(33)] in their stated order. For each of degree $d$ in $X,Y$ take all multiples by monomials of degree at most $9-d$. Sort multipliers and columns first by total degree and then by increasing exponent of $X$. This gives $A_0$ of size 55 with $D_0=\det A_0$ of bidegree $(380,382)$ by [4, Proposition 1]. Put
+
+{\footnotesize
+\[
+\begin{gathered}
+ L_6(s)=7s^6-3s^5-13s^4+37s^3-44s^2+28s-8,\\
+ \omega(s)=s(s+1)(2s-1)(s^2+1)L_6(s),\quad
+ \Phi(s)=\omega(s)^4s^5(s^2+1)(2s-1),\\
+ H(u,v)=(u^2-1)v-u^2,\qquad P^*(u,v)=P(v,u),\\
+ E=\frac{D_0}{\Phi(u)\Phi(v)(u-v)HH^*},\qquad F(u,v)=\frac{E(u,v)}{u^2-1}.
+\end{gathered}\tag{43}
+\]}
+
+In Sections 5 and 6, $H,F$ denote the endpoint polynomials in (43). By [4, Theorem 4], $E,E^*$ are coprime polynomials giving necessary equations, and $E$ has bidegree $(324,326)$.
+
+\panel{\key{Theorem 3.} $F$ is integral of bidegree $(322,326)$. Both $F,F^*$ vanish at every endpoint pair of length three. After bihomogenization, fixing either parameter anywhere on $\mathbf P^1(\mathbb C)$ leaves a greatest common divisor of degree at most 212 in the other parameter, counting multiplicities and infinity.}
+
+\cont{Removing a factor and choosing two minors}
+
+\key{Proof.} Divide column $X^iY^j$ of $A_0$ by $\omega(u)^{\max(i-7,0)}$ over $\mathbb Z[u,v]$ as in [4, (33)]. The affected columns are $X^8,X^8Y,X^9$. Only now set $u=\pm1$. The program \texttt{axes139.py} checks every column division and the following integer determinants.
+
+{\small
+\[
+\left.(D_0/\omega(u)^4)\right|_{u=\pm1,\,v=k}=0,\qquad k=2,\ldots,328 .\tag{44}
+\]}
+
+All factors multiplying $E$ in this quotient are nonzero there. Hence $E(\pm1,v)$ vanishes at 327 points and has degree at most 326. This proves divisibility. All divisors used in (43) are primitive, so integrality follows by Gauss\textquotesingle{}s lemma. Also $F,F^*$ remain coprime. Since $1,u^4,v^4$ are pairwise distinct by [2, Theorem 3], necessity is preserved.
+
+Fix the second parameter. Apply the same invertible projective change on each axis. In affine notation put
+
+{\small
+\[
+\begin{aligned}
+ A(z,w)&=z^{326}w^{322} F(2+1/w,2+1/z),\\
+ B(z,w)&=z^{322}w^{326} F(2+1/z,2+1/w).
+\end{aligned}\tag{45}
+\]}
+
+Take rows $z^{109}A,\ldots,A$ followed by $z^{113}B,\ldots,B$. For $j=0,212$ write $M_j$ for the determinant on the following columns in this order.
+
+{\small
+\[
+z^{435},z^{434},\ldots,z^{213},z^j,\qquad 110+114=224 .\tag{46}
+\]}
+
+If a form of degree 213 divides both specializations, all 224 homogeneous rows lie in the space of its multiples of degree 435. This space has dimension $435-213+1=223$. Thus both minors vanish. This also holds if both forms specialize to zero. A larger common factor contains one of degree 213 over $\mathbb C$.
+
+\cont{The finite-field certificate}
+
+In $w$, the rows have homogeneous degrees 322 and 326 respectively. With $p_0=998244353$ prime, the certificate gives
+
+{\small
+\[
+\begin{gathered}
+ d_0=110\cdot322+114\cdot326=72584,\\
+ ([w^{d_0}]M_0,[w^{d_0}]M_{212})\equiv(867625184,23377527)\pmod{p_0},\\
+ \gcd_{\mathbb F_{p_0}[w]}(M_0,M_{212})=1 .
+\end{gathered}\tag{47}
+\]}
+
+Both reductions retain degree $d_0$ and have no common projective root. The integer homogeneous resultant of the two minors is therefore nonzero modulo $p_0$, hence nonzero over $\mathbb C$. This rules out every common factor of degree at least 213 for fixed $w$, even at infinity. Interchanging the two parameters gives the other assertion. \finish
+
+\subhead{Computing the bivariate input}
+
+Here are details to reproduce (47). The program \texttt{bivariate139.py} builds the rows from [3] using \texttt{endpoint137.py}. Working modulo $p_0$, it fixes $u=k$ for $k=2,\ldots,328$. For each slice it interpolates $D_0(k,v)$ at $500,\ldots,882$ and checks 883. The degree bound 382 suffices even at a drop in degree. It divides by the full denominator in (43), including $u^2-1$, with nonzero divisor and zero remainder.
+
+The first 323 slices determine the $323\times327$ coefficients of $F$. The four remaining slices check them. In the other direction, at $v=2,3,5,11$ interpolate from 500 through 880 and check 881, using degree 380. All 105621 entries are compared with the table in the archive.
+
+The transformation in (45) uses two binomial matrices. For a degree bound $d$ and $0\le i,j\le d$ the entry is
+
+{\small
+\[
+[z^i]z^d(2+1/z)^j=\begin{cases}\binom{j}{d-i}2^{j-d+i}&j\ge d-i,\\0&j<d-i.\end{cases}\tag{48}
+\]}
+
+\cont{Computing all coefficients of the minors}
+
+The program \texttt{minors139.py} uses $N=2^{17}=131072$ and $\theta=3^{(p_0-1)/N}$ in the prime field. It checks $\theta^{N/2}=-1$ and $\theta^N=1$. It evaluates the transformed rows at $w_k=3\theta^k$ by a radix-two transform. As $d_0<N$, the exact inverse is
+
+{\small
+\[
+[w^i]M_j=3^{-i}N^{-1}\sum_{k=0}^{N-1} M_j(w_k)\theta^{-ik},\qquad 0\le i<N .\tag{49}
+\]}
+
+To compute each determinant, let $e=212$ and use two polynomials $a,b$ of degrees $m>n\ge e$. Define $L_j(a,b)$ using the first $n-e$ shifts of $a$ and $m-e$ shifts of $b$, starting at shift zero and written in descending order in each block. Select columns $m+n-e-1$ down to $e+1$, followed by $j$. At $(326,322)$ these are (46). For $n>e$ let $r=a\bmod b$. When $\deg r=n-1$,
+
+{\small
+\[
+L_j(a,b)=(-1)^{(m-e)(n-e)} b_n^{m-n+1} L_j(b,r).\tag{50}
+\]}
+
+Indeed subtract the quotient multiples of $b$ from the $a$ rows. The highest shift needed is $m-e-1$. Exchange blocks and expand on the first $m-n+1$ columns. Only the first $m-n+1$ rows contribute, with triangular diagonal $b_n$. At $n=e$ the value is $b_e^{m-e-1}b_j$. At every node the degrees start at 326 and 322, then descend one at a time to 212. The program checks all degrees and signs, the zero tail above 72584, all 145170 stored coefficients and (47).
+
+As a further check, \texttt{direct139.py} evaluates all twelve determinants at $w=1,2,5,17,1234,99999$ by direct linear algebra. At $w=0$ the projective gcd degree is 212 modulo $p_0$. This does not assert attainment in characteristic zero.
+
+\sect{Directions and the diagonal factor}
+
+\panel{\key{Corollary 2.} Fix $v$ and let $d(u)$ count the distinct directions supporting length three at $(u,v)$. There are at most 212 values of $u$ with $d(u)>0$, at most 26 with $d(u)\ge8$. The bounds also hold with $u,v$ exchanged.}
+
+\key{Proof.} The first assertion follows from Theorem 3. To count directions, keep the boundary factors. Write $\Psi(s)=s^5(s^2+1)(2s-1)$. By [4, (33)] and (43),
+
+{\footnotesize
+\[
+\begin{gathered}
+ c_{ij}=\omega(u)^{\max(i-7,0)}\omega(v)^{\max(j-7,0)},\qquad A_0=A_1\operatorname{diag}(c_{ij}),\\
+ D_1=\det A_1=\Psi(u)\Psi(v)(u-v)HH^*(u^2-1)F .
+\end{gathered}\tag{51}
+\]}
+
+The vector $(c_{ij}X^iY^j)$ belongs to the kernel of $A_1$ and retains every monomial of total degree at most seven, even when $\omega(u)\omega(v)=0$. For $k=\min(d(u),8)$ distinct directions their vectors are independent. To separate one point from the others multiply $k-1$ linear polynomials, each zero at one other point and nonzero at the chosen point.
+
+The specialized square matrix $A_1$ has right nullity at least $k$. Its left nullity is the same, so an invertible constant row operation makes $k$ rows vanish at the point. With $v$ fixed, every entry in these rows is divisible by the corresponding linear factor in $u$. Hence $D_1$ vanishes to order at least $k$. Reflection preserves directions bijectively, so the argument also applies to $D_1^*$. At admissible pairs, factors outside $HH^*F$ are units by (21), [2, Theorem 3] and [4, Theorem 3]. The same applies after reflection. The fixed slice of $HH^*$ is nonzero of degree at most three. Thus the smaller order for $D_1,D_1^*$ is the sum of the order for $HH^*$ and that for the common divisor of $F,F^*$. Summing the smaller vanishing order gives
+
+{\small
+\[
+\sum_{u:\,d(u)>0}\min(d(u),8)\le212+3=215,\qquad \lfloor215/8\rfloor=26 .\tag{52}
+\]}
+
+This proves the second bound. \finish
+
+\cont{A univariate necessary equation}
+
+Use homogeneous coordinates $U,V$ on the two projective lines, and the same symbols for the bihomogeneous forms. The resultant with respect to $U$ is nonzero by coprimality. There is no common factor at infinity since the bidegrees are exact. The diagonal restriction $D$ is also nonzero, since vanishing along the diagonal would give a shared factor. All degrees in (53) and (54) are homogeneous. Passing to an affine chart can lower the degree.
+
+{\small
+\[
+\begin{gathered}
+ \mathcal R(V)=\operatorname{Res}_U(F,F^*),\qquad D(V)=F(V,V),\\
+ \deg\mathcal R=322^2+326^2=209960,\qquad \deg D=322+326=648 .
+\end{gathered}\tag{53}
+\]}
+
+\panel{\key{Corollary 3.} The quotient below is a nonzero form. It vanishes at the second coordinate of every common zero off the diagonal and hence at every second endpoint of length three.}
+
+{\small
+\[
+\mathcal Q(V)=\mathcal R(V)/D(V),\qquad\deg\mathcal Q=209312 .\tag{54}
+\]}
+
+\key{Proof.} Let $S(V)$ be the Sylvester matrix with rows the monomial multiples of the two forms of total degree 647 in $U$, and let $e(U)$ be the column of degree 647 monomials. Each entry of $S(V)e(V)$ is divisible by $D$. Multiplication by the adjugate gives $D\mid\mathcal R e_j$ for every component. These components have gcd one, proving divisibility.
+
+At a common zero $(U,V)$ with $U\ne V$, choose $j$ with $e_j(V)\ne0$. Replace column $j$ by the polynomial column $S(V)e(V)/D(V)$. The new determinant equals $e_j(V)\mathcal Q(V)$. The vector
+
+{\small
+\[
+e_j(V)e(U)-e_j(U)e(V)\tag{55}
+\]}
+
+is nonzero since the monomials separate projective points. If $D(V)=0$, this vector is killed by the original matrix and has zero $j$th entry, so the new matrix still kills it. If $D(V)\ne0$, the original resultant already gives the conclusion. \finish
+
+\cont{Scope and reproducibility}
+
+The real argument gives a finite reconstruction for fixed $a,F,J$. It leaves open the existence of the signed order $\mathtt{AGkbM}$. For complex fibers the branch where $h$ and $\Gamma$ have a common root has been excluded. The proof permits repeated roots of $\Gamma$ away from the zero of $h$.
+
+The two minors in (46) give a bound for each fixed endpoint, while (54) concerns the projection of all off-diagonal common zeros. The affine degree in (54) is at most 209312. We have not expanded that resultant or excluded all fibers of length three.
+
+\subhead{Reproducing the calculations}
+
+Run the following command in the root directory of the extracted archive.
+
+\verb|python -B code/replay.py --full|
+
+The 13 checks cover the real coefficient identities, the scale algebra, the two specializations in (44), the full coefficient tables for (43) and (47) modulo $p_0$, and the documents. The direct determinants and the interpolation use the same bivariate data. The README describes optional checks of the integer quotients and a separate computation of the minors on a disjoint set of nodes. The predecessor check verifies the cited archives and the inherited matrix code. We use the cited theorems as inputs.
+
+\subhead{References}
+
+{\small\raggedright [1] Okino, K. (2026). Generative Structural Theory v3.119 — Five Coordinates and Residual Surfaces for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25507250}\par}
+
+{\small\raggedright [2] Okino, K. (2026). Generative Structural Theory v3.129 — Distinct Fourth Powers and Nonzero Constant Terms for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25560048}\par}
+
+{\small\raggedright [3] Okino, K. (2026). Generative Structural Theory v3.137 — Nineteen Distinct Split Roots and Bounds on Endpoint Values for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25568004}\par}
+
+{\small\raggedright [4] Okino, K. (2026). Generative Structural Theory v3.138 — Seven Nonreal Pairs and Coprime Endpoint Equations for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25583349}\par}
+
+\end{document}
