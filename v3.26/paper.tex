@@ -1,0 +1,357 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.26 — Exact Rewrite Distance by Searching at Most Two of 65 Records},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25125078},pdfkeywords={Rewrite distance; Saturated chains; Linear extensions; Order ideals; Shuffles; Minimum witness covers}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.26}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 13 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt}\setlength\emergencystretch{1.5em}\linespread{1.14}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\definecolor{rust}{HTML}{A04422}
+\newcommand{\DD}{\mathsf D}
+\newcommand{\EE}{\mathsf E}
+\newcommand{\NN}{\mathsf N}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\cH}{\mathcal H}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.26\par}
+{\sffamily\bfseries\color{ink}\fontsize{22}{26}\selectfont
+Exact Rewrite Distance by Searching\newline at Most Two of 65 Records\par}
+\vspace{4pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25125078}\par}
+
+\subhead{Abstract}
+We compute the minimum number of moves between two saturated reduction histories with common endpoints in any of three GST ideals. Of 5,729 local intervals, 5,625 admit a representation by orders of distinct events. Only positions 6 and 7 can remain after we remove these events. An exact search tracks the retained history and a matrix of costs for moving one event. All graded products admit a formula without a search over shuffles, even when local paths differ. At height four, 1,520 of 64,300 classes for a single nongraded interval fail a simultaneous attainment test. We give a pair of histories for each failure.
+
+\panel{\key{A detour that saves a move}\par
+In ideal III, a local change from a three-step path to a four-step path costs four substitutions. Insert $m$ events from down-set intervals in the same order, after the first local step initially and after the third at the end. For the paths in Section 7 the distance is
+\[
+\boxed{d(m)=\min\{4+3m,\;6+2m\}.}
+\]
+At $m=3$ every shortest transformation uses six substitutions at position 6.}
+
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt,every node/.style={font=\sffamily\small}]
+\foreach \y/\n/\s/\desc/\total in {50/4/9/Four substitutions/13,16/6/6/Six substitutions/12}{
+\node[anchor=east,text=ink] at (112,\y+10){\desc};
+\foreach \j in {1,...,\n}{\fill[ink] (120+17*\j-17,\y) rectangle ++(15,20);}
+\foreach \j in {1,...,\s}{\fill[sea] (120+17*\n+17*\j-17,\y) rectangle ++(15,20);}
+\node[anchor=west,text=ink] at (350,\y+10){\total\ moves};}
+\end{tikzpicture}\par
+\small\textbf{Figure 1.} With three inserted steps, two extra substitutions (navy) save three exchanges (green). The two choices tie with two inserted steps.
+\end{center}
+
+\subhead{What changes when paths differ}
+A step's ordinal number may fail to identify the same event on two paths. We recover the events from the local orders. Their inversions account for both internal changes and exchanges between records. For the remaining records we optimize one walk shared by all events. With one remaining record, separate cut minima first fail at height four.
+
+{\small\key{Scope.} The finite data and the fixed rule model are inherited. The results include computer-assisted proofs. Independent scientific verification is pending.}
+
+\sect{The three products and their local intervals}
+\subhead{Histories and moves}
+We use the three reduction ideals of minimum witness covers in [1]. They arise from the separated GST family with 155 and 156 columns at storage times 62 and 63. Within one ideal, the unordered profiles have 65 identifiable record positions. A local vertex is a realizable set of violations. A step passes to a proper subset with no intermediate vertex. Choose comparable endpoints below each source, allowing equality. Both histories must have those endpoints on every record.
+
+A history interleaves the saturated paths, preserving the order on each record. Keep a minimum reusable system of reversible rules [2] fixed. A move exchanges adjacent steps on distinct records or substitutes one selected rule side for the other in a contiguous block on one record. Each move costs one. The selected rules connect all paths with common endpoints [2]. The 771 local rule rows include 23 variable rows. A digit specifies one option in a variable row. The results apply to every fixed choice of these digits. We minimize the number of moves, allowing arbitrary intermediate histories. Input paths may differ on any record. Indices start at zero and local paths are ordered lexicographically by vertex sequence.
+
+A local interval has \emph{height} equal to its greatest path length. It is graded if every saturated path has this length. Read its order in the direction of reduction, so the starting vertex is first. A down-set of an event order is a subset containing all predecessors of its members.
+
+\panel{\key{Theorem 1. Classification of the local intervals}\par
+Among the 5,729 comparable endpoint pairs on 593 vertices, including equal endpoints, the following classes exhaust the dictionary.
+\begin{center}\small
+\begin{tabular}{@{}clr@{}}\toprule
+Class & Description & Intervals\\\midrule
+$\DD$ & Down-sets with precisely the legal adjacent exchanges & 5,625\\
+$\EE$ & Other graded intervals & 15\\
+$\NN$ & Intervals with more than one path length & 89\\\bottomrule
+\end{tabular}
+\end{center}
+Only position 7 admits $\EE$. Only positions 6 and 7 admit $\NN$. In ideal I only position 7 can lie outside $\DD$.}
+
+\subhead{Evidence by height}
+The rows count distinct local endpoint pairs, even when an interval occurs under several sources. Section 2 gives the classification test.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}\toprule
+Height&0&1&2&3&4&5&6&7&8&9\\\midrule
+$\DD$&593&1,110&1,354&1,149&748&408&183&63&15&2\\
+$\EE$&0&0&0&6&5&3&1&0&0&0\\
+$\NN$&0&0&0&11&23&20&16&13&5&1\\\bottomrule
+\end{tabular}
+\end{center}
+The 89 nongraded intervals consist of six below vertex 584, 68 below 571 and 15 below 383. The last 15 occur in all three ideals.
+
+\sect{Recovering the events}
+\subhead{Proof of Theorem 1}
+For an interval $[u,v]$ in reduction order, let $B$ consist of vertices with exactly one incoming cover inside the interval. Order $B$ by reachability. Assign each vertex $x$ the set
+\[
+                 I(x)=\{b\in B:b\text{ precedes or equals }x\}.
+\]
+In a down-set lattice the number of incoming covers is the number of maximal elements of the down-set. A unique maximal element identifies a principal down-set. These principal down-sets recover the event order. Thus this test is necessary for such a representation.
+
+Check that the sets $I(x)$ are distinct, exhaust the down-sets of $B$ and reproduce the order in both directions. This proves sufficiency. Each cover adds one event. A saturated path is now a linear extension, an ordering of the events that respects precedence. The empty path gives the unique order of zero events. An interval of height $h$ must have exactly $h$ events in this representation. The maximum height is nine, so a larger candidate set can be rejected immediately.
+
+For every passing interval, enumerate its paths. Compare every contextual rule application with the exchange of two adjacent incomparable events. We check the endpoints and the affected block of each move. The directed move sets agree exactly, with 119,278 moves across 37,909 paths. No variable rule row occurs inside these intervals. For the 15 remaining graded intervals we check all local rule choices. Each has a three-step substitution. Enumerating both endpoints below each source gives the position counts below. The computation is in \texttt{code/classify.py}.\finish
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+&\multicolumn{4}{c}{Position 6}&\multicolumn{4}{c}{Position 7}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Ideal & Source & $\DD$ & $\EE$ & $\NN$ & Source & $\DD$ & $\EE$ & $\NN$\\\midrule
+I &583&47&0&0&383&1,014&15&15\\
+II &584&162&0&6&383&1,014&15&15\\
+III &571&1,164&0&68&383&1,014&15&15\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{Why ordinal labels can give the wrong answer}
+At position 2 use the paths $(441,439,438)$ and $(441,440,438)$. Their two event orders are $ab$ and $ba$, naming the events by their order on the first path. Insert step $c$ from $273$ to $36$ at position 3 in the middle on both sides. The two position words are both $232$, yet the event words are $acb$ and $bca$. All three pairs reverse. Moving $c$ aside, exchanging $a,b$ and restoring $c$ costs three moves, the inversion lower bound. Counting the single local change alone misses two moves.
+
+\sect{Distance for arbitrary pairs}
+Keep all the intervals outside $\DD$ and call their positions the retained positions. Tag each event of every other interval by its position. With those tags all events are distinct. Deleting the events leaves a retained history. Deleting the retained steps instead leaves an event word.
+
+Let the initial and final retained histories be $A,B$. Let $K$ count unordered pairs of events whose order reverses, including pairs from the same record. For event $t$, write $i_t,j_t$ for the numbers of preceding retained steps in the two histories. We call these numbers cuts.
+
+\panel{\key{Theorem 2. Search on at most two records}\par
+For a walk $W$ from $A$ to $B$ in the retained history graph, define $T_W(i,j)$ as the least number of crossings of a single inserted event going from cut $i$ to cut $j$ while $W$ is executed. Then
+\[
+\boxed{d=K+\min_{W:A\leadsto B}
+       \left\{|W|+\sum_t T_W(i_t,j_t)\right\}.}
+\]
+All events use one common walk. If nothing is retained, $d=K$.}
+
+\subhead{How to evaluate a walk}
+Start with $T(i,j)=|i-j|$. A move on the retained word changes a block between cuts $a,b$ to one between cuts $a,c$. This includes the exchange of two retained steps, with $b=c=a+2$. Just before the move every event must be outside the open block. Set
+\[
+ \lambda(k)=\begin{cases} k& k\le a,\\k+c-b& k\ge b.\end{cases}
+ \qquad
+ T'(i,j)=\min_{\substack{k\le a\ {\rm or}\ k\ge b\\ k\ {\rm an\ old\ cut}}}
+             \{T(i,k)+|\lambda(k)-j|\}.
+\]
+The endpoints $a,b$ map to $a,c$, respectively. For a retained exchange, the interior cut $a+1$ is forbidden. The event can cross steps before and after the move. Fixing its last cut $k$ before the move makes the first cost $T(i,k)$ and the remaining cost $|\lambda(k)-j|$. Conversely, each such choice can be realized by moving directly from $\lambda(k)$ to $j$ after the move. Even for an exterior target, a shortening can make the opposite side cheaper [3, Section 3].
+
+\subhead{Lower bound}
+Project any transformation by deleting the events. By Theorem 1 each move survives as one retained move, exchanges two events, or crosses one event with one retained step. In particular, a substitution within a removed record counts as one event exchange. These cases are disjoint. Reversed event pairs require at least $K$ exchanges. The surviving moves trace $W$. Following each event through its own crossings gives at least its entry of $T_W$. Section 4 proves simultaneous attainment using the exchange argument of [3] with precedence constraints.
+
+\sect{One walk for all events}
+\subhead{Proof of attainment}
+Fix any $W$. Temporarily allow all adjacent event exchanges, even when they violate a local precedence. Choose an optimal trajectory for each event separately. Between retained moves, move events one at a time to the chosen cuts. At a common cut, reorder them to reach the next retained step. This does not change the cuts of the other events. Every required block is clear at the time of its move. At the end restore the prescribed order within each cut.
+
+Among these relaxed schedules with the prescribed endpoints, $W$ and the minimum total number of crossings, minimize event exchanges. If two events exchange twice, choose consecutive exchanges of that pair. Omit both and interchange the two labels in the intervening operations. Only names change between the two exchanges. The occupied cuts and the number of crossings stay the same, even across length changes. The second omission restores the original labels. This contradicts minimality.
+
+Hence exactly the inverted pairs exchange, once each. Comparable events are ordered alike in both inputs and never exchange. Every intermediate order therefore respects precedence. By Theorem 1 an adjacent exchange of incomparable events within one record is a selected substitution. All moves are legal. This proves Theorem 2.\finish
+
+\subhead{A further reduction for matching paths}
+A graded retained position whose two paths agree may also be removed. Label its steps by ordinal and order these labels as a chain. A local substitution there preserves every ordinal slot, hence contributes nothing to the lower bound. In the attaining schedule no two of its labels exchange. The fixed path can therefore be kept throughout, as in [3]. This option is unnecessary for the two-record bound.
+
+\subhead{Why the optimization is finite}
+At a prefix ending in retained word $C$, keep the state $(C,T)$. For retained lengths $n=|A|$ and $l=|C|$, moving an event to either end and leaving it there during the walk gives
+\[
+        0\le T(i,j)\le\min\{i+j,\ n+l-i-j\}\le16 .
+\]
+The last inequality uses the height bounds nine and seven for positions 6 and 7. There are finitely many retained histories and at most $17$ rows and $17$ columns of integers per matrix. The update depends only on this state and the next move. A repeated state permits deletion of the intervening cycle.
+
+For the same $C$, a matrix reached at no greater depth with no larger entries dominates a second matrix. Every update preserves entrywise order. Breadth-first search may discard the second label and omit unused initial rows. At $C=B$ add the terminal crossing cost. Continue until the next depth reaches the best cost so far, excluding the constant $K$. Section 7 shows why the first visit to $B$ can be suboptimal.
+
+{\small\key{Size.} The intervals $571\to443$ and $383\to302$ admit 1,278,598,750 retained histories. Each pair of paths of lengths $a,b$ contributes $\binom{a+b}{a}$ shuffles. A finite search can still exceed available memory.}
+
+\sect{A formula for every graded product}
+If all intervals are graded, Theorem 1 leaves at most one retained record, necessarily at position 7. Let $p,q$ be its two local paths and $r(p,q)$ their distance under the chosen local substitutions. Write $p_i$ for the vertex at cut $i$. Let $D$ denote undirected cover distance within this interval.
+
+\panel{\key{Theorem 3. Graded distances}\par
+In each of the three ideals, if all intervals are graded, arbitrary input paths and arbitrary shuffles satisfy
+\[
+             \boxed{d=K+r(p,q)+\sum_t D(p_{i_t},q_{j_t}).}
+\]
+When all intervals belong to $\DD$, omit the last two terms.}
+
+\subhead{Proof}
+The observed vertex before an event changes along one cover edge when the event crosses a retained step. It stays fixed across a contiguous local substitution. Hence each term is a lower bound. To attain them we exhibit one shortest local walk with $T_W(i,j)=D(p_i,q_j)$ for every pair of cuts. Theorem 2 then applies.
+
+For each of the 15 intervals of class $\EE$, each assignment to its active rows and each starting path $p$, construct a rooted tree. A parent of $q$ must be adjacent to $q$ and one level nearer $p$ in breadth-first distance. Starting at the root, apply the recurrence of Section 3 along the proposed tree edges and compare every entry with $D$. At the root, a segment of $p$ attains the rank difference, which every cover walk must pay. For the other vertices, following parent links reduces the breadth-first distance by one at every step. The resulting walk is shortest, and equality of the full matrix along it gives a single witness for all event placements.
+
+A second check follows each stored parent chain and propagates costs by horizontal unit steps and legal zero-cost layer changes. The complete certificates are in \texttt{results/trees.json}.\finish
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Height & Intervals & Local settings & Ordered path pairs & Cut entries\\\midrule
+3&6&12&108&1,728\\
+4&5&20&2,880&72,000\\
+5&3&24&21,600&777,600\\
+6&1&16&57,600&2,822,400\\\midrule
+Total&15&72&82,188&3,673,728\\\bottomrule
+\end{tabular}
+\end{center}
+A setting includes the interval and the choices of rows inside it. External choices cannot apply within the interval. For example, the two settings on $348\to299$ have three paths each. Each setting contributes nine ordered path pairs and $9\cdot4^2=144$ cut entries.
+
+\sect{The first failure of separate minima}
+Suppose just one interval is retained and is nongraded. For each feasible $h$, restrict walks to those whose shortest visited path has length exactly $h$, endpoints included. Let $r_h$ be the fewest substitutions in this class. In the union of paths of length at least $h$, write $D_h$ for undirected cover distance. Let $U_h$ consist of vertices on paths of length exactly $h$. Define
+\[
+ M_h(i,j)=\min_{x\in U_h}\{D_h(p_i,x)+D_h(x,q_j)\},\qquad
+ L=K+\min_h\left\{r_h+\sum_t M_h(i_t,j_t)\right\}.
+\]
+When the retained path reaches length $h$, each event observes a vertex of $U_h$. Before and after that visit the observed vertex moves only along edges of the graph defining $D_h$. Splitting its trajectory there gives the lower bound $M_h(i,j)$, so $L\le d$. Call a class successful if one walk of length $r_h$ realizes the entire matrix $M_h$. Success for every feasible $h$ gives $L=d$ for every placement.
+
+\panel{\key{Theorem 4. A sharp height boundary for this test}\par
+For a single retained nongraded interval, every class succeeds up to height three. At height four, exactly 1,520 of 64,300 classes fail. They occur on $557\to514$, $561\to497$, $571\to542$ and $571\to550$, all at $h=3$. Each failure admits an actual pair in ideal III with $d=L+1$.}
+
+\subhead{Finite proof}
+A class records an interval, its active digits, an ordered path pair and $h$. Use the graph of states $(s,k)$ with current path $s$ and running minimum $k$. Start from $(p,|p|)$, where $|p|$ counts steps. A substitution to $s'$ updates $k$ to $\min(k,|s'|)$. Enumerating predecessor chains along breadth-first levels gives every shortest walk to $(q,h)$. Evaluate the cut matrix on each until one matches or all fail.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Height&Intervals&Local settings&Classes&Failures\\\midrule
+3&11&34&1,114&0\\
+4&23&210&64,300&1,520\\\bottomrule
+\end{tabular}
+\end{center}
+At height four, 186 settings pass throughout, eight have 56 failures each and sixteen have 67 each. The test concerns all cuts at once. Its failure alone does not specify a placement with a distance gap. Section 8 constructs one for each failure.
+
+The same check passes on all six nongraded intervals below 584, including the focal interval of [3]. Thus for that focal interval the formula also works when background paths differ, provided every background interval is in $\DD$ or is graded with matching paths. We make no assertion of universal success at greater heights.
+
+\sect{When six substitutions beat four}
+At position 6 in ideal III take $571\to542$ with all digits zero. Use the two paths
+\[
+ p=(571,563,543,542),\qquad q=(571,569,566,544,542).
+\]
+Their indices are 0 and 9. Every walk visits a three-step path since $p$ is short. The unique shortest local walk is $W_4=(0,5,6,10,9)$. No five-move walk exists. A competing walk is $W_6=(0,1,2,4,8,7,9)$. Enumerating all walks through six moves gives counts $0,0,0,0,1,0,9$.
+
+\begin{center}
+\begin{tikzpicture}[x=24pt,y=20pt,every node/.style={font=\sffamily\small}]
+\foreach \s/\lab/\diff in {0/4/3,10/6/2}{
+\node[text=ink] at (\s+2,2.15){$T_{W_{\lab}}(i,j)$};
+\foreach \j in {0,...,4}{\node[text=sea] at (\s+\j,1.03){\j};}
+\foreach \i in {0,...,3}{\node[text=sea] at (\s-1,-\i){\i};}
+\foreach \row [count=\i from 0] in {{0,1,2,3,3},{1,2,3,2,2},{2,3,3,2,1},{3,3,2,1,0}}{
+\foreach \v [count=\j from 0] in \row{
+\def\bg{fog}\def\fg{ink}\def\val{\v}
+\ifnum\i=1 \ifnum\j=3 \def\fg{white}\def\val{\diff}
+\ifnum\diff=3 \def\bg{rust}\else\def\bg{sea}\fi\fi\fi
+\fill[\bg] (\s+\j-.48,-\i-.48) rectangle ++(.96,.96);
+\node[text=\fg] at (\s+\j,-\i){\val};}}}
+\end{tikzpicture}\par
+\small\textbf{Figure 2.} Rows give the initial cut and columns the final cut. The two cost matrices differ only at $(1,3)$. The matrix on the right equals the cover lower bound $M_3$.
+\end{center}
+
+\subhead{An exact formula for every placement of these two paths}
+Let $b$ count events with cuts $(1,3)$ and let $F=K+\sum_t M_3(i_t,j_t)$. Here $p_i\in U_3$ for every $i$, so taking $x=p_i$ in Section 6 gives $M_3(i,j)=D_3(p_i,q_j)$. The distance from 563 to 544 in the cover graph is two via 562. The four-move walk charges three for that observation. All other entries attain the lower bound. The six-move walk attains every entry. Hence Theorem 2 gives
+\[
+                  \boxed{d=F+\min\{4+b,6\}.}
+\]
+Count substitutions at position 6. For $b<2$ all shortest transformations use four. For $b=2$ both four and six occur. For $b>2$ all shortest transformations use six. Any longer walk already costs more than $F+6$ after adding the necessary crossings and event exchanges.
+
+With $m$ events all at $(1,3)$ in the same order, $F=2m$. This proves the front-page formula. For $m=3$ use the chain $439\to438\to437\to435$ at position 2. A direct search on 620 histories gives 12. The substitution count increases although the minimum visited length stays three.
+
+\subhead{Why the search continues}
+For the same three events, the first arrival at path 9 takes four moves and leaves nine crossings to pay. At depth six another arrival leaves just six crossings. The retained path alone cannot distinguish the two costs. The entry at $(1,3)$ prevents the earlier label from dominating the later one.
+
+\sect{Two individually attainable bounds can conflict}
+\subhead{A pair that requires a common walk}
+Take $557\to514$ at position 6 in ideal III, with digit 2 in row 689 and zero elsewhere. Use paths 3 and 10. The class $h=3$ has exactly two shortest walks, each with eight substitutions,
+\[
+ A=(3,13,15,16,6,16,18,12,10),\quad B=(3,4,2,1,0,1,7,9,10).
+\]
+For each of the 25 cut pairs, at least one of these walks attains $M_3$. No single walk of length eight attains all entries.
+
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt,every node/.style={font=\sffamily\small}]
+\foreach \x/\lab in {153/$(0{,}3)$,233/$(1{,}4)$,313/$(0{,}4)$,393/Total}{
+\node[text=ink] at (\x,86){\lab};}
+\foreach \y/\n/\r/\s/\t/\u in {62/$A$/2/3/3/16,36/$B$/3/2/3/16,10/$M_3$/2/2/3/15}{
+\node[anchor=east,text=ink] at (98,\y){\n};
+\foreach \x/\val in {153/\r,233/\s,313/\t,393/\u}{
+\def\bg{fog}\def\fg{ink}
+\ifnum\x<300 \ifnum\val=3 \def\bg{rust}\def\fg{white}\fi\fi
+\fill[\bg] (\x-38,\y-11) rectangle ++(76,22);
+\node[text=\fg] at (\x,\y){\val};}}
+\end{tikzpicture}\par
+\small\textbf{Figure 3.} The first two cut pairs favor opposite walks. The third makes the lower bound for $h=3$ strictly smaller than that for $h=4$. Totals include eight substitutions.
+\end{center}
+
+Assign the three columns of cut pairs to positions 2, 3 and 7, respectively, using $432\to430$, $36\to23$ and $249\to246$. The initial word is $2763666$ and the final word is $6662673$. Both put the events in the order $2,7,3$, so $K=0$.
+
+Without position 7 the two class bounds tie at 12, attained at $h=4$. With all three events, the minimum at $h=4$ is $6+3+3+4=16$. At $h=3$ either shortest walk costs 16 and any longer one costs at least $9+7=16$. Thus $L=15$ and $d=16$.
+
+\subhead{Completing the proof of Theorem 4}
+For each failed class mark, for every cut pair, the shortest walks missing its bound. In 1,440 cases one cut pair marks every walk. In the other 80 no single pair suffices, but two together do. Each of the four intervals contributes 360 and 20 cases, respectively. Use one distinct event for each selected pair.
+
+If the class $h=4$ is available, append enough events at $(0,4)$ to put its bound strictly above the bound for $h=3$. Each such event increases the difference by one since $M_4(0,4)=4$ and $M_3(0,4)=3$. At most 11 extra events are needed. Sort the events by cut on each side, retaining ties stably. A reversal adds the same $K$ to both bounds. Since every shortest walk misses some required entry, integrality gives $d\ge L+1$.
+
+For each witness, evaluating the shortest walks at $h=3$ and the successful class at $h=4$ when present gives an upper bound of $L+1$. Positions 2 and 3 supply the selected single steps. Positions 7, 12, 15 and 17 supply chains of up to three steps apiece for the extra events. The unrestricted matrix search confirms all 1,520 distances.\finish
+
+\sect{Checks on complete history graphs}
+\subhead{Two changing lengths and a changing event order}
+Use ideal II and zero digits. Denote positions $6,7,2$ by $a,b,c$, respectively. Each word below specifies which position moves next. Its successive letters of one kind use successive steps of the indicated path.
+\begin{center}\small
+\begin{tabular}{@{}lclcc@{}}\toprule
+Position&Interval&Class&Initial index&Final index\\\midrule
+$a$&$584\to575$&$\NN$&0&1\\
+$b$&$349\to299$&$\NN$&1&0\\
+$c$&$441\to438$&$\DD$&0&1\\\bottomrule
+\end{tabular}
+\end{center}
+The inputs are $abcabbacb$ and $bcabcba$. The two events of $c$ reverse. The search retains $a,b$ and finds a minimizing walk of ten moves and ten event crossings. Including the inversion gives $1+10+10=21$. Direct breadth-first search on 55,580 full histories gives the same distance.
+
+\subhead{A complete graded comparison}
+Take two diamonds $441\to438$ and $265\to247$ at positions 2 and 3, and the interval $348\to299$ at position 7. Each diamond has two paths of length two. The third position has three paths of length three. There are
+\[
+                  2\cdot2\cdot3\cdot\frac{7!}{2!2!3!}=2{,}520
+\]
+histories. Construct their graph using triples of position, initial vertex and final vertex. Match every contiguous rule side directly and include all legal adjacent exchanges. Compare every breadth-first distance with Theorem 3. The two choices in row 367 each give 6,350,400 ordered comparisons and diameter 20.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Further direct test&Histories&Distance\\\midrule
+One diamond with an intervening step (Section 2)&6&3\\
+One diamond, one step and a graded exception&360&12\\
+Three inserted steps on one chain (Section 7)&620&12\\
+First two marks alone (Section 8)&540&12\\
+Conflicting marks with a third event (Section 8)&3,720&16\\
+Two retained positions (above)&55,580&21\\\bottomrule
+\end{tabular}
+\end{center}
+With $m=0,1,2,3,4$ distinct one-step positions in Section 7 the distances are $4,7,10,12,14$. The three separate one-step positions admit more histories than a single three-step chain, with the same distance for the specified inputs.
+
+\subhead{Full histories for all 1,520 witnesses}
+An A* search uses complete histories of step triples and the same moves as the direct tests. It recovers every distance and replays 29,048 moves in total. Of the 80 examples with ten events, 48 have distance 45 and 32 have distance 46. All 16 examples with twelve events have distance 55. These distances include $K$.
+
+\sect{Verification, scope and references}
+\subhead{What the finite checks use}
+The inputs describe 593 vertex sets, the rule rows and options, and the sources. Four files are byte copies from [3]. For source I, replace positions 6 and 11 of source II by vertices 583 and 478, respectively, using the caps of [1]. The optional provenance check compares all 65 entries with an archived example for ideal I. We take the product representation [1] and rule system [2] as hypotheses. We reconstruct cover edges by inclusion.
+
+\texttt{code/classify.py} verifies the local event orders and all induced substitutions. The 72 parent tables in \texttt{results/trees.json} certify the graded formula. The tests for Theorem 4 enumerate shortest walks with a running minimum. The 1,520 examples in \texttt{results/gaps.json} store their two costs before the common inversion term is added.
+
+\texttt{code/distance.py} implements Theorem 2. It can revisit the same retained history with a different matrix. \texttt{code/direct.py} builds the full graphs for the breadth-first tests.
+
+\subhead{Checking the witnesses without the cut recurrence}
+In these examples only position 6 has more than one path. Its paths have three or four steps. The search in \texttt{code/full\_words.py} counts inversions still required among the other steps. To this it adds the smaller of two lower bounds for the remaining moves.
+
+If a three-step path occurs, local edits cost at least the shortest local distance via any such path. Each other step must also pay its undirected cover distance. If all paths have four steps, use unrestricted local distance plus the sum of absolute cut differences, since an edit preserves all exterior cuts. Omit the second case if either endpoint has three steps.
+
+The terms count disjoint moves. The search reopens improved histories and stops on removing the goal at minimum estimated total cost. It needs no predicted distance. The routes in \texttt{results/routes.json} certify the upper bounds. The checks share finite inputs. Independent scientific verification is pending.
+
+\subhead{What remains open}
+Theorem 2 applies to arbitrary input pairs in each fixed ideal under the selected reversible rules. It gives a finite algorithm. It does not give a small worst-case bound on the number of undominated matrices. Theorem 4 classifies failures only through height four for a single retained nongraded interval. The full list at greater heights and the exact diameter gaps in ideal III remain open.
+
+All distances here count edits of histories. The directed reductions and the symmetric edit distance have different definitions. No physical time scale or spatial geometry is inferred.
+
+\subhead{References}
+\begingroup\fontsize{9.5}{11.2}\selectfont\setlength\parskip{4pt}
+[1] Okino, K. (2026). Generative Structural Theory v3.18 --- 822,085,189,632,000 Minimum-Cover Profiles Below Three Starting Covers. SD Lab LLC. \bref{10.5281/zenodo.25107737}
+
+[2] Okino, K. (2026). Generative Structural Theory v3.20 --- Rewriting Saturated Reduction Histories in Blocks of at Most Four Steps. SD Lab LLC. \bref{10.5281/zenodo.25124149}
+
+[3] Okino, K. (2026). Generative Structural Theory v3.25 --- The Cost of Reordering Identical Local Histories. SD Lab LLC. \bref{10.5281/zenodo.25125069}
+\endgroup
+\end{document}

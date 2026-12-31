@@ -1,0 +1,20 @@
+# GST v3.26 · Preprint · Verification checklist
+
+Koji Okino · SD Lab LLC · 13 December 2026  
+DOI 10.5281/zenodo.25125078
+
+Distinguish proof review, reproduction using this archive, and calculations rebuilt from shared inputs. Identify the interval, rules, paths and placements in any counterexample.
+
+1. **Model and sources.** Reconstruct all 5,729 intervals and verify the three complete 65-position sources. In particular check the direction of the reduction order, positions 6 and 11 of I, and the 15 nongraded intervals shared at position 7. Check that using the full ideal at both ends preserves the local dictionary.
+2. **Event representation.** Verify the unique-predecessor test, including equal endpoints. Rebuild the down-set orders, preferably by a separate method. Check the full contextual move set, including the absence of variable rows inside D. Test that every adjacent exchange used in an event word corresponds to one legal move at the time it is scheduled.
+3. **Theorem 2.** Check that deleting events maps a full transformation to a retained walk. Verify the preimage of both block endpoints and the forbidden interior cut of a retained swap. In the relaxed schedule, verify that exchanging two labels between two crossings can never change the total number of retained crossings. Explain why the resulting schedule respects every local precedence.
+4. **Finite search.** Check both end routes in the bound on the matrix, state sufficiency, dominance at equal depth and deletion of unused rows. Test the case where the retained target is reached before the best total is known. Examine memory limitations separately from exactness. Confirm the 1,278,598,750 retained histories in the large example without building that graph.
+5. **All graded products.** Check the 15 exceptional intervals, their 72 settings, 82,188 ordered path pairs and 3,673,728 cut entries. Derive the cover lower bound. Validate the parent trees with a separate shortest-path implementation. Check the two diamonds and the third moving record at both choices in row 367.
+6. **Failure boundary.** For each feasible minimum h, enumerate all shortest walks by an independent method. Distinguish one common witness from entrywise minima. Check the 1,114 and 64,300 classes, the four exceptional intervals, the 1,440 single-mark failures and the 80 requiring two marks. Check every placement in ideal III and the common inversion term when the padding changes event order. In results/routes.json the distances include K. Verify the two alternatives in the full-word search estimate. Check all 1,520 routes, including 80 ten-event and 16 twelve-event examples, by applying the listed move indices to the initial triple words.
+7. **Worked examples.** Recover the two walks for 571 to 542, including the absence of length five and the unique differing entry (1,3). For 557 to 514, check the order 2, 7, 3 on both sides. In this placement removing position 7 should give distance and bound 12. Restoring it should give distance 16 and bound 15. For the 55,580-state example, verify both path lengths, actual words, and cost 21 by a graph that uses only step triples.
+8. **Presentation and reproduction.** Compare the two-language statements, figures, the three direct references and the registration text. Check all three logs, the PDF identity, the manifest and the optional readback. Keep claims for individual searches separate from the universal proof. Higher nongraded heights have only partial coverage.
+
+
+## Release comparison
+
+The English article and Japanese proof clarify the recurrence, the stopping condition, and the examples. For the four intervals of Theorem 4, each contributes 360 failures detected by one marked pair and 20 requiring two. The 1,520 example placements in results/gaps.json and the 72 parent tables are unchanged. The direct check of the witnesses supplements the matrix calculation. For reference, the ten-event examples have distances 45 (48 cases) and 46 (32 cases), and all 16 twelve-event examples have distance 55. No claim of independent scientific verification is made.
