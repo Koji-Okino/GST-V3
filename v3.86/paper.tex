@@ -1,0 +1,391 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.86 — The Twice-Degree Bound through Degree Seven for Five Binary Forms},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25330052},pdfkeywords={Binary forms, Vandermonde products, Polynomial gcd, Real projective line, Cyclic order, Plücker relation, Degree bounds}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.86}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 19 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.07}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.86\par}
+{\sffamily\bfseries\color{ink}\fontsize{19}{23}\selectfont The Twice-Degree Bound through Degree Seven\\for Five Binary Forms\par}
+\medskip
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25330052}\par}
+
+\subhead{Abstract}
+
+For five distinct real binary forms of degree $n$, one zero and with gcd one, we prove that the gcd of their ten triple Vandermonde products has degree at most $2n$ for $1\le n\le7$. In degree seven, signs on the real projective line leave 224 cyclic orders. A quartic excludes 216. A Plücker relation forces the roots of two quadratics to alternate, ruling out the last eight. In degree eight, an exception would have gcd degree 17 and one of six split multiplicity profiles.
+
+\subhead{Problem}
+
+Let $F_1,\ldots,F_5$ be distinct real homogeneous binary forms of common degree $n>0$, with $F_1=0$ and gcd one. Write $T_{ij}=F_i-F_j$ and set
+
+\[
+ \mathcal V=\gcd_{i<j<k}(T_{ij}T_{ik}T_{jk}),\qquad v=\deg\mathcal V. \tag{1}
+\]
+
+\panel{\key{Theorem 1.} Repeated roots are allowed. For every tuple as above,
+
+\[
+ 1\le n\le7\quad\Longrightarrow\quad v\le 2n. \tag{2}
+\]
+
+\key{Theorem 2.} If $n=8$ and $v>16$, then $v=17$. Up to a permutation of the labels, the split multiplicities must be one of the six rows in Section 9.}
+
+\subhead{Structure of the proof}
+
+The small-defect argument of [1] restricts the total multiplicities. Sections 1--3 turn these restrictions into a finite list of signed orders. Sections 4--6 give algebraic tests that apply even when a split has higher contact. Sections 7--8 finish degree seven. Section 9 records what remains in degree eight.
+
+The proof uses finite integer computations. Two implementations and all orders passing the first sign test accompany the paper. The existence of a degree-eight example with $v=17$ remains open.
+
+\sect{Split factors and the reduction to two degrees}
+
+We count roots on the complex projective line. The five values cannot all agree at a point, since $F_1=0$ and a common complex root would give a common real factor. A root of $\mathcal V$ occurs exactly when there are two values. Indeed, three distinct values would give a nonzero triple product.
+
+At such a root let $A$ be the smaller class of labels and let $r$ be the order of $\mathcal V$. Every triple contains a within-class pair. Each such pair occurs with a third label in the opposite class, so $r$ is the least order of a within-class difference. Locally, with parameter $t$ and indicator vector $\mathbf 1_A$,
+
+\[
+ F=u(t)\mathbf 1+z(t)\mathbf 1_A+t^r W(t),\qquad z(0)\ne0. \tag{3}
+\]
+
+At least one within-class difference of $W(0)$ is nonzero. Collect each root with its full order in $D_i$ for $A=\{i\}$ or $b_{ij}$ for $A=\{i,j\}$. These real binary forms are pairwise coprime. Put $D=\prod_i D_i$, $B=\prod_{i<j} b_{ij}$ and write
+
+\[
+ \begin{aligned} d_i&=\deg D_i,\quad m_{ij}=\deg b_{ij},\quad d=\deg D,\quad e=\deg B,\\ v&=d+e,\quad g=v-2n,\quad k=2n-e=d-g,\quad \delta=n-3g. \end{aligned} \tag{4}
+\]
+
+\subhead{The input from GST v3.85}
+
+Assume $g>0$. By [1, Sections 1 and 12], $k\ge0$, $0<d<n$, $e>0$, $n\ge7$, and the image in $\mathbf P(\mathbb C^5/\langle\mathbf 1\rangle)$ lies in no plane. We use the implication proved in [1, (6)--(19)] under these hypotheses.
+
+\[
+ d\ge\delta-1\quad\Longrightarrow\quad\delta\ge6. \tag{5}
+\]
+
+For $n=7,8$ we have $\delta\le5$, so $g\le d\le n-3g-2$. Thus $4g\le n-2$ and
+
+\[
+ g=1,\qquad v=2n+1,\qquad 1\le d\le n-5,\qquad k=d-1. \tag{6}
+\]
+
+In particular $(d,e)$ can only be $(1,14)$ or $(2,13)$ in degree seven. In degree eight the possibilities are $(1,16)$, $(2,15)$ and $(3,14)$. The argument uses the small-defect implication directly. The numerical upper bound in [1] alone would not give these restrictions on $d$.
+
+A relabelling can always be followed by subtracting the new first form. This preserves differences, the common gcd condition and the split data up to permutation.
+
+\sect{Plane inequalities and multiplicity profiles}
+
+Index the fifteen weights $m_A$ by the singletons ($m_{\{i\}}=d_i$) and then the pairs. The digits in each profile follow the order
+
+\[
+ 1,\ 2,\ 3,\ 4,\ 5\ \mid\ 12,\ 13,\ 14,\ 15,\ 23,\ 24,\ 25,\ 34,\ 35,\ 45. \tag{7}
+\]
+
+Take all permutations up to overall sign of the three coefficient vectors
+
+\[
+ (1,-1,0,0,0),\quad (1,1,-1,-1,0),\quad (-2,-1,1,1,1). \tag{8}
+\]
+
+They give $10,15,20$ planes, respectively. For a vector $h$ set $h_A=\sum_{i\in A}h_i$. Since $\sum h_i=0$, equation (3) forces the full split factor into $h\cdot F$ whenever $h_A=0$. Nonplanarity makes each pullback nonzero. After division the residual degree is
+
+\[
+ q_h=n-\sum_{A:\,h_A=0}m_A\ \ge0. \tag{9}
+\]
+
+\subhead{Exact enumeration}
+
+Sort the $d_i$ in decreasing order, allowing ties. For each partition in (6), distribute $2n+1-d$ among ten nonnegative pair weights. Test (9) cumulatively on the first 10, 25 and 45 planes. The last column counts the lexicographically least representatives under the permutations fixing the singleton vector.
+
+\begin{center}\small\begin{tabular}{@{}rlrrrr@{}}\toprule
+$n$ & Singletons & 10 planes & 25 planes & 45 planes & Orbits\\ \midrule
+7 & \texttt{10000} & 710 & 71 & 71 & 8\\
+7 & \texttt{20000} & 128 & 0 & 0 & 0\\
+7 & \texttt{11000} & 183 & 27 & 27 & 7\\
+8 & \texttt{10000} & 1896 & 176 & 176 & 12\\
+8 & \texttt{20000} & 342 & 0 & 0 & 0\\
+8 & \texttt{11000} & 483 & 55 & 55 & 9\\
+8 & \texttt{30000} & 24 & 0 & 0 & 0\\
+8 & \texttt{21000} & 60 & 0 & 0 & 0\\
+8 & \texttt{11100} & 96 & 26 & 26 & 4\\
+\bottomrule\end{tabular}\end{center}
+
+One may stop a partial assignment when a diagonal exceeds capacity. Each remaining unit consumes four diagonal incidences, one inside the pair and three in its complement. If the available incidences on diagonals meeting unassigned pairs total less than four times the remaining weight, completion is impossible.
+
+\sect{Signs around the real projective line}
+
+At split $A$ retain one occurrence for each distinct real root of odd order. If $\ell_A$ occurrences remain, conjugation and parity give
+
+\[
+ 0\le\ell_A\le m_A,\qquad \ell_A\equiv m_A\pmod 2. \tag{10}
+\]
+
+All orders, including those omitted here, still count in (9). For every row surviving Section 2 we have $d_1=1$. Begin at this unique real root and traverse the line using a lift $(\cos\theta,\sin\theta)$ on an interval of length $\pi$. Record the occurrences in order, with sign $\varepsilon=\operatorname{sgn} z(0)$ from (3) evaluated on the lift. Negating all forms makes the first sign positive.
+
+\subhead{A necessary test for each plane}
+
+Call an occurrence visible to $h$ if $h_A\ne0$. The observed sign is $\varepsilon\operatorname{sgn}h_A$. For consecutive visible occurrences let $s,s'$ be the observed signs and $b$ the number of intervening invisible occurrences. Across the end, multiply the returning sign by $(-1)^n$ because the lift has reversed. Charge one unit to the gap if
+
+\[
+ s'\ne(-1)^b s. \tag{11}
+\]
+
+Across the gap the forced product changes sign by a factor $(-1)^b$. Even-order real roots cause no sign change, and nonreal roots never meet the lift. A mismatch therefore requires a real zero of the residual factor. Such a zero can occur at a forced root if the order there exceeds the prescribed one. The visible endpoints are nonzeros, so the open gaps count disjoint sets of zeros. Hence
+
+\[
+ c_h=\#\{\text{gaps satisfying (11)}\}\le q_h. \tag{12}
+\]
+
+With one visible occurrence the single gap is the full circuit. With none set $c_h=0$. This test requires no simplicity assumption.
+
+\subhead{Exhaustion}
+
+For each vector in (10), fix the initial positive singleton. Append each available label set with each sign, decrementing its remaining count. Prune only when a completed gap exceeds the remaining allowance for some plane. At the end check the closing gaps, including invisible occurrences before the first observation. No reversal or further symmetry is factored out.
+
+\subhead{Example of the closing gap}
+
+In the first word of the eight-row table in Section 7, $T_{45}$ is visible only at positions $2,3,6,7$, each time positive. The gap from position 7 back to position 2 contains positions $8,9,1$. The three forced sign changes predict a negative sign on return, exactly the observed sign after the degree-seven correction. The total charge is zero, as required by $q_h=0$.
+
+\sect{A strictly positive residual form}
+
+For a real tuple $Z$ let $\bar Z$ denote its mean. Consider the symmetric quartic
+
+\[
+ p_j=\sum_{i=1}^5(Z_i-\bar Z)^j,\qquad \varphi(Z)=\frac{30p_4-7p_2^2}{8}. \tag{13}
+\]
+
+For a nonconstant tuple this quartic is nonnegative, and it vanishes exactly at a pair split. To see this, center the tuple and minimize $p_4$ on the compact set $\sum Z_i=0$, $\sum Z_i^2=1$. The constraint gradients are independent. Lagrange multipliers put every coordinate among the roots of one depressed cubic
+
+\[
+ 4Z_i^3-2\lambda Z_i-\mu=0. \tag{14}
+\]
+
+There are two or three distinct coordinates. With three distinct roots, both their sum and the sum weighted by multiplicity vanish. For multiplicities $3,1,1$ the triple value is zero. For $2,2,1$ the singleton is zero. Substitution gives the following complete list.
+
+\begin{center}\small\begin{tabular}{@{}lcccc@{}}\toprule
+Multiplicities & $1,4$ & $2,3$ & $3,1,1$ & $2,2,1$\\ \midrule
+$p_4 p_2^{-2}$ & $\tfrac{13}{20}$ & $\tfrac{7}{30}$ & $\tfrac{1}{2}$ & $\tfrac{1}{4}$\\
+\bottomrule\end{tabular}\end{center}
+
+The minimum $7/30$ gives the asserted zero set. We also need the exact order at a real pair split. Direct expansion at $\mathbf 1_{12}$ gives
+
+\[
+ \begin{aligned} \varphi(\mathbf 1_{12}+tW)&=t^2 Q(W)+O(t^3),\\ Q(W)&=3(W_1-W_2)^2+\tfrac12\sum_{3\le i<j\le5}(W_i-W_j)^2. \end{aligned} \tag{15}
+\]
+
+By symmetry and (3), each pair root contributes at least $2r$ over $\mathbb C$. Over $\mathbb R$ the coefficient at $2r$ is $z(0)^2 Q(W(0))>0$ after relabelling. This proves that the quotient is a binary form with the following properties.
+
+\[
+ C=\varphi(F)/B^2,\qquad \deg C=2k,\qquad C>0\ \text{on }\mathbf P^1(\mathbb R). \tag{16}
+\]
+
+Indeed, all other real points have positive numerator. This argument in local coordinates applies at infinity as well.
+
+\sect{A quadratic form attached to a pair}
+
+Single out the pair $12$. For $Z=(a,b,c,u,w)$ put
+
+\[
+ \begin{aligned} K(Z)&=\tfrac54(a-b)^2+\tfrac34\big(a+b-\tfrac23(c+u+w)\big)^2\\ &\hspace{8mm}-\tfrac23\big((c-u)^2+(c-w)^2+(u-w)^2\big),\\ G(Z)&=K(Z)^2-4\varphi(Z). \end{aligned} \tag{17}
+\]
+
+Both forms are invariant under common translation and under permutations within $12$ and $345$. Their values at the indicators are as follows.
+
+\begin{center}\small\begin{tabular}{@{}lrrrr@{}}\toprule
+$A$ & $12$ & Other pairs & $1,2$ singly & $3,4,5$ singly\\ \midrule
+$K(\mathbf 1_A)$ & 3 & 0 & 2 & $-1$\\
+$\varphi(\mathbf 1_A)$ & 0 & 0 & 1 & 1\\
+$G(\mathbf 1_A)$ & 9 & 0 & 0 & $-3$\\
+\bottomrule\end{tabular}\end{center}
+
+At the other nine pairs, (15) and $K=0$ give $\nabla G=0$. At $\mathbf 1_{\{1\}}$ the gradients of $K$ and $\varphi$ both equal $(4,-1,-1,-1,-1)$, so again $\nabla G=0$. The same holds at singleton 2 by symmetry. On a diagonal crossing the partition we have the identity
+
+\[
+ G(c,b,c,u,w)=-3(u-w)^2(b+c-u-w)^2\le0\qquad\text{over }\mathbb R. \tag{18}
+\]
+
+\subhead{Factoring out the other pairs}
+
+Set $b_*=b_{12}$ and $m=m_{12}$. The table and (3) show that
+
+\[
+ P=\frac{K(F)}{B/b_*},\qquad L=P^2-4C b_*^2,\qquad G(F)=(B/b_*)^2 L. \tag{19}
+\]
+
+Here $P$ is a binary form of degree $k+m$ or zero. At every root of $b_*$ its value is nonzero by $K(\mathbf 1_{12})=3$. At a root of $D_1D_2$ both the constant and linear terms of $G$ vanish, so (3) gives order at least $2r$. Hence
+
+\[
+ D_1^2 D_2^2\mid L,\qquad m>0\ \Longrightarrow\ d_1+d_2\le k+m. \tag{20}
+\]
+
+For the inequality, $m>0$ gives a complex root of $b_*$ where $L\ne0$. Its degree is therefore $2(k+m)$. The statements hold for any distinguished pair.
+
+\sect{Three restrictions from the quartic}
+
+\subhead{A singleton of weight one with $k=0$}
+
+Suppose $d_1=1$. If $m=1$ then $C$ is a positive constant and
+
+\[
+ L=(P-2\sqrt C\,b_*)(P+2\sqrt C\,b_*). \tag{21}
+\]
+
+Both linear factors are nonzero and have no common root, since $P$ does not vanish at the root of $b_*$. This contradicts $D_1^2\mid L$. Thus no pair incident with label 1 can have weight one.
+
+\subhead{Two singletons with $k=1$}
+
+Now take $(d_1,\ldots,d_5)=(1,1,0,0,0)$. If $m=0$, the degree in (20) forces $L=0$, so $P^2=4C b_*^2$. The right side is strictly positive on the real projective line by (16), whereas a real linear form has a projective zero. This excludes $m=0$.
+
+If $m=1$, equality of degrees in (20) and evaluation at the real root of $b_*$ give
+
+\[
+ L=\lambda D_1^2D_2^2,\qquad \lambda>0,\qquad G(F)=\lambda(D_1D_2 B/b_*)^2. \tag{22}
+\]
+
+\subhead{No extra real zeros on the six cross diagonals}
+
+By symmetry it suffices to consider $T_{13}$ among the six differences across $12\mid345$. At a real zero of $T_{13}$, (18) and (22) force $G(F)=0$. This is a split with labels 1 and 3 in the same class. Since $D_3,D_4,D_5$ are constant, the only possible factors are $D_2,b_{13},b_{24},b_{25},b_{45}$. Their product is precisely the forced factor of $T_{13}$ in (9).
+
+At a root of order $r$ of this product, exactly one factor in $D_1D_2 B/b_*$ vanishes, by pairwise coprimality. Hence (22) gives $G(F)$ order exactly $2r$ with positive leading coefficient.
+
+If $T_{13}$ vanished to order at least $r+1$, replace $F_1$ by $F_3$ locally. At each of the five split directions the gradient vanishes by Section 5. Translation invariance, homogeneity and (3) give $\nabla G(F)=O(t^r)$. Taylor expansion bounds the change by
+
+\[
+ O(t^r)O(t^{r+1})+O(t^{2r+2})=O(t^{2r+1}). \tag{23}
+\]
+
+The modified tuple still gives a positive value of $G$ for all sufficiently small real $t\ne0$, contradicting (18). Consequently each of the six residual forms has no real zero. Its degree must be even, and in (12) the charge must be zero for each of these six planes.
+
+This conclusion applies only in the case $k=m=1$ with the stated singletons. For example, a residual quadratic on one of the six planes cannot account for even two extra sign changes. This is the obstruction used in the fourth row of the next table.
+
+\sect{The five profiles left in degree seven}
+
+Start with the 15 orbits of Section 2. Testing (10)--(12) leaves five profiles. The table uses the order (7) and gives the number of signed words beginning at the positive singleton 1. The ten omitted profiles have no such word.
+
+\begin{center}\small\begin{tabular}{@{}lrrl@{}}\toprule
+Profile & $k$ & Words & Test\\ \midrule
+\texttt{100001112111222} & 0 & 16 & (21)\\
+\texttt{100001112112122} & 0 & 60 & (21)\\
+\texttt{100001112121212} & 0 & 120 & (21)\\
+\texttt{110001112121112} & 1 & 20 & (22)--(23)\\
+\texttt{110001112222011} & 1 & 8 & (24)--(27)\\
+\bottomrule\end{tabular}\end{center}
+
+The first three rows have $m_{12}=1$ and are excluded by (21). In row four $m_{12}=1$ again. The six cross diagonals have residual degrees $0,0,0,0,2,2$ in increasing order. In each of the twenty words the sum of their charges is four. Section 6 requires zero, eliminating this row.
+
+\subhead{The last eight words}
+
+In the last profile $k=m_{12}=1$ as well. Its eight words pass the cross-diagonal test. Encode an occurrence by its signed position in (7), starting at 1. Retain just $13,45$ as letter A and $14,35$ as letter B, ignoring signs. Thus the absolute indices for A are 7 and 15, and those for B are 8 and 14.
+
+\begin{center}\small\begin{tabular}{@{}ll@{}}\toprule
+Signed indices & Letters\\ \midrule
+\texttt{1 8 11 2 6 -14 11 -7 15} & \texttt{BBAA}\\
+\texttt{1 -15 7 -11 14 -6 -2 -11 -8} & \texttt{AABB}\\
+\texttt{1 7 10 2 6 -15 10 -8 14} & \texttt{AABB}\\
+\texttt{1 -14 8 -10 15 -6 -2 -10 -7} & \texttt{BBAA}\\
+\texttt{1 7 10 2 6 -15 10 -8 -11 -11 14} & \texttt{AABB}\\
+\texttt{1 8 11 2 6 -14 11 -7 -10 -10 15} & \texttt{BBAA}\\
+\texttt{1 -14 11 11 8 -10 15 -6 -2 -10 -7} & \texttt{BBAA}\\
+\texttt{1 -15 10 10 7 -11 14 -6 -2 -11 -8} & \texttt{AABB}\\
+\bottomrule\end{tabular}\end{center}
+
+Four rows give \texttt{AABB} and four give \texttt{BBAA}. None alternates around the circle. We now derive the opposite requirement from the six differences that avoid label 2.
+
+\sect{Alternation forced by a Plücker relation}
+
+In the last profile, the six diagonals on labels $1,3,4,5$ all have $q_h=0$ by (9). Each difference is therefore a nonzero constant times its forced product. Put
+
+\[
+ \begin{aligned} A&=b_{13}b_{45},\qquad J=b_{14}b_{35},\qquad H=b_{15}b_{34},\\ M&=D_2^2 D_1D_3D_4D_5\prod_{j\ne2} b_{2j}. \end{aligned} \tag{24}
+\]
+
+Here $A,J,H$ are pairwise coprime binary quadratics. Each of $A,J$ has two distinct real roots because its two factors have degree one. Writing $\sim$ for proportionality by a nonzero real scalar, we have
+
+\[
+ T_{13}T_{45}\sim M A^2,\qquad T_{14}T_{35}\sim M J^2,\qquad T_{15}T_{34}\sim M H^2. \tag{25}
+\]
+
+Indeed, singleton 2 contributes twice and every other singleton once. A pair containing 2 contributes once. A pair within the quartet contributes twice if it is an edge of the matching and zero otherwise.
+
+Cancel $M$ in the identity
+
+\[
+ T_{13}T_{45}-T_{14}T_{35}+T_{15}T_{34}=0. \tag{26}
+\]
+
+The three square coefficients cannot have the same sign. The square with the lone sign has no real zero, since such a zero would be common to the other two. Hence it is $H^2$. Absorbing positive scalars into the quadratics gives
+
+\[
+ A^2+J^2=H^2,\qquad (H-A)(H+A)=J^2. \tag{27}
+\]
+
+The factors $H-A,H+A$ are coprime by coprimality of $A,H$. Each is a nonzero constant times the square of a different real linear factor of $J$. The constants have the same sign. In coordinates $U,V$ given by these independent linear factors, $J$ has roots $0,\infty$ in $U/V$, while $A$ has roots $\pm\rho$ for some $\rho>0$.
+
+The roots must alternate on the projective circle. Their order is unchanged up to reversal by a real projective coordinate change. This contradicts all eight rows in Section 7. The three tests thus exclude all $196+20+8=224$ orders in degree seven. Together with [1, Section 12] this proves Theorem 1. \finish
+
+\sect{Six necessary profiles in degree eight}
+
+Suppose $n=8$ and $v>16$. Equation (6) gives $v=17$ and $d\le3$. Of the 25 orbits in Section 2, eighteen have words passing (12). The 15,056 words break down as follows.
+
+\[
+ 15\,056=8\,374+48+4\,192+2\,442. \tag{28}
+\]
+
+The first summand fails (21). For the second, $k=1$ and $m_{12}=0$, contradicting (16) and (20). The third has $k=m_{12}=1$ and violates the six restrictions of Section 6. The remaining words occur in exactly the following six profiles.
+
+\begin{center}\small\begin{tabular}{@{}lrrrr@{}}\toprule
+Profile in order (7) & $d$ & $e$ & $k$ & Words\\ \midrule
+\texttt{100002222011222} & 1 & 16 & 0 & 8\\
+\texttt{100002222012122} & 1 & 16 & 0 & 346\\
+\texttt{100002222111122} & 1 & 16 & 0 & 680\\
+\texttt{111000112112222} & 3 & 14 & 2 & 52\\
+\texttt{111001111112222} & 3 & 14 & 2 & 276\\
+\texttt{111001112112122} & 3 & 14 & 2 & 1080\\
+\bottomrule\end{tabular}\end{center}
+
+This proves Theorem 2. In particular $d=2$ is impossible. The only remaining triples $(d,e,k)$ are $(1,16,0)$ and $(3,14,2)$. The 2,442 signed orders satisfy necessary conditions. Whether any of the six profiles is realizable remains open. \finish
+
+\subhead{Reproducing the finite part}
+
+The accompanying archive contains a Python enumeration and a separate C++17 implementation. Both generate the plane tests, profiles and signed orders from the specified rules. The two outputs agree row by row for all 40 profiles. The Python record also lists the 15,280 words passing (12) in the two degrees combined.
+
+An exact polynomial calculation checks the local coefficients, the cross-diagonal identity and the exponents in (25). The general bound $58v\le135n-32$ of [1] remains unchanged. The first open case above twice the degree is now $n=8$, $v=17$.
+
+\subhead{Reference}
+{\small [1] Okino, K. (2026). \emph{Generative Structural Theory v3.85 --- A Differential Bound and the Twice-Degree Threshold for Five Binary Forms}. SD Lab LLC. \bref{10.5281/zenodo.25327483}\par}
+\end{document}
