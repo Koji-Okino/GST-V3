@@ -1,0 +1,170 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref}
+\DisableLigatures{encoding = T1, family = pcr}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.44 — Which Cost Traces Have the Fewest Grid Routes?},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25193105},pdfkeywords={Cost traces, Rectangular grids, Route multiplicity, Pareto minima, Catalan numbers}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.44}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 15 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.08}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\definecolor{rust}{HTML}{A04422}
+\newcommand{\pat}[1]{\texttt{#1}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Pset}{\mathcal P}
+\newcommand{\T}{\mathcal T}
+\newcommand{\sig}{\sigma}
+\newcommand{\vct}{\boldsymbol u}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.44\par}
+{\sffamily\bfseries\color{ink}\fontsize{19}{23}\selectfont
+Which Cost Traces Have the Fewest Grid Routes?\par}
+\vspace{6pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25193105}\par}
+\subhead{Abstract}
+On a $3\times5$ grid, two traces are minimal in the coordinatewise order. Each has exactly 6,272 routes, and every other trace has more. On a $4\times4$ grid, the unique minimal trace and one nonminimal trace each have 39,200 routes. We determine the least positive route count on every rectangle and classify the grids on which its minimizers are exactly the minimal traces. We also decide every one-coordinate increase by one from a minimal trace. For two rows we count all minimizers.
+
+\subhead{The model}
+Write $1\le a\le b$, $n=ab$. Order $[a]\times[b]$ coordinatewise, with rows increasing downwards. A route grows an order ideal $I$ and an order filter $F$ from empty to full. Each move specifies a side and adds one cell, preserving downward closure in $I$ or upward closure in $F$. The first addition of a cell opens it ($O$), and the second closes it ($D$). The cost starts at $n$, falls by one on $O$ and rises by one on $D$.
+
+The trace $x$ lists the numbers of openings preceding closures $1,\ldots,n$. Closure $k$ occurs at time $k+x_k$. Thus a nondecreasing integer list with entries in $[0,n]$ specifies a word. Let $N(x)$ count its routes. We compare realizable lists ($N>0$) coordinatewise and call their undominated elements \emph{minimal}. A \emph{minimizer} attains the least positive value $L$ of $N$.
+
+\panel{\key{Theorem 1.} Every minimal trace is a minimizer, and
+\[
+ L=\begin{cases}
+ \binom{2b}{b},&a=1,\\[2pt]
+ 2\binom{a+b}{a}^{2},&2\le a<b,\\[2pt]
+ 2^{a-1}\binom{2a}{a}^{2},&2\le a=b.
+ \end{cases}
+\]
+\key{Theorem 2.} The two sets coincide exactly when
+\[
+ a=1,\qquad a=3,\qquad\text{or}\qquad a=2\text{ and } b\le3.
+\]
+In all other cases every minimal trace has a nonminimal minimizer immediately above it.}
+
+\subhead{The first tie}
+On $2\times4$, the traces $(5,6,7,8,8,8,8,8)$ and $(5,7,7,8,8,8,8,8)$ each have 450 routes. The second delays closure 2 by one move. Delaying closure 1 alone instead raises the count to 3,750.
+
+\sect{Monotonicity and dimension paths}
+\subhead{An injection for one step}
+A cover $x+e_k$ increases $x_k$ by one, with $x_k<x_{k+1}$. It exchanges the adjacent letters $DO$ at closure $k$ for $OD$. The last entry is always $n$.
+
+\panel{\key{Lemma 3.} If $x\le y$ and $x$ is realizable, then $N(x)\le N(y)$. For a cover, equality holds exactly when every route of the upper word allows the indicated $OD$ to be swapped back to $DO$.}
+
+\key{Proof.} In a $DO$ pair the cells differ. On different sides the moves commute. On the same side, if the closing cell were required for the opening, the opposite side already containing the closing cell would also contain the opening cell, by the reverse order. This contradicts opening. The exchange is legal and injective at this fixed position. Its image consists exactly of the reversible pairs. Increase coordinates from right to left to reach $y$.\finish
+
+\subhead{The dimension paths of [1]}
+Assume $a\ge2$. From $(1,1)$ add a row ($R$) or column ($C$) at each step until $(a,b)$. At the first point $(r,c)$ with $rc\ge k$ the path list has entry
+\[
+ p_k=f(r,c)=n-(a-r)(b-c).
+\]
+By [1, Theorem 1], for $d=b-a>0$ the minimal lists correspond bijectively to prefixes ending at $T=(a-1,b-1)$ with $0\le c-r\le d$. For a square, the $2^{a-2}$ prefixes consisting of $a-2$ blocks $RC$ or $CR$ give one minimal list. In both cases these are all prefixes producing minima. The two completions after $T$ give the same final block of $n$'s.
+
+\subhead{Extracting a path from an actual route}
+After closure $k$, let $r,c$ count distinct rows and columns containing closed cells. Their union lies in $I\cup F$ since every cell in the same row or column is comparable with a closed cell. Hence $rc\ge k$ and $x_k\ge f(r,c)$. Follow these counts, omitting repetitions and splitting simultaneous increases in either order after the first closure. This gives a dimension path with list $p\le x$.
+
+If $x=p$ is minimal, at each closure with $p_k<n$ the actual dimensions equal the first path point reaching area $k$. Indeed $f$ increases strictly along every step before the boundary. The union then consists exactly of the indicated rows and columns. The same argument applies at any individual index where $p_k=x_k<n$.
+
+\sect{Counting the routes of a minimal trace}
+\subhead{The states at the ends of the blocks}
+At an interior prefix point $(r,c)$, closure $rc$ completes a block of equal entries. All $rc$ intersections of the selected rows and columns are closed. The union is the cross formed by those rows and columns.
+
+The closed rectangle is order-convex, being $I\cap F$. The unopened rectangle is also order-convex, being the intersection of the complements of $I$ and $F$. Thus each selected index set and its complement are intervals, by looking along a nonempty row or column of each product. The closed rectangle is at a corner. It cannot contain the global minimum or maximum since that would make one side full. It is therefore at the top right or bottom left. Its corner persists as closures accumulate.
+
+At the top right, $I$ consists of the first $r$ rows and $F$ of the last $c$ columns. Indeed these inclusions follow from the closed rectangle, and any extra membership in the cross would add a closure. The other orientation follows by rotating and exchanging sides.
+
+\subhead{Two freely interleaved ends}
+Write $H=\binom{a+b}{a}$. For the top-right corner the first block fills the top row of $I$ from the left and the rightmost column of $F$ from below. Any shuffle of these chains works. Their common cell closes on the final move, giving $H$ choices.
+
+Between consecutive interior points, the two states differ by exactly one full row of $I$ or column of $F$. Its chain order is forced. A row adds $b-c$ openings and $c$ closures, a column $a-r$ openings and $r$ closures. These are exactly the prescribed blocks.
+
+At $T$ only the bottom left is unopened. The remaining bottom row of $I$ and left column of $F$ are chains starting at that cell. Any shuffle gives one opening followed by closures, again with $H$ choices. No extra factor comes from formal completions of the dimension path.
+
+\panel{Each orientation and interior prefix therefore gives $H^2$ routes. Their classes are disjoint because block-end states recover the orientation and prefix. Multiplying by two orientations and the prefix counts proves the formula for $a\ge2$.}
+
+For one row the opposing chains open every cell before any closure, with $\binom{2b}{b}$ shuffles. Every realizable trace dominates a minimal one by finiteness. Lemma 3 now proves Theorem 1.\finish
+
+\sect{Which single delays preserve the minimum?}
+Each cover of a minimal list $p$ occurs at the end $k=rc$ of an interior block. Put $A=a-r$, $B=b-c$. For squares, choices of prefix can interchange $r,c$ at a block end, preserving the test below.
+
+\panel{\key{Theorem 4.} For $a\ge3$,
+\[
+ N(p+e_k)=L\quad\Longleftrightarrow\quad \min(r,c,A,B)\ge2.
+\]
+For $a=2$, equality holds exactly at $2\le k\le b-2$.}
+
+\subhead{Proof for an interior delay with all four distances at least two}
+Write $x=p+e_k$. We first prove that the only minimal list $q\le x$ is $p$. This is automatic for squares. Otherwise suppose $q\ne p$. At the first split of the two strip prefixes, the column choice gives a strictly lower next entry than the row choice, since $0<c'-r'<d$ at the split $(r',c')$. The larger entry can belong to $q$ only at $k$. But a split there would start a new block of $p$ at $k$, whereas $p_{k-1}=p_k$ since the block has length at least two. Hence $q$ takes the column and $p$ the row.
+
+At the first subsequent meeting $(u,v)$, the prefix of $q$ enters by a row and that of $p$ by a column. Indeed the column difference starts positive and changes by at most one on each diagonal. Since $(u,v-1)$ lies in the strip, $v>u$. At $j=(u-1)v+1\le u(v-1)$,
+\[
+ q_j=f(u,v),\qquad p_j\le f(u,v-1).
+\]
+Thus $j=k$. The point $(r,c)$ of $p$ at this index is either $(u,v-1)$ or an earlier point. In the first case $q_k-p_k=a-u=A\ge2$. In the second, strict growth gives $p_k<f(u,v-1)$, so $q_k-p_k\ge1+(a-u)\ge2$. Both cases contradict $q\le x$.
+
+\subhead{The extra opening can always move back}
+The extracted path list of any route for $x$ is realizable by the dimension-path criterion in [1, p.~1]. It therefore lies between $p$ and $x$. In a path list, each constant block after the first and below $n$ comes from one step, since $f$ increases strictly up to the boundary. For a row step from $(s,t)$ the rise is $b-t$ and the block length is $t$. For a column step they are $a-s$ and $s$. Their sum is therefore $b$ or $a$. But $x_{k-1}=p_k$, $x_k=p_k+1$ and $x_{k+1}\ge p_k+2$ since $A,B\ge2$. The singleton block at $k$ has rise plus length $1+1=2<a$ and lies below $n$. Thus the extracted list must be $p$.
+
+At closure $k-1$ the union is the exact cross of dimensions $(r,c)$. The extra opening cannot support a new closed row or column, which would need at least $\min(A,B)$ new cells. Closure $k$ is in the same rectangle. All its immediate order prerequisites lie in the cross, so the outside opening cannot enable it. The two cells differ, and the swap back is legal. Lemma 3 gives equality.
+
+\sect{Strict increases at the edges}
+\subhead{First closure and first row}
+Use the top-right construction of Section 2. We exhibit a route for the upper word whose indicated $OD$ cannot be reversed.
+
+At $k=1$, take the next step to be a column, choosing that prefix for a square. For $2\times2$ start the final shuffle on the filter side. Fill the rightmost filter column except for its top cell and the ideal row except for its rightmost cell. Open the bottom cell of the next column in the filter, then add the top right to the ideal and to the filter. These last two moves open and close the same cell. This gives the required extra opening and leaves exactly the state after the usual first closure and next opening.
+
+Suppose $a\ge3$, $r=1$ and $c\ge2$. The current column block opens $a-1$ cells from below in the filter and closes its top cell. Insert the first opening of the following block just before the opening in row 2. For another column this uses the adjacent bottom cell, already enabled by the current bottom cell. For a row it uses $(2,1)$ in the ideal, outside the current column. Either way the last opening in row 2 is required for the top closure in the filter. The state after these moves agrees with the ordinary construction, so the remaining route is unchanged. The case $c=1$, $r\ge2$ occurs only on a square, since the nonsquare strip requires $c\ge r$. Transpose the square to apply the same argument.
+
+\subhead{The reverse direction}
+Reverse time and replace $(I,F)$ by $(F^c,I^c)$. This reverses the word and interchanges $O,D$. It maps an interior state to dimensions $(A,B)$, preserving the class of minimal prefixes since the reversed heights are $d-(c-r)$, or the negatives for a square. A cover at the original block boundary becomes a cover at the reversed boundary $AB$ since $AB=n-p_k$. Hence the same strictness holds when $A=1$ or $B=1$, including $T$ by reversal of the first closure. This proves the $a\ge3$ part of Theorem 4.
+
+\subhead{Why this decides the coincidence question}
+For $a=3$ either $r=1$ or $A=1$ everywhere. For $a\ge4$ every strip prefix visits $r=2$ with $2\le c\le b-2$, and every square prefix visits $(2,2)$. Thus every minimal trace then has a tying cover. Conversely, any nonminimal minimizer lies above a minimal trace and a first cover of it, which must tie by Lemma 3. The one-row case is immediate. It remains to analyze two rows.
+
+\sect{All minimizers on two rows}
+\panel{\key{Theorem 5.} On $2\times b$ with $b\ge2$, a realizable trace minimizes $N$ exactly when
+\[
+ x_1=b+1,\qquad x_{b-1}=2b-1.
+\]
+The number of minimizers is the Catalan number $\displaystyle C_{b-2}=\frac{1}{b-1}\binom{2b-4}{b-2}$.}
+
+\key{Proof.} The unique minimal list is $p_k=\min(b+k,2b)$. The first and last covers are strict by the first-closure construction and its reversal. Thus both equalities are necessary, also when $b=2$ and the indices coincide.
+
+Conversely, closure 1 fixes one of the two corner states. At closure $b-1$ the union has size $2b-1$, so the closed cells cannot occupy both rows. They occupy $b-1$ columns, giving the exact cross at $T$. For the top-right orientation the intervening moves are all in the filter. Each opening takes the next bottom cell from the right and each closure the next top cell. The word fixes every move. The opposite orientation is symmetric. The two end shuffles are free, proving sufficiency.
+
+The middle word has $b-2$ openings and $b-2$ closures. Its only constraint is that closures never outnumber openings in a prefix, since each top cell needs its bottom cell first. Every such word works. For $s=b-2$, reflecting the prefix through the first excess closure bijects bad words with words having $s+1$ openings and $s-1$ closures. Subtraction gives $\binom{2s}s-\binom{2s}{s+1}=C_s$, including $s=0$ with a zero second term. This proves Theorem 5, the two-row cover test and Theorem 2.\finish
+
+\subhead{Direct checks}
+A dynamic program on actual pairs $(I,F)$ gives the following results. The last column counts all minimizing traces, including nonminimal ones.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}\toprule
+Grid & Realizable traces & Minimal traces & $L$ & Minimizers\\\midrule
+$2\times4$&14&1&450&2\\
+$2\times8$&1,430&1&4,050&132\\
+$3\times5$&1,446&2&6,272&2\\
+$4\times4$&2,576&1&39,200&2\\\bottomrule
+\end{tabular}
+\end{center}
+For $1\le a\le b\le8$ we checked 110 minimal lists and 879 covers, including 337 ties. For the 19 grids with $ab\le16$ in that range we enumerated all 6,291 realizable traces. Of these, 211 attain their grid minimum. We leave the enumeration of all minimizers for $a\ge4$ open.
+
+\subhead{Reference}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.43 --- Minimal Cost Traces on Every Rectangular Grid. SD Lab LLC. \bref{10.5281/zenodo.25193079}\par}
+\end{document}
