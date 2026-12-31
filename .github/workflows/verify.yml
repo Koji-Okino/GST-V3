@@ -134,7 +134,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
-          python-version: ${{ contains(fromJSON('["v3.51","v3.52","v3.53","v3.54","v3.55","v3.56","v3.57","v3.58","v3.59","v3.60","v3.61","v3.62","v3.63","v3.64","v3.65","v3.66","v3.67","v3.68","v3.69","v3.70","v3.71","v3.72","v3.73","v3.74","v3.75","v3.76","v3.77","v3.78","v3.79","v3.80","v3.81","v3.82","v3.83","v3.84","v3.85","v3.86","v3.87","v3.88","v3.89","v3.90"]'), matrix.version) && '3.12.16' || '3.12' }}
+          python-version: ${{ contains(fromJSON('["v3.41","v3.42","v3.43","v3.44","v3.45","v3.46","v3.47","v3.48","v3.49","v3.50","v3.51","v3.52","v3.53","v3.54","v3.55","v3.56","v3.57","v3.58","v3.59","v3.60","v3.61","v3.62","v3.63","v3.64","v3.65","v3.66","v3.67","v3.68","v3.69","v3.70","v3.71","v3.72","v3.73","v3.74","v3.75","v3.76","v3.77","v3.78","v3.79","v3.80","v3.81","v3.82","v3.83","v3.84","v3.85","v3.86","v3.87","v3.88","v3.89","v3.90"]'), matrix.version) && '3.12.16' || '3.12' }}
 
       - name: Install dependencies
         run: |
@@ -149,7 +149,7 @@ jobs:
         run: python -m pip install scipy==1.17.0
 
       - name: Pin legacy mpmath
-        if: ${{ contains(fromJSON('["v3.51","v3.52","v3.55","v3.56","v3.57","v3.58"]'), matrix.version) }}
+        if: ${{ contains(fromJSON('["v3.49","v3.50","v3.51","v3.52","v3.55","v3.56","v3.57","v3.58"]'), matrix.version) }}
         run: python -m pip install mpmath==1.3.0
 
       - name: Check NumPy
@@ -175,6 +175,27 @@ jobs:
         run: |
           set -euo pipefail
           case "$GST_VERSION" in
+            v3.41)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              { python -B code/traces.py; python -B code/words.py; } > "$out/run.log"
+              cmp results/run.log "$out/run.log"
+              echo "traces and words matched"
+              ;;
+            v3.42)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              { python -B code/rect.py; python -B code/words.py; } > "$out/run.log"
+              cmp results/run.log "$out/run.log"
+              echo "rect and words matched"
+              ;;
+            v3.43|v3.44|v3.45|v3.46|v3.47|v3.48|v3.49|v3.50)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              python -B code/check.py > "$out/run.log"
+              cmp results/run.log "$out/run.log"
+              echo "check matched"
+              ;;
             v3.51|v3.52|v3.53|v3.54|v3.55)
               out=$(mktemp -d)
               trap 'rm -rf "$out"' EXIT
@@ -616,6 +637,49 @@ jobs:
                        for p in doc]
           assert pages == record["pages"] and len(pages) == expected[int(version[3:])]
           print("Archived PDF page fingerprints matched (%d pages; no TeX rebuild)" % len(pages))
+          PY_PDF
+              ;;
+          esac
+          # Earlier archived PDFs use three different fingerprint schemas.
+          # v3.42 records RGB hashes and an original text-equality flag only.
+          case "$GST_VERSION" in
+            v3.41|v3.42|v3.43|v3.44|v3.45|v3.46|v3.47|v3.48|v3.49|v3.50)
+              python -B - <<'PY_PDF'
+          import hashlib, json, os
+          from pathlib import Path
+          import fitz
+          version = os.environ["GST_VERSION"]
+          n = int(version[3:])
+          record = json.loads(Path("results/pdf_check.json").read_text())
+          suffix = "_final_EN.pdf" if n in (45,47,48,49,50) else "_EN.pdf"
+          pdf = Path("GST_" + version + suffix)
+          def digest(data):
+              return hashlib.sha256(data).hexdigest()
+          assert (fitz.VersionBind, fitz.VersionFitz) == ("1.26.6", "1.26.11")
+          expected = dict(zip(range(41,51), (6,5,5,6,6,6,6,6,6,6)))
+          if n == 41:
+              assert record["PyMuPDF"] == fitz.VersionBind and record["dpi"] == 100
+              assert digest(pdf.read_bytes()) == record["distributed_sha256"]
+          elif n == 42:
+              assert record["dpi"] == 100
+          else:
+              assert record["equal"] is True
+              if n >= 44:
+                  assert (record["pymupdf"], record["mupdf"]) == (fitz.VersionBind, fitz.VersionFitz)
+              if n >= 49:
+                  assert digest(pdf.read_bytes()) in record["sha256"]
+          with fitz.open(pdf) as doc:
+              assert len(doc) == len(record["pages"]) == expected[n]
+              for p,r in zip(doc,record["pages"]):
+                  rgb = digest(p.get_pixmap(dpi=100, alpha=False).samples)
+                  if n == 41:
+                      assert r == dict(text=digest(p.get_text().encode()), rgb=rgb)
+                  elif n == 42:
+                      assert r == dict(page=p.number+1, text_equal=True, rgb_equal=True, rgb_sha256=rgb)
+                  else:
+                      assert r == dict(page=p.number+1, text=digest(p.get_text().encode()), rgb100=rgb)
+          print("Archived PDF fingerprints matched (%d pages; %s; no TeX rebuild)" %
+                (expected[n], "RGB only" if n == 42 else "text and RGB"))
           PY_PDF
               ;;
           esac
