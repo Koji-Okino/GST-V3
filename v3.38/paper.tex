@@ -1,0 +1,265 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref}
+\DisableLigatures{encoding = T1, family = pcr}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.38 — Reversing a Cost-22 Path Tuple Requires 84 Moves and a Cost Ceiling of 42},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25155746},pdfkeywords={Reconfiguration graphs; Cost barriers; Linear extensions; Connected components; Local rewrite distance; Feasible path tuples}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.38}
+\rhead{\sffamily\small\color{ink}FINAL VERSION}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 15 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.08}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\definecolor{rust}{HTML}{A04422}
+\newcommand{\pat}[1]{\texttt{#1}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Pset}{\mathcal P}
+\newcommand{\T}{\mathcal T}
+\newcommand{\sig}{\sigma}
+\newcommand{\vct}{\boldsymbol u}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.38\par}
+{\sffamily\bfseries\color{ink}\fontsize{20}{24}\selectfont
+Reversing a Cost-22 Path Tuple\newline
+Requires 84 Moves and a Cost Ceiling of 42\par}
+\vspace{5pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25155746}\par}
+
+\subhead{Abstract}
+Can two realizations of the same profile be connected while keeping their local cost small? GST v3.37 classifies feasible ordered tuples of background paths for thirteen saturated profiles, with the paths at record 3 matched. We now change one local path by one adjacent incomparable-event swap at a time. Every intermediate tuple must still realize the same profile. Cuts and interleavings may be chosen anew at each tuple.
+
+For each of the three profiles whose two boundaries both have size five, every cost-22 tuple and its reversal are feasible. Any feasible sequence between them has at least 84 moves and reaches cost at least 42. A four-phase construction attains both bounds at once and changes at most three background records. The unconstrained tuple distance is only 44.
+
+\panel{\key{A sharp separation between endpoint cost and transition cost}\par
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+Quantity for a cost-22 tuple and its reversal & Exact value\\\midrule
+Local cost at each endpoint &22\\
+Minimum possible maximum cost along a feasible sequence &42\\
+Minimum number of feasible single-path moves &84\\
+Minimum possible maximum number of changed records &3\\\bottomrule
+\end{tabular}
+\end{center}}
+
+We also determine the number of connected components at every cost ceiling, with the common record-3 path fixed. Below 42, the components lie in two sign-defined regions for unequal boundaries and six for equal boundaries. At a region's minimum cost its vertices are isolated; one unit of additional cost connects the whole region. All regions join at 42. Thus increasing the ceiling can first create many new components before merging them.
+
+The proof uses the three-sign criterion of GST v3.37 and adjacent-swap geometry of linear extensions. An exhaustive local-graph calculation checks 2,313,053 ordered pairs and the required descent and connectivity properties. The supplied verifier constructs 54,432 reversal walks and checks them through 4,626,720 walk vertices, without storing all walks. Representative states are reconstructed as complete history pairs in 40,800 cases.
+
+\subhead{Scope}
+A move changes a local path in one of the two histories. We do not count changes of cuts or interleavings, or claim an 84-move rewrite sequence between fixed complete interleaved histories. The retained path pair and all local endpoints remain fixed.
+
+\sect{Feasible tuples and allowed moves}
+\subhead{The inherited finite family}
+Use ideal III, the twenty retained ordered path pairs at record 6 and the eight endpoint configurations of [1]. Records 3, 17 and 18 have lower endpoints in $\{247,260\}$, $\{72,73\}$ and $\{281,282\}$, respectively. Indices are zero-based. The nine positive-height background records contain 41 events.
+
+The thirteen profiles have the form
+\[
+ t=(a,41-a-e,a-f,e,f),\qquad14+f\le a\le26-e.
+\]
+Their classes are $L:(f,e)=(3,5)$ with five profiles, $R:(5,3)$ with five, and $D:(5,5)$ with three. A tuple $P=((p_r,q_r))_{r\ne6}$ is feasible if suitable cuts and interleavings realize the chosen profile with the fixed retained pair.
+
+Fix a common path $w_3$ and require $p_3=q_3=w_3$ throughout. Only records
+\[
+ \R=\{2,7,12,15,17\}
+\]
+can change. Apart from record 3, all other positive-height background records have one path. The cost and changed-record set are
+\[
+ d(P)=\sum_{r\ne6}d_r(p_r,q_r),\qquad
+ S(P)=\{r\ne6:p_r\ne q_r\}.
+\]
+Here $d_r$ is the shortest local distance, equal to the number of event pairs whose orders differ. A longer local walk does not alter this cost.
+
+\subhead{The graph studied in this paper}
+One move replaces exactly one of $p_r,q_r$ by a path obtained by swapping two adjacent incomparable events. A tuple is a vertex of $\mathcal G_t(\beta)$ when it is feasible and $d(P)\le\beta$. Edges are the moves whose two endpoints belong to this graph. The integer $\beta$ is an upper cost ceiling, not an exact cost. Every edge changes $d(P)$ by one. Let $c_t(\beta)$ count the connected components; an empty graph has zero components.
+
+\subhead{The three signs and their regions}
+Records 7, 15 and 17 have two components of sizes $(3,4),(5,4),(2,5)$. The sign $+$ means that the first path puts the first component wholly before the second and the second path reverses this order. The sign $-$ reverses these roles; all other pairs have sign $0$. A zero sign need not mean equal paths.
+
+By [1, Theorem 1], feasibility is the union of the following patterns in record order $(7,15,17)$; a star imposes no restriction.
+\begin{center}
+\begin{tabular}{@{}ll@{}}\toprule
+Class&Patterns\\\midrule
+$L$&\pat{+*+},\ \pat{+-*}\\
+$R$&\pat{-*-},\ \pat{-+*}\\
+$D$&all four above, plus \pat{*++},\ \pat{*--}\\\bottomrule
+\end{tabular}
+\end{center}
+We call the tuples matching one pattern its \emph{region}. These regions may overlap. They are sets of actual local paths, not merely sign triples.
+
+\sect{One unit above a region's minimum connects it}
+For a specified nonzero sign, the cross-component contribution is fixed. Internal orders may vary independently. The following data follow from the component posets in [1]. The last row counts pairs of minimum cost in one specified sign.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Record &7&15&17\\\midrule
+All paths $n_r$&105&1,512&126\\
+Forced cross-component cost $m_r$&12&20&10\\
+Minimum pairs in one sign $q_r$&3&12&6\\\bottomrule
+\end{tabular}
+\end{center}
+For instance, each internal order at record 7 gives one minimum pair with component orders reversed, so $q_7=3$. The corresponding internal choices are $6\cdot2=12$ at 15 and $1\cdot6=6$ at 17. Records 2 and 12 each have two choices of a matched path.
+
+For a pattern $\tau$, write $\ell_\tau$ for its minimum cost and $a_\tau$ for its number of minimum-cost vertices, with $w_3$ fixed. A constrained record contributes $m_r$ and $q_r$; a free record contributes cost zero and $n_r$ matched choices. Thus:
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Patterns & $\ell_\tau$ & $a_\tau$\\\midrule
+\pat{+*+},\ \pat{-*-}&22&$4\cdot3\cdot1512\cdot6=108{,}864$\\
+\pat{*++},\ \pat{*--}&30&$4\cdot105\cdot12\cdot6=30{,}240$\\
+\pat{+-*},\ \pat{-+*}&32&$4\cdot3\cdot12\cdot126=18{,}144$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\panel{\key{Lemma 1. Connectivity within one region}\par
+At ceiling $\ell_\tau$ the region consists of $a_\tau$ isolated vertices. At every ceiling $\beta\ge\ell_\tau+1$, its induced subgraph is connected. Every vertex can first descend to the minimum by moves that reduce the cost by one.}
+
+\subhead{Proof}
+In a free record, move one event order toward the other by adjacent swaps, reducing the inversion count at each step, until the two paths agree. In a constrained record, keep the two components in their required opposite block orders and sort the internal order of one path toward that of the other, separately in each component. This reduces the internal inversions to zero without changing the sign. Apply these operations record by record. They reach cost $\ell_\tau$ without increasing cost.
+
+It remains to connect the minimum vertices. In a free record, change a common path along any adjacent-swap route, performing each swap first on one side and then on the other. The intermediate cost rises by exactly one and then returns. In a constrained record, apply the same two-step operation to a common internal order in either component. All linear extensions of a finite poset are connected by adjacent incomparable swaps: bubble the next desired event left; every crossed event is incomparable. Hence these paired swaps connect all choices of minimum vertices using cost at most $\ell_\tau+1$.
+
+At cost $\ell_\tau$ there is no lower-cost vertex in the region, and an edge cannot preserve cost. Every minimum vertex is therefore isolated at that ceiling.\finish
+
+\sect{Every cost ceiling and every connected component}
+A move can change a sign only between zero and a nonzero sign; it cannot change $+$ directly to $-$. When a zero sign becomes nonzero, a pattern already matched cannot cease to match. Reversing the move can only remove matches. Consequently every feasible edge belongs to at least one common region. Edges cannot jump between disjoint regions.
+
+Two distinct patterns have empty intersection if they require opposite signs at a record. Otherwise they constrain all three signs, and their intersection has minimum cost
+\[
+ m_7+m_{15}+m_{17}=12+20+10=42.
+\]
+For $L$ and $R$ the two regions intersect. For $D$ the nonempty intersections form the following cycle. There are no other edges in this diagram.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={draw=sea,rounded corners,fill=fog,minimum width=2.4cm,minimum height=.7cm,font=\ttfamily}]
+\node (a) at (0,1.15) {+*+};\node (b) at (4,1.15) {*++};\node (c) at (8,1.15) {-+*};
+\node (f) at (0,-.25) {+-*};\node (e) at (4,-.25) {*--};\node (d) at (8,-.25) {-*-};
+\draw[sea,thick] (a)--(b)--(c)--(d)--(e)--(f)--(a);
+\end{tikzpicture}\par
+{\small\textbf{Figure 1.} Each edge first becomes an actual intersection at cost 42.}
+\end{center}
+
+\panel{\key{Theorem 2. Complete component count}\par
+For a fixed common record-3 path, every retained pair and every endpoint configuration, the component counts are:
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Ceiling $\beta$ & $c_t(\beta)$ in $L,R$ & $c_t(\beta)$ in $D$\\\midrule
+Below 22&0&0\\
+22&108,864&217,728\\
+23--29&1&2\\
+30&1&60,482\\
+31&1&4\\
+32&18,145&36,292\\
+33--41&2&6\\
+42 and above&1&1\\\bottomrule
+\end{tabular}
+\end{center}}
+
+\subhead{Proof}
+Below 42 the regions are disjoint and no edge joins them. Each contributes zero below its minimum, $a_\tau$ at its minimum, and one thereafter by Lemma 1. For example, class $D$ at 30 has two old connected regions and $2\cdot30{,}240$ new isolated vertices. At 32 it has four old components and $2\cdot18{,}144$ new isolated vertices. At 42 all regions are connected and the intersection graph is connected, giving one component. This remains true at every larger ceiling.\finish
+
+If the common path at record 3 is allowed to vary across vertices, no edge changes it: changing just one side would violate equality. The graph is therefore a disjoint union of eight copies at endpoint 247, or two at 260. Multiply every entry in the table by eight or two, respectively.
+
+\sect{A sharp barrier and exactly 84 moves}
+\panel{\key{Theorem 3. Reversing any cost-22 tuple}\par
+Fix a class $D$ profile and a feasible tuple $P$ with $d(P)=22$. Let $\bar P$ exchange $p_r$ and $q_r$ at every background record, retaining the same ordered pair at record 6. Every feasible sequence from $P$ to $\bar P$ reaches cost at least 42 and uses at least 84 moves. One sequence simultaneously attains both bounds and never has more than three changed records. Three are necessary. The unconstrained tuple distance is 44.}
+
+\subhead{Lower bounds}
+By [1], a cost-22 tuple changes only records 7 and 17, at costs 12 and 10. Its signs are \pat{+0+} or \pat{-0-}. Reversal changes it to the other sign triple. The endpoints occupy different regions below 42, so Theorem 2 forces a cost of at least 42. Equivalently, the first departure from \pat{+0+} or \pat{-0-} must activate a nonzero sign at 15 while the other two signs remain nonzero. All three records then change.
+
+The endpoint distance in the unrestricted product of local path graphs is
+\[
+ 2d_7(p_7,q_7)+2d_{17}(p_{17},q_{17})=24+20=44.
+\]
+Along a feasible sequence, record 15 must have a nonzero sign at some vertex. Write its initial and final matched pair as $(w,w)$ and the pair at that vertex as $(u,v)$. The triangle inequality gives
+\[
+ d_{15}(w,u)+d_{15}(w,v)\ge d_{15}(u,v)\ge20.
+\]
+At least 20 moves at record 15 are needed before that vertex and at least 20 after it. Records 7 and 17 still require at least 44 moves in total, so every sequence has at least $44+40=84$ moves. Changes at other records cannot reduce this bound.
+
+\subhead{A four-phase construction attaining all bounds}
+Suppose first that the signs of $P$ are \pat{+0+}. Stably sort $w$ at record 15 in the first path into the order $U_{15}V_{15}$ and in the second into $V_{15}U_{15}$. Internal orders are preserved. Each of the 20 cross-component pairs is changed on exactly one side, so this takes 20 moves and raises the cost monotonically from 22 to 42.
+
+Next reverse the pair at record 7: move its first path to its second, then its second to its original first, using 12 moves each. Records 15 and 17 keep sign $+$, so pattern \pat{*++} preserves feasibility. The cost goes from 42 to 30 and back to 42.
+
+Do the same at record 17, using 10 moves each. Records 7 and 15 now match \pat{-+*}, so feasibility is retained. The cost goes from 42 to 32 and back to 42. Finally undo the 20 moves at record 15. Pattern \pat{-*-} remains valid and the cost falls to 22. Total length is $20+24+20+20=84$. Reverse all signs for an initial \pat{-0-} tuple. Only records 7, 15 and 17 are ever changed.\finish
+
+\sect{An explicit walk and its uniformity}
+The proof works for every common path $w$ at record 15, including paths in which its two components are interleaved. The stable-sort operation divides the 20 cross-component pairs between the two sides according to their order in $w$. It never alters a common internal order.
+
+For canonical endpoints $(247,72,281)$, take local pairs $(0,45)$ at record 7, $(0,69)$ at record 17 and $(0,0)$ at the other background records. This is the cost-22 tuple of [1]. The constructor in the archive lists all 85 vertices of its reversal walk, including actual local path indices, signs, costs and changed-record sets.
+
+\begin{center}
+\begin{tikzpicture}[x=.145cm,y=.16cm,font=\sffamily\small]
+\draw[->,ink] (0,19)--(88,19);
+\node[ink] at (42,14.5) {Moves};
+\draw[->,ink] (0,19)--(0,45);
+\foreach \v in {22,30,32,42}{\draw[ink!15] (0,\v)--(84,\v);\node[anchor=east] at (-1,\v){\v};}
+\draw[rust,dashed] (0,42)--(84,42);
+\draw[sea,line width=1.5pt] (0,22)--(20,42)--(32,30)--(44,42)--(54,32)--(64,42)--(84,22);
+\foreach \x/\y in {0/22,20/42,32/30,44/42,54/32,64/42,84/22}{\fill[sea] (\x,\y) circle(2pt);\node[below] at (\x,19){\x};}
+\node[anchor=west,ink] at (2,45){Local cost};
+\end{tikzpicture}\par
+{\small\textbf{Figure 2.} The cost at each integer move follows the indicated segments.}
+\end{center}
+
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}\toprule
+Phase & Moves & End cost & Pattern protecting the phase\\\midrule
+Activate sign at record 15&20&42&\pat{+*+}\\
+Reverse record 7&24&42&\pat{*++}\\
+Reverse record 17&20&42&\pat{-+*}\\
+Restore the matched pair at 15&20&22&\pat{-*-}\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{All profiles, retained pairs and endpoints}
+The regions depend only on the class $L,R,D$, not on $a$. The sign criterion of [1] applies to all twenty retained pairs. Its representative cuts reconstruct each feasible vertex separately. The local event posets at the two endpoints of record 17 are isomorphic by numbering events along path zero; this correspondence preserves paths, adjacency, signs and distances. Record 18 is a two-event chain at either endpoint. Record 3 remains fixed at any chosen common path. Hence the component theorem and reversal theorem transfer to every admitted endpoint configuration.
+
+Class $L$ and class $R$ do not admit both orientations of a cost-22 tuple for the same profile. The reversal theorem is therefore restricted to the three class $D$ profiles. The component theorem applies to all thirteen.
+
+\sect{Verification, reproduction and limits}
+\subhead{Finite computations}
+The Python calculation uses the local inversion formula, the regions and the explicit four-phase construction. A separate C++ program reads only the event posets. It generates all local linear extensions and their adjacent-swap graphs, then computes distances by breadth-first search. Across the five active records this covers 2,313,053 ordered pairs.
+
+For each unrestricted local pair space and each of the six signed pair spaces, C++ checks that every nonminimum state has a cost-decreasing neighbor in the same space. It checks connectivity of all eleven sublevels one unit above their respective minima. There are 2,311,642 strict-descent checks. The local minima, minimum counts and sublevel sizes agree with Python. Both implementations give the same component counts at every integer ceiling from 0 through 56; the theorem proves the remaining ceilings.
+
+There are three minimum positive-sign pairs at record 7, six at 17, 1,512 choices of the matched path at 15, and two orientations. The verifier constructs all
+\[
+ 3\cdot6\cdot1512\cdot2=54{,}432
+\]
+essential reversal walks. Each has 84 legal moves, maximum cost 42 and maximum changed-record count three. It checks 4,626,720 walk-vertex occurrences representing 1,161,648 distinct vertices. The four choices of matched paths at records 2 and 12 multiply this to all 217,728 cost-22 tuples per fixed common path at record 3. Those two records do not move.
+
+Every vertex of the canonical 85-vertex walk is reconstructed on three profiles, twenty retained pairs and eight endpoint configurations:
+\[
+ 85\cdot3\cdot20\cdot8=40{,}800
+\]
+complete history-pair checks. The check uses the last common path at record 3 for each endpoint. Each reconstruction preserves all supplied local paths and satisfies the prescribed profile and universality test.
+
+\subhead{Reproduction}
+Use Linux or WSL, Python 3.11 or later and g++ with C++17. Keep assertions enabled. Numerical processes set a 27,500,000,000-byte address-space limit.
+\begin{verbatim}
+sha256sum -c SHA256SUMS.txt
+python3 -B code/verify.py
+python3 -B code/barriers.py components 30
+python3 -B code/barriers.py reverse --out ../reversal.json
+\end{verbatim}
+The default verifier compares stored bytes. Input formats and further examples are in the archive.
+
+\subhead{Limits}
+The proof uses local descent and region intersections, without enumerating the full tuple graph. Histories are reconstructed separately; changes of cuts and interleavings are not charged. The computations check the stated finite model; they do not independently establish the inherited feasibility criterion.
+
+\subhead{Reference}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.37 --- Cost 29 Requires Three Changed Records, but Two Suffice at Cost 32. SD Lab LLC. \bref{10.5281/zenodo.25155711}\par}
+\end{document}
