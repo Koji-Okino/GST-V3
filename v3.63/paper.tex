@@ -1,0 +1,251 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.63 — How Close Can Three Near-Zero Weights Be?},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25295997},pdfkeywords={Triple root, Weighted truncation, Divided differences, Exponential sums, Diophantine approximation, Interval arithmetic}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.63}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 17 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{4.5pt}\setlength\emergencystretch{1.5em}\linespread{1.055}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.63\par}
+{\sffamily\bfseries\color{ink}\fontsize{18}{23}\selectfont
+How Close Can Three\\Near-Zero Weights Be?\par}
+\vspace{5pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25295997}\par}
+
+\subhead{Abstract}
+Two consecutive gaps can have exceptionally small critical weights. Three such gaps must spread apart. For the normalized weight $X_d$ of GST v3.62, call a gap small if $X_d\le d^{-\delta}$. For $0<\delta<1/13$, the finite limit points of the span of three small gaps divided by the cube root of the logarithm of the first gap form exactly $[2,\infty)$. We also find the sharp scale for three consecutive gaps and a stronger separation bound for four exact zeros. The existence of even one exact zero remains open.
+
+\subhead{The critical weight}
+Truncate the expansion of the square-root transition at term $j$. Vary the two nonnegative weights at positions $j-d$ and $j$, leaving all other weights equal to one. At the last order $J_d-1$ that permits a triple match, let $a_d$ be the required weight on the earlier term. Put
+\[
+ \lambda_d=\frac{d^2}{2(J_d-1/2)^2},\qquad X_d=\frac{a_d}{\lambda_d}.
+\]
+The limiting law in [1] makes any two fixed positions independent and uniform, but constrains three consecutive positions. We ask what survives when the target interval shrinks with $d$.
+
+\panel{\key{Theorem 1.} For $\delta>0$ put $S_\delta=\{d\ge1:X_d\le d^{-\delta}\}$. For $d<d+a<d+H$ in $S_\delta$, with $d\to\infty$,
+\[
+ \liminf\frac{H}{(\log d)^{1/3}}\ge2 .
+\]
+For $0<\delta<1/13$ every real value at least two occurs as a limit along such triples. In the same range,
+\[
+ \#\{N\le d<2N:d,d+1\in S_\delta\}
+ \sim N^{1-2\delta}\int_1^2 u^{-2\delta}\dd u .
+\]}
+
+\subhead{The difference in a finite sample}
+Among the gaps from $10{,}000$ through $100{,}000$, both $X_{85958}$ and $X_{85959}$ are below $0.000875$. Every three consecutive gaps in the sample contain a value above $0.21746$. Section 5 gives rigorous bounds.
+
+The triple starting at $d=98{,}714$ minimizes the largest weight in this sample. At that start, $(\log d)\max_{0\le i\le2}X_{d+i}$ is about $2.5008$. The value $1/2$ in Theorem 5 is a limit inferior as $d\to\infty$. This finite sample is still far from that scale.
+
+The exponent $1/13$ is a sufficient range for our estimates. We make no claim that it is optimal.
+
+\sect{From weights to distances above integers}
+For $x>0$ and $h(u)=u(1-u)$ write
+\[
+ F(x)=\int_0^1\max_{0\le u\le1}
+ \left\{2\log(1+e^{-4xh(u)})-4x\frac{(u-v)^2}{h(v)}\right\}\dd v
+ \sim\sum_{k\ge1}T_k,\qquad T_k=c_kx^{-k}.
+\]
+Endpoint values in $v$ do not affect the integral. With $P_n=\sum_{k=1}^nT_k$, a triple match is a positive zero of multiplicity three of $F-P_{j-1}-(a-1)T_{j-d}-bT_j$ for $a,b\ge0$. Write $n_d=J_d-1$. In the notation of [1, Section 1],
+\[
+ H_j=(F-P_{j-1})/T_j,\qquad
+ M_{j,d}=\max_{x>\xi_j}\frac{-H_j'(x)}{d(c_{j-d}/c_j)x^{d-1}},
+\]
+where $\xi_j$ maximizes $H_j$. Then $a_d=1-M_{n_d,d}$ and $J_d\sim d^2/(2\log d)$.
+
+\panel{\key{Lemma 2.} There is a smooth real function $f$ for all sufficiently large real $x$ with
+\[
+ f''(x)\sim1/\log x,\qquad f'''(x)\sim-1/(x\log^2 x).
+\]
+Writing $r_d=f(d)-n_d$, we have
+\[
+ -O(d^{-6})\le r_d\le1+O(d^{-6}),\qquad
+ X_d=c(d)r_d+O(d^{-6}),\quad c(d)=1+O((\log d)^{-1/2}).
+ \tag{1}
+\]}
+
+\subhead{Proof}
+Take $f=f_6$ in [1, Lemma 2]. The derivative estimates and the bounds on $r_d$ are [1, Section 2, (2)--(3)]. At $n_d$ the segment maximum is global by [1, Section 4]. Its logarithm equals $G_d(n_d)+O(d^{-8})$ with $G_d(f(d))=0$ and
+\[
+ G_d'(j)=\lambda_d(1+O((\log d)^{-1/2}))
+\]
+uniformly between $n_d$ and $f(d)$ by [1, Section 2]. Integrating and using $1-e^{-z}=z(1+O(|z|))$ for small $z$ gives (1), since $d^{-8}/\lambda_d=O(d^{-6})$. The multiplicative form preserves accuracy near zero.\finish
+
+\subhead{Which side of the integer?}
+Braces denote fractional parts. If $\{f(d)\}$ lies farther than $C d^{-6}$ from both endpoints of $[0,1]$ for a sufficiently large fixed $C$, then $r_d=\{f(d)\}$. For upper bounds on counts we retain a strip next to one to cover the possibility $r_d<0$. For lower bounds we use only interior intervals. In particular an exact contact $X_d=0$ implies $|r_d|\ll d^{-6}$, without any assumption on the sign of $r_d$.
+
+\sect{Integer determinants force separation}
+Write $b=H-a$ and $L=\log d$. The linear combination
+\[
+ D=b n_d-H n_{d+a}+a n_{d+H}
+\]
+is an integer multiple of $\gcd(a,b)$. With $f$ in place of $n$ it equals $abH f''(\theta)/2$ for some $\theta\in(d,d+H)$. This is the mean value formula for a second divided difference. In general, subtract the interpolating polynomial and apply Rolle's theorem once per degree to obtain the corresponding derivative divided by the factorial.
+
+\subhead{Three gaps}
+It suffices to consider $H=O(L^{1/3})$ along a subsequence. For three members of $S_\delta$, (1) gives
+\[
+ D=\frac{abH}{2L}(1+o(1))+O(Hd^{-\min(\delta,6)}).
+\]
+Since $ab\ge1$, the error is relatively negligible. Thus $D$ is eventually positive and
+\[
+ 1\le\gcd(a,b)\le D\le \frac{H^3}{8L}(1+o(1)).
+\]
+This proves the lower bound in Theorem 1. If the scaled span tends to two, then eventually $D=\gcd(a,b)=1$ and $a/H\to1/2$. In particular an exactly symmetric triple cannot attain this limit.
+
+\panel{\key{Theorem 3.} Let $d=x_0<x_1<x_2<x_3=d+H$ be integers with $\max_i X_{x_i}=o(1/(d\log^2 d))$. Then
+\[
+ \liminf \frac{H}{(d\log^2 d)^{1/6}}\ge(300\sqrt5)^{1/6}.
+\]
+This applies in particular to any sequence of quadruples of exact zeros.}
+
+\subhead{Proof}
+Restrict to $H=O((dL^2)^{1/6})$. The determinant with rows $(1,x_i,x_i^2,n_{x_i})$ is even since $x_i^2-x_i$ is even. Dividing by $V=\prod_{i<j}(x_j-x_i)$ gives the third divided difference of the ordinates. The coefficients of that difference are $1/\prod_{j\ne i}(x_i-x_j)$, each of absolute value at most one. By (1), the quotient is therefore
+\[
+ f'''(\theta)/6+o(1/(dL^2))=-(1+o(1))/(6dL^2).
+\]
+The determinant has absolute value at least two. Scale the four nodes to $0,u,v,1$ and put $w=v-u$. Then $V/H^6=wu(1-v)v(1-u)\le w(1-w^2)^2/16$ by applying the arithmetic-geometric mean inequality to each pair. The maximum occurs at $w=1/\sqrt5$ and is $1/(25\sqrt5)$. Thus $2\le H^6(1+o(1))/(150\sqrt5\,dL^2)$.\finish
+
+This local exclusion gives no upper limit on the largest possible zero. We do not claim sharpness of the four-point bound.
+
+\sect{Counting visits to shrinking rectangles}
+All logarithms are natural. Let $e(t)=\exp(2\pi\mathrm i t)$ and $I\subset[N,2N]$ be an interval containing $M$ integers. Put $L=\log N$. Coordinates on the torus are understood modulo one.
+
+\panel{\key{Lemma 4.} Fix $0<\beta<1/13$ and $M\ge N^{1-\beta}$. For either $g=f'$ or $g(x)=f(x+1)-f(x)$, the number of $n\in I$ with $(f(n),g(n))$ in an axis-parallel rectangle of side lengths $s,t\ge N^{-\beta}$ on the torus is $(1+o(1))Mst$. The error is uniform in the rectangle and the interval.}
+
+\subhead{A van der Corput second derivative estimate}
+If $\lambda\le|\phi''|\le C\lambda$ on an interval of $m$ integers with $0<\lambda<1/16$, then
+\[
+ \left|\sum e(\phi(n))\right|\ll_C m\sqrt\lambda+1/\sqrt\lambda .
+ \tag{2}
+\]
+Trim to the first and last integers. The monotone derivative meets $O_C(1+m\lambda)$ unit bands. In each, the parts within $\sqrt\lambda$ of an integer have total length $O(1/\sqrt\lambda)$ and we count their terms directly. On each remaining interval the differences $w_n=\phi(n+1)-\phi(n)$ are monotone and stay in one band away from its endpoints by at least $\sqrt\lambda$ for steps contained there. Sum
+$e(\phi(n))=(e(\phi(n+1))-e(\phi(n)))/(e(w_n)-1)$ by parts. The multiplier $-1/2-(\mathrm i/2)\cot(\pi w_n)$ has size and total variation $O(1/\sqrt\lambda)$. Allow one last term per interval. This proves (2).
+
+\subhead{Two frequencies}
+Choose $\beta<\gamma<1/13$. For integers $|h|,|k|\le N^\gamma$, not both zero, let $\phi=hf+kg$. Write $S$ for the sum of $e(\phi(n))$ over $I$. If $h=0$, then $|g''|\asymp1/(NL^2)$ by Lemma 2 and integration for the forward difference. Thus
+\[
+ |S|/M\ll N^{(\gamma-1)/2}/L+\sqrt N L/M.
+\]
+If $h\ne0$, set $R=\lfloor(N/|h|)^{1/3}\rfloor$ and average over shifts $1,\ldots,R$, extending the sequence by zero outside $I$. Cauchy--Schwarz over at most $M+R$ indices and expansion of the square give
+\[
+ |S|^2/M^2\ll R^{-1}+(MR)^{-1}\sum_{r=1}^R
+ \left|\sum_{n,n+r\in I}e(\phi(n+r)-\phi(n))\right|.
+\]
+For $r\ge1$ the $h$ part of the shifted phase has second derivative of size $\asymp |h|r/(NL^2)$. To control the $k$ part we need one further derivative. From [1, (2)], writing $f(x)=1/2+x^2h_6(\log x)$ and differentiating four times gives $f^{(4)}(x)=O(1/(x^2\log^2 x))$. Thus $g'''$ has this same bound for both choices of $g$. The $k$ part contributes $O(|k|r/(N^2L^2))$, uniformly negligible.
+
+\cont{Fourier approximation and adjacent pairs}
+Applying (2) and summing $r^{1/2}$ and $r^{-1/2}$ gives
+\[
+ \frac{|S|^2}{M^2}\ll R^{-1}
+ +\frac{\sqrt{|h|R/N}}{L}
+ +\frac{\sqrt N L}{M\sqrt{|h|R}} .
+\]
+The choice of $R$ balances $R^{-1}$ with $\sqrt{|h|R/N}$. Since $|h|R\gg N^{1/3}$ and $M\ge N^{1-\beta}$, taking square roots gives
+\[
+ |S|/M\ll N^{-(1-\gamma)/6}+N^{-1/3+\beta/2}L^{1/2}.
+\]
+Together with the case $h=0$, the normalized sums are $O(N^{-2\beta-\eta})$ for some $\eta>0$, since $(1-\gamma)/6>2\beta$.
+
+\subhead{Passing to rectangles}
+Choose $\beta<\theta<\gamma$ and put $w=N^{-\theta}$. Enlarge each arc by $w$ on both ends, or contract it by $w$, then convolve with a nonnegative smooth kernel of integral one supported in $[-w,w]$. Use the full circle if enlargement fills it. Products give upper and lower bounds for the rectangle, including any endpoint convention. Their integrals are $st(1+o(1))$ uniformly.
+
+For clarity one may scale and periodize the normalized function $\exp(-1/(1-u^2))$ on $|u|<1$, zero elsewhere. Integration by parts $A$ times on the kernel and direct integration on the arc give the one-dimensional coefficient bound
+\[
+ C_A(1+|h|)^{-1}(1+w|h|)^{-A}.
+\]
+Its sum is $O(\log N)$ and its tail past $N^\gamma$ is $O_A(N^{-A(\gamma-\theta)})$. The absolutely convergent Fourier series represents the smoothed function by the kernel approximation in [1, Section 4]. Choose $A$ with $A(\gamma-\theta)>2\beta+1$. The nonconstant terms contribute $o(N^{-2\beta})$ to each average, proving Lemma 4.\finish
+
+\subhead{Counting consecutive pairs}
+Take $\delta<\beta<1/13$. On any fixed subinterval of $[N,2N)$ of positive relative length, the phases $(f(d),f(d+1))$ are the image of $(f(d),\Delta f(d))$ under $(u,v)\mapsto(u,u+v)$. For fixed $c>0$ the fraction in a square of side $cN^{-\delta}$ is asymptotic to $c^2N^{-2\delta}$. Indeed the preimage is a parallelogram modulo one. Tile by squares of side $1/\lceil N^\beta/2\rceil$. The boundary squares have total area $O(N^{-\delta-\beta}+N^{-2\beta})$, and the relative error in Lemma 4 is uniform.
+
+On $uN\le d<vN$ with $1\le u<v\le2$, (1) sandwiches the pair event between phase squares with sides $(v^{-\delta}-2\eps)N^{-\delta}$ and $(u^{-\delta}+2\eps)N^{-\delta}$, starting in each coordinate at $\eps N^{-\delta}$ and $-\eps N^{-\delta}$ respectively, for fixed small $\eps>0$. Sum over a fixed partition, let $\eps\downarrow0$, then refine. This gives the integral in Theorem 1.\finish
+
+\sect{Attaining every allowed span}
+Fix $0<\delta<\beta<1/13$. Choose coprime positive integers $a,b$ tending to infinity with $H=a+b$ and $a/H\to t\in(0,1)$. For example take prime $H$ and $a=\lfloor tH\rfloor$. There is a unique sufficiently large real $N$ with
+\[
+ f''(N)=\kappa=\frac{2}{abH},\qquad \log N\sim abH/2 ,
+\]
+by eventual strict decrease to zero. Thus $H/(\log N)^{1/3}\to(2/(t(1-t)))^{1/3}$.
+
+\subhead{An integer quadratic at three nodes}
+Choose integers $m,n$ with $an-Hm=1$, possible since $\gcd(a,H)=1$. Set $v=(m-\kappa a^2/2)/a$. Then
+\[
+ Q(s)=vs+\kappa s^2/2,\qquad Q(0)=0,\quad Q(a)=m,\quad Q(H)=n.
+\]
+Indeed $aQ(H)-HQ(a)=\kappa abH/2=1$. We now arrange the same small positive displacement at all three nodes.
+
+Put $z=N^{-\delta}$ and take $I=[N,N+2N^{1-\beta}]$. Lemma 4 for $g=f'$ supplies an integer $d\in I$ such that
+\[
+ z/3<\{f(d)\}<z/2,\qquad \|f'(d)-v\|_{\mathbb R/\mathbb Z}<z/(20H).
+\]
+Both side lengths exceed $N^{-\beta}$ eventually. For $0\le s\le H$ the error in replacing $f(d+s)-f(d)-sf'(d)$ by $\kappa s^2/2$ is
+\[
+ O\left(H^2\frac{2N^{1-\beta}+H}{N\log^2 N}\right)=o(z)
+\]
+by Lemma 2. At $s=0,a,H$ the fractional parts therefore lie between $z/4$ and $2z/3$. Equation (1) places all three indices in $S_\delta$. As $t$ ranges over $(0,1)$, the limit spans fill $[2,\infty)$. This completes Theorem 1.\finish
+
+\panel{\key{Theorem 5.} For consecutive triples,
+$\displaystyle\liminf_{d\to\infty}(\log d)\max_{0\le i\le2}X_{d+i}=1/2$.}
+
+On any subsequence where this expression is bounded, (1) makes the integer second difference of $n_d$ tend to zero, so it eventually vanishes. Then $r_d-2r_{d+1}+r_{d+2}\sim1/\log d$. As $r_{d+1}\ge-O(d^{-6})$, the lower bound follows. For the reverse bound put $L=\log N$ and choose $N\le d<2N$ with $\{f(d+1)\}\in[L^{-2},2L^{-2}]$ and $\|f'(d+1)\|_{\mathbb R/\mathbb Z}<L^{-2}$ by Lemma 4 (omit the two ends). Taylor expansion at the middle gives both outer fractions $(1/2+o(1))/L$. Apply (1).\finish
+
+\sect{Certified blocks from gap 10,000 to gap 100,000}
+\panel{\key{Theorem 6.} Among blocks of $m$ consecutive gaps contained in $[10{,}000,100{,}000]$, each of the following starting gaps uniquely minimizes the largest $X$ in its block. The last three columns are in units of $10^{-7}$. All bounds are strict.}
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$m$&Start&Lower&Upper&Lower for all other starts\\\midrule
+1&66,675&112&113&114\\
+2&85,958&8,745&8,747&79,843\\
+3&98,714&2,174,605&2,174,606&2,282,603\\
+4&85,957&4,314,066&4,314,068&4,478,427\\
+5&10,287&8,026,794&8,026,795&8,038,001\\\bottomrule
+\end{tabular}
+\end{center}
+The smallest normalized weight occurs at $66{,}675$. The smallest unscaled weight occurs at $95{,}352$ by [1, Theorem 6]. At that gap $114<10^7 X_d<115$.
+
+\subhead{Proof and reproducibility}
+Each row of \texttt{witnesses.csv} gives $d,j,k_0,k_1$. At orders $j-1,j$ respectively, use $p=\text{order}-1/2$ and $x=p+\sqrt p(1+3k_i/2^{61})$. The program \texttt{verify.py} applies [1, Section 6] with the same degree-120 residual bound and initial enclosure. At the earlier point it checks $V<U$ and obtains $0<L_0<M_{j-1,d}<R_0<1$. At the later point $M_{j,d}>L_1>1$. Hence $j=J_d$ by [1, Section 1]. It encloses $X_d$ strictly between
+\[
+ (1-R_0)(2j-1)^2/(2d^2)\quad\text{and}\quad(1-L_0)(2j-1)^2/(2d^2).
+\]
+Rounding outward to multiples of $10^{-7}$ gives widths at most $2\times10^{-7}$. Runs at 192 and 256 bits produced identical integer tables. The program \texttt{blocks.py} takes the maximum of each endpoint over each block and compares the winning upper bound with every competing lower bound. This proves the table subject to the interval arithmetic implementation.\finish
+
+\subhead{Three gaps below a fixed cutoff}
+For each cutoff $c$, all enclosures decide $X_d<c$. In the sorted list of qualifying gaps a shortest triple must use successive entries, since skipping one permits a shorter span.
+\begin{center}
+\begin{tabular}{@{}rrrrl@{}}\toprule
+$c$&Count&Least span&Ties&First minimizing triple\\\midrule
+0.001&42&297&1&80,734 \quad 80,955 \quad 81,031\\
+0.005&205&22&1&98,715 \quad 98,721 \quad 98,737\\
+0.010&474&10&1&15,428 \quad 15,437 \quad 15,438\\
+0.020&962&8&1&41,231 \quad 41,235 \quad 41,239\\
+0.050&2,348&4&3&36,088 \quad 36,090 \quad 36,092\\
+0.100&4,685&3&3&10,225 \quad 10,227 \quad 10,228\\\bottomrule
+\end{tabular}
+\end{center}
+\subhead{Reference}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.62 --- How Often Can a Triple Match Reach Zero Weight? SD Lab LLC. \bref{10.5281/zenodo.25295966}}
+\end{document}
