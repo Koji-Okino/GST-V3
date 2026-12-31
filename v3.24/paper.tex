@@ -1,0 +1,393 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.24 — Identical Local Paths at Maximum Rewrite Distance},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25125048},pdfkeywords={Rewrite distance; Saturated chains; Graph diameter; Minimum witness covers; Shortest paths; Exact enumeration}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.24}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 13 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt}\setlength\emergencystretch{1.5em}\linespread{1.14}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\A}{\mathcal A}\newcommand{\D}{\mathcal D}
+\newcommand{\I}{\mathrm{I}}\newcommand{\II}{\mathrm{II}}\newcommand{\III}{\mathrm{III}}
+\newcommand{\dc}{\mathrel{\gtrdot}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\definecolor{rust}{HTML}{A04422}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\hgt}{\operatorname{ht}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\seclabel}[1]{\textsf{\small\bfseries\color{rust}#1}}
+\renewcommand{\finish}{\unskip\nobreak\hspace{.3em}\hfill$\square$}
+\newcommand{\lead}[1]{\textsf{\textbf{\color{ink}#1}}}
+\newcommand{\tagg}[1]{\textsf{\small\bfseries\color{rust}#1}}
+\newcommand{\br}[1]{\lbrack #1\rbrack_+}
+\newcommand{\Fs}{F_{\!*}}
+\newcommand{\Ds}{\Delta}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.24\par}
+{\sffamily\bfseries\color{ink}\fontsize{22}{26}\selectfont
+Identical Local Paths at\newline Maximum Rewrite Distance\par}
+\vspace{5pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}
+{\par\small\sffamily\bref{10.5281/zenodo.25125048}\par}
+\subhead{Abstract}
+Two histories can be farthest apart even when they agree on one entire local path. For the interval $584\to443$ at position 6 in ideal II, choosing digit 1 in row 767 forces both histories of every diametral pair to follow path 0 there once the other positions have total height at least eight. We compute the exact maximum distance for every prescribed pair of focal paths. The proof separates transformations that visit a shorter path from those that retain full length. A potential bounds exchanges even when both records can change length. This also removes the background restriction from the comparison theorems of GST v3.23 in ideals II and III.
+
+\panel{\key{Theorem 1. Exact conditional maxima in ideal II}\par
+Fix any minimum reusable rule system, any background in ideal II and the focal interval $584\to443$. Let $m$ be background height and $\Fs$ the common term in Section 2. For any two prescribed focal paths $p,q$, the maximum distance over the remaining choices of histories and interleavings is
+\[
+ \boxed{\Ds(p,q)=\Fs+\min\{7m+d(p,q),\ 6m+r(p,q)\}.}
+\]
+Here $d$ is the local distance and $r$ is the least local cost of visiting a six-step path on the way from $p$ to $q$. The two paths may coincide.}
+
+\subhead{The case of zero local distance}
+Choose digit 1 in row 767. For every $8\le m\le46$, both histories of any diametral pair project to path 0. Its distance to itself is zero. A visit to a six-step path and back costs eight local moves. For this pair, $\Ds(0,0)=\Fs+\min\{7m,6m+8\}$. Each background step can save one exchange.
+
+At $m=8$ these costs balance. For each $9\le m\le46$ one can arrange the steps so that every shortest transformation must shorten, or arrange them so that both types of shortest transformation exist. The background endpoints and the two focal paths are the same in both examples.
+
+{\small\key{Scope.} Diameters refer to fixed endpoints of unordered violation profiles. The local rules stay fixed throughout the comparison.}
+
+\sect{Histories, endpoints and distances}
+\subhead{The finite problem}
+We use the separated GST family on rings of 155 and 156 columns at storage times 62 and 63, fixing one canonical word [1--4]. A six-bit record labels the 45 saved states $(\bot,a,b)$, $0\le a\le b\le8$, injectively. It violates a decoder cell $C$ if the labels there fail to be distinct modulo $2^{\lceil\log_2|C|\rceil}$. There are 140 distinct nonsingleton cells. One record must avoid all violations requested by a query. Covering every answerable query of at most 37 cells requires 65 records [1].
+
+Retain only the unordered collection of violation sets. In a source ideal [2,3], each record can shrink to any realizable subset of its source set. Let $E(W)$ be the set of active reduced dictionary entries contained in a violation set $W$. The 65 source records have disjoint nonempty sets $E(W)$. For a realizable reduction to $W^\prime$, we have $\varnothing\ne E(W^\prime)\subseteq E(W)$. Each reduced record therefore identifies its source position. Shrinking preserves coverage. Thus intervals below a source are products of 65 local intervals [3--6].
+
+A saturated history advances one record at a time along a downward cover. Its projections are local paths. The history specifies a shuffle of those paths. Height is the greatest possible path length. A path of that length is called long. In a graded interval every path is long.
+
+\subhead{The metric}
+Fix one of the $4{,}458{,}050{,}224{,}128$ minimum systems of [5]. It selects one reversible rule in each of 771 rows. There are 748 forced rows and 23 variable rows. One move exchanges two adjacent steps on distinct records or substitutes one side of a selected rule for a contiguous single-record block. Each side has at most four steps.
+
+Distance is the least number of moves. In a fixed interval, diameter is the greatest distance between two histories. A transformation is a sequence of moves between histories. Local paths can change length during a transformation.
+
+\subhead{Which endpoints vary?}
+Position 6 is focal. In II we compare $584\to443$ with $584\to447$, both of height seven. In III we compare $571\to443$ with $571\to448$, both of height nine. Write $D(u)$ for the diameter with focal lower endpoint $u$. A background specifies both endpoints at each of the other 64 positions, independently below its source vertex. The endpoints must be comparable and may coincide. We use the same background and rules on both sides.
+
+All indices start at zero. We use the vertex and row orders of [5] and the digit order of [6]. Within an interval sort entire vertex sequences lexicographically with all lengths together. The two inputs to $\Ds(p,q)$ range over all histories with the prescribed projections. Each shortest distance is taken in the full interval, with all intermediate projections allowed.
+
+\sect{The background correction}
+At background position $i$ let $b_i$ be height, $d_i$ local diameter and $e_i$ the largest distance between two long paths. Distances may use shorter paths. Put
+\[
+ m=\sum_{i\ne6} b_i,\qquad J(b)=\sum_{i<j}b_i b_j,\qquad
+ \Fs=J(b)+\sum_{i\ne6}e_i .
+\]
+The indices of $J(b)$ here are background positions. Only position 7, denoted by $B$, can be nongraded among them. Put $h=b_7$ and $g=m-h$.
+
+\panel{\key{Lemma 2. Position 7}\par
+Always $0\le d_7-e_7\le1$. There exists a pair of long paths at distance $e_7$ with one cut on each path such that the two cut vertices are at undirected cover distance $h$ within the interval.}
+
+\textit{Proof.} For a graded interval use a diametral pair and the two opposite end cuts. Rank difference forces distance $h$. This includes $h=0$.
+
+For a nongraded interval the path lengths are $h-1,h$. The table gives the exact scan, with counts per interval. Each entry $(d,e):n$ counts $n$ assignments to the active rows. In each assignment the maximum over long pairs admitting the required cuts equals $e$. Section 9 describes the finite verification.
+\begin{center}\small
+\begin{tabular}{@{}crrrl@{}}\toprule
+$h$ & Intervals & Paths & Long & $(d_7,e_7)$ and multiplicity\\\midrule
+4 & 6 & 10 & 9 & $(5,5):14,\ (6,5):4$\\
+5 & 5 & 49 & 45 & $(8,8):146,\ (9,8):16,\ (9,9):162$\\
+6 & 3 & 145 & 135 & $(12,12):4{,}374,\ (13,13):1{,}458$\\
+7 & 1 & 335 & 315 & $(16,16):91{,}854,\ (17,17):13{,}122$\\
+\bottomrule\end{tabular}
+\end{center}
+These are all 15 nongraded endpoint pairs below vertex 383. The total is $6\cdot18+5\cdot324+3\cdot5{,}832+104{,}976=124{,}200$ interval and assignment pairs.\finish
+
+\subhead{Why the correction matters}
+The term $F$ in [8] uses $d_i$ in place of $e_i$. The two terms agree for graded backgrounds and for $B=383\to302$. At heights four and five some systems attain the larger local diameter only with a short input. Such an input also loses exchanges with the focal position. Sections 4 and 8 account for this loss.
+
+If the two witnessing cuts on $B$ are at indices $u,v$, then $u+v=h$. Indeed, the distances through the upper and lower vertices are at most $u+v$ and $2h-u-v$. Both bounds must be at least $h$.
+
+\sect{Ten paths and one rule choice}
+The following table lists the complete focal interval $584\to443$. The three short paths have indices $4,5,6$. Write $S=\{4,5,6\}$, and let $z$ be the digit in row 767.
+\begin{center}\small
+\begin{tabular}{@{}rlr@{}}\toprule
+Index & Vertex sequence & Steps\\\midrule
+0 & 584, 581, 515, 514, 497, 489, 479, 443 & 7\\
+1 & 584, 581, 580, 514, 497, 489, 479, 443 & 7\\
+2 & 584, 581, 580, 575, 497, 489, 479, 443 & 7\\
+3 & 584, 581, 580, 575, 573, 489, 479, 443 & 7\\
+4 & 584, 582, 522, 497, 489, 479, 443 & 6\\
+5 & 584, 582, 575, 497, 489, 479, 443 & 6\\
+6 & 584, 582, 575, 573, 489, 479, 443 & 6\\
+7 & 584, 583, 580, 514, 497, 489, 479, 443 & 7\\
+8 & 584, 583, 580, 575, 497, 489, 479, 443 & 7\\
+9 & 584, 583, 580, 575, 573, 489, 479, 443 & 7\\
+\bottomrule\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[x=1.03cm,y=.88cm,every node/.style={font=\sffamily\small}]
+\foreach \s/\bit in {0/0,7.3/1}{
+\begin{scope}[xshift=\s cm]
+\node[text=ink] at (2,2.73){Row 767, digit $\bit$};
+\foreach \i/\x/\y in {0/0/2,1/1.2/2,2/2.5/2,3/3.8/2,7/1.2/1,8/2.5/1,9/3.8/1,4/1.2/-.3,5/2.5/-.3,6/3.8/-.3}
+  {\coordinate (p\i) at (\x,\y);}
+\foreach \i/\j in {0/1,1/2,1/7,2/3,2/8,3/9,4/5,5/6,7/8,8/9}
+ {\draw[ink,thick] (p\i)--(p\j);}
+\ifnum\bit=0
+ \draw[rust,line width=1.3pt] (p2) to[bend right=39] (p5);
+ \draw[rust,line width=1.3pt] (p3) to[bend left=39] (p6);
+\else
+ \draw[rust,line width=1.3pt] (p8)--(p5) (p9)--(p6);
+\fi
+\foreach \i in {0,1,2,3,7,8,9}{\node[fill=ink,circle,minimum size=15pt,inner sep=0pt,text=white] at (p\i){\i};}
+\foreach \i in {4,5,6}{\node[fill=sea,circle,minimum size=15pt,inner sep=0pt,text=white] at (p\i){\i};}
+\end{scope}}
+\end{tikzpicture}\par
+\small\textbf{Figure 1.} Vertices are paths. In each graph the two orange edges represent one rule in two contexts. The bottom row consists of the six-step paths.
+\end{center}
+
+For any pair set $r(p,q)=\min_{s\in S}\{d(p,s)+d(s,q)\}$. Splitting a walk at a short path and concatenating two shortest walks prove the formula. If either input is short, $r=d$.
+
+The distance from path 0 to $S$ is three for $z=0$ and four for $z=1$. In the second case $r(0,0)=8$. This round trip will determine the diameter at large height. For example, the walk $0,1,2,8,5$ reaches the middle short path. The cut calculation of Section 4 gives the vector $(3,3,2,1,0,1,2,3)$ on path 0 for this walk.
+
+\sect{Two upper bounds for the same inputs}
+\subhead{Grouping by position}
+For length vectors $a,a'$ of the two input histories, stably group each by one common order of positions. The reversed order gives complementary inversion counts. Use the cheaper order, perform the local rewrites and undo the target grouping. With local distances $\delta_i$ this costs at most
+\[
+ \left\lfloor\frac{J(a)+J(a')}{2}\right\rfloor+\sum_i\delta_i .
+\]
+Here $J$ includes the focal position. For two long inputs on $B$ this gives $\Fs+7m+d(p,q)$. At full height the numerator is even, equal to $2T$ with $T=J(b)+7m$, where $b$ lists only the background heights. If either $B$ input is short, first remove one step there from the full lengths. Its crossings with the seven focal steps alone reduce the numerator by seven. Further deficits can only decrease it. Thus
+\[
+ \left\lfloor\frac{J(a)+J(a')}{2}\right\rfloor
+ \le \left\lfloor\frac{2T-7}{2}\right\rfloor=T-4.
+\]
+This saves at least four exchanges, more than the possible extra unit in $d_7$.
+
+\subhead{A common cut after three steps}
+\key{Lemma 3.} For every pair $p,q$ there is a short $s$ realizing $r(p,q)$ and shortest local walks from $p,q$ to $s$ that can gather all background steps at cut 3 of $s$ for at most three exchanges per background step on each side.
+
+\textit{Proof.} On $s$ put $f(j)=|j-3|$. Propagate backwards along a walk as in [8]. For a change of the segment $[a,b]$ to $[a,c]$ use
+\[
+ f_{\rm old}(j)=\begin{cases}
+ f(j)&j\le a,\\
+ \min\{j-a+f(a),\ b-j+f(c)\}& a<j<b,\\
+ f(j+c-b)&j\ge b.
+ \end{cases}
+\]
+The left cost minus the right increases with $j$. Send a prefix of interior steps left and the rest right, breaking ties left. Move left-going steps in order and right-going steps in reverse order. This preserves the order of all background steps, including those already at an endpoint. The cleared block needs only one rewrite. Finally gather the steps stably at cut 3.
+
+For either digit, 29 of the 30 input and target combinations admit such a shortest walk with every entry at most three. Only the choice of input 0 and target 6 fails. The input pair $(0,6)$ itself works with common target 5. For $z=1$, the walks $(0,1,2,8,5)$ and $(6,5)$ cost $4+1=r(0,6)$. For each of the 55 unordered input pairs, a minimizing $s$ works for both inputs. Section 9 gives the exhaustive test.\finish
+
+At the common cut, grouping the background alone costs at most $\Fs$ for long $B$ inputs. Otherwise it costs at most $\Fs+1$, while at least one missing background step lowers the exchange allowance by three. Reversing the second walk gives $\Fs+6m+r(p,q)$ in all cases. This proves both upper bounds in Theorem 1.
+
+\sect{A lower bound when both lengths can change}
+Choose the long paths on $B$ and the two cuts of Lemma 2. Into these cuts insert the focal path and all other positions. At each of the remaining graded positions take locally diametral paths. Write $G,G'$ for their blocks in opposite position orders. Insert $G$ followed by $p$ in the first history. In the second history insert $q$ followed by $G'$.
+
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt]
+\foreach \y/\lab in {41/First,8/Second}{
+\node[anchor=east,font=\sffamily\small,text=ink] at (57,\y+11){\lab};}
+\foreach \l/\r/\y/\lab in {64/106/41/$B_1$,322/403/41/$B_2$,64/145/8/$B'_1$,361/403/8/$B'_2$}{
+\fill[ink] (\l,\y) rectangle (\r,\y+22);
+\node[text=white] at ({(\l+\r)/2},\y+11){\lab};}
+\foreach \l/\y/\lab in {108/41/$G$,223/8/$G'$}{
+\fill[sea] (\l,\y) rectangle (\l+136,\y+22);
+\node[text=white] at (\l+68,\y+11){\lab};}
+\foreach \l/\y/\lab in {246/41/$p$,147/8/$q$}{
+\fill[rust] (\l,\y) rectangle (\l+74,\y+22);
+\node[text=white] at (\l+37,\y+11){\lab};}
+\end{tikzpicture}\par
+\small\textbf{Figure 2.} The two insertions. All outside steps see the first cut vertex on $B$ in one history and the second cut vertex in the other. Block widths are schematic.
+\end{center}
+
+\subhead{The part costing at least $\Fs$}
+Projection forces the background local costs. Each of the $g$ graded steps outside $B$ has a name given by position and ordinal. Those names survive every rewrite. Each sees two vertices on $B$ at distance $h$. Only a swap with $B$ can change that observation, by one edge. Thus $gh$ such swaps are necessary. Opposite graded block orders force the other background cross terms. Together these costs are at least $\Fs$.
+
+\subhead{A potential for focal exchanges}
+Let $A$ be the focal position. Put $\phi(x)=\operatorname{dist}_A(x,443)$ in its undirected cover graph. In particular $\phi(584)=\phi(581)=6$ and $\phi(443)=0$. For each background position $R$, let $\psi_R$ be cover distance from the vertex observed there by the focal block in the first input. For any history define
+\[
+ I_R=\sum_{x\to y\ \mathrm{at}\ A}
+       (\phi(x)-\phi(y))\,\psi_R(\text{current vertex at }R).
+\]
+During an $A$ rewrite, $\psi_R$ is constant on the block and the sum telescopes. An $R$ rewrite leaves every observation at an $A$ step unchanged. Both facts hold even if the block changes length. Only an $A,R$ exchange can change $I_R$. For exchanged edges $x\to y$ and $u\to v$ its effect satisfies
+\[
+ |\Delta I_R|=|\phi(x)-\phi(y)|\,|\psi_R(u)-\psi_R(v)|\le1 .
+\]
+The absolute difference between inputs is $6h$ for $B$ and $6b_R$ for every other $R$ by the opposite end cuts. Each exchange contributes to only one such bound. None is counted in $\Fs$.
+
+If the transformation visits a short focal path, at least $6m$ focal exchanges and $r$ focal rewrites are necessary. Otherwise all seven focal ordinals persist. Each must traverse the same background cut distances, forcing $7m$ exchanges and at least $d$ rewrites. If an input is short, only the first case applies and $r=d$. At $m=0$ both exchange bounds vanish. Together with Section 4 this proves Theorem~1.\finish
+
+\sect{The exact diameter gap in ideal II}
+Put $L_z(m)=D(443)-\Fs-6m$. Theorem 1 gives the upper envelope of the 55 functions $\min\{m+d,r\}$. The competitor is graded of height seven with local diameter four [7,8]. The grouping bound and the construction of Section 5, now with seven persistent focal ordinals, give $D(447)=\Fs+7m+4$.
+
+\panel{\key{Theorem 4. The two diameter formulas}
+\begin{align*}
+ L_0(m)&=\min\{m+4,6\},\\
+ L_1(m)&=\max\{5,\min\{m+4,6\},\min\{m+3,7\},\min\{m,8\}\},\\
+ D(447)-D(443)&=m+4-L_z(m).
+\end{align*}
+For $m\ge8$ the gap is $m-2$ at digit 0 and $m-4$ at digit 1.}
+
+\textit{Proof.} For digit 0 the coordinatewise maximum $(d,r)=(4,6)$ occurs at $(0,9)$. For digit 1, both $(0,4)$ and $(0,6)$ give $(d,r)=(5,5)$. The remaining undominated values $(4,6),(3,7),(0,8)$ occur at $(0,9),(0,3),(0,0)$, respectively. These distances follow from Figure 1. Since $\min\{m+d,r\}$ is nondecreasing in each argument, these values suffice.\finish
+
+\subhead{Which focal paths can attain the diameter?}
+Below, $ij$ denotes an unordered pair of path indices, including $ii$. Every listed pair occurs for every background at the indicated height. The lists follow by keeping all ties in Theorem 1.
+\begin{center}\small
+\begin{tabular}{@{}cccl@{}}\toprule
+$z$ & Height $m$ & $L_z$ & Maximizing pairs\\\midrule
+0 & 0 & 4 & 04, 06, 09, 47, 49, 67\\
+0 & 1 & 5 & 09\\
+0 & 2--3 & 6 & 09\\
+0 & 4--5 & 6 & 07, 09, 79\\
+0 & 6--46 & 6 & 00, 07, 09, 77, 79\\\midrule
+1 & 0 & 5 & 04, 06\\
+1 & 1 & 5 & 04, 06, 09\\
+1 & 2 & 6 & 09\\
+1 & 3 & 6 & 03, 09\\
+1 & 4--5 & 7 & 03\\
+1 & 6 & 7 & 01, 03\\
+1 & 7 & 7 & 00, 01, 03\\
+1 & 8--46 & 8 & 00\\
+\bottomrule\end{tabular}
+\end{center}
+At digit 1, path 0 is the unique focal projection on both sides from height eight onward. Several full histories may have the same projection.
+
+\sect{When is shortening unavoidable?}
+Fix $z=1$, $m\ge8$ and any background in II. Every diametral pair has $p=q=0$. The upper construction of Lemma 3 through path 5 costs at most $\Fs+6m+8$. Thus every such pair admits a shortest transformation that visits a short focal path.
+
+\panel{\key{Theorem 5. Same endpoints, different shortest transformations}\par
+At height eight every diametral pair also admits a shortest transformation keeping the focal length seven. At each height from nine to 46 every background admits both a diametral pair requiring shortening and another allowing either behavior.}
+
+\textit{Proof.} At height eight the ordinary grouping plan costs at most $\Fs+7m$ and leaves path 0 intact. This equals the diameter.
+
+For the other claims use the construction of Section 5. Keep $B$ at its two cuts. In the first insertion place the first $a$ steps of $G$ before path 0 and the other $g-a$ immediately after its first step. Keep the second insertion unchanged. Take $0\le a\le g$. The resulting pair has distance
+\[
+ \Fs+6m+\min\{h+a,8\}.
+\]
+Indeed the $g$ graded steps now see either 584 or 581 on the first side and 443 on the second. Both starting vertices have $\phi=6$. Hence at least six focal exchanges per step are necessary. The same potential gives $6h$ for $B$. A short visit costs at least eight focal moves. Lemma 3 supplies the matching short route.
+
+If the focal length stays seven, its ordinal names force $7h$ swaps with $B$, and the other graded steps force $7a+6(g-a)$ swaps. These bounds are attained. Group $B$ at one end on both sides, paying $h(g+7)$ since the cut indices sum to $h$. Exchange path 0 past the graded steps for the stated cost, reverse the graded blocks and perform the prescribed local changes. The term $hg$ is already part of $\Fs$. Undo the target grouping of $B$ as included in the count.
+
+Take $a=g$ to force shortening for $m>8$. Taking $a=8-h$ is feasible because $h\le7$ and $m\ge8$. It gives a tie between the two route costs.\finish
+
+\subhead{Example at height nine}
+Take $h=7$, $g=2$. The short and long costs above $\Fs$ are $62$ and $61+a$. Moving one graded step from cut 0 to cut 1 gives a tie at 62. Moving both lowers the distance to 61. In the example in Section 9, $\Fs=32$, so the three distances are $94,94,93$.
+
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt,every node/.style={font=\sffamily\small}]
+\foreach \x/\lab in {166/First insertion,315/Long,362/Short,417/Result}{
+\node[text=ink] at (\x,64){\lab};}
+\foreach \y/\a/\price/\res in {39/2/63/Forced,12/1/62/Tie}{
+\node[text=ink] at (24,\y){$a=\a$};
+\foreach \j in {1,...,7}{
+\pgfmathtruncatemacro{\pos}{(\j==1 ? \a : 2)+\j-1}
+\fill[rust] (51+26*\pos,\y-10) rectangle ++(24,20);
+\node[text=white] at (63+26*\pos,\y){$A_{\j}$};}
+\foreach \j in {1,2}{
+\pgfmathtruncatemacro{\pos}{(\j<=\a ? \j-1 : \j)}
+\fill[sea] (51+26*\pos,\y-10) rectangle ++(24,20);
+\node[text=white] at (63+26*\pos,\y){$G_{\j}$};}
+\node[text=ink] at (315,\y){\price};
+\node[text=ink] at (362,\y){62};
+\node[text=sea] at (417,\y){\res};}
+\end{tikzpicture}\par
+\small\textbf{Figure 3.} Only $G_2$ changes its cut. The second insertion is always path 0 followed by $G'$. Costs exclude $\Fs$. At $a=2$ every shortest transformation visits a six-step path. At $a=1$ this visit is optional.
+\end{center}
+
+\sect{All backgrounds in both ideals}
+\key{Theorem 6.} For $D(443)<D(447)$ in II and $D(443)<D(448)$ in III, the least heights guaranteeing strictness under every minimum system remain three and four, respectively, when all 64 background endpoint pairs vary within their source intervals. The six comparison patterns of [8] hold throughout this larger family.
+
+\textit{Proof.} Section 6 gives II. For III the competitor $571\to448$ is graded of height nine and diameter 17. The same proof as for $D(447)$ gives $D(448)=\Fs+9m+17$. A short input at $B$ saves at least $\lceil9/2\rceil$ in grouping, more than the one possible extra local move.
+
+Every new background has $h\ge4$, hence $m\ge4$. At $571\to443$ the local diameter is at most 18 [7]. A short $B$ input therefore gives at most $\Fs+9m+18+1-5$. For two long $B$ inputs but a short focal input the bound is $\Fs+9m+18-\lceil m/2\rceil$.
+
+For full inputs, forced rules give distance at most 16 for all but 17 of the 42,778 distinct nine-step pairs. The 17 exceptions and four choices in rows 725 and 745 give 68 certificates, each with two plans [8, Section 6]. In each plan both $B$ inputs are long, so background conversion at its cut costs at most $\Fs$. The two plans together cost at most $2\Fs+16m+40$ [8, Corollary 3]. The cheaper therefore costs at most $\Fs+8m+20\le\Fs+9m+16$. Below four all backgrounds belong to [8], whose ties prove sharpness.\finish
+
+\subhead{The six patterns in III}
+Read the sign of $D(443)-D(448)$ at heights $0,1,2,3,4$ and keep the last sign thereafter. Grouping the 16,384 assignments of [8] gives
+\begin{center}\small
+\begin{tabular}{@{}crcrcr@{}}\toprule
+Signs & Count & Signs & Count & Signs & Count\\\midrule
+${>}{>}{=}{=}{<}$ & 5,216 & ${>}{=}{=}{<}{<}$ & 8,972 & ${>}{=}{<}{<}{<}$ & 1,724\\
+${=}{=}{=}{<}{<}$ & 148 & ${=}{=}{<}{<}{<}$ & 313 & ${=}{<}{<}{<}{<}$ & 11\\
+\bottomrule\end{tabular}
+\end{center}
+
+\subhead{Counting endpoint pairs}
+For each $i\ne6$ count all comparable local pairs below the source by height, including equal endpoints, in $f_i(x)$. Multiply the 64 polynomials. To require a reduced lower profile, restrict each lower vertex to a minimal one. Both focal alternatives are minimal. Coefficients are positive from zero through 46 in II and 41 in III. Sum from three or four respectively.
+\begin{center}\footnotesize
+\begin{tabular}{@{}llrrr@{}}\toprule
+Ideal & Lower ends & All backgrounds & Uniformly strict & Added to [8]\\\midrule
+II & All & 7,682,636,790,276,484,608 & 7,682,232,869,369,077,248 & 103,023,865,003,707,648\\
+II & Reduced & 61,647,894,112,500 & 61,647,855,118,580 & 2,417,564,475,000\\
+III & All & 130,214,182,886,042,112 & 130,102,674,287,712,768 & 1,746,167,203,452,672\\
+III & Reduced & 4,109,859,607,500 & 4,109,765,571,532 & 161,170,965,000\\
+\bottomrule\end{tabular}
+\end{center}
+At digit 1 in II, exactly $7{,}528{,}374{,}853{,}091{,}290{,}368$ backgrounds force the focal pair $00$ alone. Of these, $7{,}365{,}823{,}197{,}741{,}514{,}368$ have height at least nine and exhibit the two behaviors in Theorem 5.
+
+\sect{Finite verification}
+\subhead{Testing the cut witnesses at position 7}
+Of the 1,044 intervals below 383, 153 have reduced lower ends. For each of the 15 nongraded intervals we count distinct unordered long path pairs admitting cuts at cover distance $h$.
+\begin{center}\small
+\begin{tabular}{@{}clrr@{}}\toprule
+$h$ & Upper and lower vertices & Assignments each & Cut pairs\\\midrule
+4 & $(349,299),(355,300),(365,302)$ & 18 & 10\\
+  & $(373,303),(379,304),(383,305)$ & & \\
+5 & $(355,299),(373,302),(379,303)$ & 324 & 202\\
+  & $(383,300),(383,304)$ & & \\
+6 & $(379,302),(383,299),(383,303)$ & 5,832 & 1,230\\
+7 & $(383,302)$ & 104,976 & 4,858\\
+\bottomrule\end{tabular}
+\end{center}
+For a fixed interval, encode each assignment by one bit of a set. A forced edge admits every bit. A variable edge admits precisely the assignments selecting that option. Run breadth-first search from each path with all bits, passing newly reached bits across admissible edges. Induction on radius gives precisely the reachable assignments.
+
+At each radius take the union of missing bits over all pairs, over long pairs and over long pairs with the required cuts, separately. The last two unions always agree. The first radius at which a bit leaves a union gives the corresponding maximum, proving Lemma 2. In $6\cdot4+5\cdot16=104$ cases $d_7>e_7$. A second implementation builds one graph per assignment from the rule sides. It expands sets of source paths in parallel and checks all three maxima in each graph.
+
+\subhead{The ten-path graph}
+For each short target, walk backwards along every edge increasing the distance to that target by one. This lists every shortest walk. Retain a walk whenever its cut vector has maximum at most three. The archive stores 58 vectors and 110 minimizing choices. A separate check propagates costs forward. It computes $r$ by adding a flag that records whether a short path has occurred.
+
+\subhead{Direct checks on shuffles}
+Breadth-first searches on pairs of paths with their shuffles check 550 conditional maxima for both digits and one chain of length zero through four (19,909,978 ordered distances). Further tests cover 19 placements at heights eight and nine and 1,980 specified pairs with $B=349\to299$.
+
+\subhead{Replaying Figure 3}
+Set $z=1$ and all other digits to zero. At positions 2, 3 and 7 take $441\to432$, $273\to36$ and $383\to302$. Keep all other background positions at their sources. Cut $B$ paths 164 and 284 at indices 1 and 6. The vertices 381 and 356 are seven edges apart and the paths are at distance 17. Thus $\Fs=7\cdot2+1+17=32$, $D(443)=94$ and $D(447)=99$. For $a=2,1,0$ in that order, the six routes in \file{data/height9.json} use 564 moves in total.
+
+\sect{Scope and references}
+\subhead{What is determined}
+The formula for $\Ds$ maximizes over the two background histories and both interleavings after the focal projections have been prescribed. The example in Section 7 gives different distances for different placements of these same projections. In particular, knowing only the local projections need not determine the distance between two given histories.
+
+By [1--8], at every fixed width of at least seven bits the corresponding covering problem for queries of at most 38 cells includes one additional immobile reduced record. It contributes no height, rewrite cost or exchange. The inherited order isomorphism therefore preserves the results.
+
+\subhead{Remaining questions}
+The full list of individual diametral interleavings is open. So are the exact gaps in every strict case of III, the maximum in the unrestricted order, and the metric permitting arbitrary replacements of up to four steps per side. The finite checks use shared data from the earlier versions. Independent scientific verification is pending.
+
+\subhead{Reproduction}
+The archive includes the ten-path graph, central-cut certificates, height polynomials and position-7 scan. The comparison utility returns the signed gap and all maximizing focal pairs in II. See \file{README.md} for commands and \file{REVIEW.md} for the verification checklist.
+
+For Figure 3, \file{validation/bounds.py} also checks minimality by projection. Count rewrites on each position separately, requiring or forbidding a short visit at position 6. Count exchanges for each pair of positions by a search with free rewrites. In the long case exclude short focal paths. In the short case relax the visit requirement in the exchange searches. These disjoint lower bounds sum to $95,94,93$ for long routes and $94,94,94$ for short routes, matching all six traces.
+
+\subhead{References}
+\begingroup\fontsize{9.5}{11.3}\selectfont\setlength\parskip{3pt}
+[1] Okino, K. (2026). Generative Structural Theory v3.14 --- Minimum Witness Covers for Optimal Prefix Reads. SD Lab LLC. \bref{10.5281/zenodo.25093453}
+
+[2] Okino, K. (2026). Generative Structural Theory v3.17 --- One Minimum Witness Cover Can Reach 819,200 Reduced Profiles. SD Lab LLC. \bref{10.5281/zenodo.25107725}
+
+[3] Okino, K. (2026). Generative Structural Theory v3.18 --- 822,085,189,632,000 Minimum-Cover Profiles Below Three Starting Covers. SD Lab LLC. \bref{10.5281/zenodo.25107737}
+
+[4] Okino, K. (2026). Generative Structural Theory v3.19 --- Exact Reduction Histories: Twelve to Fifty-Eight Steps from One Minimum Cover. SD Lab LLC. \bref{10.5281/zenodo.25124126}
+
+[5] Okino, K. (2026). Generative Structural Theory v3.20 --- Rewriting Saturated Reduction Histories in Blocks of at Most Four Steps. SD Lab LLC. \bref{10.5281/zenodo.25124149}
+
+[6] Okino, K. (2026). Generative Structural Theory v3.21 --- Four Binary Choices Determine the Rewrite Diameter. SD Lab LLC. \bref{10.5281/zenodo.25124158}
+
+[7] Okino, K. (2026). Generative Structural Theory v3.22 --- A Larger Local Rewrite Diameter Can Give a Smaller Product Diameter. SD Lab LLC. \bref{10.5281/zenodo.25124176}
+
+[8] Okino, K. (2026). Generative Structural Theory v3.23 --- Sharp Background Thresholds for Rewrite Diameters. SD Lab LLC. \bref{10.5281/zenodo.25124194}
+\endgroup
+\end{document}
