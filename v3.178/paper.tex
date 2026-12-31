@@ -1,0 +1,682 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=29mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{colortbl}
+\usepackage[protrusion=false]{microtype}
+\usepackage{booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.178 — Local Generator Bounds and Equality of Obstruction Ideals for Five Binary Forms},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25716383},pdfkeywords={Binary forms, Vandermonde products, Obstruction ideals, Laurent coefficients, Ramification, Reconstruction, Resultants}}
+% Preserve large parentheses when the PDF is copied as text.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.178}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 29 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{8pt}\setlength\emergencystretch{1.5em}\linespread{1.23}\raggedbottom\renewcommand{\arraystretch}{1.14}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{\mbox{DOI #1}}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Res}{\operatorname{res}}
+\hyphenation{dif-fer-en-tial real non-ic non-ics}
+\setcounter{MaxMatrixCols}{13}\begin{document}
+\righthyphenmin=3\relax\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax
+% Keep the cases delimiters when copying text.
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{floorleftbigg}{230A}
+\pdfglyphtounicode{floorrightbigg}{230B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\disc}{\operatorname{disc}}
+\frenchspacing
+{\sffamily\bfseries\large\color{sea}Generative Structural Theory v3.178\par}
+\medskip
+{\sffamily\bfseries\LARGE\color{ink}\raggedright Local Generator Bounds and Equality of\\Obstruction Ideals for Five Binary Forms\par}
+\medskip
+Koji Okino $\cdot$ SD Lab LLC\quad 29 December 2026\\
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\quad \bref{10.5281/zenodo.25716383}
+\begingroup\linespread{1.10}\selectfont\subhead{Abstract}
+
+Let five distinct binary forms of degree n in characteristic zero include zero and have gcd one. Suppose their differences span four dimensions. Write d for the degree of the gcd of their ten triple Vandermonde products and g for 7n minus 3d.
+
+For the marked incidence over an algebraically closed field, assume g is less than the total singleton degree and the total pair degree is positive. We prove equality of the obstruction ideals if each nonzero local block has at most as many minimal generators as its ramification index. This covers every case in which the total generator count exceeds the height by one, without a degree restriction. In the weight range used in the proof, the Laurent coefficient map has a one-dimensional kernel at the triple (4, 6, 5) and is injective otherwise.
+
+For real forms of degree fifteen at gap six and residual degree four, we exclude the profiles 111132332332422 and 111223412423331. Each of the three remaining profiles requires a nonreal conjugate pair of poles of a quotient of cubic differentials and has no unmarked collision. Across degrees twelve and fifteen at gap six, the number of candidates falls from 458 to 456 overall and from 54 to 52 within the scope of the residue test.
+
+For binary nonics with d equal to 18, we derive necessary conditions for seven completions in 31 choices of five quadratic records. For the first of the three choices with bound eight, we obtain a resultant identity and an explicit octic for the parameters if the bound is attained.
+
+\subhead{Keywords}\raggedright
+Binary forms, Vandermonde products, Obstruction ideals, Laurent coefficients, Ramification, Reconstruction, Resultants
+\par\endgroup
+\subhead{Guide to the results}
+\begingroup\linespread{1.04}\small\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lr@{}}
+\toprule
+\key{Section}&\key{Subject}&\key{Pages}\\
+1&Relations among Laurent coefficients&3--9\\
+2&Equality of the obstruction ideals&10--14\\
+3&Real forms of degree fifteen&15--20\\
+4&Five quadratic records&21--31\\
+\bottomrule
+\end{tabular*}\endgroup
+
+\cont{Splits and residual degrees}
+Let $F_1,\ldots,F_5$ be distinct binary forms of the same degree $n$ in characteristic zero. Assume that one is zero, that the gcd is one and that the differences span four dimensions. Write $d_{ij}=F_i-F_j$. Define $d$ as the degree of the gcd of the ten products $d_{ij}d_{jk}d_{ki}$ for $i<j<k$, and put $g=7n-3d$. Work over the algebraic closure when counting roots.
+
+At a root of the gcd, called a mark, the values have exactly two blocks. Three distinct values would give a nonvanishing product and a single value would violate primitivity. Index the split by its smaller block $s$. The factor $P_s$ is the gcd of all differences internal to the two blocks, taken together. At each mark the least internal order equals the order of the triple gcd by adjoining a label from the opposite block. Thus the product of the split factors is the triple gcd up to a scalar.
+
+\panel{\key{Degree conventions.} Put $w_s=\deg P_s$, $P=\prod_iP_i$, $B=\prod_{i<j}P_{ij}$, $A=\deg P$ and $b=\deg B$. Then $d=A+b$. Remove from $d_{ij}$ all $P_s$ for which $i,j$ lie in the same block, obtaining $Q_{ij}$. Put $Q=\prod_{i<j}Q_{ij}$. Each singleton contributes six internal differences and each pair four. Thus $E=\deg Q=10n-6A-4b$ and $A-g=(n-g)/3-E/2$.}
+
+At $g=6$ we have $n=3h$, $d=7h-2$, $A=h+4-E/2$. The residual graph has $\deg Q_{ij}$ copies of edge $ij$. Profiles list the five singleton degrees in label order followed by the ten pair degrees in lexicographic order.
+
+\subhead{How the arguments fit together}
+Section 1 concerns formal powers of a centered polynomial. Its result applies to every exponent in the indicated range. In Section 2 we combine it with a bound on the total critical order to compare two ideals at the given marked tuple. The local hypothesis can hold at many critical points at once.
+
+Sections 3 and 4 are independent of that comparison. Section 3 counts crossings of a prescribed value on the real projective line. Section 4 studies the equality cases in bounds on the number of completions with fixed records. Symbols for forms and ideals are local to each section. We use $\sim$ for equality up to a nonzero scalar.
+
+\sect{Relations among Laurent coefficients}
+
+Over a field $K$ of characteristic zero take integers $e\ge2$, $m>e$ with $e\nmid m$. Give $x_l$ weight $l$ in $R=K[x_2,\ldots,x_e]$. Write $R_v$ for its part of weight $v$, with $R_v=0$ for $v<0$. Expand at infinity with leading term $T^m$ and put
+\[
+ W=T^e+\sum_{l=2}^e x_l T^{e-l},\qquad C_i(m)=[T^{-i}]W^{m/e}.\tag{1}
+\]
+Each monomial in $C_i(m)$ has weight $m+i$. We study the map
+\[
+ \Phi_j:\bigoplus_{i=1}^{e-1}R_{j-i}\longrightarrow R_{m+j},\qquad
+ (A_i)_i\longmapsto\sum_{i=1}^{e-1} A_i C_i(m).\tag{2}
+\]
+
+\panel{\key{Theorem 1.} For $1\le j\le e+1$ the map $\Phi_j$ is injective except at $(e,m,j)=(4,6,5)$. There the kernel has dimension one, generated by the coefficient row of (12).}
+
+When $\gcd(e,m)=1$, the generators form a regular sequence by [5, (54)--(55)]. Their relations are generated by Koszul relations of weight at least $(m+1)+(m+2)>m+e+1$. This settles the coprime case.
+
+\subhead{Strategy of the proof}
+For the remaining pairs $m\ge e+2$. We prove injectivity first for $e\ge8$. The choice of which variables to compare will depend on both exponents. This allows us to use short partitions even when $m$ lies below the threshold in [1, (55)]. We then treat $e=6,4$ directly.
+
+\cont{Partitions of a prescribed length}
+
+Take integers $1\le a<e$ and $r\ge3$. Consider all lists of $r$ entries from the integer interval $[a,e]$ with sum $N$, where $ra\le N\le re$. The possible individual entries fill exactly the interval
+\[
+ [L,U]=[\max(a,N-(r-1)e),\min(e,N-(r-1)a)].\tag{3}
+\]
+Indeed, every integer between the extreme sums of the remaining $r-1$ entries is attained by increasing entries initially equal to $a$.
+
+\subhead{Comparing adjacent entries}
+Suppose $\sum_{k=1}^r\alpha_{l_k}=0$ on all these lists. Then $\alpha_l=u+vl$ on $[L,U]$, with $ru+Nv=0$. This is immediate if $L=U$. Otherwise choose an integer $b$ satisfying
+\[
+ a+1\le b\le e,\qquad N-L-(r-2)e\le b\le N-U+1-(r-2)a.\tag{4}
+\]
+By (3) the second lower bound is at most $e$ and the second upper bound is at least $a+1$. They are in order since $U-L\le e-a$.
+
+For every $L<l\le U$, complete $(l,b-1)$ and $(l-1,b)$ by the same $r-2$ entries summing to $N-l-b+1$. This is possible by (4). Subtraction gives $\alpha_l-\alpha_{l-1}=\alpha_b-\alpha_{b-1}$. Thus all successive differences are equal, proving the assertion.
+
+If two lengths give intervals meeting in at least two integers, the two affine formulas agree. Their sums at distinct lengths imply $u=v=0$. Also, if one interval is all of $[a,e]$, one further list of a different length suffices.
+
+\cont{Comparing the multiplier monomials}
+
+Take a relation in (2) with $e\ge8$. Put
+\[
+ a=\min\bigl(\lfloor e/2\rfloor+1,\lfloor(m-1)/2\rfloor\bigr),
+ \qquad \theta=m/e.\tag{5}
+\]
+Then $e\le2a\le e+2$, $m\ge2a+1$, and $2a=e$ occurs only for even $e$ with $m=e+2$. Call $x_a,\ldots,x_e$ high. Each multiplier monomial has weight at most $e$. Its high part is $1$ or $x_l$, with the further possibility $x_a^2$ when $2a=e$.
+
+Induct on the ordinary degree of the remaining part $M_0$, starting at zero. Put $j_0=j-\operatorname{wt}(M_0)$ and $N=m+j_0$. Only $1\le j_0\le e+1$ matter. Write $c,c_l,d$ for the coefficients of $M_0,M_0x_l,M_0x_a^2$ in the multipliers of indices $j_0,j_0-l,j_0-2a$ respectively. Set unavailable coefficients to zero. Thus $d$ requires $2a=e$ and $j_0=e+1$.
+
+Compare the coefficient of $M_0\prod_{l=a}^e x_l^{n_l}$ for $\sum l n_l=N$ and $r=\sum n_l$. A proper divisor of $M_0$ as low part has already been treated. Dividing by $\theta(\theta-1)\cdots(\theta-r+2)/\prod n_l!$ gives
+\[
+ 0=c(\theta+1-r)+\sum_l c_l n_l+
+          d\,\frac{n_a(n_a-1)}{\theta+2-r}.\tag{6}
+\]
+Indeed the binomial expansion uses $r,r-1,r-2$ falling factors respectively. Here $r\ge2$ as $N>e$, and $\theta$ is nonintegral.
+
+\cont{The comparison at length three}
+
+If $j_0\le a$, only $c$ is possible. A partition exists since $N\ge2a$ and the intervals $[ra,re]$ for $r\ge2$ cover all integers from $2a$ on by $2e\ge3a-1$. Hence $c=0$ by (6). Now let $j_0>a$. Put
+\[
+ \alpha_l=c_l+c\bigl((\theta+1)l/N-1\bigr).\tag{7}
+\]
+Then $\sum_l\alpha_l n_l=0$ by (6) whenever $d$ is unavailable or $n_a\le1$.
+
+Assume $N\le2e+a$. Since $N\ge3a+2$, the triple interval is $[a,\min(e,N-2a)]$, reaching at least $\min(e,j_0+1)$. If $d$ is possible then $N=2e+3$ and two entries $a$ would give a sum at most $2a+e=2e$. Thus $\alpha$ is affine on the triple interval.
+
+For $j_0<e$, both $c_{j_0},c_{j_0+1}$ vanish. Hence $\alpha_l=c((\theta+1)l/N-1)$ throughout that interval. Summing gives $c(\theta-2)=0$, so $c$ and all allowed $c_l$ vanish. For $j_0=e$ we have $c=c_e=0$. Thus $\alpha_l=v(l-e)$ on $[a,e]$, and $v(N-3e)=0$ gives $v=0$.
+
+For $j_0=e+1$ the interval is again full and $c=0$. If $d$ is unavailable, $4a\le N\le4e$ by $m\ge2a+1$ and $2a\le e+2$. A list of length four forces $\alpha=0$. Otherwise $N=4a+3$. Use
+\[
+ (a,a+1,a+1,a+1),\qquad (a,a,a,a+3).\tag{8}
+\]
+The first gives $\alpha=0$ and the second gives $d=0$ since $a+3\le e$.
+
+\cont{Two lengths for larger sums}
+
+Suppose $N>2e+a$. Then $d$ is unavailable since $2a=e$ would imply $N\le2e+3$. Choose the least $r$ with $N\le(r-1)e+a$. Thus
+\[
+ r\ge4,\qquad (r-2)e+a+1\le N\le(r-1)e+a.\tag{9}
+\]
+We need $N\ge e+(r-1)a$ for (3) to give $[a,e]$. The difference between the lower bound in (9) and the required one is $(r-3)e-(r-2)a+1$. For $r\ge5$ this is nonnegative since $2a\le e+2$ and $e\ge8$. For $r=4$ it is at least $-1$.
+
+The only failure has $r=4$, $2a=e+2$ and $N=2e+a+1$. The intervals (3) for lengths three and four are respectively
+\[
+ [a+1,e],\qquad [a,e-1].\tag{10}
+\]
+They have at least two common entries since $e\ge8$. Thus $\alpha$ vanishes throughout $[a,e]$.
+
+In every other case length $r$ covers $[a,e]$. We have $(r-1)e\ge(r+1)a-1$ since $3e\ge5a-1$ for $e\ge8$. Hence $N\le(r-1)e$ or $N\ge(r+1)a$. This gives a list of length $r-1$ or $r+1$ and again $\alpha=0$.
+
+If $c$ is allowed then $j_0<e$, $c_e=0$ and $N<m+e$. Thus $\alpha_e=0$ forces $c=0$ by (7). All $c_l$ vanish. This completes the induction for $e\ge8$.
+
+\cont{The case of index six}
+
+For $e=6$ the noncoprime possibilities are $m=8,9,10$ or $m\ge14$ with residue $2,3,4$ modulo six. For $m=8,9$ take $a=3,4$ respectively. We always have $N\le2e+a$. The proof through (8) applies, including $a+3\le e$ when $m=8$.
+
+For $m\ge14$ take $a=4$ and suppose $j_0>4$, the smaller indices being settled by (6). Then $N\ge19$. At $N=19$ necessarily $j_0=5$. Length four covers $[4,6]$, so the missing indices $5,6$ give $c(\theta-3)=0$ as in (7). For $20\le N\le22$ length four covers $[4,6]$ and length five occurs. For $N\ge23$ we have $r\ge5$ in (9). Both $(r-3)e-(r-2)a+1$ and $(r-1)e-(r+1)a+1$ equal $2r-9\ge1$. The two-length argument applies.
+
+\subhead{The pair $(6,10)$}
+Use $a=3$. Equation (6) settles $j_0\le3$. For $4\le j_0\le6$ length four gives $[3,\min(6,j_0+1)]$. If $j_0<6$ we obtain $c(\theta-3)=0$. For $j_0=6$ use $\alpha_6=0$ and $N=16\ne24$. At $j_0=7$ we have $N=17$. The lists
+\[
+ (4,4,4,5),\quad (3,4,5,5),\quad (3,4,4,6)\tag{11}
+\]
+avoid two copies of three. Subtraction gives $2\alpha_4=\alpha_3+\alpha_5$ and $2\alpha_5=\alpha_4+\alpha_6$. Hence $\alpha$ is affine. The triple $(5,6,6)$ forces it to vanish, and $(3,3,5,6)$ gives $d=0$.
+
+\cont{The unique exceptional relation}
+
+For $e=4$ write $m=4q+2$, $q\ge1$. Use $a=3$. For $j_0\le3$ only $c$ can occur and (6) forces it to vanish. For $j_0=4$ only $c_3$ is allowed and $(n_3,n_4)=(2,q)$ forces it to vanish. For $j_0=5$ only $c_3,c_4$ occur. The two pairs $(1,q+1),(5,q-2)$ force both to vanish if $q\ge2$.
+
+For $q=1$ the first pair still gives one equation. Since $j_0=5$ requires $j=5$, $M_0=1$, this leaves dimension at most one. Indeed a relation with $c_3=c_4=0$ there vanishes by the remaining induction. With $x=x_2$, $z=x_3$, $y=x_4$ the relation of [1, (59)] is
+\[
+ (11x^2/24+y/6)C_1(6)-z C_2(6)/3+x C_3(6)=0.\tag{12}
+\]
+This gives equality and proves Theorem 1. \finish
+
+\subhead{Independent check of finite ranks}
+For $8\le e\le20$ take all 95 noncoprime pairs below $m=e+3(\lfloor e/2\rfloor+1)-1$ with $m>e$ and $e\nmid m$. The counts by index are
+\[
+ \begin{array}{c|rrrrrrrrr}
+ e&8&9&10&12&14&15&16&18&20\\\hline
+ \text{pairs}&5&3&9&11&12&9&11&18&17
+ \end{array}\tag{13}
+\]
+The script \texttt{ideals178.py} computes monomial coefficients directly. For $j=e,e+1$ it verifies 190 minors of full column rank modulo 1009. All denominators are units there, so the minors are nonzero in characteristic zero. Any relation for $j<e$ could be multiplied by $x_{e+1-j}$.
+
+\sect{Equality of the obstruction ideals}
+
+Work over an algebraically closed field $K$ of characteristic zero in rank four with $g<A$ and $b>0$. In the incidence of [3, Section 4], mark all split roots with exact multiplicities and fix three marks. Impose the internal divisibilities at the moving marks. Use projective coefficients and keep rank, primitivity, distinct marks and exact split degrees as open conditions.
+
+At an unmarked point $p$ let $e_p$ be the least positive order of the centered affine components of the projective map. At each critical point write them as $Y=t^e,F(t),G(t)$ with $e=e_p>1$. Put
+\[
+\begin{gathered}
+ S_p=K[[x_2,\ldots,x_e]],\quad W=T^e+\sum_{l=2}^e x_l T^{e-l},\quad \rho=W^{1/e},\\
+ B_i(L)=[T^{-i}]L(\rho),\qquad J_p=(B_i(F),B_i(G)\mid i\ge1).
+\end{gathered}\tag{14}
+\]
+Use the root reducing to $T$ modulo the maximal ideal $\mathfrak m_p$, at successive finite precisions. In the series ring $S$ on all blocks let $J=\sum_p S J_p$. The completed local ring is $S/I$ with $I\subseteq J$ by [5, Theorem 4].
+
+\panel{\key{Theorem 2.} Write $\mu$ for the minimal number of generators. If $\mu(J_p)\le e_p$ at each nonzero block, then $I=J$. In particular this holds whenever $\mu(J)-\operatorname{ht}J=1$.}
+
+Let $h_p$ be the largest index giving a nonzero class in $J_p/\mathfrak m_pJ_p$, or zero for a zero block. It is finite by [5, Section 4]. We first prove
+\[
+ \mu(J_p)=e\quad\Longrightarrow\quad h_p\le e+1.\tag{15}
+\]
+
+\cont{A normal form and its integral}
+
+Remove terms in $K[[Y]]$ from $F,G$ in a nonzero block. Interchange and scale so $F$ starts with $t^m$, $m>e$, $e\nmid m$, and $\operatorname{ord}G\ge m$. By the first lemma of [2, Section 3] the first $e-1$ classes of $F$ are independent. If $\mu(J_p)=e-1$ then $h_p=e-1$. This covers $e=2$ since $S_p$ then has one variable.
+
+Assume $\mu(J_p)=e$. The coordinate changes of [1, (48)--(51)] preserve the ideal up to a parameter change and preserve $h_p$. Indeed the induced parameter change has invertible linear part. On the polar classes the action is triangular from the highest index down, with invertible diagonal blocks. For each successive exponent $s>m$ in the semigroup $\Gamma=\langle e,m\rangle$ subtract a multiple of $Y^a F^b$ with $ae+bm=s$. If $s$ is a gap but $s+e\in\Gamma$, then $s+e=bm$ with $b\ge2$. Replacing $Y$ by $Y+cF^{b-1}$ and taking its $e$th root as parameter changes the coefficient at $s$ by $-mc/e$ without changing earlier terms. The correction orders tend to infinity in an infinite composition. Thus $F=t^m$ with $s=\infty$, or
+\[
+ F=t^m+c_s t^s+\cdots,\qquad c_s\ne0,\qquad s+e\notin\Gamma.\tag{16}
+\]
+Similarly subtract successive monomials in $Y,F$ from $G$ until $G_0$ is zero or starts at a gap. The ordinary degrees tend to infinity if this requires a series. As in [1, (52)--(53)], set
+\[
+ \begin{gathered}
+ L=\int_0^t F\,\mathrm dY-\frac{e}{e+m}YF,\\
+ B_e(F)=0,\qquad B_i(L)=-\left(\frac ei+\frac e{e+m}\right) B_{i+e}(F)\quad(i\ge1).
+ \end{gathered}\tag{17}
+\]
+The second line holds in the space of classes. The substituted integral has derivative $F(\rho)W'$. Its polar coefficients therefore belong to $J_p$. Since $\mathfrak m_p$ annihilates the classes, on polar terms replace $W'$ by $eT^{e-1}$, take the residue and integrate the other negative powers.
+
+\cont{The first new coefficient}
+
+Put $D'=(B_i(F)\mid 1\le i<e)$ and $D_m=(C_i(m)\mid1\le i<e)$. By (17) and [1, (53)], $D'$ and the negative coefficients of $L,G_0$ generate $J_p$. Indeed products of two polar parts vanish modulo $\mathfrak m_pJ_p$. For a series $P(Y,F)$ multiply the polar part of $F$ by $P_F(T^e,F(T))$ and retain the negative powers. Thus all classes are spanned, and Nakayama gives generation.
+
+Thus $L,G_0$ cannot both vanish. For finite $s$, $L$ starts at $s+e$ with coefficient $ec_s(1/(e+s)-1/(e+m))$. Otherwise $L=0$. Let $q$ be the smaller order, counting zero series as having infinite order. Then $q$ is a gap and $q\le s+e$. Let $V_1$ be $B_1$ of a component of order $q$. With weights as in (1), it starts with a nonzero multiple of $C_1(q)$, outside $D_m$ by the lemma of [1, Section 3].
+
+\subhead{Controlling cancellation}
+We show that no element of $D'$ starts with any nonzero scalar multiple of $C_1(q)$. For pure $F$ this follows from $D'=D_m$. Otherwise $B_i(F)-C_i(m)$ starts in weight at least $s+i$. In a representation by $D'$ take the minimum $w$ of the multiplier weights plus the corresponding $m+i$. If $w>m+e+1$, all corrections have weight above $s+e+1\ge q+1$. Hence the part of weight $q+1$ belongs to $D_m$. For $w\le m+e+1$ Theorem 1 prevents cancellation of the initial terms except for (12). Indeed the terms of weight $w$ come from (2) with $j=w-m$. Without cancellation the initial form belongs to $D_m$.
+
+\cont{The exception and the largest index}
+
+At $(e,m)=(4,6)$ write $S_0(t)$ for the left side of (12) with $6$ replaced in each $C_i$ by $t$. Cancellation at weight eleven adds at most a multiple of $S_0(s)$ modulo $D_m$ through weight $s+5$, and only there. Indeed the first correction raises weight by $s-6$. It remains to treat $q=s+4$.
+
+Here $s$ is odd by (16). Specialize $W=(T^2+u)^2+v$ modulo $v^2$. Then $W^{3/2}=(T^2+u)^3+\tfrac32 v(T^2+u)$ has no negative powers, so $D_m$ maps to zero. Put $r=(s+1)/2$. In the basis $u^{r+2},vu^r$ the coefficient rows of $S_0(s),C_1(s+4)$ divided by $\binom{s/2}{r},\binom{(s+4)/2}{r+2}$ respectively give, by [1, (59)--(60)],
+\[
+ \det\biggl(\begin{matrix}
+ (2r+1)/(r+1)&r+1/6\\
+ 1&(r+2)(r+1)/(2r+1)
+ \end{matrix}\biggr)=11/6.\tag{18}
+\]
+The gap lemma excluded $C_1(q)$ from $D_m$. The nonzero determinant shows that even after adding the possible correction we have $C_1(q)\notin D_m+K S_0(s)$.
+
+Multiplication of any new coefficient by $\mathfrak m_p$ raises its weight above $q+1$. Thus $V_1\notin D'+\mathfrak m_pJ_p$. Independence and $\mu(J_p)=e$ give $J_p=D'+(V_1)$. Above weight $q+1$ a unit multiplier of $V_1$ would contradict the exclusion. Above both $q+1$ and $m+e-1$ the class vanishes. Indeed a nonzero linear combination of the first $e-1$ classes of $F$ with least index $i$ used would force its part of weight $m+i$ and ordinary degree $\lceil(m+i)/e\rceil$ to come from $\mathfrak m_p J_p$. This contradicts [2, (43)--(44)], as in [1, (54) and its proof]. This applies to $B_i(L)$ for $i\ge2$ and $B_i(G_0)$ for $i\ge e$. Equation (17) kills the classes of $F$ from index $e+2$ on. Restoring the series in $Y,F$ cannot introduce higher poles, proving (15).
+
+\cont{Summing over the critical points}
+
+Put $k=(n-g)/3=d-2n$. Sum over the unmarked critical points. Use [1, (42)--(43)] and [3, Theorem 4]. If $H<k$ then $I=J$, where
+\[
+ M=\sum_p(e_p-1)\le2k-3,\qquad H=\sum_p\max(0,h_p-e_p).\tag{19}
+\]
+Under the hypothesis of Theorem 2 each block contributes at most one to $H$ by (15) and the first lemma of [2, Section 3]. At $e_p=2$ it contributes zero. Thus twice each contribution is at most $e_p-1$. Since $k$ is integral,
+\[
+ H\le\lfloor M/2\rfloor\le k-2<k.\tag{20}
+\]
+This proves equality.
+
+\subhead{One or two generators beyond the height}
+Let $\delta_p$ be the gcd of $e_p$ and all exponents in $F,G$. The graph in [4, Section 4, (42)] has $\delta_p-1$ free coefficients among $e_p-1$ variables, so the local height is $e_p-\delta_p$. Heights and generator counts add across blocks. Summing over nonzero blocks gives
+\[
+ \mu(J)-\operatorname{ht}J
+ =\sum_p(\delta_p-1)+\sum_p(\mu(J_p)-e_p+1).\tag{21}
+\]
+Both sums have nonnegative terms. If the total is one, every nonzero block satisfies $\mu(J_p)\le e_p$. This proves Theorem 2. \finish
+
+At total two the only case left has $\delta_p=1$ at every nonzero block and a single block with $\mu(J_p)=e+1$, all other nonzero blocks having $\mu(J_p)=e_p-1$. The cutoff $h_p\le e(e-1)-1$ of [5, Section 4] underlying [3, (43)] gives $H\le(e-1)^2-2$ here since $e\ge3$. By (19), $e-1\le M\le2k-3$. Thus failure of equality would require $\lceil(e+2)/2\rceil\le k\le(e-1)^2-2$, excluding $e=3$. Whether equality can fail in this range remains open.
+
+\sect{Real forms of degree fifteen}
+
+\panel{\key{Theorem 3.} Over the reals in rank four at $n=15,g=6,E=4$, at most three profiles remain. There is no unmarked collision and the quotient of cubic differentials has a nonreal conjugate pair of poles.}
+
+Use the definitions of [1, page 2] and the five remaining profiles of degree fifteen and residual degree four in [1, \texttt{boundary177.tsv}]. Here $n=15$, $g=6$, $d=33$, $A=7$, $b=26$. We exclude
+\[
+ \texttt{111132332332422},\qquad \texttt{111223412423331}.\tag{22}
+\]
+The two residual edges are $35,45$ in the first profile and $23,35$ in the second, each with multiplicity two. In particular neither a triangle nor two disjoint edges can occur. The local list of [4, (7)--(11)] therefore excludes exceptional singleton clusters and unmarked collisions. We use [2, (7)--(11)]. Write $a_i=w_i$, $e_{ij}=\deg Q_{ij}$. For local values $f_i$ write $f_i'=a_0+b_1f_i+c f_i^2+u f_i^3$. The cubic differentials $I,\Psi$ are those of [1, (1)], independent of the ideals in Section 2.
+
+We recall the test to specify the finite calculation. At a pair mark write $B_1,C_2,D,X,Y$ for orders $(1,1),(2,2),(2,1),(3,1),(3,2)$ on pair and triple, respectively. Write $S,W,H$ for singleton poles of the cubic coefficient $u$ of orders one, two and three, $R$ for a regular singleton of order one and $Z$ for a zero of $u$, counted with multiplicity. Letters also count the corresponding events. With subscripts suppressed, at each pair $ij$ fill its split and residual degrees by $B_1+2C_2+D+X+2Y=w_{ij}$ and $D+2X+Y=e_{ij}$. Fill each singleton degree by $S+R+2W+3H=a_i$. Globally require
+\[
+ D\ge\max(1,X,Y,C_2,W+2H),\qquad Z+R+C_2+Y=1.\tag{23}
+\]
+\cont{Orders, signs and an intermediate value}
+
+For $K=\{i:a_i=1\}$ require $S$ at each label of $K$ by [2, (9)]. Delete even numbers of each labelled event to allow conjugate pairs. With real counts $J=B_1+C_2+D+X+Y$ require $J\le S+H+Z$ and $2|K|\le J+S+H+Z$.
+
+A positive simple pole needs an intervening sign change before the next one, as does each known negative pole. Follow the five values in increasing order along a half turn. Negate the forms if needed. Start just before $S_1$, with label one least and signs of $u,\Psi$ equal to $+,-$. Try all $4!$ orders of the other labels and all remaining event orders with indistinguishable copies. Each mark has consecutive blocks, each reversed exactly for odd internal order. The incoming sign of $u$ is negative at pair marks. At a singleton of $K$ the incoming signs are $+,\epsilon$ with $\epsilon=1$ for an isolated maximum and $-1$ for a minimum. Reverse the sign of $u$ at the pair marks and at $S,H,Z$, and that of $\Psi$ at $S,R,H,B_1,X,Y$. Require the reversed initial order and signs $+,+$ at the end, since $n$ is odd. A $Z$ coinciding with $R$ can be inserted next to it.
+
+\subhead{Variation at an intermediate value}
+
+For both profiles put $r=I/\Psi$ as in [1, (1)--(3)]. It has degree $D\le4$ and simple poles precisely at the $D$ marks. We apply the next test only to the first profile in (22). At its first four singletons the residues of $u$ in the normalized frames are $-16,-16,-18,-18$ by [2, (4)], using $p_i=n-d+2-\sum_{j\ne i}e_{ij}$. The values of $r$ are $s(p_i)$, where
+\[
+ s(p)=-\frac{(p-2)(2p-1)}{27(2p^2+15p+42)},\qquad
+ s(-16)<\lambda=-17/250<s(-18).\tag{24}
+\]
+Thus $r-\lambda$ has signs $-,-,+,+$ there. Immediately before a real $D$ its sign is $\epsilon_D\operatorname{sgn}\Psi$, where $\epsilon_D$ is $1$ for the upper pair and $-1$ for the lower, by [1, following (10)].
+
+\cont{Counting distinct real preimages}
+
+Multiply $r-\lambda$ by a product of one real linear factor for each real pole. Normalize the product to be positive initially. The result has no real poles, with a nonzero value at each canceled pole. At each of the four singletons and each real $D$, record the indicated sign times the current sign of the product, switching the latter immediately after recording a $D$. Append the first recorded sign multiplied by $(-1)^{D_{\rm real}}$ to close the half turn. Each change forces a different real preimage of $\lambda$. Reject a traversal if the number of changes exceeds $D$. In the first row of (25) all 416 traversals have $D=4$. Exactly 400 have six changes and 16 have four. In the second row we proceed directly to the reciprocal sum.
+
+The columns give allocations, distinct real multisets, multisets admitting a traversal, traversals, rejections by variation, then the remaining counts for $(D,Y,Z)=(4,0,1),(3,1,0)$ respectively.
+\[
+\begin{array}{c|rrrrrrr}
+ \text{profile}&\text{all}&\text{real}&\text{admit}&\text{walks}&\text{variation}&4,0,1&3,1,0\\\hline
+ \texttt{111132332332422}&123&252&26&416&400&16&0\\
+ \texttt{111223412423331}&162&49&2&278&0&224&54
+\end{array}\tag{25}
+\]
+The script \texttt{real178.py} checks that each real multiset comes from only one allocation. In every remaining traversal all seven singletons are real simple poles with positive incoming sign of $u$, hence negative residues. There is no $X,C_2,R$. When $Z=1$ the zero is real, simple, away from marks, and its incoming sign is positive, so $u'<0$ there.
+
+\cont{An extra term in the reciprocal sum}
+
+By [2, (1)--(5)] the form $\tau=(c^2/u-3b_1)\,dt$ has total residue $-45$ in regular frames. At a simple singleton the contribution is $p-1+1/p$. The seven residues $p$ sum to $5(n-d)+2A-2E=-84$. Each pair of orders $k,l$ contributes $k+l-kl/(k+l)$, hence $3/2,7/3,19/5$ at $B_1,D,Y$. A $Y$ uses two pair units. At a simple unmarked zero of $u$ the interpolation coefficients are regular, giving the further residue $c^2/u'$. Consequently
+\[
+ \sum_S \frac1p+\sum_Z\frac{c^2}{u'}
+ =7-\frac56D-\frac45Y>0.\tag{26}
+\]
+The constant is $-45+84+7-26(3/2)=7$. The first sum is negative and the second nonpositive, a contradiction. The three remaining profiles are listed in (27). Their realizability is open.
+
+\subhead{A conjugate pair of poles}
+
+We next show that the three remaining profiles have no unmarked collisions. Moreover at least two $D$ marks are nonreal. The following table lists the pairs $(D,D_{\rm real})$ left by our tests. Here $D_{\rm real}$ counts the real poles of $r$.
+\[
+\begin{array}{c|l}
+ \texttt{111222422422332}&(2,0),(4,0),(4,2)\\
+ \texttt{111223322423322}&(4,0)\\
+ \texttt{111224422422330}&(4,0),(4,2)
+\end{array}\tag{27}
+\]
+
+\cont{Testing the exceptions to the pole condition}
+
+We test all exceptions to (27) and to the absence of unmarked collisions. The doubled edges are $34,35$ in the first row, $24,35$ in the second and $13,23$ in the third. There is no triangle. The second row alone allows a collision of two disjoint pairs, of orders $(1,1)$ or $(2,1)$, denoted by $L,U$ respectively. At most one occurs since $D\ge1$, so it is real. Remove its edge copies before filling the pair degrees. In the allocation formula replace the right side of the budget equation by $1+L+U$ and include $U$ with $W+2H$. Count $L,U$ in $J$. By [2, (7)--(11)] these have simple poles of $u$ with positive residues as at pair marks. The pairs occupy the two ends, and each reverses just for odd order. Reverse the sign of $\Psi$ at $U$ only among these two types.
+
+Apply the variation test successively at $-17/250,-3/50,-1/100$, rejecting more than $D$ changes. Use the same rule at $D$ and at the singletons of $K=\{1,2,3\}$. Their residues are $p_i=-16-\sum_{j\ne i}e_{ij}$ with $(L/2+2U/3)$ added for label one. Indeed [3, Section 1] gives the respective internal orders at the paired labels of an unmarked event, and residues $-1/2,-2/3$ at its unpaired label. Include $r=0$ at $L$ by [1, (2) and its proof] and $r=-7/81$ at $X$ by [4, (6), (11)].
+
+At any other $S$ with incoming $u>0$ we have $p<0$. By [2, (6)], incoming $\operatorname{sgn}\Psi=\epsilon$ means $p<-1$, and $-\epsilon$ means $-1<p<0$. The equality $p=-1$ is impossible by the exact pole order in [2, (2), (6)]. For $p<0$, $s(p)+1/87$ has the sign of $p+1$, since its numerator over $87\cdot27(2p^2+15p+42)$ is $120(8-p)(p+1)$. Use the negative sign of $r-\lambda$ in the first case if $\lambda>-1/87$, and the positive sign in the second case if $\lambda<-1/87$. Skip other unassigned values.
+
+\cont{The remaining traversals}
+
+The columns count allocations, real multisets, multisets tested as exceptions, their traversals, rejections at the three levels in order, and the remainder.
+\[
+\begin{array}{c|rrrrrrrr}
+1&178&4732&859&1440&1248&96&0&96\\
+2&705&343&146&658&624&4&28&2\\
+3&182&2252&571&0&0&0&0&0
+\end{array}\tag{28}
+\]
+The script \texttt{realextra178.py} verifies the counts. In every remaining traversal all seven singletons are simple real poles with negative residues, $L=U=C_2=R=0$, and $u'<0$ at the zero if present. In row one $(D,X,Y,Z)$ equals $(2,1,0,1)$ in 24 traversals and $(3,0,1,0)$ in 72. In row two both have $(4,0,0,1)$. At $X$ the contribution to the residue sum is $4-3/4=13/4$, exceeding the balanced simple contribution by $7/4$. Hence the reciprocal sum including the zero when present equals $7-5D/6-7X/4-4Y/5>0$, again impossible. In particular $D$ is even, and all real poles of $r$, if any, form a pair. This proves Theorem 3. \finish
+
+\texttt{reverse178.py} enumerates the allocations again and traverses the tested multisets backwards. All 2,792 traversals in (25) and (28) agree. Comparing the outgoing and incoming signs between successive samples also recovers all 6,710 variation counts, including all three levels in (28). A third count, in \texttt{parity178.py}, encodes the order by the ten pairwise comparisons. At each mark it flips the comparisons within blocks of odd order. Dynamic programming adds the multiplicities of paths with the same remaining events, order, signs, target order and test data. It reproduces both tables, with 2,400 rejections by variation and 392 by the reciprocal sum. It reuses the allocation and multiset routines of \texttt{realextra178.py}. All three counts use the same geometric rules.
+
+\subhead{Profiles at gap six}
+The exclusions in (22) reduce the count in [1] from 458 to 456. Within the scope $A\ge5$ of the residue test the count falls from 54 to 52. The other 404 lie outside this scope.
+\[
+ \begin{array}{c|rrrrr|r}
+ n\backslash E&4&6&8&10&12&\text{total}\\\hline
+ 12&0&0&54&57&80&191\\
+ 15&3&12&37&165&48&265\\\hline
+ \text{total}&3&12&91&222&128&456
+ \end{array}\tag{29}
+\]
+The 54 profiles at $n=12,E=8$ all lie outside the test. The file \texttt{boundary178.tsv} lists these and the three at $n=15,E=4$. The counts are upper bounds on possible profiles up to relabeling.
+
+\sect{Five quadratic records}
+
+For $n=9,d=18$ fix the profile, labels and source coordinates. At five splits $i\in O$ prescribe quadratic divisors $D_i$ of $P_i$. Allow double roots. Count distinct geometric completions up to common translation and scale. The bounds of [1, Theorem 2] for the 196 profiles remain in force. The entries count choices assigned each upper bound.
+\[
+ \begin{array}{c|rrrrrrr}
+  \text{bound}&1&2&4&5&6&7&8\\\hline
+  \text{choices}&1135&404&2814&172&591&47&3
+ \end{array}\tag{30}
+\]
+We derive conditions for attaining the bound in 31 of the 47 choices at seven and in the first choice at eight.
+
+Represent split directions by indicators modulo constant vectors. In the last 50 choices two unrecorded directions $a,b$ have weight two. Their line misses all records and carries total weight four. The records span the space. Some plane through the line carries at least four orders off it. Assume at least seven completions. The records are coprime in pairs. By [4, Section 3] and [3, (22)--(23)], a simple split off the line rules out degree four for the primitive projection. Use the quintic pencil of [5, (31)], in a basis ending with $b,a$,
+\[
+ F=(AB f_1,AB f_2,AH,BG),\quad A=P_a,\quad B=P_b,\quad D=\prod_{i\in O}D_i .\tag{31}
+\]
+The quintics are linear in the parameter $\lambda$ with determinant proportional to $D$. Distinct completions give distinct parameters. In source and parameter $A,G$ have bidegrees $(2,e_A),(7,1+e_A)$ with $e_A=1$ or $2$. The source coefficients of $A$ span the parameter forms of degree $e_A$. The same holds for $B,H$.
+
+\cont{Two simple splits and a recorded direction}
+
+In 31 choices a plane through the centers contains exactly one record $k$ and two weight one directions $s_1,s_2$ collinear with $k$. Their line misses both centers. Use coordinates
+\[
+ k=(1,0,0,0),\quad s_j=(1,0,c_j,c_j),\quad i=(z_i,1,r_i,l_i)\quad(i\ne k).\tag{32}
+\]
+Here $c_1,c_2$ are distinct and nonzero. Group the four outside records by $r_i-l_i$, equivalently by their planes with $k,s_1$. The group sizes are $2,2$ in eleven choices and $2,1,1$ in twenty. The script \texttt{records178.py} tests these incidences by minors and lists the groups in \texttt{seven178.tsv}.
+
+Suppose there are seven completions. Write $f_2=D_k U$. By [3, (24)--(25)] the primitive equation $U=0$ gives a graph of degree three. With a star denoting restriction to it, $f_1^*\sim D/D_k$. Put $h=H^*/f_1^*$ and $g=G^*/f_1^*$. For $s_j$ the tests $h-c_j B^*,g-c_j A^*$ are nonzero forms of degrees $2+3e_B,2+3e_A$. Indeed at a mark of the other split the two tests equal $(c_{3-j}-c_j)B^*$ and $(c_{3-j}-c_j)A^*$, both nonzero by coprimality. Each pair has seven common roots off $D$, one per completion. Thus $e_A=e_B=2$. All fourteen marks are distinct by the graph and coprimality. Write $R_j$ for the corresponding septics.
+
+\panel{\key{Proposition 1.} The two pairs of tests give projectivities after division by $R_j$. Their coincidence divisor is exactly $D_k$, with its full multiplicity.}
+
+\cont{Excluding an identically zero determinant}
+
+Both $h,g$ are divisible by $D_k$ since $H,G$ vanish on $D_k$ and $f_1^*$ is a unit there. We claim
+\[
+                          hA^*-gB^*\sim D_k R_1R_2 .\tag{33}
+\]
+The known factors have total degree sixteen. Suppose the left side is zero. Write $A^*=L\alpha$, $B^*=L\beta$ with coprime quotients. Neither restriction is zero, and they cannot be proportional. Otherwise $U$ divides a nontrivial constant combination of $A,B$ in source degree two, impossible since the centers are coprime at a true parameter. Thus $\deg L\le7$. We have $h=W\beta$, $g=W\alpha$, $\deg W=\deg L$. Since $R_j\mid W-c_j L$ and the tests are nonzero, $\deg L=7$ and $\alpha,\beta$ are linear.
+
+Graph divisibility and the factor $D_k$ of both heights give
+\[
+ \alpha B-\beta A=U\ell(\lambda),\qquad \alpha H-\beta G=f_2 K .\tag{34}
+\]
+Here $K$ has bidegree $(3,2)$. The linear form $\ell$ is nonzero, since otherwise $\alpha\mid A$, contradicting the coefficient span. At the root of $\ell$, $A=\alpha T$, $B=\beta T$ with a nonzero linear $T$. Modulo every outside $D_i$ one has $K\equiv\alpha r_i B-\beta l_i A$, by canceling $f_2$ before specialization using primitivity of $U$.
+
+At that parameter the cubic $K$ therefore agrees with $(r_i-l_i)\alpha\beta T$ on each record. A group of two forces a polynomial identity in degree three. The other two records would then both divide $\alpha\beta T$, impossible. This proves (33).
+
+\cont{Two projectivities and the three larger bounds}
+
+Divide the pair $(g-c_j A^*,-h+c_j B^*)$ by $R_j$ to obtain two linear forms. Their determinant with the other row is proportional to $D_k$ by (33). A common root within a row would lie on $D_k$. As $c_j\ne0$ this would make both $A^*,B^*$ vanish there. But $(hA^*-gB^*)/D_k$ would then vanish there too, contrary to (33). Both rows thus define projectivities of the source line to the same projective line. Their determinant cuts out coincidence even for a double root. This proves Proposition 1. \finish
+
+\subhead{The cases with bound eight}
+The three choices in [1, (33)--(40)] are listed in the same order.
+
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ll@{}}
+\toprule
+\key{Profile}&\key{Records}&\key{Centers}\\
+\midrule
+\texttt{100001222122221}&13,24,25,34,35&14,15\\
+\texttt{110001122222202}&15,23,25,34,45&14,24\\
+\texttt{110001222222120}&14,15,24,25,35&13,23\\
+\bottomrule
+\end{tabular*}\endgroup
+
+All three have three collinear simple directions. If there are eight completions, the 24 associated marks exhaust a determinant on the degree five graph [1, Proposition 1]. In the first choice a further plane construction gives a cubic map in the opposite direction. We use it to obtain conditions on the five records alone. In this argument the symbols for forms, including $L$ and $T$, are local to the first choice.
+
+\cont{An obstruction from the five records}
+
+Consider profile \texttt{100001222122221} with records $13,24,25,34,35$ and centers $a=14,b=15$. Write $C=D_{13}$. We work over an algebraically closed field of characteristic zero.
+
+\panel{\key{Theorem 4.} If there are eight completions, $C$ has two distinct roots. Put them at zero and infinity and take monic representatives $P,Q,R,S$ of $D_{25},D_{24},D_{34},D_{35}$ respectively. Then
+\[
+ \begin{gathered}
+ P(0)Q(0)=-R(0)S(0),\qquad \gcd(PQ,R(-t)S(-t))=1,\\
+ \operatorname{Res}(P,Q)^2=16\operatorname{Res}(R,S)^2 .
+ \end{gathered}\tag{35}
+\]
+The four congruences in (43) also hold. The records determine the eight parameters as the roots of (40) in the coordinates below.}
+
+In particular a repeated root of $D_{13}$ or failure of one of these tests lowers the bound to seven for the given records. We first recover a projectivity from the projected pencil. We then determine the cubic map from the parameter to the mark of split $1$ and interpolate the two missing quadratic factors.
+
+\subhead{Two pairs of records}
+Assume eight completions. The records are pairwise coprime since they belong to distinct splits. Use the basis of [1, (33)] with the simple directions $1,12$ first. With second coordinate one, the first coordinates at $13$, at $24,25$ and at $34,35$ are respectively $-3,-2,-1$. Write $E=D_{24}D_{25}$ and $J=D_{34}D_{35}$ up to nonzero factors. The record conditions give
+\[
+ f_1+2f_2=E L,\qquad f_1+f_2=J T,\qquad C\mid 2E L-J T .\tag{36}
+\]
+The rows $L,T$ have bidegree $(1,1)$ in source and parameter. Their determinant is proportional to $C$ since the pencil determinant is proportional to $CEJ$. If either row vanished at a source point, the point would lie on $C$ and the last condition in (36) would force the other row to vanish there too. This contradicts primitivity of $f_2=E L-J T$.
+
+For a row with coefficients $(m,z)$ take its root pair to be $(z,-m)$. The root maps $\Lambda_L,\Lambda_T$ are projectivities since each row consists of two independent linear forms.
+
+\cont{An involution and its fixed points}
+
+By [1, (35)--(36) and their proof] a primitive form $L_0$ of bidegree $(1,3)$ gives the mark of split $1$ at every true parameter. Its root defines a morphism $\varphi$ of degree three from parameter to source. On the graph $f_2=0$, the evaluation of $L_0$ is divisible by $EJ$. Indeed $H,G$ both vanish on $D$ after restriction to the graph. The first two identities in [1, (35)] then force the factors $D_{24}D_{35}$ and $D_{25}D_{34}$ respectively in this evaluation. Modulo $E$ the row $f_2$ is a unit times $T$ and modulo $J$ it is a unit times $L$. Thus
+\[
+ L_0(t,\Lambda_T(t))=\alpha E(t),\qquad
+ L_0(t,\Lambda_L(t))=\beta_0 J(t) .\tag{37}
+\]
+Both evaluations have degree four. Neither vanishes identically since the composite of $\varphi$ with a projectivity cannot be the identity. Hence $\alpha,\beta_0$ are nonzero constants. The divisibilities retain full multiplicities.
+
+On $C$ write $T=uL$ with $u=2E/J$ by (36). This unit satisfies $\alpha E=u^3\beta_0 J$ by (37), so $u^2=\alpha/(2\beta_0)$ is constant. As the entries of $L$ form a basis, a constant invertible matrix takes $L$ to $T$. Its projective fixed divisor in these coordinates is $C$. The matrix is nonscalar since the determinant of the rows is nonzero.
+
+For a repeated eigenvalue $c$ use a Jordan basis. Locally the rows become $(1,r)$ and $(c+r,cr)$, with fixed divisor $r^2=0$. Then $u=c+r$ has nonconstant square since $2c\ne0$. Thus $C$ is reduced. The two eigenvalues have equal squares and are distinct, so they are opposites.
+
+Passing from a row to its root pair conjugates the action on rows by the fixed linear map $(m,z)\mapsto(z,-m)$. The projectivity $\Lambda_L^{-1}\Lambda_T$ is therefore an involution. Put its fixed points at zero and infinity and identify the parameter line with the source by $\Lambda_L$. We obtain
+\[
+ \begin{gathered}
+ \Lambda_L(t)=t,\qquad \Lambda_T(t)=-t,\\
+ f_1+2f_2=PQ(\lambda-t),\qquad f_1+f_2=-2RS(\lambda+t).
+ \end{gathered}\tag{38}
+\]
+After a common scaling the coefficient of $PQ$ is one. The affine formulas stand for bihomogeneous identities. The condition on $C$ in (36) at infinity gives the coefficient $-2$ of $RS$. At zero it gives the first equality of (35).
+
+\cont{Recovering the eight parameters}
+
+Set $E=PQ$, $J=-2RS$, $L=\lambda-t$ and $T=\lambda+t$ as in (38). Write $\bar U(t)=U(-t)$ for any polynomial $U$. Normalize $L_0=t p(\lambda)-q(\lambda)$ with $p,q$ coprime of maximum degree three. The two evaluations in (37) agree at zero, where $J(0)=2E(0)\ne0$. Thus we may scale $L_0$ so that
+\[
+ \begin{aligned}
+ L_0(t,-t)&=2PQ,& L_0(t,t)&=-2RS,\\
+ t p(-t)&=PQ+\bar R\bar S,& t p(t)&=-RS-\bar P\bar Q .
+ \end{aligned}\tag{39}
+\]
+For the second line subtract the evaluations with opposite source coordinates and the same parameter. This determines $p$ and then $q$ uniquely. A root $t$ of $PQ$ with $-t$ a root of $RS$ would force $\varphi=q/p$ to send $-t$ to two different points, since $t\ne0$. This proves the coprimality in (35).
+
+The formulas also make the interpolation explicit. The constant term in $-RS-\bar P\bar Q$ vanishes by (35), so division by $t$ yields the cubic $p$. Then $q=tp+2RS$ has degree at most three since the leading terms cancel. A common zero of $p,q$ would prevent the resulting pair from defining a morphism of degree three.
+
+\subhead{An octic in the parameter}
+Use homogeneous coordinates to substitute $\varphi$ in the source entry. Write $\ell=L(\varphi,\lambda)$ and $m=T(\varphi,\lambda)$. In the affine parameter, (39) gives $\ell=\lambda p-q=-2RS$ and $m=\lambda p+q=-2\bar P\bar Q$, with all polynomials evaluated at $\lambda$. Both are nonzero quartics. The required octic is
+\[
+ \frac{f_2(\varphi,\lambda)}{\ell m}
+       =\frac{E(\varphi)}{m}-\frac{J(\varphi)}{\ell} .\tag{40}
+\]
+Indeed $L_0(\varphi(\lambda),\mu)$ is divisible by the determinant of the two parameter pairs $\lambda,\mu$ since it vanishes on their diagonal. Take $\mu=\Lambda_T(\varphi(\lambda))$ in (37) to see that $m$ divides $E(\varphi)$. The other substitution gives $\ell\mid J(\varphi)$.
+
+The numerator on the left is nonzero since $\varphi$ cannot be a right inverse to the degree five map defined by $f_2$. At each true parameter the mark of split $1$ avoids $EJ$ and lies on $f_2=0$. Thus neither denominator factor vanishes there. The eight distinct parameters exhaust the roots of (40).
+
+\cont{Quadratic interpolation at the centers}
+
+Write $K$ for the ground field. We use the Bezoutian
+\[
+ Z(\lambda,\beta)=
+ \frac{p(\lambda)q(\beta)-q(\lambda)p(\beta)}{\lambda-\beta} .\tag{41}
+\]
+Its three coefficients in $\lambda$ span the space of quadratics in $\beta$, including lower degrees. Indeed a general fiber of $\varphi$ has three distinct finite points, the roots of $q-cp$. Specializing $\lambda$ at these roots gives nonzero multiples of $(q(\beta)-cp(\beta))/(\beta-\lambda)$. Evaluating at the same three points proves independence.
+
+In $K[t]/(PR)$ take $\beta=-t$ modulo $P$ and $\beta=t$ modulo $R$. Then $\varphi(\beta)=t$ by (39) and $p(\beta)$ is a unit by coprimality of $p,q$. The same ring has the presentation $K[\beta]/(\bar P(\beta)R(\beta))$ by the Chinese remainder theorem and (35). This also works at a double root, since both coordinate changes are linear.
+
+By [1, (35)] we have $G+A f_2$ proportional to $t Q S L_0$ in the affine coordinate. At $25,34$ the last height is zero, so $PR\mid G$. Scale $A,G$ together to make the proportionality constant one. Then $A f_2\equiv t Q S L_0$ modulo $PR$. In this ring $L_0(t,\lambda)=(\lambda-\beta)Z(\lambda,\beta)/p(\beta)$. Also $f_2$ reduces to $2RS(\lambda+t)$ on $P$ and to $PQ(\lambda-t)$ on $R$. Cancel the monic factor $\lambda-\beta$ using (38) and (41). We obtain
+\[
+ \begin{gathered}
+ A(t,\lambda)=c(t)Z(\lambda,\beta)\quad\bmod PR,\\
+ c\equiv\frac{tQ}{2R p(-t)}\pmod P,\qquad
+ c\equiv\frac{tS}{P p(t)}\pmod R .
+ \end{gathered}\tag{42}
+\]
+All fractions use units in the indicated rings.
+
+Let $\ell_t,\ell_\beta$ take the cubic coefficient of the respective remainders of degree at most three. As $A$ has source degree two, $\ell_t(c h)=0$ for $h=1,\beta,\beta^2$ by (41)--(42). These three vectors span the kernel of $\ell_\beta$. Thus $\ell_t(c h)=d\ell_\beta(h)$ for every $h$ in the ring, with $d\ne0$ since $c$ is a unit.
+
+\cont{Four congruences and a resultant}
+
+For $h$ supported on $P$, the cubic coefficient in $t$ is the linear coefficient of $h/R$ reduced modulo $P$. Indeed $h$ is represented by $R$ times this linear remainder. The same rule in $\beta$ uses $R(\beta)$ and changes the sign of the linear coefficient because $\beta=-t$ there. Thus the linear coefficient of $(c/R+d/\bar R)h$ modulo $P$ is zero for every such $h$.
+
+Testing against $1,t$ on this factor detects both coefficients of a linear remainder. Hence $c/R=-d/\bar R$ modulo $P$. On $R$ the same argument gives $c/P=d/\bar P$ since $\beta=t$. Substitute (39) and (42) and set $k=-d$. Interchange $P,Q$ and $R,S$ and use $B,H$ for the other center. For nonzero constants $k,j$ we obtain
+\[
+ \begin{aligned}
+ 2kR^2\bar S&\equiv t^2 Q\pmod P,& kP^2\bar Q&\equiv t^2 S\pmod R,\\
+ 2jS^2\bar R&\equiv t^2 P\pmod Q,& jQ^2\bar P&\equiv t^2 R\pmod S .
+ \end{aligned}\tag{43}
+\]
+
+\subhead{Taking norms}
+Write $(U,V)=\operatorname{Res}(U,V)$ and $U_0=U(0)$. The norm of $V$ modulo a monic quadratic $U$ is $(U,V)$, counting both roots with multiplicity. Taking norms in (43) yields
+\[
+ \begin{aligned}
+ 4k^2(P,R)^2(P,\bar S)&=P_0^2(P,Q),\\
+ k^2(P,R)^2(R,\bar Q)&=R_0^2(R,S),\\
+ 4j^2(Q,S)^2(Q,\bar R)&=Q_0^2(P,Q),\\
+ j^2(Q,S)^2(S,\bar P)&=S_0^2(R,S).
+ \end{aligned}\tag{44}
+\]
+Multiply the first and third equations and divide by the second and fourth. The mixed resultants cancel since $(P,\bar S)=(S,\bar P)$ and $(Q,\bar R)=(R,\bar Q)$ are nonzero. Now $P_0Q_0=-R_0S_0$ gives the factor $16$ in (35). This proves Theorem 4. \finish
+
+The congruences also recover the two quadratic factors up to scale. Indeed (43) implies the two coefficient identities preceding it. Reversing the argument shows that the unique lift of $c Z$ of source degree below four has zero cubic coefficient. This gives $A$ by (42), and the other pair gives $B$.
+
+The script \texttt{frame178.py} checks the coordinates, cubic identities, coefficient rules and norm calculation. Whether eight completions exist remains open.
+
+\cont{A symmetry that prevents eight completions}
+
+\panel{\key{Corollary.} In Theorem 4, if $C$ is reduced and the involution fixing its two roots preserves both quartic divisors $PQ$ and $RS$, there are at most seven completions.}
+
+We may assume the records are pairwise coprime. In the coordinates of (38) the involution is $t\mapsto-t$. If a product of two monic quadratics is even and the roots avoid zero, the factors are either both even or exchanged. Indeed an opposite pair within one factor makes that factor even. Otherwise both opposite roots belong to the other factor, with multiplicities.
+
+Suppose all four are even. Scale the source so $P=t^2-1$ and write $Q=t^2-b$, $R=t^2-c$, $S=t^2-d$. By (35) and the two equations for $k$ in (43),
+\[
+ \begin{gathered}
+ b=-cd,\qquad 1-b=2\sigma(c-d),\qquad \sigma^4=1,\\
+ (1-b)(c-b)=2c(c-d)(1-d).
+ \end{gathered}\tag{45}
+\]
+Indeed the two values of $k(1-c)^2$ must agree. Thus $\sigma(1+d)=1-d$, ruling out $\sigma=\pm1$. Now $\sigma^2=-1$ gives $d=-\sigma$ and $b=\sigma c$. Hence $1-b=2b-2$, impossible since $P,Q$ are coprime.
+
+If just one pair is even, write it as $t^2-a,t^2-b$ and the exchanged pair as $t^2\pm rt+c$, $r\ne0$. We have $ab=-c^2$. On each even factor (43) makes the cube of an exchanged factor constant. Comparing opposite roots gives $ar^2=-3(a+c)^2$ and $br^2=-3(b+c)^2$. Eliminating $r^2$ gives $(a-b)(ab-c^2)=0$, again impossible.
+
+\cont{The exchanged pairs and a test for fixed records}
+
+Finally suppose $Q=\bar P$ and $S=\bar R$. By scaling and (35) write $P=t^2+p_1t+1$, $R=t^2+r_1t+\iota$ with $\iota^2=-1$. Both linear coefficients are nonzero. By (43) the remainders of $(R/t)^3$ modulo $P$ and $(P/t)^3$ modulo $R$ are constant, since $\bar P\equiv-2p_1t$ modulo $P$ and $\bar R\equiv-2r_1t$ modulo $R$. Use
+\[
+ \begin{aligned}
+ R/t&\equiv(1-\iota)t+r_1-\iota p_1\pmod P,\\
+ P/t&\equiv(1+\iota)t+p_1+\iota r_1\pmod R.
+ \end{aligned}\tag{46}
+\]
+Subtracting the linear coefficients after cubing and reducing gives $-2(1+\iota)(p_1^2+\iota r_1^2)=0$. But $(P,Q)=4p_1^2$ and $(R,S)=4\iota r_1^2$ would then have equal nonzero squares, contradicting (35). This proves the corollary. \finish
+
+\subhead{A decision for a given set of records}
+For the first choice, work over an effective algebraically closed field of characteristic zero. Reject if the records are not pairwise coprime or $C$ has a repeated root. Normalize as in Theorem 4. Check (35) and (43), including the requirement $kj\ne0$. Reject if any necessary condition fails.
+
+Compute the pencil by (38), the cubic by (39) and both centers by (42) and its counterpart. Normalize the pairs separately so that $H=tPRL_0-Bf_2$ and $G=tQSL_0-Af_2$ in the affine frame by [1, (35)]. Independent scalings of $(A,G)$ and $(B,H)$ change (31) only by a common scalar.
+
+Require eight distinct projective roots of (40). At each root write (31) as $(X,Y,Z,W)$. The basis is $v_1,v_{12},-v_{15},-v_{14}$, with $v_s$ the indicator of split $s$ modulo constants. Setting the fifth entry to zero gives $(X+Y-W,Y+Z,Z,Z-W,0)$. Undo the source normalization.
+
+Accept only if all eight tuples are primitive, have rank four, have exactly the prescribed split degrees, satisfy the five divisibilities and represent distinct classes up to scale. These checks suffice by definition. Conversely, Theorem 4 and the forced interpolations recover all eight if the bound is attained. Whether any records pass the full test remains open.
+
+\cont{Open questions and references}
+
+\subhead{Local equations}
+At total excess two, decide the case of a single block with $e+1$ minimal generators and $\delta_p=1$ in the range following (21). Equality without a bound on the local generator counts remains open.
+
+\subhead{Real forms and recovery}
+Test the three profiles in (27) for existence and the 54 profiles at $n=12,E=8$ for further exclusions. Decide whether (35)--(44) can hold together with all split conditions in the test on page 31. A uniform bound of seven remains open. The 784 choices at total real multiplicity two retain the previous bounds. Realization at total real multiplicity two, four or six remains open.
+
+\subhead{Reproduction}
+Run the following command in a clean extraction to check the finite steps and selected identities. The proofs also use the cited results.
+
+\texttt{python -B code/replay.py -{}-full}
+
+\subhead{References}
+\begingroup\linespread{1.07}\small\selectfont\raggedright
+\par\hangindent=2.1em\noindent\makebox[2.1em][l]{\key{[1]}}Okino, K. (2026). Generative Structural Theory v3.177 — Residual Degree at Least Eight for Real Binary Forms of Degree Twelve at Gap Six. SD Lab LLC. \bref{10.5281/zenodo.25716377}\par\smallskip
+\par\hangindent=2.1em\noindent\makebox[2.1em][l]{\key{[2]}}Okino, K. (2026). Generative Structural Theory v3.176 — Real Pole Signs at Gap Six and Recovery of Five Binary Nonics. SD Lab LLC. \bref{10.5281/zenodo.25716318}\par\smallskip
+\par\hangindent=2.1em\noindent\makebox[2.1em][l]{\key{[3]}}Okino, K. (2026). Generative Structural Theory v3.175 — A Residual Degree Bound at Gap Six and Recovery of Five Binary Nonics. SD Lab LLC. \bref{10.5281/zenodo.25707401}\par\smallskip
+\par\hangindent=2.1em\noindent\makebox[2.1em][l]{\key{[4]}}Okino, K. (2026). Generative Structural Theory v3.174 — A Necessary Collision at Gap Six and Recovery of Five Binary Nonics from Five Quadratic Records. SD Lab LLC. \bref{10.5281/zenodo.25707388}\par\smallskip
+\par\hangindent=2.1em\noindent\makebox[2.1em][l]{\key{[5]}}Okino, K. (2026). Generative Structural Theory v3.173 — A Sharp Uniform Degree Bound for Five Real Binary Forms and Recovery from Five Quadratic Records. SD Lab LLC. \bref{10.5281/zenodo.25707361}\par\smallskip
+\endgroup
+\end{document}
