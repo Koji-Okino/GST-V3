@@ -1,0 +1,368 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=29mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{colortbl}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.125 — Seven Remaining Orders and Endpoint Restrictions for Five Binary Forms of Degree Nine},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25530358},pdfkeywords={Binary forms, Vandermonde products, Double roots, Conjugate roots, Integer certificates, Scale fibers, Resultants}}
+% Preserve large parentheses when the PDF is copied as text.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.125}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 23 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{7pt}\setlength\emergencystretch{1.5em}\linespread{1.28}\raggedbottom\renewcommand{\arraystretch}{1.23}
+\setlength\abovedisplayskip{9pt}\setlength\belowdisplayskip{9pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{\mbox{DOI #1}}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Res}{\operatorname{res}}
+\setcounter{MaxMatrixCols}{13}\begin{document}
+\frenchspacing\lefthyphenmin=3\righthyphenmin=3\clubpenalty=9000\widowpenalty=9000\displaywidowpenalty=9000
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.125\par}
+
+
+{\sffamily\bfseries\color{ink}\fontsize{15.5}{20}\selectfont Seven Remaining Orders and Endpoint Restrictions\\for Five Binary Forms of Degree Nine\par}
+\medskip
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25530358}\par}
+\subhead{Abstract}
+Consider five distinct real binary forms of degree nine, including zero, with gcd one. Suppose the gcd of their ten triple Vandermonde products has degree greater than 18. If exactly two quadratic splits have double roots, there are exactly seven real split points. Both doubled splits contain label 5 in their smaller blocks. We reduce the list of signed orders from 38 to 7 in the chosen representatives. Evaluating residual factors at nonreal roots gives new equations and triangle inequalities. The exclusion trees have 101,008 leaves with integer certificates.
+
+For a complex scale fiber of length three, the two endpoint triples can agree in at most one coordinate. We also obtain four restrictions when an auxiliary affine polynomial is constant. The existence of a real realization remains open.
+
+\subhead{Two kinds of equality}
+The first question concerns equality in the lower bound of seventeen distinct split roots [2, Theorem 1]. Equality would require exactly two quadratic factors with double roots. Our calculation starts with the 38 signed orders of [1, Theorem 1]. It couples absolute values at real marks to evaluations at one root of each nonreal conjugate pair.
+
+The second question concerns the upper bound of three for the length of a complex scale fiber. Here the split degrees are fixed, with no condition on the number of real roots. We test equalities between the two endpoint triples and examine the case in which an auxiliary polynomial is constant.
+
+\panel{The arguments for the two questions use separate hypotheses. A bound on signed orders alone does not count the geometric realizations of an order.}
+
+\sect{Real marks and conjugate pairs}
+Write $F_1,\ldots,F_5$ for the forms in the abstract. Assume
+\[
+\deg\gcd_{i<j<k}\big((F_i-F_j)(F_i-F_k)(F_j-F_k)\big)>18.\tag{1}
+\]
+Use the pairwise coprime splits of [2, Section 1]. Write $B_C$ for the smaller block of a split $C$. For \texttt{ABFGHIJKLMNO} these blocks are $1,2,12,13,14,15$, $23,24,25,34,35,45$ in order. The quadratic splits are \texttt{FHIJLNO}. The others are linear.
+
+\panel{\key{Theorem 1.} If exactly two quadratic splits have double roots, there are exactly seven distinct real split points. The only possible pairs of doubled splits are $IN,IO,LN,LO,NO$. At most seven of the 38 signed orders in [1, Theorem 1] remain.}
+
+\key{Starting list.} Take exactly two double roots. A word lists distinct real marks in a half-turn of lifts from $A$. Upper case means that the smaller block has higher value. Doubled letters are specified separately. The input from [1] has 35 seven-mark orders in row 2 and three nine-mark orders.
+\[
+\begin{array}{c|c|c|c}
+\text{index}&\text{row}&\text{word}&\text{doubles}\\\hline
+35&4&\mathtt{AoGkIINbM}&NO\\
+36&7&\mathtt{AoGkNhNbM}&HO\\
+37&8&\mathtt{AlGNfNkbM}&FL
+\end{array}\tag{2}
+\]
+Fix a real lift of each real mark and conjugate lifts $z_D,\bar z_D$ for each absent quadratic $D$. Write $[i,j]$ for the determinant of two lifts. For each real slot or chosen nonreal root $P$, set $V_P=\log|\Delta_P|$ using the difference of the two block values, smaller block first. In addition to $L_{ij}=\log|[i,j]|$ at real marks use
+\[
+L_{iD}=2\log|[i,z_D]|,\qquad
+C_{DE}=\log\big|[z_D,z_E][z_D,\bar z_E]\big|.\tag{3}
+\]
+Here $D\ne E$. Conjugation and skew symmetry give $C_{DE}=C_{ED}$. Distinct marks and nonzero block differences make all logarithms finite.
+
+\sect{Evaluation at a nonreal root}
+Take the 165 primitive contrasts of [1, (5)]. Thus $\sum v_i=0$, $|v_i|\le2$ and the first nonzero entry is positive. Write $P_v=\sum v_iF_i$, $b_C=\sum_{i\in B_C}v_i$, $D_v=\prod_{b_C=0} C$. A split is visible if $b_C\ne0$. At every root $P$ of $C$ we have $P_v(P)=b_C\Delta_P$. By [2, Section 1], $D_v$ divides $P_v$ with full multiplicities.
+
+\key{Lemma 1.} For every visible real mark $i$ use twice the expression in [1, (6)]. For a visible nonreal mark $z_D$ use the second line below. In both sums $j$ runs over invisible real marks, with multiplicities $m_j$, and $E$ over invisible absent quadratics.
+{\small
+\[
+\begin{aligned}
+U_i&=2V_i+2\log|b_{C_i}|-2\sum_j m_jL_{ij}-2\sum_E L_{iE},\\
+U_D&=2V_{z_D}+2\log|b_D|-\sum_j m_jL_{jD}-2\sum_E C_{DE}.
+\end{aligned}\tag{4}
+\]}
+If $P_v/D_v$ is constant, all these values agree. If it is linear with root $R$, then $U_P=2\log|[P,R]|+c_v$ with one constant for all visible marks, using $P=z_D$ for the second line.
+
+\key{Proof.} Factor every invisible split into brackets using the fixed lifts. At a real mark each invisible conjugate pair gives a squared absolute value. At $z_D$ the two absolute values can differ, and their product contributes $C_{DE}$ before doubling. Subtracting these contributions leaves twice the logarithm of the absolute residual evaluation up to the same factorization constant. A visible evaluation is nonzero, so a linear residual root cannot equal a visible mark. \finish
+
+For a visible absent $D$ and two distinct visible real slots $i,j$, put
+{\small
+\[
+\begin{gathered}
+2\log X=U_D+2L_{ij},\qquad 2\log Y=U_i+L_{jD},\\
+2\log Z=U_j+L_{iD}.
+\end{gathered}\tag{5}
+\]}
+For a linear residual these are the three absolute bracket products of $R,z_D,i,j$, up to one common positive factor. Indeed, with $z=z_D$ we have
+\begin{equation*}
+[z,R][i,j]-[z,i][R,j]+[z,j][R,i]=0.
+\end{equation*}
+Each product is a signed sum of the other two, giving all three triangle inequalities. The argument permits $R$ to coincide with an invisible real mark.
+
+\sect{Integer proofs of the exclusions}
+Retain the common rows and triangles of [1, Sections 1--4]. Append the constant-residual equations from (4) and the oriented triangles from (5). Only the real configurations receive the arithmetic--geometric mean rows of [1, (8)].
+
+\key{Branches.} For a positive triple with $X\le Y+Z$, choose positive integers $a,b$ and put $m=a+b$. Use
+{\small
+\[
+\begin{gathered}
+aX\le mY\quad\text{or}\quad bX\le mZ,\\
+u(k)=\min\{j\in\mathbb Z_{\ge0}: 2^jk^{256}\ge m^{256}\}.
+\end{gathered}\tag{6}
+\]}
+If both inequalities failed, addition would give $X>Y+Z$. On the first branch impose $256\log(Y/X)+u(a)\log 2\ge0$, and on the second use $Z,b$. This rounds outwards. Double the rows for nonreal triangles. The stored weights may vary freely between nodes.
+
+\key{Leaf test.} With strict rows $S$, equations $E$ and weak rows $W$ including the path, each leaf supplies an integer identity
+{\small
+\[
+\sum s_iS_i+\sum e_iE_i+\sum w_iW_i=0,\qquad
+s_i,w_i\ge0,\qquad\sum s_i>0.\tag{7}
+\]}
+The sum would be positive at a solution. Thus every checked tree excludes its initial order by induction. The input indices start at zero.
+{\small
+\[
+\begin{gathered}
+\begin{array}{c|rrrr|r}
+&\text{real}&\text{linear}&\text{nonreal}&\text{mixed}&\text{leaves}\\\hline
+\text{count}&3\,221&8\,420&22\,723&66\,626&101\,008
+\end{array}\\
+38-18-13=7.
+\end{gathered}\tag{8}
+\]}
+
+For row 2, reverse the lift from old $B$, change case across the seam and relabel by $(12)(34)$ as in [2, Section 2]. Normalize the first letter to upper case. Three of the 35 entries are invariant, so there are 19 orbits. The 18 trees include all three cases in (2). Reflection excludes 13 further orders. The four node columns count real quadruples, real residual triples, triangles from [1, (9)] and mixed triangles (5), respectively.
+
+In every surviving word, $A,B,G,K,M$ and the two doubled letters occur once each. The other five quadratic splits each have a nonreal conjugate pair. The smaller blocks of both doubled splits contain 5, and at least one contains 3 or 4. The linear pair splits form the path $1,3,4,2$ with 5 isolated. Its only symmetries are the identity and $(12)(34)$, which preserve these restrictions. \finish
+
+\sect{The algebra of a scale fiber}
+We now work over $\mathbb C$ on the normalized scheme for the same split degrees. Use [2, Section 4]. Fix $u,v,[x:p:y:q]$ and choose a representative with
+{\small
+\[
+\begin{gathered}
+uvxpyq\ne0,\qquad K_0=(1+u^2)x+(1-2u)p=(1+v^2)y+(1-2v)q,\\
+\ell=K_0+p+q-2x-2y,\qquad I=t(t-1)+r((1-t)x+tq),\\
+L=t(t-1)+r((1-t)p+ty).
+\end{gathered}\tag{9}
+\]}
+Here $r\ne0$ is the scale. Multiplying the representative by a nonzero scalar divides $r$ by that scalar and preserves the fiber length. Each fiber has length at most three.
+
+\key{Standing assumption for Sections 4--6.} Suppose the length is three. The algebra is $\mathbb C[r]/(\Gamma)$ for a monic cubic with $\Gamma(0)\ne0$. For the affine polynomials $a,b,c,d,h,j$ of [2, (32)--(33)] write $f=f_0+rf_1$ and $[f,g]=f_0g_1-f_1g_0$. Set
+{\small
+\[
+\begin{aligned}
+Z&=h(j+\ell)-\ell r(b-a),& \mathcal F&=h(ad-bc)-\ell ab,\\
+\mathcal G&=aZ-h^2c,&\mathcal J&=b(Z+\ell h)-h^2d.
+\end{aligned}\tag{10}
+\]}
+By [2, Theorem 3], $\mathcal G,\mathcal J$ are nonzero scalar multiples of $\Gamma$. Also $\mathcal G_0\mathcal J_0\ne0$, $[h,a][h,b][a,c]\ne0$ and $(ux-p)(vy-q)\ne0$. We have $K_0\ell\ne0$ by [2, after (31)].
+
+By [1, (18)--(20)] we have $\mathcal J=k\mathcal G$, $\mathcal F=s\mathcal G$ and $b=ka+sh$, with $k\ne0,1$. If $h_1=0$ then $s=0$. The arguments below use divisibility in the fiber algebra, including multiplicities.
+
+\panel{The next two theorems give necessary conditions for length three. They leave open whether a fiber of this length exists.}
+
+\sect{Equalities between the two endpoints}
+
+\panel{\key{Theorem 2.} If a complex scale fiber has length three, at most one of the following equalities can hold.
+\[
+u=v,\qquad x=y,\qquad p=q.\tag{11}
+\]}
+
+\key{Proof.} By [2, (36)--(37)], $x\ne p$ and $y\ne q$. By [2, (34)--(35)], the monic cubic $\Gamma$ divides all three scale polynomials. Put
+\[
+\Theta=h_1\mathcal F-b_1\mathcal G+a_1\mathcal J,\qquad
+r\Theta=-h_0\mathcal F+b_0\mathcal G-a_0\mathcal J.\tag{12}
+\]
+The second identity follows from $h\mathcal F=b\mathcal G-a\mathcal J$. Thus $\deg\Theta\le2$. Since $\Gamma$ divides $\Theta$, we obtain $\Theta\equiv0$ even for a nonreduced fiber.
+
+\key{Reflected quadratics.} Suppose $x=y$ and $p=q$, so $I(t)=L(1-t)$. If $u=v$, reflection gives $a=b$ by [2, after (37)]. Then $b=ka+sh$ and $[h,a]\ne0$ force $k=1$, contrary to [1, Section 5]. Thus $u\ne v$. The endpoint relation yields $(u+v)x=2p$. Normalize $x=y=2$ and put $p=q=S=u+v$, $P=uv$.
+
+Divide each $[r^i]\Theta$, $0\le i\le2$, by $(S-2)^2$. Exact division gives three symmetric polynomials. Express them in $P,S$. The reduced lexicographic basis over $\mathbb Q$ with $P>S$ has three elements. Its last element and a zero remainder are
+{\small
+\[
+\begin{gathered}
+S^3(S-2)(S-1)(S^2-4S+8)(S^2-2S-4)^5,\\
+\operatorname{rem}\big((S(S-2)(S^2-4P))^4\big)=0.
+\end{gathered}\tag{13}
+\]}
+This contradicts $S=p\ne0$, $S-2=p-x\ne0$ and $S^2-4P=(u-v)^2\ne0$. The file \texttt{reflected125.py} checks these operations.
+
+\cont{Two exceptional cases when $u=v$}
+
+Suppose $u=v$. The endpoint relation becomes
+\[
+(1+u^2)(x-y)=(2u-1)(p-q).\tag{14}
+\]
+If $x=y$, then $p\ne q$ by the first case, so $u=1/2$. If $p=q$, then $x\ne y$, so $u^2=-1$. Complex conjugation exchanges the latter two values and preserves length. After scaling, it suffices to check
+\[
+\begin{array}{c|cccc}
+u=v&x&y&p&q\\\hline
+1/2&1&1&U&V\\
+\sqrt{-1}&U&V&1&1
+\end{array}\tag{15}
+\]
+
+Write $H$ for the determinant $H_0'=[D,E,C]$ of [3, (7)--(11)]. Each row is affine in $r$ and annihilates the same column with last entry one on the scheme. Multiplication by the adjugate shows that $H$ vanishes in the fiber algebra. Its degree is at most three. It is a scalar multiple of $\mathcal G$, possibly zero.
+
+Write $H_i=[r^i]H$ and $\Theta_i=[r^i]\Theta$. Set $\Delta=H_1\mathcal G_0-H_0\mathcal G_1$. In each row of (15), take the three resultants
+{\small
+\[
+R_f=\operatorname{Res}_{U}(\Theta_0,f),\quad
+f=\Theta_1,\Theta_2,\Delta,\qquad
+\operatorname{monic\ gcd}_f R_f=(V-1)^2.\tag{16}
+\]}
+Their degrees in $V$ are $48,54,47$ in this order. The calculation in \texttt{axes125.py} uses $\mathbb Q$ in the first row and $\mathbb Q(\sqrt{-1})$ in the second. A solution makes all three resultants vanish, so $V=1$. This gives $y=q$ in both rows, a contradiction. \finish
+
+In particular, if $u=v$ at length three then $(2u-1)(1+u^2)\ne0$ and $xq-yp=(q-p)K_0/(1+u^2)\ne0$.
+
+\sect{Restrictions in the constant case}
+\key{Theorem 3.} Suppose the scale fiber has length three and $h_1=0$. With $k$ as in [1, (18)], we have
+\[
+\begin{gathered}
+u^2x\ne v^2y,\qquad 2(x+y)\ne p+q,\\
+a_0b_0\ne0,\qquad k\ne-y^2/x^2.
+\end{gathered}\tag{17}
+\]
+Thus the proportional affine polynomials $a,b$ have a common zero away from the origin, since $a_1b_1\ne0$ by [1, (20)].
+
+\key{Proof.} Put $m=u^2x$, $n=v^2y$. Recall $h=-K_0\ne0$ and $k\ne0$. By [1, (18)--(20)] and [2, (37)] we have
+\[
+\begin{gathered}
+b=ka,\qquad e=d+b=kc+\delta b,\\
+c=x^2(1-nr),\qquad e=-y^2(1-mr),\\
+\delta=1+\ell/h=\frac{2x+2y-p-q}{K_0}.
+\end{gathered}\tag{18}
+\]
+Taking brackets with $c$ gives $m=n$ exactly when $\delta=0$, since $[b,c]=k[a,c]\ne0$ by [2, (36)]. In that case $k=-y^2/x^2$.
+
+Expanding [2, (31)--(33)] gives the following coefficients. We use the slopes $a_1,b_1$ in [1, (21)] as well.
+{\small
+\[
+\begin{aligned}
+a_0&=(u^2-1)p^2+2u(1-u)px-x^2,\\
+b_0&=(v^2-1)q^2+2v(1-v)qy-y^2,\\
+h_1&=a_0+b_0+2\big((u^2+v^2)xy-(u+v)pq+py+qx\big).
+\end{aligned}\tag{19}
+\]}
+In both eliminations a common finite root forces a vanishing resultant. Even if a leading coefficient vanishes, the vector of powers of that root ending in 1 lies in the kernel of the Sylvester matrix with shifted coefficient rows.
+
+\cont{The case of equal slopes}
+Suppose $m=n$. Normalize $x=1$. Since $\delta=0$, we may put
+\[
+\begin{gathered}
+z=u/v,\qquad y=z^2,\qquad q=2(1+z^2)-p,\\
+U=zp-q,\qquad V=1+p-y-q,\qquad 2Uv=V .
+\end{gathered}\tag{20}
+\]
+The last equality is the endpoint equation. Dividing $b_1+z^4a_1=0$ by $v^2$ gives
+\[
+E=(q+z^6p)(2z^2-pq)+2z^6=0.\tag{21}
+\]
+In $b_0+z^4a_0$ and $h_1$ substitute (20) and $u=zv$. Replace each $v^i$ by $V^i(2U)^{2-i}$ for $0\le i\le2$, obtaining $F_*,G_*$. Both vanish. Indeed this operation multiplies the values by $(2U)^2$ and is valid even for $U=0$.
+
+\key{Elimination.} The resultants in $p$ of $E$ with $F_*,G_*$ have degrees 56 and 50 in $z$. Taking the monic gcd over $\Q$ gives
+{\small
+\[
+\begin{gathered}
+\gcd\big(\operatorname{Res}_p(E,F_*),\operatorname{Res}_p(E,G_*)\big)=z^4(z^2+1)^2,\\
+F_*\equiv-16p^3z(p-1)\pmod{z^2+1}.
+\end{gathered}\tag{22}
+\]}
+Since $pz\ne0$, we obtain $z^2+1=0$ and $p=1=x$, contrary to [2, (36)--(37)]. Thus $m\ne n$ and $\delta\ne0$.
+
+By (18), $k=-y^2/x^2$ is now equivalent to $b_0=0$. Since $b=ka$, it remains to exclude $a_0=b_0=0$.
+
+\cont{The case of zero endpoint constants}
+Suppose $a_0=b_0=0$. Normalize $p=1$. Write $X=x$, $Y=y/q$, $K=(1+u^2)X+1-2u$ and $H=(1+v^2)Y+1-2v$. Then $K=qH\ne0$. Set
+{\small
+\[
+\begin{aligned}
+A&=u^2-1+2u(1-u)X-X^2,& M&=u^2(2XY-1)+v^2X^2Y,\\
+B&=v^2-1+2v(1-v)Y-Y^2,& N&=v^2(2XY-1)+u^2XY^2 .
+\end{aligned}\tag{23}
+\]}
+Thus $(a_0,b_0)=(A,q^2 B)=(0,0)$ and $(a_1,b_1)=(qM,q^2 N)$. Using $k=-q^2Y^2/X^2$, the equations $h_1=0$, $b_1=ka_1$ and $e_1=kc_1+\delta b_1$ give respectively
+{\small
+\[
+\begin{aligned}
+R&=(u^2+v^2)XY-u-v+X+Y=0,\\
+C&=X^2NH+KY^2M=0,\\
+D&=((2X-1)H+(2Y-1)K)N-KY^2(u^2XH-Kv^2Y)=0 .
+\end{aligned}\tag{24}
+\]}
+Put $L(T)=\operatorname{Res}_Y(\operatorname{Res}_X(T,A),B)$ and $P_T=\operatorname{Res}_v(L(R),L(T))$. For $T=C,D$ the degrees in $u$ are 476 and 472. The monic gcd is
+{\small
+\[
+\gcd(P_C,P_D)=u^{40}f(u)^4g(u)^3,\quad f(u)=u^2-2u+2,\quad g(u)=u^2-u-1.\tag{25}
+\]}
+Interchanging $(u,X)$ and $(v,Y)$ exchanges $A,B$ and fixes $R,C$. Write $D'$ for the image of $D$. Direct expansion gives
+\begin{equation*}
+KY^2D'+HX^2D=\big((2X-1)H+(2Y-1)K\big)C.
+\end{equation*}
+Since $KY^2\ne0$, equations (24) imply $D'=0$. Applying (25) after this interchange gives $f(v)g(v)=0$, just as $f(u)g(u)=0$ since $uv\ne0$.
+
+Adjoin one factor for each endpoint to $A,B,R,C,D$. In lex order $X>Y>u>v$ both mixed pairs give the unit ideal. The pair $(f,f)$ forces $X=Y=1$ and $(g,g)$ forces $u=v$, $X=Y=v-1$. Thus $x=p$ or $ux=p$, contradicting [2, (36)--(37)]. \finish
+
+{\small \texttt{constant125.py} checks (22). For (25), \texttt{zero125.py} uses exact interpolation through the Sylvester degree bound 576, checking both degrees in $v$ at every integer from 2 to 578. It also verifies the reflection identity and the four bases.}
+
+
+\cont{Surviving orders and verification}
+\key{Remaining candidates.} Indices refer to the 38 orders of [1], starting at zero. All seven orders are in row 2. They form four reflection orbits. Only order 30 is fixed. Invariance of a word under reflection does not imply a fixed realization.
+\par\smallskip
+\begin{center}\small
+\begin{tabular}{rllr}\toprule
+Index & Signed order & Doubles & Mirror index\\\midrule
+0 & \texttt{AGNkIbM} & IN & 26\\
+1 & \texttt{AGNkbMi} & IN & 19\\
+19 & \texttt{AGokblM} & LO & 1\\
+22 & \texttt{AlGkNbM} & LN & 29\\
+26 & \texttt{AlGokbM} & LO & 0\\
+29 & \texttt{AoGkIbM} & IO & 22\\
+30 & \texttt{AoGkNbM} & NO & 30\\
+\bottomrule\end{tabular}
+\end{center}
+\key{Verification.} Two programs reconstruct the rows from the signed orders and verify all integer sums. Both use the same multipliers. The trees contain 6,420,785 nonzero multipliers and have maximum depth 38. The archive specifies the test indices and records the results. Whether any of the seven orders can be realized remains open.
+
+The polynomial checks use exact arithmetic over the rationals and the Gaussian rationals. We compute the scale polynomials from the endpoint quotients of [2]. The scale bound and the initial 38 orders enter as prior results.
+
+\subhead{References}
+{\small\raggedright
+[1] Okino, K. (2026). Generative Structural Theory v3.124 --- Thirty-Eight Orders and Three Excluded Ratios for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25530320}\par
+[2] Okino, K. (2026). Generative Structural Theory v3.123 --- Seventeen Distinct Split Roots for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25530280}\par
+[3] Okino, K. (2026). Generative Structural Theory v3.120 --- Scale Fibers, Residual Curves and Double Roots for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25507327}\par
+}
+\end{document}

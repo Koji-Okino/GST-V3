@@ -141,6 +141,14 @@ jobs:
         run: |
           python -B -c "import sys, numpy; print('Python:', sys.executable); print('NumPy:', numpy.__version__)"
 
+      - name: Fetch Git LFS data for the selected GST version
+        if: ${{ matrix.version == 'v3.125' }}
+        env:
+          GST_VERSION: ${{ matrix.version }}
+        run: |
+          git lfs install --local
+          git lfs pull --include="$GST_VERSION/**" --exclude="" origin
+
       - name: Verify SHA-256 checksums
         working-directory: ${{ matrix.version }}
         run: sha256sum -c SHA256SUMS.txt
