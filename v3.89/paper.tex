@@ -1,0 +1,342 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=22mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.89 — Root Comparisons and Twenty-Five Candidate Profiles in Degree Nine for Five Binary Forms},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25361301},pdfkeywords={Binary forms, Vandermonde products, Polynomial gcd, Split multiplicities, Real projective line, Signed cyclic orders, Plücker relations, Wronskians}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.89}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 19 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.07}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.89\par}
+{\sffamily\bfseries\color{ink}\fontsize{19}{23}\selectfont Root Comparisons and Twenty-Five Candidate\\Profiles in Degree Nine for Five Binary Forms\par}
+\medskip
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25361301}\par}
+
+\subhead{Abstract}
+For five distinct real binary forms of degree nine, let $v$ be the degree of the gcd of their ten triple Vandermonde products. Assume one form is zero and their gcd is one. If $v>18$, at least nine of the ten pair factors are nonconstant. A pair factor can be constant only between labels of equal singleton degree. We compare roots on two arcs of the real projective line, combine inequalities for absolute determinants, and use partial fractions and Wronskians. The tests reduce the 54 profiles and 725,978 signed cyclic orders of GST v3.88 to 25 profiles and 3,824 orders. Whether any of these profiles is realizable remains open.
+
+\subhead{Setting}
+Take $F_1,\ldots,F_5\in\R[X,Y]_9$ as above, with $F_1=0$. Put $T_{ij}=F_i-F_j$ and
+\[
+ \mathcal V=\gcd_{i<j<k}(T_{ij}T_{ik}T_{jk}),\qquad v=\deg\mathcal V. \tag{1}
+\]
+Each projective root of $\mathcal V$ divides the labels into two classes of equal values within each class. Assign its full multiplicity to the smaller class. The totals for $\{i\}$ and $\{i,j\}$ are $d_i$ and $m_{ij}$, respectively. Write $d=\sum_i d_i$. Repeated roots are allowed.
+
+\panel{\key{Theorem 1.} If $v>18$, then $v=19$, $d\in\{2,3,4\}$, $d_i\in\{0,1\}$ and $m_{ij}\le3$. Moreover,
+\[
+ \#\{ij:i<j,\ m_{ij}>0\}\ge9,\qquad m_{ij}=0\ \Longrightarrow\ d_i=d_j. \tag{2}
+\]
+Up to relabelling, the multiplicities belong to the 25 rows of Section 10. There are 12, 8 and 5 rows for $d=2,3,4$, respectively.}
+
+\subhead{What is counted}
+The numerical bounds preceding (2) are from [1]. Its 725,978 signed cyclic orders reduce to 3,824 here. These words record distinct real split roots of odd multiplicity. We count both orientations, retaining label symmetries within each profile. Section 3 gives a short proof of the first inequality in (2) using only sixteen of the original words. The full reduction uses integer certificates.
+
+\sect{Split roots and observations}
+Assume $v>18$ throughout. At a complex projective root of $\mathcal V$, three distinct values would give a nonzero triple product, while one value would give a common zero. Every triple contains a within-class pair, and every such pair extends to a triple with a label from the other class. Thus the order $r$ of $\mathcal V$ equals the minimum within-class order of a difference. In a local coordinate $t$ at a split $A$ we have
+\[
+ F=u(t)\mathbf1+z(t)\mathbf1_A+t^r W(t),\qquad z(0)\ne0. \tag{3}
+\]
+Collect the factors of order $r$ in a real form $L_A$, possible by conjugation. Write $D_i=L_{\{i\}}$, $b_{ij}=L_{\{i,j\}}$, $D=\prod_iD_i$ and $B=\prod_{i<j}b_{ij}$. The $L_A$ are pairwise coprime. Their degrees $w_A$ form a profile in the order
+\[
+ 1,\ 2,\ 3,\ 4,\ 5,\quad 12,\ 13,\ 14,\ 15,\ 23,\ 24,\ 25,\ 34,\ 35,\ 45 . \tag{4}
+\]
+Write $q_{ij}=\deg R_{ij}$, where for $i<j$ the residual is defined by
+\[
+ T_{ij}= R_{ij}\!\!\prod_{A:\,|A\cap\{i,j\}|\ne1}\!\! L_A. \tag{5}
+\]
+The residual may share roots with the prescribed factors. We use [1, Theorem 1 and Section 13] for the 54 profiles. Formula (5) recovers each residual degree.
+
+As in [1, Section 1], order the singleton degrees nonincreasingly and choose the lexicographically least pair vector among the remaining labellings. Thus $d_1=\cdots=d_d=1$. Subtracting the new first form from all five restores $F_1=0$ and preserves every difference. The gcd stays one because the original zero form makes the gcd of all differences one.
+
+\subhead{Linear and quadratic observations}
+Let $H$ be a nonzero homogeneous polynomial of degree $a=1$ or $2$ in the four coordinates $F_i-F_5$, $1\le i\le4$. By [2, Theorem 1], $H(F)$ is nonzero. Indeed the change from the coordinates with $F_1=0$ is invertible, and a linear relation would also give a quadratic one. Set $H_A=H(\mathbf1_A)$ in these difference coordinates. Let $\mu_A$ be zero if $H_A\ne0$, one if $H_A=0$ and the gradient is nonzero, and two otherwise. By (3) and Taylor expansion,
+\[
+ H(F)=R_H\prod_A L_A^{\mu_A},\qquad q_H=\deg R_H=9a-\sum_A\mu_Aw_A. \tag{6}
+\]
+At a real split $A$ visible to $H$, meaning $H_A\ne0$, the value of $H(F)$ is $z(0)^aH_A$. Both its sign and its magnitude will be used.
+
+\sect{The initial signed cyclic orders}
+Mark every distinct real projective root of odd order of $\mathcal V$. Choose a continuous half-turn of the unit circle, starting just before the unique root of $D_1$. Write $p_i$ for the lifted points in order, $0\le i<\ell$, with split $A_i$ and sign $s_i=\sgn z_i$, where $z_i$ is the value in (3) at $p_i$. Normalize $s_0=1$ by a common sign. Encode (4) by A through O for positive signs and a through o for negative signs.
+
+If $c_A$ letters have split $A$, then $w_A-c_A$ is nonnegative and even. In particular $\ell$ is odd. Write $[p,u]$ for the determinant of the two columns. The factor
+\[
+ U_A(u)=L_A(u)\bigg/\prod_{i:A_i=A}[p_i,u],\qquad \deg U_A=w_A-c_A \tag{7}
+\]
+can include nonreal roots, even real roots and extra even multiplicities at marked roots. All real orders of $U_A$ are even.
+
+\subhead{A charge on an open interval}
+At visible letters use the signs $s_i^a\sgn H_{A_i}$. Between consecutive visible letters multiply the earlier sign by $(-1)^{\sum\mu_{A_j}}$, summing over intervening letters. Charge one if this disagrees with the later sign. On closing, multiply the returning observation by $(-1)^a$ since $\deg H(F)=9a$. Include the closing interval for a single observation. With none, count zero.
+
+By (6) and (7) each charge requires a zero of odd order of $R_H$ in that open interval. Thus more than $q_H$ charges are impossible. With exactly $q_H$ charges we call $H$ saturated. All residual roots are then simple and real, one in each charged interval. A residual root may coincide with an invisible letter.
+
+\subhead{The tests inherited from [1, Sections 8--10]}
+Use the 45 planes with coefficient vectors given by permutations of $(1,-1,0,0,0)$, $(1,1,-1,-1,0)$ and $(-2,-1,1,1,1)$ up to sign. When $d=2$ and $m_{12}=1$, the six differences joining labels $1,2$ to $3,4,5$ require zero charges. For a quartet with two matchings of zero residual degrees, change colour at every letter of those two matchings. In the third matching count at most $\lfloor h/2\rfloor$ letters of each colour, where $h$ is the common sum of pair degrees in each of the first two matchings. Apply this to every choice of the two matchings.
+
+\sect{The unique profile with eight pair factors}
+Only one row of [1, Section 13] has exactly eight nonconstant pair factors. Its profile and residual degrees are
+\[
+ \mathtt{111100021122223},\qquad \mathtt{0000020202}. \tag{8}
+\]
+Ignore the signs in the sixteen orders for this profile. If $35$ occurs, exchange labels $2$ and $3$. This preserves both strings in (8). Indeed the only entries exchanged are $2\leftrightarrow3$, $12\leftrightarrow13$, $24\leftrightarrow34$ and $25\leftrightarrow35$, and the corresponding degrees agree in each case.
+
+Cut at the unique occurrence of $23$ and choose the direction with $3$ before $2$. Delete $1$ and all occurrences of $45$. In all sixteen cases the remaining list is
+\[
+ 14,\ 25,\ 3,\ 34,\ 4,\ 24,\ 2,\ 34,\ 15,\ 24,\ 25,\ 14 . \tag{9}
+\]
+The list is checked from the words in \texttt{results/example.txt}. Put the root of $b_{23}$ at infinity, and take the affine coordinate increasing along (9). In this chart choose monic representatives of
+\[
+ P=b_{35},\quad Q=b_{25},\quad R=b_{15}b_{23},\quad u_i=D_i b_{i4}\quad(1\le i\le3). \tag{10}
+\]
+Their affine degrees are $2,2,1$ and $3$ for each $u_i$. Factors of degree zero are absorbed into constants.
+
+\subhead{Two identities with fixed leading coefficients}
+All six residual degrees on $1235$ vanish. In the Plücker relation for this quartet, cancellation by (5) gives a relation among $P^2,Q^2,R^2$ with nonzero real coefficients, since $b_{12},b_{13}$ are constant. Comparing leading coefficients and evaluating at a root of $Q$ gives
+\[
+ P^2-Q^2=cR^2,\qquad c>0 . \tag{11}
+\]
+Also, after division by $D_4 b_{45}$ the three differences $T_{12},T_{13},T_{23}$ are nonzero constant multiples of $Pu_3,Qu_2,Ru_1$, respectively. The first two have degree five and the third has degree four. Comparing leading coefficients in $T_{12}-T_{13}+T_{23}=0$ gives
+\[
+ Pu_3-Qu_2=\lambda Ru_1,\qquad \lambda\ne0. \tag{12}
+\]
+
+Let $x$ be the last root labelled $14$ in (9). By (11), the monic $P$ is positive to the right of the last root of $Q$. Coprimality gives $R(x)\ne0$, so $P(x)>Q(x)>0$. Each of the three ordered roots of $u_3$ precedes the corresponding root of $u_2$, all to the left of $x$. Hence $u_3(x)>u_2(x)>0$. The left side of (12) is positive and $u_1(x)=0$. This excludes (8). \finish
+
+\sect{Comparing products on the two arcs}
+For distinct visible positions $x,y$ consider the function
+\[
+ \rho_{xy}(p)=\left|\frac{[p_x,p]}{[p_y,p]}\right|. \tag{13}
+\]
+On each of the two arcs followed from $p_x$ to $p_y$, this function increases strictly from zero to infinity. Indeed the signed ratio is a projective coordinate taking the two endpoints to zero and infinity. A real linear factor vanishing at $p$ contributes precisely (13) to the absolute ratio of values at the endpoints.
+
+\subhead{A comparison lemma}
+Take two lists of saturated planes $H_1,\ldots,H_r$ and $G_1,\ldots,G_r$, all visible at $x,y$. For every $A$ with $w_A>c_A$, require the two lists to contain equally many planes invisible at $A$. The factors $U_A$ of (7) cancel between the products. The other roots on each side now consist of one root at every invisible letter for each plane, and one root in each charged open interval of that plane.
+
+Suppose that on each arc the two sides have equal counts and that the $H$ roots can be paired to the $G$ roots so that each $H$ root is at least as far along the arc. Then
+\[
+ \prod_{j=1}^r |(H_j)_{A_x}(G_j)_{A_y}|
+ \ \ge\ \prod_{j=1}^r |(G_j)_{A_x}(H_j)_{A_y}| . \tag{14}
+\]
+The inequality is strict if one comparison is strict. To see this, multiply (13) over the paired roots. All constant factors cancel in each endpoint ratio, and $|z_x/z_y|^r$ cancels between the two lists. The cancelled factors are nonzero at the endpoints by visibility. This proves both forms of (14).
+
+\subhead{An integer test for the pairing}
+Number the letters on each arc from zero at $x$. A known root at position $t$ gets rank $3t$. Give a root in the open interval $(i,j)$ rank $3i+1$ on the $H$ side and $3j-1$ on the $G$ side. Sort the ranks on each side. If every $H$ rank is at least the corresponding $G$ rank, this pairing works. Equality of ranks is possible only for two fixed roots at the same letter. If the $H$ rank exceeds the paired $G$ rank, the $H$ root lies strictly farther along the arc, even if a residual root coincides with an invisible letter.
+
+We use $r=1,2$. A certificate specifies the two endpoints and the lists and exhibits a violation of (14) or its strict version. No search for root coordinates is needed.
+
+\subhead{The first certificate}
+For profile $\mathtt{110001123222121}$ take the word \texttt{ABhhiiilGJJoFmL} and positions $x=7$, $y=14$ counted from zero. Use $H=T_{35}$ and $G=T_{24}$. Both residual degrees are zero. The unused parts of $b_{24},b_{35}$ cancel. In the order $H,G$, the forward rank lists are $\langle15\rangle$ and $\langle3\rangle$. On the reverse arc they are $\langle12,15,18,21\rangle$ and $\langle3,6,9,21\rangle$. Thus (14) must be strict, yet both sides equal one.
+
+\sect{Combining endpoint inequalities}
+The same comparison gives inequalities for a single saturated $H$ of degree $a=1$ or $2$. Retain $\mu_A$ from (6) and write
+\[
+ Z_i=\log|z_i|,\quad B_{ij}=\log|[p_i,p_j]|\ (i\ne j),\quad
+ U_{iA}=\log|U_A(p_i)|\quad(A_i\ne A,\ w_A>c_A). \tag{15}
+\]
+These are finite. In particular, no value of the unused part of a split factor at its own marked root is needed.
+
+Choose distinct visible $x,y$ with no charged gap having $x$ as an endpoint. Form a multiset $M$ by including each letter $i$ with multiplicity $\mu_{A_i}$ and adding, for each charged gap, the endpoint encountered first on its arc from $x$ to $y$. This endpoint is neither $x$ nor $y$, even for a gap ending at $y$. By (13) it gives a strict lower bound for the contribution of the unknown root. Taking logarithms in (6) gives
+\[
+ \begin{aligned}
+ a(Z_x-Z_y)+\log\left|H_{A_x}/H_{A_y}\right|
+ &+\sum_{\substack{A:\,w_A>c_A\\ \mu_A>0}}\mu_A(U_{yA}-U_{xA})\\
+ &+\sum_{i\in M}(B_{yi}-B_{xi})\ \ge\ 0 .
+ \end{aligned} \tag{16}
+\]
+This is strict when $q_H>0$ and an equality when $q_H=0$. Constant unused factors cancel. For four distinct cyclic positions $i,i+1,j,j+1$ with indices modulo $\ell$, we also have
+\[
+ B_{ij}+B_{i+1,j+1}-B_{i,j+1}-B_{i+1,j}>0 . \tag{17}
+\]
+Indeed the absolute product of the crossing determinants is the sum of the two other absolute products by the Plücker identity, choosing representatives in cyclic order.
+
+\subhead{How the logarithms disappear}
+All nonzero $|H_A|$ used here lie in $\{1,2,3,4\}$. Take a positive integer combination of selected rows (16) and (17) cancelling every variable in (15). The remaining expression is $u\log2+v'\log3$. We test
+\[
+ 2u+3v'\le0,\qquad 5u+8v'\le0 . \tag{18}
+\]
+Since $2^3<3^2$ and $3^5<2^8$, the ratio $\log3/\log2$ lies strictly between $3/2$ and $8/5$. Thus the expression is negative unless $u=v'=0$. In that case we require a strict row in the combination. Either outcome contradicts the summed inequalities.
+
+\sect{A sign test at two singleton roots}
+For $d=2$ only, write $x_1,x_2$ for the roots of $D_1,D_2$ in an increasing affine chart with infinity just before the first letter and off all split roots. Make $D$ and $B$ monic. Let $p_j^*=\sum_i(F_i-\bar F)^j$, where $\bar F$ is the mean. For $e=ij$ with complementary triple $J$, use [1, (5)] in the notation
+\[
+ \begin{aligned}
+ C&=(30p_4^*-7(p_2^*)^2)/(8B^2),\qquad W_e=K_e/(2B),\\
+ K_e&=\tfrac54 T_{ij}^2+\tfrac34\left(F_i+F_j-\tfrac23\sum_{a\in J}F_a\right)^2
+          -\tfrac23\sum_{a<b,\ a,b\in J}T_{ab}^2 .
+ \end{aligned} \tag{19}
+\]
+Here $C$ is a positive definite binary quadratic. The only possible finite poles of $W_e$ are roots of $b_e$, since $B/b_e$ divides $K_e$. At such a real root $r$, $K_e(r)=3z(r)^2>0$. At $x_i$ put $\sigma_i=z(x_i)^2/B(x_i)$, using the affine values. For $i=1,2$,
+\[
+ C(x_i)=\sigma_i^2,\qquad W_e(x_i)=
+ \begin{cases}\sigma_i&i\in e,\\-\sigma_i/2&i\notin e.\end{cases}
+ \quad W'_e(x_i)=\frac{C'(x_i)}{2\sigma_i}\quad(i\in e). \tag{20}
+\]
+For $i\in e$, [1, (5)] implies that $W_e^2-C$ vanishes to order at least two at $x_i$. Differentiating there gives $2\sigma_i W'_e(x_i)=C'(x_i)$.
+
+\subhead{The sign of the interpolation remainder}
+Let $L_e^*$ interpolate the two values of $W_e$ by a polynomial of degree at most one. Put $G_e=(W_e-L_e^*)/D$. Let $M$ be the symmetric polarization of $C$ at $(x_1,1),(x_2,1)$. Then $|M|<|\sigma_1\sigma_2|$ by positive definiteness. For $\{i,j\}=\{1,2\}$ and $i\in e$, we have $C'(x_i)/2=(\sigma_i^2-M)/(x_i-x_j)$. Consequently
+\[
+ G_e(x_i)=\frac{W'_e(x_i)-(W_e(x_i)-W_e(x_j))/(x_i-x_j)}{x_i-x_j}
+         =\frac{W_e(x_j)-M/\sigma_i}{(x_i-x_j)^2}. \tag{21}
+\]
+For $e=12$ the sign is that of $\sigma_j$. For the six incident pairs $e=ia$, $a=3,4,5$, the following value is common to both choices of $i$ and all three choices of $a$:
+\[
+ \sigma_i G_{ia}(x_i)=\frac{-\sigma_1\sigma_2/2-M}{(x_1-x_2)^2}. \tag{22}
+\]
+
+\sect{Partial fractions and quadratic observations}
+Because $\deg B=17$, $W_e$ grows at most linearly at infinity. Division by $D$ makes $G_e$ strictly proper, and interpolation removes its possible poles at $x_1,x_2$. If $c_e=m_e$, every root of $b_e$ is a simple recorded real root. Taking the partial fractions at those poles gives
+\[
+ G_e(x_i)=\sum_{r:\,b_e(r)=0}
+ \frac{3z(r)^2}{2B'(r)D(r)(x_i-r)} . \tag{23}
+\]
+The empty sum is zero. For a nonempty sum with all terms of one sign, that sign is forced. With mixed signs or $c_e<m_e$ allow any of the three signs $-,0,+$.
+
+\subhead{Recovering the signs from the order}
+For monic $B$, the sign of $B'(r)$ at the simple pair root $r$ is $(-1)^b$, where $b$ counts later pair letters. Conjugate pairs and unused even multiplicities contribute positive factors. Likewise $\sgn\sigma_i=\sgn B(x_i)$ is determined by later pair letters. The sign of $D(r)$ is negative exactly between the two singleton roots, and the sign of $x_i-r$ is read from their order.
+
+First require the allowed signs for $G_{12}(x_i)$ to include $\sgn B(x_j)$ at both roots. Then multiply the sign sets of $G_{ia}(x_i)$ by $\sgn B(x_i)$ and require all six resulting sets to intersect by (22). A zero common value is permitted. Of the 4,246 words with $d=2$ entering these tests, the first removes 124 and the second removes 952.
+
+\subhead{An explicit finite family of quadrics}
+For the next step take $Y_i=F_i-F_5$ for $1\le i\le4$. The 720 rows of \texttt{data/quadrics.txt} specify
+\[
+ H=\sum_{1\le i\le j\le4} a_{ij}Y_iY_j \tag{24}
+\]
+in lexicographic index order, each mixed monomial taken once. The accompanying verifier evaluates all rows and their gradients on the fifteen indicators. By (6) the double order at a singular indicator is valid without any smoothness hypothesis on the parametrization.
+
+A word is removed upon exhibition of excess charges or a valid combination from Section 5 using the enlarged family. These account for 428 and 96 removals, respectively. This list of quadrics suffices for the stated bound. No completeness property of the family is required.
+
+\sect{A Wronskian on four labels}
+For $\alpha<\beta<\gamma<\delta$, let $A,B',C'$ be the three matchings in the order obtained by pairing $\alpha$ with $\beta,\gamma,\delta$. Use signs $\epsilon_M=+1,-1,+1$ in that order. Define
+\[
+ P_M=\prod_{e\in M}b_e,\qquad V_M=\epsilon_M\prod_{e\in M}R_e,\qquad
+ f_M=P_M^2V_M,\qquad f_A+f_{B'}+f_{C'}=0 . \tag{25}
+\]
+Indeed the Plücker relation on the differences has, by (5), a common factor comprising the omitted singleton twice, the other singletons once and the four pairs incident to the omitted label once. Cancellation gives (25).
+
+Write $h=\deg f_M$ and $s=\sum_M\deg P_M$. All $54\cdot5$ cases have $2s>h$ and $N=2h-2-s\ge0$, checked from the degrees. In an affine coordinate increasing along the word, set
+\[
+ \Omega=\frac{f_A'f_{B'}-f_A f_{B'}'}{P_A P_{B'}P_{C'}},\qquad \deg_{\rm hom}\Omega=N. \tag{26}
+\]
+The numerator has degree at most $2h-2$ by leading cancellation. It is unchanged by cycling the matchings. Thus each $P_M$ divides it, and the three are coprime. Homogenize to degree $N$, choosing infinity off the split roots. If the numerator vanished identically, all $f_M$ would be proportional by differentiation in characteristic zero and (25). The common form would contain all $P_M^2$, contradicting $2s>h$.
+
+\subhead{The signs at matching letters}
+Cut just before the first letter. For this test rescale each $L_A$ to be positive immediately after the cut. The lift can agree with the affine representatives up to positive scaling throughout the list. At a visible letter of a difference $T_{ab}$ its sign is $s_i(\mathbf1_{a\in A_i}-\mathbf1_{b\in A_i})$. To obtain the sign of $R_{ab}$, flip it once for each earlier invisible letter by (5). Now take the subsequence of pair letters of this quartet, numbering from $j=0$. At a letter in $M$, let $M^+$ be the next matching cyclically. At a nonzero sample of $\Omega$ its sign, up to one overall sign, is
+\[
+ (-1)^j\,\operatorname{sgn}(V_M)\,\operatorname{sgn}(V_{M^+}). \tag{27}
+\]
+Indeed, with $M^-$ the preceding matching, at a simple root of $P_M$ we get
+\[
+ \Omega=2(P_A P_{B'}P_{C'})' V_M V_{M^+}/P_{M^-}^2 .
+\]
+The derivative has the sign of the product just after a simple crossing. All earlier marked crossings, including odd multiple roots, determine its sign up to a common factor.
+
+At a root of $P_M$ of order $r$, both edges of $M^+$ are visible, so $f_{M^+}$ is nonzero there. If $k=\ord V_M$, then $f_M$ has order $2r+k$. The numerator of (26) has order $2r+k-1$ and the denominator has order $r$. Hence $\ord\Omega=r+k-1$. At a multiple root or a zero of $V_M$ either sign may therefore be assigned to $\Omega$.
+
+\sect{Sign variation and the finite check}
+\subhead{Variation including samples at zeros}
+A nonzero real binary form of degree $t$ has at most $t$ changes of sign among cyclic samples, closing with $(-1)^t$ times the first sign. At a sampled zero assign either sign. To prove the rule, insert samples on both sides of each zero. An odd-order zero accounts for one change, and an even-order zero accounts for zero or two. These costs are at most their orders. Deleting inserted samples cannot increase the count.
+
+For each matching $M$ try all signs of its two residuals at its own letters. For each edge $e$ keep only assignments satisfying the variation rule with $t=q_e$ together with all visible samples of $R_e$. Combine the three matching assignments and require (27) to have at most $N$ changes. If there are at most $N$ matching letters this last bound is automatic and the quartet can be skipped. Test each quartet separately. Actual residuals provide consistent choices, including arbitrary signs when their evaluations vanish.
+
+\subhead{Reproducing the reduction}
+Starting with the 54 rows of [1], extend the positive first letter by every available split and both signs. Prune a prefix only for excess internal plane charges. Whenever unused counts are all even, test closure and the remaining conditions of Section 2. Continue extending even after testing a closure. Each possible word follows a unique branch. The subsequent rows of the table count words retained after checking the supplied certificates and applying the two sign tests and the quartet test.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+After step & $d=2$ & $d=3$ & $d=4$ & Words & Profiles\\
+\midrule
+Initial tests [1] &449,370&207,708&68,900&725,978&54\\
+One plane per side &84,656&35,278&6,648&126,582&54\\
+Two planes per side &9,754&3,014&544&13,312&39\\
+Plane inequalities &4,246&1,064&272&5,582&29\\
+Pair $12$ in (21) &4,122&1,064&272&5,458&29\\
+Six pairs in (22) &3,170&1,064&272&4,506&29\\
+Quadratic observations &2,794&928&260&3,982&27\\
+Wronskians &2,694&902&228&3,824&25\\
+\bottomrule
+\end{tabular}\end{center}
+
+The checker uses integer arithmetic. An optimizer can suggest combinations for (18), but only checked witnesses remove words. A zero entry in a certificate file retains the word at that step. The bound requires no assumption about the effectiveness of the search.
+
+\sect{The remaining multiplicity profiles}
+The first string uses (4). The second gives $q_{ij}$ in the same pair order. The fourth column gives the pair of degree zero, if present. Counts refer to rooted signed words.
+
+\begin{center}\fontsize{10.2}{11.8}\selectfont
+\begin{tabular}{@{}cllcr@{}}
+\toprule
+$d$ & Profile & Residual degrees & Missing pair & Words\\
+\midrule
+2 & \texttt{110001123222121} & \texttt{4200002002} & -- & 66\\
+2 & \texttt{110001222222022} & \texttt{4002002200} & 34 & 558\\
+2 & \texttt{110002111122223} & \texttt{0022222000} & -- & 32\\
+2 & \texttt{110002111222222} & \texttt{1111222000} & -- & 156\\
+2 & \texttt{110002112121223} & \texttt{0131113000} & -- & 114\\
+2 & \texttt{110002112221222} & \texttt{1220113000} & -- & 284\\
+2 & \texttt{110002112222122} & \texttt{2111113000} & -- & 224\\
+2 & \texttt{110002122212122} & \texttt{2202022000} & -- & 712\\
+2 & \texttt{110002122222112} & \texttt{3111022000} & -- & 348\\
+2 & \texttt{110002122223012} & \texttt{4002022000} & 34 & 12\\
+2 & \texttt{110002222222111} & \texttt{4111111000} & -- & 180\\
+2 & \texttt{110002222223011} & \texttt{5002111000} & 34 & 8\\
+\midrule
+3 & \texttt{111001112112232} & \texttt{0201201011} & -- & 8\\
+3 & \texttt{111001112122222} & \texttt{1110201011} & -- & 84\\
+3 & \texttt{111001112212222} & \texttt{1200111020} & -- & 144\\
+3 & \texttt{111001122211222} & \texttt{1300011110} & -- & 152\\
+3 & \texttt{111001122212212} & \texttt{2200020020} & -- & 358\\
+3 & \texttt{111001211222221} & \texttt{2100300110} & -- & 12\\
+3 & \texttt{111001222222111} & \texttt{4100100110} & -- & 16\\
+3 & \texttt{111002211222220} & \texttt{2200400000} & 45 & 128\\
+\midrule
+4 & \texttt{111100112112223} & \texttt{0010010121} & 12 & 20\\
+4 & \texttt{111100121121223} & \texttt{0010010301} & 12 & 4\\
+4 & \texttt{111100122122122} & \texttt{2000000202} & 12 & 132\\
+4 & \texttt{111100221221122} & \texttt{2000000400} & 12 & 16\\
+4 & \texttt{111101112112222} & \texttt{0110110011} & -- & 56\\
+\bottomrule
+\end{tabular}\end{center}
+
+Eight rows have one missing pair. In three rows it is 34, in one it is 45 and in four it is 12. In each case both labels have equal singleton degrees. The other seventeen rows use all ten pairs. This proves (2) and Theorem 1. Realizability remains open. \finish
+
+\subhead{References}
+{\small
+[1] Okino, K.\ (2026). \emph{Generative Structural Theory v3.88 --- Fifty-Four Candidate Profiles in Degree Nine for Five Binary Forms}. SD Lab LLC. \bref{10.5281/zenodo.25361284}\par
+[2] Okino, K.\ (2026). \emph{Generative Structural Theory v3.85 --- A Differential Bound and the Twice-Degree Threshold for Five Binary Forms}. SD Lab LLC. \bref{10.5281/zenodo.25327483}\par}
+\end{document}
