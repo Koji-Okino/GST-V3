@@ -1,0 +1,205 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref}
+\DisableLigatures{encoding = T1, family = pcr}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.55 — Optimal Truncation of the Square-Root Transition},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25239745},pdfkeywords={Optimal truncation, Asymptotic expansions, Borel transform, Principal value, Square-root transition, Cost traces}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.55}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 16 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.08}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.55\par}
+{\sffamily\bfseries\color{ink}\fontsize{17}{22}\selectfont
+Optimal Truncation of the\\Square-Root Transition\par}
+\vspace{5pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25239745}\par}
+\subhead{Abstract}
+How many terms of a divergent expansion give the best approximation to the real transition? Put $x=s^2/8$. For large $x$ the optimal number changes from $N$ to $N+1$ near $x=N+1/3$. The partial sum itself is exact at a different point near $N-1/6$. We compute both displacements through order $1/N$. The best absolute error divided by the least term approaches a periodic distance function with range $[0,1/2]$.
+
+\subhead{The approximation problem}
+With $b(a)=a(1-a)$ write the function of [2] as
+\[
+ F(x)=\Psi(\sqrt{8x})=\int_0^1\max_{0\le u\le1}
+ \left\{2\log(1+e^{-4xb(u)})-4x\frac{(u-a)^2}{b(a)}\right\}\dd a .
+\]
+For its expansion define $c_k=A_k/8^k$, $T_k=c_k x^{-k}$,
+\[
+ P_N=\sum_{k=1}^N T_k,\qquad R_N=F-P_N,\qquad
+ G_N=R_N/T_{N+1},\qquad L=\min_{k\ge1}T_k .
+\]
+The empty sum is allowed. All terms are positive by [1, Theorem 1].
+
+\panel{\key{Theorem 1. Signed error.} Uniformly for $|N-x|\le K$ with any fixed $K$, as $x\to\infty$, put $a=N-x-1/2$. Then
+\[
+ \boxed{G_N=x-N+\frac16+\frac{C(a)}x+O_K(x^{-2})},
+ \qquad C(a)=\frac{a(a+1)^2}{3}+\frac4{135}.
+ \tag{1}
+\]
+Moreover $G_N'(x)=1+O_K(x^{-1})$ with $N$ held fixed.}
+
+\subhead{An example}
+At integer $x=N$, stopping after $N$ terms leaves a positive error asymptotic to $L/6$. Increasing $x$ by about a third makes the next partial sum competitive. Section~\ref{sec:optimal} gives the rule and explains why the least-term index alone cannot determine the best truncation.
+
+\sect{Separating the first branch point}
+\subhead{Two inputs}
+From [1, Theorems 1 and 3] we have
+\[
+ c_k=\gamma_k(1+O(2^{-k})),\qquad
+ \gamma_k=\Gamma(k-1/2)/\sqrt\pi,\qquad L\sim\sqrt2\,e^{-x}/x.
+\]
+By [2, Theorem 1 and (3)--(7)] the averaged Borel transform satisfies
+\[
+ F=x\int_0^\infty e^{-xy}B_0(y)\dd y,\qquad
+ B_0(y)=2(1-\sqrt{(1-y)_+})+H(y).
+\]
+Here $u_+=\max(u,0)$. The first summand is the averaged $m=1$ mode. The remaining $H$ is $O(1+y)$ on the ray and agrees on $[0,2)$ with a holomorphic function on $|y|<2$. Indeed each remaining mode is regular there and the infinite tail converges normally by [2, (5)]. Its Taylor coefficients are $h_k=(c_k-\gamma_k)/k!$ for $k\ge1$, with $h_0=0$.
+
+\subhead{A bound that survives division by the next term}
+Let $Q_N=\sum_{k=1}^N h_k y^k$ and
+\[
+ E_N=x\int_0^\infty e^{-xy}(H-Q_N)\dd y .
+\]
+Choose $1<b<r<2$. Cauchy's estimate gives $|h_k|\le M_r r^{-k}$. On $[0,b]$ the difference is bounded by a constant times $(y/r)^{N+1}$. On $[b,\infty)$ use $|Q_N|\le M_r(N+1)(1+(y/r)^N)$. Differentiation of the kernel costs at most a factor $x^{-1}+y$ relative to $xe^{-xy}$. The same bounds justify the derivative by domination on compact positive $x$ intervals. Hence
+\[
+ |E_N|+|E_N'|=O_K\left((N+1)\left[e^{-bx}+
+ \frac{N!}{(rx)^N}\right]\right).
+\]
+For $|N-x|\le K$, Stirling's formula gives $U_{N+1}:=\gamma_{N+1}x^{-N-1}\sim\sqrt2 e^{-x}/x$. Consequently for some $\delta>0$,
+\[
+ |E_N/U_{N+1}|+|(E_N/U_{N+1})'|=O_K(e^{-\delta x}).
+ \tag{2}
+\]
+Here $U_{N+1}'/U_{N+1}=-(N+1)/x$. The bound applies to the full tail of branch points without separate lateral integrals.
+
+\sect{An exact real remainder for the first mode}
+Integration by parts gives the contribution of the first mode as
+\[
+ f(x)=\int_0^1\frac{e^{-xy}}{\sqrt{1-y}}\dd y
+ =\frac{e^{-x}}{\sqrt x}\int_0^x e^t t^{-1/2}\dd t .
+\]
+The integrable singularity is approached from the left. We claim
+\[
+ f(x)=\frac{1}{\sqrt{\pi x}}\operatorname{PV}\int_0^\infty
+ \frac{e^{-xu}u^{-1/2}}{1-u}\dd u .\tag{3}
+\]
+The principal value deletes equal intervals on both sides of $1$. Denote the integral alone by $I(x)$. At $x=0$, substitution $u=1/v$ above one cancels the lower part in the limit, since the transformed cutoff differs by $O(\varepsilon^2)$. Continuity at zero follows by subtracting the numerator at one locally and using $O(u^{-3/2})$ at infinity. The same local subtraction permits differentiation at $x>0$. Thus
+\[
+ I'+I=\sqrt{\pi/x},\qquad I(0)=0 ,
+\]
+which proves (3).
+
+\subhead{Removing exactly the first N terms}
+Expand $1/(1-u)$ as a finite geometric sum with remainder $u^N/(1-u)$. With $U_k=\gamma_k x^{-k}$ this yields
+\[
+ g_N:=\frac{f-\sum_{k=1}^N U_k}{U_{N+1}}
+ =\frac{\operatorname{PV}\int_0^\infty e^{-xu}u^{N-1/2}(1-u)^{-1}\dd u}
+ {\int_0^\infty e^{-xu}u^{N-1/2}\dd u} .\tag{4}
+\]
+Differentiating the ratio, or using the equation for $I$, gives
+\[
+ g_N'=1+\frac{N+1/2-x}{x}g_N,\qquad
+ G_N=\frac{\gamma_{N+1}}{c_{N+1}}(g_N+E_N/U_{N+1}).\tag{5}
+\]
+Thus a bounded central approximation to $g_N$ also controls the derivative of the true normalized error. Differentiating an asymptotic error term is unnecessary.
+
+\sect{The shift from the Gaussian integral}
+Put $z=\sqrt{x}(u-1)$, $\epsilon=x^{-1/2}$ and $a=N-x-1/2$. After cancelling common factors in (4), the numerator carries the extra multiplier $-1/(\epsilon z)$. The common weight is
+\[
+ W=\exp\{x(\log u-u+1)+a\log u\}.
+\]
+For $|z|\le x^{1/20}$ write
+\[
+ p=z^3/3+az,\quad q=-z^4/4-az^2/2,\quad r=z^5/5+az^3/3 .
+\]
+Expansion gives
+\[
+ e^{z^2/2}W=1+\epsilon p+\epsilon^2(q+p^2/2)
+ +\epsilon^3(r+pq+p^3/6)+\epsilon^4 P_4(z)
+ +O_K(\epsilon^5 |z|^5(1+|z|^{10})).
+\]
+Here $P_4$ is even. Indeed the log series at degree $j\ge1$ has only powers $z^j,z^{j+2}$ with bounded coefficients. The convergent exponential series is majorized degree by degree by an exponential of a geometric series in $\epsilon |z|(1+z^2)$, uniformly small on this interval. This gives the displayed remainder even after division by $z$.
+
+\subhead{Tail control}
+On $1/2\le u\le3/2$, $\log u-u+1\le-c(u-1)^2$ for some $c>0$. Outside this interval the phase is bounded above by a negative constant. Retaining a fixed power $\exp\{(K+3)(\log u-u+1)\}$ makes the tails integrable uniformly in $a$. Thus the discarded integrals, even with the pole factor away from the central interval, are smaller than every inverse power of $x$.
+
+\subhead{Evaluation}
+Let $\mathbb E$ denote standard normal expectation. Symmetry removes the even powers in the numerator before multiplication by $-1/\epsilon$, including the principal value of $1/z$. The denominator after normalization is $1+\epsilon^2\mathbb E(q+p^2/2)+O_K(\epsilon^4)$. The leading ratio is $-\mathbb E(p/z)=-a-1/3$. Its next coefficient is
+\[
+ -\mathbb E[(r+pq+p^3/6)/z]+(a+1/3)\mathbb E(q+p^2/2)
+ =\frac{a(a+1)^2}3+\frac4{135},
+\]
+using $\mathbb E z^{2j}=(2j-1)!!$. Equations (2) and (5) prove Theorem 1.\finish
+
+\sect{Exact crossings and the optimal integer}\label{sec:optimal}
+\panel{\key{Theorem 2.} For each sufficiently large integer $N$, in $[N-1,N+1]$ there is a unique point $z_N$ with $F=P_N$ and a unique point $w_N$ with $F=(P_N+P_{N+1})/2$. They satisfy
+\[
+ z_N=N-\frac16+\frac{8}{405N}+O(N^{-2}),\qquad
+ w_N=N+\frac13-\frac{71}{3240N}+O(N^{-2}).\tag{6}
+\]
+For $w_{N-1}<x<w_N$ the unique best partial sum is $P_N$. At $w_N$ exactly $P_N$ and $P_{N+1}$ tie.}
+
+\subhead{Proof}
+The two levels of $G_N$ are $0$ and $1/2$. Equation (1) brackets both, and (5) gives strict increase on the stated interval for large $N$. Substitution at the leading centers gives $a=-1/3,-5/6$ respectively, with $C=-8/405,71/3240$. The mean value theorem gives (6).
+
+The switches are eventually ordered. On $[w_{N-1},w_N]$ both indices $N-1,N$ lie within distance two of $x$, so the same derivative argument gives $G_{N-1}\ge1/2$ and $G_N\le1/2$. These are exactly the midpoint tests for the two neighbors. Strict increase of $P_j$ in $j$ excludes every other index. The intervals cover all sufficiently large $x$.\finish
+
+\subhead{When does the least term change?}
+Put $b_k=c_{k+1}/c_k$. By Section 1, $b_k=k-1/2+O(k2^{-k})$, so $b_k$ eventually increases strictly. Since $T_{k+1}/T_k=b_k/x$ and the least index is $x+O(1)$ by [1, Theorem 3], $T_{N+1}$ is uniquely least for $b_N<x<b_{N+1}$ when $N$ is large. The optimal order changes at $w_N$ inside this interval, while the least index changes only at $b_{N+1}=N+1/2+O(N2^{-N})$.
+
+\subhead{The best error relative to the least term}
+For $D(x)=\min_{j\ge0}|R_j|$ we obtain
+\[
+ \boxed{\displaystyle \frac{D(x)}{L(x)}
+ =\operatorname{dist}(x+1/6,\mathbb Z)+O(x^{-1}).}\tag{7}
+\]
+Indeed the least index is $x+O(1)$ by [1, Theorem 3]. Neighboring term ratios there are $1+O(x^{-1})$. Hence $T_{j+1}/L=1+O(x^{-1})$ for bounded $j-x$. Apply (1) to the actual winner and a nearest integer to $x+1/6$ for matching lower and upper bounds. The estimate is additive even near a zero. The liminf is zero and the limsup is $1/2$, attained in the limit along the two sequences in (6). At $x=N-1/6$ the ratio is $8/(405N)+O(N^{-2})$.
+
+\sect{Numerical checks on the full transition}
+\subhead{Reducing the inverse integral}
+In [2, (1)] use $v=1-t^2$ below the first cut. Set $U=(1-t)/2$, $p=(1+e^{xv})^{-1}$ and let $X=U+ptX(1-X)$ be the nonnegative root. For $0<t<1$, integration by parts in $p$ using $p=(X-U)/(tX(1-X))$ gives
+\[
+ t\int_0^p X(t,h)\dd h
+ =tpX-U\log(1-pt(1-X))-(1-U)\log(1+ptX).
+\]
+Here $X(t,h)$ uses $h$ in place of $p$. Integrate the right side over $0<t<1$, multiply by $8x$ and add $2\log(1+e^{-x})$ from $v\ge1$. The code uses the coefficient formula of [1, Section 1] to subtract the partial sum.
+
+\subhead{Two distinct levels}
+The first column of values gives the signed error in units of the next term at $x=N$. The remaining columns locate the zero and the switch numerically for the full function.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$N$ & $G_N(N)$ & $z_N$ & $w_N$\\
+\midrule
+16 & 0.165889159 & 15.834589220 & 16.332014841\\
+32 & 0.166286750 & 31.833953170 & 32.332659328\\
+64 & 0.166477643 & 63.833642620 & 64.332993644\\
+\bottomrule
+\end{tabular}
+\end{center}
+For comparison, retaining only the first branch gives $z_{16}\approx15.834577906$. The two computations use different functions. The tables illustrate the asymptotics and provide no certified root intervals or explicit starting index for Theorem 2.
+
+\subhead{Scope}
+The real error can vanish exactly. The imaginary jump in [2] does not estimate it. These results concern the limiting transition only.
+
+\subhead{References}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.53 --- Factorial Growth and Borel Singularities of the Square-Root Transition. SD Lab LLC. \bref{10.5281/zenodo.25239665}\par
+[2] Okino, K. (2026). Generative Structural Theory v3.54 --- Recovering the Square-Root Transition from Its Borel Transform. SD Lab LLC. \bref{10.5281/zenodo.25239720}\par}
+\end{document}
