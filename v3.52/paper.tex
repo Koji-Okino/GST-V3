@@ -1,0 +1,240 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref}
+\DisableLigatures{encoding = T1, family = pcr}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.52 — A Unique Maximizer and the Zeta Tail of the Square-Root Transition},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25239607},pdfkeywords={Cost traces, Rectangular grids, Variational formula, Binary entropy, Contraction mapping, Asymptotic expansion, Riemann zeta function}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.52}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 16 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.08}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.52\par}
+{\sffamily\bfseries\color{ink}\fontsize{16}{21}\selectfont
+A Unique Maximizer and the Zeta Tail\\of the Square-Root Transition\par}
+\vspace{5pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25239607}\par}
+\subhead{Abstract}
+The square-root transition of [1] involves a maximum over heights. We prove uniqueness at every positive scale by replacing that maximum with a uniformly contractive scalar equation. The transition is real analytic and strictly convex in the squared scale. Its tail comes from the two ends of the unit interval. An inverse function there gives every coefficient and explains the appearance of $\zeta(3)$ and $\zeta(4)$. We also certify the rounded value $1.309579$ at unit scale.
+
+\subhead{The question}
+On an $(n+2)$ by $(n+d+2)$ grid let $M$ count cost traces attaining the smallest positive route count as in [1]. If $d/\sqrt n\to s>0$, [1, Theorem 1] gives
+\[
+ \frac{n(n+d)-\log M-n\log n}{n}\longrightarrow\log(2\pi)-1-\Psi(s).
+\]
+Write $T=s^2/2$, $b(x)=x(1-x)$ and $B=b(x)$. For $0<x<1$ define
+\[
+ f(x,T)=\max_{0\le u\le1}\left\{2\log(1+e^{-T b(u)})-T\frac{(u-x)^2}{B}\right\},
+ \qquad P(T)=\int_0^1 f(x,T)\dd x=\Psi(s).
+\]
+Can two heights exchange optimality as the scale changes?
+
+\panel{\key{Main results.} For $T>0$ the maximizer is unique and real analytic in $(x,T)$. It moves toward $x$, staying fixed at the center. The map $P$ is real analytic on $[0,\infty)$ with $P'<0$ and $P''>0$. At infinity,
+\[
+ \Psi(s)=\frac{6\zeta(3)}{s^2}+\frac{84\zeta(4)-66}{s^4}+O(s^{-6}).
+\]
+At zero, $\Psi(s)=\log4-0.07844984\ldots\,s^2+O(s^4)$.}
+
+\subhead{Scope}
+At $T=0$ the objective is constant in $u$. We determine the height selected by approach from $T>0$. All expansions concern the limiting function. Substituting them into a finite-grid formula would require separate control of its error. All logarithms are natural.
+
+\sect{A contraction for the maximizing height}
+Let $H(p)=-p\log p-(1-p)\log(1-p)$, with $0\log0=0$. For $z\ge0$,
+\[
+ \log(1+e^{-z})=\max_{0\le p\le1/2}\{H(p)-pz\}.
+\]
+Differentiation gives the unique optimizer $(1+e^z)^{-1}$. The two maxima over $p,u$ commute by compactness. For $T>0$ the quadratic $2p b(u)+(u-x)^2/B$ has positive leading coefficient $1/B-2p$. Its minimizer and minimum are
+\[
+ u_p=\frac{x-Bp}{1-2Bp},\qquad g(B,p)=\frac{Bp(2-p)}{1-2Bp}.
+\]
+Since $x-Bp=x[1-(1-x)p]\ge x/2>0$ and $1-2Bp\ge3/4$, we have $u_p>0$. Reflection gives $u_p(1-x)=1-u_p(x)$, so $u_p<1$. Thus even at $T=0$ the value is
+\[
+ f(x,T)=\max_{0\le p\le1/2} Q(p),\quad Q(p)=2H(p)-Tg(B,p).
+\]
+\subhead{Theorem 1. Unique optimizer}
+Set $V(B,p)=b(u_p)$. Direct differentiation gives
+\[
+ g_p=2V,\qquad V=\frac{B(1-p+Bp^2)}{(1-2Bp)^2},\qquad
+ V_p=-\frac{B(1-4B)}{(1-2Bp)^3}.
+\]
+Writing $w(p)=\log((1-p)/p)$ gives $Q'=2(w-TV)$. Thus the critical equation is $p=K(p)=(1+e^{TV})^{-1}$. For $B>0$,
+\[
+ 0\le-\frac{V_p}{V}=\frac{1-4B}{(1-2Bp)(1-p+Bp^2)}\le\frac1{1-p}\le2.
+\]
+With $z=TV$ we obtain $0\le K'(p)\le2ze^{-z}\le2/e$. At $B=0$ the map is constant. Iteration from any point of $[0,1/2]$ converges to the unique fixed point $p_*$. After $k$ steps the error is at most $(2/e)^k/2$.
+
+For $B,T>0$, $Q'$ starts positive and ends negative. Its only zero is the maximum. The height is therefore $u_*=u_{p_*}$. The strict derivative bound also makes $1-K'$ positive at every solution.\finish
+
+\sect{Motion, curvature and the expansion at zero}
+\subhead{Theorem 2. Regularity and selection}
+The real analytic implicit function theorem applied to $p-K(p)=0$ gives a local analytic solution even at $B=0$ and $T=0$. These solutions agree on the physical domain by uniqueness. For each finite $T_0\ge0$, compactness of $0\le B\le1/4$ gives a common positive radius in $T$ and uniform bounds on a smaller disk, using a finite cover by local complex analytic extensions. Thus $Q(p_*)$ can be integrated term by term there. This proves real analyticity of $P$, including an extension through zero.
+
+With $K'$ taken in $p$, implicit differentiation gives
+\[
+ \partial_T p_*=-\frac{V p_*(1-p_*)}{1-K'(p_*)}<0,\qquad
+ \partial_p u_p=-\frac{B(1-2x)}{(1-2Bp)^2}.
+\]
+For $0<x<1/2$ the height increases strictly to $x$ since $V\ge B/2$ forces $p_*\to0$. Reflection gives the opposite motion for $x>1/2$. The center stays at $1/2$. As $T\downarrow0$, $p_*\to1/2$ and $u_*\to(x-B/2)/(1-B)$, although all heights maximize at zero. The envelope identity gives
+\[
+ f_T=-g(B,p_*)<0,\qquad f_{TT}=-2V\,\partial_Tp_*>0
+\]
+for interior $x$, proving both strict signs after integration.\finish
+
+\subhead{Corollary. The first two corrections}
+At $T=0$, $g=3B/[4(1-B)]$, $V=B(2+B)/[4(1-B)^2]$ and $\partial_Tp_*=-V/4$. Hence
+\[
+ \boxed{\Psi(s)=\log4-\left(\frac{\pi}{4\sqrt3}-\frac38\right)s^2+
+ \left(\frac{11}{768}-\frac{\sqrt3\pi}{432}\right)s^4+O(s^6).}
+\]
+Indeed the coefficients in magnitude are $\int g/2$ and $\int V^2/16$ at $p=1/2$. With $I_j=\int_0^1(1-B)^{-j}\dd x$, the latter equals
+$(I_0-8I_1+22I_2-24I_3+9I_4)/256$.
+Completing the square gives $I_1=2\pi/(3\sqrt3)$. Integrating the derivative of $(x-1/2)(1-B)^{1-j}$ gives
+$1=(3-2j)I_{j-1}+3(j-1)I_j/2$ for $j\ge2$.
+
+
+\begin{center}
+\begin{tikzpicture}[x=21cm,y=49cm,font=\small\sffamily]
+\foreach \y in {0,0.02,0.04,0.06}{
+\draw[ink!18] (0,\y)--(.5,\y);
+\node[left,ink] at (0,\y){\y};}
+\foreach \x in {0,0.1,0.2,0.3,0.4,0.5}{\node[below,ink] at (\x,0){\x};}
+\node[above right,ink] at (0,.06){$x-u_*$};
+\node[right,ink] at (.51,0){$x$};
+\draw[very thick,ink] plot coordinates {(0.000,0.0000000) (0.005,0.0024749) (0.010,0.0048995) (0.015,0.0072733) (0.020,0.0095961) (0.025,0.0118674) (0.030,0.0140869) (0.035,0.0162544) (0.040,0.0183694) (0.045,0.0204317) (0.050,0.0224409) (0.055,0.0243969) (0.060,0.0262993) (0.065,0.0281478) (0.070,0.0299422) (0.075,0.0316823) (0.080,0.0333679) (0.085,0.0349986) (0.090,0.0365744) (0.095,0.0380951) (0.100,0.0395604) (0.105,0.0409703) (0.110,0.0423246) (0.115,0.0436231) (0.120,0.0448658) (0.125,0.0460526) (0.130,0.0471834) (0.135,0.0482582) (0.140,0.0492769) (0.145,0.0502396) (0.150,0.0511461) (0.155,0.0519966) (0.160,0.0527911) (0.165,0.0535297) (0.170,0.0542124) (0.175,0.0548393) (0.180,0.0554106) (0.185,0.0559264) (0.190,0.0563870) (0.195,0.0567924) (0.200,0.0571429) (0.205,0.0574387) (0.210,0.0576801) (0.215,0.0578675) (0.220,0.0580010) (0.225,0.0580810) (0.230,0.0581079) (0.235,0.0580821) (0.240,0.0580039) (0.245,0.0578738) (0.250,0.0576923) (0.255,0.0574598) (0.260,0.0571768) (0.265,0.0568439) (0.270,0.0564616) (0.275,0.0560304) (0.280,0.0555511) (0.285,0.0550242) (0.290,0.0544503) (0.295,0.0538302) (0.300,0.0531646) (0.305,0.0524541) (0.310,0.0516995) (0.315,0.0509017) (0.320,0.0500613) (0.325,0.0491793) (0.330,0.0482565) (0.335,0.0472937) (0.340,0.0462919) (0.345,0.0452519) (0.350,0.0441748) (0.355,0.0430613) (0.360,0.0419127) (0.365,0.0407298) (0.370,0.0395136) (0.375,0.0382653) (0.380,0.0369859) (0.385,0.0356764) (0.390,0.0343380) (0.395,0.0329718) (0.400,0.0315789) (0.405,0.0301606) (0.410,0.0287178) (0.415,0.0272520) (0.420,0.0257641) (0.425,0.0242556) (0.430,0.0227275) (0.435,0.0211812) (0.440,0.0196178) (0.445,0.0180387) (0.450,0.0164452) (0.455,0.0148384) (0.460,0.0132198) (0.465,0.0115906) (0.470,0.0099521) (0.475,0.0083056) (0.480,0.0066525) (0.485,0.0049940) (0.490,0.0033316) (0.495,0.0016664) (0.500,0.0000000)};
+\node[right,ink] at (.39,0.059) {$s=0^+$};
+\draw[very thick,sea] plot coordinates {(0.000,0.0000000) (0.005,0.0024496) (0.010,0.0047971) (0.015,0.0070404) (0.020,0.0091776) (0.025,0.0112071) (0.030,0.0131275) (0.035,0.0149378) (0.040,0.0166370) (0.045,0.0182247) (0.050,0.0197007) (0.055,0.0210653) (0.060,0.0223191) (0.065,0.0234631) (0.070,0.0244989) (0.075,0.0254282) (0.080,0.0262534) (0.085,0.0269771) (0.090,0.0276024) (0.095,0.0281327) (0.100,0.0285718) (0.105,0.0289236) (0.110,0.0291924) (0.115,0.0293825) (0.120,0.0294986) (0.125,0.0295454) (0.130,0.0295274) (0.135,0.0294494) (0.140,0.0293160) (0.145,0.0291319) (0.150,0.0289014) (0.155,0.0286288) (0.160,0.0283183) (0.165,0.0279739) (0.170,0.0275992) (0.175,0.0271978) (0.180,0.0267730) (0.185,0.0263279) (0.190,0.0258653) (0.195,0.0253879) (0.200,0.0248982) (0.205,0.0243983) (0.210,0.0238902) (0.215,0.0233759) (0.220,0.0228570) (0.225,0.0223350) (0.230,0.0218112) (0.235,0.0212869) (0.240,0.0207631) (0.245,0.0202408) (0.250,0.0197207) (0.255,0.0192037) (0.260,0.0186903) (0.265,0.0181812) (0.270,0.0176767) (0.275,0.0171772) (0.280,0.0166831) (0.285,0.0161947) (0.290,0.0157122) (0.295,0.0152356) (0.300,0.0147653) (0.305,0.0143012) (0.310,0.0138434) (0.315,0.0133919) (0.320,0.0129467) (0.325,0.0125078) (0.330,0.0120751) (0.335,0.0116486) (0.340,0.0112281) (0.345,0.0108136) (0.350,0.0104049) (0.355,0.0100019) (0.360,0.0096044) (0.365,0.0092124) (0.370,0.0088256) (0.375,0.0084439) (0.380,0.0080670) (0.385,0.0076950) (0.390,0.0073274) (0.395,0.0069643) (0.400,0.0066053) (0.405,0.0062503) (0.410,0.0058991) (0.415,0.0055515) (0.420,0.0052073) (0.425,0.0048663) (0.430,0.0045283) (0.435,0.0041931) (0.440,0.0038605) (0.445,0.0035303) (0.450,0.0032024) (0.455,0.0028764) (0.460,0.0025523) (0.465,0.0022297) (0.470,0.0019086) (0.475,0.0015887) (0.480,0.0012697) (0.485,0.0009516) (0.490,0.0006341) (0.495,0.0003169) (0.500,0.0000000)};
+\node[right,sea] at (.39,0.047) {$s=4$};
+\draw[very thick,orange!85!black] plot coordinates {(0.000,0.0000000) (0.005,0.0023707) (0.010,0.0044652) (0.015,0.0062584) (0.020,0.0077285) (0.025,0.0088605) (0.030,0.0096509) (0.035,0.0101111) (0.040,0.0102688) (0.045,0.0101671) (0.050,0.0098584) (0.055,0.0093986) (0.060,0.0088399) (0.065,0.0082264) (0.070,0.0075926) (0.075,0.0069637) (0.080,0.0063565) (0.085,0.0057816) (0.090,0.0052447) (0.095,0.0047485) (0.100,0.0042932) (0.105,0.0038778) (0.110,0.0035004) (0.115,0.0031586) (0.120,0.0028496) (0.125,0.0025708) (0.130,0.0023196) (0.135,0.0020934) (0.140,0.0018898) (0.145,0.0017067) (0.150,0.0015420) (0.155,0.0013939) (0.160,0.0012607) (0.165,0.0011409) (0.170,0.0010332) (0.175,0.0009361) (0.180,0.0008488) (0.185,0.0007701) (0.190,0.0006993) (0.195,0.0006354) (0.200,0.0005777) (0.205,0.0005257) (0.210,0.0004787) (0.215,0.0004363) (0.220,0.0003979) (0.225,0.0003632) (0.230,0.0003318) (0.235,0.0003034) (0.240,0.0002775) (0.245,0.0002541) (0.250,0.0002329) (0.255,0.0002136) (0.260,0.0001960) (0.265,0.0001801) (0.270,0.0001655) (0.275,0.0001523) (0.280,0.0001402) (0.285,0.0001291) (0.290,0.0001191) (0.295,0.0001098) (0.300,0.0001014) (0.305,0.0000937) (0.310,0.0000866) (0.315,0.0000801) (0.320,0.0000741) (0.325,0.0000686) (0.330,0.0000636) (0.335,0.0000589) (0.340,0.0000547) (0.345,0.0000507) (0.350,0.0000470) (0.355,0.0000437) (0.360,0.0000405) (0.365,0.0000376) (0.370,0.0000349) (0.375,0.0000324) (0.380,0.0000301) (0.385,0.0000279) (0.390,0.0000259) (0.395,0.0000240) (0.400,0.0000222) (0.405,0.0000205) (0.410,0.0000189) (0.415,0.0000174) (0.420,0.0000160) (0.425,0.0000147) (0.430,0.0000135) (0.435,0.0000123) (0.440,0.0000111) (0.445,0.0000100) (0.450,0.0000090) (0.455,0.0000080) (0.460,0.0000070) (0.465,0.0000061) (0.470,0.0000052) (0.475,0.0000043) (0.480,0.0000034) (0.485,0.0000025) (0.490,0.0000017) (0.495,0.0000008) (0.500,0.0000000)};
+\node[right,orange!85!black] at (.39,0.034999999999999996) {$s=8$};
+\end{tikzpicture}
+
+{\small Displacement on the left half. The curves use 64 fixed-point steps from $1/2$.}
+\end{center}
+\sect{An inverse formula at the two ends}
+\subhead{Theorem 3. Expansion to arbitrary order}
+For $0\le p\le1/2$ define $X(z,p)$ on $0\le z\le1/4$ as the unique $x\in[0,1/2]$ with $V(b(x),p)=z$. Extend it by $1/2$ for $z>1/4$. The inverse exists because $u_p$ increases from zero to $1/2$ on this interval:
+\[
+ x=u_p+p\,b(x)(1-2u_p),\qquad
+ \partial_xu_p=\frac{1-p(1-2x)(1-2u_p)}{1-2Bp}>0 .
+\]
+At zero $\partial_x V(b(x),p)=1-p\ge1/2$. Analytic inversion and compactness give a uniform expansion for some $\rho>0$, for each integer $m\ge1$,
+\[
+ X(z,p)=\sum_{k=1}^m a_k(p)z^k+O_m(z^{m+1})\quad(0\le z\le\rho).
+\]
+\subhead{From the maximum to a positive integral}
+Since $Q(0)=0$ and $Q'$ changes sign just once, $f=2\int_0^{1/2}(w-TV)_+\dd p$, where $y_+=\max(y,0)$. The logarithmic singularity of $w$ is integrable. Reflecting about $x=1/2$ and integrating the indicator $V<z$ gives, by Tonelli's theorem,
+\[
+ P(T)=4T\int_0^{1/2}\int_0^{w(p)/T} X(z,p)\dd z\,\dd p,\qquad T>0.
+\]
+Consequently, as $T\to\infty$,
+\[
+ \boxed{P(T)=4\sum_{k=1}^m\frac{T^{-k}}{k+1}
+ \int_0^{1/2} a_k(p)w(p)^{k+1}\dd p+O_m(T^{-m-1}).}
+\]
+For $w\le\rho T$ integrate the uniform remainder and use finiteness of the $(m+2)$nd moment. On $w>\rho T$, $|\dd p|=p(1-p)\dd w\le e^{-w}\dd w$. The bound $X\le1/2$ and boundedness of each $a_k$ make both the omitted integral and the polynomial tails exponentially small. This proves the expansion for each fixed order.\finish
+
+\subhead{Where the tail comes from}
+Fix $0<\delta<1/2$. On $[\delta,1-\delta]$, the maximizing height satisfies $b(u_*)\ge b(\delta)/2$. Dropping the penalty therefore gives
+\[
+ 0\le f(x,T)\le 2e^{-T b(\delta)/2}.
+\]
+Every algebraic term comes from the ends. For fixed $w>0$, the length contributing on the left is $X(w/T,p)\sim w/[(1-p)T]$. This explains the scale $s^{-2}$ before any coefficients are evaluated.
+
+\sect{Why zeta values appear}
+\subhead{The first two inverse coefficients}
+Put $U=(1-\sqrt{1-4z})/2=z+z^2+O(z^3)$. The identity
+\[
+ X=U+pX(1-X)(1-2U)
+\]
+determines each coefficient recursively, since the unknown coefficient on the right has multiplier $p$. Equating the first two gives
+\[
+ a_1=\frac1{1-p},\qquad
+ a_2=\frac1{1-p}-\frac{2p}{(1-p)^2}-\frac p{(1-p)^3}.
+\]
+Set $r=e^{-w}$, so $p=r/(1+r)$. The two weighted coefficients simplify to
+\[
+ p(1-p)a_1=p,\qquad p(1-p)a_2=3p-2r-r^2 .
+\]
+For integers $j\ge1$, expansion of $p$ in powers of $r$ yields
+\[
+ \int_0^\infty w^j p\,\dd w=j!(1-2^{-j})\zeta(j+1),\qquad
+ \int_0^\infty w^j r^k\dd w=\frac{j!}{k^{j+1}}\quad(k\ge1).
+\]
+The sum of the absolute integrals is finite. Substitution of $T=s^2/2$ in Theorem 3 gives the coefficients
+\[
+ 4\cdot\frac32\zeta(3)=6\zeta(3),\qquad
+ \frac{16}3\left(\frac{63}4\zeta(4)-12-\frac38\right)=84\zeta(4)-66.
+\]
+\subhead{The pattern continues}
+In the variable $r$ the recurrence reads $X=(1+r)U-2rUX-r(1-2U)X^2$. Thus each $a_k$ is an integer polynomial in $r$ divisible by $1+r$. Modulo $(1+r)^2$ the recurrence gives $X\equiv(1+r)U/(1+2rU)$. Evaluating $a_k/(1+r)$ at $r=-1$ therefore gives
+\[
+ [z^k]\frac{U}{1-2U}=\frac12\binom{2k}{k}.
+\]
+Polynomial division now writes $p(1-p)a_k$ as $\frac12\binom{2k}{k}p$ plus an integer polynomial in $r$ with zero constant. Every $s^{-2k}$ coefficient is thus a rational multiple of $\zeta(k+2)$ plus a rational number.\finish
+
+\sect{A rational enclosure at unit scale}
+\subhead{Theorem 4. A certified value}
+At $s=1$ we have $T=1/2$. The following enclosure uses only integer and rational comparisons once the trial points are chosen:
+\[
+ \boxed{1.30957892<\Psi(1)<1.30957896.}
+\]
+\subhead{Bounding the midpoint error}
+Here $Q$ depends on $x$ through $B$. For $0<p\le1/2$, $|V_p|\le(1/4)(4/3)^3<1$ and $Q_{pp}=-2/[p(1-p)]-V_p\le-7$. Also $|Q_{xp}|=|V_x|<3$ because $V_B=(1-p+2Bp)/(1-2Bp)^3$. At fixed $p$, $g_B=p(2-p)/(1-2Bp)^2$ and $g_{BB}=4p\,g_B/(1-2Bp)$. Thus $|g_{xx}|\le2(4/3)^2+2(4/3)^3<9$. At the maximizing point,
+\[
+ |f_{xx}|=\left|Q_{xx}-Q_{xp}^2/Q_{pp}\right|\le9/2+9/7<6.
+\]
+Endpoint values are understood by continuity. The composite midpoint error on $N=4096$ equal cells is at most $1/(4N^2)$.
+
+\subhead{Bounding the point values}
+At each midpoint in the left half choose a rational trial $p$ with denominator dividing $10^9$. Write $y=1-2p$. The script verifies $0\le y\le1/15$ and $|Q_p|=|4\operatorname{atanh}y-V|<10^{-6}$. By the quadratic upper bound from $Q_{pp}\le-7$, the missed maximum is at most $10^{-12}/14$.
+
+Use $2H=4\operatorname{atanh}(1/3)-\sum_{k\ge1}2y^{2k}/[2k(2k-1)]$. Keep 18 terms of the first series and six of the second. For the derivative keep six terms of $\operatorname{atanh}y$. Put $R(t,j)=t^j/[j(1-t^2)]$. The value error is bounded by $4R(1/3,37)+2R(y,14)<10^{-15}$ and the derivative error by $4R(y,13)$, by geometric comparison.
+
+Let $\widehat Q_i$ denote the resulting rational values. The exact sum is \[\sum_{i=1}^{2048}\lfloor10^{14}\widehat Q_i\rfloor=268201766258118876.\] Divide by $2048\cdot10^{14}$ and allow $10^{-12}+1/(4N^2)$ on either side, using reflection. Exact comparison gives the stated interval.\finish
+
+\sect{Numerical checks and interpretation}
+\subhead{Two ways to evaluate the transition}
+The first calculation bisects the height equation $u-x+B(1-2u)/(1+e^{T b(u)})=0$ on $[x/2,x]$ for $x<1/2$. Every root gives the fixed point of Theorem 1, and $u_p\ge x-B/2\ge x/2$ since $1-2x\le1-2Bp$ there. The second calculation iterates $K$ and evaluates $Q$. Both use reflection and $x=z^2/2$ to integrate with weight $2z$ over $0<z<1$. The table uses Newton iteration for $p-K(p)=0$ at 40-digit precision. On each of the five intervals cut by $1/16,1/8,1/4,1/2$, Gauss--Legendre rules with 32 and 48 nodes agree to 12 significant digits for both columns of results. Only the enclosure in Section 5 carries a rounding guarantee.
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule $s$ & $\Psi(s)$ & Scaled remainder\\\midrule
+0.125 & 1.385069004 & 0.001727215\\
+0.25 & 1.381397994 & 0.001727596\\
+0.5 & 1.366789968 & 0.001729082\\
+1 & 1.309578939 & 0.001734419\\\midrule
+8 & 0.121050492 & 34.232964\\
+16 & 0.028576853 & 26.453265\\
+32 & 0.007067406 & 25.275091\\
+64 & 0.001762316 & 25.003770\\\bottomrule
+\end{tabular}
+\end{center}
+In the upper block the last column is $(\Psi-\log4+as^2)/s^4$ with $a=\pi/(4\sqrt3)-3/8$. It tends to $0.001727088$ (rounded). In the lower block it is $s^4(\Psi-6\zeta(3)/s^2)$ and tends to $24.915152$ to six decimal places.
+
+\subhead{Higher orders}
+The coefficient of $s^{-2k}$ has zeta multiplier
+\[
+ 2^{k+1}k!\binom{2k}{k}(1-2^{-k-1}).
+\]
+For example, at $k=3$ the full coefficient is $1800\zeta(5)-975437/648$. The accompanying script performs the polynomial division in Section 4 through order 12 with integer arithmetic and records both rational parts. The expansion is asymptotic. No convergence of the infinite tail series is assumed.
+
+\subhead{Reference}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.51 --- Two Scales in the Linear Correction to Cost Trace Counts. SD Lab LLC. \bref{10.5281/zenodo.25215076}\par}
+\end{document}
