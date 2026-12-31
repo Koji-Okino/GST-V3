@@ -1,0 +1,440 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.88 — Fifty-Four Candidate Profiles in Degree Nine for Five Binary Forms},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25361284},pdfkeywords={Binary forms, Vandermonde products, Polynomial gcd, Split multiplicities, Quartic identities, Cubic interpolation, Real projective line, Signed cyclic orders}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.88}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 19 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.04}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.88\par}
+{\sffamily\bfseries\color{ink}\fontsize{19}{23}\selectfont Fifty-Four Candidate Profiles in Degree Nine\\for Five Binary Forms\par}
+\medskip
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25361284}\par}
+
+\subhead{Abstract}
+Let $v$ be the degree of the gcd of the ten triple Vandermonde products of five distinct real binary forms of degree nine, with one form zero and gcd one. If $v>18$, then $v=19$ and the total singleton degree is 2, 3 or 4. A quartic relation among four rational functions excludes singleton degree 1. To exclude singleton degree 5, we count real roots in two factors separately and use cubic interpolation to locate excess zeros. The tests leave 54 multiplicity profiles up to relabelling. Whether any can occur remains open.
+
+\subhead{Setting}
+Let $F_1,\ldots,F_5\in\R[X,Y]_9$ be distinct, with $F_1=0$ and $\gcd_i F_i=1$. Repeated roots are allowed. Put $T_{ij}=F_i-F_j$ and
+\[
+ \mathcal V=\gcd_{i<j<l}(T_{ij}T_{il}T_{jl}),\qquad v=\deg\mathcal V. \tag{1}
+\]
+At each projective root of $\mathcal V$, the five values split into two classes. Record the smaller class with the full multiplicity of the root. Write $d_i$ and $m_{ij}$ for the resulting totals at $\{i\}$ and $\{i,j\}$, and $d=\sum_i d_i$.
+
+\panel{\key{Theorem 1.} If $v>18$, then
+\[
+ v=19,\qquad 2\le d\le4,\qquad d_i\in\{0,1\},\qquad 0\le m_{ij}\le3. \tag{2}
+\]
+At least eight of the ten pair factors are nonconstant. Up to permutations the multiplicities belong to the list in Section 13. It contains 20, 21 and 13 profiles for $d=2,3,4$, respectively.}
+
+\subhead{Scope and proof}
+By [1, Theorem 1 and Corollary 2], the twice-degree bound holds through degree eight, and an exception in degree nine must have $v=19$ and $1\le d\le5$. Sections 3--7 exclude $d=1$ without a search over real root orders. Sections 8--10 give the finite tests. Sections 11 and 12 exclude the last profile with $d=5$.
+
+The accompanying programs enumerate the profiles and signed cyclic orders using integer arithmetic. They also verify the polynomial identities symbolically.
+
+\sect{Split factors and the degree equations}
+Work over $\C$ and include the point at infinity. At a root of $\mathcal V$ three distinct values would give a nonzero triple product, and one value would give a common zero. Hence there are exactly two classes. Every triple contains a within-class pair and every such pair can be completed with a label in the opposite class. The order $r$ of $\mathcal V$ is therefore the least within-class order of a difference.
+
+Let $A$ denote the smaller class. In a local coordinate $t$ we have $F=u(t)\mathbf1+z(t)\mathbf1_A+t^rW(t)$ with $z(0)\ne0$. Collect the factors of order $r$ into $D_i$ for $A=\{i\}$ and $b_{ij}=b_{ji}$ for $A=\{i,j\}$. These fifteen forms are pairwise coprime. Conjugation allows real representatives. Take empty products equal to one. Write $\sim$ for equality up to a nonzero real constant.
+
+\subhead{The ten residual factors}
+Assume $v>18$ throughout. Put $D=\prod_i D_i$, $B=\prod_{i<j} b_{ij}$, $e=\deg B=19-d$ and $k=18-e=d-1$. Each difference contains precisely the following prescribed factors, possibly with further contact in its residual $R_{ij}$.
+\[
+ T_{ij}=\left(\prod_{a\ne i,j}D_a\right)b_{ij}
+    \left(\prod_{a<b,\ a,b\ne i,j} b_{ab}\right)R_{ij},
+ \qquad q_{ij}=\deg R_{ij}. \tag{3}
+\]
+With fixed representatives this is an equality, so reversing indices negates $R_{ij}$. Counting factors and using [1, (35)--(36)] gives
+\[
+ \sum_{i<j} q_{ij}=14-2d,\qquad
+ m_{ij}=4-d_i-d_j-\frac12\sum_{\{h,l\}\cap\{i,j\}=\varnothing}q_{hl}. \tag{4}
+\]
+
+\subhead{Enumerating the degrees}
+Every triangle has even residual sum by (4). Thus $q_{ij}\equiv y_i+y_j\pmod2$ with $y_1=0$ and $y_i\equiv q_{1i}\pmod2$ for $i>1$. For each of the sixteen bit vectors, subtract its edge parities from the total and distribute the remaining units in pairs among the ten edges. Reject a negative remainder. This gives every residual vector once.
+
+For each nonincreasing nonnegative singleton vector of sum $d$, recover the pair degrees by (4) and reject negative entries. Test the planes in Section 2. Among permutations preserving the singleton vector keep the lexicographically least pair vector, in the order $12,13,14,15,23,24,25,34,35,45$. A relabelling followed by subtraction of the new first form preserves the differences up to permutation and preserves the gcd condition.
+
+\sect{Planes, quadratics and a quartic}
+By [2, Section 1] the projective image modulo common translation lies in no plane. For every permutation $h$ of $(1,-1,0,0,0)$, $(1,1,-1,-1,0)$ or $(-2,-1,1,1,1)$, the form $h\cdot F$ is therefore nonzero. Put $h_A=\sum_{i\in A}h_i$. If $h_A=0$, the expansion in Section 1 forces the entire split factor into $h\cdot F$.
+
+Write $w_A$ for its degree. Up to sign there are $10+15+20=45$ tests, each requiring $q_h=9-\sum_{h_A=0}w_A\ge0$. These are the planes of [2, Section 2]. The counts after these tests are $51,56,40,23,10$ for $d=1,\ldots,5$.
+
+\subhead{Input from the quartic}
+Let $\bar F$ be the mean and $p_s=\sum_a(F_a-\bar F)^s$. For the pair $i,j$ put $J=\{1,\ldots,5\}\setminus\{i,j\}$. We use [1, (6)--(9)] and [2, (16)] in the following notation.
+\[
+ \begin{aligned}
+ \varphi&=(30p_4-7p_2^2)/8,\quad C=\varphi/B^2,\quad \deg C=2k,\quad C>0\text{ on }\mathbf P^1(\mathbb R),\\
+ K_{ij}&=\tfrac54 T_{ij}^2+\tfrac34\left(F_i+F_j-\tfrac23\sum_{a\in J}F_a\right)^2
+                  -\tfrac23\sum_{\substack{a<b\\a,b\in J}} T_{ab}^2,\qquad G_{ij}=K_{ij}^2-4\varphi,\\
+ B/b_{ij}&\mid K_{ij},\quad (D_iD_j B/b_{ij})^2\mid G_{ij},\\
+ K_{1i}-K_{1j}&=3T_{ij}(F_i+F_j-F_h-F_l)\qquad (\{1,i,j,h,l\}=\{1,\ldots,5\}).
+ \end{aligned} \tag{5}
+\]
+At a split, evaluate at its indicator and multiply by $z(0)^2$ for $K$ or $z(0)^4$ for $G$. At the pair $ij$ the indicator values are $3,9$. At any other pair both are zero. At a singleton inside the pair they are $2,0$, and at a singleton outside they are $-1,-3$. Wherever $G$ vanishes on this list its gradient vanishes too. Thus the indicated double orders hold even at multiple roots.
+
+\subhead{A test on four labels}
+A matching of a quartet is a partition into two pairs. Call it clean if both residual degrees are zero. If all three matchings are clean, at least one must have both pair degrees even [1, Section 9]. Indeed the Plücker relation after cancellation is a real relation among three pairwise coprime squares. The square whose coefficient has the lone sign cannot vanish at any real point. Each of its two factors has even degree. Section 9 uses a version with just two clean matchings.
+
+\sect{One singleton and four incident factors}
+
+Assume $d=1$ and relabel so $D=D_1$ is linear. Then $e=18$, so $C$ is a positive constant. From here through Section 7, $p_i$ denotes $b_{1i}$ for $i=2,3,4,5$. Order the labels so that $a_i=\deg p_i$ are nondecreasing. At the root of $D$ the four $K_{1i}$ have the same nonzero value. Choose $S=\pm\sqrt C\,B$ so all four equal $2S$ there. The double zero of $G_{1i}$ and the factor $B/p_i$ of $K_{1i}$ give
+\[
+ h_i=\frac{K_{1i}-2S}{2S}=D^2\frac{r_i}{p_i}. \tag{6}
+\]
+If $a_i=0$, then $r_i=0$ by degree. Otherwise $K_{1i}$ is nonzero at every root of $p_i$, so $r_i$ is coprime to $p_i$ and has degree $a_i-2$. Recovery of the pair degrees gives $a_i\le3$. Thus $a_i\in\{0,2,3\}$. Keep $B,S$ fixed and rescale the representatives $p_i,r_i$ together to make $r_i=1$ when $a_i=2$.
+
+\subhead{Three matchings}
+Write $x=23\mid45$, $y=24\mid35$, $z=25\mid34$. For $s=ij\mid hl$ let $t,u$ be the other matchings. Set
+\[
+ A_s=b_{ij}b_{hl},\quad M_s=\deg A_s,\quad
+ X_s=\frac{F_i+F_j-F_h-F_l}{D A_t A_u}. \tag{7}
+\]
+These are nonzero forms by the split orders and nonplanarity. The three $X_s$ have no common root. Indeed the three numerators span the differences on the four labels. Their only common root is that of $D$, with minimum order one. Using $T_{ij}\sim Dp_hp_l A_s R_{ij}$ and subtracting (6) via the identity for $K_{1i}-K_{1j}$ yields
+\[
+ \Delta_{ij}=r_i p_j-r_j p_i\sim X_s R_{ij},\qquad
+ q_{ij}=8-a_h-a_l-M_s . \tag{8}
+\]
+With $\epsilon_s$ positive on the first pair and negative on the second, define
+\[
+ U_s=\sum_{i=2}^5\epsilon_{s,i}r_i\!\!\prod_{j\ne i,\ j\ge2}\!\!p_j
+ \ \sim\ A_s X_t X_u. \tag{9}
+\]
+Indeed $\sum_i\epsilon_{s,i} K_{1i}$ is three times the product of the two other numerators in (7). Now use (6) and $S\sim(\prod p_i)A_xA_yA_z$.
+
+\subhead{Degree possibilities}
+Put $p=\sum a_i$. Then $\sum M_s=18-p$, $M_s\ge\max(0,10-p)$ by (7), and $M_s\le8-\max(a_i+a_j,a_h+a_l)$ by (8). Checking the fifteen sorted strings gives the following list, up to permutations preserving the $a_i$.
+\[
+\begin{array}{c|cccccc}
+ a_2a_3a_4a_5&0222&2222&2222&2223&2233&3333\\
+ (M_x,M_y,M_z)&444&244&334&333&233&222\\
+ (\deg X_x,\deg X_y,\deg X_z)&000&022&112&222&233&444
+\end{array} \tag{10}
+\]
+
+\sect{A quartic relation and the case 0222}
+
+Translate the four outside values to have mean zero. Write the translated first value as $w$ and the remaining column as $H(0,\xi,\eta,\zeta)^{\mathsf T}$, where
+\[
+ H=\begin{pmatrix}1&1&1&1\\1&1&-1&-1\\1&-1&1&-1\\1&-1&-1&1\end{pmatrix},
+ \qquad (A,L,M,N)^{\mathsf T}=\tfrac14 H(h_2,h_3,h_4,h_5)^{\mathsf T}. \tag{11}
+\]
+Put $s=\xi^2+\eta^2+\zeta^2$, $t=\xi^2\eta^2+\eta^2\zeta^2+\zeta^2\xi^2$ and $\rho=\xi\eta\zeta$. Expansion gives
+\[
+ \begin{aligned}
+ S^2&=(w^2-s)^2+60t-72w\rho,\\
+ SA&=w^2-s-S,\qquad S(L,M,N)=6(\eta\zeta,\xi\zeta,\xi\eta).
+ \end{aligned} \tag{12}
+\]
+Thus $J=A^2+2A+\tfrac53(L^2+M^2+N^2)=72w\rho/S^2$. Squaring and using (12) gives a relation in the four entries of $h$ alone.
+\[
+ \mathcal F(h)=J^2-24(1+A)LMN-4(L^2M^2+M^2N^2+N^2L^2)=0. \tag{13}
+\]
+
+\subhead{Three quadratics and a cubic}
+In case 0222 take $D=0$ at infinity and dehomogenize with $D=1$. Write $a,b,c$ for $p_3,p_4,p_5$. All have affine degree two since they are coprime to $D$. Define
+\[
+ X=3a+2,\quad Y=3b+2,\quad Z=3c+2,\qquad T=(XY+YZ+ZX)/6 . \tag{14}
+\]
+Substitution in (13) gives
+\[
+ 9(abc)^2\mathcal F(0,1/a,1/b,1/c)=T(T+2)-XYZ=0. \tag{15}
+\]
+Since $XYZ$ has affine degree six, $T$ has affine degree three. At any root of $T$ at least two of $X,Y,Z$ vanish, by (14) and (15). If exactly two vanish, their orders must coincide. Otherwise (14) gives the smaller order for $T$, whereas (15) gives their sum. In particular such a root has even order.
+
+Since $T$ has odd degree, it has a real root of odd order. All three quadratics must vanish there. At this root $T+2$ is a unit. Thus the order of $T$ equals the sum of three positive orders by (15). Since $\deg T=3$, each quadratic has a simple root there and $T$ has a triple root. Cancelling $T$ from $XYZ$ now expresses $T+2$ as a product of three real linear factors. This is impossible since adding two to a nonzero multiple of a real linear cube gives exactly one real root, which is simple.
+
+\sect{Relations among the minors}
+
+\subhead{Case 2223}
+Write $(p_2,p_3,p_4,p_5)=(a,b,c,f)$ and $r_5=m$. By (8) and (10) the three $X_s$ are proportional, in some order, to $b-c,c-a,a-b$. They are pairwise coprime, since a common root of any two would be common to all three. For the opposite pairs (8) gives linear forms $L_a,L_b,L_c$ with
+\[
+ f-ma=(b-c)L_a,\qquad f-mb=(c-a)L_b,\qquad f-mc=(a-b)L_c. \tag{16}
+\]
+Subtracting the first two expressions gives
+\[
+ (m+L_b)(a-b)+(L_a+L_b)(b-c)=0 . \tag{17}
+\]
+The coprime quadratics force both linear coefficients to vanish. Thus $L_b=-m$ and $L_a=m$. Cycling $a,b,c$ gives $L_b=m$, contrary to $m\ne0$.
+
+\subhead{Case 3333}
+All six residual degrees in (8) vanish. The three pairs of opposite minors are thus constant multiples of the three quartics $X_x,X_y,X_z$. The Plücker relation gives
+\[
+ \Delta_{23}\Delta_{45}-\Delta_{24}\Delta_{35}+\Delta_{25}\Delta_{34}=0,
+ \qquad \alpha X_x^2+\beta X_y^2+\gamma X_z^2=0
+ \quad(\alpha\beta\gamma\ne0). \tag{18}
+\]
+Over $\C$ an invertible linear change of the three coordinates gives $UW=V^2$. The transformed quartics have no common root. Hence $U,W$ are coprime and unique factorization gives $(U,V,W)=(P^2,PQ,Q^2)$ for coprime quadratics $P,Q$, absorbing constants. None of $U,V,W$ can vanish identically, as then two would vanish and the third would have a root.
+
+There is no nonzero relation among $P^2,PQ,Q^2$ with linear coefficients. Reduction modulo $P$ and modulo $Q$ first kills the last and first coefficients, respectively, and then the middle one vanishes as well. But expansion of the minors gives
+\[
+ r_2\Delta_{34}-r_3\Delta_{24}+r_4\Delta_{23}=0 . \tag{19}
+\]
+The three minors represent distinct matchings and the $r_i$ are nonzero linear forms. This contradicts the preceding conclusion.
+
+\sect{A common relation in cases 2222 and 2233}
+
+In both cases set $u_i=p_i/r_i$. These are homogeneous rational functions of degree two. We prove
+\[
+ u_2+u_3=u_4+u_5 . \tag{20}
+\]
+In case 2222 with matching degrees $334$ we obtain a contradiction even before using (20).
+
+\subhead{Case 2222}
+Here $u_i=p_i$. Write $s_t=\sum_i\epsilon_{t,i}u_i$ for $t=x,y,z$. By (8), $X_t$ divides both other signed sums. In both rows of (10), $X_z$ is quadratic. Thus
+\[
+ u_2-u_5=\lambda X_z,\qquad u_3-u_4=\mu X_z
+ \qquad(\lambda\mu\ne0). \tag{21}
+\]
+Suppose $\deg X_x>0$. We claim that $s_y=0$. Otherwise $s_y=(\lambda-\mu)X_z$ forces $X_x\mid X_z$. At any root of $X_x$, (8) for $x,z$ then makes the four $u_i$ equal, with common value $b\ne0$ by coprimality. But (9) gives
+\[
+ U_y/X_z=-\lambda u_3u_4+\mu u_2u_5\sim A_y X_x . \tag{22}
+\]
+The middle expression evaluates to $(\mu-\lambda)b^2\ne0$, a contradiction. Exchanging labels 3 and 4 shows likewise that $\deg X_y>0$ forces $s_x=0$. This proves (20). In row $334$ both signed sums vanish, forcing $u_2=u_5$, which is impossible.
+
+\subhead{Case 2233}
+Write $(p_2,p_3,p_4,p_5)=(a,b,c,f)$ and $(r_4,r_5)=(m,n')$. By (8),
+\[
+ \begin{aligned}
+ X_x&\sim a-b,\qquad Y=c-ma\sim X_y,\qquad Z=c-mb\sim X_z,\\
+ \lambda Y&=f-n'b,\qquad \mu Z=f-n'a \qquad(\lambda\mu\ne0).
+ \end{aligned} \tag{23}
+\]
+Since $Y-Z=m(b-a)$ and $\lambda Y-\mu Z=n'(a-b)$, unequal constants would imply that $X_x$ divides both $Y,Z$, impossible. Hence $\lambda=\mu$, $n'=-\lambda m$ and $f=\lambda(c-m(a+b))$. This gives (20).
+
+\sect{A forced real root}
+
+The remaining cases have incident degrees $2222$ with matching degrees $244$, or incident degrees $2233$. By (20) there are homogeneous rational functions $V,E,F$ of degree two such that
+\[
+ (u_2,u_3,u_4,u_5)=(V+E+F,V-E-F,V+E-F,V-E+F). \tag{24}
+\]
+In particular $V=(u_2+u_3)/2$ is a polynomial. Put $m=1$ in the first case and retain $m$ from (23) in the second. Then
+\[
+ mE\sim X_z,\qquad mF\sim X_y,\qquad V\sim A_x . \tag{25}
+\]
+Indeed $2E=u_2-u_5$ and $2F=u_2-u_4$. Use (8) in the first case and $2mE=Z$, $2mF=-Y$ in the second. Expanding (9) gives $U_x=8(\prod r_i)VEF$. Since $\prod r_i\sim m^2$, cancellation in (9) proves the last assertion of (25).
+
+\subhead{A square in the fraction field}
+Set $R=D^2$, $T=E^2+F^2$. Substituting (24) into (13) gives the identity
+\[
+ \begin{aligned}
+ \frac{9(\prod u_i)^2}{R^2}\mathcal F(R/u_2,R/u_3,R/u_4,R/u_5)
+ &=\big[R(3V^2+5T)+6V(V^2-T)\big]^2\\
+ &\quad-36E^2 F^2 R(R-12V)=0 .
+ \end{aligned} \tag{26}
+\]
+Since $R=D^2$ and $E,F$ are nonzero, division by $(6EFD)^2$ in (26) shows that $R-12V$ is a square in $\R(X,Y)$. The square root has constant denominator in lowest terms by unique factorization in $\R[X,Y]$. Thus $D^2-12V=L^2$ for a real linear form $L$, allowing zero. Now
+\[
+ 12V=(D-L)(D+L). \tag{27}
+\]
+By (25), $V$ is a nonzero quadratic coprime to $D$. Both factors in (27) are therefore nonzero real linear forms, and at either root we have $D\ne0$.
+
+\subhead{Evaluation at that root}
+Put $E_0=mE$ and $F_0=mF$. Multiply the right side of (26) by $m^4$. Since $m^2T=E_0^2+F_0^2$, the result is polynomial even at a zero of $m$. Set $V=0$ at the chosen root and cancel the nonzero value of $R^2$ to obtain
+\[
+ 25(E_0^2+F_0^2)^2=36E_0^2 F_0^2 . \tag{28}
+\]
+Subtracting the right side gives $25(E_0^2-F_0^2)^2+64E_0^2F_0^2=0$. Hence $E_0=F_0=0$. In case 2233 a zero of $m$ would then force $c=0$ by (23), contrary to coprimality of $p_4,r_4$. Thus $m\ne0$ at the root in both cases. Equation (24) now gives $p_2=p_3=0$ there, a final contradiction. This excludes $d=1$. \finish
+
+\sect{Missing factors and odd residual degrees}
+For $d=2,3,4,5$ apply the clean quartet test of Section 2 to the rows obtained from (4) and the planes. This leaves $51,33,14,3$ rows, respectively. In every row exactly $d$ of the $d_i$ are one, the others zero. This check precedes the following restrictions.
+
+\subhead{The case of two singletons}
+For $d=2$ we have $d_1=d_2=1$ and $k=1$. If $m_{12}=0$, then $G_{12}/B^2$ has degree at most two but is divisible by $(D_1D_2)^2$. Thus $(K_{12}/B)^2=4C$, impossible for a real linear form since $C$ is strictly positive. If $m_{12}=1$, we use [2, Section 6]. All six residuals $R_{ia}$ with $i=1,2$ and $a=3,4,5$ have no real projective root. Each degree must be even. Their plane tests must also have zero charges in Section 9.
+
+\subhead{A fourth power}
+Suppose $d=2$ or $3$, $d_i+d_j=d-1$ and $m_{ij}=0$. Write $J=\{c,a,b\}$ with $d_c=1$ and $d_a=d_b=0$. Put $H=D_iD_j\prod_{z\in J}b_{iz}b_{jz}$. The form $Q=-G_{ij}/[3(D_iD_j B)^2]$ is constant by (5), and positive at the root of $D_c$. As in [1, (14)--(17)], put $\ell_z=T_{iz}T_{jz}/H$. Equation (3) gives $\ell_c=b_{ab}^2R_{ic}R_{jc}$ and $\ell_a=D_c^2 b_{cb}^2R_{ia}R_{ja}$, with $a,b$ interchangeable. The identity $-G_{ij}/(3H^2)=(\ell_a+\ell_b-\ell_c)^2-4\ell_a\ell_b$ gives
+\[
+ N=\frac{\ell_a+\ell_b-\ell_c}{b_{ca}b_{cb}},\qquad
+ (N-\sqrt Q\,b_{ab})(N+\sqrt Q\,b_{ab})=4D_c^4 R_{ia}R_{ib}R_{ja}R_{jb}. \tag{29}
+\]
+The square of the denominator divides the square of the numerator, so $N$ is polynomial. Both factors on the left are nonzero of degree $m_{ab}$. Only one can vanish at $D_c=0$ since $b_{ab}$ is coprime to $D_c$. It follows that $m_{ab}\ge4$.
+
+\subhead{A quadratic cone}
+Evaluate $2T_{ab}^2-\sum_{u<v,\ u,v\notin\{a,b\}} T_{uv}^2$ at the singleton $c$. The value is $-2z(0)^2\ne0$. The form vanishes to order at least $2r$ at the pair $ab$ and at least $r$ at each pair meeting $ab$ in one label, by the indicator expansion. Thus
+\[
+ 2m_{ab}+\sum_{|f\cap\{a,b\}|=1}m_f\le18 . \tag{30}
+\]
+Here $f$ runs over pairs. The last two profiles reaching $m_{ab}=4$ in this test both give 20 on the left.
+
+\sect{Counting roots in the two factors separately}
+\subhead{Signed cyclic orders}
+Use [2, Section 3]. For each split $A$ record one letter for each distinct real root of odd order. The number of letters lies between zero and $w_A$ and has the same parity as $w_A$. Follow the lift $(\cos\theta,\sin\theta)$ over a half-turn. The sign of a letter is the sign of $z(0)$ in Section 1 on this lift. Start at the unique real projective root of $D_1$. Choose the common sign so that this first letter is positive. Retain both orientations.
+
+A plane $h$ sees the letters with $h_A\ne0$, with observed sign $\operatorname{sgn}(h_A)$ times the letter sign. Between consecutive observations with signs $s,s'$ and $b$ intervening invisible letters, charge one if $s'\ne(-1)^b s$. On return to the start negate the returning sign, since the common degree is odd. Count the closing gap even for a single observation, and charge nothing if there is none. Each charge requires an odd-order root of the residual in a disjoint open gap. The total is at most $q_h$, or zero on the six special planes of Section 8.
+
+\subhead{Two clean matchings}
+Let $A,B,C'$ now denote the three matchings of a quartet, with $A,B$ clean. Put $P_M=\prod_{e\in M}b_e$. By (3), each matching product of differences has a common factor consisting of the omitted singleton twice, each other singleton once, and the four pairs containing the omitted label once. Cancelling it in the Plücker relation gives
+\[
+ \alpha P_A^2+\beta P_B^2=P_{C'}^2 R,\qquad
+ \deg P_A=\deg P_B=h,\qquad \alpha\beta\ne0 . \tag{31}
+\]
+Here $R$ is the product of the two residuals on $C'$ up to a nonzero constant. If a letter from $C'$ occurs, then $\alpha,\beta$ have opposite signs by coprimality. The left side factors over $\R$ into two nonzero forms of degree $h$. At each such letter, the sign of $P_A/P_B$ specifies which factor vanishes. The other factor is a unit. Thus the chosen factor has order at least two.
+
+Start with either of two colors and switch at every letter of $A$ or $B$. The sign of $P_A/P_B$ changes exactly at those letters, and the ratio has degree zero. The number of switches is even because the sum of the two degrees is $2h$. Changing the starting color only exchanges the counts $n_0,n_1$ of letters from $C'$. Each such letter uses at least two degrees of its assigned factor. Hence
+\[
+ n_0\le\lfloor h/2\rfloor,\qquad n_1\le\lfloor h/2\rfloor . \tag{32}
+\]
+If there are no letters from $C'$ the test is vacuous. It applies to every choice of two clean matchings and permits all unrecorded multiplicities.
+
+\sect{The finite reduction}
+\subhead{Counts of profiles}
+The quartet column applies Section 2 after the planes. The next applies Section 8. The last counts profiles with at least one signed word passing Section 9. The 51 profiles for $d=1$ were excluded in Sections 3--7.
+\[
+\begin{array}{c|rrrr}
+ d & \text{Planes}&\text{Quartet}&\text{Section 8}&\text{Section 9}\\ \hline
+ 2&56&51&24&20\\
+ 3&40&33&22&21\\
+ 4&23&14&14&13\\
+ 5&10&3&3&1
+\end{array} \tag{33}
+\]
+For $d=2$, Section 8 removes five rows with $m_{12}=0$, nineteen with odd cross residuals, two by (29) and one by (30). For $d=3$, (29) removes ten rows and (30) one.
+
+\subhead{Counts of signed words}
+On the 63 profiles entering Section 9, the successive tests give
+\[
+\begin{array}{c|rrr}
+ d&\text{Plane charges}&\text{Zero cross charges added}&\text{Both bounds in (32) added}\\ \hline
+ 2&486820&466184&449370\\
+ 3&244918&244918&207708\\
+ 4&87180&87180&68900\\
+ 5&9640&9640&384
+\end{array} \tag{34}
+\]
+To reproduce the enumeration, initialize the unused counts to the full weights and append the positive singleton 1. At each prefix, if all unused counts are even, test the closing gaps and then (32). Regardless of closure, extend by every available letter with either sign, reducing its unused count by one. Prune only if some completed internal gap exceeds the remaining plane allowance. Thus each admissible rooted sequence is tested once. No choices of positions for the unrecorded roots are counted.
+
+The program \texttt{orders88.cpp} multiplies observed signs by $(-1)^j$ at zero-based position $j$. A charged gap then corresponds to equal transformed signs. On closing a word of length $L$, the first transformed sign is multiplied by $(-1)^{L+9}$. The separate program \texttt{audit88.cpp} follows the intervening invisible letters directly for all three rows with $d=5$.
+\[
+\begin{array}{c|rr}
+ \text{Profile}&\text{Plane charges}&\text{After (32)}\\ \hline
+ 111110022022222&0&0\\
+ 111110112112222&1776&384\\
+ 111111111122221&7864&0
+\end{array} \tag{35}
+\]
+Only the middle row needs further analysis. Each of its 384 words will be excluded by the same algebraic argument.
+
+\sect{Where the two residual quadratics can vanish}
+In the middle row of (35), $q_{35}=q_{45}=2$ and all other $q_{ij}$ vanish. The two residuals need not initially be squarefree. We prove that each is supported on its own pair factor.
+
+\subhead{Cubic interpolation}
+Choose infinity away from every difference root. Since $g=v-18=1$ and $\delta=9-3g=6$, the hypothesis $d\ge\delta-1$ of [3, (6)--(8)] holds. The determinant there vanishes because
+\[
+ D^4 B^3\mid \det[1,F_i,F_i^2,F_i^3,F_i']_{i=1}^5,\qquad
+ 4d+3e=62>7\cdot9-2=61 . \tag{36}
+\]
+For clarity, subtract $9F_i/x$ from the last column at infinity for the upper bound. Locally send one representative of each class to $0,1$ by $F_i\mapsto aF_i+b$, with $a$ a unit and $b$ regular. The determinant scales by $a^7$, since the extra derivative terms $a'F_i+b'$ lie in the span of the first two columns. With local coordinate $t=x-x_0$, replace the last column by $F_i'-(r/t)F_i(F_i-1)(2F_i-1)$. The entries at the other three labels have order at least $r$ since the cubic has derivative one at $0,1$. Use $F_i(F_i-1)$ and $F_i^2(F_i-1)$ in the two higher power columns. Both have order at least $r$ on the three labels. At a singleton put the large class at zero, gaining another $r$ in the second of these columns.
+
+The first four columns are independent over $\R(x)$. Hence $F_i'=P(F_i)$ for one $P\in\R(x)[Z]$ of degree at most three. Denote the cubic coefficient by $A$. Subtracting divided differences gives
+\[
+ \frac{(T_{ij}T_{kl})'}{T_{ij}T_{kl}}-
+ \frac{(T_{ik}T_{jl})'}{T_{ik}T_{jl}}=A\,T_{il}T_{jk}. \tag{37}
+\]
+The left side has at most a simple pole, with residue the difference of the two matching sums of orders.
+
+\subhead{Local orders}
+Away from splits, two excess edges together would force $T_{34}=0$, impossible. For a single excess edge choose four labels missing one endpoint. All their differences are units, so (37) makes $A$ regular. A quartet containing that edge gives a nonzero residue, a contradiction.
+
+At a pair split take two labels from each class with the right side using two cross differences. Thus $A$ has at most a simple pole. In every quartet of type $3+1$ the right side is regular. All three orders within the triple are therefore equal. At least one equals $r$ since only $35,45$ can have excess. At a singleton choose the right side with one difference of least order $r$ in the large class and one unit. Then $\ord A\ge-r-1$. On the large quartet the right side has order at least $r-1$, so the three matching sums of orders are equal. The only possible excess edges, $35,45$, meet, leaving at least one matching untouched. There is no excess here either. Thus the only possible excess occurs on the two-label class of a pair split. In particular $\operatorname{Supp}(R_{j5})\subseteq\operatorname{Supp}(b_{j5})$ for $j=3,4$.
+
+\sect{The contradiction between the two cubics}
+Write $s_{ij}$ for the sign of the nonzero constant $R_{ij}$ on a clean edge, using increasing indices. On the clean quartet $1234$ the three matching factors in the Plücker relation are squares of $b_{12}b_{34}, b_{13}b_{24}, b_{14}b_{23}$. The last two have real roots, since all four factors are linear. The first term must have the lone sign. Consequently
+\[
+ -s_{13}s_{24}=s_{14}s_{23},\qquad s_{13}s_{14}s_{23}s_{24}=-1. \tag{38}
+\]
+For $j=3,4$ use the quartet $12j5$ and put $U_j=b_{1j}b_{25}$, $V_j=b_{2j}b_{15}$. Both are real cubics. After the same cancellation as in (31), the two clean terms give
+\[
+ \alpha_j U_j^2+\beta_j V_j^2=\gamma_j b_{j5}^2 R_{j5},\qquad
+ \operatorname{sgn}(\alpha_j\beta_j)=-s_{1j}s_{25}s_{15}s_{2j}. \tag{39}
+\]
+The signs in (39) are opposite for the two choices of $j$, by (38). The constants are all nonzero. The omitted factor $b_{12}$ has degree zero.
+
+\subhead{Only two possible roots}
+Over $\C$ the left side of (39) factors into two coprime cubics, since $U_j,V_j$ are coprime. By Section 11 the right side has roots only on the quadratic $b_{j5}$. Each cubic has a root and the two have none in common. Thus $b_{j5}$ has two distinct roots, and each cubic factor is a constant times the cube of a linear form.
+
+\subhead{Opposite signs}
+If $\alpha_j\beta_j<0$, the two factors can be taken real. After scaling they are $L^3,M^3$ for independent real linear forms $L,M$. Thus $U_j,V_j$ are proportional to their sum and difference. Each has just one real root, simple, since $L^2\pm LM+M^2$ is positive away from the origin. As $b_{1j}$ and $b_{2j}$ are linear, neither $b_{25}$ nor $b_{15}$ has a real root.
+
+\subhead{Equal signs}
+For the other $j$, change the overall sign if needed so both coefficients on the left of (39) are positive. The factors can then be taken to be conjugates. Absorb a complex cube root of the constant so that one factor is $(L+\mathrm i M)^3$ with $L,M$ independent real linear forms, since the conjugate factors have distinct roots. Up to real constants the cubics $U_j,V_j$ are the real and imaginary parts, namely $L(L^2-3M^2)$ and $M(3L^2-M^2)$. Each has three distinct real roots. This forces both $b_{25}$ and $b_{15}$ to have two real roots, a contradiction. This excludes the middle row of (35) and finishes the case $d=5$. \finish
+
+\sect{The 54 remaining profiles}
+Each entry lists $d_1,\ldots,d_5$ and then the ten $m_{ij}$ in the order of Section 1. Read down the columns. For each profile, \texttt{results/candidates.txt} also gives the ten $q_{ij}$ in the same pair order and the number of signed words surviving the tests.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$d=2$ (20)& $d=3$ (21)& $d=4$ (13)\\
+\midrule
+\texttt{110001123222121} & \texttt{111001102113133} & \texttt{111100021122223}\\
+\texttt{110001222222022} & \texttt{111001102122223} & \texttt{111100112112133}\\
+\texttt{110002111122223} & \texttt{111001102212232} & \texttt{111100112112223}\\
+\texttt{110002111222222} & \texttt{111001111122223} & \texttt{111100113113122}\\
+\texttt{110002111223122} & \texttt{111001111222222} & \texttt{111100121121223}\\
+\texttt{110002112112133} & \texttt{111001112112133} & \texttt{111100122122122}\\
+\texttt{110002112121223} & \texttt{111001112112223} & \texttt{111100221221122}\\
+\texttt{110002112122123} & \texttt{111001112112232} & \texttt{111101110222222}\\
+\texttt{110002112221222} & \texttt{111001112121223} & \texttt{111101111122222}\\
+\texttt{110002112222122} & \texttt{111001112122222} & \texttt{111101112112123}\\
+\texttt{110002112223022} & \texttt{111001112211232} & \texttt{111101112112213}\\
+\texttt{110002112232112} & \texttt{111001112212222} & \texttt{111101112112222}\\
+\texttt{110002113222022} & \texttt{111001113212122} & \texttt{111101121211222}\\
+\texttt{110002122122113} & \texttt{111001122211222} & \\
+\texttt{110002122212122} & \texttt{111001122212212} & \\
+\texttt{110002122222112} & \texttt{111001211222221} & \\
+\texttt{110002122223012} & \texttt{111001212212221} & \\
+\texttt{110002122322111} & \texttt{111001212223111} & \\
+\texttt{110002222222111} & \texttt{111001222222111} & \\
+\texttt{110002222223011} & \texttt{111002211211330} & \\
+ & \texttt{111002211222220} & \\
+\bottomrule
+\end{tabular}
+\end{center}
+Each pair degree is at most three. The number of positive pair degrees is eight for one profile, nine for 17 and ten for 36. The last column of (34) sums to $725\,978$ signed words for $d=2,3,4$. Many words can correspond to one profile. By Sections 3--12 every exception must appear in this list. This proves Theorem~1. \finish
+
+\subhead{References}
+\begingroup\small
+\noindent [1] Okino, K. (2026). \emph{Generative Structural Theory v3.87 --- The Twice-Degree Bound through Degree Eight for Five Binary Forms}. SD Lab LLC. \bref{10.5281/zenodo.25361239}\par
+\noindent [2] Okino, K. (2026). \emph{Generative Structural Theory v3.86 --- The Twice-Degree Bound through Degree Seven for Five Binary Forms}. SD Lab LLC. \bref{10.5281/zenodo.25330052}\par
+\noindent [3] Okino, K. (2026). \emph{Generative Structural Theory v3.85 --- A Differential Bound and the Twice-Degree Threshold for Five Binary Forms}. SD Lab LLC. \bref{10.5281/zenodo.25327483}\par
+\endgroup
+\end{document}
