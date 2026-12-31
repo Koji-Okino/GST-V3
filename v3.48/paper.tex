@@ -1,0 +1,197 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref}
+\DisableLigatures{encoding = T1, family = pcr}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.48 — Growth per Cell on Rectangular Grids of Arbitrary Aspect Ratio},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25198475},pdfkeywords={Cost traces, Rectangular grids, Asymptotic enumeration, Relative entropy, Lattice paths}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.48}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 16 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.08}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.48\par}
+{\sffamily\bfseries\color{ink}\fontsize{16}{21}\selectfont
+Growth per Cell on Rectangular Grids\\of Arbitrary Aspect Ratio\par}
+\vspace{5pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25198475}\par}
+\subhead{Abstract}
+How long can a rectangle become before its shape changes the growth rate per cell? We show that the number of cost traces attaining the fewest routes has growth rate $e$ per cell whenever the shorter side tends to infinity. The longer side can grow arbitrarily fast. For every fixed aspect ratio greater than one, the first deficit in the logarithm has order $n^{4/3}$, where $n$ is the shorter side minus two.
+
+\subhead{What is counted?}
+Order the cells of $[a]\times[b]$ coordinatewise. A route grows an order ideal and an order filter from empty to full, adding one cell to one set at each move. The cost starts at $ab$, falls by one on the first addition of a cell and rises by one on its second. A trace records the successive costs, including the initial cost. Routes distinguish the set and cell chosen at every move.
+
+A minimizing trace has the least positive number of routes among traces on the same grid. Let $M(n,m)$ count distinct minimizing traces for $a=n+2$, $b=m+2$, with $m\ge n\ge1$. All logarithms are natural.
+
+\panel{\key{Theorem 1.} As $n\to\infty$, uniformly over all integers $m\ge n$,
+\[
+ \log M(n,m)=nm+O(mn^{1/3}),\qquad
+ M(n,m)^{1/((n+2)(m+2))}\longrightarrow e.
+\]
+\key{Theorem 2.} For every fixed $\varepsilon>0$, uniformly for $m\ge(1+\varepsilon)n$,
+\[
+ nm-\log M(n,m)=\Theta_{\varepsilon}(mn^{1/3}).
+\]}
+In particular, for $b=\lfloor\lambda a\rfloor$ with fixed $\lambda>1$, the limit of $\log M(a-2,b-2)/(ab)$ is one. The deficit from $ab$ has order $a^{4/3}$ since $ab-nm=O(m)$.
+
+\sect{Pairing the turns of a row run}
+Assume $d=m-n>0$. We use the disjoint family count of [1, Sections 1 and 4, Theorem 1]. A path $P$ goes from $(0,0)$ to $(n,m)$, with row steps $R$ increasing $i$ and column steps $C$ increasing $j$. It stays in $0\le j-i\le d$. These coordinates subtract one from each dimension in [1]. Both the first and last steps are $C$.
+
+Write $A(u,v)=\binom{u+v}{u}$. At a departure from $(i,j)$ set $u=i$ after $C$ and $u=j$ after $R$, with $u=0$ initially. The factor is $A(u,n-i)$ before $C$ and $A(u,m-j)$ before $R$. There is no terminal factor beyond one. If $W(P)$ is the product, then $M(n,m)=\sum_P W(P)$.
+
+\subhead{A product depending only on outgoing steps}
+Define $V(P)$ by assigning $\binom ni$ to each $C$ and $\binom mj$ to each $R$. A maximal run of row steps from $(s,j)$ to $(t,j)$ has $s<t\le j$ and $j-s\le d$. The actual and replacement factors agree except at the first $R$ and the following $C$. Thus
+\[
+ \frac{V(P)}{W(P)}=\prod_{(s,t,j)} Q(s,t,j),\qquad
+ Q=\frac{A(j,m-j)A(t,n-t)}{A(s,m-j)A(j,n-t)} .
+\]
+Put $v=m-j$ and $w=n-t$. Since $0\le w\le v$, cancellation gives
+\[
+ Q=\frac{\prod_{k=s+1}^{j}(1+v/k)}{\prod_{k=t+1}^{j}(1+w/k)}
+ \ \ge\ \prod_{k=s+1}^{j}\frac{k+v}{k+w}\ \ge\ 1 .
+\]
+This also covers $t=j$, when the denominator product is empty.
+
+\panel{\key{Lemma 3.} The turn loss $\loss(P)=\log(V(P)/W(P))$ is the sum of nonnegative terms. Each satisfies
+\[
+ (j-s)\frac{v-w}{m}\le\log Q\le\min\{m\log 2,\ d\log(m+1)\}.
+\]}
+Indeed $\log((k+v)/(k+w))\ge(v-w)/(k+v)$ and $k+v\le m$. The numerator product is at most $\binom mj\le2^m$ and has at most $d$ factors, each at most $m+1$.\finish
+
+\sect{The exact cost of leaving the diagonal}
+Scale $x=i/n$ and $y=j/m$ and join successive points by straight segments. Let $y(x)$ denote the height on horizontal segments. Values at jumps do not affect integrals in $\dd x$. Write
+\[
+ h(x)=-x\log x-(1-x)\log(1-x),\qquad
+ D(y\Vert x)=y\log\frac yx+(1-y)\log\frac{1-y}{1-x}
+\]
+with zero terms interpreted by continuity and $0<x<1$ in $D$. Define
+\[
+ I(P)=\int_P h(x)\,\dd y+\int_P h(y)\,\dd x,\qquad
+ J(P)=\int_0^1 D(y(x)\Vert x)\,\dd x .
+\]
+\panel{\key{Lemma 4.} For every admissible path,
+\[
+ I(P)=1-J(P),\qquad nm-\log W(P)=nmJ(P)+\loss(P)+E(P),
+\]
+where $0\le E(P)\le m\log(n+1)+n\log(m+1)\le 2m\log(n+1)$.}
+\key{Proof.} Since $D(y\Vert x)=h(x)+(y-x)h'(x)-h(y)$ and $\int_0^1 h(x)\,\dd x=1/2$, integration by parts yields
+\[
+ \int_P(y-x)h'(x)\,\dd x=-\int_P h(x)\,\dd y+\tfrac12 .
+\]
+The vertical segments account for all jumps. The boundary terms vanish and the logarithmic singularities are integrable. This proves the first identity.
+
+For $0\le k\le N$, the term at $k$ in the binomial distribution of parameter $k/N$ is a mode, as the ratio of consecutive probabilities shows. Its mass lies between $1/(N+1)$ and one, including the degenerate endpoints. Hence
+\[
+ 0\le Nh(k/N)-\log\binom Nk\le\log(N+1).
+\]
+Summing gives $E=nmI-\log V$ in the stated range since $\log(1+t)/t$ decreases. Apply Lemma 3.\finish
+
+For later use, convexity in $y$ with second derivative $1/[y(1-y)]\ge4$, and $\log z\le z-1$ applied to each logarithm, give
+\[
+ 2(y-x)^2\le D(y\Vert x)\le\frac{(y-x)^2}{x(1-x)} .
+\]
+
+\sect{Constructing a path for every width}
+\key{Proof of Theorem 1 for $m>n$.} Lemma 4 and the bound $2^{n+m}$ on the number of paths give $\log M\le nm+(n+m)\log 2$. For the other direction we build one path. Set $K=\lceil n^{1/3}\rceil$ and use the sorted distinct row indices
+\[
+ a_r=\left\lfloor\frac{nr^2}{2K^2}\right\rfloor,\quad n-a_r
+ \qquad(0\le r\le K).
+\]
+Split each gap from the left into pieces of length $d$ and a possible shorter remainder. There are at most $2K+1+n/d$ pieces. On a piece $[s,t]$ take all its row steps at column
+\[
+ j=\max\{t,\min\{s+d,\lfloor ms/n\rfloor\}\}.
+\]
+These columns are nondecreasing, and $t\le j\le s+d$. Connect by column steps, including at both ends. Each connector stays in the strip by its endpoints. Equal consecutive columns simply merge runs. Since $ms/n\le s+d$, on this piece
+\[
+ s/n-1/m\le y=j/m\le t/n .
+\]
+
+\subhead{Bounding the integral near both endpoints}
+Write $q=\min(x,1-x)$. On every piece,
+\[
+ |y-x|\le C\big(\sqrt q/K+K^{-2}\big)
+\]
+for an absolute $C$. Indeed a left gap has scaled length at most $(2r+1)/(2K^2)+1/n$ and $r/K\le\sqrt{2(x+1/n)}$ on that gap. Reflect for the right half. The central gap is at most $1/n$ and subdivision only shortens gaps.
+
+Where $q\ge K^{-2}$, Lemma 4's quadratic upper estimate gives $D=O(K^{-2})$. Where $0<x<K^{-2}$, we have $y\le C'/K^2$ with $C'\ge1$. For large $K$,
+\[
+ D(y\Vert x)\le(C'/K^2)\log\!\frac{C'}{K^2x}+2x .
+\]
+This follows by dropping the nonpositive $(1-y)\log(1-y)$ and using $-\log(1-x)\le2x$. The integral here is $O(K^{-4})$. Reflection handles $1-x<K^{-2}$. Thus $J=O(K^{-2})$.
+
+\subhead{Paying for the turns}
+For $d\ge n^{2/3}$ there are $O(K)$ runs, each costing at most $m\log 2$. Otherwise $m\le2n$ and Lemma 3 gives $\loss=O((Kd+n)\log(m+1))=O(n\log(n+1))$. Lemma 4 now gives $nm-\log W=O(mn^{1/3})$.\finish
+
+\sect{Why the deficit cannot be smaller}
+\subhead{Squares and the uniform limit}
+When $m=n$, [2, Proposition 1] gives $M(n,n)=B_n B_{n-1}$ with $B_k=\prod_{i=0}^k\binom ki$. The binomial estimate on page 3 gives $\log B_k=k^2/2+O(k\log(k+1))$ for $k\ge1$, since $h$ has bounded variation and integral $1/2$. This completes the estimate in Theorem 1. Dividing by $(n+2)(m+2)=nm+O(m)$ proves the limit uniformly.\finish
+
+\subhead{The middle third of the path}
+\key{Proof of Theorem 2.} Suppose $m\ge(1+\varepsilon)n$. Set $\rho=\varepsilon/(1+\varepsilon)$, so $n/m\le1-\rho$. Call a run good if at some point in its horizontal interval
+\[
+ 1/3\le x\le 2/3,\qquad |y-x|\le\rho/6 .
+\]
+For this point, $s\le nx\le t$. Hence
+\[
+ \frac{j-s}{m}\ge y-(n/m)x\ge\rho/6,\quad
+ \frac{v-w}{m}\ge 1-y-(n/m)(1-x)\ge\rho/6 .
+\]
+Each good run therefore costs at least $m\rho^2/36$ by Lemma 3.
+
+If the good runs cover a total $x$-length less than $1/6$ within $[1/3,2/3]$, the uncovered length exceeds $1/6$. Hence $J\ge 2(\rho/6)^2/6$ by the quadratic lower bound. Otherwise let $g\ge1$ be their number and $l_i$ their lengths inside the middle third. Each height is constant, so integration about the midpoint gives
+\[
+ J\ge\sum_{i=1}^g l_i^3/6\ge\frac{(\sum_i l_i)^3}{6g^2}\ge\frac{1}{1296g^2}.
+\]
+In this second case Lemma 4 gives
+\[
+ nm-\log W(P)\ge \frac{nm}{1296g^2}+\frac{m\rho^2g}{36}.
+\]
+If $g\le n^{1/3}$ the first term suffices, and otherwise the second suffices. Both cases for coverage yield a deficit of at least $c_\varepsilon mn^{1/3}$ for every path. Summation costs at most $(n+m)\log 2$ in the logarithm, which is uniformly negligible on this scale. Theorem 1 supplies the matching upper bound on the deficit.\finish
+
+\sect{Numerical checks and scope}
+\subhead{How fast does the ratio approach one?}
+Write $R=(nm-\log M)/(mn^{1/3})$. The table uses $m=2n$. Theorem 2 bounds $R$ above and away from zero for all sufficiently large $n$. The table illustrates how slowly the normalized deficit can change.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$n$ & $m$ & $\log M/(nm)$ & $R$\\
+\midrule
+16 & 32 & 0.83045735 & 1.07652873\\
+32 & 64 & 0.89184031 & 1.09018138\\
+64 & 128 & 0.93365139 & 1.06157771\\
+128 & 256 & 0.96066664 & 0.99900498\\
+256 & 512 & 0.97718535 & 0.91982891\\
+512 & 1024 & 0.98694482 & 0.83553150\\
+1024 & 2048 & 0.99259084 & 0.75272351\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{Reproducible checks}
+All weight computations assume the counting formula of GST v3.45 [1]. For $1\le n\le8$ and $n<m\le11$, the program enumerates 15,878 strip paths on 52 grids. It checks the paired product exactly on each path and compares each total with a recurrence that groups prefixes by $(i,j,u)$. It also checks the constructed path on each grid and tests the mesh on 3,484 parameter pairs.
+
+The table uses a floating-point recurrence storing log sums separately for the two incoming steps. It agrees with the logarithms of all 52 exact totals to absolute tolerance $10^{-10}$. The larger values are illustrations without certified rounding.
+
+\panel{\key{Open question.} As $n\to\infty$ with $m/n\to\lambda>1$, does the normalized deficit $R$ converge? The order estimate alone gives neither convergence nor a leading coefficient.}
+
+\subhead{References}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.45 --- Counting All Cost Traces with the Fewest Grid Routes. SD Lab LLC. \bref{10.5281/zenodo.25193233}\par
+[2] Okino, K. (2026). Generative Structural Theory v3.46 --- How Fast Do Minimizing Cost Traces Grow on Squares? SD Lab LLC. \bref{10.5281/zenodo.25194666}\par}
+\end{document}
