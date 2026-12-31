@@ -1,0 +1,157 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref}
+\DisableLigatures{encoding = T1, family = pcr}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.42 — Which Cost Traces Can a Rectangular Grid Realize?},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25193041},pdfkeywords={Cost traces, Order ideals, Rectangular grids, Path enumeration, Pareto minima}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.42}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 15 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.08}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\definecolor{rust}{HTML}{A04422}
+\newcommand{\pat}[1]{\texttt{#1}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Pset}{\mathcal P}
+\newcommand{\T}{\mathcal T}
+\newcommand{\sig}{\sigma}
+\newcommand{\vct}{\boldsymbol u}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.42\par}
+{\sffamily\bfseries\color{ink}\fontsize{20}{24}\selectfont
+Which Cost Traces Can a Rectangular Grid Realize?\par}
+\vspace{6pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25193041}\par}
+\subhead{Abstract}
+In a grid reversal, a cell opens when it is added on one side and closes when it has been added on both. How many cells must have opened before each successive closure? On the $3\times5$ grid, imposing the sharp bound for each closure separately admits 1,590 words. Only 1,446 occur. The missing 144 words all attain the separate bounds at both the third and fourth closures.
+
+\panel{\key{A criterion for every rectangle.} A proposed word occurs exactly when its opening counts dominate the counts of a sequence of nested rectangles. Each step adds one row or one column. For $3\times b$ with $b\ge4$, precisely $b-3$ incomparable minimal lists suffice, and each is necessary.}
+
+\subhead{Model and notation}
+Let $P=[a]\times[b]$ have coordinatewise order, with rows numbered from the top and columns from the left. Put $n=ab$. Starting with $I=J=\varnothing$, add one cell at a time to the order ideal $I$ or the order filter $J$ until both equal $P$. Thus $I$ contains all predecessors of each member and $J$ all successors. A route specifies the side and cell of every addition.
+
+The cost $n-|I\triangle J|$ drops by one on a first addition ($D$) and rises by one on a second ($U$). Its trace is encoded by a word with $n$ letters of each kind. Write $d_k$ for the number of $D$'s preceding the $k$th $U$. Each nondecreasing list in $[0,n]$ of length $n$ determines one balanced word, with the $k$th $U$ at position $k+d_k$. We order lists coordinatewise.
+
+GST v3.41 [1, Section 2] gave separate bounds via comparable cells and proved sufficiency when one route attains them all. We remove that hypothesis by keeping track of how the closed cells occupy rows and columns. We study the local reversal model alone.
+
+\sect{A criterion using nested rectangles}
+A path $L$ runs from $(1,1)$ to $(a,b)$ by increasing either coordinate by one. For each $k=1,\ldots,n$ take the first point $(r,c)$ on $L$ with $rc\ge k$ and set
+\[
+ p_k(L)=f(r,c)=rb+ac-rc.
+\]
+This is the size of the union of $r$ complete rows and $c$ complete columns.
+\panel{\key{Theorem 1.} A balanced word occurs if and only if $p(L)\le d$ for some path $L$. Every $p(L)$ occurs.}
+
+\key{Necessity.} Immediately after the $k$th closure, $d_k=|I\cup J|$ because each opening adds one new cell to the union and a closure leaves it unchanged. Let the $k$ closed cells occupy $r_k$ rows and $c_k$ columns. Every cell in any of these lines is comparable to a closed cell, so it belongs to $I\cup J$. Thus $d_k\ge f(r_k,c_k)$ and $r_kc_k\ge k$. The occupied dimensions never decrease. Record the successive pairs, omit repetitions and split any simultaneous growth into two unit steps in either order. The first point of this path of area at least $k$ is at or before $(r_k,c_k)$. Since $f$ is nondecreasing in each coordinate, $p_k(L)\le d_k$.
+
+\key{Realizing a path.} At a completed point $(r,c)$ take $I$ to be the top $r$ full rows and $J$ the rightmost $c$ full columns. Their intersection is the closed rectangle. Start by filling the top row left to right in $I$, then the rightmost column bottom to top in $J$. The first closure is the last of these moves.
+
+To add a row, fill it left to right in $I$. The first $b-c$ additions open cells, then $c$ close. To add a column, fill it bottom to top in $J$. The first $a-r$ additions open cells, then $r$ close. These orders preserve the ideal and filter. All new closures in a block have the new union size as their opening count. This gives $p(L)$ exactly.
+
+\key{Reaching the target.} Starting with the last $U$ and working backwards, move each $U$ right to position $k+d_k$. The prescribed positions are strictly increasing, so each step crosses only a $D$. By [1, Theorem 2], exchanging $UD$ for $DU$ preserves realizability. This gives the required word.\finish
+
+\subhead{Testing a word in linear time in the number of cells}
+Mark $(1,1)$ if $d_1\ge a+b-1$. From a marked point $(r,c)$ mark a unit successor $(u,v)$ exactly when
+\[
+ d_{rc+1}\ge f(u,v).
+\]
+A point stays marked if any incoming step succeeds. The new block covers indices $rc+1$ through $uv$, so monotonicity of $d$ makes the first comparison sufficient. In increasing order of $r+c$ this tests at most two outgoing steps per point. By Theorem 1 the word occurs exactly when $(a,b)$ is marked. The test uses $O(ab)$ comparisons and does not enumerate paths.
+
+\sect{The minimal lists for three rows}
+Call a realizable list minimal if no different realizable list is coordinatewise smaller. Theorem 1 reduces their determination to the path lists. For $3\times b$ and $1\le t\le b$ let $P_t$ grow to width $t$ in row one, add row two, finish all columns and finally add row three. Its list is
+\[
+ P_t(j)=\begin{cases}
+ b+2j & j\le t,\\
+ \min\{3b,\,2b+\max(t,\lceil j/2\rceil)\} & j>t.
+ \end{cases}
+\]
+Here $t$ records the width when the second row is added. There are $2t$ closed cells after that addition. Each further column closes two more.
+\panel{\key{Theorem 2.} For $b\ge4$ the minimal lists are exactly $P_2,\ldots,P_{b-2}$. Thus $b-3$ lists are necessary and sufficient in a union of coordinatewise upper sets generated by realizable lists.}
+
+\key{Proof.} For fixed $t$, adding the third row early forces all subsequent opening counts to equal $3b$. Postponing that row to the end can only lower those entries. Thus for each realizable list $d$ there is a $t$ with $P_t\le d$.
+
+At $j=2$, $P_2(2)=b+4\le 2b+1=P_1(2)$, and all other entries agree. At the other end, $P_{b-2}\le P_{b-1},P_b$. Indeed the lists coincide through $b-2$. At $b-1$ all give $3b-2$. At $b$ the first gives $3b-2$, the others $3b-1$ and $3b$. For $j>b$ the second line is nondecreasing in $t$.
+
+For $2\le t<s\le b-2$, at $j=t+1$ we have
+\[
+ P_s(j)=b+2t+2<2b+t=P_t(j).
+\]
+At $j=s+1$ we have $\lceil(s+1)/2\rceil\le s-1$ since $s\ge3$, so $P_t(j)\le2b+s-1<2b+s=P_s(j)$. Thus none can be omitted. Any realizable generator covering a minimal list must equal it.\finish
+
+\subhead{When do the separate bounds suffice?}
+On any grid the separate bound $m_k$ is the minimum of $f(r,c)$ over $rc\ge k$. The occupied lines give the lower bound. Any $k$ cells in the top-right $r\times c$ rectangle have all comparable cells in those lines, and a path through $(r,c)$ attains at most $f(r,c)$ at $k$. Thus $m$ is the coordinatewise minimum over all realizable opening-count lists, even if no single route attains every minimum. For three rows and $b\ge4$, it is realizable exactly when $b=4$.
+
+\sect{The 144 excluded words}
+On $3\times5$ the two minimal lists differ only at closures 3 and 4. Each entry from closure 9 onwards equals 15.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+Closure $k$&1&2&3&4&5&6&7&8\\\midrule
+$P_2$&7&9&\textbf{12}&\textbf{12}&13&13&14&14\\
+$P_3$&7&9&\textbf{11}&\textbf{13}&13&13&14&14\\
+Separate minima $m$&7&9&11&12&13&13&14&14\\\bottomrule
+\end{tabular}
+\end{center}
+\panel{\key{Corollary 3.} Among balanced words satisfying $d\ge m$, exactly those with $(d_3,d_4)=(11,12)$ are impossible. Equivalently, require $d_3+d_4\ge24$ in addition to the separate bounds.}
+
+\key{Proof.} Theorem 2 requires $d_3\ge12$ or $d_4\ge13$. The only way to fail both tests under the bounds is the displayed pair.\finish
+
+\subhead{Why the two equalities conflict}
+At the third closure, $rc\ge3$ and $5r+3c-rc\le11$ force $(r,c)=(1,3)$. At the fourth, $rc\ge4$ and $5r+3c-rc\le12$ force $(2,2)$. Three occupied columns cannot shrink to two.
+\begin{center}
+\begin{tikzpicture}[x=.52cm,y=.52cm]
+\foreach \offset/\rr/\cc/\labeltext in {0/1/3/{Third closure},9/2/2/{Fourth closure}}{
+\begin{scope}[shift={(\offset,0)}]
+\fill[fog] (0,3) rectangle (5,3-\rr);
+\fill[fog] (5-\cc,0) rectangle (5,3);
+\fill[sea] (5-\cc,3-\rr) rectangle (5,3);
+\draw[step=1,ink,thin] (0,0) grid (5,3);
+\node[below,font=\sffamily\small] at (2.5,-.1) {\labeltext};
+\end{scope}}
+\end{tikzpicture}\\
+{\small Dark cells are closed. Pale cells have opened once. Each example is feasible separately.}
+\end{center}
+\subhead{Counting the exclusions directly}
+With $d_3=11$ and $d_4=12$, choose $d_2=9,10,11$. The numbers of choices for $d_1$ are $3,4,5$, totaling 12. The four entries $d_5,\ldots,d_8$ form a nondecreasing list from $13,14,15$ with at most two 13s. There are $5+4+3=12$ choices according to the number of 13s. The two choices are independent. All later entries are fixed, giving $12^2=144$.
+
+\sect{Counts and reproducibility}
+For a lower list $q$, write $N(q)$ for the number of balanced words with $d\ge q$. Let $H_0(0)=1$ with all other initial entries zero. For $0\le u\le n$ use
+\[
+ H_k(u)=\mathbf1_{u\ge q_k}\sum_{v=0}^u H_{k-1}(v),\qquad N(q)=H_n(n)
+\]
+when $q_n=n$. This groups prefixes by their last entry. For $3\times5$ it gives $N(m)=1{,}590$, $N(P_2)=N(P_3)=1{,}230$ and $N(\max(P_2,P_3))=1{,}014$. Inclusion–exclusion gives $2(1{,}230)-1{,}014=1{,}446$.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Lists dominated by $d$ & Words & Realizable\\\midrule
+Both $P_2$ and $P_3$ &1,014&Yes\\
+Only $P_2$ &216&Yes\\
+Only $P_3$ &216&Yes\\
+Neither, with $d\ge m$ &144&No\\\bottomrule
+\end{tabular}
+\end{center}
+\subhead{Route counts}
+For each state $(I,J)$ count suffix words, starting with one empty suffix at $(P,P)$. For each legal addition prepend its letter to each successor suffix and sum counts of identical words. Each route has a unique first move, so this counts every route once. The table of 1,446 positive counts has 701 distinct values and sums to $5{,}595{,}404{,}765{,}670{,}720$.
+
+\panel{The two minimal lists are also the only words with the fewest routes, 6,272 each. Of 4,954 possible $UD$ to $DU$ exchanges on realizable words, 72 preserve the count. These are finite computations for $3\times5$.}
+
+\subhead{Checks and scope}
+A second computation swaps adjacent letters in a pair of binary words and propagates prefix counts. It agrees on every multiplicity. The archive includes all 1,590 candidates and exact counts, including zeros. For $3\times6$, the same test accepts 11,734 of 12,634 candidates and excludes 900. The general path criterion concerns existence. A word above multiple path lists must be counted only once.
+
+\subhead{Reference}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.41 --- The 15,204 Cost Traces of 84-Move Geodesics. SD Lab LLC. \bref{10.5281/zenodo.25193000}\par}
+\end{document}
