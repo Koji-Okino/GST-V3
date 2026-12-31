@@ -1,0 +1,713 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=22mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{colortbl}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.102 — Octic Rows and Deformation Obstructions for Five Binary Forms of Degree Nine},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25450124},pdfkeywords={Binary forms, Vandermonde products, Infinitesimal deformations, Obstruction theory, Repeated roots, Bézout bounds, Real algebraic geometry, Integer certificates}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.102}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 21 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{8pt}\setlength\emergencystretch{1.5em}\linespread{1.19}\renewcommand{\arraystretch}{1.17}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{\mbox{DOI #1}}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Res}{\operatorname{res}}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.102\par}
+{\sffamily\bfseries\color{ink}\fontsize{17.2}{22}\selectfont Octic Rows and Deformation Obstructions\\for Five Binary Forms of Degree Nine\par}
+\medskip
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25450124}\par}
+
+
+
+
+
+\subhead{Abstract}
+
+We study five distinct real binary forms of degree nine, including zero, with gcd one. We assume that the gcd of the ten triple Vandermonde products has degree greater than 18. Octic rows defined by squared split factors detect whether a given deformation extends to the next order. This works even when a quadratic has a double root. We then reduce the number of parameters, count fibers and exclude seven classes of signed orders.
+
+\subhead{Main results}
+
+Use the normalized real set $\mathcal X$ and the original Jacobian $J_{\rm mod}$ of Section 1. All counts refer to labelled points.
+
+\panel{\key{Theorem 1.} The split matrix on octics has rank $18+\operatorname{rank}J_{\rm mod}$. At Jacobian rank 15 there are three scalar tests at each step. In the presence of a nonzero sextic row the second step requires just one remainder to have degree at most 14.}
+
+\panel{\key{Theorem 2.} At transcendence degree one the double splits form a subset of $\{F,C\}$ for some $C\in\{H,J,N,O\}$. In particular each of $I,L$ has two simple roots.}
+
+\panel{\key{Theorem 3.} The fiber bounds for $g,q,\pi_M$ are $4\,665\,600$, $4\,665\,600$ and $933\,120$. The Taylor test at rank 15 stops at order $2\,799\,360$. If $\mathcal X$ is finite, it has at most $6\,765\,120$ points.}
+
+\panel{\key{Theorem 4.} Seven trees with 583 terminal certificates reduce the list of 76 signed orders in 21 classes to 48 orders in 14 classes.}
+
+We also bound the number of points violating the double-root restriction of Theorem 2 by $9\,331\,200$, without assuming finiteness. The existence of a point and the finiteness of the entire set remain open.
+
+\sect{The normalized equations}
+
+Let $F_1,\ldots,F_5$ be distinct real binary forms of degree nine, one zero, with gcd one. We study the case
+
+{\small
+\[
+\mathcal V=\gcd_{i<j<k}\big((F_i-F_j)(F_i-F_k)(F_j-F_k)\big),\qquad \deg\mathcal V>18.\tag{1}
+\]}
+
+At a root of $\mathcal V$ there are two values. A third would give a nonzero triple product and one value alone would give a common root. The least order of an internal difference is the split multiplicity, as one sees by adjoining a label from the other block. We use [3, Section 1], which gives degree 19 and the following pairwise coprime factors indexed by the smaller block.
+
+{\small
+\[
+\begin{array}{c|cc|cccccccccc}&A&B&F&G&H&I&J&K&L&M&N&O\\\hline \text{Block}&1&2&12&13&14&15&23&24&25&34&35&45\\ \text{Degree}&1&1&2&1&2&2&2&1&2&1&2&2\end{array}\tag{2}
+\]}
+
+Fix $G=t$, $K=t-1$ and $M$ at infinity. Use monic finite factors with $A=t-a$, $B=t-b$. Denote the linear coefficients of $F,H,I,J,L,N,O$ by $f,h,i,j,\ell,n,o$ and evaluations by subscripts 0 and 1. Subtract the fifth entry, omit it and normalize the value at infinity to $(0,0,1,1)$. Write
+
+{\small
+\[
+\begin{aligned}\mathbf F&=(x,y,z,w)^{\mathsf T},&D&=n-o,&\lambda&=h-j-1+D,\\z&=ABFHKN,&w&=ABFGJO,\\x&=w-BHJLN,& y&=z-AHIJO.\end{aligned}\tag{3}
+\]}
+
+With $\lambda\ne0$ and the split factors pairwise coprime, $\mathcal X$ consists of the real solutions of
+
+{\small
+\[
+\begin{aligned}HKN-GJO&=\lambda IL,&(AF-JL)(0)&=(BF+HI)(1)=0,\\GK&\mid AIO+BLN,&F&\mid AIO-BLN,\\I&\mid JL-AFK,&L&\mid HI-BFG,\\N&\mid HI+BFG,&O&\mid JL+AFK.\end{aligned}\tag{4}
+\]}
+
+Take coefficients 0 through 3 in the identity, the next two values, the two evaluations for $GK$ and both coefficients of each remaining remainder. The Jacobian $J_{\rm mod}$ has 18 rows and 16 columns. Write $k$ for the field generated over $\mathbb Q$ by the sixteen coordinates.
+
+\cont{Three directions and a polynomial incidence problem}
+
+Subscripts 8 denote coefficients of $t^8$. The maps used in [2, 3] are
+
+{\small
+\[
+\begin{aligned}g&=y'(0)/w'(0),&q&=x'(1)/z'(1),\\x_8&=f-a-h-\ell-D,&y_8&=f-b-1-i-j+D,\\\pi_M&=[x_8:y_8]\quad(y_8\ne0),&\pi_M&=[1:0]\quad(y_8=0).\end{aligned}\tag{5}
+\]}
+
+In particular the common zero maps to $[1:0]$. By [3, Theorem 1 and Section 5] the original rank is at least 14. We have $\operatorname{trdeg}_{\mathbb Q}k\le1$, with rank 15 in case of equality. Every complex component meeting $\mathcal X$ has dimension at most one. On each such curve the generic rank is 15 and every nonzero derivation over $\mathbb C$ of its function field satisfies
+
+{\small
+\[
+\delta g\ne0,\qquad \delta q\ne0,\qquad \theta(\delta)\ne0,\qquad \theta=x_8\,d y_8-y_8\,d x_8 .\tag{6}
+\]}
+
+For each split $C$, let $e_C$ be the four-entry indicator of the block away from 5. For finite $C$ choose $i=i(C)$ with $(e_C)_i=1$. Put
+
+{\small
+\[
+P=\prod_{C\ne M}C,\quad \deg P=18,\quad \pi_C X=X-X_i e_C,\quad f_C=\mathbf F_i,\quad T_C=\pi_C\mathbf F/C .\tag{7}
+\]}
+
+Here $T_C$ is polynomial and $f_C$ is a unit modulo $C$. With the leading column fixed, the conditions $C\mid\pi_C\mathbf F$ recover (3) and (4) even for deformations over local Artin $k$-algebras with the given special point. Indeed the resultants stay units. The relevant finite factors are comaximal in pairs. Their products dividing $z,w,x-w,y-z$ have degree nine and prescribed leading coefficients. Similarly $z-w=\lambda ABFIL$. This gives (3) and the first identity.
+
+At $G,K$, respectively, the residue identities are $x-z=BHN(AF-JL)$ and $y-w=-AJO(BF+HI)$. Once these vanish, put $\Phi=AIO+BLN$. Then $Ly=-AHF\Phi$ at $G$ and $Ix=BJF\Phi$ at $K$, giving the $GK$ test. Modulo $F$ use $x-y=HJ(AIO-BLN)-(z-w)$.
+
+Modulo $I,L$, respectively, the first identity in (4) gives $Kx=BJGO(AFK-JL)$ and $Gy=AHKN(BFG-HI)$. Modulo $N,O$, respectively, use $y-w=-AJO(HI+BFG)$ and $x-z=-BHN(JL+AFK)$. The remaining incidences follow from the products in (3) and $z-w$. Each cancelled factor is a unit in the relevant quotient. Monic division therefore reverses the argument without factoring a moving quadratic into linear factors.
+
+\sect{The dual space of octic rows}
+
+Let $X$ be a column of four polynomials of degrees at most eight. For each finite factor let $D_C$ have degree below $\deg C$, with $D_G=D_K=0$. The derivative of the incidence conditions is the following map, with the zero pivot entry dropped at each split.
+
+{\small
+\[
+\mathcal A:k^{36+16}\longrightarrow\bigoplus_{C\ne M}(k[t]/C)^3,\qquad \mathcal A(X,D)_C=\pi_C X-D_C T_C\bmod C .\tag{8}
+\]}
+
+The target has dimension 54. Section 1 identifies $\ker\mathcal A$ with $\ker J_{\rm mod}$. For four homogeneous entries of degree $d$ define
+
+{\small
+\[
+\mathcal H_d=\ker M_d=\{R:C^2\mid R e_C\ \text{for every split }C\},\qquad M_d\in k^{38\times4(d+1)} .\tag{9}
+\]}
+
+At $M$ this means that the two top coefficients vanish after pairing with $e_M$. In particular $M_8$ is a $38\times36$ matrix of split data alone.
+
+\panel{\key{Duality.} For $Y$ in the target of (8), restore zero pivot entries. Write the representative of degree below 18 with the prescribed residues as $\operatorname{CRT}$. The pairing below identifies $\mathcal H_8$ with $(\operatorname{coker}\mathcal A)^*$.}
+
+{\small
+\[
+\langle R,Y\rangle=[t^{17}]\operatorname{CRT}_{C\ne M}(R Y_C\bmod C).\tag{10}
+\]}
+
+For $R\in\mathcal H_8$, the polynomial $R\mathbf F$ is divisible by $P$ and has degree at most 17, so it vanishes. Now $C R T_C=-f_C R e_C$ gives $C\mid R T_C$. Thus pairing with (8) reduces to the top coefficient of $RX$, which vanishes by the degree bound 16.
+
+Multiplication followed by extraction of coefficient 17 modulo $P$ is a perfect pairing. For a nonzero representative of degree $j$, multiply by $t^{17-j}$. The argument uses the full local rings at repeated roots.
+
+\cont{Recovering the three fixed conditions}
+
+Conversely extend a functional killing (8) to all four entries at each split by first applying $\pi_C$. Perfectness gives a unique row $R$ modulo $P$, represented in degrees at most 17, with $R e_C=0\bmod C$. Testing $X$ entry by entry in degrees zero through eight gives $\deg R\le8$. Indeed any entry of degree $j\ge9$ is detected by $t^{17-j}$. This also proves injectivity in (10), since the extension for an octic already has these annihilations.
+
+Again $R\mathbf F=0$. At each movable split the tests on $D_C$ give $R T_C=0\bmod C$ by perfectness on that direct summand. Hence $C^2\mid R e_C$ since $f_C$ is a unit. The fixed splits have no velocity to test. Instead use
+
+{\small
+\[
+R\mathbf F'= f_C' R e_C+C' R T_C+C R T_C',\qquad \prod_{C\ne G,K,M} C\mid R\mathbf F'.\tag{11}
+\]}
+
+The product has degree 16. The coefficient of degree 16 in $R\mathbf F'$ is nine times the coefficient of degree 17 in $R\mathbf F$, hence zero. Thus $R\mathbf F'=0$. At each fixed simple point this identity gives $R T_C=0$ there, so $R\mathbf F=0$ supplies the square. At infinity apply the same argument to $u^8R(1/u)$ and $u^9\mathbf F(1/u)$ at $u=0$. Both annihilations survive by the chain rule and the leading column is $e_M$.
+
+This proves the duality. Counting dimensions gives
+
+{\small
+\[
+\begin{aligned}\dim\mathcal H_8&=54-52+\dim\ker J_{\rm mod}=18-\operatorname{rank}J_{\rm mod},\\\operatorname{rank} M_8&=18+\operatorname{rank} J_{\rm mod}\in\{32,33,34\}.\end{aligned}\tag{12}
+\]}
+
+In particular the original rank can be read from the split factors without differentiating (4). The fixed conditions in (9) must be retained.
+
+\sect{Lifting a deformation}
+
+Use ordinary coefficients of powers of $s$, with no factorials. Replace $\mathbf F$ by $\mathbf F+\sum_{m\ge1}X_m s^m$, $C$ by $C+\sum_{m\ge1}D_{C,m}s^m$ and $T_C$ by $\sum_{m\ge0}T_{C,m}s^m$, with $T_{C,0}=T_C$. Keep the same degree bounds and fixed factors. Suppose the incidence equations hold through order $m-1$. Put
+
+{\small
+\[
+U_{C,m}=\sum_{h=1}^{m-1}D_{C,h}T_{C,m-h},\qquad Y_{C,m}=U_{C,m}\bmod C .\tag{13}
+\]}
+
+Comparing coefficients in the product of the moving divisor and quotient gives
+
+{\small
+\[
+\begin{aligned}\mathcal A(X_m,D_m)&=Y_m,\\ C T_{C,m}&=\pi_C X_m-D_{C,m}T_C-U_{C,m}.\end{aligned}\tag{14}
+\]}
+
+The first equation is solvable exactly when (10) vanishes on $Y_m$ for a basis of $\mathcal H_8$. The second then gives exact polynomial division. At rank 15 a single free coefficient can be fixed at every step by choosing a coordinate nonzero on a tangent generator. After choosing independent rows, one can reuse the same $51\times51$ inverse.
+
+\subhead{The second step}
+
+For a first-order solution $(X,D)$ write $Z_C=T_{C,1}$. The obstruction is given by
+
+{\small
+\[
+Z_C=(\pi_C X-D_C T_C)/C,\qquad \langle R,(D_C Z_C\bmod C)_C\rangle=0\quad(R\in\mathcal H_8).\tag{15}
+\]}
+
+Equivalently, for a tangent $v_1$ in (4) and equations $H_j^*$, there must exist $v_2$ with
+
+{\small
+\[
+J_{\rm mod}v_2=-\tfrac12\big(v_1^{\mathsf T}\operatorname{Hess}(H_j^*)v_1\big)_{j=1}^{18}.\tag{16}
+\]}
+
+This follows by Section 1 over $k[s]/(s^3)$. Three scalar tests at rank 15 need not be independent quadratic functions of the tangent.
+
+\cont{One remainder for the three tests}
+
+Assume rank 15 and $0\ne R\in\mathcal H_6$. Such a row exists at transcendence degree one by [3, Sections 3 and 4]. The rows $R,tR,t^2R$, homogenized to degree eight, belong to $\mathcal H_8$ and are independent. By (12) they form a basis.
+
+Every $S\in\mathcal H_6$ satisfies $S,t^2S\in\mathcal H_8$ in the finite chart. Thus $S=\eta R$ and $t^2S=\widetilde\eta R$ with both multipliers of degree at most two. Since $\widetilde\eta=t^2\eta$, the multiplier $\eta$ is constant.
+
+For any tangent, (8) gives $RX\equiv X_{i(C)}R e_C+D_C R T_C\equiv0\pmod C$ at every finite split by Section 2. Hence $P\mid RX$ and $\deg(RX)\le14<18$, so $RX=0$.
+
+For each finite factor set $K_C=R e_C/C^2$. From (7) and (15) we get
+
+{\small
+\[
+R T_C=-f_C C K_C,\qquad R Z_C=(f_C D_C-C X_{i(C)})K_C .\tag{17}
+\]}
+
+The following remainder therefore suffices for the second step.
+
+{\small
+\[
+Q_*=\operatorname{CRT}_{C\ne M}(f_C D_C^2 K_C\bmod C),\qquad \deg Q_*<18.\tag{18}
+\]}
+
+The three tests take coefficient 17 of $Q_*,tQ_*,t^2Q_*$ after reduction modulo $P$. Write $p_j=[t^j]P$ and $q_j=[t^j]Q_*$. In order the results are $q_{17}$, $q_{16}-p_{17}q_{17}$ and $q_{15}-p_{17}q_{16}+(p_{17}^2-p_{16})q_{17}$. This triangular transformation has unit diagonal. Consequently
+
+{\small
+\[
+\text{A second-order lift exists}\quad\Longleftrightarrow\quad\deg Q_*\le14\qquad(\deg 0=-\infty).\tag{19}
+\]}
+
+Changing the pivot preserves $f_C\bmod C$. Scaling $R$ and the tangent by nonzero scalars $\mu,\nu$ multiplies $Q_*$ by $\mu\nu^2$. A change of octic basis preserves simultaneous vanishing. The degree in (19) always refers to the unique reduced representative.
+
+For a derivation $\delta$ and a double factor $C=(t-\rho)^2$ one has $D_C=-2(t-\rho)\delta\rho$. Its contribution to (18) vanishes modulo $C$. A general tangent may split a double root and the constant term in the local coordinate must be retained. This proves Theorem 1.\finish
+
+\sect{Which double roots can persist?}
+
+Let $0\ne R\in\mathcal H_6$, with homogeneous gcd $\Gamma$ and primitive quotient $r_*=R/\Gamma$. By [3, (18)--(19)] the gcd is squarefree and supported on double roots. At transcendence degree one it contains every double root by [3, Section 4]. We first bound its degree without a transcendence assumption.
+
+The coefficient rows of $r_*$ span a space of dimension at least three. In fact $r_*$ and $r_*'$ kill $\mathbf F$, by differentiating $r_*\mathbf F=0$ and using $r_*\mathbf F'=0$. With coefficient span two, the two rows are independent over $k(t)$ because a nonconstant ratio has nonzero derivative. They would span that fixed plane. Dimension one would already give a constant annihilator. Both contradict the independence of $e_A,e_B,e_G,e_K$, which occur as projective values.
+
+Put $m=\deg\Gamma$. Thus $6-m\ge2$. If $m\ge3$, each of the $7-m\ge3$ untouched quadratic splits has $C^2\mid r_*e_C$ in degree at most three. This kills at least two independent constant directions, impossible. Hence
+
+{\small
+\[
+\deg\Gamma\le2 .\tag{20}
+\]}
+
+If $m=2$, no $r_*e_C$ vanishes identically. Otherwise project $\mathbf F$ along $e_C$ to three coordinates. Its common factor is exactly $C$, by the full internal orders and absence of any other occurrence of this direction. The projected map has degree $9-\deg C\ge7$. The independent rows $r_*,r_*^\prime$ descend to independent covectors on the quotient. Their cross product represents this map in degree at most $2\cdot4-2=6$, since the top terms cancel.
+
+For the other five quadratics $r_*e_C=\kappa_C C^2$ with $\kappa_C\ne0$. Their indicators have rank four in all 21 choices, by signed maximal minors in the accompanying table. A relation $\sum l_C e_C=0$ therefore forces $\sum l_C\kappa_C C^2=0$.
+
+\cont{Six affine cofactors}
+
+Use entrywise powers and the pair of moments of [3, (17)]. Set $f_M=1$ at infinity. Scale the row so the cubic is monic. This is possible since [2, Theorem 2] and [3, Lemma 1] give $\beta(0)\beta(1)\beta(\infty)\ne0$.
+
+{\small
+\[
+\beta=\frac{R\mathbf F^2}{AB\mathcal V},\qquad \alpha=\frac{2R\mathbf F^3}{3AB\mathcal V},\qquad \alpha\equiv f_C\beta\pmod C\quad(C\text{ a pair}).\tag{21}
+\]}
+
+Every root of $\Gamma$ divides both moments. In a local parameter $\tau$ the column is a multiple of $e_C$ modulo $\tau^2$. Since $\tau^4\mid R e_C$ and $\tau\mid R$, the numerators have order at least three there, and the denominator has order two.
+
+In this section $u,v,r,s$ are monic linear polynomials. In the finite chart $M=1$, define them and the affine forms $c,d$ by
+
+{\small
+\[
+\begin{aligned}\beta x-\alpha&=-uFGHLNO,&\beta y-\alpha&=-vFIJKNO,\\\beta(x+y+w)-2\alpha&=-rFHIKLO,&\beta(x+y+z)-2\alpha&=-sFGIJLN,\\\beta(x+z)-\alpha&=cFHIJMN,&\beta(y+w)-\alpha&=dFHJLMO.\end{aligned}\tag{22}
+\]}
+
+Each split product has degree 11 before dehomogenizing. The lists follow by counting entries of $e_C$ in the indicated sum. The first four slopes follow at infinity. The last two forms are nonzero by evaluation at $G,K$, respectively. As in [2, (7), (10)], subtraction gives
+
+{\small
+\[
+\begin{aligned}r-s&=2D,& v-u&=2+b-a-2D,\\r(0)&=\frac{J_0N_0}{H_0L_0}v(0),&s(1)&=\frac{H_1O_1}{I_1J_1}u(1),\\cH&=vKO-sGL,&dJ&=uGN-rKI,\\\lambda AB\beta&=rHKO-sGJN.\end{aligned}\tag{23}
+\]}
+
+For $v-u$ compare $[t^{11}]$ in $\beta(x-y)$ using (5) and (22). For $r-s$ compare $[t^5]$ in the last line of (23). The two ratios follow at $G,K$.
+
+A root in $\Gamma$ forces each cofactor whose product omits its split to vanish there. The resulting ties are
+
+{\small
+\[
+\begin{array}{c|cccccc}C&H&I&J&L&N&O\\\hline \text{Cofactors}&v,s&u,d&u,r&v,c&r,d&s,c\end{array}\tag{24}
+\]}
+
+No two such roots can share a cofactor. The factor $F$ occurs in all six products, so this argument imposes no tie for $F$.
+
+\cont{Excluding a common root on the split I}
+
+Read the 76 surviving words of [3, Section 7] from $M$ with $G$ before $K$. Count occurrences to the right of a mark to obtain the sign of each monic quadratic there. An unmarked quadratic is positive at these marks even if it has a double root. The signs of $F,H,J,N,O$ are all positive. The two other columns use the fixed argument order $a,0,1,b$ regardless of the chart.
+
+{\small
+\[
+\begin{array}{c|cc@{\qquad}c|cc}\text{Chart}& I& L &\text{Chart}&I&L\\\hline AGKB&++++&++++&ABGK&+---&-++-\\ BAGK&---+&++++&BGKA&+---&---+\\ GKBA&++++&+---&GKAB&-++-&---+\end{array}\tag{25}
+\]}
+
+At zero and one, (4) and (25) give $\lambda AB>0$. Thus (23) gives $\sgn\beta(0)=-\sgn r(0)$ and $\sgn\beta(1)=-\sgn s(1)$. At $a,b$ use $z=w=0$ in (22). The two multipliers below have equal signs at each mark and opposite signs between marks, by (25) and $a,b\notin[0,1]$.
+
+{\small
+\[
+c=-\frac{GLO}{IJ}u,\qquad d=-\frac{IKN}{HL}v\qquad(t=a,b).\tag{26}
+\]}
+
+By testing the indicators, $W=(x-y-w)/(FHLO)$ and $Z=(x-y+z)/(FIJN)$ are polynomials. Subtract in (22) and cancel polynomial factors before specializing.
+
+{\small
+\[
+\beta W=rKI-2uGN,\qquad \beta Z=2vKO-sGL .\tag{27}
+\]}
+
+Suppose $I=(t-p)^2$ contributes to $\Gamma$. Then $u=t-p$ and $d=\kappa u$ with $\kappa=N_1/J_1>0$ by (23). Divide $dJ=uGN-rKI$ by $u$ and evaluate at $p$. This gives $GN=\kappa J$. Since $HKN=GJO$, also $O=\kappa HK/G^2$. Now $\beta(p)=0$ gives $sGL=2vKO$ by (27), whence
+
+{\small
+\[
+c(p)=-\kappa v(p) (p-1)^2/p^2 .\tag{28}
+\]}
+
+If $c(p)=0$, then $c$ is proportional to $u$, impossible by (26). Thus $cv$ is negative at $p$. At $a,b$ the four values of $c,d,u,v$ are nonzero by (26) and $d=\kappa u$. Hence $cv$ is positive at both marks while $uv$ changes sign.
+
+\cont{The two endpoint arguments}
+
+Only AGKB and GKBA have $I$ positive at all four marks. On AGKB we have $a<0<1<b$. At zero $c/v=-O_0/H_0<0$ by (23), with $v(0)\ne0$ by (21)--(23). Hence $cv$ has a zero in each of $(a,0),(0,b)$. In particular the root of $v$ lies in $(a,b)$. Since $uv$ changes sign, $p$ lies outside $[a,b]$. Then $c(p)v(p)>0$, a contradiction.
+
+On GKBA we have $0<1<b<a$. At zero $d$ has the sign of $r$, opposite to that of $v$ by (23). Thus $uv$ is negative at zero. By (26) it is positive at $b$ and negative at $a$. A monic quadratic cannot have this sign pattern.
+
+\subhead{The split L}
+
+Suppose $L=(t-p)^2$ contributes. Then $v=t-p$ and $c=\mu v$ with $\mu=-O_0/H_0<0$. Divide $cH=vKO-sGL$ by $v$. At $p$ this gives $KO=\mu H$ and then $N=\mu GJ/K^2$. From (27) we have $rKI=2uGN$, so
+
+{\small
+\[
+d(p)=-\mu u(p)p^2/(p-1)^2 .\tag{29}
+\]}
+
+This is nonzero by (26), since otherwise $d$ is proportional to $v$. Thus $du$ is positive at $p$, negative at $a,b$ and $uv$ changes sign between the latter marks. On AGKB, $d(1)/u(1)=N_1/J_1>0$ with $u(1)\ne0$. Hence $du$ has both roots in $(a,b)$. The sign change of $uv$ puts $p$ outside, contradicting $d(p)u(p)>0$.
+
+The only other chart is BAGK, with $b<a<0<1$. At one $c$ has sign opposite to $s$ and equal to that of $u$. Hence $uv$ is negative at one, whereas (26) gives negative at $b$ and positive at $a$. This again contradicts monicity.
+
+\cont{At most one of H, J, N and O}
+
+By (24), $HO$ and $JN$ would share a cofactor. At $a,b$, (23) gives $rHKO=sGJN$, so $r,s$ have the same sign there. For $HN$ we have $v=s$ and $d$ proportional to $r$, contradicting the sign change of $d/v$. For $JO$ use $u=r$ and $c$ proportional to $s$ in $c/u$. For $NO$ we have $N=r^2$, $O=s^2$, so $r-s=2D=4(r-s)$ despite distinct roots.
+
+For $HJ$ write $v=s=t-p$, $u=r=t-q_*$, $H=v^2$, $J=u^2$. Then $b-a=-2$, $2D=p-q_*$ by (23). At zero (4) gives $\operatorname{sgn}\lambda=-\operatorname{sgn}(I_0L_0)=\operatorname{sgn}(ab)$ by (25). Thus $\lambda AB$ is positive at zero and one. The monic linear polynomial $B_*=\beta/(uv)$ satisfies
+
+{\small
+\[
+\begin{aligned}\operatorname{sgn}B_*(0)&=\operatorname{sgn}p,&\operatorname{sgn}B_*(1)&=\operatorname{sgn}(q_*-1),\\\operatorname{sgn}(q_*/p)&=\operatorname{sgn} L_0,&\operatorname{sgn}((1-p)/(1-q_*))&=\operatorname{sgn} I_1 .\end{aligned}\tag{30}
+\]}
+
+These follow directly from (23). Only three charts have $b<a$.
+
+\key{BAGK.} The roots $p,q_*$ are positive and straddle one. As $B_*(0)>0$ we get $0<p<1<q_*$. Then (23) gives $c(0)>0>c(1)$. But (26) already forces a zero of $c$ between $b<a<0$, since $u$ is negative there.
+
+\key{GKBA.} The roots have opposite signs and both are below one. Since $B_*(1)<0$ we get $p<0<q_*<1$. Thus $d(0)<0<d(1)$, while $d/v$ must change sign between $1<b<a$ where $v$ is positive.
+
+\key{BGKA.} If $q_*<0<1<p$, then $B_*(0)>0>B_*(1)$ is impossible. Otherwise $p<0<1<q_*$, giving $\lambda=3(q_*-p)/2-1>0$ despite $ab<0$.
+
+Thus the nonempty supports of $\Gamma$, recorded by split name, can only be
+
+{\small
+\[
+F,\ H,\ J,\ N,\ O,\ FH,\ FJ,\ FN,\ FO .\tag{31}
+\]}
+
+At transcendence degree one these restrictions apply to all double roots. This proves Theorem 2.\finish
+
+\sect{A model with thirteen coordinates}
+
+We change equations on the same open set. Keep the first identity of (4), the two $GK$ values and the remainder modulo $F$. Introduce two scalars $s_*,z_*$ and define four polynomials local to this section.
+
+{\small
+\[
+\begin{aligned}P_+&=2t+j+\ell+f-a-1-2o,&Q_+&=2t+h+i+f-b+2-2n,\\S_+&=(j+\ell-f+a+1)t+s_*,&Z_+&=(h+i-f+b)t+z_*.\end{aligned}\tag{32}
+\]}
+
+Replace the other conditions by vanishing of the coefficients in degrees zero through two of
+
+{\small
+\[
+\begin{aligned}U_1&=JL+AFK-GOP_+,&U_2&=HI+BFG-KNQ_+,\\U_3&=JL-AFK-IS_+,&U_4&=HI-BFG-LZ_+.\end{aligned}\tag{33}
+\]}
+
+The terms of degrees four and three cancel by construction. For $U_1$ the old conditions give zero at 0 and divisibility by $O$. As $O_0$ is a unit these force $U_1=0$. Use $1,N$ for $U_2$. For $U_3,U_4$ the quadratic coefficients determine $s_*,z_*$ uniquely and the other two coefficients are then the old remainders. The converse is immediate. These are identities of local equations, including over rings with nilpotents.
+
+Use coefficient three of the first identity, then coefficient two of each $U_i$. Their matrix in $H_0,N_0,O_0,s_*,z_*$ is
+
+{\small
+\[
+\begin{pmatrix}1&1&-1&0&0\\0&0&-2&0&0\\1&-2&0&0&0\\0&0&0&-1&0\\1&0&0&0&-1\end{pmatrix},\qquad \det=-6 .\tag{34}
+\]}
+
+Eliminate these five variables. The new Jacobian rank is the old rank minus three, since the tangent spaces agree and the dimensions of the ambient spaces differ by three. Assign weight two to $F_0,J_0$ and one elsewhere. The coordinates and the fifteen weighted degrees in the retained order are
+
+{\small
+\[
+\begin{aligned}&(a,b,f,F_0,h,i,I_0,j,J_0,\ell,L_0,n,o),\\ &(4,4,3,\ 4,4,\ 5,4,\ 3,3,3,3,3,3,3,3).\end{aligned}\tag{35}
+\]}
+
+The list follows by substitution of (34), reducing $t^2$ to $-ft-F_0$ modulo $F$. The exact expansions are checked in \texttt{reduced.py}.
+
+\cont{Weight five for the two finite ratios}
+
+Write $Y_g=BFKN-IJO$, $X_q=AFGO-HLN$. From (3) we have $y=AHY_g$, $x=BJX_q$, with $Y_g(0)=X_q(1)=0$. Using (4) and (33) gives
+
+{\small
+\[
+GY_g=L R_g,\qquad KX_q=I R_q,\qquad R_g=\lambda I^2-KNZ_+,\quad R_q=-GOS_+-\lambda L^2 .\tag{36}
+\]}
+
+Hence $R_g$ at zero and $R_q$ at one vanish to order at least two. Set $d_g=(BF)(0)$, $d_q=(AF)(1)$. Evaluating $U_2,U_1$ and the first identity of (4) at the respective marks gives
+
+{\small
+\[
+\begin{aligned}H_0^2&=\lambda L_0Q_+(0),& Q_+(0)J_0O_0&=d_gH_0,\\ J_1^2&=-\lambda I_1P_+(1),& P_+(1)H_1N_1&=d_qJ_1 .\end{aligned}\tag{37}
+\]}
+
+For the second column use also the vanishing of $Y_g,X_q$. Here $u=t-1$ is a local parameter at one. Thus $[u^2]R_q(1+u)$ extracts the quadratic Taylor coefficient there. Differentiating $y,x$ and using (36), (37) gives
+
+{\small
+\[
+g=\frac{L_0Q_+(0)[t^2]R_g}{d_g^2},\qquad q=\frac{I_1P_+(1)[u^2]R_q(1+u)}{d_q^2}.\tag{38}
+\]}
+
+Both denominators are units. To lower their weights, evaluate $U_2'+U_2$ at zero and $U_1'-U_1$ at one. They yield $d_g=H_0 c_g+T_g$ and $d_q=J_1 c_q+T_q$ with
+
+{\small
+\[
+\begin{aligned}c_g&=-I_0-i,&T_g&=-Q_+(0)n-2N_0-hI_0,\\c_q&=L_1-L'(1),&T_q&=P_+(1)O'(1)+2O_1-J'(1)L_1 .\end{aligned}\tag{39}
+\]}
+
+Square these expressions, replacing just the leading squares $H_0^2,J_1^2$ by (37). In each case $c$ has weight at most one, $T$ at most two and the replacement at most three. Thus the new denominators have weight at most five. In (36) the two extracted coefficients have weight at most three, giving the same bound for the numerators. Both leading coordinates in (5) have weight one.
+
+\sect{Counting points on a shifted cover}
+
+Work over $\mathbb C$. Write the reduced coordinates as $u_j$ with weights $w_j$. Make the finite substitution $u_j=c_j+Y_j^{w_j}$, using zero shifts for weight one. At any prescribed finite set of realizations choose the two other shifts to avoid its coordinate values. Each point then has four distinct lifts. The Jacobian is diagonal, with entries $1$ or $2Y_j\ne0$, so the map identifies the completed local rings at each lift. The lifts need not be real. Ordinary degrees after substitution are bounded by the weights of the equations.
+
+Set $B_0^*=933\,120$. By (35) the largest products for twelve and thirteen distinct equations are
+
+{\small
+\[
+5\cdot4^5\cdot3^6=4B_0^*=3\,732\,480,\qquad 5\cdot4^5\cdot3^7=12B_0^*=11\,197\,440 .\tag{40}
+\]}
+
+Let $I_*$ count isolated complex points of the lifted model among the selected lifts. Let $S_*$ sum the projective degrees of all irreducible curves through those lifts. No higher dimensional component meets them by Section 1. Then
+
+{\small
+\[
+I_*+3S_*\le12B_0^* .\tag{41}
+\]}
+
+Indeed start with affine 13-space. For an irreducible component contained in the next hypersurface retain it at no cost. Otherwise its dimension drops by one and the sum of child degrees is at most the parent degree times the degree of the equation, by [4, Chapter I, Theorem 7.7]. Use projective closure and discard components at infinity. Thus the sum of terminal degrees divided by the respective products of charged degrees is at most one, even before discarding duplicates. Curves use twelve drops and points thirteen. This proves (41).
+
+When counting lengths on an integral curve, retain the multiplicities of all factors of a proper cut. In its local domain $A'$, multiplication by a nonzero $g$ identifies $A'/(f)$ with the kernel of $A'/(fg)\to A'/(g)$. Thus lengths add for products of nonzero factors.
+
+\subhead{Tangent fibers}
+
+By (6) each real fiber point is isolated in the complex level set, even for $y_8=0$. For $g,q$ cut the curves by (38). Each such fiber has size at most $(I_*+5S_*)/4\le5B_0^*$. For $\pi_M$ impose the nonzero affine linear equation first, including any extra base points. Starting in dimension twelve, each relevant isolated point costs at most the first product in (40). Division by four gives $B_0^*$.
+
+\cont{A shorter local test for a real arc}
+
+Fix a real point of original rank 15. In the reduced variables choose twelve independent equations, and a free coordinate nonzero on the tangent, using its increment $s$ as parameter. The implicit function theorem gives a smooth real analytic curve germ with a complexification. At every positive order the new coefficients solve a linear system with the same invertible $12\times12$ submatrix. Denote the three remaining series along this germ by $h_1,h_2,h_3$.
+
+\panel{\key{Local criterion.} A nonconstant real analytic arc passes through this point exactly when}
+
+{\small
+\[
+h_1\equiv h_2\equiv h_3\equiv0\pmod{s^{2\,799\,361}} .\tag{42}
+\]}
+
+Suppose some series is nonzero and choose one with minimum finite order $j$. This is the length of the completed local algebra, since three series in one formal parameter generate the ideal $(s^j)$. It is independent of the chart. Section 1 and Section 5 identify the deformations over all truncated power series rings, and the polynomial elimination and inverse formulas identify the local algebras.
+
+Lift the same twelve equations and the same residual to all four points. Each of the first twelve cuts is proper and smooth locally by independence. Their curve components have degree sum bounded by the twelve-degree product. Cut these components by the chosen residual. At each lift the intersection length is $j$ by local invertibility. Add all four contributions even on a shared component. The residual is distinct from the twelve chosen equations. The product for these thirteen equations is bounded by the second product of (40), so the hypersurface degree bound with multiplicities gives
+
+{\small
+\[
+4j\le12B_0^*,\qquad j\le2\,799\,360 .\tag{43}
+\]}
+
+Thus (42) forces identical vanishing. The same bound works in the original rank chart. It also works for (14) with one tangent coordinate as parameter, since that coordinate has nonzero derivative and is another local parameter. If $\mathcal X$ is infinite, a curve carries infinitely many real points. Its generic rank gives a rank-15 arc point as in [3, Section 6]. On such an arc $g$ takes a rational value and its fiber consists of algebraic points by [2, Section 5]. Hence one may choose an algebraic witness. No sharpness claim is made.
+
+\cont{A determinant at isolated real points}
+
+Suppose first that $\mathcal X$ is finite. At a real point on a complex curve the original rank is at most 15. Rank 15 would put the curve in a unique smooth real implicit germ and all residuals would vanish there. This would supply a real arc. Hence the original rank is 14 and the reduced rank is 11.
+
+By [3, Theorem 1 and (25)--(26)] every tangent here has zero sextic image. For its column variation, as $t$ tends to infinity,
+
+{\small
+\[
+X=\varphi\mathbf F+\sigma\mathbf F',\qquad \sigma=\gamma t+O(1),\qquad \varphi=-9\gamma+O(1/t).\tag{44}
+\]}
+
+Taking degree eight in the first two entries shows that the variation of $(x_8,y_8)$ is $-\gamma(x_8,y_8)$. Thus the row $\theta$ of (6) annihilates the full tangent space, also at a base point.
+
+On each relevant lifted irreducible curve $C$ choose twelve generically independent reduced Jacobian rows downstairs. Append $\theta$ and form the determinant $D_C^*$ in the thirteen coordinates before substituting the cover. By (6) it is generically nonzero on $C$. With the weights of the chosen equations denoted by $d_i$,
+
+{\small
+\[
+\deg_w D_C^*\le\sum_{i=1}^{12}d_i+2-\sum_{j=1}^{13}w_j\le43+2-15=30 .\tag{45}
+\]}
+
+At each lift of a real point under consideration the augmented matrix has rank at most 11. Indeed, $\theta$ belongs to the full reduced row space because it kills its kernel. Its determinant belongs to the square of the maximal ideal, since the constant and linear terms vanish. Each curve through the lift therefore contributes intersection length at least two. If there are two or more curves the total is at least four.
+
+If there is only one curve, it is singular there. Indeed the cover is locally invertible. A unique smooth germ downstairs at a real point is preserved by conjugation, and the real implicit function theorem gives a real arc.
+
+\cont{Local length and the contribution at infinity}
+
+In the local ring $A'$ of a singular integral curve with maximal ideal $\mathfrak m$, every nonzero $D'\in\mathfrak m^2$ has
+
+{\small
+\[
+\operatorname{length}(A'/(D'))\ge4 .\tag{46}
+\]}
+
+Indeed $A'/(D')$ surjects onto $A'/\mathfrak m^2$, of length $1+\dim_{\C}\mathfrak m/\mathfrak m^2\ge3$. If (46) fails, both lengths are three and $\mathfrak m^2=(D')$. Write $D'$ as a sum of products from $\mathfrak m$. One product $ab$ must generate $(D')$, since the ring is local. Then $ax\in(ab)$ for every $x\in\mathfrak m$. Cancellation gives $\mathfrak m=(b)$, a contradiction. This proves the cost of four also for a single curve.
+
+\subhead{Saving one degree}
+
+After substitution, homogenize to degree 30 using $T$. If the actual degree is smaller, the affine intersection length is already at most $29\deg C$. Otherwise homogenize each matrix entry to $d_i-w_j$ with $d_{13}=2$. On the projective closure of $C$, modulo the ideal $(T)$, this matrix kills the column
+
+{\small
+\[
+\big(w_jY_j^{w_j}\big)_{j=1}^{13} .\tag{47}
+\]}
+
+Indeed the first twelve products are the leading equations times their weights by the weighted Euler identity. They vanish modulo $(T)$ because the full homogenized equations vanish on the curve. The last product is zero modulo $(T)$ by linearity of the two leading coordinates in (5). In a chart $Y_i\ne0$ at infinity write $\tau=T/Y_i$ and let $\Delta$ be the local equation of the determinant. After setting $Y_i=1$, the $i$th entry of (47) is the unit $w_i$. Multiplication by the adjugate gives $\Delta\in(\tau)$ in the local ring $\mathcal O$ of the curve. Thus $\mathcal O/(\Delta)$ surjects onto $\mathcal O/(\tau)$, including at a multiple point of the hyperplane section.
+
+The contribution at infinity is at least $\deg C$, leaving at most $29\deg C$ in the affine chart. By (41) we obtain
+
+{\small
+\[
+4\#\mathcal X\le I_*+\tfrac{29}{4}S_*\le29B_0^*,\qquad \#\mathcal X\le6\,765\,120\quad(\#\mathcal X<\infty).\tag{48}
+\]}
+
+This completes the conditional count in Theorem 3.\finish
+
+\cont{Two consequences for finite subsets}
+
+Here $R$ denotes an integer base for the projection of [3, Section 6].
+
+{\small
+\[
+L_R=a+Ri+R^2 I_0+R^3\ell+R^4 L_0 .\tag{49}
+\]}
+
+All five coordinates have weight one. On a curve carrying infinitely many real realizations at most four bases give constants, by the Vandermonde argument in [3]. The number of such curves is at most $B_0^*$. Indeed a generic linear combination of weight-one coordinates is nonconstant on each by (6). A general complex level meets each curve away from the other components and the excluded closed set, since a nonconstant map of a curve to the line misses only finitely many values. Choose shifts for these points and cut by this linear level first as in Section 6. Thus
+
+{\small
+\[
+\#\{R\in\mathbb Z:L_R\text{ has an infinite real fiber}\}\le4B_0^*=3\,732\,480 .\tag{50}
+\]}
+
+Every finite fiber of (49) has at most $6\,765\,120$ points. A curve cut properly costs at most its degree. The union of curves contained in the level is invariant under conjugation downstairs. A rank-15 germ there would give a real arc in the level. Apply (44)--(48) to the lifts of that union, even where other curves meet it.
+
+\panel{\key{Corollary.} Let $\mathcal E$ consist of the points with a double $I$ or $L$, or with at least two doubles among $H,J,N,O$. Unconditionally,}
+
+{\small
+\[
+\#\mathcal E\le10B_0^*=9\,331\,200 .\tag{51}
+\]}
+
+Indeed take any finite selection. A curve with infinitely many real realizations has a rank-15 real arc by the generic rank and the implicit function theorem, hence a point of transcendence degree one by countability of algebraic tuples. Thus neither discriminant for $I,L$ vanishes identically, and at most one of the four others does. Each discriminant has weight at most two by (34). If one persists, cut by the other three and the first two, costing at most $10\deg C$ on each lift. If none persists, count the four latter cuts with a factor of one half, costing at most $8\deg C$ in total.
+
+Curves with finitely many real realizations form a conjugation-invariant union downstairs. By (44)--(48) its lifts cost at most $29/4$ per unit of degree. Thus $4\#\mathcal E_{\rm sel}\le I_*+10S_*\le40B_0^*$ by (41) for the selected subset. The bound holds for every finite selection, proving (51).\finish
+
+\sect{Seven exclusions by integer certificates}
+
+Number the 76 words of [3] from one, and positions within words from zero. A mark denotes an odd-multiplicity real root. On a lift over a half-turn, capitals mean that the smaller block has higher value and lower case means the opposite. Signs reverse on the next half-turn. Use reversal and the relabelling $(1\,2)(3\,4)$ as in [3]. The representatives, input rows, maximum depths and leaf counts are
+
+{\small
+\[
+\begin{array}{l|l|r|r}\text{Word}&\text{Rows}&\text{Depth}&\text{Leaves}\\\hline\mathtt{AGkbHHM}&1,5,31,62&12&107\\\mathtt{AGkIIbllM}&6,26,39,68&5&11\\\mathtt{AGNNkbMii}&12,15,28,70&7&28\\\mathtt{AGNNkIIbM}&13,44,50,58&11&63\\\mathtt{AGNNkImBi}&14,23,36,67&10&39\\\mathtt{AGookImBi}&18,24,35,66&8&43\\\mathtt{AIbMiKgLL}&21,32,41,64&15&292\end{array}\tag{52}
+\]}
+
+\subhead{Equations at marks and residual roots}
+
+We use the contrast rules of [1, Section 6] and [3, Section 7]. A contrast $\sum u_i F_i$ with $\sum u_i=0$ is visible on a split if its coefficient sum on the smaller block is nonzero. Remove the full factors of all invisible splits. Across $k$ invisible marks between consecutive visible ones, a sign ratio $(-1)^{k+1}$ before division forces a residual root. Use the continued signs across the end of the word. For every contrast used, these forced roots exhaust the residual degree and are simple.
+
+The equations compare absolute products at visible marks, at both roots of a visible unmarked quadratic and at a residual root in a three-term dependence. Count a double root twice in the second rule. For the last rule cancel common invisible factors first. At any split root a visible term is nonzero if present. After cancellation, a common zero would require three residual arcs meeting there. Both verifiers check the exclusion of this possibility for each use and verify the strict comparisons used to order roots.
+
+\cont{Two exhaustive branch rules}
+
+For lifts $p_i$ write $[i,j]=\det(p_i,p_j)$. In strict cyclic order the two opposite side products add to the diagonal product in absolute value. This follows from the determinant identity in two dimensions. The same type of sum occurs in a three-term relation at a common simple zero. Differentiate and separate the weighted derivative with opposite sign. For any such sum $A'=B'+C'$ of positive quantities put
+
+{\small
+\[
+U=\log_2(A'/B'),\quad V=\log_2(A'/C'),\quad 2^{-U}+2^{-V}=1 .\tag{53}
+\]}
+
+At least one of $1-U,1-V$ is nonnegative. This gives a branch with equality allowed on either side. In addition, for nonnegative integers $i,j,m$ with $i+j>0$, we can use the implication
+
+{\small
+\[
+2^m i^i j^j\le(i+j)^{i+j}\quad\Longrightarrow\quad iU+jV\ge m\qquad(0^0=1).\tag{54}
+\]}
+
+Indeed the maximum of $x^i(1-x)^j$ on the unit interval occurs at $i/(i+j)$. Take $x=2^{-U}$. This check uses integer powers only. The tree for row 18 also uses $2^{405}<3^{256}<2^{406}$ to bound $256\log_2 3$.
+
+\subhead{The triangle branch}
+
+For an unmarked monic quadratic $S$, the square root is a seminorm, since $S(u,v)=(u-\mu v)^2+\nu^2v^2$ for real $\mu,\nu$. At three distinct marks take
+
+{\small
+\[
+X=\sqrt{S(p_i)}\,|[j,k]|,\quad Y=\sqrt{S(p_j)}\,|[k,i]|,\quad Z=\sqrt{S(p_k)}\,|[i,j]| .\tag{55}
+\]}
+
+All are positive by coprimality. The relation $[j,k]p_i+[k,i]p_j+[i,j]p_k=0$ implies $X\le Y+Z$, even for a double root. Thus the two children can assume, respectively,
+
+{\small
+\[
+\log_2(4Y^2/X^2)\ge0\qquad\text{or}\qquad\log_2(4Z^2/X^2)\ge0 .\tag{56}
+\]}
+
+Both branch rules cover ties. No independence between choices at different nodes is required.
+
+\cont{Verification at the leaves}
+
+Each file contains a dictionary of equations and inequalities and a rooted binary tree. At a leaf use only global conditions and assumptions on the path to that leaf. Multiply equations by signed integers and inequalities by positive integers. The sum of the logarithms must be nonnegative. In every leaf the exponents of all variable factors and every prime other than two cancel exactly. The remaining exponent of two is strictly negative. This contradiction at every leaf proves exclusion at the root.
+
+\subhead{An example of the first split}
+
+In $\mathtt{AGkIIbllM}$ the mark at position 5 has split $B$. The first three contrasts are $w,z-w,z$. They vanish simply at that mark. Their weighted derivatives from $w+(z-w)-z=0$ have the first sign opposite to the last two. The root node tests which of $|(z-w)'|,|z'|$ is at least half of $|w'|$ at the mark. The two subtrees together have eleven leaves.
+
+The two verification programs reconstruct the equations and signs separately. One sums formal exponent vectors. The other also enumerates all allowed placements of each ordered quadruple, including possible ties before testing strict order. The branch totals and the final count are
+
+{\small
+\[
+\begin{aligned}462\ \text{four-point}+19\ \text{derivative}+95\ \text{triangle}&=576\ \text{branches},\\576+7&=583\ \text{leaves},\\76-7\cdot4&=48=10\cdot4+4\cdot2.\end{aligned}\tag{57}
+\]}
+
+The leaves use 150,074 weighted terms. We count distinct ordered quadruples within each file, giving 7,514 in total. Give each gap between marks four slots to represent every weak order. Of 253,606 assignments, 23,965 fail a proved comparison. All 229,641 remaining assignments pass the strict cyclic order test.
+
+Deleting unused slots within each gap leaves 26,076 patterns. A pattern with $r$ occupied ranks in a gap has $\binom{4}{r}$ embeddings there, independently across gaps. Testing both complementary side products per pattern gives 52,152 checks. The first count distinguishes slot assignments. The second counts side products after compression.
+
+The chart counts in order AGKB, BAGK, GKBA, ABGK, BGKA, GKAB are $34,4,4,2,2,2$. No realization is asserted for any of these 14 classes. This proves Theorem 4.\finish
+
+\cont{A test case for the obstruction calculation}
+
+The following interpolation data illustrate (19) with freely chosen directions. They do not use the split indicators (2) and give no point of $\mathcal X$. Let $b_*=t^5+2$ and take
+
+{\small
+\[
+\begin{aligned}\mathbf F&=(b_*,b_*(t+t^3),b_*t^4,t^9)^{\mathsf T},\\R&=(t^6+3t^4,-4t^3,1+3t^2,0).\end{aligned}\tag{58}
+\]}
+
+Use the 18 finite nodes $i=1,\ldots,18$ with factors $t-i$ and directions $\mathbf F(i)/b_*(i)$. Fix nodes 1 and 2 and the leading column at infinity. The row in (58) annihilates the column and its derivative, so its pairing with each direction vanishes to order at least two. At infinity the leading column is $(0,0,1,1)^{\mathsf T}$. Its pairing with $R$ is $1+3t^2$, of degree at most four. Thus the homogenized sextic pairing is divisible by the square of the factor at infinity.
+
+Exact row reduction gives ranks 51 and 33 for $\mathcal A,M_8$. Normalize the tangent generator by making the constant term of its first entry one. Direct computation gives $RX=0$ and the remainder (18) has
+
+{\small
+\[
+[t^{17}]Q_*=-\frac{14402480017721725}{413639548442218787281476572143152}.\tag{59}
+\]}
+
+One can also recover (59) by Lagrange interpolation. At $i$ the residue is $D_i^2 R''(i)\mathbf F(i)/2$, where $D_i$ is the variation of the factor $t-i$. Divide each residue by $P'(i)$ and sum. The value uses the specified scales of the row and tangent. Its nonvanishing rules out a second lift. Adjoining the right side to $\mathcal A$ raises its rank from 51 to 52.
+
+\subhead{Scope of the computations}
+
+Nine synthetic incidence systems include both simple and double nodes. Their first failures at nullity one occur at orders 2, 3, 4 and 5. The tests check the recurrence and the dual pairing. They do not decide whether an actual realization passes order two, nor whether the upper limit in (43) is reached.
+
+The next algebraic question is whether, for a normalized point with a nonzero sextic image, the high coefficients in (18) can vanish simultaneously under (4) and the restrictions of Section 4.
+
+\cont{References}\begingroup\small
+
+\hangindent=1.6em [1] Okino, K. (2026). Generative Structural Theory v3.98 --- A Finite-to-One Projection to the Real Projective Line for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25416775}\par
+
+\hangindent=1.6em [2] Okino, K. (2026). Generative Structural Theory v3.100 --- Three Fixed Tangent Projections and a Two-by-Two Determinant for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25416809}\par
+
+\hangindent=1.6em [3] Okino, K. (2026). Generative Structural Theory v3.101 --- Infinitesimal Deformations and Fiber Bounds for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25431840}\par
+
+\hangindent=1.6em [4] Hartshorne, R. (1977). Algebraic Geometry. Graduate Texts in Mathematics, vol. 52. Springer, New York. \url{https://doi.org/10.1007/978-1-4757-3849-0}\par
+
+\endgroup
+
+\subhead{Guide to the supplementary material}
+
+The source model and the two earlier contrast routines are included so that all calculations can run from the distribution. The two input lists come from the final distribution of [3]. File names of certificate trees refer to its row numbers. The output file \texttt{orbits.tsv} numbers the surviving words afresh.
+
+The table \texttt{circuits.tsv} reports the unique relations of Section 4. Its last column records only exclusions by sharing one cofactor in (24). The additional sign arguments are checked separately in \texttt{extras.py}.
+
+For the certificate format see \texttt{TREE\_GUIDE.md}. The file \texttt{branch\_ranges.tsv} gives both premises and leaf ranges for every branch. The file \texttt{placements.tsv} gives the counts in Section 7 for each tree. Verification uses exact integer arithmetic.
+
+\subhead{Notation by section}
+
+In Sections 2--4, $R$ is a polynomial row. In (49) it is an integer. The deformation parameter $s$ in Section 3 and the arc parameter in Section 6 are local to those constructions. Section 4 uses $u,v,r,s$ for cofactors. In (38), $u=t-1$.
+
+In (3), $D=n-o$. The symbols $D_C$ and $D_C^*$ denote a velocity and a determinant, respectively. The quotient $T_C$ of Section 1 is polynomial in $t$. The letter $T$ used before (47) denotes the homogenizing variable. In (43), $j$ is a local length, whereas $j$ in (35) is the coefficient of $t$ in $J$.
+
+\end{document}
