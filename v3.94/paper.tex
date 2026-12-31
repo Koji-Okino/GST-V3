@@ -1,0 +1,590 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=22mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{tikz,colortbl}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.94 — Exactly Two Nonconstant Singleton Factors in Degree Nine for Five Binary Forms},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25384331},pdfkeywords={Binary forms, Vandermonde products, Polynomial gcd, Split multiplicities, Resultants, Finite fields, Vieta's formulas, Signed cyclic orders}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.94}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 20 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt}\setlength\emergencystretch{1.5em}\linespread{1.085}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.94\par}
+{\sffamily\bfseries\color{ink}\fontsize{18.8}{23}\selectfont Exactly Two Nonconstant Singleton Factors\\in Degree Nine for Five Binary Forms\par}
+\medskip
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25384331}\par}
+\subhead{Abstract}
+
+Let five distinct real binary forms of degree nine have gcd one and include the zero form. If the gcd of their ten triple Vandermonde products has degree greater than 18, exactly two singleton factors are nonconstant. Two tangencies and a divisibility condition at a common quadratic factor rule out the last profile with three nonconstant singleton factors. This excludes 134 signed cyclic orders. For the other seven profiles, 149 integer certificates using sums of roots and sums of their squares exclude 568 further orders. Two profiles and 170 of the original 872 orders remain.
+
+\subhead{The degree-nine obstruction}
+
+Write $T_{ij}=F_i-F_j$ for the differences of the five forms and set
+
+\[
+\mathcal V=\gcd_{i<j<k}(T_{ij}T_{ik}T_{jk}),\qquad v=\deg\mathcal V.\tag{1}
+\]
+
+At each projective root of $\mathcal V$, group equal values together. Three distinct values would give a nonzero triple product, and a single value would give a common root. Assign the full multiplicity to the smaller of the two classes. Write $d_i$ and $m_{ij}$ for the degrees assigned to singleton $i$ and pair $ij$, and put $d=\sum_i d_i$.
+
+\panel{\key{Theorem 1.} If $v>18$, then $v=19$ and $d=2$. Precisely two singleton factors are linear. The other three are constant.
+
+\key{Theorem 2.} If $v>18$, the linear pair factors form one of the two graphs below up to relabelling. The other seven pair factors are quadratic.}
+
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt,pt/.style={circle,fill=sea,draw=sea,text=white,minimum size=21pt,font=\sffamily\bfseries,inner sep=0pt},openpt/.style={pt,fill=white,text=ink}]
+\draw[ink,line width=1.2pt] (0,0)--(80,0) (123,0)--(163,0) (225,0)--(345,0);
+\foreach \x/\l/\style in {0/3/openpt,40/1/pt,80/4/openpt,123/2/pt,163/5/openpt,225/1/pt,265/3/openpt,305/4/openpt,345/2/pt,389/5/openpt}{\node[\style] at (\x,0) {\l};}
+\draw[sea!30] (194,-20)--(194,17);
+\node[text=sea,font=\sffamily\small] at (82,-25) {8 orders};
+\node[text=sea,font=\sffamily\small] at (307,-25) {162 orders};
+\end{tikzpicture}\par
+{\small\sffamily Filled vertices have singleton degree one.}
+\end{center}
+Repeated roots are allowed. Whether $v=19$ is attainable remains open.
+
+\sect{The input catalogue}
+
+Assume $v>18$. We use GST v3.93 [1, (2), Theorem 1 and Section 8]. In particular,
+
+\[
+v=19,\qquad 2\le d\le3,\qquad d_i\in\{0,1\},\qquad 1\le m_{ij}\le5-d.\tag{2}
+\]
+
+Write $L_S$ for the factor assigned to class $S$. The factors are real and pairwise coprime. Use the following key for the fifteen entries of a profile.
+
+\[
+\begin{array}{c|ccccc|cccccccccc}
+ &A&B&C&D&E&F&G&H&I&J&K&L&M&N&O\\ \hline
+ S&1&2&3&4&5&12&13&14&15&23&24&25&34&35&45
+\end{array}\tag{3}
+\]
+
+At a split of multiplicity $m$, a triple with two labels on one side and one on the other shows that the difference of the first two vanishes to order at least $m$. Consequently the values are constant on each side modulo the local factor. For $\sum b_i=0$ put $b(S)=\sum_{i\in S}b_i$. Then
+
+\[
+\prod_{b(S)=0}L_S\ \bigg|\ \sum_i b_iF_i,\qquad q_e=9-\!\!\sum_{|e\cap S|\ne1}\deg L_S.\tag{4}
+\]
+
+Here $q_e$ is the residual degree for a pair difference $T_e$. Residual degrees are listed in the order F through O. This argument applies also at nonreal and multiple roots.
+
+\subhead{Signed cyclic orders}
+
+Mark every real projective root of odd multiplicity once. Choose continuous representatives over a half-turn. At a mark the vector of values is $a\mathbf1+c\mathbf1_S$. Record the letter in upper case for $c>0$, lower case for $c<0$. Start with a positive A. A further half-turn reverses all signs. A change of starting point therefore reverses the signs moved across the cut. We allow reversal and permutations preserving the profile, with this sign correction and a common sign change if needed.
+
+The two input tables are the output lists of [1], in their original order. Row numbers refer to \texttt{data/survivors.txt} of v3.94 and start at one. Positions in a word start at zero. The input consists of 738 orders with $d=2$ and 134 with $d=3$. In the latter case [1] forces the profile and residual degrees
+
+\[
+\mathtt{111001122212212},\qquad \mathtt{2200020020}.\tag{5}
+\]
+
+The four linear pairs are K, F, G and N, along the path $4,2,1,3,5$. We first eliminate this entire profile. The calculation for $d=2$ starts afresh in Section 6.
+
+\sect{A third contact on the path}
+
+Take (5). Use the normalization in [2, Section 6] and [1, (25)--(28)]. Place K and N at $0,\infty$ and F at 1. The marks B, C, F and G lie on the same arc between K and N in all 134 orders. Let $b,c,g$ be the positive coordinates of B, C and G. Use letters for the factors. With $pq\ne0$ we have
+
+\[
+\begin{aligned}
+ X&=p(t-1)(t-b),&Y&=q(t-g)(t-c),\\
+ H&=X+t,&I&=Y+t,\\
+ W&=LM=HI+XY,&S&=W-t^2\propto JO,\\
+ D&=tIM-HL\propto AFGO,&T_{45}&\propto ABCJOFG.
+\end{aligned}\tag{6}
+\]
+
+\[
+\frac{T_{15}}{T_{45}}=\frac{tIM}{D},\quad
+ \frac{T_{25}}{T_{45}}=\frac{HW}{XS},\quad M(1)=1,\quad
+ M(g)^2=H(g)^2/g.\tag{7}
+\]
+
+\subhead{Keeping the full multiplicity of O}
+
+By (4), $O\mid T_{12}$. The factorization of $T_{45}$ is exact, so $T_{12}/T_{45}$ is regular at every root of O. Both $D$ and $S$ contain O. Subtracting the ratios in (7) therefore gives
+
+\[
+O^2\mid C_0=tIMXS-DHW.\tag{8}
+\]
+
+Multiply by $M$. Since $tIM^2=DM+HW$, we obtain $MC_0=DMXS-HW(DM-XS)$. Now $O^2\mid DMXS$ and $HW$ is a unit modulo O. Thus
+
+\[
+\boxed{O^2\mid DM-XS}.\tag{9}
+\]
+
+Modulo O, we have $W=t^2$, $2HI=t(H+I)$ and $tIM=HL$. All of $t,H,I,L,M$ are units there. Hence
+
+\[
+M^2\equiv tH/I\equiv 2H-t,\qquad L^2\equiv t^3I/H\equiv t^2(2I-t)\pmod O.\tag{10}
+\]
+
+The equalities used here are polynomial congruences after clearing units. For instance, $tIM^2=DM+HW\equiv Ht^2$ gives the first ratio, and $2HI=t(H+I)$ converts it to $2H-t$. If O has a double root, (9) requires order at least four there.
+
+\cont{Two endpoint derivatives}
+
+Write $v_0$ for a parameter distinct in meaning from the degree $v$. Define
+
+\[
+\begin{aligned}
+ U&=H(g)/g,& V&=I(1),& z&=M(g)/U,\\
+ u&=U-1,& v_0&=V-1,& h&=z^2-1.
+\end{aligned}\tag{11}
+\]
+
+By coprimality $UVuv_0\ne0$. By (6)--(7), $z^2=g$, $z\ne0,\pm1$, $L(1)=V$ and $L(g)=z^3$. We allow both signs of $z$. This includes v3.94 input rows 794, 816, 854 and 855, where the number of M marks between F and G on the positive axis is odd.
+
+The tangencies in [1, (28)] follow from regularity of $T_{12}/T_{45}$ at $1$ and $T_{13}/T_{45}$ at $g$. Their derivation uses no sign assumption on $M(g)$.
+
+\[
+\begin{aligned}
+ (t-1)^2&\mid H^2L^2-t^2I^2(2H-t),\\
+ (t-g)^2&\mid t\{I^2M^2-H^2(2I-t)\}.
+\end{aligned}\tag{12}
+\]
+
+Logarithmic differentiation at the respective points, using $LM=W$ for the middle formula, yields
+
+\[
+\begin{aligned}
+ L'(1)&=I'(1)+V/2,\\
+ M'(1)&=1/2+X'(1)(2-1/V),\\
+ M'(g)&=(H'(g)-U/2)/z.
+\end{aligned}\tag{13}
+\]
+
+\subhead{Moving the contacts to zero and infinity}
+
+Set $x=(t-1)/(g-t)$, $k=1+z^2x$, $n=1+x$ and $T=kn$. Thus $t=k/n$. Replace each quadratic $Q$ by $n^2Q(k/n)$ and keep its letter. With $A=hX^{\prime}(1)$ and $B=-hY^{\prime}(g)$ in the old coordinate, both nonzero, we obtain
+
+{\small
+\[
+\begin{aligned}
+ X&=Ax+z^2ux^2,&Y&=v_0+Bx,\\
+ H&=T+X,&I&=T+Y,\\
+ M&=1+Cx+zUx^2,&L&=V+Ex+z^3x^2,\\
+ C&=(z^2+3)/2+A(2-1/V),&E&=1+z^2+B+hV/2.
+\end{aligned}\tag{14}
+\]}
+
+Here and below $A,B,C,E$ are local coefficients. For example the linear coefficient of a transformed quadratic is $2Q(1)+hQ^\prime(1)$, and its quadratic coefficient is $Q(g)$. The transformed O still has degree two and nonzero constant term.
+
+\sect{The coefficient equations}
+
+Put $W=HI+XY$. We require $W=ML$. By (6), (9) and (10) the following polynomials of degree at most three are multiples of O.
+
+\[
+\begin{aligned}
+ d_*&=(kIM-nHL)/x,\\
+ f_*&=\{M^2-n^2(2H-T)\}/x,\\
+ l_*&=L^2-k^2(2I-T).
+\end{aligned}\tag{15}
+\]
+
+The first numerator has zero constant and degree-five coefficients by (14). The second vanishes at zero. The degree-four term in the third expression cancels since $z^6=g^3$. Division by $x$ is harmless because $O(0)\ne0$. All three rows of coefficients lie in the span of O and $xO$. For $w=u,v_0$ write
+
+\[
+\delta_w=(2z-1)(1+w)-z,\qquad \phi_w=(z+1)w-(z-1)^2.\tag{16}
+\]
+
+In (14) the last derivative in (13) reads $m_0=2zC-2[x]H-hU=0$. Indeed $hQ^\prime(g)=2Q(g)-[x]Q$ with the coefficient taken after transformation. Direct expansion gives
+
+\[
+\begin{aligned}
+ 0=Vm_0&=2\delta_{v_0}A-V(z-1)\phi_u,\\
+ 0=2[x^3](W-ML)/z+zm_0&=2\delta_u B-U(z-1)\phi_{v_0}.
+\end{aligned}\tag{17}
+\]
+
+The coefficients in degrees $0,1,4$ of $W-ML$ vanish identically. It remains to impose the degree-two equation.
+
+\subhead{The involution exchanging the endpoints}
+
+We can exchange $(u,A)$ with $(v_0,B)$. To see this, evaluate the right sides below at $1/(gx)$ before multiplying by the displayed powers.
+
+\[
+(\widetilde H,\widetilde I,\widetilde M,\widetilde L)=x^2(gI,gH,zL,z^3M).\tag{18}
+\]
+
+Both identities in (17) give $\widetilde C=E/z$ and $\widetilde E=zC$ in (14) with the exchanged data. The product identity is preserved. Writing $y=1/(gx)$, the three transformed cubics are $x^3(-z^3d_*(y),z^2l_*(y),z^4f_*(y))$. This invertible change preserves the rank bound.
+
+\cont{The singular case and the cleared equations}
+
+If either delta vanishes, use (18) to assume $\delta_{v_0}=0$. Then $2z-1\ne0$ and $\phi_u=0$ by (17). We get
+
+\[
+V=\frac z{2z-1},\quad U=\frac{z^2-z+2}{z+1},\quad \delta_u=\frac{2(z-1)(z^2-z+1)}{z+1}\ne0.\tag{19}
+\]
+
+Substitute $B=-(z-1)(z^2-z+2)/(2(2z-1))$ from (17). Then
+
+\[
+0=[x^2](W-ML)=\frac{(z-1)^2\{2(z+1)A+z(z-1)^2\}}{2(2z-1)}.\tag{20}
+\]
+
+This fixes $A$. Take the two minors of (15) on columns $012$ and $013$, numbered by ascending powers of $x$. Their denominators have only $z+1$ and $2z-1$ as nonconstant factors. The monic gcd of their numerators is $z^2(z-1)^8$ by expansion and the Euclidean algorithm (\texttt{singular.py}). The required rank at most two is impossible.
+
+\subhead{Clearing the two nonzero denominators}
+
+Now $\delta_u\delta_{v_0}\ne0$, so $\phi_u\phi_{v_0}\ne0$ by (17) and $AB\ne0$. Solve (17) for $A,B$. Multiply $X,H,M$ by $r=2\delta_{v_0}$ and $Y,I,L$ by $s=2\delta_u$, reusing their letters. Define
+
+{\small
+\[
+\begin{aligned}
+ \mathcal E&=[x^2](HI+XY-ML),&\mathcal S&=(HI+XY-rsT^2)/2,\\
+ D_0&=kIM-nHL,&\mathcal N&=D_0M-2nX\mathcal S.
+\end{aligned}\tag{21}
+\]}
+
+Here $HI+XY-ML=\mathcal E x^2$ by (17). We require $\mathcal E=0$, $O\mid\mathcal S$ and $O^2\mid\mathcal N$. Indeed (9) acquires the factor $n$ on the second term on homogenizing to degree seven. The following four polynomials are multiples of O.
+
+{\small
+\[
+\begin{aligned}
+ d_0&=D_0/((z-1)x),& f&=\{M^2-rn^2(2H-rT)\}/x,\\
+ l&=L^2-sk^2(2I-sT),& j&=ru\mathcal S-(sz^2/2)xf.
+\end{aligned}\tag{22}
+\]}
+
+All four expressions lie in $\mathbb Z[u,z,v_0,x]$ and have degree at most three in $x$. In $j$ the quartic terms cancel since $[x^4]\mathcal S=2z^4u\delta_{v_0}\delta_u$ and $[x^3]f=r^2z^2u^2$.
+
+\sect{Exact elimination of two parameters}
+
+Write $[P,Q,R]_{abc}$ for the determinant of their coefficient rows in columns $a,b,c$. The rank bound requires the vanishing of
+
+\[
+\begin{aligned}
+ m_1&=[d_0,f,l]_{013}/(8uv_0\delta_u z^2),\\
+ m_2&=[d_0,f,l]_{023}/(8uv_0\delta_{v_0}z^3),\\
+ m_3&=[d_0,l,j]_{013}/(8uv_0\delta_{v_0}\delta_u^2 z^2).
+\end{aligned}\tag{23}
+\]
+
+Each quotient is exact in the integer polynomial ring. Take the primitive parts $p_i$ of the following expressions, up to sign.
+
+\[
+\frac{\operatorname{Res}_u(\mathcal E,m_i)}
+ {z^2\delta_{v_0}^{a_i}(z-1)^{b_i}\phi_{v_0}^{c_i}},\qquad
+ \begin{array}{c|ccc|cc}
+ i&a_i&b_i&c_i&\deg_z p_i&\deg_{v_0} p_i\\ \hline
+ 1&3&9&2&31&13\\
+ 2&2&11&3&35&13\\
+ 3&2&8&2&31&14
+ \end{array}\tag{24}
+\]
+
+Every removed factor is nonzero. All $p_i$ must vanish, so $z$ must be a common root of the two integer polynomials
+
+\[
+R_1=\operatorname{Res}_{v_0}(p_1,p_2),\qquad R_2=\operatorname{Res}_{v_0}(p_1,p_3).\tag{25}
+\]
+
+\subhead{Reconstructing the integer resultants}
+
+The Sylvester determinants have degree bounds $13\cdot35+13\cdot31=858$ and $13\cdot31+14\cdot31=837$. For bound $D$ evaluate at $D+1$ consecutive integers from $-\lfloor D/2\rfloor$. Convert forward differences of order $i$, divided by $i!$, from the falling factorial basis. The resulting degrees are 836 and 809.
+
+Retain the original degrees $m,n$ in $v_0$. When both leading coefficients vanish, the determinant is zero. If the first degree drops by $a$ alone, multiply the actual resultant by $(-1)^{an}$ times the second leading coefficient to power $a$. If only the second drops by $b$, multiply by the first leading coefficient to power $b$. These rules follow by expansion in the leading columns. The zero polynomial gives zero here.
+
+\cont{An exact common divisor of degree 361}
+
+For a coefficient list $[a_0,\ldots,a_d]$ read $\sum a_i z^i$. Define two primitive polynomials by the following lists. The second list continues on the next line.
+
+{\small
+\[
+\begin{aligned}
+ H_{12}&=[1,2,6,-2,-14,-44,42,44,38,-164,117,-38,4],\\
+ H_{18}&=[-2,10,-25,44,-67,53,-78,202,-210,83,\\
+       &\hspace{18mm} -257,-43,494,-79,125,-30,-200,-48,16].
+\end{aligned}\tag{26}
+\]}
+
+Divide $R_1,R_2$ exactly by the following factors with the indicated powers.
+
+{\footnotesize\setlength{\arraycolsep}{3pt}
+\[
+\begin{array}{c|rrrrrrrrr}
+ &z&z-1&z+1&2z-1&z^2-2z-1&z^2-z+1&z^2+z-1&H_{12}&H_{18}\\ \hline
+ R_1&32&225&12&4&4&25&2&1&2\\
+ R_2&39&219&14&2&2&20&2&1&2
+ \end{array}\tag{27}
+\]}
+
+The quotients have degrees 453 and 439 and are coprime modulo 10007. More directly, the product using the smaller exponent in each column has degree 361 and divides both resultants over the integers. Neither resultant loses degree modulo 10007. Their gcd in that field has degree 361. Thus the displayed common divisor accounts for the full gcd over $\mathbb Q$, up to a constant. The operations in (21)--(27) are reproduced in \texttt{geometry.py} and \texttt{project.py}.
+
+\subhead{Five possibilities for the minimal polynomial}
+
+The values $0,1,-1$ are excluded, and $z^2-z+1$ has no real zero. The other quadratics are irreducible by their discriminants. The polynomials $H_{12}$ and $H_{18}$ are irreducible modulo 23 and 71 respectively, with degrees preserved. For each monic reduction $P$ of degree $d$ over $\mathbb F_p$, one checks
+
+{\small
+\[
+z^{p^d}\equiv z\pmod P,\qquad \gcd(P,z^{p^{d/q}}-z)=1\quad(q\text{ prime},\ q\mid d).\tag{28}
+\]}
+
+Indeed $z^{p^k}-z$ contains exactly the monic irreducibles of degrees dividing $k$, once each. This leaves one linear, two quadratic and two higher-degree possibilities.
+
+\sect{Reduction at one prime for each factor}
+
+\subhead{Why a characteristic-zero solution would reduce}
+
+Let $A$ map onto a finite field with kernel $\mathcal I$. We may invert elements with nonzero image. After adjoining finitely many elements integral over $A$ inside a field containing $A$, the map extends to a finite extension of the residue field. Indeed the enlarged ring $B$ is a finite $A$-module. If $\mathcal IB=B$, a column of module generators satisfies $y=Cy$ with entries of $C$ in $\mathcal I$. Thus $\det(1-C)$ kills $B$, including 1, but maps to 1. This is impossible. Take a maximal ideal of the nonzero finite algebra $B/\mathcal IB$.
+
+For each remaining irreducible factor $P$ choose a prime $p$ and a root $\bar z$ of $P$ modulo $p$. Since $P$ is primitive and irreducible, evaluation gives a map $\mathbb Z[z]\to\mathbb F_p$ for any characteristic-zero root $z$ of $P$. The table gives the degrees of the reduced $p_i$ in $v_0$ and all roots of their monic gcd.
+
+{\small
+\[
+\begin{array}{c|rr|c|c}
+ P&p&\bar z&(\deg p_1,\deg p_2,\deg p_3)&\bar v_0\\ \hline
+ 2z-1&10007&5004&(11,11,13)&\varnothing\\
+ z^2-2z-1&10007&7367&(13,13,14)&7367,8686\\
+ z^2+z-1&10009&7039&(13,13,14)&4468,7735\\
+ H_{12}&10009&9822&(13,13,14)&3913\\
+ H_{18}&10009&2718&(13,13,14)&5149,6229
+ \end{array}\tag{29}
+\]}
+
+Except at $z=1/2$, the leading coefficient of $p_1$ has nonzero image. At $1/2$ first evaluate in $\mathbb Q$ and discard the identically zero top terms. The characteristic-zero degrees are then precisely $11,11,13$. In every case we may invert the actual leading coefficient of $p_1$, so $v_0$ is integral over that localization. Its reduction must occur in (29).
+
+At each listed value the leading coefficient in $u$ of the quadratic $\mathcal E$ has nonzero image. Apply the same argument to $u$, now taking the gcd of $\mathcal E,m_1,m_2,m_3$. For each gcd in these two steps the number of distinct roots listed equals the degree. No extension-field roots are missed.
+
+\cont{The square of the common quadratic}
+
+In each of the seven cases below the reduction of $\mathcal S$ has degree four. Invert its leading coefficient. Make O monic, and adjoin both of its roots, counted with multiplicity, in an algebraic closure. They are integral since $O\mid\mathcal S$. The reduction therefore extends to the coefficients of the monic O. Division by a monic polynomial commutes with reduction. Thus the image of O has degree two, divides the gcd $Q$ below and its square divides the image of $\mathcal N$.
+
+\[
+Q=\gcd(\bar d_0,\bar f,\bar l,\overline{\mathcal S}),\qquad R=\overline{\mathcal N}\bmod Q^2.\tag{30}
+\]
+
+Use the prime from (29). When $\deg Q=2$, write $Q=x^2+ax+b$. The last column gives the coefficient of $x^3$ in the remainder.
+
+{\small
+\[
+\begin{array}{r|rr|r|rr|r}
+ \bar z&\bar v_0&\bar u&\deg Q&a&b&[x^3]R\\ \hline
+ 7367&7367&8686&2&2&1&101\\
+ 7367&8686&7367&2&563&1688&1504\\
+ 7039&4468&7735&0&-&-&-\\
+ 7039&7735&4468&0&-&-&-\\
+ 9822&3913&3913&2&2719&2242&8043\\
+ 2718&5149&6229&2&7676&8305&1510\\
+ 2718&6229&5149&2&7467&5583&3565
+ \end{array}\tag{31}
+\]}
+
+In two rows there is no common quadratic. In the other five the image of the monic O must equal $Q$, but $R$ is nonzero. For instance in the first row $Q=(x+1)^2$ and $R=101(x+1)^3$. Divisibility by $Q^2$ would require vanishing to order four at $-1$. This also illustrates why squarefree reduction would lose information.
+
+The exact gcd and remainder calculations in (28)--(31) are implemented in \texttt{fibres.py}. The reduction argument uses only necessary equations and monic divisions. It does not require distinct roots or nonsingular solutions after reduction.
+
+\panel{\key{Conclusion of Theorem 1.} The path (5) is impossible. Equations (2) and [1, Theorem 1] therefore force $v=19$ and $d=2$. This excludes all 134 orders on the path.\finish}
+
+\sect{Two coefficients at a simple pole}
+
+For $d=2$ we reset the notation. Use a mark of class $S_*$ whose factor has as many marks as its degree. All its roots are simple. Place this mark at infinity, preserve the order and set the first finite mark to zero. On the lift $(t,1)$, normalize the difference across the split at $+\infty$ to $1$, taking the value on $S_*$ first. Reverse the signs of marks moved across the cut, then all signs if needed to make the pole positive. Put
+
+\[
+ F_i-F_5=\big(\mathbf1_{S_*}(i)-\mathbf1_{S_*}(5)\big)t^9
+           -\sigma_i t^8+\tau_i t^7+O(t^6).\tag{32}
+\]
+
+For an integral contrast vector $b\ne0$ with $\sum b_i=0$ write $b(S)=\sum_{i\in S}b_i$, $a=b(S_*)$, $s=b\cdot\sigma$ and $u=b\cdot\tau$. By [1, (6)],
+
+\[
+ P_b=\sum_i b_iF_i=D_b\!\prod_{b(S)=0} L_S,\qquad
+ r_b=9-\sum_{b(S)=0}\deg L_S.\tag{33}
+\]
+
+\subhead{Locating the residual roots}
+
+Call a mark visible if $b(S)\ne0$. Require one such mark, so $P_b\ne0$. At a visible mark multiply the recorded sign by $\operatorname{sgn} b(S)$. For consecutive visible marks of resulting signs $x,y$ separated by $k$ invisible marks, require a residual root when
+
+\[
+ y\ne(-1)^k x.\tag{34}
+\]
+
+Negate the first sign on closing the half-turn [1, (7)]. Require exactly $r_b$ such intervals. Each contains one simple residual root. At a visible pole the two copies at infinity bound separate sides of the chart. At an invisible pole let $x$ be the last finite visible sign and $k$ the number of subsequent finite marks. Put $\epsilon=(-1)^k x$.
+
+If the interval through this invisible pole is unforced, $P_b$ has degree eight and leading sign $\epsilon$. Hence
+
+\[
+ -\epsilon s>0.\tag{35}
+\]
+
+If it is forced, omit that residual root. The seven listed roots of $P_b$ have sum $Z$ as defined below. Removing their monic product leaves $u-s(Z+t)$ by (32). At the last visible mark, only the $k$ subsequent marks affect the sign of the monic product. Hence the remaining factor has sign $\epsilon$ throughout the closed interval from the first to the last visible mark. Even if $s=0$, both endpoints satisfy
+
+\[
+ \epsilon\{u-s(Z+q)\}>0,\qquad q=t_{\rm last},\ t_{\rm first}.\tag{36}
+\]
+
+\cont{Quadratic certificates}
+
+Use a separate variable for every listed residual root of each contrast. The split factors themselves are common to all contrasts. For each contrast let $X$ list the finite invisible marks once each and one root per forced interval except the one in (36), keeping coincidences. Each invisible class has zero or two further finite roots. An extra pair $\alpha_S,\beta_S$ is conjugate or a double real root, possibly at a mark. Set $h_S=\alpha_S+\beta_S$ and $d_S=-(\alpha_S-\beta_S)^2\ge0$, shared across contrasts. Sum over these pairs below.
+
+\[
+ Z=\sum_{x\in X}x+\sum_S h_S,\qquad
+ W=\sum_{x\in X}x^2+\tfrac12\sum_S h_S^2.\tag{37}
+\]
+
+The root sum is $Z$ and the sum of squares is $W-\tfrac12\sum_S d_S$. Outside case (36), comparing coefficients in (32)--(33) gives
+
+\[
+ \begin{array}{ll}
+ a\ne0:& aZ=s,\quad 2a^2W-2s^2+4au-a^2\sum_S d_S=0,\\
+ a=0:& sZ-u=0 .
+ \end{array}\tag{38}
+\]
+
+Indeed the second elementary symmetric sum for $a\ne0$ is $u/a$. For $a=0$ the leading coefficients are $-s,u$.
+
+\subhead{A contradiction by addition}
+
+The strict forms $g_i$ are successive finite gaps, distances from each listed residual root to its finite interval endpoints and (35) where applicable. To the sum below with $I$ nonempty add integer multiples of the quadratic equations and nonnegative integer multiples of the left sides in (36).
+
+\[
+ \sum_{(i,j)\in I} c_{ij}g_i g_j,\qquad i\le j,\quad c_{ij}\in\mathbf Z_{>0}.\tag{39}
+\]
+
+Require cancellation of all $\tau_i$, nonpositive coefficients of all $d_S$, and vanishing of the remaining quadratic on the linear system $aZ=s$ for $a\ne0$. The result is then nonpositive although the selected products are positive.
+
+One verifier substitutes rational linear solutions and compares coefficients. The other uses gaps and pair midpoints. It subtracts $\sigma_1$ from every $\sigma_i$, preserving $s$ because $\sum b_i=0$. It checks the quadratic on an integer basis of the solution space over $\mathbf Q$ and on pairwise sums. Polarization proves vanishing on the entire space.
+
+\sect{The two orders of profile 110002112121223}
+
+This section gives a direct proof for rows 101 and 102. We reset the notation. The two orders $\mathtt{AjOgBhL}$ and $\mathtt{AlHbGoJ}$ differ by signed reversal. Use the first and send H, L and J to $0,\infty,-1$. The roots of A, G and B are $-a,-g,-b$, where $0<b<g<1<a$. Set $J=t+1$, $G=t+g$, $x_0=(t+a)J$ and $y_0=(t+b)G$. Use nonnegative quadratics $F_0,I_0,K_0,M,N$ with $M,N$ monic. None has a mark.
+
+Put $P=T_{12}$ and $D=T_{45}$. Any contrast $\sum c_i F_i$ with $\sum c_i=0$ is divisible by each split factor with $\sum_{i\in S}c_i=0$, including full multiplicities [1, (6)]. Applying this rule gives
+\[
+\begin{aligned}
+ P&=F_0MNO_0,&D&=eF_0x_0y_0O_0,\\
+ T_{13}+D&=\alpha y_0I_0MO_0,&D-T_{23}&=\beta x_0K_0NO_0,\\
+ P+D&=\kappa F_0I_0K_0O_0.
+\end{aligned}\tag{40}
+\]
+For instance, $T_{13}+D$ has coefficient vector $(1,0,-1,1,-1)$. Its invisible nonconstant factors are B, G, I, M and O. The products in (40) all have degree nine. Choose the scale of $O_0$ by the first identity. At H, $P=D=T_{13}\ne0$ and $T_{23}=0$, so all four constants are positive.
+
+Take $c,i,k>0$ with $ik=\kappa$, $c^2=\kappa e/(\alpha\beta)$. Set $F=cF_0$, $O=O_0/c$, $I=iI_0$, $K=kK_0$, $X=c\beta/k$, $Y=c\alpha/i$, $x=Xx_0$, $y=Yy_0$. Thus
+\[
+\begin{aligned}
+P&=FMNO,&D&=FxyO,&IK&=MN+xy,\\
+T_{13}+D&=yIMO,&D-T_{23}&=xKNO.
+\end{aligned}\tag{41}
+\]
+Since $XY=e$, the last identity in (40) gives $IK=MN+xy$ after division by $FO$. With $A=x/J$, $B=y/G$, factor $T_{35}=\eta ABF tKN$, $T_{34}=-\theta ABF IM$. Here the factor L at infinity dehomogenizes to 1 in $T_{34}$. At G these differences agree and are nonzero. Since $-g<0$ and $K,N,I,M$ are positive at G, the constants have the same sign. Multiplying $i$ and dividing $k$ by the same positive number leaves $AB$ fixed and lets us set $\eta=\theta=\mu$. Now $D=T_{35}-T_{34}$ gives
+\[
+C=tKN+IM=GJO/\mu.\tag{42}
+\]
+
+\cont{Two double zeros at J and G}
+
+Define
+\[
+r=(Fx-IM)/K,\qquad s=(Fy-KN)/I.\tag{43}
+\]
+Since $T_{13}=-yOKr$ is divisible by $KL$ and $T_{23}=xOIs$ by $IH$, coprimality makes $r,s$ quadratic forms vanishing at L and H respectively. In particular $\deg_t r\le1$ and $s(0)=0$.
+
+Here $t=0$ represents H and the point at infinity represents L. At H and L, $P=D\ne0$. At L, $T_{13}=0$ and $T_{23}=-D$. Hence (41) gives
+\[
+\begin{array}{c|ccc}
+ &xy&yI&xK\\ \hline
+ \mathrm H&MN&2FN&FM\\
+ \mathrm L&MN&FN&2FM
+\end{array}\tag{44}
+\]
+Thus $F^2=MN$ at both points since $IK=2MN$. At infinity take leading coefficients. With $m=M(0)>0$, we obtain
+\[
+XY=1,\quad r(0)=-x(0)^2/m,\quad [t^2]s=-Y^2.\tag{45}
+\]
+
+At J, $T_{15}=T_{13}+T_{35}=0$ and $C=0$, giving $BIM(GO-\mu AF)=0$. At G, $T_{24}=T_{23}+T_{34}=0$ and $C=0$, giving $AKN(\mu tBF-JO)=0$. The outside factors are units. Therefore
+\[
+\begin{aligned}
+ J^2&\mid K(tN-r)=C-xF=J(GO/\mu-AF),\\
+ G^2&\mid I(M-ts)=C-tyF=G(JO/\mu-tBF).
+\end{aligned}\tag{46}
+\]
+Cancel $K,I$ respectively and use the leading and constant coefficients. With $j=x(0)^2/m>0$ this yields
+\[
+tN-r=(t+1)^2(t+j),\qquad M-ts=(t+g)^2(Y^2t+m/g^2).\tag{47}
+\]
+At G, $C-xF=-xF<0$ since $a>1>g$. Hence $j<g$. At J, $C-tyF=yF>0$ since $b<g<1$. Thus $Y^2<m/g^2$. Since $s(0)=0$ and $M$ is monic and nonnegative,
+\[
+2\sqrt m\ge[t]M=2m/g+g^2Y^2>2m/g.\tag{48}
+\]
+Thus $m<g^2$. But $a^2=x(0)^2Y^2=jmY^2<m^2/g<g^3<1$, contradicting $a>1$.\finish
+
+\sect{The two remaining profiles}
+
+The 149 certificates in \texttt{moments.jsonl} cover 568 orders. Each certificate is applied to its representative and to all input orders equivalent under the signed operations in Section 1. Both verifiers compute the orbits and require disjoint coverage. The 2,115 contrasts include 1,697 with a visible pole and 418 with an invisible pole. Three of the latter fall under (36), one in row 65 and two in row 336. Two of the six endpoint multipliers are nonzero.
+
+There are 17,431 terms in the sums (39). In 95 certificates some $d_S$ has a strictly negative coefficient after summation. Section 7 gives a second proof for rows 101 and 102 already included in the 568. The path and moment exclusions are disjoint.
+
+\begin{center}\small
+\begin{tabular}{@{}llrrr@{}}\toprule
+Profile&Residual degrees&Input&Excluded&Left\\ \midrule
+\texttt{110001123222121}&\texttt{4200002002}&48&48&0\\
+\texttt{110002111122223}&\texttt{0022222000}&16&16&0\\
+\texttt{110002111222222}&\texttt{1111222000}&36&36&0\\
+\texttt{110002112121223}&\texttt{0131113000}&2&2&0\\
+\rowcolor{fog}\texttt{110002112221222}&\texttt{1220113000}&124&116&8\\
+\rowcolor{fog}\texttt{110002122212122}&\texttt{2202022000}&472&310&162\\
+\texttt{110002122222112}&\texttt{3111022000}&40&40&0\\
+\texttt{111001122212212}&\texttt{2200020020}&134&134&0\\
+\midrule Total&&872&702&170\\ \bottomrule
+\end{tabular}\end{center}
+
+With $d_1=d_2=1$, the surviving rows have the following linear pairs.
+
+\[
+\begin{array}{c|c|r}
+ \mathtt{110002112221222}&\{13,14,25\}&8\\
+ \mathtt{110002122212122}&\{13,24,34\}&162
+\end{array}\tag{49}
+\]
+
+Both rows have $m_{12}=2$. Their seven remaining pair factors are all quadratic, proving Theorem 2. The list gives necessary conditions only.\finish
+
+\subhead{References}
+
+\begingroup\small
+
+\hangindent=1.7em\noindent [1] Okino, K. (2026). Generative Structural Theory v3.93 — A Forced Path of Linear Pair Factors in Degree Nine for Five Binary Forms. SD Lab LLC. \bref{10.5281/zenodo.25384311}\par
+
+\hangindent=1.7em\noindent [2] Okino, K. (2026). Generative Structural Theory v3.92 — Linear Pair Graphs in Degree Nine for Five Binary Forms. SD Lab LLC. \bref{10.5281/zenodo.25384283}\par
+
+\endgroup
+\end{document}
