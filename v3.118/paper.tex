@@ -1,0 +1,570 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{colortbl}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.118 — Complex Finiteness and Reflection Orbits for Five Binary Forms of Degree Nine},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25492486},pdfkeywords={Binary forms, Vandermonde products, Zero-dimensional schemes, Repeated roots, Reflection symmetry, Intersection multiplicity, Real root counting}}
+% Preserve large parentheses when the PDF is copied as text.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.118}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 23 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt}\setlength\emergencystretch{1.5em}\linespread{1.18}\raggedbottom\renewcommand{\arraystretch}{1.23}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{\mbox{DOI #1}}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Res}{\operatorname{res}}
+\begin{document}
+\frenchspacing\clubpenalty=9000\widowpenalty=9000\displaywidowpenalty=9000
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.118\par}
+{\sffamily\bfseries\color{ink}\fontsize{17}{22}\selectfont Complex Finiteness and Reflection Orbits\\for Five Binary Forms of Degree Nine\par}
+\medskip
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25492486}\par}
+
+
+
+\subhead{Abstract}
+
+Let five distinct real binary forms of degree nine include zero and have gcd one. Suppose the gcd of their ten triple Vandermonde products has degree greater than eighteen. We study the complex equations with the split degrees forced by this real problem.
+
+\panel{The normalized complex scheme is finite of length at most $47\,556$. Reflection acts freely on its points. The reduced quotient has degree at most $23\,778$.}
+
+A linear form vanishing on a split direction gives divisibility by the entire split factor, even at a double root. This lets us apply the local pole calculations of [1, 2] directly on a hypothetical complex curve. Once $N$ and $O$ are constant, the remaining contacts force all other coefficients to be constant.
+
+\subhead{From a finite scheme to a real question}
+
+One further cubic section bounds the sum of the local lengths. A separate calculation with twelve polynomials excludes reflection fixed points. A rational parameter changing sign under reflection then gives one squared value per orbit. The real count is twice the number of positive roots of a squarefree polynomial.
+
+The bound for labelled real realizations falls from $71\,334$ to $47\,556$. We give the construction of the polynomial. Its coefficients and the existence of a realization remain undetermined.
+
+\sect{The complex model}
+
+For the real forms in the abstract write
+
+{\small
+\[
+\mathcal V=\gcd_{i<j<k}\big((F_i-F_j)(F_i-F_k)(F_j-F_k)\big),\qquad \deg\mathcal V>18.\tag{1}
+\]}
+
+Then $\deg\mathcal V=19$ and the smaller blocks of equal values have the following split degrees [6, Section 1]. We keep this profile throughout.
+
+{\small
+\[
+\begin{array}{c|cc|cccccccccc}
+C&A&B&F&G&H&I&J&K&L&M&N&O\\\hline
+\text{block}&1&2&12&13&14&15&23&24&25&34&35&45\\
+d_C&1&1&2&1&2&2&2&1&2&1&2&2
+\end{array}\tag{2}
+\]}
+
+Fix $G=t,K=t-1,M=\infty$ and make the finite factors monic. Write $A=t-a,B=t-b$ and $f,h,i,j,\ell,n,o$ for the coefficients of $t$ in $F,H,I,J,L,N,O$. Subscripts 0 and 1 denote evaluation. Use sixteen coefficients and put
+
+{\small
+\[
+\begin{aligned}
+\lambda&=h-j-1+n-o,&z&=ABFHKN,&w&=ABFtJO,\\
+\mathbf F&=(x,y,z,w)^{\mathsf T},&x&=w-BHJLN,&y&=z-AHIJO .
+\end{aligned}\tag{3}
+\]}
+
+This subtracts the fifth entry and fixes the scale at infinity. Define $\mathcal Z$ over $\mathbb Q$ by the open conditions of pairwise coprimality and $\lambda\ne0$, and by these polynomial identities and monic divisions [5, (4)].
+
+{\small
+\[
+\begin{aligned}
+ HKN-tJO&=\lambda IL,& (AF-JL)_0&=(BF+HI)_1=0,\\
+ tK&\mid AIO+BLN,& F&\mid AIO-BLN,\\
+ I&\mid JL-AFK,& L&\mid HI-tBF,\\
+ N&\mid HI+tBF,& O&\mid JL+AFK .
+\end{aligned}\tag{4}
+\]}
+
+The real points are the normalized labelled realizations $\mathcal X$. A quadratic may have a repeated root. No classification of arbitrary complex tuples by (2) is assumed.
+
+\subhead{Theorem 1}
+
+{\small
+\[
+\mathcal Z\ \text{is finite},\qquad
+\sum_{P\in\mathcal Z(\mathbb C)}
+\operatorname{length}\mathcal O_{\mathcal Z_{\mathbb C},P}\le47\,556.\tag{5}
+\]}
+
+Sections 2 and 3 prove finiteness. Section 4 gives the length bound.
+
+\sect{Divisibility at every multiplicity}
+
+Work over any extension of $\mathbb C$. Let $e_C$ indicate the block away from 5, omitting the fifth coordinate. In the quotient by the full split factor we have
+
+{\small
+\[
+\mathbf F\equiv c_Ce_C\pmod C,\qquad c_C\in(k[t]/C)^\times\quad(C\ne M).\tag{6}
+\]}
+
+Here $k$ denotes the ambient field. At $M$ the leading column is $(0,0,1,1)^{\mathsf T}$. The products in (3) give (6) for $A,B,H,J$. For $F$ use $x-y=w-z+HJ(AIO-BLN)$ and $z-w=\lambda ABFIL$. For $I,L$ use
+
+{\small
+\[
+\begin{aligned}
+ K(AF tO-HLN)&=tO(AFK-JL)-\lambda IL^2,\\
+ t(BFKN-IJO)&=KN(tBF-HI)+\lambda I^2 L .
+\end{aligned}\tag{7}
+\]}
+
+Thus $x=0$ modulo $I$ and $y=0$ modulo $L$. The other entries agree by (3) and (4). Modulo $N$, $x=w=y$ and $z=0$ by $HI+tBF\equiv0$. Reflection gives $O$. At zero, $J_0L_0=-aF_0$ gives $x=z$, and $(AIO+BLN)_0=0$ gives $y=0$ after this substitution. The calculation at one follows by interchanging labels $(1\,2)(3\,4)$ and replacing $t$ by $1-t$. Each required unit is a signed product of coprime factors.
+
+\subhead{Plane lemma}
+
+For a constant row $v$ put $\Pi(v)=\{C:ve_C=0\}$. By (6) and coprimality, in homogeneous coordinates
+
+{\small
+\[
+\prod_{C\in\Pi(v)} C\ \mid\ v\mathbf F .\tag{8}
+\]}
+
+If a mark is outside the plane, its evaluation is nonzero. Enumerating independent triples of indicators gives 45 planes. Their product degrees are
+
+{\small
+\[
+\begin{array}{c|rrrrrr}
+\text{degree}&4&5&6&7&8&9\\\hline
+\text{planes}&4&11&7&12&6&5
+\end{array}\tag{9}
+\]}
+
+This proves the divisibility needed in [2, (20)] with both copies of a double root. Evaluating only on the reduced root set would lose one copy.
+
+\cont{Local tests over a complex function field}
+
+Suppose the model has positive dimension over $\mathbb C$. Apply Noether normalization to a positive-dimensional reduced irreducible component. A component above an affine line dominates that line under the finite map. Take its function field and the smooth projective model of this curve. The following eleven rows are those of [2, (6)]. Each left entry equals the middle product times the last entry. Here $M=1$ on the affine chart.
+
+{\small
+\[
+\begin{array}{c|l|c}
+ w&ABFtJO&1\\ z&ABFHKN&1\\ z-w&ABFILM&\lambda\\
+ z-y&AHIJO&1\\ w-x&BHJLN&1\\
+ z-y+w&AJKNO&Q_+\\ z-y-w&AJLMO&Z\\
+ w-x+z&BtHNO&P_+\\ w-x-z&BHIMN&S\\
+ x-y-w&FHLO&W\\ x-y+z&FIJN&V
+\end{array}\tag{10}
+\]}
+
+Equation (8) supplies the residual linear forms. Put $D=n-o$, $Q=Q_+(0)$ and $P=P_+(1)$. Comparing the two highest coefficients, or using [2, (7)], gives
+
+{\small
+\[
+\begin{aligned}
+ Q_+&=2t+Q,& Q&=h+i+f-b+2-2n,\\
+ P_+&=2t+P-2,& P&=j+\ell+f-a+1-2o,\\
+ W&=-t+i+2b+1-2D,& V&=t-\ell-2D-2a,\\
+ [t]Z&=h+i-f+b,& [t]S&=j+\ell-f+a+1 .
+\end{aligned}\tag{11}
+\]}
+
+In particular $Q,P$ are units by evaluation at $G,K$ respectively. With $r=H_0/Q$ and $p=J_1/P$, the two derivative conditions are
+
+{\small
+\[
+\begin{aligned}
+ k_1&=2r(h-r)-\lambda\ell=0,\\
+ k_2&=2p(j+2-p)+\lambda(i+2)=0.
+\end{aligned}\tag{12}
+\]}
+
+Indeed $t(y-w)=AIKN(\lambda LQ_+-H^2)$ and $K(x-z)=-BLtO(\lambda IP_++J^2)$ by (3), (4) and (10). The left sides vanish to order at least two at the corresponding marks. Differentiate the parentheses using their zero values and $Q_+'=P_+'=2$. This uses the fixed marks alone. The other endpoint identities in [2, (8)--(12)] use products and unit cancellations as in [5, (47)--(55), (60)].
+
+\sect{Constancy from the contact tables}
+
+At a place $v$ put $\nu=-\operatorname{ord}_v$ with $\nu(0)=-\infty$. For a monic split $Y$ outside the three marks, and $C=G,K,M$, set
+
+{\small
+\[
+\begin{aligned}
+ x_Y(v)&=\max_j\nu([t^j]Y),&
+ u_{CY}(v)&=x_Y(v)-\nu(Y(C)),\\
+ \mathcal S_C(Y)&=\{v:u_{CY}(v)>0\},&
+ h_Y&=\sum_v x_Y(v)=\sum_v u_{CY}(v).
+\end{aligned}\tag{13}
+\]}
+
+Use homogeneous evaluation in the assigned degree. The product formula gives the last equality since the evaluation is nonzero. We have $u_{MY}=x_Y\ge0$. Thus emptiness at any one mark implies that every coefficient is constant, and then all three supports are empty.
+
+\subhead{Scope of the inherited calculation}
+
+We apply the local arguments of [2, Sections 2--5] and [1, Sections 3--6]. Neither global hypothesis on moving roots is needed. The following checks explain the change of domain.
+
+\key{Contacts.} The input $\mathtt{112222222}$ gives the degrees of the nine whole factors and hence their multiplicity limits. We track only $G,K,M$. A constant factor has zero contact. A square contributes twice the contact of its monic linear factor. We do not separate a constant root from a varying quadratic.
+
+\key{Orders.} Divide each factor by a coefficient of largest pole order and reduce. Products of the resulting nonzero forms are nonzero. This proves additivity of coefficient orders and of reduced multiplicities. A rational linear combination cannot have larger order than its largest summand. Within a layer of equal order, division by one common scalar kills lower layers on reduction. The rows vanishing to order greater than a threshold at the mark, together with all lower rows, therefore contain every listed row in their span. This gives the flat and multiplicity tests of [2, (13)--(19)]. Equation (8) supplies the plane bound [2, (20)].
+
+\key{Residuals.} The only untracked evaluations are $P_+(0),Q_+(1),[t]Z,[t]S$. All other residual evaluations are nonzero by (10). Even if one of the four vanishes identically, its homogeneous linear form is nonzero. Assign it multiplicity one at that mark at every place. Its order is $-\infty$ in our convention. No division by that evaluation occurs.
+
+\cont{Local tests and the exceptional residue point}
+
+\key{Derivatives.} In [2, (21)--(26)] use the local variable $t,t-1$ or $1/t$, reversing forms in their assigned degrees at infinity. For a tracked factor with positive contact the pole order of $Y'(C)/Y(C)$ is at most $u_{CY}$. Equality holds exactly when the derivative of the primitive reduction is nonzero at the mark. This means multiplicity one in the reduction. A row containing the mark has a fixed simple factor there. Differentiating removes it once and leaves the product of the other evaluations, up to a nonzero constant. An untracked residual vanishing on reduction makes the bound strict.
+
+\key{Rescaling.} Put $T=(AIO-BLN)/F$, of degree at most two. The last two rows of (10) give $JT=ABKN+LOW$ and $HT=-tABO+INV$. At zero, $H_0I_0=-N_0Q$ and $F_0T_0=-2aI_0O_0$. Thus the endpoint identities used in [2] follow by unit cancellations. The rescaling of [3, (32)--(36)] uses the five simple zeros of the specified reductions and unit constant terms after normalization. In [2, Section 5] the pole orders and these multiplicities likewise suffice. Coprimality need not survive reduction.
+
+\key{Class 1 of [1].} In the nine-pole calculation the third and sixth identities of [1, (29)] give integrality of the normalized $P,T$ by multiplicativity, even if $P_+(0)=0$. At [1, (34)] the coordinate $1/A_0$ is nonzero of positive order. Hence the minimum order $\delta$ of the coordinate differences is positive and finite. Their first nonzero vector belongs to the kernel of the rank-23 Jacobian and has parameters $\alpha,\beta,\rho$ of [1, (35)].
+
+The six coordinate functionals in $D$ there annihilate this kernel, so they are linear combinations of Jacobian rows. The equations give order at least $2\delta$ in those coordinates. At order $2\delta$ one obtains $6\beta^2/5=0$. The six rows used in [1, (36)] have determinant $2$ on $D$. Give $D$ weight two and the other differences weight one. The last two equations have no terms below weight three. Thus intermediate orders cannot affect the two residues $\rho(\alpha-\rho)^2$ and $-2\alpha(4\alpha^2-5\alpha\rho+2\rho^2)$. Their vanishing forces $\alpha=\rho=0$ in either branch. This contradicts the nonzero vector over $\mathbb C$.
+
+\cont{The last supports}
+
+The enumeration gives $4\,588$ assignments. Sixteen have zero tracked data and fourteen fail feasibility. The $4\,558$ others leave $1\,161$ rows in [2, (41)--(42)]. Among these, a pole on $N$ or $O$ always gives a pole on all of $F,H,J,N,O$. The common-pole exclusions in [1] give
+
+{\small
+\[
+\begin{array}{c|rrrr|r}
+\text{section of [1]}&3&4&5&6&\text{total}\\\hline
+\text{assignments}&56&76&10&12&154\\
+\text{reflection classes}&28&45&8&6&87
+\end{array}\tag{14}
+\]}
+
+The other exclusions also use only local data. In [1, Section 3] the simple zeros used for rescaling are read from the primitive reductions. In Section 5 the double contacts give a rank-two form equal to a square in the basis $K,t$. The simple contacts give a nonzero leading multiplier $4/3$. In Section 6 the rescaling is valid since $b$ has a pole. The simple contact of $L$ at infinity gives $\ell\ne0$ in [1, (46)], so $(h-1)\ell=0$ implies $h=1$. The last remainder $-4i-1$ is incompatible with $i^2+3i+1=0$. No signs or derivations of the coefficient field enter these tests.
+
+Thus $N,O$ have no pole and are constant. Delete rows containing either letter at any mark. The next table repeats this operation. Its entries list all split supports of the remaining nonzero rows, omitting residuals and multiplicities. A dash means empty.
+
+{\small
+\[
+\begin{array}{c|r|c|c|l}
+\text{new constants}&\#&G&K&M\\\hline
+N,O&58&-,ABFJ&-,ABFH&-,ABIL,AL,BI,FHJ\\
+I,L&30&-,ABFJ&-,ABFH&-,FHJ\\
+A,B&8&-&-&FHJ\\
+F&0&\multicolumn{3}{c}{\text{no nonzero row}}
+\end{array}\tag{15}
+\]}
+
+The first row has no $I,L$ at $G$, so (13) makes both constant. Now $A,B$ are absent at $M$. The third row has no $F$ at $G$. Finally $H,J$ cannot have poles. The sixteen zero records add no split contact to any row. All sixteen coordinates are constant, contradicting the choice of curve.
+
+\panel{The open model is affine of finite type, obtained by inverting $\lambda$ and the pairwise resultants. Over $\mathbb C$ it is empty or zero-dimensional, so its algebra is Artinian and finite dimensional, including nilpotents. Dimension as a vector space is preserved by field extension.}
+
+\sect{Length and tangent weights}
+
+Use [5, Theorem 4] over the complex open set. Its change of variables is an isomorphism of schemes by monic division and cancellation of units. With $X=I_0,Y=L_0$, retain
+
+{\small
+\[
+a,b,f,h,i,X,j,\ell,Y,n,o,r,p.\tag{16}
+\]}
+
+For use also in Section 5 we record the reconstruction and equations [2, (48)--(52)].
+
+{\small
+\[
+\begin{gathered}
+ H_0=rQ,\quad N_0=-rX,\quad J_0=pP-j-1,\quad O_0=pL_1-o-1,\\
+ F_0=2O_0-J_0-Y-j\ell+af-a+f+o(P-2).
+\end{gathered}\tag{17}
+\]}
+
+Determine $Z_0,S_0$ by cancelling the quadratic coefficients of $U_4,U_3$ below. Write $[j]$ for the coefficient of $t^j$ when applied as an operator.
+
+{\small
+\[
+\begin{aligned}
+ U_1&=JL+AFK-tOP_+,& U_2&=HI+tBF-KNQ_+,\\
+ U_3&=JL-AFK-IS,& U_4&=HI-tBF-LZ,\\
+ E&=HKN-tJO-\lambda IL,& D_*&=AIO-BLN,\\
+ R_J&=JD_*-ABFKN-LOFW,& R_H&=HD_*+tABFO-INFV .
+\end{aligned}\tag{18}
+\]}
+
+Start with the six equations
+
+{\small
+\[
+k_1=k_2=r^2Q-\lambda Y=p^2P+\lambda I_1=U_4(0)=U_3(1)=0.\tag{19}
+\]}
+
+The two special cubic sections of [4, (46)--(51)] replace the last two on this open graph. Indeed $r,p,Y,I_1$ are units there, and [4, (47)] identifies the ideals. The seven-dimensional closure has degree at most 117. The next four quadrics and the final linear system of nine cubics are
+
+{\small
+\[
+\begin{gathered}
+ {}[2]U_2,\quad [3]E,\quad [5]R_J,\quad [5]R_H,\\
+ U_1(0),\quad U_2(1),\quad [j]U_3,\quad [j]U_4\quad(j=0,1),\\
+ [2]E,\quad [4]R_J,\quad [4]R_H .
+\end{gathered}\tag{20}
+\]}
+
+The graph uses the chart $\lambda\ne0$ with the reconstructed factors pairwise coprime. In (19), $\lambda Y I_1\ne0$ forces $r,p,Q,P\ne0$. Thus these choices of units discard no solution.
+
+\cont{Which components enter the degree estimate}
+
+\key{The open equations.} Reconstruction (17) comes from the two endpoint evaluations of $U_2,U_1$ at zero and one respectively, and $[2]U_1=0$. Equations (19) and (20) together give the scheme of (4). For example, once $E$ and all $U_i$ vanish, [5, (55)] gives $LO\mid R_J$ and $IN\mid R_H$. The two residuals have degree at most five. The coefficients of degrees five and four in (20) force each residual to vanish by monic division. Reduction of $R_J$ modulo $F$ then gives $F\mid D_*$ since $J$ is a unit there. Conversely, that divisibility adds $F$ to each divisor of degree four and forces both residuals to vanish. The argument also works over rings with nilpotents.
+
+\key{Starting cycle.} Denote the homogenizing coordinate by $z_h$ to distinguish it from $z$ in (3). Start with the entire closure from $z_h\lambda\ne0$ after the two special cubic sections, before imposing pairwise coprimality or testing for real points. In [4, (49)--(51)] the cuts are proper on the smooth graph and the first divisor enters the second calculation with its generic lengths. Thus $117$ bounds the degree of this seven-dimensional cycle with multiplicities. Use the smaller normalized open set for counting solutions.
+
+\key{The four quadrics.} Temporarily call the first row of (20) $u,e,v,w$ in order. The pairs of coefficients of $X,Y$ are $(1+2r,2p-1)$, $(-r,-p)$, $(1+2r,2p)$ and $(2r,2p-1)$. Hence $u-w-X$ and $v-u-Y$ omit both variables and recover $-X,-Y$ on the base locus. The projection to the auxiliary set of [4, (52)--(55)] has a polynomial inverse on its image. It preserves the two forms in (22). Consequently [4, (63)] bounds the dimension on the entire complex open set by three, and by two inside any fixed pencil hyperplane.
+
+Take a general ordered basis of these quadrics. Before each cut the retained open components have dimension greater than three. Avoid the proper linear subspaces of choices vanishing identically on any such component. After the four cuts the nine cubics have finite base locus by Section 3. The same choice argument thus applies to three successive cubic sections.
+
+\cont{Boundary contributions and the last cubic}
+
+Keep components meeting the normalized open set and those needed at the generic points of boundary centers up to their prescribed removals. The local regular sequences in [1, Sections 7--8] ensure proper cuts there. The nonempty open conditions on the choices hold simultaneously since the parameter space is irreducible.
+
+After the third quadric remove the four-plane with weight four. After the fourth, the older contributions are $52$ and $12$. The residual divisor left at the four-plane gives at least $14\cdot2=28$ more. After the first cubic the plane of weight twelve and the four planes of residual weight $3-2=1$ each contribute $16$ in total. The residual divisor left after removing the double quadric $2[\Sigma_1]$ gives at least another $16$. The separation in [1, Section 8] prevents double counting. All these removals lie on $z_h=0$. In the order of [1, (61)] we obtain
+
+{\small
+\[
+\begin{aligned}
+ b_3&=2(8\cdot117-4)-52-12-28=1\,772,\\
+ b_2&=3b_3-12-4-16=5\,284,\\
+ B&=3b_2=15\,852,\qquad 3B=\boxed{47\,556}.
+\end{aligned}\tag{21}
+\]}
+
+At a full point the thirteen selected equations form a system of parameters in a regular local ring of dimension thirteen. They form a regular sequence. Every prefix is therefore a complete intersection. At a generic point of the next cut the preceding local ring is one-dimensional and Cohen--Macaulay. Length modulo the cutting element equals the sum of the lengths on the branches weighted by their generic lengths. Indeed, the difference of cokernel and kernel lengths for multiplication by this element is additive along a prime filtration and vanishes on finite-length factors.
+
+Thus the cycle weight at the point is the selected intersection length $L_P$. No discarded component meets it. The selected quotient maps onto the full local ring, so $L_P\ge\mu_P$, its length. Summing proves (5).
+
+\subhead{A fixed member of the pencil}
+
+{\small
+\[
+x_8=f-a-h-\ell-n+o,\qquad y_8=f-b-1-i-j+n-o.\tag{22}
+\]}
+
+Fix a nontrivial linear combination of (22) and set it equal to zero. The dimension after the four quadrics inside this hyperplane is at most two [4, (63)]. Choose the first cubic proper there as well. The hyperplane then cuts the retained surfaces properly. The next cubic finishes the count. The same local argument bounds the length of the full open scheme cut by this hyperplane by $B$, including the common zeros of (22). In particular each fiber of $[x_8:y_8]$, assigning $[1:0]$ at a common zero, has at most $B$ points.
+
+\cont{Tangent dimension and field degree}
+
+\subhead{Theorem 2}
+
+Write $e_P=\dim_{\mathbb C}T_P\mathcal Z_{\mathbb C}$. Then
+
+{\small
+\[
+\sum_{P\in\mathcal Z(\mathbb C)}\max\{\mu_P,2^{e_P}\}\le 47\,556.\tag{23}
+\]}
+
+Eliminate independent linear parts of the selected thirteen equations at $P$ by formal substitution. If their linear rank is $13-d$, then $d\ge e_P$. The remaining ideal $J$ is generated by $d$ series in $\mathfrak m^2$ in $R=\mathbb C[[t_1,\ldots,t_d]]$. Its colength is $L_P$. For $d>0$ the module $J^j/J^{j+1}$ over $R/J$ has at most $\binom{j+d-1}{d-1}$ generators. Hence for every $n>0$
+
+{\small
+\[
+L_P\binom{n+d-1}{d}\ \ge\ \operatorname{length}(R/J^n)
+\ \ge\ \binom{2n+d-1}{d}.\tag{24}
+\]}
+
+The second inequality uses $J^n\subseteq\mathfrak m^{2n}$. Passing to the limit gives $L_P\ge2^d$, also true for $d=0$. Together with $L_P\ge\mu_P$ this proves (23). The exponential lower bound is for the selected intersection, which may have greater length than the full scheme.
+
+Let $N_j$ count real points of rank $j$ for the original $18\times16$ Jacobian of (4). By [6, Theorem 1] and the scheme isomorphism,
+
+{\small
+\[
+N_{16}+2N_{15}+4N_{14}\le47\,556,\qquad
+\#\mathcal X=N_{16}+N_{15}+N_{14}.\tag{25}
+\]}
+
+\subhead{Recovering the field}
+
+In the five homogeneous products $z,w,z-w,z-y,w-x$ the twelve splits have distinct nonempty incidence patterns by (10). For each split take the monic gcd of the products containing it. For each remaining product divide out its gcd with the current result. Pairwise coprimality leaves exactly the chosen split with its full multiplicities. The mark $M$ is fixed. Thus (3) and this recovery identify the normalized field $k_P$ with the field generated by all sixteen coordinates.
+
+This field is finite over $\mathbb Q$ by Theorem 1. Its embeddings give distinct complex points. Each embedding extends to an automorphism of $\mathbb C$ over $\mathbb Q$, which preserves lengths and tangent dimensions because (4) and the open conditions are rational. Applying (23) to these points gives
+
+{\small
+\[
+[k_P:\mathbb Q]\,\max\{\mu_P,2^{e_P}\}\le47\,556.\tag{26}
+\]}
+
+\sect{Reflection has no complex fixed point}
+
+\subhead{Theorem 3}
+
+The involution $\sigma$ that reflects $t$ to $1-t$ and interchanges labels $(1\,2)(3\,4)$ has no fixed point on $\mathcal Z(\mathbb C)$.
+
+After monic normalization it exchanges $(A,B)$, $(H,J)$, $(I,L)$, $(N,O)$ and $(G,K)$. The labels $F,M$ are fixed. It preserves (4) by substitution, with the column becoming $-(y,x,w,z)^{\mathsf T}(1-t)$. At a fixed point $J=H(1-t)$ and likewise for the other quadratic pairs. Thus
+
+{\small
+\[
+\begin{gathered}
+ b=1-a,\quad f=-1,\quad j=-h-2,\quad \ell=-i-2,\quad o=-n-2,\\
+ Y=X+i+1,\qquad P=-Q,\qquad p=-r,\qquad Q=a+h+i-2n.
+\end{gathered}\tag{27}
+\]}
+
+Here $J_1=H_0$ gives the assertion for $p$. Work in the six variables $(X,a,h,i,n,r)$. With (17), (18) and (27), take the following twelve polynomials in the displayed order.
+
+{\small
+\[
+\begin{gathered}
+ {}[5]R_J,\quad k_1,\quad r^2Q-\lambda Y,\quad U_4(0),\quad U_1(0),\\
+ [1]U_4,\quad [2]E,\quad [4]R_J,\quad \lambda X-rZ_0,\\
+ 2(h-r)Y-rQ\ell,\qquad 2(h-r)X-\ell Z_0,\qquad W(0)Y^2-a^2X .
+\end{gathered}\tag{28}
+\]}
+
+The first eight vanish by the preceding equations. For the next three use $rQX=YZ_0$, $r^2Q=\lambda Y$ and $2r(h-r)=\lambda\ell$ with $rY\ne0$. The last follows from [5, (60)]. Indeed $R_J(0)=0$ and $J_0Y=-aF_0$ give $W(0)Y^2=a^2X$ after cancellation.
+
+Each polynomial has total degree at most three. We show that their ideal contains two linear forms which must both be units.
+
+\cont{An integer calculation in 462 columns}
+
+Index each monomial by its total degree followed by its exponent tuple in the stated order. Use the largest key as pivot. Insert the twelve rows successively. To insert a row, cancel its leading term against a stored row with the same pivot as long as possible. Retain a nonzero remainder at its new pivot. All cancellations use integer cross multiplication and division by integer content.
+
+For $D=3,4,5$, list the unused pivot rows of degree below $D$ in increasing key order. Freeze the list for one round. Multiply each listed row by each of the six variables in order and insert the products immediately. Mark that parent used permanently. Repeat at the same $D$ until the list is empty or both targets reduce to zero. The counts are cumulative.
+
+{\small
+\[
+\begin{array}{c|rrrrr}
+D&3&4&4&5&5\\\hline
+\text{parents used}&2&24&27&135&185\\
+\text{stored pivots}&24&119&135&423&451
+\end{array}\tag{29}
+\]}
+
+The final remainders are zero. The program \texttt{reflection118.py} expands (28) directly and checks it against a second expansion using the general model before substitution. There are $\binom{11}{5}=462$ available monomials. Every stored row belongs to the ideal over $\mathbb Q$, by induction on insertions. In particular the calculation certifies
+
+{\small
+\[
+Q=a+h+i-2n=0,\qquad I_1=X+i+1=0.\tag{30}
+\]}
+
+But $I$ is coprime to $K$. Since $H_0,I_0,N_0$ are units, $H_0 I_0=-N_0 Q$ forces $Q\ne0$. This proves Theorem 3. No sign argument is needed.\finish
+
+\panel{Local lengths and tangent dimensions agree in each pair. Each $N_j$ in (25) is even. In particular $N_{14}\le11\,888$. The reflection quotient has length at most $23\,778$, since each pair contributes one of its two isomorphic local algebras to the invariants.}
+
+\sect{One root per reflection orbit}
+
+\subhead{Theorem 4}
+
+Let $m$ be the number of complex point orbits. There is a squarefree monic polynomial $D_m\in\mathbb Q[T]$ such that
+
+{\small
+\[
+\deg D_m=m\le23\,778,\qquad D_m(0)\ne0,\qquad
+\#\mathcal X=2\,\#\{t>0:D_m(t)=0\}.\tag{31}
+\]}
+
+Here and below the empty case has $D_0=1$. Let $\mathcal A$ be the reduced rational coordinate algebra of (4) with the open conditions imposed. We give a construction in this algebra.
+
+\subhead{A separating parameter}
+
+Express the monic splits in the variable $t-1/2$. The sixteen free coefficients separate into eight invariant coordinates $u$ and eight anti-invariant coordinates $v$. For $A,B$ use the difference and sum of the constants respectively. For $F$ take its constant and slope. For each exchanged quadratic pair use the slope difference and constant sum in $u$, the slope sum and constant difference in $v$. The change is invertible and $\sigma(u,v)=(u,-v)$.
+
+{\small
+\[
+w=(v_j,\ u_i v_j)_{1\le i,j\le8}\in\mathbb A^{72},
+\qquad s=\sum_{\alpha=1}^{72}c_\alpha w_\alpha .\tag{32}
+\]}
+
+List the eight $v_j$ once and then all 64 products. By Theorem 3, $v\ne0$ at every point, so $w$ recovers $u,v$. Choose orbit representatives $P_i$ over $\mathbb C$. Exclude the following hyperplanes on the coefficients $c$.
+
+{\small
+\[
+s(P_i)=0,\qquad s(P_i)=\pm s(P_j)\quad(i<j).\tag{33}
+\]}
+
+All are proper. Their number is at most $m+2\binom m2=m^2$. Each meets a grid of side $m^2+1$ in at most $(m^2+1)^{71}$ points by solving for one coordinate. Thus coefficients in $\{0,\ldots,m^2\}$ suffice, with $m^2\le565\,393\,284$. The resulting $s$ separates all $2m$ points.
+
+\cont{Recovery and real lifts}
+
+Put $\mathcal B=\mathcal A^\sigma$. It is reduced of dimension $m$ over $\mathbb Q$. Compute the characteristic polynomial of multiplication by $s^2$ in this invariant algebra.
+
+{\small
+\[
+D_m(T)=\det(T\,\mathrm{Id}-M_{s^2}\mid\mathcal B)
+=\prod_{i=1}^{m}\big(T-s(P_i)^2\big).\tag{34}
+\]}
+
+The product follows by base change to $\mathbb C$. Its roots are nonzero and distinct by (33). One may test a trial choice of $c$ by these two conditions alone. Since $s$ separates the full set, the powers of $s$ through degree $2m-1$ form a basis by the Vandermonde determinant. Thus
+
+{\small
+\[
+\mathcal A\simeq\mathbb Q[S]/(D_m(S^2)),\qquad
+\mathcal B\simeq\mathbb Q[T]/(D_m(T)).\tag{35}
+\]}
+
+Each coordinate has the unique form $U(s^2)+sV(s^2)$ with $U,V\in\mathbb Q[T]$ of degree below $m$. Each positive root has two real square roots, giving two distinct real points by these formulas. A negative real root gives two nonreal conjugate points exchanged by reflection. A nonreal root gives no real point. This proves (31).\finish
+
+\subhead{An equivalent trace test}
+
+On $\mathcal B$ let $H_b$ be the symmetric form $(x,y)\mapsto\operatorname{Tr}_{\mathcal B/\mathbb Q}(bxy)$. With signature equal to positive index minus negative index,
+
+{\small
+\[
+\#\mathcal X=\operatorname{sig}H_1+\operatorname{sig}H_{s^2}.\tag{36}
+\]}
+
+Over $\mathbb R$ a real factor contributes $1+\operatorname{sign}(s^2)$ and a complex factor contributes zero to both signatures. Indeed the latter has quadratic form $2\operatorname{Re}(bz^2)$ with negative determinant for $b\ne0$. The trace test only needs an anti-invariant $s$ nonzero on every orbit. Indeed on a conjugation-stable orbit the two values are real if conjugation fixes the points, and purely imaginary if it interchanges them.
+
+\sect{What the calculation establishes}
+
+The archive regenerates the input tables of [2] and replays the local exclusions and residual degree calculations of [1].
+
+\key{Local equations.} \texttt{splits118.py} checks the four entries of (6) for each finite split by ideal membership. \texttt{obstruction118.py} recomputes the exceptional higher terms and the last elimination in [1].
+
+\key{Graph.} \texttt{graph118.py} checks the identities for (17)--(22) and the twelve incidence patterns. \texttt{degree112.py} replays the two projective slice calculations of [4].
+
+\key{Support.} \texttt{support118.py} enumerates the 45 planes, checks the degree capacities, and filters all $1\,161$ rows to obtain (15).
+
+\key{Reflection.} \texttt{reflection118.py} checks (27)--(30) over the integers. The pivot count alone would not certify the two ideal memberships. The actual remainders are tested.
+
+\key{Arithmetic.} \texttt{arithmetic118.py} checks the bounds and the change of coordinates. It illustrates (36) on $(T-2)(T-5)(T+3)(T^2+1)$, where the two signatures are $3$ and $1$. This example has no role in the pole or length arguments.
+
+\panel{The algebra in (35) has not been computed for (4). Its vector space dimension could be zero. Whether $\mathcal X$ is empty, and hence whether the universal bound $\deg\mathcal V\le18$ holds, remains open.}
+
+\subhead{References}
+
+{\small\raggedright [1] Okino, K. (2026). Generative Structural Theory v3.117 — Algebraicity and Finiteness for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25492427}\par}
+
+{\small\raggedright [2] Okino, K. (2026). Generative Structural Theory v3.116 — Common Pole Sets and Height Bounds for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25492388}\par}
+
+{\small\raggedright [3] Okino, K. (2026). Generative Structural Theory v3.115 — Sixteen Moving Roots for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25476455}\par}
+
+{\small\raggedright [4] Okino, K. (2026). Generative Structural Theory v3.112 — Simple Split Roots for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25476397}\par}
+
+{\small\raggedright [5] Okino, K. (2026). Generative Structural Theory v3.103 — Jet Lifting and Double Roots for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25450150}\par}
+
+{\small\raggedright [6] Okino, K. (2026). Generative Structural Theory v3.101 — Infinitesimal Deformations and Fiber Bounds for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25431840}\par}
+
+\end{document}
