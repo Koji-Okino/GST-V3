@@ -1,0 +1,201 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref}
+\DisableLigatures{encoding = T1, family = pcr}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.56 — Global Uniqueness and All-Order Expansions for Truncation Crossings},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25239782},pdfkeywords={Optimal truncation, Asymptotic expansions, Asymptotic inversion, Interpolation, Square-root transition, Cost traces}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.56}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 16 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.08}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.56\par}
+{\sffamily\bfseries\color{ink}\fontsize{17}{22}\selectfont
+Global Uniqueness and All-Order Expansions\\for Truncation Crossings\par}
+\vspace{5pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25239782}\par}
+\subhead{Abstract}
+Where does the optimal truncation switch between two consecutive exact matches? For the square-root transition the switch lies $1/(24N)+O(N^{-2})$ to the left of their midpoint. We prove that every fraction of the next term gives exactly one crossing on the entire positive axis for all sufficiently large orders $N$. A single expansion to arbitrary order describes all these crossings uniformly. The deviation from linear interpolation changes sign once in the interior, within a distance of order $1/N$ of the left endpoint in the fraction variable.
+
+\subhead{The family of equations}
+Put $x=s^2/8$, $b(a)=a(1-a)$ and use the transition of [1],
+\[
+ F(x)=\Psi(\sqrt{8x})=\int_0^1\max_{0\le u\le1}
+ \left\{2\log(1+e^{-4xb(u)})-4x\frac{(u-a)^2}{b(a)}\right\}\dd a .
+\]
+Write $c_k$ for the coefficients of its large-$x$ expansion in $x^{-1}$, $T_k=c_k x^{-k}$, $P_N=\sum_{k=1}^N T_k$ and $G_N=(F-P_N)/T_{N+1}$. We ask for the positive solutions of
+\[
+ F(x)=P_N(x)+tT_{N+1}(x),\qquad 0\le t\le1. \tag{1}
+\]
+\panel{\key{Theorem 1.} There is an $N_0$ such that for every integer $N\ge N_0$ and every $t\in[0,1]$, equation (1) has exactly one solution $X_N(t)$ on $x>0$. It increases strictly with $t$, and
+\[
+ X_N(0)=z_N,\quad X_N(1/2)=w_N,\quad X_N(1)=z_{N+1},
+\]
+where $z_N$ is the exact match and $w_N$ the optimal switch of [1].}
+\subhead{Two midpoints}
+At $w_N$ the value $F$ is halfway between the two sums evaluated at that same argument. The midpoint of their exact arguments is a different quantity. Section 4 measures the difference and explains why its sign near $t=0$ requires a second correction.
+
+\sect{Excluding distant solutions}
+\subhead{Inputs from the preceding analysis}
+$c_k>0$ by the statement preceding Section 1 of [1]. By [1, Sections 1--3], $c_k\sim\Gamma(k-1/2)/\sqrt\pi$ and, for each fixed $K$, uniformly on $|x-N|\le K$,
+\[
+ G_N=x-N+1/6+O_K(N^{-1}),\qquad G_N'=1+O_K(N^{-1}).\tag{2}
+\]
+The derivative follows from [1, (5)] and the differentiated tail bound there. Thus on $[N-1,N+1]$ the function is eventually strictly increasing from below zero to above one. The inverse gives all the asserted local solutions. The identifications at $0,1/2$ follow from [1, Theorem 2]. At $1$ use $P_N+T_{N+1}=P_{N+1}$ and $z_{N+1}=N+5/6+O(N^{-1})$.
+
+\subhead{Proof of global uniqueness}
+Choose $B$ large enough that (2) has error less than $1/12$ in the first estimate for $|j-x|\le1$, $x\ge B$, with $j$ in place of $N$. The choice is independent of $t$.
+
+\key{Right of the central interval.} If $x>N+1$ and $x\ge B$, take $j=\lfloor x\rfloor$. Then $G_j>0$, so
+\[
+ F>P_j\ge P_{N+1}\ge P_N+tT_{N+1}.
+\]
+\key{Left of the central interval.} If $B\le x<N-1$, take $j=\lceil x\rceil$. Then $G_j<1$, so
+\[
+ F<P_{j+1}\le P_N\le P_N+tT_{N+1}.
+\]
+\key{The bounded region.} For $0<x<B$ the defining maximum gives $F\le2\log 2$. On this whole interval $P_N\ge c_N B^{-N}\to\infty$ by the coefficient estimate. This proves Theorem 1.\finish
+
+\subhead{Consequence for the entire positive axis}
+For these $N$, the sign of $F-P_N-tT_{N+1}$ is the sign of $x-X_N(t)$. In particular $P_N$ beats $P_{N+1}$ in absolute error exactly for $0<x<w_N$, with equality only at $w_N$. The argument requires no monotonicity of $G_N$ outside the central interval.
+
+\sect{A Gaussian expansion to any fixed order}
+Write $d=x-N$ and $h=N^{-1}$. For fixed $|d|\le K$, [1, (2), (4)--(5)] gives
+\[
+ G_N=g_N+O_K(e^{-\delta N}),\quad
+ g_N=\frac{\operatorname{PV}\int_0^\infty e^{-xu}u^{N-1/2}(1-u)^{-1}\dd u}
+ {\int_0^\infty e^{-xu}u^{N-1/2}\dd u},\quad
+ g_N'=1+\frac{1/2-d}{N+d}g_N .\tag{3}
+\]
+Here and below $\delta>0$ may decrease. Put $\epsilon=N^{-1/2}$ and $z=(u-1)/\epsilon$. The common weight after cancellation is
+$W=\exp\{N(\log u-u+1)-d(u-1)-\frac12\log u\}$.
+The numerator has multiplier $-1/(\epsilon z)$. Define
+\[
+ L_j=(-1)^{j+1}\left(\frac{z^{j+2}}{j+2}-\frac{z^j}{2j}\right)
+ -{\bf1}_{j=1}dz,\qquad
+ B_0=1,\quad B_j=\frac1j\sum_{i=1}^j iL_i B_{j-i}.
+\]
+These are the logarithmic and exponential coefficients of $e^{z^2/2}W$ respectively. For standard normal expectation $\mathbb E$ set
+\[
+ D_m=\mathbb E B_{2m},\qquad
+ A_m=-\mathbb E(B_{2m+1}/z)-\sum_{i=1}^m D_i A_{m-i}.\tag{4}
+\]
+Here $A_m$ denotes a polynomial in $d$, distinct from the coefficients in the original $s$ variable. For every fixed integer $M\ge0$,
+\[
+ G_N(N+d)=\sum_{m=0}^M A_m(d)h^m+O_{K,M}(h^{M+1}),\quad A_0=d+1/6.\tag{5}
+\]
+\subhead{Uniform remainder}
+On $|z|\le N^{1/20}$ the logarithmic terms are bounded by $C_K q^j$ after multiplication by $\epsilon^j$, where $q=\epsilon |z|(1+z^2)=o(1)$. The majorant $\exp(C_K q/(1-q))$ bounds the tail after degree $2M+2$ by $O_{K,M}(q^{2M+3})$. Division by $\epsilon z$ leaves Gaussian integral $O_{K,M}(\epsilon^{2M+2})$. Each $B_j$ has parity $j$, so the even terms vanish in the symmetric principal value. Odd denominator terms vanish as well.
+
+On $1/2\le u\le3/2$ the phase $\phi=\log u-u+1$ is at most $-c(u-1)^2$. Farther out, $\phi\le-c'$ for some $c'>0$, and $e^{(2K+4)\phi+K|u-1|}u^{-1/2}$ is integrable. Thus all omitted tails are smaller than any power of $h$, including the pole factor off the central interval. Gaussian integration and division by the denominator with $D_0=1$ give (4)--(5).\finish
+
+\sect{Inverting the expansion uniformly}
+\panel{\key{Theorem 2.} For every fixed integer $M\ge0$, uniformly for $0\le t\le1$,
+\[
+ X_N(t)=N+\sum_{m=0}^M V_m(t)N^{-m}+O_M(N^{-M-1}).\tag{6}
+\]
+The $V_m$ are rational polynomials. Starting with $V_0=t-1/6$, use
+\[
+ V_m=-[h^m]\sum_{i=1}^m h^i A_i\left(\sum_{j=0}^{m-1}V_j h^j\right),\qquad m\ge1.
+\]}
+\subhead{Proof}
+The operator $[h^m]$ extracts a coefficient. Since $A_0$ has slope one, each new coefficient cancels the residual of exactly that degree. Gaussian moments in (4) are rational by $\mathbb E z^{2j}=(2j-1)!!$. On the compact parameter interval the proposed displacement stays within $[-1,1]$ for sufficiently large $N$. Equation (5) bounds its residual by $O_M(h^{M+1})$ uniformly. The lower derivative bound $G_N'>1/2$ there converts this to (6) by the mean value theorem.\finish
+
+\subhead{The first corrections}
+Direct substitution in (4) gives $A_1=-d^3/3+d^2/6+d/12-13/1080$. The recursion yields
+\[
+\begin{aligned}
+ V_1(t)&=\frac8{405}-\frac{t^2(1-t)}3,\\
+ V_2(t)&=\frac{68}{25515}-\frac{37t^2}{810}+\frac{23t^3}{54}
+             -\frac{2t^4}3+\frac{4t^5}{15}.
+\end{aligned}
+\]
+The table gives the two specializations of (6). Each column is the coefficient of $N^{-m}$ after the leading $N$ has been removed.
+\begin{center}
+\begin{tabular}{@{}crr@{}}\toprule
+$m$ & Exact match $V_m(0)$ & Optimal switch $V_m(1/2)$\\\midrule
+0 & $-1/6$ & $1/3$\\
+1 & $8/405$ & $-71/3240$\\
+2 & $68/25515$ & $4553/408240$\\
+3 & $-5582/3444525$ & $-1398541/440899200$\\
+4 & $-1582601/2192194125$ & $-1070339657/3928411872000$\\\bottomrule
+\end{tabular}
+\end{center}
+The expansion holds at both endpoints. In particular $X_N(1)=X_{N+1}(0)$ provides a check by re-expansion in $1/N$. No convergence of the infinite series is assumed.
+
+\sect{The deviation from linear interpolation}
+Let $C_N(t)=(1-t)z_N+t z_{N+1}$ and $H_N=C_N-X_N$. By (6),
+\[
+ H_N(t)=\frac{t^2(1-t)}{3N}+O(N^{-2}),\qquad
+ \frac{z_N+z_{N+1}}2-w_N=\frac1{24N}+O(N^{-2}).\tag{7}
+\]
+\panel{\key{Theorem 3.} For all sufficiently large $N$, $H_N$ has exactly one zero $\tau_N$ in $(0,1)$. It is negative on $(0,\tau_N)$ and positive on $(\tau_N,1)$. Moreover
+\[
+ \tau_N=\frac8{135N}+O(N^{-2}),\qquad
+ \max_{0\le t\le1} H_N(t)=\frac4{81N}+O(N^{-2}).
+\]}
+\subhead{Derivative estimates}
+The exponential comparison in (3) holds through three derivatives. Indeed, in [1, Section 1] differentiation of $xe^{-xy}$ to order $j\le3$ costs at most a constant times $1+y^3$ for $x\ge1$. In the split at $1<b<r<2$ this changes the exponential tail bound only by bounded factors or powers of $N$, since the moments gain factors $(N+i)/x$ for fixed $i$. Division by the first-mode term preserves exponential decay as in [1], since the first three derivatives of $x^{N+1}$ relative to itself are bounded here. The constant coefficient ratio differs from one exponentially, and (3) bounds the model derivatives.
+
+With $q=(1/2-d)/(N+d)$ we have $q'= -h+O(h^2)$ and $q''=O(h^2)$. Differentiating the model equation gives $G_N''=O(h)$ and $G_N'''=-2h+O(h^2)$. At $d=X_N(t)-N$, inversion therefore gives
+\[
+ X_N'=(1+qt+O(e^{-\delta N}))^{-1},\qquad
+ X_N'''=\frac{3(G_N'')^2}{(G_N')^5}-\frac{G_N'''}{(G_N')^4}=2h+O(h^2).
+\]
+Also $X_N''(0)=-h(2/3)+O(h^2)$ by $g_N''=q'g_N+qg_N'$.
+\subhead{Proof of Theorem 3}
+By (6), $z_{N+1}-z_N=1-8h^2/405+O(h^3)$. Thus $H_N'(0)=-8h^2/405+O(h^3)$ and $H_N''(0)=2h/3+O(h^2)$. For bounded positive $u$, Taylor expansion gives
+\[
+ H_N(hu)/(hu)=h^2(-8/405+u/3)+O(h^3).
+\]
+This brackets a zero between $h(8/135\pm Ch)$ for large fixed $C$. Since $H_N'''<0$, four distinct zeros including the endpoints would contradict Rolle's theorem. The signs follow. Maximizing the leading polynomial in (7) at $2/3$ gives the stated maximum by uniformity.\finish
+
+\sect{Numerical checks and scope}
+\subhead{The full transition}
+We use the inverse integral and coefficient routine distributed with [1, Section 5]. For each $N$ and $t=0,1/2,2/3,1$, we solve $G_N(x)=t$ with 56 and 71 decimal digits of working precision. The two calculations agree to absolute tolerance $10^{-23}$. The signed error below is the computed argument minus (6) through $m=4$.
+\begin{center}
+\begin{tabular}{@{}crrr@{}}\toprule
+$N$ & $t$ & $X_N(t)$ & Signed error\\\midrule
+16 & $0$ & 15.834589220 & $1.13\cdot10^{-5}$\\
+16 & $1/2$ & 16.332014841 & $8.32\cdot10^{-6}$\\
+32 & $0$ & 31.833953170 & $1.76\cdot10^{-10}$\\
+32 & $1/2$ & 32.332659328 & $1.26\cdot10^{-10}$\\
+64 & $0$ & 63.833642620 & $5.97\cdot10^{-13}$\\
+64 & $1/2$ & 64.332993644 & $2.97\cdot10^{-13}$\\\bottomrule
+\end{tabular}
+\end{center}
+Let $Y$ solve $g_N(Y)=t$ near $N$ and let $S_j$ denote (6) through $m=j$. At $N=16$, the exponentially small shift $X_N-Y$ in (3) accounts for nearly all of both errors. At $t=0$ and $1/2$, respectively, $|Y-S_4|$ is only $6.31\cdot10^{-10}$ and $3.31\cdot10^{-10}$. At $t=0$, $S_4-S_2\approx-4.07\cdot10^{-7}$ moves the approximation closer to $Y$ but farther from $X_N$.
+
+\subhead{The interior zero}
+At 70 digits we compute both endpoints and solve $(G_N(C_N(t))-t)/t=0$ away from zero. The division removes the known left endpoint root. We report the two scaled quantities in Theorem 3 and (7).
+\begin{center}
+\begin{tabular}{@{}crrr@{}}\toprule
+$N$ & $\tau_N$ & $N\tau_N$ & $N H_N(1/2)$\\\midrule
+16 & 0.0034874243 & 0.0557987894 & 0.0405543361\\
+32 & 0.0018058822 & 0.0577882299 & 0.0411012255\\
+64 & 0.0009143360 & 0.0585175030 & 0.0413818507\\
+Limit & 0 & $8/135$ & $1/24$\\\bottomrule
+\end{tabular}
+\end{center}
+These diagnostics provide no certified intervals. The theorems leave the first valid order undetermined. Global uniqueness refers to the full positive $x$ axis for each sufficiently large $N$. It makes no assertion about the remaining small orders.
+
+\subhead{Reference}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.55 --- Optimal Truncation of the Square-Root Transition. SD Lab LLC. \bref{10.5281/zenodo.25239745}\par}
+\end{document}
