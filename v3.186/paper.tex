@@ -1,0 +1,1035 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=29mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{colortbl}
+\usepackage[protrusion=false]{microtype}
+\usepackage{amsthm,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.186 — Minimum Monic Multipliers at Semigroup Gaps and the Fourth Laurent Coefficient},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25757693},pdfkeywords={Laurent coefficients, Semigroup gaps, Monic multipliers, Moment determinants, Hankel matrices, Binary forms}}
+% Preserve large parentheses when the PDF is copied as text.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pdfglyphtounicode{vextendsingle}{23D0}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.186}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 30 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt}\setlength\emergencystretch{3em}\linespread{1.11}\raggedbottom\renewcommand{\arraystretch}{1.14}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{\mbox{DOI #1}}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Res}{\operatorname{res}}
+\hyphenation{dif-fer-en-tial real non-ic non-ics}
+\setcounter{MaxMatrixCols}{13}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\clubpenalty=10000\widowpenalty=10000
+\begin{document}
+\righthyphenmin=3\relax\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax
+% Keep the cases delimiters when copying text.
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{floorleftbigg}{230A}
+\pdfglyphtounicode{floorrightbigg}{230B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\disc}{\operatorname{disc}}
+\frenchspacing
+{\sffamily\bfseries\large\color{sea}Generative Structural Theory v3.186\par}
+\medskip
+{\sffamily\bfseries\LARGE\color{ink}\raggedright Minimum Monic Multipliers at\\Semigroup Gaps and the Fourth\\Laurent Coefficient\par}
+\medskip
+Koji Okino $\cdot$ SD Lab LLC\quad 30 December 2026\\
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\quad \bref{10.5281/zenodo.25757693}
+\begingroup\linespread{1.04}\selectfont
+\subhead{Abstract}
+Let m and e be integers with m greater than e and e at least two. For the universal centered monic polynomial W of degree e in characteristic zero, impose the relations making its m/e power polynomial. At a positive gap q of the semigroup generated by e and m, suppose a monic multiplier makes the q/e power polynomial. We prove uniqueness of the homogeneous monic multiplier of minimum degree, describe all monic multipliers of minimum degree by a Hankel kernel and determine the dimension of the first space of perturbations. The multiplier ideal is never principal in this finite case.
+
+For e at least five and q greater than m, we exclude expressing the fourth Laurent coefficient in terms of the first two with homogeneous polynomial coefficients for all noncoprime pairs and for coprime pairs of minimum recurrence degree four. We also treat a family of larger degrees. For five real binary forms of degree fifteen in rank four at gap six, we exclude eleven profiles of residual degree eight.
+\subhead{Keywords}
+Laurent coefficients, Semigroup gaps, Monic multipliers, Moment determinants, Hankel matrices, Binary forms
+\endgroup
+\subhead{Reading guide}
+\begin{tabular}{@{}clr@{}}
+\toprule
+&Topic&Page\\\midrule
+1&Uniqueness and two intersecting specializations&\pageref{sec:homogeneous}\\
+2&All minimizers and the first perturbations&\pageref{sec:freedom}\\
+3&Tests for a single Laurent coefficient&\pageref{sec:four}\\
+4&Eleven exclusions in degree fifteen&\pageref{sec:bound}\\
+&Verification and references&\pageref{sec:end}\\
+\bottomrule
+\end{tabular}
+
+\sect{The unique homogeneous multiplier of minimum degree}
+\label{sec:homogeneous}
+
+Let $K$ be a field of characteristic zero, $m>e\ge 2$, and let
+$q$ be a positive gap of $\langle e,m\rangle$. Work with the centered monic polynomial
+and its universal coefficient algebra
+\begin{equation}\label{eq:min-algebra}
+\begin{aligned}
+ W&=T^e+\sum_{i=2}^e x_i T^{e-i}, \qquad
+ C_i(u)=[T^{-i}] W^{u/e},\\
+ D_m&=(C_i(m)\mid 1\le i<e),\qquad
+ \mathcal A=K[x_2,\ldots,x_e]/D_m.
+\end{aligned}
+\end{equation}
+All powers are Laurent expansions at infinity with leading coefficient one.
+Put $S=W^{q/e}$. A multiplier is a polynomial $G\in\mathcal A[T]$ with
+$GS\in\mathcal A[T]$. Write $\mathcal I$ for their ideal, with
+$\mathcal I_w$ its part of weight $w$ under $\mathrm{wt}(T)=1$,
+$\mathrm{wt}(x_i)=i$. Each negative coefficient of $GS$ splits by
+weight, so $\mathcal I$ is homogeneous.
+
+Set $d=\gcd(e,m)$, $a=e/d$, $b=m/d$. By [1, Theorem 1] monic
+multipliers exist exactly when $d\mid q$. Assume this divisibility
+throughout the section and the next. In particular $a\ge2$.
+There are unique $A,B$ such that
+\begin{equation}\label{eq:min-data}
+ q/d=ab-Aa-Bb,\qquad 1\le A<b,\quad 1\le B<a .
+\end{equation}
+The minimum monic degree established in [1] is
+\begin{equation}\label{eq:min-degree}
+ k=AB+(d-1)\min(aA,bB).
+\end{equation}
+Choose a homogeneous monic multiplier $g$ of degree $k$,
+for instance by taking the part of weight $k$ of any monic minimizer.
+
+\begin{theorem}\label{thm:min-homogeneous}
+In the universal algebra, including all nilpotents,
+\begin{equation}\label{eq:min-unique}
+ \mathcal I_w=0\quad(0\le w<k),\qquad
+ \mathcal I_k=K g .
+\end{equation}
+In particular, when $d=1$ the two constructions in [1, (8)--(11)]
+give the same element of $\mathcal A[T]$ after monic normalization.
+\end{theorem}
+
+The main issue is to distinguish relations of the coefficient algebra
+from new relations that come from multiplying $S$. Even below $k$
+the moment matrices of [2] may be singular. We first isolate the
+relations that do not depend on the second moment parameter.
+
+\subhead{Changing the second parameter}
+
+On $\mathcal P=K[p_1,p_2,\ldots]$ with $\mathrm{wt}(p_i)=i$ use the
+functional of [2, (9)--(11)]. For parameters $X,Y,t$, with $t\ne0$,
+put $z=t+t^{-1}$, $\partial_i=\partial/\partial p_i$ and define
+\begin{equation}\label{eq:min-operator}
+\begin{aligned}
+ D_{X,Y}={}&XY\partial_1-
+ \sum_{i,j\ge1}ij p_{i+j-1}\partial_i\partial_j\\
+ &+\sum_{j\ge1}(j+1)\left((X+Y-jz)p_j+
+ \sum_{l=1}^{j-1}p_l p_{j-l}\right)\partial_{j+1}.
+\end{aligned}
+\end{equation}
+Write $F_{X,Y}(1)=1$ and $w F_{X,Y}(P)=F_{X,Y}(D_{X,Y}P)$ in
+positive weight $w$. We suppress $t$ in this notation.
+For a partition $\lambda$ let $p_\lambda=\prod_h p_{\lambda_h}$.
+Use all partitions of size at most $n$, including the empty one.
+Number the rows and columns of diagrams from zero. Define
+\begin{equation}\label{eq:min-matrix}
+\begin{aligned}
+ M_n(X,Y)&=\big(F_{X,Y}(p_\lambda p_\mu)\big)_{\lambda,\mu},\\
+ J_n(V)&=\prod_{|\lambda|\le n}\ \prod_{(i,j)\in\lambda}(V-i/t-jt).
+\end{aligned}
+\end{equation}
+We use the determinant formula [2, (23)--(24)]
+\begin{equation}\label{eq:min-det}
+ \det M_n(X,Y)=c_n J_n(X)J_n(Y),\qquad c_n\in\mathbb Q^\times.
+\end{equation}
+We also use its specialization argument [2, (10)--(13), (25)--(26)].
+For indeterminate $t$, at $X=i/t+jt$ all columns, regarded as
+functionals on $\mathcal P_{\le n}$, vanish on the kernel of
+\begin{equation}\label{eq:min-sub}
+ p_h\longrightarrow t^{-1}\sum_{\nu=1}^i u_\nu^h+
+                       t\sum_{\nu=1}^j v_\nu^h.
+\end{equation}
+That kernel has dimension at least the number of indexing diagrams
+containing $(i,j)$. These assertions are independent of $Y$.
+
+\begin{lemma}\label{lem:min-change}
+Let $Z$ be another indeterminate. There exists a matrix $R_n$ over
+$K[t,t^{-1},X,Y,Z,J_n(Z)^{-1}]$ with
+\begin{equation}\label{eq:min-change}
+ M_n(X,Y)=M_n(X,Z)R_n,\qquad
+ \det R_n=J_n(Y)/J_n(Z).
+\end{equation}
+\end{lemma}
+\begin{proof}
+First use independent parameters in the fraction field and set
+$R_n=M_n(X,Z)^{-1}M_n(X,Y)$. Cramer's rule replaces a column
+of $M_n(X,Z)$ by a column of $M_n(X,Y)$. At $X=i/t+jt$
+all columns of this mixed matrix vanish on the same kernel
+in \eqref{eq:min-sub}. By a constant change of row basis over $K(t)$
+at least the corresponding number of rows are divisible by
+$X-i/t-jt$. The factors for distinct cells are distinct over $K(t)$.
+Thus $J_n(X)$ divides each replacement determinant, also over the
+Laurent polynomial ring by monic division in $X$. Cancel before
+specializing. Taking determinants gives the second identity.
+\end{proof}
+
+\subhead{The two pure specializations}
+
+Extend $K$ if necessary to include $t_0$ with $t_0^2=b/a$.
+Write $X_0=e t_0=m/t_0$, and put
+\begin{equation}\label{eq:min-pure}
+\begin{aligned}
+ K_e&=\ker\big(p_h\rightarrow t_0\textstyle\sum_{\nu=1}^{e}v_\nu^h\big),\\
+ K_m&=\ker\big(p_h\rightarrow t_0^{-1}\textstyle\sum_{\nu=1}^{m}u_\nu^h\big).
+\end{aligned}
+\end{equation}
+Each target is the free symmetric polynomial algebra in the indicated
+variables. The presentation of [1, (17)] gives
+\begin{equation}\label{eq:min-presentation}
+ \mathcal P/(K_e+K_m)\simeq\mathcal A[T],\qquad
+ p_h\rightarrow t_0\sum_{\nu=1}^e(\xi_\nu-T)^h ,
+\end{equation}
+where the $\xi_\nu$ denote the roots of $W$ in symmetric notation.
+Indeed both maps in \eqref{eq:min-pure} are onto by Newton's identities.
+Identifying their power sums in the stated proportions identifies
+monic polynomials $H_0,H_1$ of degrees $e,m$ with $H_0^b=H_1^a$.
+This equivalence follows by taking formal logarithms after dividing
+by the leading powers at infinity. It holds over rings with nilpotents.
+Equivalently $H_1=H_0^{b/a}$ is polynomial, and the first $e-1$
+negative coefficients suffice by [1, (6)] with multiplier one.
+Separating the mean root $-T$ of $H_0$ by translation gives exactly
+the centered presentation above.
+
+\begin{lemma}\label{lem:min-cross}
+Suppose no indexing diagram of size at most $n$ contains a cell
+$(\ell b,(d-\ell)a)$ with $0<\ell<d$. At $t=t_0$ and for an
+indeterminate $Z$, over $K(Z)$ one has
+\begin{equation}\label{eq:min-cross}
+ \ker M_n(X_0,Z)=(K_e+K_m)\cap\mathcal P_{\le n}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the regular local ring of $(t,X)$ at $(t_0,X_0)$ over $K(Z)$. Its maximal
+ideal is generated by the two distinct prime elements
+$x=X-et$ and $y=X-m/t$, since $y-x=e(t-t_0)(t+t_0)/t$.
+The nonnegative solutions of $i/t_0+jt_0=X_0$ are precisely
+$(\ell b,(d-\ell)a)$ for $0\le\ell\le d$. Thus for $M=M_n(X,Z)$
+the determinant is a unit times $x^\alpha y^\beta$, where $\alpha$
+and $\beta$ count diagrams containing $(0,e)$ and $(m,0)$ respectively.
+
+Over the fraction field of $x=0$, the kernel of $M$ contains the
+kernel of the $e$-variable map in \eqref{eq:min-pure} with variable
+$t$. Its dimension in the truncation is $\alpha$, since partitions
+of length at most $e$ index a basis in the target and conjugation
+interchanges width and length. The nullity cannot exceed $\alpha$,
+by the order of the determinant along $x=0$. Hence these kernels
+agree. The same reasoning gives the $m$-variable kernel along $y=0$.
+Every cofactor is divisible by $x^{\max(\alpha-1,0)}$ and
+$y^{\max(\beta-1,0)}$, since a submatrix cannot increase rank on
+either divisor. Here the order bound follows by row reduction over
+the local ring at each prime, where every row vanishing modulo that
+prime contributes at least one factor. Consequently $N=xy M^{-1}$
+is regular in the original local ring.
+
+Lift a vector of the kernel at the closed point to a vector $v$
+over that local ring. Write $Mv=xP+yQ$. The equality
+$xyv=xNP+yNQ$ implies $y\mid NP$ and $x\mid NQ$ entrywise.
+Thus $v=v_1+v_2$ with $v_1=NP/y$ and $v_2=NQ/x$ regular, and
+$Mv_1=xP$, $Mv_2=yQ$. Along $x=0$ the first vector belongs
+generically to the $e$-variable kernel. The substitution defining
+that kernel has regular coefficients, so its vanishing specializes
+to the closed point. Likewise $v_2$ specializes into $K_m$.
+Conversely both pure kernels are killed there, by the pure
+specializations of [2, (10)--(13)] at $t_0$. The ideals are
+homogeneous, so their sum commutes with weight truncation.
+\end{proof}
+
+\subhead{The first relation}
+
+\begin{proof}[Proof of Theorem \ref{thm:min-homogeneous}]
+Put
+\begin{equation}\label{eq:min-Y}
+ r=em-e-m-q,\qquad Y_0=r/X_0 .
+\end{equation}
+For any homogeneous multiplier, a homogeneous lift $P$ through
+\eqref{eq:min-presentation} satisfies $F_{X_0,Y_0}(PQ)=0$ for all
+$Q\in\mathcal P$. For $d=1$, [2, (5)--(9)] gives this by testing
+the residue against all products. The two substitutions of $p_j$
+differ by a factor $X_0^{-j}$, hence only by a common scalar in
+each weight.
+
+For $d>1$, use [1, (18)--(21)]. Split $W=VH_0$ after translation,
+where $V$ is centered of degree $a$ and the complementary factor
+retains its full relations. Set $H_1=H_0^{b/a}$ and $L=a-B$.
+Multiplying the polynomial product in [1, (18)] by $H_0^A$ gives
+the specialized lift times $V^{q/e}H_1^L$. The first power is a
+finite Laurent polynomial by the Artinian bound for $V$. After
+inverting $H_0(0)$, the constant term of $H_1^L$ is a unit, so any
+lowest negative term of the lift times $V^{q/e}$ would survive.
+Thus that product is polynomial. Since $H_0(0)$ is monic up to
+sign in the free mean root, localization is injective. Remove it
+before translating the complementary roots by $T$. This puts
+$P$ in the homogeneous kernel of [1, (19)], stable under
+$D_{X_0,Y_0}$ by [1, (20)--(21)]. This kernel contains no nonzero
+constant, so the recursion for $F$ kills the whole ideal. Only the
+later leading-term evaluation in [1] needs monicity.
+
+For $d>1$, $aA+bB<ab$ gives $AB<ab/4$ and
+$\min(aA,bB)<ab/2$, hence $k<(d-1)ab$. Each interior cell in
+Lemma \ref{lem:min-cross} requires area
+$(\ell b+1)((d-\ell)a+1)>\ell(d-\ell)ab\ge(d-1)ab$.
+For $d=1$ there are no interior cells. Thus the lemma
+applies throughout $n\le k+1$. The cells at $Y_0$ satisfy $ie+jm=r$ and are
+\begin{equation}\label{eq:min-cells}
+ (i,j)=\big(A-1+\ell b,\ B-1+(d-1-\ell)a\big),
+ \qquad 0\le\ell<d .
+\end{equation}
+The least rectangle area $(i+1)(j+1)$ is $k$ and is attained
+exactly once. Indeed the area is strictly concave in $\ell$, and
+for $d>1$ the endpoints differ since $aA=bB$ would imply $b\mid A$.
+Only the rectangle itself has size $k$ and contains that cell.
+Thus $J_k(Y)$ has a simple zero at $Y_0$ after setting $t=t_0$.
+
+By Lemma \ref{lem:min-change}, $R_k$ has corank one there, so the
+rank of $M_k(X_0,Y_0)$ falls by at most one from that of $M_k(X_0,Z)$.
+By symmetry its kernel contains the old kernel. By
+\eqref{eq:min-cross} the direct sum of the multiplier spaces up to
+weight $k$ injects into the quotient of these kernels. It therefore
+has dimension at most one. The polynomial $g$ supplies that dimension.
+Extension of the ground field preserves all these dimensions.
+The two rectangular constructions for $d=1$ are homogeneous by
+weight and yield monic polynomials of degree $k$ after normalization,
+so both give $g$ in the quotient. Their lifts may differ by an
+element of $D_m[T]$.
+\end{proof}
+
+\sect{All minimum monic multipliers}
+\label{sec:freedom}
+
+Continue in the finite case. Subscripts on $\mathcal I,\mathcal L$
+denote total weight. The bound $j<k$ below concerns powers of $T$.
+\begin{equation}\label{eq:min-H}
+\begin{aligned}
+ H&=(C_{i+j+1}(q))_{0\le i,j<k},\qquad
+ J=(C_1(q),\ldots,C_k(q))\subseteq\mathcal A,\\
+ \mathcal L&=\left\{\sum_{j=0}^{k-1}h_jT^j\ \mid\
+             (h_0,\ldots,h_{k-1})^{\mathsf t}\in\ker_{\mathcal A} H\right\}.
+\end{aligned}
+\end{equation}
+
+\begin{theorem}\label{thm:min-all}
+All monic multipliers of degree $k$ form the affine space $g+\mathcal L$.
+As $\mathcal A$-modules,
+\begin{equation}\label{eq:min-module}
+ \mathcal I=g\mathcal A[T]\oplus\mathcal L,\qquad
+ 0\ne\big(\operatorname{Ann}_{\mathcal A}J\big)[T]_{<k}
+ \subseteq\mathcal L .
+\end{equation}
+In particular there are infinitely many minimum monic multipliers
+and $\mathcal I$ is never principal. For $d>1$, $\mathcal L$ contains
+a free module of rank $k$ over the polynomial subalgebra
+$K[x_2,\ldots,x_d]$. For $d=1$ its dimension is
+\begin{equation}\label{eq:min-dim}
+ \dim_K\mathcal L=
+ \frac{k}{e+m}\binom{e+m}{e}-\operatorname{rank} M_r(X_0,Y_0)
+ \qquad(t=t_0).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For any polynomial $h$, the negative coefficients of $hS$
+satisfy the recurrence determined by $g$, since $g(hS)$ is
+polynomial. Hence the first $k$ such coefficients suffice. When
+$\deg_T h<k$ they form exactly the matrix product in
+\eqref{eq:min-H}. Division by $g$ gives the direct sum and all
+minimizers. Taking $h=1$ shows inductively that $C_i(q)\in J$
+for every $i>k$. Thus every entry of $H$ belongs to $J$.
+
+Let $\mathfrak p$ denote the nilradical of $\mathcal A$. We have
+\begin{equation}\label{eq:min-red}
+ \mathcal A/\mathfrak p\simeq K[x_2,\ldots,x_d],\qquad
+ W\bmod\mathfrak p=U^a
+\end{equation}
+for a centered monic $U$ of degree $d$ (with the displayed ring
+interpreted as $K$ for $d=1$). Indeed, take a free such $U$ with
+coefficients $u_j$ and substitute $W=U^a$. This respects $D_m$
+since $W^{b/a}=U^b$. The map is onto by triangularity,
+$x_j\rightarrow a u_j+$ terms in earlier coefficients for $2\le j\le d$.
+Conversely, over the fraction field of the quotient by any prime,
+$W^b=(W^{b/a})^a$ implies by factorization that $W$ is such an
+$a$th power, with centering forced by its next coefficient.
+Therefore every prime contains the kernel of this substitution.
+The kernel itself is prime, proving \eqref{eq:min-red}.
+
+Modulo $\mathfrak p$ the series $S$ becomes $U^{q/d}$, so
+$J\subseteq\mathfrak p$. This nilradical is nilpotent since
+$\mathcal A$ is Noetherian. Also $J\ne0$, since otherwise $1$
+would be a multiplier. Thus $J$ has a nonzero annihilator and
+\eqref{eq:min-module} follows since $\operatorname{Ann}J$ kills every entry of $H$. Moreover there is
+$c\in\operatorname{Ann} J$ surviving localization at $\mathfrak p$.
+Indeed the localized ideal is nilpotent, hence has a nonzero
+annihilator, and annihilators here commute with localization because
+$J$ is finitely generated. Each nonzero element of $K[x_2,\ldots,x_d]$
+is a unit after localization. Consequently the $k$ polynomials
+$cT^j$, $0\le j<k$, are free over this subalgebra.
+
+Suppose $\mathcal I=(P)$. Since $P$ divides $g$, its reduction
+modulo $\mathfrak p$ has degree $l\le k$ and unit leading
+coefficient over the domain in \eqref{eq:min-red}. Normalize that
+coefficient to one. Then $P$ is a unit times a monic polynomial
+of degree $l$ already over $\mathcal A$. To see this, start with
+$P=VD$ modulo $\mathfrak p$, with $V=1$ and $D$ a monic lift of
+degree $l$. If the error lies in $\mathfrak p^j[T]$, divide it by
+$D$ to write $P-VD=BD+R$ with $B,R\in\mathfrak p^j[T]$ and
+$\deg R<l$. Replacing $V,D$ by $V+B,D+R$ gives equality modulo
+$\mathfrak p^{j+1}$ since $V\equiv1\bmod\mathfrak p$. Nilpotence
+terminates the process and $V$ is a unit. Minimality forces $l=k$.
+A monic polynomial of degree $k$ has no nonzero multiple of smaller
+degree, contradicting \eqref{eq:min-module}.
+
+Finally for $d=1$ we use the graded complete intersection of
+[2, Section 1] and [3, Section 1]. Its top weight is $em-e-m+1$
+and the Hilbert series gives
+$\dim_K\mathcal A=\prod_{i=1}^{e-1}(m+i)/(i+1)=\binom{e+m}{e}/(e+m)$.
+All weights above $r$ belong to $\mathcal I$ by the top weight.
+By [2, (5)--(9)] and the grading argument following [1, (15)],
+the full moment annihilator is precisely the preimage of
+$\mathcal I$ under \eqref{eq:min-presentation}. In detail, the
+residue functional tests the negative coefficients against the
+perfect pairing on $\mathcal A$. Multiplication inside the functional
+by the truncated exponential is invertible through weight $r$,
+and the rescaling in each weight preserves the graded annihilator.
+Hence testing both arguments through weight $r$ suffices and
+$\operatorname{rank}M_r(X_0,Y_0)=\dim_K\mathcal A[T]/\mathcal I$.
+The quotient by $g$ alone is free of rank $k$ over $\mathcal A$.
+Subtracting these dimensions proves \eqref{eq:min-dim}.
+\end{proof}
+
+\subhead{The first additional weight}
+\label{sec:min-adjacent}
+
+Let $f=em-e-m$, and use shifted roots $v_i=\xi_i-T$. Write
+\begin{equation}\label{eq:adj-data}
+ x=-T,\qquad M_j=\frac{1}{e}\sum_i v_i^j,\qquad
+ y_j=\frac{1}{e}\sum_i\xi_i^j,\qquad y=y_2=-2x_2/e .
+\end{equation}
+Here $M_j$ denotes a power mean in the sense of the displayed
+average, distinguished from a matrix $M_n(X,Y)$ by its arguments.
+In particular $M_0=1$, $M_1=x$ and $M_j=p_j/X_0$ for $j\ge1$
+in \eqref{eq:min-presentation}. Let $\Delta_1 p_i=i p_{i+1}$.
+It acts on both pure substitutions by the root rule $v\rightarrow v^2$,
+so descends to $\mathcal A[T]$.
+
+\begin{proposition}\label{prop:adj}
+Put $G=(-1)^k g$. The polynomial
+\begin{equation}\label{eq:adj-h}
+ h=\Delta_1 G-kxG\in\mathcal L,\qquad
+ [x^{k-1}]h=\frac{k(q+k)}{f+1}\,y
+\end{equation}
+has weight $k+1$ and degree $k-1$ in $T$. In particular the first
+nonzero homogeneous component of $\mathcal L$ has weight $k+1$.
+Its dimension over $K$ is one except possibly when $d=2$ and
+$|aA-bB|=1$, in which case it is between one and two.
+\end{proposition}
+
+\begin{proof}
+Let $D=D_{X_0,Y_0}$ at $t_0$. It descends through
+\eqref{eq:min-presentation} by [2, (10)--(13)].
+With $\mathcal E$ the weight operator and $F=F_{X_0,Y_0}$, the
+recursion [2, (9)] gives
+\begin{equation}\label{eq:adj-sym}
+ F\big(((D-\mathcal E)P)Q\big)=
+ \sum_{i,j\ge1}ij F\big(p_{i+j-1}(\partial_i P)(\partial_j Q)\big).
+\end{equation}
+Indeed apply that recursion to $p_i(\partial_iP)Q$ and sum with
+coefficients $i$. This identity makes $D-\mathcal E$ self-adjoint
+for the moment pairing. A homogeneous lift of $G$ kills all products,
+so its $D$-image also kills all products. In weight at most $k-1$
+the kernel of $M_{k-1}(X_0,Y_0)$ is exactly the presentation kernel
+by Lemmas \ref{lem:min-change} and \ref{lem:min-cross}, since
+$J_{k-1}(Y_0)\ne0$. Thus $DG=0$ in $\mathcal A[T]$.
+
+Evaluate at $\xi_i=0$, denoting evaluation by a vertical bar.
+Directly from \eqref{eq:min-operator}, for $j\ge1$,
+\begin{equation}\label{eq:adj-eval}
+ Dx^j\vert=\frac{j(r-j+1)}{X_0}x^{j-1},\qquad
+ D(M_j-x^j)\vert=
+ \frac{j(j-1)(f+1)}{X_0}x^{j-1}.
+\end{equation}
+Indeed $X_0^2=em$, $X_0 z=e+m$. The mixed part of $D$ on
+$M_i,M_j$ at this evaluation is $-2ij x^{i+j-1}/X_0$, the same
+as on $x^i,x^j$ and on $M_i,x^j$. Therefore in
+$y_j=\sum_{i=0}^j\binom ji(-x)^{j-i} M_i$ only the second
+difference in \eqref{eq:adj-eval} contributes to the evaluated
+derivative for $j\ge2$. The alternating binomial sum of $i(i-1)$
+gives $Dy\vert=2(f+1)x/X_0$ and $Dy_j\vert=0$
+for $j>2$. The mixed part involving any $y_j$ with $j\ge2$
+also vanishes there by the same product rule.
+
+Newton's identities allow expansion of $G$ in $x$ and the $y_j$
+for $2\le j\le e$. For $k\ge2$ comparing $DG=0$ at this evaluation
+determines the first correction,
+\begin{equation}\label{eq:adj-c}
+ G=x^k+c yx^{k-2}+\text{terms of lower degree in }x,\qquad
+ c=-\frac{k(r-k+1)}{2(f+1)}.
+\end{equation}
+For $k=1$ one has $G=x$, $r=0$, and we use $c=0$.
+The root rule gives
+$\Delta_1 x=x^2+y$ and $\Delta_1 y=4xy+2y_3$.
+More generally $\Delta_1 y_j=j(y_{j+1}+2xy_j-y y_{j-1})$,
+so lower terms do not affect the desired coefficient.
+Logarithmic differentiation of $W=\prod_i(-v_i)$ gives
+$\Delta_1 S=qxS$ in the Laurent series ring, where the derivation
+acts termwise by weight and the product rule. Hence $\Delta_1 G$
+is a multiplier. Subtracting $kxG$ removes the leading term and
+leaves $(k+2c)y$ at $x^{k-1}$ as in \eqref{eq:adj-h}. This is nonzero
+since $D_m$ has no relation in weight two. By Theorem
+\ref{thm:min-homogeneous} there is no earlier weight in $\mathcal L$.
+
+Finally, the same kernel bound applies at $n=k+1$, since every
+interior cell at $X_0$ requires area greater than $(d-1)ab$ and
+$k+1\le(d-1)ab$ when $d>1$. The minimum rectangle occurs in three
+diagrams through this size, itself and its two one-box extensions.
+Any other cell at $Y_0$ must have area at least $k+1$. Interior
+cells of \eqref{eq:min-cells} exceed the linear interpolation of
+endpoint areas by $ab\ell(d-1-\ell)$, and the endpoint difference
+for $d>1$ is $(d-1)|aA-bB|$. Thus the multiplicity in $J_{k+1}(Y)$
+is three, or four in the stated exceptional case. It bounds the
+corank of $R_{k+1}$ and hence the dimension of multipliers through
+weight $k+1$. The independent $g,xg$ account for two dimensions,
+and $\mathcal L_{k+1}$ accounts for all others by monic division.
+\end{proof}
+
+\subhead{Separating the two consecutive endpoint degrees}
+\label{sec:min-exception}
+
+\begin{theorem}\label{thm:min-exception}
+In every finite case the first space of perturbations has dimension
+\begin{equation}\label{eq:exc-dim}
+ \dim_K\mathcal L_{k+1}=
+ \begin{cases}
+  2 & d=2\ \text{and}\ |aA-bB|=1,\\
+  1 & \text{otherwise}.
+ \end{cases}
+\end{equation}
+In the first case let $G'$ be the multiplier of the other endpoint
+in [1, (8)--(11)], normalized to have leading term $x^{k+1}$.
+Then $h,G'-xG$ form a basis. In all other cases $h$ alone is a basis.
+\end{theorem}
+
+\begin{proof}
+It remains to treat the first case. Interchange the roles of
+$(W,e,a,A)$ and $(W^{b/a},m,b,B)$ if necessary, so that
+$bB=aA+1$ and $k=A(a+B)$. This is just a choice of which
+construction to write first. Both degrees $e,m$ are at least four.
+The centered power means $y_j$ are the same for both polynomials by
+the power identity. Let $c_2,c_3$ denote the coefficients of
+$y_2 x^{k-2},y_3 x^{k-3}$ in $G$, and $c'_2,c'_3$ the corresponding
+coefficients for $G'$ with $k$ replaced by $k+1$. They are well
+defined, since the coefficient ring has no relation through weight
+three and no positive coefficient weight below two.
+
+We compute these four numbers in the construction of [1]. Put
+$\kappa=m/e$, $L=a-B$, $E=\prod_{i=1}^L w_i$, and
+$K_\nu=\prod_{i=1}^L(1+w_i)^\nu$. With the commuting operators
+$\mathcal D_i=\partial_{w_i}-\kappa\sum_{j\ne i}
+(1-s_{ij})/(w_i-w_j)$, where $s_{ij}$ transposes the two variables,
+write $[P,H]=(P(\mathcal D)H)(0)$. Define
+\begin{equation}\label{eq:exc-coeff}
+\begin{aligned}
+ P_j&=\sum_i(1+w_i)^{-j},\qquad
+ S_j=\frac{[E^A,K_m P_j]}{[E^A,K_m]},\\
+ c_j&=\frac{(-1)^{j+1}}{j}\big(eA+m(S_j-L)\big),\qquad j=2,3.
+\end{aligned}
+\end{equation}
+Indeed, [1, (8)] uses $W^A/(W^{m/e})^L$ times the pairing with
+$\prod_i W(T+w_i)^{m/e}$. At $T=1$, the coefficient of $y_j$
+in $W(1+w_i)^{m/e}$ is $-(m/j)(1+w_i)^{m-j}$ by the logarithmic
+expansion. The prefactor gives $-(eA-mL)/j$. Divide the paired
+product by its nonzero leading scalar [1, (11)], then change from
+$T$ to $x=-T$ and normalize. This gives \eqref{eq:exc-coeff}.
+For $c'_j$ exchange $(a,A,e)$ and $(b,B,m)$ throughout.
+
+For $i=1,2,3$ write $(L)_i=L(L-1)\cdots(L-i+1)$ and put
+\begin{equation}\label{eq:exc-ratios}
+\begin{aligned}
+ u&=L(m-A),\qquad
+ b_i=(L)_i\prod_{s=0}^{i-1}\frac{m-A-s\kappa}{m-s\kappa},\\
+ S_2&=\frac{b_1(u-1)-m b_2}{m-1},\\
+ S_3&=\frac{2b_1(u-1)(u-2)-3m b_2(u-2)+m^2 b_3}
+              {2(m-1)(m-2)} .
+\end{aligned}
+\end{equation}
+To verify the last two identities, denote the elementary symmetric
+operators in the $\mathcal D_i$ by $E_j$ and put $D_*=E_1$.
+By the distinct-index calculation of [2, (21)], with variables
+negated, $E_j K_\nu$ equals $K_\nu$ times the elementary symmetric
+polynomial of degree $j$ in $(1+w_i)^{-1}$ times
+$\prod_{s=0}^{j-1}(\nu-s\kappa)$. Also $D_*=\sum_i\partial_{w_i}$.
+Consequently
+\begin{equation}\label{eq:exc-ops}
+\begin{aligned}
+ (m-1)P_2 K_m
+ &=\left(\frac{D_*^2}{m}-\frac{2E_2}{m-\kappa}\right)K_m,\\
+ (m-1)(m-2)P_3 K_m
+ &=\left(\frac{D_*^3}{m}-\frac{3D_*E_2}{m-\kappa}
+       +\frac{3m E_3}{(m-\kappa)(m-2\kappa)}\right)K_m .
+\end{aligned}
+\end{equation}
+For example $D_* P_j=-jP_{j+1}$ and $D_*K_m=mP_1K_m$,
+so substitution of the elementary symmetric polynomials gives
+these identities directly. The operators commute with $E(\mathcal D)^A$,
+which sends $K_m$ to $[E^A,K_m]K_{m-A}$ by the same distinct-index
+formula. After applying it and evaluating at zero, a term
+$D_*^s E_j K_{m-A}$ acquires the factor $(u-j)_s$ relative to
+$E_j K_{m-A}$ at zero, by putting every $w_i$ equal. This proves
+\eqref{eq:exc-ratios}, also when $L<3$ by taking $E_j=0$ for $j>L$.
+
+The first two coefficients of $h$ are $k+2c_2,2c_2+3c_3$ by
+the root derivation in Proposition \ref{prop:adj}. Substituting
+\eqref{eq:exc-coeff}--\eqref{eq:exc-ratios} gives
+\begin{equation}\label{eq:exc-det}
+ \det\begin{pmatrix}
+ k+2c_2&c'_2-c_2\\
+ 2c_2+3c_3&c'_3-c_3
+ \end{pmatrix}
+ =-\frac{(k+2c_2)(a+1)(b+1)}{6(2a-1)(2b-1)} .
+\end{equation}
+This rational identity follows by putting $e=2a$, $m=2b$,
+$B=(aA+1)/b$ and clearing denominators. The script
+\texttt{exception186.py} verifies the polynomial cancellation in
+the three indeterminates $a,b,A$. All displayed denominators
+are nonzero since $e,m\ge4$ and $\kappa=m/e$.
+By \eqref{eq:adj-h}, $k+2c_2=k(q+k)/(f+1)\ne0$.
+The two perturbations are therefore independent. Both have
+$T$-degree below $k$, since the leading terms in $G'-xG$
+cancel and weight one is absent in $\mathcal A$.
+Proposition \ref{prop:adj} gives the matching upper bound.
+\end{proof}
+
+\subhead{Minimal generators and two examples}
+Set $\mathfrak m=(T,x_2,\ldots,x_e)$. By weight, the components of $\mathcal I/\mathfrak m\mathcal I$ at $k$ and $k+1$ are $K g$ and $\mathcal I_{k+1}/Kxg\simeq\mathcal L_{k+1}$, since every weight below $k$ vanishes in $\mathcal I$. Hence any generating set has at least two members, or at least three for consecutive endpoints. The lower bound uses only these two weights. Their minimal homogeneous generator counts are exact. Higher weights remain open.
+
+For $(e,m,q)=(2,3,1)$ we have $\mathcal A=K[x_2]/(x_2^2)$ and $S=T+x_2/(2T)$. Thus $g=T$, whereas the full family is $T+\lambda x_2$ for $\lambda\in K$.
+
+For $(e,m,q)=(4,6,2)$ we have $a=2$, $b=3$, $A=B=1$.
+The endpoint degrees are three and four. With $x=-T$ the
+normalized polynomials in the quotient are
+\[
+\begin{aligned}
+ G&=x^3+\tfrac12 x_2x-\tfrac14 x_3,\\
+ G'&=x^4+\tfrac35 x_2x^2-\tfrac3{10}x_3x
+       +\tfrac1{40}x_2^2+\tfrac1{10}x_4 .
+\end{aligned}
+\]
+Indeed, put $Z=W^{3/2}$. Before changing signs and normalizing,
+[1, (8)] gives $WZ'/Z$ and
+$Z((W')^2-\tfrac23((W')^2-WW''))/W^2$.
+Here the second numerator uses the two-variable pairing with
+parameter $-2/3$. Division in the quotient gives the formulas above.
+Since $y_2=-x_2/2$ and $y_3=-3x_3/4$, the four coefficients
+$(c_2,c_3,c'_2,c'_3)$ are $(-1,1/3,-6/5,2/5)$. Thus
+\eqref{eq:exc-det} gives
+\[
+ \det\begin{pmatrix}1&-1/5\\-1&1/15\end{pmatrix}
+ =1/15-1/5=-2/15 .
+\]
+
+\sect{The fourth Laurent coefficient}\label{sec:four}
+
+Retain the universal algebra, now with $m>e\ge5$ and a gap $q>m$.
+The symbols $X,Y$ in this section denote centered power sums, independent of the parameters of Section 1. Write
+\begin{equation}\label{eq:four}
+ X=-2x_2/e,\qquad Y=-3x_3/e,\qquad r=em-e-m-q .
+\end{equation}
+The question is whether a cubic recurrence can predict just one coefficient. Denote by $\mathcal C$ the condition
+\begin{equation}\label{eq:condition}
+ C_4(q)\in K X C_2(q)+ K Y C_1(q)\quad\text{in }\mathcal A.
+\end{equation}
+This requires only the first residue equation of [3, (4)].
+
+\begin{theorem}\label{thm:four}
+If $d>1$, condition $\mathcal C$ always fails. If $d=1$, it holds for $k\le3$ and fails for $k=4$. More generally, for $d=1$ it fails whenever
+\begin{equation}\label{eq:cone}
+ \{H,M\}=\{e,m\},\qquad r=pH,\qquad p\ge3,\qquad H\ge p(p+1)+3 .
+\end{equation}
+Here $p$ is an integer. In particular the cases $r=e+m,3e,3m$ are all excluded without a bound on the generators.
+\end{theorem}
+
+For $k\le3$, multiply a homogeneous monic multiplier by $T^{3-k}$. The absence of weight one and the one-dimensional spaces of weights two and three give exactly the allowed cubic. For coprime generators the three cases listed at the end of the theorem exhaust $k=4$ by [2, Theorem 1]. We prove the negative assertions in turn.
+
+\subhead{Two specializations for a common divisor}
+
+\begin{lemma}
+Suppose $m>e\ge5$, $q>m$ is a gap and $d=\gcd(e,m)>1$.
+There are no $\alpha,\beta\in K$ with
+\begin{equation}
+ [T^{-1}]G W^{q/e}\in D_m,\qquad G=T^3-\alpha XT-\beta Y .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $e=da$, $m=db$, $\rho=q/d$.
+
+\textit{When $d\nmid q$.}
+Set $V=T^d+uT^{d-2}+vT^{d-3}$, omitting the last term for $d=2$.
+At $W=V^a$, each generator $C_i(m)$ and all its first partial derivatives in the $x_j$ vanish, since $V^b$ and $T^{e-j}V^{b-a}$ are polynomials. For $2\le i,j,k,l\le e$ with $i+j=k+l$, the operator
+\begin{equation}
+ B_{ij,kl}=\partial_{x_i}\partial_{x_j}-\partial_{x_k}\partial_{x_l}
+\end{equation}
+annihilates $W^\gamma$ identically for any rational exponent $\gamma$, as the second partial derivatives depend only on the index sum. The product rule therefore gives $B_{ij,kl}(D_m)|_{W=V^a}=0$.
+
+Write $R_h=[T^{-1}]T^{e-h}V^{\rho-a}$. This is nonzero whenever $q+1-h$ is a nonnegative sum of the available weights (two and three for $d\ge3$, two alone for $d=2$). Indeed each representing monomial has a nonzero multinomial coefficient since $\rho-a$ is nonintegral.
+
+For $d\ge3$ apply $B_{35,44}$, valid even at $e=5$. For $d=2$ use $B_{36,45}$ since then $e\ge6$. Only terms differentiating $G$ once survive. Since $X=-2x_2/e$ and $Y=-3x_3/e$, this gives
+\begin{equation}
+ 0=\frac{3q}{e^2}\beta
+ \begin{cases}
+ R_5 & (d\ge3),\\
+ R_6 & (d=2).
+ \end{cases}
+\end{equation}
+The weights are $q-4\ge3$ and $q-5$ even and positive, respectively. Thus $\beta=0$. Using $B_{25,34}$ next gives $2q\alpha R_4/e^2=0$, so $\alpha=0$. Finally $\partial_{x_5}$ alone gives $qR_2/e=0$, impossible. For these last two tests the weights $q-3,q-1$ are both at least two and are even for $d=2$.
+
+\textit{When $d\mid q$.}
+Then $Q=q/d>b$ is a gap for $a,b$. Thus $a\ge3$, since for $a=1$ there is no gap and for $a=2$ every odd integer above $b$ is represented. Use two independent copies of the centered degree-$a$ polynomial $V_i$ over its quotient for $a,b$, $i=1,2$. In each quotient $V_i^{b/a}$ is polynomial, and $c_1=[T^{-1}]V_1^{Q/a}\ne0$ by [2, Section 1]. Set
+\begin{equation}
+ W=V_1(T-z_1)V_2(T-z_2)\prod_{i=3}^d(T-z_i)^a,\qquad \sum_i z_i=0 .
+\end{equation}
+Work over the field of rational functions in the shifts subject only to this equation. This specialization is centered and kills $D_m$.
+
+Use the two coefficient weights independently, with shifts of weight zero. Discard all second weights above three, and take first weight $Q+1$. In second weights at most three the power $V_2(T-z_2)^{Q/a}$ is polynomial in $T$ since $Q>3$. First weights at most $Q$ in $V_1(T-z_1)^{Q/a}$ similarly give only polynomials. Thus the residue comes solely from $c_1/(T-z_1)$ times the first-weight-zero part of all other factors. Write $G_0$ for the first-weight-zero part of $G$. Evaluation at $z_1$ gives
+\begin{equation}
+ 0=c_1\,G_0(z_1)\, V_2(z_1-z_2)^{Q/a}\prod_{i=3}^d(z_1-z_i)^Q
+      \quad\text{through second weight three}.
+\end{equation}
+The factors following $G_0$ are units in this truncation by their nonzero constant terms. Tensoring with $c_1$ is injective over the shift field, so $G_0(z_1)$ must vanish in the stated weights.
+
+Let $X_i,Y_i$ denote the normalized second and third power sums for $V_i$. Translation of the roots gives
+\begin{equation}
+ dX=\sum_i z_i^2+X_1+X_2,\qquad
+ dY=\sum_i z_i^3+3z_1X_1+3z_2X_2+Y_1+Y_2 .
+\end{equation}
+Both $X_2,Y_2$ are nonzero since $a\ge3$ and the first relations have weight $b+1>3$. Second weight three gives $\beta=0$, then second weight two gives $\alpha=0$. The constant term $z_1^3$ cannot vanish.
+\end{proof}
+
+\clearpage
+\subhead{Centered tests in the coprime case}
+
+Suppose $d=1$. Let $L(B)=\Lambda([T^{-1}]B S)$ with $\Lambda$ the top functional as in [2, (5)]. Use $x,M_j$ from Section 2 and write $P_j=y_j$, so $P_0=1$, $P_1=0$, $P_2=X$, $P_3=Y$. In particular
+\begin{equation}\label{eq:cent}
+ P_j=\sum_{i=0}^j\binom ji(-x)^{j-i} M_i,\qquad
+ U=x^3-\alpha xP_2+\beta P_3=-G.
+\end{equation}
+By the perfect pairing, $\mathcal C$ requires $L(UB)=0$ for every centered $B$ of weight $r-3$. Such tests are polynomials in the $P_j$. We will recover enough tests in auxiliary variables to separate the coefficients of $U$.
+
+In the notation $N=em$, $s=e+m$, the functional on the free $M_j$, $j>0$, is supported in weight $r$ and satisfies [2, (6)]
+\begin{equation}\label{eq:ward}
+\begin{aligned}
+ L(\Delta_j B)&=L(H_j B),\qquad \Delta_j M_i=iM_{i+j},\\
+ H_j&=(N+r-js)M_j+N\sum_{\ell=1}^{j-1}M_\ell M_{j-\ell}
+ \qquad (j\ge1).
+\end{aligned}
+\end{equation}
+These rules characterize it up to scale. Indeed $F(B)=L(\exp(x)B)$, before normalization, satisfies
+\begin{equation}\label{eq:frecur}
+ F(M_{j+1}B)=F(H_j B-\Delta_j B),\qquad j\ge0,\quad H_0=r .
+\end{equation}
+For $j=0$ use the grading. Each step decreases weight, and $F=L$ at weight $r$. Thus $F(1)\ne0$ for any nonzero such $L$.
+
+\subhead{A determinant for centered tests}
+
+Suppose $M_j=\sum_{\nu=0}^p c_\nu h_\nu^j$ with $h_0=0$, nonzero constant weights adding to one, and $z_\nu=h_\nu-x$. Then $P_j=\sum_\nu c_\nu z_\nu^j$. Write
+\begin{equation}\label{eq:discr}
+ D_*=\prod_{0\le i<j\le p}(h_i-h_j)^2 .
+\end{equation}
+For every symmetric polynomial $A$ in the $p+1$ centered nodes, $D_* A$ belongs to the algebra generated by the $P_j$. Indeed for increasing nonnegative $b_0,\ldots,b_p$ the determinant
+\begin{equation}\label{eq:alternant}
+ \det(P_{i+b_j})_{i,j=0}^p
+ =\Big(\prod_\nu c_\nu\Big)\det(z_\nu^i)_{i,\nu}\det(z_\nu^{b_j})_{\nu,j}
+\end{equation}
+has this form. Alternating monomial determinants span all alternating polynomials by antisymmetrization. Apply this to $A$ times the Vandermonde before restricting the nodes. One may also multiply the result by any polynomial in the $P_j$.
+
+\subhead{The mixed case $r=e+m$}
+
+Take $p=2$, $(h_1,h_2)=(u,v)$ and weights
+$(c_0,c_1,c_2)=(a_0,b_0,c_*)=(1-1/m-1/e,1/m,1/e)$, all distinct. On expressions in the $M_j$, a nonzero multiple of $L$ is
+\begin{equation}\label{eq:mixres}
+ L_*(B)=[u^{e-1}v^{m-1}]\frac{B}{(u-v)^2}
+ \qquad\text{expanded in }v/u .
+\end{equation}
+Indeed it has the right weight and is positive on $x^r$ over the rationals. Apply the double formal residue to the divergence of
+$(u^{j+1},v^{j+1})B u^{-e}v^{-m}(u-v)^{-2}$.
+The derivative on $B$ gives $\Delta_j$. Moving the other terms to the right gives the multiplier
+\begin{equation}\label{eq:mixward}
+ (e-j-1)u^j+(m-j-1)v^j+
+ 2\frac{u^{j+1}-v^{j+1}}{u-v}=H_j .
+\end{equation}
+The last equality follows by inserting $M_i=u^i/m+v^i/e$. This proves the assertion by the recursion.
+
+Here the centered algebra contains $D_*$ times every homogeneous polynomial in $u,v$ of degree at least two. To see this, let $s_1=\sum z_i$. Using $a_0+b_0+c_*=1$ and $a_0z_0+b_0z_1+c_*z_2=0$, the coefficient determinant of $s_1^2,\sum z_i^2,P_2$ in $z_2^2,z_1z_2,z_1^2$ is
+\begin{equation}\label{eq:mixquad}
+ -2(a_0-b_0)(a_0-c_*)(b_0-c_*)/a_0^3\ne0 .
+\end{equation}
+The change from $u,v$ to $z_1,z_2$ is invertible. Multiplying quadratics by $s_1$ gives all cubics divisible by $s_1$. The product $z_0z_1z_2$ is nonzero on the line $s_1=0$ away from the origin, by distinctness of the weights. This supplies the last cubic. Quadratics and cubics generate all higher degrees. The determinant argument now applies.
+
+Test $U$ against $D_* A$ for all homogeneous $A$ of degree $r-9\ge2$. By \eqref{eq:mixres} the required vanishing becomes
+\begin{equation}\label{eq:mixend}
+ [u^{e-3}v^{m-3}]UA=0 .
+\end{equation}
+When $e\ge6$ these tests detect all four coefficients of the cubic $U$. At $e=5$ only $U=\lambda u^3$ could remain. On $u=v$, $m\partial_u-e\partial_v$ kills every $M_i$, hence also $U$. This gives $3m\lambda v^2=0$, so $\lambda=0$. Finally $U$ cannot be identically zero. In the basis $x^3,xM_2,M_3$ its coordinates are $1+\alpha+2\beta,-\alpha-3\beta,\beta$. The first two basis elements have independent mixed coefficients since $b_0\ne c_*$, and $M_3$ has no mixed monomials. This proves the mixed exclusion.
+
+\subhead{Pure multiples and a complete intersection}
+
+Suppose $r=pH$ as in \eqref{eq:cone}, initially without the lower bound on $H$. The assumption $q>m$ gives $M>p+2$. Use $p$ variables $h_i$ and the dummy node zero, with
+\begin{equation}\label{eq:purenodes}
+ M_j=\frac1M\sum_{i=1}^{p} h_i^j\quad(j>0),\qquad
+ c_0=1-p/M,\qquad c_i=1/M\quad(i>0).
+\end{equation}
+By [2, (8)--(13)], $L$ factors through this substitution. Indeed $Y_0=p/t_0$ if $H=e$ and $Y_0=pt_0$ if $H=m$. Dividing the substituted $p_j$ by $X_0$ gives exactly \eqref{eq:purenodes}. The scaling of root variables in [2, (8)] is uniform and can be removed by homogeneity. The image is the full symmetric polynomial ring $B$ in the $h_i$ by Newton's identities.
+
+Set $D(z)=\prod_{i=1}^p(1-h_i z)$ and $b_j=[z^j]D(z)^{H/M}$. We claim that the pairing defined by $L$ on $B$ has annihilator
+\begin{equation}\label{eq:pureideal}
+ I=(b_{H+1},\ldots,b_{H+p}).
+\end{equation}
+Indeed the series is $\exp(-H\sum_{j\ge1}M_j z^j/j)$. In the original shifted variables it is polynomial of degree at most $H$ by the two pure presentations in \eqref{eq:min-pure}. Thus all the indicated coefficients, times arbitrary elements of $B$, are killed. Conversely $M D(z)b'(z)=H D'(z)b(z)$ for $b(z)=D(z)^{H/M}$. For $D_i=[z^i]D(z)$ and $n>H+p$ this gives
+\[
+ Mn b_n=\sum_{i=1}^p ((H+M)i-Mn)D_i b_{n-i}.
+\]
+Thus $b_n=0$ modulo $I$ for all $n>H$ by induction. At any common geometric zero we have $b(z)^M=D(z)^H$, so $D$ is an $M$th power by coprimality. Since $p<M$ this forces $D=1$. The $p$ homogeneous equations are therefore a system of parameters in a polynomial ring of weights $1,\ldots,p$, hence a regular sequence. The Artinian complete intersection has perfect multiplication pairing with top weight
+$\sum_{i=1}^p(H+i-i)=pH$. The induced functional is nonzero there, proving the claim.
+
+Now $\sum_{\nu=0}^p z_\nu=(M-p-1)x$ recovers $x$ from symmetric functions in the centered nodes. Consequently such functions generate $B$, by translating back and discarding the zero node. The determinant argument gives $D_* B$ inside the centered algebra. If $\mathcal C$ holds, then $D_* U\in I$. For $p\ge3$, the first three power sums are independent, so $U$ is nonzero. The degree $p(p+1)+3$ is below the first relation when \eqref{eq:cone} holds. This is a contradiction.
+
+\subhead{The remaining pure cases of minimum degree four}
+
+For $p=3$ it remains to handle $5\le H\le14$. Keep $M$ indeterminate in \eqref{eq:frecur}, use $N=HM$, $s=H+M$, $r=3H$ and normalize $F(1)=1$. Put $\epsilon=0$ if $r$ is odd and $\epsilon=1$ otherwise, $n=(r-3-3\epsilon)/2$. Form the determinant
+\begin{equation}\label{eq:pureminor}
+\begin{aligned}
+ (B_1,B_2,B_3)&=P_3^\epsilon
+ (P_2^n,P_2^{n-2}P_4,P_2^{n-3}P_3^2),\\
+ (V_1,V_2,V_3)&=(x^3,xP_2,P_3),\qquad
+ D_H(M)=\det\big(F(B_iV_j)\big)_{i,j=1}^3 .
+\end{aligned}
+\end{equation}
+Every entry has weight $r$ before applying $F$, so vanishing of the centered tests would force $D_H(M)=0$. The recursion is polynomial over the integers. By exact computation the degrees and all integer roots at least five are
+\begin{equation}\label{eq:puretable}
+\begin{array}{ccl|ccl}
+ H&\deg&\text{Roots}&H&\deg&\text{Roots}\\\hline
+ 5&22&15&10&47&15,30\\
+ 6&29&5,9,18&11&49&33\\
+ 7&31&21&12&56&18,36\\
+ 8&38&12,24&13&58&39\\
+ 9&40&27&14&65&21,42
+\end{array}
+\end{equation}
+The only coprime pair in the table is $(H,M)=(6,5)$. It gives $q=HM-H-M-3H=1$, violating $q>m=6$. The computation in \texttt{pure186.py} expands the centered factors, removes the smallest part by \eqref{eq:frecur}, expands the determinant and extracts its integer roots. Thus this finite list of polynomials covers unbounded $M$. This completes the proof of Theorem \ref{thm:four}. \finish
+
+For coprime generators, the proposed equivalence between $\mathcal C$ and $k\le3$ is open outside the ranges proved here. In particular testing a single coefficient does not by itself justify imposing an entire recurrence.
+
+\sect{Eleven exclusions at residual degree eight}\label{sec:bound}
+
+Consider five distinct real binary forms of degree $n$, including zero, with gcd one and differences spanning a space of dimension four. Let $d$ be the gcd degree of the ten triple Vandermonde products, and $g=7n-3d$. At each root of this gcd the values form two blocks. The mark order is the minimum order of the internal differences. Record the total order $w_s$ for each split indexed by its smaller block $s$, first the singleton labels and then the pairs in lexicographic order. Here $A$ denotes the singleton sum, separate from $A$ in \eqref{eq:min-data}. For a pair $ij$ let $e_{ij}$ be $n$ minus the sum of the $w_s$ for which $i,j$ are in the same block. These are the residual edge multiplicities, of sum $E$. We use [3, (43)] and the candidate table of [1, (41)], up to relabelling.
+
+\begin{theorem}
+For $g=6$, $n=15$ and $E=8$, the following rows are impossible. Row numbers start at one within these 37 rows of \texttt{gap185.tsv}, in file order.
+\begin{equation}\label{eq:bdlist}
+\begin{array}{rccc}
+ &\text{Profile}&\text{Edges}&O\\\hline
+11&\texttt{011123333233332}&15,23^2,25,35,45^3&8\\
+12&\texttt{011123333332323}&14,24,25^2,34,35^2,45&8\\
+19&\texttt{111110224224444}&35^4,45^4&0\\
+21&\texttt{111111124234344}&25^2,35^2,45^4&4\\
+22&\texttt{111111133234434}&24^2,35^2,45^4&6\\
+27&\texttt{111111333333333}&12^2,34^2,35^2,45^2&10\\
+31&\texttt{111112224224244}&15^2,25^2,35^2,45^2&0\\
+34&\texttt{111112233233343}&13,15,23,25,34,45^3&6\\
+35&\texttt{111112233233442}&13^2,23^2,45^4&4\\
+36&\texttt{111112233333333}&12,13,24,25,34,35,45^2&8\\
+37&\texttt{111112333333233}&12^2,15,25,34^2,35,45&8
+\end{array}
+\end{equation}
+Here $O$ counts odd pair degrees $w_{ij}$.
+\end{theorem}
+
+\subhead{The local data and a strict inequality}
+
+Here $d=33$, $A=5$, the pair degrees sum to 28, and the singleton degrees are at most two. We use the gap-six local data of [3, Section 3, (44)--(47)] with $h=5$, $A\ge5$. In a regular frame and coordinate $t$ the values satisfy
+\begin{equation}\label{eq:bdcubic}
+\begin{aligned}
+ f_i'&=a_0+b_1 f_i+c f_i^2+u f_i^3,\\
+ \lambda_i&=(b_1+2cf_i+3uf_i^2)\,dt,\\
+ \lambda_i-\lambda_j&=(f_i-f_j)\big(2c+3u(f_i+f_j)\big)\,dt .
+\end{aligned}
+\end{equation}
+The last identity follows by subtraction. Each label has residue sum fifteen and the differences are rational differentials. Use the following counts over the complex projective line. At a pair mark the orders $(k,l)$ on the pair and triple are $(1,1),(2,2),(2,1),(3,1),(3,2)$ for $B,C,D,X,Y$, respectively. These consume $l$ units of split degree and $k-l$ copies of the pair edge. Unmarked collisions are triples $T$ consuming one triangle, or disjoint pairs $L,U$ consuming the two edges with orders $(1,1),(2,1)$. Put $H=L+U$, and let $H_* $ count their nonreal points.
+
+At ordinary simple singleton marks write $S,R$ for a pole of $u$ and a regular point, respectively. Ordinary double marks $W$ give double poles. Exceptional singleton marks $F,J$ of orders one and two consume a triangle each and give poles of orders two and three. Write $Z$ for the zero degree of $u$. At pair marks, $L,U,T$ the pole is simple. These are all possibilities. The differential $u\,dt$ has frame weight $-2$, hence pole excess $2n+2=32$. Counting poles and singleton orders gives
+\begin{equation}\label{eq:bdcounts}
+\begin{aligned}
+ Z+R+C+Y&=1+T+H+F+J,\\
+ S+R+2W+F+2J&=5 .
+\end{aligned}
+\end{equation}
+
+\begin{lemma}
+If $N$ counts real pair marks and real $L,U$ together, then
+\begin{equation}\label{eq:bdsign}
+\begin{aligned}
+ O+H-H_*\le N&\le6+2T+H-C-Y-2R-2W,\\
+ O&<6+2T+H_* .
+\end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Conjugation forces a real mark on every odd split. At two colliding blocks normalize one member of each to zero and one. Then $a_0=0$, $c=-b_1-u$. The logarithmic derivatives of one internal difference per block have independent limiting rows $(1,0)$ and $(-1,1)$ in $b_1,u$. Thus both have at most simple poles and the residue of $u\,dt$ is the sum of the two orders. For real blocks the normalization preserves the sign of $u$ in an oriented parameter. Each of the $N$ events switches its sign from negative to positive. Its sign is periodic on the real projective line by the even frame weight. The opposite changes number at most $S+Z+T+J$, giving the first line.
+
+Equality in the weak bound for $O$ would force $R=0$ and every $S$ and every zero to be real with positive incoming sign, all zeros simple. Indeed a multiple zero gives at most one change. At $S$ put the isolated value at one and a member of the four at zero. The residue $p$ of $u\,dt$ is negative, and $u'<0$ at every zero. But [3, (46)] gives
+\begin{equation}\label{eq:bdres}
+ \sum_S\frac1p+\sum_Z\frac{c^2}{u'}\ \ge\ h-5+\frac{5E}{12}=\frac{10}3 .
+\end{equation}
+This contradicts the signs.
+\end{proof}
+
+\subhead{A pole count for balanced marks}
+
+\begin{lemma}
+Suppose only ordinary simple singletons, balanced pair marks $B,C$, and unmarked $L,T$ occur. If some $S$ has $p<-1$, then $L=0$.
+\end{lemma}
+
+\begin{proof}
+Use the cubic differential $I\,(dt)^3$ of [3, (50)], writing $b=b_1$ locally.
+\begin{equation}\label{eq:bdi}
+ I=27u^2a_0-9ubc+2c^3+9(uc'-cu').
+\end{equation}
+Under $f\rightarrow \rho f+\eta$ it scales by $\rho^{-3}$. Indeed translation adds $27u^2\eta'$ to the algebraic part and its negative to the derivative part. Scaling sends the coefficient tuple to the expression
+$(\rho a_0,b+\rho'/\rho,c/\rho,u/\rho^2)$, with the extra terms cancelling. Under reparametrization the derivative of the common coordinate factor cancels in $uc'-cu'$. The pole excess is therefore $3n+6=51$ if this differential is nonzero.
+
+Again fix zero and one. All coefficients have at most simple poles at the listed points. At a singleton or $T$, take zero in the larger block and use the logarithmic derivative with another member there to recover $b$ from $u$. Elsewhere four distinct values suffice for regularity by interpolation. At $S$ the residue of $b\,dt$ is one, so the cubic leading coefficient of $I$ is $-(p+1)(p-2)(2p-1)$, nonzero for $p<-1$.
+
+At $B,C,L$ write $l$ for the common order. Then $u=2l/t+O(1)$ and $\delta=b-u/2$ is regular. We have
+\begin{equation}\label{eq:bdcancel}
+ I=\tfrac92 u^2\delta-2\delta^3+9(\delta u'-u\delta').
+\end{equation}
+Thus the double pole coefficient is $18l(l-1)\delta(0)$. The pole orders are at most one at $B,L$ and at most two at $C$. Allowing order three at each singleton and $T$, the pole degree is at most $15+28+L+3T=51-L$ since $2L+3T=8$. This proves the lemma.
+\end{proof}
+
+\subhead{Applying the two counts}
+
+\begin{proof}[Proof of the theorem]
+Since $O$ is even, at least $\max(0,(O-4)/2)$ objects must fit in the residual graph by the strict inequality. Each is a triangle for $T$ or two doubled disjoint edges for a conjugate pair of $L,U$. Extra copies used by $U$ may be ignored for this necessary condition. In row 27 even three triangles cost too much. Row 11 allows the triangle $235$ or the doubled edges $23,45$. The two objects together need three copies of $23$, but only two are available. Neither object can be repeated. Row 12 has no disjoint doubled edges. Its only triangles $245,345$ share the single edge $45$. Thus each row fits at most one object and needs two. In row 34 no object fits.
+
+In rows 36 and 37 the bound forces two $T$ events, respectively $245,345$ and $125,345$. No exceptional singleton fits in the two remaining copies. The remaining edges are $12,13$ and $12,34$, each single and of split degree two. If both are consumed at pair marks, each requires either one real $Y$ or a real $D$ and a real $B$, by conjugation. These even splits give $N+Y\ge8+4$ whereas $N+Y\le10$. The only alternative is one $L$ in row 37. All pair marks are then balanced. Subtracting the mark order at every mark leaves residue sum $15-33=-18$ on label five. Its own adjusted residue is $p_5-2$, with $p_5=0$ allowed at $R$. The two triples each contribute one, and $L$ contributes $-1/2$ on the unpaired label by [3, proof of (46)]. All other adjusted residues are nonnegative. Thus $-18\ge(p_5-2)+2-1/2$, giving $p_5\le-35/2<-1$, contrary to the balanced mark lemma.
+
+\subhead{Triangle-free graphs}
+
+In the remaining rows every singleton degree is one and the graph has no triangle. The singletons are real. At each the adjusted residue on its isolated label $i$ is $p_i-2$. Elsewhere the adjusted residues are nonnegative except possibly on the unpaired label at $L,U$, where the loss is at most $2/3$ by [3, proof of (46)]. Hence $p_i\le-16+8/3<-1$. All five are $S$.
+
+At a pair mark or two disjoint pairs, a difference of order $k$ gives both labels residue $k$ by logarithmic differentiation. Their differential difference vanishes to order at least $k-1$ by \eqref{eq:bdcubic}, as in [1, (29)--(33)].
+
+In row 22 one object is necessary. Only a conjugate pair of $L$ on $24,35$ fits, leaving all four copies of $45$ for pair marks. In $\lambda_4-\lambda_5$ the residues cancel at both $L$ and all pair marks. Only the two singleton poles on four and five remain, with nonzero residues. This differential has no zeros since its divisor degree is $-2$. The required marks on $45$ would give zeros.
+
+In row 35 the same differential again has only those two poles. At a residual mark on $13$ or $23$ both labels four and five belong to the triple. Any unmarked collision uses $45$. A residual mark on $45$ or order two there at $U$ would give a zero. Thus the four copies of $45$ need four distinct unmarked collisions, using all four partner copies. These are four $L$ and all pair marks are balanced, contradicting the lemma.
+
+\subhead{Stars with five simple singletons}
+
+Rows 19, 21 and 31 are stars about five. There is no unmarked collision. Put the singleton on five at infinity, with the others at $s_i$. Write $P_i$ for the monic residual polynomial on $i5$, including $P_i=1$ for an absent edge. As in [1, (36)], comparison of simple residues gives
+\begin{equation}\label{eq:bdstar}
+ \frac{\lambda_5-\lambda_i}{dt}
+ =\frac{2-p_i}{t-s_i}+\sum_{j\ne i,5}\frac{P_j'}{P_j}.
+\end{equation}
+Indeed a mark on $j5$ for $j\ne i,5$ contributes $k-l$ and the pole at infinity is at most simple. A nonreal root of greatest positive imaginary part among all $P_i$ would be a zero of the corresponding left side. Each term on the right has nonpositive imaginary part there, strictly negative in the singleton term. Thus all roots are real. The derivative of the right side is strictly negative away from its poles on the real line. This rules out $k=3$, which would require a double zero. All eight copies therefore come from real $D$ marks, contrary to $N\le6$.
+\end{proof}
+
+\subhead{Updated counts}
+
+The program \texttt{boundary186.py} checks all edge counts and the necessary multisets above. The resulting candidate counts are
+\begin{equation}\label{eq:bdtotal}
+\begin{array}{c|rr|r}
+ E&n=12&n=15&\text{Total}\\\hline
+ 8&54&26&80\\
+ 10&57&165&222\\
+ 12&80&48&128\\\hline
+ \text{Total}&191&239&430
+\end{array}
+\end{equation}
+The 404 rows with $A<5$ are unchanged. At $n=12$, $E=8$ we have $A=4$. Realizability remains open.
+
+\cont{Verification and references}\label{sec:end}
+\begingroup\linespread{1.06}\selectfont
+\subhead{Reproducible checks}
+From a clean extraction, with the dependencies in \texttt{README.md}, run
+\begin{quote}
+\texttt{python -B code/replay.py -{}-full}
+\end{quote}
+\key{Multipliers.} In 207 cases, linear systems over the rationals in the original quotient give dimensions zero and one in weights $k-1$ and $k$. In weight $k+1$ they give two in 202 cases and three in five cases. A separate computation for 294 triples compares ranks with the sum of the two presentation kernels, both at the gap and with the second parameter chosen so that the product of the parameters is $-1$.
+
+The power-sum calculation in \texttt{kernels186.py} checks the same 294 triples and 11 additional truncations where both pure kernels are nonzero. In 27 coprime examples \texttt{extra186.py} compares \eqref{eq:min-dim} with the dimension computed from the Hankel matrix on a quotient basis. It also reconstructs both endpoints at $(4,6,2)$.
+
+\key{The fourth coefficient.} In 671 direct quotient tests the relation holds in 25 cases, all with $k\le3$. The sample includes 249 noncoprime cases. For the mixed exclusion we check 92697 residue identities in 169 pairs. For $r=3H$, removing the largest part instead of the smallest reproduces all 445 polynomial coefficients. After a shift of at most 80 the coefficients have one strict sign for each determinant. Checking earlier integers gives the same roots as direct factor extraction. In four examples of \eqref{eq:pureideal}, direct quotient calculations check 92 pairing ranks and 4159 instances of \eqref{eq:ward}. These finite tests leave the general coprime question open.
+
+\key{Profiles.} Three enumerations check the 37 rows using multiplicities, labelled copies and exhaustive subgraphs. They share the local hypotheses. The exclusions leave 26 candidates in that group. No claim of realization follows from the counts.
+\subhead{References}\raggedright
+
+\noindent[1] Okino, K. (2026). Generative Structural Theory v3.185 — Minimum Recurrence Degrees for Arbitrary Generator Pairs and Bounds for Five Binary Forms. SD Lab LLC. \bref{10.5281/zenodo.25741573}
+
+\noindent[2] Okino, K. (2026). Generative Structural Theory v3.184 — Exact Minimum Degrees of Monic Recurrences at Semigroup Gaps and Recovery of Five Binary Forms. SD Lab LLC. \bref{10.5281/zenodo.25741540}
+
+\noindent[3] Okino, K. (2026). Generative Structural Theory v3.183 — Monic Recurrences at Semigroup Gaps and Recovery of Five Binary Forms. SD Lab LLC. \bref{10.5281/zenodo.25741498}
+\par\endgroup
+\end{document}
