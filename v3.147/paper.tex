@@ -1,0 +1,599 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=29mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{colortbl}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.147 — Scale Fibers, Quadratic Reconstruction and Real Projections for Five Binary Forms of Degree Nine},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25626435},pdfkeywords={Binary forms, Vandermonde products, Scale fibers, Resultants, Quadratic forms, Birational projections, Double covers}}
+% Preserve large parentheses when the PDF is copied as text.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.147}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 26 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{7pt}\setlength\emergencystretch{1.5em}\linespread{1.28}\raggedbottom\renewcommand{\arraystretch}{1.23}
+\setlength\abovedisplayskip{9pt}\setlength\belowdisplayskip{9pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{\mbox{DOI #1}}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Res}{\operatorname{res}}
+\hyphenation{dif-fer-en-tial real}
+\setcounter{MaxMatrixCols}{13}\begin{document}
+\righthyphenmin=2\relax
+\frenchspacing\clubpenalty=9000\widowpenalty=9000\displaywidowpenalty=9000
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.147\par}
+
+
+{\sffamily\bfseries\color{ink}\fontsize{15}{19}\selectfont Scale Fibers, Quadratic Reconstruction and Real Projections\\for Five Binary Forms of Degree Nine\par}
+\medskip
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25626435}\par}
+
+\subhead{Abstract}
+
+{\small For the normalized complex scheme with prescribed split degrees, we prove that every geometric scale fiber has length at most one when the common endpoint expression vanishes. Cancelling an invertible resultant gives two equations of degrees two and three in the direction parameter. Two maximal minors then exclude all nine remaining cases for the endpoint product.
+
+For five distinct real binary forms of degree nine, including zero, with gcd one, suppose the gcd of their ten triple Vandermonde products has degree 18. In the absence of real projective roots, three products of residual linear forms determine three monic quadratic factors uniquely. When the quadric is positive and the three quadratics are independent, the two outer intervals overlap below the parameter value 7/4, touch at 7/4 and are disjoint above it. Allowing real roots, we rule out double covers for 112 more projections. At least 10,506 of the 10,940 projections must be birational.}
+
+\subhead{Scope}
+
+Section 1 treats a prescribed complex scheme. Sections 2 and 3 concern the real equality problem. The two settings have different split degrees.
+
+\clearpage
+\section{\textcolor{ink}{\sffamily Vanishing of the common endpoint expression}}
+
+Use the normalized complex scheme, split degrees and open conditions of [1, (2)--(8)]. A direction is $(u,v,[x:p:y:q])$ with $uvxpyq\ne0$. The common endpoint expression is
+
+{\small
+\[
+K_0=(1+u^2)x+(1-2u)p=(1+v^2)y+(1-2v)q .\tag{1}
+\]}
+
+\panel{\key{Theorem 1.} If $K_0=0$, every geometric scale fiber has length at most one. Thus a nonempty fiber on this branch consists of one reduced point.}
+
+\key{Proof.} By [2, Theorem 1] it suffices to exclude length two. Suppose such a fiber exists. Use [4, (26)--(29)] with $w\ne0$ and the scale algebra $\mathcal A=\mathbb C[r]/(\Gamma)$, where $\Gamma$ is monic quadratic with $\Gamma(0)\ne0$. The representative and the two split quadratics are
+
+{\small
+\[
+\begin{gathered}
+(x,p,y,q)=(2u-1,1+u^2,(2v-1)w,(1+v^2)w),\\
+I=\xi(\xi-1)+r((1-\xi)x+\xi q),\quad L=\xi(\xi-1)+r((1-\xi)p+\xi y).
+\end{gathered}\tag{2}
+\]}
+
+Let $G,J$ be the quadratics in $r$ defined by [4, (27)--(28)]. Both vanish in $\mathcal A$ by [3, (38)] and [4, (29)]. Also $\ell=p+q-2x-2y\ne0$ and $D_6(u)D_6(v)\ne0$ by [4, (28)--(31)], where
+
+{\small
+\[
+\begin{gathered}
+\phi(t)=t^2-2t+2,\quad\psi(t)=t^2-t-1,\quad\chi(t)=t^2-t+1,\\
+e=\psi\chi,\qquad D_6=\phi e .
+\end{gathered}\tag{3}
+\]}
+
+The following cancellation will reduce the degrees in $w$ from five and six in [4, (36)] to two and three.
+
+\cont{A unit from the two split quadratics}
+
+Put $M=\operatorname{Res}_\xi(I,L)/r^2$. This is a polynomial because subtracting $I$ from $L$ contributes a factor $r$ at each of the two roots of $I$. Since $r$ and the pairwise resultants are inverted, $M$ is a unit in $\mathcal A$.
+
+Exact division over the integers in \texttt{scale147.py} gives the identity below. It defines $Z_0,Z_1$ without specializing the endpoints.
+
+{\small
+\[
+\begin{gathered}
+w\phi(v)G+\phi(u)J=wM(Z_0+rZ_1),\\
+\deg_{u,v,w}Z_0=(10,10,2),\qquad \deg_{u,v,w}Z_1=(12,12,3).
+\end{gathered}\tag{4}
+\]}
+
+Cancel $wM$ in $\mathcal A$. Since $1,r$ are a basis even for a double scale, we obtain
+
+{\small
+\[
+Z_0=Z_1=0 .\tag{5}
+\]}
+
+Write $\doteq$ for equality up to a nonzero rational factor. On the diagonal, expansion gives
+
+{\small
+\[
+Z_0(u,u,w)\doteq (w^2-1)u^2(u-1)(u-3)\psi(u)^3\chi(u).\tag{6}
+\]}
+
+Here $\ell=(u-1)(u-3)(1+w)\ne0$. The only remaining possibility is $w=1$. But reflection then fixes the direction and the scale, which is impossible by the scale embedding and free action in [1, Section 1]. Hence $u\ne v$.
+
+\cont{Two maximal minors and the endpoint factors}
+
+Form the $8\times9$ matrix $T_2$ of [1, (5)--(9), (14)]. The rows below are expanded in $1,r,r^2$, with three consecutive columns for each power. Number the columns from zero.
+
+{\small
+\[
+T_2:\quad R,\ S,\ D,\ rD,\ E,\ rE,\ C,\ rC .\tag{7}
+\]}
+
+For $U=(s_0,\tau,1)^t$ from [1, (5)], the column $(U^t,rU^t,r^2U^t)^t$ is killed by $T_2$ over $\mathcal A$. Its two coefficient columns in the basis $1,r$ are independent since entries 2 and 5 are $1,r$. Thus the rank is at most seven. Deleting column $j$ and dividing out nonzero factors gives
+
+{\small
+\[
+\begin{gathered}
+O_j=\frac{\det T_2^{\widehat j}}{(2u-1)(2v-1)u^3v^3w^5}=0\qquad (j=5,8),\\
+\deg_{u,v,w}O_5=(23,23,5),\qquad\deg_{u,v,w}O_8=(21,21,4).
+\end{gathered}\tag{8}
+\]}
+
+Write $[a,b]=\operatorname{Res}_w(a,b)$. Exact factorization over $\mathbb Q$ and three more eliminations give
+
+{\small
+\[
+\begin{aligned}
+{[Z_0,Z_1]}&\doteq(u-v)e(u)e(v)F_4^2 F_6 F_{19},\\
+P&=[Z_0,O_8],\quad Q=[Z_0,O_5]/(u-v),\quad R_1=[Z_1,O_8].
+\end{aligned}\tag{9}
+\]}
+
+Each $F_n$ is the unique irreducible factor of bidegree $(n,n)$ in this expression. The four resultants before diagonal division have bidegrees $(d,d)$ with $d=38,60,70,81$. Hence $P,Q,R_1$ and at least one $F_n$ vanish. A common finite root forces vanishing even if degrees drop.
+
+\cont{Eliminating the sum of the endpoints}
+
+All six polynomials $F_n,P,Q,R_1$ are symmetric. Use a tilde for their expressions in $s=u+v$ and $X=uv$. To reproduce these expressions use $p_0=2$, $p_1=s$, $p_i=sp_{i-1}-Xp_{i-2}$ for $u^i+v^i$, then verify by substitution. Set
+
+{\small
+\[
+\begin{gathered}
+Y_n=\operatorname{Res}_s(\widetilde F_n,\widetilde Q),\quad
+Y'_n=\operatorname{Res}_s(\widetilde F_n,\widetilde R_1),\quad H_n=\gcd(Y_n,Y'_n),\\
+b_1=X-2,\quad b_2=X^2-3X+1,\quad b_3=4X^2+1,\quad b_4=X^2+4 .
+\end{gathered}\tag{10}
+\]}
+
+The five exponents in each row give $H_n\doteq X^{a_0}\prod_{j=1}^4 b_j^{a_j}$.
+
+{\small
+\[
+\begin{array}{c|rrr|rrrrr}
+ n&\deg Y_n&\deg Y'_n&\deg H_n&a_0&a_1&a_2&a_3&a_4\\\hline
+ 4&262&316&58&20&6&16&0&0\\
+ 6&372&472&82&20&6&16&12&0\\
+19&1272&1516&249&86&23&48&20&2
+\end{array}\tag{11}
+\]}
+
+The pairs of $s$-degree and total degree are $(n,n)$, $(69,69)$ and $(79,81)$ for $\widetilde F_n$, $\widetilde Q$ and $\widetilde R_1$. For inputs of degrees $(a,d),(b,e)$ the resultant has $X$-degree at most $N=ae+bd-ab$. Each Sylvester determinant term selects $b$ coefficients of the first and $a$ of the second, with indices summing to $ab$ by the column shifts.
+
+Use Newton interpolation at $X=4,\ldots,N+4$ and check $N+7$ separately. The code checks both input degrees at every sample and uses exact integer differences and primitive parts.
+
+\cont{Nine tests on the endpoint product}
+
+Since $X\ne0$, each choice of a vanishing $F_n$ requires $b_j(uv)=0$ for some $j\ge1$ with $a_j>0$ in (11). There are nine pairs $(n,j)$. For each pair return to $u,v$ and compute
+
+{\small
+\[
+\begin{aligned}
+K_{nj}(u)&=\gcd\big(\operatorname{Res}_v(b_j(uv),F_n),\operatorname{Res}_v(b_j(uv),P)\big),\\
+B_*(u)&=u(2u-1)(u^2+1)D_6(u).
+\end{aligned}\tag{12}
+\]}
+
+The table gives $\deg K_{nj}$ before removing any factors. A dash indicates that the product factor is absent from (11).
+
+{\small
+\[
+\begin{array}{c|rrrr}
+ n\backslash j&1&2&3&4\\\hline
+ 4&2&4&-&-\\
+ 6&2&4&4&-\\
+19&8&16&8&4
+\end{array}\tag{13}
+\]}
+
+Repeated division by the six factors of $B_*$ leaves a nonzero constant in all nine cases. Thus $K_{nj}(u)=0$ would force $B_*(u)=0$. This contradicts the open conditions, (2) and the nonvanishing of $D_6(u)$. This proves the theorem. \finish
+
+The argument used the scale algebra throughout. The cancellation in (4) and the rank bound for (7) apply to a double root of $\Gamma$. The conclusion leaves the branch $K_0\ne0$ open.
+
+\sect{Recovering three positive quadratics}
+
+Take five distinct real binary nonics including $F_5=0$, with gcd one. Suppose that
+
+{\small
+\[
+D=\gcd_{i<j<k}\big((F_i-F_j)(F_j-F_k)(F_k-F_i)\big),\qquad \deg D=18 .\tag{14}
+\]}
+
+In this section assume that $D$ has no real projective zero. By [4, Section 1] the only profile is $\mathtt{000002222222220}$. With $45$ missing, denote the monic quadratic factors at the splits $jk,i4,i5$ by $X_i,Y_i,Z_i$ for $\{i,j,k\}=\{1,2,3\}$. They are positive definite and pairwise coprime. Normalize $D$ to their product. Use [4, (2)--(5)].
+
+{\small
+\[
+\begin{aligned}
+H&=F_4=X_1X_2X_3 R,\quad A_i=F_i,\quad B_i=F_i-H,\quad P_i=A_j+B_k,\\
+A_i&=X_iZ_iY_jY_k L_i,\qquad B_i=X_iY_iZ_jZ_k M_i,\qquad T_i=L_iM_i,\\
+a_i&=A_i+B_i,\quad s=\sum_i a_i,\quad d_i=a_i^2-H^2=4A_i B_i,\\
+Q&=s^2-2\sum_i a_i^2+5H^2=cD,\quad c\ne0 .
+\end{aligned}\tag{15}
+\]}
+
+Here $R$ is cubic and $L_i,M_i$ are nonzero linear forms. The formula for $Q$ follows from $2P_i=a_j+a_k$ and [4, (3)]. Set $\theta=16(\lambda-3/16)/25>0$ with $\lambda$ from [4, Theorem 1]. By [4, (14)],
+
+{\small
+\[
+(d_i-d_j-d_k)^2-4d_jd_k=\theta Q^2 .\tag{16}
+\]}
+
+\cont{Two possible orders}
+
+\panel{\key{Theorem 2.} Each $T_i$ has two distinct real projective zeros. Take any real root of $H$ as infinity and use monic quadratic factors in this chart. Write $l_i<m_i$ for the sorted roots of $T_i$. The three labelled $T_i$ determine the monic $X_i$ uniquely, even if the $T_i$ are given only up to one common positive scalar.}
+
+After relabelling in increasing order of the left endpoints, the only possible patterns are as follows, where $\rho=\dim\langle X_1,X_2,X_3\rangle$.
+
+{\small
+\[
+\begin{array}{c|l}
+\rho=2 & l_1<l_2<l_3<m_3<m_2<m_1\\
+\rho=3 & l_1<l_2<l_3,\qquad m_1<m_2<m_3
+\end{array}\tag{17}
+\]}
+
+In rank two we must have $Q>0$ and $\lambda<7/4$. In rank three the following test holds.
+
+{\small
+\[
+\begin{aligned}
+ Q>0&\ \Longrightarrow\ 
+ \operatorname{sgn}(\lambda-7/4)=\operatorname{sgn}(l_3-m_1),\\
+ Q<0&\ \Longrightarrow\ m_1<l_3 .
+\end{aligned}\tag{18}
+\]}
+
+Thus when $Q>0$ all six roots are distinct except at $\lambda=7/4$, where only the two outer intervals touch. No occurrence of a pattern is asserted.
+
+\key{Proof.} First work homogeneously. Let $X$ be the column of $X_i$ and put $S_i=X_i^2 T_i$. By [4, (15)--(16)] the following symmetric matrix has quadratic entries.
+
+{\small
+\[
+G_{ii}=T_i,\qquad G_{jk}=\frac{S_i-S_j-S_k}{2X_j X_k}\quad(j\ne k).\tag{19}
+\]}
+
+\cont{A simultaneous factorization}
+
+By multiplication and [4, (15)] we have
+
+{\small
+\[
+GX=0,\qquad G_{jj}G_{kk}-G_{jk}^2=-\delta^2 X_i^2/4,
+\qquad \delta=|c|\sqrt{\lambda-3/16}/5 .\tag{20}
+\]}
+
+We claim that for two real polynomial columns $f,g$,
+
+{\small
+\[
+\begin{gathered}
+2G=fg^t+gf^t,\qquad T_i=f_i g_i,\qquad X^tf=X^tg=0,\\
+f_jg_k-f_kg_j=\kappa X_i\quad ((i,j,k)\ \text{cyclic}),\qquad \kappa=\pm\delta .
+\end{gathered}\tag{21}
+\]}
+
+The degrees of $f,g$ are $(1,1)$ in rank three and $(0,2)$ in rank two. First construct a matrix $N$ with two columns orthogonal to $X$, independent at every complex projective point. In rank three change basis to $X'=(u^2,uv,v^2)^t$ and take
+
+{\small
+\[
+N'=\begin{pmatrix}-v&0\\u&-v\\0&u\end{pmatrix}.\tag{22}
+\]}
+
+In rank two use $X'=(0,U,V)^t$ and columns $(1,0,0)^t,(0,-V,U)^t$. The two quadratics $U,V$ have no common root since the original three have none. In either case take $N=B^tN'$ if $X'=BX$.
+
+Over the function field write $G=N W N^t$ with $W$ symmetric, since both the row and column spaces are orthogonal to $X$. For any two independent rows, the corresponding submatrix $N_0$ gives $W=N_0^{-1}G_0N_0^{-t}$ using the same principal block of $G$. Hence the entries of $W$ have no projective poles since some pair works at each point.
+
+\cont{The sign at a common point of the intervals}
+
+If the column degrees are $e_i$, the entries of $W$ have degrees $2-e_i-e_j$. A nonconstant homogeneous denominator after cancellation would have a complex projective root, so the entries are polynomial and a negative degree gives zero. In rank three $W$ is constant of negative determinant by (20). A real change of basis puts it in the split form with diagonal zero and off-diagonal $1/2$.
+
+In rank two write $N=(f,b)$ with $f$ constant. Then
+
+{\small
+\[
+W=\begin{pmatrix}q&d\\d&0\end{pmatrix},\qquad g=qf+2db,\qquad d\in\mathbb R^\times .\tag{23}
+\]}
+
+This proves the first line of (21). The cross product is parallel to $X$. Its squared components are $\delta^2 X_i^2$ by (20), giving the same sign in cyclic order.
+
+At a real point where every $T_i\le0$ we have $H\ne0$, since otherwise all $A_i$ would vanish. Write $u_i=A_i/H\in[0,1]$ and $b_0=\sum u_i$. Then
+
+{\small
+\[
+Q/(4H^2)=b_0^2-2\sum_i u_i^2-b_0+2\ge0 .\tag{24}
+\]}
+
+Indeed this expression is concave in each variable separately. At vertices with $k$ ones it is $(k-1)(k-2)$. As $Q$ has constant strict sign, such a point forces $Q>0$ everywhere.
+
+\cont{Ordering the six roots}
+
+In rank two every constant $f_i$ is nonzero by pairwise independence of the $X_i$. The three quadratics $T_i/f_i^2$ are strictly ordered on the real projective line since their differences are nonzero multiples of definite quadratics by (21). At a root of the largest, the other two are negative. Thus (24) forces $Q>0$.
+
+A double zero of $T_i$ forces $A_i=B_i=H=0$. There $Q=-(a_j-a_k)^2$, impossible in rank two. In rank three a double zero would give $f_i=g_i=0$, contradicting (21). This proves simplicity and also shows that no $T_i$ vanishes at a real root of $H$.
+
+Now take a real root of $H$ as infinity, which exists by odd degree. Reapply the construction in this chart. At infinity $A_i=B_i\ne0$, so write
+
+{\small
+\[
+T_i=c_i(t-l_i)(t-m_i),\qquad c_i>0,\qquad l_i<m_i .\tag{25}
+\]}
+
+In rank two strict ordering gives strict nesting of the three negative intervals. In rank three write the rows $(f_i,g_i)$ up to a separate nonzero multiplier as $(t-p_i,r_i(t-q_i))$, with $r_i>0$. Their determinants are definite. For two rows, evaluation at $p_i,p_j$ shows $p_i\ne p_j$ and $(p_i-q_i)(p_j-q_j)>0$. After one common swap we have $p_i=l_i$ and $q_i=m_i$ for all $i$.
+
+\cont{A unique reconstruction from the products}
+
+Let $\alpha_i,\beta_i$ be the leading coefficients of the actual $f_i,g_i$ in their prescribed degrees. Put $r_i=\beta_i/\alpha_i=c_i/\alpha_i^2$. For $l_i<l_j$ in rank three the determinant after row normalization is
+
+{\small
+\[
+r_j(t-l_i)(t-m_j)-r_i(t-m_i)(t-l_j).\tag{26}
+\]}
+
+It is negative at $l_i$, hence at $m_i$ and infinity. Thus $m_i<m_j$ and $r_i>r_j$. In rank two the nested order instead gives $r_i<r_j$ from the values of $T_i/f_i^2$ at infinity. This proves (17) and determines the rank from the roots. In rank three a common point of all three closed intervals implies $Q>0$ by (24), proving the negative-sign assertion in (18).
+
+Taking leading terms in (21), we find
+
+{\small
+\[
+\begin{gathered}
+\sum\alpha_i=\sum\beta_i=0,\quad\alpha_i\beta_i=c_i,\qquad z=\alpha_2/\alpha_1,\\
+c_1z^2+(c_1+c_2-c_3)z+c_2=0 .
+\end{gathered}\tag{27}
+\]}
+
+Indeed $\alpha_3=-\alpha_1(1+z)$ and $\sum c_i/\alpha_i=0$. The other root is $\beta_2/\beta_1$ by the product formula. These choices are distinct as $r_1\ne r_2$. Swapping the leading triples inverts all $r_i$, reversing their order, so only one choice works.
+
+\cont{The threshold for the positive sign}
+
+Choose $\alpha_1=1$ by reciprocal scaling and take $\beta_i=c_i/\alpha_i$. The rows and the monic normalization of each cyclic minor are
+
+{\small
+\[
+\begin{gathered}
+(f_i,g_i)=
+\begin{cases}
+(\alpha_i,T_i/\alpha_i)&\rho=2,\\
+(\alpha_i(t-l_i),\beta_i(t-m_i))&\rho=3,
+\end{cases}\\
+X_i=\dfrac{f_jg_k-f_kg_j}{\alpha_j\beta_k-\alpha_k\beta_j}.
+\end{gathered}\tag{28}
+\]}
+
+A common positive scaling of the $T_i$ cancels. This proves uniqueness.
+
+Suppose $Q>0$. By [3, (15)--(18)] we can orient the chart so that all $A_i$ have their single real zero at $l_i$ and all $B_i$ at $m_i$, with positive leading coefficients after one common sign change. The open intervals have connected union. Reorder indices again if necessary. By [4, (5)], $P_i$ has a unique real root $n_i$. It lies between $l_j,m_k$ and between $l_k,m_j$, strictly unless the corresponding endpoints coincide, by $P_i=A_j+B_k=A_k+B_j$.
+
+In rank three take $i=2$. Connectivity gives $l_2<m_1$ and $l_3<m_2$. Thus $n_2$ is inside the middle interval, between $m_1$ and $l_3$. In rank two take $i=1$. Both bracket conditions place $n_1$ inside the smallest interval. In either case $d_i<0$ at $n_i$.
+
+\cont{Reading the parameter at a real root}
+
+At $n_i$ we have $a_j=-a_k$, hence $d_j=d_k$. Equations (15)--(16) give
+
+{\small
+\[
+\begin{aligned}
+Q&=-d_i-4d_j,\qquad \theta Q^2=d_i(d_i-4d_j),\\
+(\theta-1)Q^2&=-4d_j(2d_i-Q),\qquad
+\theta-1=\tfrac{16}{25}(\lambda-7/4).
+\end{aligned}\tag{29}
+\]}
+
+Since $2d_i-Q<0$, the sign of $\lambda-7/4$ equals that of $d_j$. In rank two the latter is negative. In rank three take $j=1$. The value of $d_1$ at $n_2$ is negative, zero or positive according as $l_3$ lies to the left of, equals or lies to the right of $m_1$. Connectivity also excludes either adjacent pair touching. Reflection of the chart preserves the overlap classification. This proves Theorem 2. \finish
+
+\key{Corollary.} If $Q<0$ and $\lambda<7/4$, two closed intervals that meet must have opposite leading signs for their $A$ forms.
+
+Indeed (29) holds at every real projective root of $P_i$. If $d_j\le0$ there, then $Q<0$ implies $d_i>0$, forcing $\theta\ge1$. Thus $d_j=d_k>0$. On each closed interval $H$ never vanishes, by simplicity and the opposite signs of $A_i,B_i$ in its interior. On two meeting intervals it therefore has one sign. If the leading signs agree, the left endpoints both belong to $A$ or both to $B$, since $H=A_i-B_i$. At the two ends of the overlap $a_j+a_k$ then takes opposite weak signs, so $P_i$ vanishes in the overlap, a contradiction. \finish
+
+\sect{Real restrictions on double covers}
+
+Return to the real equality problem, allowing real split roots. We count each supported center once for each of the 964 profiles of [3, Section 4]. All assertions about projections are conditional on realization.
+
+\panel{\key{Theorem 3.} At least 10,506 of the 10,940 projections must be birational. There are 653 profiles for which this holds at every supported center. The 434 open projections comprise 369 singleton centers and 65 pair centers.}
+
+\key{Proof.} By [4, Theorem 4] it suffices to examine the 546 remaining possibilities for a double cover of a plane quartic. We use the projected marks $q$, multiplicities $m_q$ and heights $h=0,1$ of [4, (46)--(50)]. At each mark let $w_0,w_1$ be the two lift weights, zero for an absent lift.
+
+Count every pair over the quartic normalization. At an unramified fiber, match copies across the two sheets up to the smaller order. At a ramification point of split order $k$ there are $\lfloor k/2\rfloor$ pairs. If $i,j,k'$ count sums $0,1,2$ respectively, then
+
+{\small
+\[
+2i+j\le w_0,\quad j+2k'\le w_1,\quad
+w_0+w_1-i-j-k'\le m_q .\tag{30}
+\]}
+
+We enumerate nonnegative solutions, with at most four equal-height pairs in total, and apply the trace and plane tests of [4, (49)--(54)]. Indeed each equal-height pair consumes two zeros of $\Delta$ after reserving the two fixed zeros, even when we keep all pairs. Retain cases A and B of [4, (53)].
+
+\cont{A real conic and conjugate branches}
+
+Consider a singleton center with seven marks of total multiplicity ten. In every surviving assignment of this kind, the double marks are the columns of the matrix below. The simple marks are the three coordinate points and $[1:1:1]$.
+
+{\small
+\[
+N=\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix},
+\qquad [u:v:w]\longmapsto N[vw:wu:uv]^{\mathsf T}.\tag{31}
+\]}
+
+In coordinates given by $N^{-1}$, the double marks become the vertices. Substitution of $[vw:wu:uv]$ in the quartic removes the factor $(uvw)^2$ because no exponent in the quartic exceeds two. The residual conic is irreducible over $\mathbb C$ by the inverse substitution off the coordinate lines and exact multiplicity two at each vertex. It passes through the four projective sign triples, which represent the simple marks in both coordinate systems of the substitution. Its equation is therefore
+
+{\small
+\[
+\alpha u^2+\beta v^2+\gamma w^2=0,\qquad
+\alpha+\beta+\gamma=0,\qquad \alpha\beta\gamma\ne0 .\tag{32}
+\]}
+
+The coefficients are real. Two have the same sign. Setting the remaining coordinate to zero gives two nonreal conjugate points. The conic avoids the vertices, so (31) is a birational morphism from the smooth conic and gives the normalization. Those two points exhaust one double mark. Conjugation thus forces $w_0,w_1$ and all three pair counts there to be even, including at ramification. We require at least one such double mark. This removes 110 singleton centers.
+
+\cont{Two centers with a forced reflection}
+
+For profile $\mathtt{220000222222011}$ and centers $35,45$, every surviving choice has type B. In the coordinates of [4, (46)--(51)], the reflection sends $[a:Z]$ to $[a:\ell(a)-Z]$ with $\ell(x,y,z)=x+y+z$. The projected data are
+
+{\small
+\[
+\begin{array}{c|c|c}
+ q&m_q& (h,\text{weight})\\\hline
+(0,1,\epsilon),(1,0,\epsilon)&1&((1+\epsilon)/2,2)\\
+(1,1,1)&1&(1,1)\\
+(1,0,0),(0,1,0)&2&(0,2),(1,2)
+\end{array}
+\qquad \epsilon=\pm1 .\tag{33}
+\]}
+
+The deck involution is real by uniqueness. It fixes the unique preimage of the center because the reflection fixes the center. This preimage is real and is the simple zero of the linear factor $C$ of [4, (47)]. A real involution with a real fixed point has two real eigenlines. Take $C=X$ and the lift $[-X:Y]$. Write the full map as $[X a:Z]$ with $a=(x,y,z)$ a primitive triple of quartics on the quotient. The reflection gives $Z(-X,Y)=Z(X,Y)-X\ell(a)$, so
+
+{\small
+\[
+2Z-X\ell(a)=Y W,\qquad \deg W=4\quad\text{on the quotient}.\tag{34}
+\]}
+
+Indeed the left side is even in $X$ and odd in $Y$. It is nonzero by independence of the four coordinates.
+
+\cont{Five simple marks determine the quartics}
+
+Take a real coordinate $t$ on the quotient sending the unique preimages of $(0,1,1),(0,1,-1),(1,1,1)$ to $0,\infty,1$. Those of $(1,0,1),(1,0,-1)$ are distinct real $c,d$ outside this triple. Use affine notation for binary quadratics, with $P$ having roots $0,\infty$.
+
+{\small
+\[
+ P=t,\qquad Q=(t-c)(t-d),\qquad W=kPQ,\quad k\ne0 .\tag{35}
+\]}
+
+In fact the first row of (33) has $2h=\ell(q)$ and total weight two at each mark. This exhausts the pullback of the mark, so (34) vanishes there to full pullback order. Even if ramified, $Y$ supplies at most one of the two zeros, forcing $W$ to vanish downstairs.
+
+The divisors $\gcd(x,z)$ and $\gcd(y,z)$ have degree two, disjoint by primitivity. Removing them from $x,y$ leaves multiples of $P,Q$ respectively. Absorbing constants, write $a=(AP,bQ,Ab)$. The values of $y/z$ at $0,\infty,1$ and of $x/z$ at $c,d,1$ are each $1,-1,1$ in that order. Thus
+
+{\small
+\[
+\begin{aligned}
+ A&=-t^2+(2-c-d)t+cd,\quad D_*=(d-c)(d-1),\\
+ b&=B/D_*,\qquad B=D_*t-2d(t-c)(t-1).
+\end{aligned}\tag{36}
+\]}
+
+Here $A$ and $B$ are coprime and both have degree two in the affine chart.
+
+\cont{A determinant for the two double marks}
+
+On the quotient write $k^2Y^2/X^2=U/V$ for two independent linear forms in the chosen coordinate. On the last row of (33), both heights have $(2h-\ell(q))^2=1$. Each mark has total lift weight four, attaining $2m_q$. Thus every local split order equals the pullback order of the mark. In particular $X$ is a unit there. Square (34) after division by $X$ and use [4, (50)]. Over $A=0$ the right side after squaring agrees with $y^2$ to full order, and over $B=0$ with $x^2$. Cancel $Q^2$ and $P^2$, respectively, which are units there. This gives
+
+{\small
+\[
+ D_*^2 P^2 U-B^2 V\equiv0\pmod A,\qquad
+ Q^2 U-A^2 V\equiv0\pmod B .\tag{37}
+\]}
+
+An order $r$ downstairs pulls back to $er$ at ramification index $e$, so descent preserves these congruences even for repeated roots.
+
+Take constant and linear remainders in order, with columns $U_0,U_1,V_0,V_1$ in ascending powers. Multiply each pair of rows by the fourth power of its divisor's leading coefficient. The resulting matrix $M$ must be singular. Exact expansion gives
+
+{\small
+\[
+\begin{aligned}
+\det M&=1024c^4d^8(c-d)^2(d-1)^4\operatorname{Res}_t(A,B)H,\\
+ H&=d^2c^2+d(d^2-4d+1)c+(d^2-d+1)^2,\\
+ \operatorname{disc}_c H&=-3d^2(d^2-1)^2 .
+\end{aligned}\tag{38}
+\]}
+
+Thus $H=0$ forces $d=-1$ and $c=3$. Then $B=-2A$, contradicting coprimality.
+
+\cont{Projection counts}
+
+The script \texttt{projection147.py} reuses the enumeration of [4] with all solutions of (30). For the determinant it performs four steps of polynomial division without denominators and expands the 24 terms. The counts below include every surviving choice of multiplicities and pair counts separately before aggregation.
+
+{\small
+\[
+\begin{array}{c|rrr|rr}
+ &\multicolumn{3}{c|}{\text{choices}}&\multicolumn{2}{c}{\text{centers}}\\
+ |J|&\text{before}&\text{removed}&\text{left}&\text{before}&\text{left}\\\hline
+ 1&1550&529&1021&479&369\\
+ 2&72&2&70&67&65
+\end{array}\tag{39}
+\]}
+
+A center is excluded only when all its choices fail. Of the remaining pair centers, 60 admit a choice of type A and five require a reflection. Write $j$ for the number of open centers in a profile. Combining with [4, (55)] gives
+
+{\small
+\[
+\begin{array}{c|rrr}
+ n&\text{total}&\text{birational}&\text{open}\\\hline
+6&975&975&0\\7&4462&4462&0\\8&5503&5069&434\\\hline
+\text{all}&10940&10506&434
+\end{array}
+\qquad
+\begin{array}{c|r}
+ j&\text{profiles}\\\hline
+ 0&653\\1&213\\2&74\\3&23\\4&1
+\end{array}\tag{40}
+\]}
+
+Indeed $213+2\cdot74+3\cdot23+4=434$. The 112 exclusions concern double covers. All 964 profiles remain candidates under these projection tests. \finish
+
+\sect{References and reproducibility}
+
+\begingroup\small\raggedright
+
+\hangindent=1.8em\hangafter=1\noindent [1] Okino, K. (2026). Generative Structural Theory v3.121 — Direction Equations and Three Double Roots for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25507522}
+
+\hangindent=1.8em\hangafter=1\noindent [2] Okino, K. (2026). Generative Structural Theory v3.143 — Complex Scale Fibers of Length at Most Two for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25603211}
+
+\hangindent=1.8em\hangafter=1\noindent [3] Okino, K. (2026). Generative Structural Theory v3.145 — Units on Scale Fibers of Length Two and Birational Projections for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25603261}
+
+\hangindent=1.8em\hangafter=1\noindent [4] Okino, K. (2026). Generative Structural Theory v3.146 — A Quartic Pencil, Scale Directions and Double Covers for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25626420}
+
+\endgroup
+
+\subhead{Reproducing the calculations}
+
+Use Python 3.12, python-flint 0.9.0 and PyMuPDF 1.26.6. In the extracted directory run
+
+\begin{verbatim}
+python -B code/replay.py --full
+\end{verbatim}
+
+The checks include a second calculation of the six symmetric resultants and a separate count of the projection choices. The README gives build instructions and an optional comparison with the four input archives.
+
+\subhead{Open questions}
+
+Can a scale fiber have length two for $K_0\ne0$? Can the reconstructed $X_i$ extend to a realization of the all-even profile? Is degree 18 attainable? Which of the remaining 434 projections admit a double cover?
+\end{document}
