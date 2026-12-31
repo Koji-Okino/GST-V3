@@ -1,0 +1,153 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.67 — Thirteen Necessary Splits for Five Near-Zero Weights},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25315958},pdfkeywords={Vandermonde determinants, Prime powers, Linear programming, Shrinking targets, Triple root}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.67}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 17 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{4.5pt}\setlength\emergencystretch{1.5em}\linespread{1.055}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.67\par}
+{\sffamily\bfseries\color{ink}\fontsize{16}{21}\selectfont
+Thirteen Necessary Splits for Five Near-Zero Weights\par}
+\vspace{5pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25315958}\par}
+\subhead{Abstract}
+Can five near-zero weights attain the three-sevenths scale of [1]? We show that any such sequence requires at least thirteen distinct prime divisors in a gcd of ten determinants. Each prime determines a partition of the five offsets. All ten partitions of type $2+3$ and at least three of type $1+4$ must occur. We give quantitative bounds for missing partitions and classify the limiting sizes allowed by the divisibility inequalities. Attainment remains open.
+
+\subhead{The integer problem}
+Take five distinct integers $T=(u_1,\dots,u_5)$ with minimum zero, maximum $h$ and gcd one. Put $d_{ij}=|u_i-u_j|$ and
+\[
+ G=\gcd_{i<j<k} d_{ij}d_{ik}d_{jk},\qquad
+ A=\limsup_{h\to\infty}\ \max_T G^6/h^{14}.
+\]
+By [1], $A$ is finite. Thus $A>0$ precisely when $G\ge c h^{7/3}$ along some sequence of unbounded spans, for fixed $c>0$.
+
+For each exact prime power $m=p^\nu\parallel G$, some node $a$ is a unit modulo $p$. Since $m\mid au(u-a)$ for every node $u$ and $p$ cannot divide both $u$ and $u-a$, each node is either $0$ or $a$ modulo $m$. Both classes occur. Label this split by its smaller class of indices. Write $a_i$ for the product of the powers labelled $\{i\}$ and $b_{ij}$ for those labelled $\{i,j\}$. Empty products equal one. These fifteen factors are pairwise coprime and their product is $G$.
+
+\panel{\key{Theorem 1.} For any two indices $i,j$, let $U$ consist of the other three. Then
+\[
+ G^{21}\ll h^{47} b_{ij}^{18},\qquad
+ G^{21}\ll h^{48}\left(\prod_{k\in U}a_k\right)^9 .
+\]
+If $G\ge c h^{7/3}$, then $b_{ij}\gg_c h^{1/9}$ for every pair and the third largest $a_i$ is $\gg_c h^{1/27}$. In particular, for sufficiently large $h$, at least thirteen distinct primes divide $G$.}
+
+\subhead{Why the two exponents differ}
+Raising the threshold $h^{7/3}$ to the power 21 gives $h^{49}$. The first inequality leaves two powers of $h$ for a single pair factor. The second leaves one power for a product of three singleton factors. We prove both inequalities by counting how often each split divides a difference or a sum of differences.
+
+\sect{Two product inequalities}
+Write $S=\prod a_i$ and $B=\prod_{i<j} b_{ij}$. For any edge $ij$ let $D_{ij}$ be the product of all split factors placing $i,j$ in the same class. Then $D_{ij}\mid d_{ij}$. With $e_r$ the elementary symmetric functions of the nodes, [1, Lemma 2 and the proof of Theorem 3] gives
+\[
+ B^2\mid Q=e_1^4-5e_1^2e_2+4e_2^2+6e_1e_3-15e_4,\qquad 0<Q\ll h^4.
+\]
+Indeed each pair split contributes its square. Hence $B\ll h^2$.
+
+\subhead{Equal sums}
+For four indices $r,w,t,v$ with omitted index $l$, put $L=|u_r+u_w-u_t-u_v|$. Then
+\[
+ C=a_l b_{rt}b_{rv}b_{wt}b_{wv}\mid L.
+\]
+The singleton leaves all four residues equal. In each indicated pair split, both sides have one node from each class.
+
+If $L=0$, the four ordered nodes are translates of $0,tx,ty,t(x+y)$ with $0<x<y$ coprime and $t>0$. Their triple gcd is $t^3xy\gcd(x+y,y-x)$, dividing $2t^3xy$. For $p\mid t$ the fifth node differs from their common residue modulo $p$ by primitivity. Triples using it and two of the four give $v_p(G)\le v_p(t)$ since the gcd of the six differences is $t$. Thus $G\mid 2txy$ and $G\le 2h^2$, sufficient for both inequalities. If no equal sums occur, all fifteen $C$ are at most $2h$.
+
+\subhead{Proof of Theorem 1}
+Fix a pair $I$ and its complement $U$. Form a product with the following exponents per factor. The $C$ column uses each of the six $C$ omitting an index in $I$.
+\[
+\begin{array}{c|ccc|cc|c}
+ &D_I&D_{I,U}&D_{U,U}& B&C &\text{power of }h\\ \hline
+ \mathrm{I}&1&5&0&2&2&47\\
+ \mathrm{II}&0&2&4&9&1&48
+\end{array}
+\]
+There are six crossing edges and three inside $U$. For clarity, the multiplicities before applying the exponents are
+\[
+\begin{array}{c|rrrrr}
+ &D_I&D_{I,U}&D_{U,U}&B&C\\ \hline
+ a_I&0&3&3&0&3\\
+ a_U&1&4&1&0&0\\
+ b_I&1&0&3&1&0\\
+ b_{I,U}&0&3&1&1&2\\
+ b_{U,U}&1&2&1&1&4
+\end{array}
+\]
+Each row describes one factor of that type. The two products are $G^{21}/b_I^{18}$ and $G^{21}/(\prod_{k\in U}a_k)^9$. The height bounds prove the claims. Choose $U$ to contain the three smallest singletons for the last assertion.\finish
+
+\sect{All limiting profiles of the inequalities}
+Use the logarithms to base $h$ of $a_i,b_{ij}$ as coordinates $x_i,y_{ij}$. We study the following relaxation in nonnegative real variables. Write $s=\sum x_i$, $q=\sum_{i<j}y_{ij}$ and $r_i=\sum_{j\ne i}y_{ij}$. Each $D$ and $C$ gives a linear constraint, with constant factors dropped in the limit:
+\[
+\begin{aligned}
+ s-x_i-x_j+q-r_i-r_j+2y_{ij}&\le1 &&(10\text{ edges}),\\
+ q&\le2,\\
+ x_l+y_{rt}+y_{rv}+y_{wt}+y_{wv}&\le1 &&(15\text{ sums}).
+\end{aligned}
+\]
+Here $l,r,w,t,v$ are distinct. Along a sequence with $G\ge c h^{7/3}$ the equal-sum exception eventually disappears. All coordinates are bounded by the bounds on $G$, so subsequential limits exist and satisfy these constraints.
+
+\panel{\key{Theorem 2.} The maximum of $s+q$ is $7/3$. The complete set of maximizing profiles is
+\[
+ \sum_i x_i=1/3,\qquad 0\le x_i\le1/9,\qquad
+ y_{ij}=1/3-x_i-x_j .
+\]
+Every arithmetic limit at the threshold belongs to this set.}
+
+Summing the edge constraints gives $6s+4q\le10$. With $q\le2$ this gives the maximum bound. At equality $q=2$, $s=1/3$ and every edge is tight. Summing the four equalities incident to $i$ gives $4=3(s-x_i)+2q-r_i$, hence $r_i=1-3x_i$. Substitution gives the displayed $y_{ij}$. The sum constraint becomes $2/3+3x_l\le1$. Conversely these formulas satisfy every constraint.\finish
+
+\subhead{Optimality within the relaxation}
+The two products on page 2 bound the objective by $47/21$ when $y_I=0$ and by $16/7$ when $x_k=0$ throughout $U$. Both bounds are attained in the relaxation. The entries below give each coordinate of the specified type.
+\[
+\begin{array}{c|cc|ccc|c}
+ &x_I&x_U&y_I&y_{I,U}&y_{U,U}&s+q\\ \hline
+ y_I=0&1/21&1/21&0&4/21&2/7&47/21\\
+ x_U=0&1/7&0&1/14&3/14&3/14&16/7
+\end{array}
+\]
+Direct substitution verifies feasibility. At the full maximum the vertices have three entries $x_i=1/9$ and two zeros, since two interior entries allow opposite perturbations. There are ten vertices. Realizability by integer sequences remains open.
+
+\sect{Consequences for gaps and polynomial families}
+\subhead{Five small gaps}
+For the square-root transition of [1,2], truncate at term $j$ and vary the nonnegative weights on terms $j-d$ and $j$, leaving all others equal to one. Let $a_d^\ast$ be the earlier weight at the last order $J_d-1$ allowing a positive triple root of the error. Call $d$ small when $X_d:=2(J_d-1/2)^2a_d^\ast/d^2\le d^{-\delta}$ for fixed $\delta>0$.
+
+Take five such gaps from $d$ to $d+H$. Subtract $d$ and divide the offsets by their gcd $g$ to obtain $T$ with $h=H/g$. Put $L=\log d$. For $H=O(L^{3/7})$, [1, Section 4] gives $2L\le(1+o(1))g^2G$. Since $G\ll h^{7/3}$ we get $L\ll H^{7/3}g^{-1/3}$, so $g$ stays bounded, $h\to\infty$ and $G\gg h^{7/3}$. Theorem 1 therefore applies.
+
+\panel{\key{Corollary 3.} Along any sequence with $d\to\infty$, the primitive offsets give these bounds:
+\[
+\begin{array}{ll}
+ \text{Some pair split is absent} & H\gg(\log d)^{21/47},\\
+ \text{At most two singleton splits occur} & H\gg(\log d)^{7/16},\\
+ \text{At most twelve distinct primes divide }G & H\gg(\log d)^{7/16}.
+\end{array}
+\]}
+
+Indeed Theorem 1 gives $G\ll h^\alpha$ with $\alpha=47/21$ or $16/7$. For $H=O(L^{1/\alpha})$, the short-span estimate [2, Lemma 2] applies with any fixed logarithmic exponent greater than $1/\alpha$. Hence $L\ll g^2h^\alpha\le H^\alpha$. Larger spans already satisfy the claim. The last line follows by the two alternatives.\finish
+
+\subhead{A degree obstruction}
+Take five distinct homogeneous binary forms over $\mathbb Q$ of common degree $n>0$, including zero, with gcd one. Define $G$ by the same triple gcd in $\mathbb Q[X,Y]$. If $\deg G=7n/3$, then $n\ge9$. At $n=9$ the singleton degrees are $1,1,1,0,0$ up to permutation, and the ten pair degrees are three ones, six twos and one three. This bound concerns the polynomial gcd before evaluation at integer arguments.
+
+Indeed use irreducible factors in place of primes and degrees divided by $n$ in place of logarithms. The same divisibilities hold by reduction modulo each irreducible power. The quartic is nonzero by evaluation at a real point with distinct values. An equal sum gives $\deg G\le2n$ by the same parallelogram argument using coprime forms. Theorem 2 now gives at least three positive singleton degrees, each at most $n/9$, proving the claim.\finish
+
+\subhead{References}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.66 --- A Three-Sevenths Lower Bound for Five Near-Zero Weights. SD Lab LLC. \bref{10.5281/zenodo.25296077}\par
+[2] Okino, K. (2026). Generative Structural Theory v3.64 --- The Two-Fifths Law for Four Near-Zero Weights. SD Lab LLC. \bref{10.5281/zenodo.25296020}}
+\end{document}
