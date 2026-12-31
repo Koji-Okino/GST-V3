@@ -1,0 +1,382 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.82 — No Degree-Thirty Completion for Five Binary Forms},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25327115},pdfkeywords={Binary forms, Degree-thirty completion, K3 surfaces, Intersection numbers, Plücker relations, Real projective roots, Residues}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.82}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 19 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt}\setlength\emergencystretch{1.5em}\linespread{1.13}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.82\par}
+{\sffamily\bfseries\color{ink}\fontsize{18}{22}\selectfont No Degree-Thirty Completion\\for Five Binary Forms\par}
+\medskip
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25327115}\par}
+
+
+\subhead{Abstract}
+We exclude the first degree left open by the even split theorem. The Pl\"ucker identities alone force at least ten distinct real roots of odd multiplicity among the ten prescribed sextics. A completion would allow at most ten real roots, with equality only for squarefree input. We obtain the lower bound from twenty divisor classes on a K3 surface and the upper bound from signs of five rational functions. In the equality case, five residues would each lie between $-4$ and $-1$ and would have sum $-90$.
+
+\subhead{The problem}
+Let $I=\{1,2,3,4,5\}$ and $E=\binom I2$. For five distinct rational binary forms of degree $n>0$, with $F_1=0$ and $\gcd_i F_i=1$, put
+\[
+ \mathcal V=\gcd_{i<j<k}\big((F_i-F_j)(F_i-F_k)(F_j-F_k)\big). \tag{1}
+\]
+If $\deg\mathcal V=7n/3$, each maximal irreducible power in $\mathcal V$ splits the labels into two classes by equality modulo that power [1]. At $n=30$ the powers with smaller class $ij$ have product a sextic $b_{ij}$ up to scale. A completion realizes ten prescribed nonzero pairwise coprime sextics in this way with $\deg\mathcal V=70$.
+
+\panel{\key{Theorem 1.} No such degree-thirty completion exists over $\Q$. Consequently $\deg\mathcal V=7n/3$ requires $6\mid n$ and $n\ge36$.}
+
+\subhead{Two bounds and the equality case}
+Let $B=\prod_{e\in E}b_e$. Write $R$ for the number of distinct real projective roots of $B$ and $s=60-\deg\rad B$ for the excess multiplicity over $\C$. The two parts of the proof give
+\[
+ \underbrace{10\le R}_{\text{constant test}}
+ \qquad\text{and}\qquad
+ \underbrace{R\le10-2s}_{\text{completion}}. \tag{2}
+\]
+Sections 1--4 prove the first inequality. Sections 5--7 prove the second. Sections 8--9 rule out equality. The bound on $n$ then uses [1, Theorem 1]. This paper leaves degree 36 undecided.
+
+\sect{From the constant test to a surface}
+Fix ten pairwise coprime nonzero rational binary sextics. The constant test of [2, Section 1] requires nonzero rational constants $c_{ij}=-c_{ji}$, with $b_{ji}=b_{ij}$, for which
+\[
+ P_{ij}=c_{ij}b_{ij}^2,\qquad
+ P_{ij}P_{kl}-P_{ik}P_{jl}+P_{il}P_{jk}=0 \quad (i<j<k<l). \tag{3}
+\]
+The normalization in [2] will only matter when we return to the residue identities.
+
+\panel{\key{Theorem 2.} Suppose (3) holds. In a suitable cyclic order of the labels, each of the five sides carries at least two distinct real projective roots of odd multiplicity. The five diagonals carry no real roots.}
+
+\subhead{A real normalization for the geometric argument}
+At a rational point off $B$, the skew matrix $P$ consists of the minors of five plane vectors. The first two columns can be chosen as a basis with the prescribed determinant, and (3) then fixes the remaining minors. The directions are distinct. Choose a rational affine chart containing them, order them increasingly and rescale the columns over $\Q$ so that all upper minors are positive. This replaces $c_{ij}$ by $d_i d_j c_{ij}$ up to a common factor and preserves (3). Thus for Sections 1--4 we may use $c_{ij}>0$ for $i<j$ and positive real algebraic square roots. A real zero on a diagonal would kill the crossing product in (3) for some quadruple, leaving two positive terms, by coprimality.
+
+\subhead{Six coordinates of degree eighteen}
+Put $J=\{2,3,4,5\}$. For $a<b$ in $J$ set
+\[
+ X_{ab}=\sqrt{\frac{c_{ab}}{c_{1a}c_{1b}}}\ b_{ab}
+          \prod_{h\in J\setminus\{a,b\}}b_{1h},
+ \qquad X_{ab}^2+X_{bc}^2=X_{ac}^2\quad(a<b<c). \tag{4}
+\]
+Indeed $X_{ab}^2=(\prod_{h\in J} b_{1h})^2 P_{ab}/(P_{1a}P_{1b})$ and (3) gives additivity. At a root of $b_{1k}$ precisely the three coordinates involving $k$ are nonzero. At any other point at most one coordinate vanishes. Hence (4) gives a morphism from $\PP^1$ without base points.
+
+Let $X\subset\PP^5$ be cut out by the three equations in (4) with $a=2$. They imply the fourth. We work over $\overline{\Q}\subset\C$ and retain complex conjugation.
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\small]
+\foreach \n in {1,...,5}{\coordinate (v\n) at ({90-72*(\n-1)}:1.38);}
+\draw[sea,very thick] (v1)--(v2)--(v3)--(v4)--(v5)--cycle;
+\draw[ink,dashed] (v1)--(v3)--(v5)--(v2)--(v4)--cycle;
+\foreach \n in {1,...,5}{\node[circle,draw=sea,fill=white,inner sep=2pt] at (v\n){\n};}
+\node[anchor=west,align=left,text=ink] at (2,0){\textbf{Three kinds of disjoint pairs}\\[3pt]
+Sides $12,34$ do not cross.\\
+Side $12$ and diagonal $35$ do not cross.\\
+Diagonals $13,24$ cross.\\[3pt]
+Each kind occurs five times.};
+\end{tikzpicture}
+\end{center}
+
+\sect{Sixteen nodes and forty curves}
+Use $X_{ba}=X_{ab}$ and $\ee_{ab}=\sgn(b-a)$ for distinct indices. Squaring the coordinates gives a finite map to a plane with $t_2=0$ and homogeneous coordinates $[t_3:t_4:t_5]$ via
+\[
+ t_b-t_a=\ee_{ab}X_{ab}^2\qquad(a,b\in J,\ a\ne b). \tag{5}
+\]
+Off the six lines $t_a=t_b$ the degree is $2^5=32$. The five ratios of the other line forms to a fixed one are independent modulo squares, by their orders along the five respective lines. Adjoining their square roots thus gives a field of degree 32. The cover is irreducible, since finiteness and the three equations make every component a surface dominating the plane.
+
+\subhead{The resolution}
+Near one line, or two meeting in disjoint pairs, the vanishing square-root coordinates give smooth local parameters together with any remaining base parameter. At a triple $a<b<c$ of equal values, the other three coordinates are nonzero and their relative signs give four points. Locally each is the cone $X_{ab}^2+X_{bc}^2=X_{ac}^2$ in three small coordinates. The four triples therefore give sixteen ordinary double points and exhaust the singularities.
+
+Blow up the singular locus to obtain a smooth surface $S$ over $\Q$. Each exceptional curve is the conic of tangent directions. Its normal bundle is the restriction of $\mathcal O_{\PP^2}(-1)$, of degree $-2$ on the conic. Thus this is the minimal resolution. The three quadrics form a complete intersection with only $A_1$ singularities, so $S$ is a K3 surface [3, p.~90, Section 3.2, item 4 and the following sentence]. Its geometric Picard rank is at most 20 [3, p.~91, Section 3.5]. The pullback $H$ of a hyperplane has $H^2=8$.
+
+\subhead{Four curves for each edge}
+Each edge $e$ indexes four disjoint curves $L_{e,\sigma}$ on $S$. A sign vector $\sigma$ on the three outside labels is taken modulo simultaneous reversal. Fix $\sqrt{1}=1$ and $\sqrt{-1}=\mathrm i$.
+
+For $e=1a$ take the four exceptional curves above the triple indexed by $J\setminus\{a\}$. At its nodes the nonzero coordinates satisfy
+\[
+ X_{ak}=\rho\sqrt{\ee_{ak}}\,\sigma_k\quad(k\in J\setminus\{a\}),\qquad \rho\ne0. \tag{6}
+\]
+For $e=ab$ in $J$, take the strict transforms of the conics in $X_{ab}=0$, described next.
+
+\sect{The intersection calculation}
+For $e=ab$ with $a<b$ in $J$, fix $\sigma_1=1$. The other two signs specify
+\[
+ X_{ak}=\sqrt{\ee_{ak}\ee_{bk}}\,\sigma_k X_{bk}
+       \qquad(k\in J\setminus\{a,b\}). \tag{7}
+\]
+These two linear equations and $X_{ab}=0$ leave a plane. The remaining equation is a nonsingular diagonal conic in three coordinates, by (5). The two possible slopes for a ratio that is undefined at a node give distinct points on its exceptional conic. Thus the four strict transforms for the same edge are disjoint. All forty curves are smooth rational curves, so adjunction gives self-intersection $-2$. Their intersections with $H$ are zero for exceptional curves and two for strict transforms.
+
+\subhead{Which components meet?}
+For disjoint edges $e$ and $f=kl$, define $\chi_{ef}(\sigma)=\sigma_k\sigma_l$. The three such functions for fixed $e$ are balanced and pairwise orthogonal on the four sign classes. Their pointwise product is one. In representatives $(1,s,t)$ these three functions are $s,t,st$.
+
+Distinct edges sharing a label give disjoint curves. For two conics the corresponding triple collision has been blown up. Two different vanishing coordinates cannot vanish together on its projective tangent conic. An exceptional curve meets only conics whose edge belongs to the collapsed triple.
+
+For each disjoint $e,f$ there is a fixed sign $\delta_{ef}$ such that
+\[
+ L_{e,\sigma}\cdot L_{f,\tau}
+ =\frac{1+\delta_{ef}\chi_{ef}(\sigma)\chi_{fe}(\tau)}2. \tag{8}
+\]
+To see this for $ab,cd$ in $J$, set $t_a=t_b$, $t_c=t_d$ with the two values different. The four nonzero cross coordinates form a $2\times2$ array, with rows $a,b$ and columns $c,d$. Formula (7) prescribes the two row ratios and two column ratios. Dividing one row ratio by the other must agree with the corresponding quotient of column ratios. The fixed square roots cancel up to a sign, giving precisely the compatibility in (8). When compatible the array is unique up to scale. The two vanishing coordinates are independent local parameters.
+
+For $1k,ab$ with $k\notin\{a,b\}$, the node fixes $X_{ak}/X_{bk}$ by (6), which must agree with (7). This is again (8). The other ratio selects one tangent direction on the exceptional conic. A line through the vertex of the local cone meets the exceptional curve transversely after blowup. This proves the stated multiplicities.
+
+\sect{An integral square forces real roots}
+Write $S_e=\sum_\sigma L_{e,\sigma}$ and $N_{ef}=\sum_\sigma\chi_{ef}(\sigma)L_{e,\sigma}$. Choose one ordering for each of the fifteen unordered disjoint pairs. In $\NS(S_{\overline{\Q}})\otimes\Q$ take
+\[
+ H,\qquad S_{1a}\ (a\in J),\qquad N_{ef}\ (\text{one per disjoint pair}).
+ \tag{9}
+\]
+Their Gram matrix is diagonal with entries $8,-8,\ldots,-8$. Indeed the four exceptional sums are disjoint and orthogonal to $H$. Each signed sum is balanced. For a common first edge use orthogonality of the three sign functions. Between different first edges, (8) gives zero unless the two orders refer to the same unordered pair. These twenty classes form a basis by the rank bound. Moreover $N_{fe}=-\delta_{ef}N_{ef}$ by pairing with the basis, since the mutual pairing is $8\delta_{ef}$.
+
+\subhead{The lifted curve}
+The map (4) lifts to $S$ since each pulled-back node ideal is locally principal on the smooth source curve. Let $C$ be the pushforward of its fundamental cycle, retaining the covering degree. Then $C\cdot H=18$ and $C\cdot S_e=6$ for every $e$. Indeed at a root of $b_{ab}$ only $X_{ab}$ vanishes, to the prescribed order. At a root of $b_{1k}$ of order $r$, the three small coordinates generating the node ideal all have order $r$, so the exceptional divisor pulls back with order $r$. All three leading coefficients are nonzero, so the lifted direction misses every strict transform there. These counts use the projection formula. Put $q_{ef}=C\cdot N_{ef}$. Then (9) gives
+\[
+ C^2=\frac{18^2-4\cdot6^2-\sum_{\{e,f\}}q_{ef}^2}{8}
+     =\frac{180-\sum_{\{e,f\}}q_{ef}^2}{8}\in\mathbb Z. \tag{10}
+\]
+\subhead{Parity on a pentagon}
+Every $q_{ef}$ is even and $q_{ef}\equiv q_{fe}\pmod4$. Conjugation reverses $\chi_{ef}$ exactly when the chords cross, by (6)--(7). Indeed the square roots in (6)--(7) are imaginary exactly for outside indices strictly between the endpoints of $e$, up to simultaneous reversal of the signs. Hence $q_{ef}=0$ for disjoint diagonals since $C$ is real. For fixed $e$ the three signs sum to $3$ or $-1$ on each component. Thus $\sum_{f\cap e=\varnothing}q_{ef}\equiv-6\equiv2\pmod4$.
+
+Each diagonal has two disjoint diagonals and one disjoint side, so all five mixed pairs give $2\bmod4$. At a side the two remaining residues agree. Disjointness on the five sides is a cycle, so all five side pairs have the same residue. If it were $2$, the sum of squares would be $10\cdot4\equiv0\pmod8$, whereas (10) requires $180\equiv4\pmod8$. Thus it is zero modulo four. For two disjoint sides the two values of $\chi_{ef}$ have odd total weights $(6\pm q_{ef})/2$. Each group is conjugation invariant, so nonreal roots contribute even weight. Each group therefore contains a real root of odd order. The two groups are disjoint on the source, and different sextics share no roots. This proves Theorem 2.\finish
+
+\sect{Two residue systems at completion}
+Assume a completion from now on. Return to the original labels and normalization of [2], with $c_{1j}=1$ for $j>1$ and $c_{23}=1$. Put $C_0=\prod_{i<j}c_{ij}$. We recall exactly the data needed from [2, Sections 1--3].
+
+\subhead{Differences and interpolation}
+There are five quadratics $a_i$ such that all fifteen forms $a_i,b_e$ are pairwise coprime and nonzero. Put $D=\prod_i a_i$. The five degree-ten forms $w_i$ in [2, (5)--(6)] have a gcd $G$ of degree eight. Take $a_i=w_i/G$ and scale the completion to have the differences below. Move infinity off $BDG$ by a rational determinant-one change of variables and use $x=X/Y$. The lifts $z_i$ of degree 22 in [2, (7)] give
+\[
+ \begin{aligned}
+ Q_{ij}&=c_{ij}b_{ij}\prod_{e\cap\{i,j\}=\varnothing} b_e,\qquad f_i=-z_i/a_i,\\
+ f_j-f_i&=\frac{Q_{ij}}{a_i a_j}=\frac{F_j-F_i}{D}. 
+ \end{aligned}\tag{11}
+\]
+Take $L_{ij}=(f_i'-f_j')/(f_i-f_j)$. By [2, (14)] for distinct labels,
+\[
+ A=\frac{2GD}{C_0 B},\qquad
+ L_{ij}+L_{kl}-L_{il}-L_{kj}=A(f_i-f_k)(f_j-f_l). \tag{12}
+\]
+For each distinct root $p$ of $b_e$, write $r_p$ for its multiplicity. The $f_i$ are finite by coprimality and take distinct class values $u_p$ on $e$ and $v_p$ on the other three labels. The first two logarithmic derivatives in (12), with $ij=e$, have residue $r_p$ and the last two are regular. Thus $A$ has exactly simple poles at the roots of $B$ and
+\[
+ \res_p A=\frac{2r_p}{(u_p-v_p)^2},\qquad
+ \lambda_p=\frac{r_p}{u_p-v_p}. \tag{13}
+\]
+In particular every real residue of $A$ is positive.
+
+\subhead{Two identities at the quadratics}
+We will use [2, (18)--(19)]. For any $j\ne i$, the sum below is over distinct roots of $a_i$, and the congruence uses the whole quadratic. The same $\eta>0$ works for all pairs.
+\[
+ \sum_{a_i(q)=0}\res_q(A f_i^2)=-36,\qquad
+ T_{ij}=\frac{(F_i-F_j)^2}{B},\qquad T_{ij}^2\equiv\eta\pmod{a_i}. \tag{14}
+\]
+For the first identity, the residues of $A(f_i-f_j)^2$ on $B$ sum to $72$ because six sextics separate the two labels, each contributing $2\cdot6$. The function is $O(x^{-2})$ and $Af_i$ is regular on $a_i$, so the remaining sums on $a_i,a_j$ add to $-72$ for every pair. The second identity is the reduction of the centered quartic in [2] when the four labels outside $i$ have the same value.
+
+\sect{Five rational functions with few zeros}
+Let $\mathcal R_i$ consist of all distinct roots of the four sextics incident with $i$. Write $d_i^*=24-|\mathcal R_i|$. By [2, (10)--(12)] the following nonzero functions satisfy
+\[
+ K_i(x)=\sum_{p\in\mathcal R_i}\frac{\lambda_p}{x-p}
+       =\frac{H_i(x)}{D_i(x)},\quad
+ D_i(x)=\prod_{p\in\mathcal R_i}(x-p),\quad
+ \deg H_i\le2-d_i^*. \tag{15}
+\]
+In particular $K_i=O(x^{-22})$. The two functions at the ends of an edge have identical residues at each of its poles.
+
+\panel{\key{Lemma 3.} Let $b$ be the quadratic coefficient of the cubic interpolating $f_i\mapsto f_i'$ over $\Q(x)$. Then
+\[
+ K_i=\frac A2\Big(f_i-\sum_j f_j\Big)-\frac23 b,\qquad
+ K_i-K_j=\frac{G(F_i-F_j)}{C_0B}. \tag{16}
+\]}
+
+\subhead{Proof}
+For each choice of four nodes the coefficient of degree three is $A$ by (12), as one sees by testing the four monomials of degrees zero to three. Two interpolants have three common nodes and their difference has degree at most two. Hence there is a single cubic. At a finite point off $B$ at least four nodes are regular and mutually distinct by (11), even at a zero of some $a_i$. Interpolating there shows that its coefficients are regular. Also $Af_i$ is regular there by (12).
+
+For three distinct indices, subtraction of divided differences gives
+\[
+ b=\frac{L_{ij}-L_{jk}}{f_i-f_k}-A(f_i+f_j+f_k),\qquad
+ \res_p b=-\frac{3r_p(u_p+v_p)}{(u_p-v_p)^2}. \tag{17}
+\]
+For the residue take $ij=e$, $k\notin e$. Then $L_{ij}$ has residue $r_p$ and $L_{jk}$ is regular. This also bounds the pole order by one. Substitution into the first expression in (16) gives residue $\lambda_p$ on $e$ and zero outside.
+
+At infinity all six-degree input factors and all quadratics have full degree, so $L_{ij}=20/x+O(x^{-2})$, $f_i=O(x^{20})$ and $f_i-f_k$ has exact growth $x^{20}$ up to a nonzero leading factor. Thus $b=O(x^{-22})$ by (17) and $A=O(x^{-42})$. Matching the poles and the limit zero proves the first identity in (16). Subtraction and (11) prove the second.\finish
+
+\sect{Counting zeros at poles and along arcs}
+\panel{\key{Lemma 4.} A completion requires $R\le10-2s$. Count numerator zeros separately by label, with multiplicity. At equality each pole accounts for one simple zero, either at the pole or on the open segment specified below.}
+
+\subhead{Signs on the circle}
+On $\PP^1(\R)$ use $(1+x^2)^{21}A$ and $(1+x^2)^{11}K_i$ for signs and zeros. The first has a finite nonzero limit at infinity. The others extend there by (15). The total $N$ of real numerator zeros includes zeros at infinity of $H_i$ homogenized to degree $2-d_i^*$. No numerator vanishes at its own pole. Each sextic contributes to two labels, so $N\le\sum_i(2-d_i^*)=10-2s$.
+
+Theorem 2 gives at least ten real poles of $A$. On each open arc between successive poles, oriented by increasing $x$, $A$ starts positive and ends negative by (13). At every intervening zero of $A$ at least four $K_i$ coincide by (16). A zero of $G$ makes all five equal. At a root of $a_i$ the four other $F_j$ coincide by (11).
+
+\subhead{What happens at a pole}
+At a real pole $p$ on $ij$ the two incident functions have the same nonzero residue, so their signs reverse together. The three outside functions are regular. For distinct outside labels $k,l$, (11), (13) and (16) give
+\begin{equation*}
+ \ord_p(K_k-K_l)=\ord_p((A/2)(f_k-f_l))=r_p-1.
+\end{equation*}
+At a simple root their difference at $p$ is $(\res_p A)(f_k-f_l)'(p)/2\ne0$. We impose no agreement on the outside signs.
+
+Call an arc end U, S or M if its five signs near the pole have minority size $0$, $1$ or $2$, respectively. Let $m_p$ count M ends at $p$ and let $z_p$ count outside numerator zeros there with multiplicity. If $z_p=0$, the three outside signs persist. When they agree the ends are U and M. When they split the ends are S and M. Thus $m_p+z_p\ge1$ in all cases.
+
+\subhead{The cost of an M end}
+Move from each M end to the nearest zero of $A$ in that arc. If the four equal values there are nonzero, their signs already agree nearby, so a numerator must vanish on the open segment. The open segments are disjoint because the two ends of an arc stop at the first and last zero of $A$, respectively. A terminal zero of $A$ can serve at most two ends. Four vanishing functions there would cost at least four zeros, strictly more than the number of ends served. Zeros at poles are separate. Summing over real poles gives
+\[
+ R\le\sum_p(m_p+z_p)\le N\le\sum_i(2-d_i^*)=10-2s. \tag{18}
+\]
+Equality forces $m_p+z_p=1$ at each pole, one simple zero on each indicated open segment and no other zeros except those counted by $z_p$. In particular no $K_i$ vanishes at any zero of $A$.\finish
+
+\sect{All possible arcs at equality}
+By Theorem 2 and Lemma 4,
+\[
+ R=10,\qquad s=0,\qquad \deg\rad B=60. \tag{19}
+\]
+Each side of the pentagon has two real roots, both simple. We distinguish the two ends at a single pole from the two ends of a single arc.
+
+\subhead{Ends on opposite sides of a pole}
+If $z_p=0$, the pole has ends U and M or S and M. If $z_p=1$, there is one simple outside zero and no M end. The other two outside signs stay fixed. If they agreed, the side with the opposite incident pair would have two signs of each kind already, forcing an M end. So those two signs differ, excluding U as well. Both ends are S. In particular \emph{each pole has at most one U end}.
+
+\subhead{Ends of the same arc}
+Take the closed part of the arc from its first to its last zero of $A$, possibly a single point. Call this the middle. By equality in (18) all five signs are constant throughout the middle. At least four agree there. Moving in from a U or S end entails no flip. From an M end exactly one sign flips. It must be one of the minority pair, since flipping a majority sign leaves a two-against-three split. Thus an M end leads to a middle with one sign standing alone. Only a U end leads to unanimous signs in the middle. Since both ends lead to the same middle, an arc with one U end must have two.
+
+\begin{center}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Ends of one arc & Interior numerator zeros & Signs in the middle\\
+\midrule
+UU & 0 & All five agree\\
+SS & 0 & One against four\\
+SM or MS & 1 & One against four\\
+MM & 2 & One against four\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\panel{\key{Lemma 5.} Every arc other than UU contains exactly one zero of $A$. It is a simple root of a quadratic $a_i$. There $K_i$ has sign opposite to the common nonzero value of the other four.}
+
+\subhead{Proof}
+By the table the isolated sign belongs to a fixed label $i$ throughout the middle. At any zero of $A$ in this arc, (16) rules out $G=0$, which would make all five values equal. A root of $a_j$ for $j\ne i$ would make $K_i$ equal to three of the majority values. Hence every such zero comes from $a_i$ alone, with its full multiplicity.
+
+The sign of $A$ changes from positive to negative along the arc, so the sum of its zero orders is odd. This sum is at most two because $a_i$ is quadratic. It is therefore one.\finish
+
+\sect{How the residues force alternation}
+Let $h$ be the number of arcs other than UU. Since each of the ten poles has at most one U end and each UU arc uses two, there are at most five UU arcs. Thus $h\ge5$. To obtain the reverse bound we use the individual residue sums in (14).
+
+\subhead{A strict interval for each residue}
+At a simple root $q$ of $a_i$ put $u=\res_q f_i$ and $r=\res_q(Af_i^2)$. Here $u\ne0$ by (11), since $Q_{ij}$ and $a_j$ are units at $q$ for $j\ne i$. Also $Af_i$ is regular with value $r/u$ at $q$. The coefficients of the interpolation cubic are regular there. Comparing terms of order $-2$ in $f_i'=Af_i^3+b f_i^2+\cdots$ and then using (16) gives
+\[
+ -u=ru+b(q)u^2,\qquad
+ uK_i(q)=\frac{2(1+r)}3,\qquad uK_j(q)=\frac{4+r}6\quad(j\ne i). \tag{20}
+\]
+Indeed the $f_i$ term cancels in the expression for $K_i$. It contributes $-r/(2u)$ for each other label. At every root supplied by Lemma 5 the two values in (20) have opposite signs. Thus $(1+r)(4+r)<0$, or
+\[
+ -4<r<-1. \tag{21}
+\]
+
+\subhead{Distinct arcs require distinct quadratics}
+Two different non-UU arcs give distinct simple roots. If both belonged to the same quadratic, they would exhaust its roots and their residues would sum to more than $-8$. This contradicts the sum $-36$ in (14). The assignment of these arcs to the five quadratics is therefore injective, so $h\le5$.
+
+\panel{\key{The count is exact.} There are five UU arcs and five other arcs. The five UU arcs use ten U ends. Since every pole has at most one U end, every pole has exactly one.}
+
+\subhead{Eliminating all S ends}
+Section 8 now forces U and M at each pole, with $z_p=0$. In particular the locally possible arc types SS, SM and MS are excluded by the count over the entire circle. The UU and MM arcs alternate. Write U and M for these two types of arcs from now on.
+
+By injectivity and $h=5$, each quadratic has one simple root on an M arc. Its second root is real and distinct, since the coefficients are real and the first root is simple. All five second roots lie on U arcs, because every root of $D$ is a zero of $A$ and Lemma 5 accounts for every such zero on M arcs.
+
+\cont{The two sums for the same five roots}
+Let $\mathcal Q_{\mathrm M}$ and $\mathcal Q_{\mathrm U}$ be the roots of $D$ on arcs of the two types. Each set contains exactly one root of each quadratic. We make no assumption about the distribution of the five second roots among the U arcs.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\foreach \k in {0,...,9}{
+ \pgfmathtruncatemacro{\nextk}{\k+1}
+ \pgfmathtruncatemacro{\evenk}{mod(\k,2)}
+ \ifnum\evenk=0
+   \draw[sea,very thick] ({90-36*\k}:1.53) arc ({90-36*\k}:{90-36*\nextk}:1.53);
+   \node[sea] at ({72-36*\k}:1.98) {\textbf{M}};
+   \fill[sea] ({72-36*\k}:1.53) circle (.075);
+ \else
+   \draw[ink,thick] ({90-36*\k}:1.53) arc ({90-36*\k}:{90-36*\nextk}:1.53);
+   \node[ink] at ({72-36*\k}:1.98) {U};
+ \fi
+}
+\foreach \k in {0,...,9}{\draw[ink,fill=white,line width=.7pt] ({90-36*\k}:1.53) circle (.064);}
+\node[align=center,ink] at (0,0) {Ten simple\\real poles};
+\node[anchor=west,align=left,text=ink] at (2.65,.9) {Open circles mark roots of $B$.\\[4pt]Green dots mark the five roots in $\mathcal Q_{\mathrm M}$.};
+\node[anchor=west,align=left,text=ink] at (2.65,-.7) {The sign of $B$ reverses at each pole.\\[4pt]The roots in $\mathcal Q_{\mathrm U}$ are omitted.};
+\end{tikzpicture}
+\end{center}
+
+\subhead{Summing by the sign of the sextic product}
+For $q$ a root of $a_i$ write $r_q=\res_q(Af_i^2)$. Taking $j\ne i$ in (11)--(14) gives
+\[
+ A(f_i-f_j)^2=\frac{2}{C_0}\frac{G}{D}T_{ij},\qquad
+ r_q=\frac{2\sqrt{\eta}}{C_0}\sgn(B(q))\,\res_q(G/D). \tag{22}
+\]
+Both $f_j$ and $Af_i$ are regular at $q$, so the left side has residue $r_q$. The numerator of $T_{ij}$ is a nonzero real square there. Thus (14) fixes $T_{ij}(q)$ as $\sqrt{\eta}\,\sgn(B(q))$. The quotient $G/D$ has no other possible poles, and those at the ten roots are at most simple. It is $O(x^{-2})$ at infinity. Its finite residues sum to zero.
+
+As $B$ has even degree, its sign is well defined on the real projective line away from its roots. All ten real roots are simple. Alternation gives a single sign on M arcs and the opposite sign on U arcs. Multiplying (22) by $\sgn(B(q))$ and summing gives the first equality below. The five identities in (14) give the second. Subscripts refer to the two sets of roots just defined.
+\[
+ \sum_{\mathrm M} r_q=\sum_{\mathrm U}r_q,\qquad
+ \sum_{\mathrm M}r_q+\sum_{\mathrm U}r_q=-180,\qquad
+ \boxed{\sum_{\mathrm M}r_q=-90.} \tag{23}
+\]
+\panel{\key{Contradiction.} Each of the five terms in the boxed sum satisfies (21). Their sum must lie in $(-20,-5)$, which excludes $-90$. This rules out completion.\finish}
+
+\sect{Degree bound and verification}
+\subhead{The consequence for binary forms}
+By [1, Theorem 1], the equality $\deg\mathcal V=7n/3$ requires $6\mid n$ and $n\ge30$. At $n=30$ the five singleton factors have degree two and the ten pair factors have degree six. Such a family would complete its own pair factors, contrary to Section 9. This finishes the proof of Theorem 1.\finish
+
+\panel{\key{Next numerical possibility.} At $n=36$ the five positive even singleton degrees sum to 12. Their only profile up to permutation is $(4,2,2,2,2)$. By [1, (1)] there are four sextics at the distinguished label and six octics elsewhere. This count does not settle existence. Degree 42 is excluded by [1, Proposition 2].}
+
+\subhead{What the calculations check}
+The proof uses no search over sextic coefficients. The accompanying scripts test the following finite and symbolic steps.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Calculation & Check\\
+\midrule
+Local square coordinates & 16 nodes and 24 smooth crossings\\
+Exceptional directions & 96 transverse incidences\\
+Intersection matrix & Rank 20 and the diagonal form in (9)\\
+Sign residues modulo four & 1,024 patterns reduced to one\\
+Real signs & All three end types, including zeros at poles\\
+Arc counts & 12,544 local trials and 154,451 cycles of end types\\
+Local expansions & Outside differences and (20)--(23)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The geometric rank bound and the passage from local identities to a global contradiction are mathematical steps. The checks do not establish those steps independently. No bound on unrestricted integer configurations follows here.
+
+\subhead{References}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.70 --- Even Split Degrees and a Lower Bound of Thirty for Five Binary Forms. SD Lab LLC. \bref{10.5281/zenodo.25316015}\par
+[2] Okino, K. (2026). Generative Structural Theory v3.81 --- Two Wronskians and a Lower Bound of 56 Roots for Degree-Thirty Completion. SD Lab LLC. \bref{10.5281/zenodo.25326831}\par
+[3] Elsenhans, A.-S., and Jahnel, J. (2020). Computations with Algebraic Surfaces. In Mathematical Software -- ICMS 2020, Lecture Notes in Computer Science 12097, 87--93. Springer.\newline\mbox{\href{https://doi.org/10.1007/978-3-030-52200-1_8}{https://doi.org/10.1007/978-3-030-52200-1\_8}}\par}
+\end{document}
