@@ -1,0 +1,104 @@
+# Generative Structural Theory v3.153 — Sharp Bounds for the Triple Vandermonde GCD of Five Real Binary Nonics
+
+Preprint • Koji Okino • SD Lab LLC • 27 December 2026  
+DOI 10.5281/zenodo.25626538
+
+The English preprint GST_v3.153_EN.pdf contains 19 pages, 6 sections, 5 theorems, one corollary and 48 numbered displays. The source is paper.tex. PROOF_ja.md contains the Japanese proof with identical numbered displays. The deposit fields and six direct references are in ZENODO.md.
+
+## Results
+
+For five distinct real binary forms of degree nine that include zero and have gcd one, the maximum degree of the gcd of their ten triple Vandermonde products is 18. If this gcd has no real projective root, the maximum is 16. We give integer examples attaining both bounds.
+
+When the differences span a space of dimension three, the maximum is 17. At rank three we realize all 90 pairs of degree and real root count allowed by parity through degree 17, each with a squarefree gcd. At rank four we construct squarefree examples of degree 18 with 8, 14 and 16 real roots. Inverting two plane sextic projections gives uniqueness up to equivalence for two labelled profiles. Of these two, the one with 14 real roots is realizable over a real cubic field and has no rational realization.
+
+For a separate normalized complex scheme with prescribed split degrees, we prove that an endpoint product of minus one forces every scale fiber to have length at most one, including nonreduced fibers.
+
+The previous 964 profile representatives all retain candidates. Theorem 3 rules out 34 more allocations, leaving 54,514 fixed-label assignments in 43,788 orbits. The 29 orbits with real multiplicity two remain open. The zero mask, corresponding to real multiplicity 18, survives in 957 profiles. At degree 18, multiplicities 4, 6, 10, 12 and 18 also remain open. The existence of a geometric scale fiber of length two is still undecided.
+
+## Verification
+
+Extract into a clean directory. Use the Python executable for the environment below, with assertions enabled. No network connection or prior archive is needed for the full replay.
+
+```sh
+python -B code/manifest.py ../GST_v3.153_distribution.zip
+python -B code/replay.py --full
+```
+
+If `PYTHONSAFEPATH` is set, Python may omit the script directory from its import path. For a trusted extraction, keep the setting and add the code directory just for the current command. In a POSIX shell use
+
+```sh
+PYTHONPATH="$PWD/code" python -B code/manifest.py ../GST_v3.153_distribution.zip
+PYTHONPATH="$PWD/code" python -B code/replay.py --full
+```
+
+In PowerShell, use a temporary search path for this process and restore the previous value afterward.
+
+```powershell
+$previousPath = $env:PYTHONPATH
+try {
+    $env:PYTHONPATH = (Resolve-Path -LiteralPath ./code).Path
+    python -B code/manifest.py ../GST_v3.153_distribution.zip
+    if ($LASTEXITCODE -ne 0) { throw "Manifest check failed" }
+    python -B code/replay.py --full
+    if ($LASTEXITCODE -ne 0) { throw "Replay failed" }
+}
+finally {
+    $env:PYTHONPATH = $previousPath
+}
+```
+
+Use the same search path for the optional checks if needed. Avoid isolated mode (`-I`), which ignores `PYTHONPATH`.
+
+The manifest lists 46 digests. With the manifest itself, the ZIP contains 47 files. The manifest command checks the extracted files and compares them with the ZIP if the path is supplied. It checks for extra files, including bytecode caches. Run it before creating other files in the directory. Each replay check writes to standard output, compared in full to the corresponding log in `results/`. Two child processes can run concurrently. Use `--serial` for one at a time. The guard in `code/limit.py` caps each process at 27,500,000,000 bytes where RLIMIT_AS is available. It does not enforce an aggregate cap across processes.
+
+Tested with Python 3.12.16, python-flint 0.9.0, SymPy 1.14.0 and PyMuPDF 1.26.6 with MuPDF 1.26.11. Renderer changes may alter pixel digests. Unicode text files use UTF-8. A single check can be run directly, for example `python -B code/integer153.py`.
+
+
+### Checks in this release
+
+| Script | Scope |
+| --- | --- |
+| sharp153.py | Rebuild (3) and (7) and compare with the expanded rows. Compute both homogeneous gcds and the affine gcds with the point at infinity. Check discriminants and split factors in (4). |
+| spectrum153.py | Check the nine rows in (9), the matrix ranks over the rationals and the same 34-column minor modulo 1009. Enumerate all 90 choices of degree and real multiplicity. Local existence uses the submersion theorem in Section 2. |
+| pencil153.py | Validate marks, sextic inversion, the row divisors and the height equations for profile I. Compare the recovered tuple with (3). |
+| second153.py | Repeat for II, eliminate s and verify the example, the point at infinity and the discriminants in the cubic field. |
+| even153.py | Verify the square identity, exact divisions, ten triple products and all nine split quadratics over the field generated by the positive square root of 105. |
+| orbits153.py | Check the inherited data, permutation invariance, direct orbits and Burnside counts on each profile, mask restrictions and the 29 representatives. |
+| negative153.py | Derive the five equations, eliminate M and check the four small components. Check coprimality of K and L. Verify the large component by two primes, two extra evaluations per prime, local intersection bounds and exact orders in the exceptional fields. |
+| documents.py | Check both proofs, all numbered displays, citation metadata and data totals. |
+| pdf_check.py | Check text, pixels, links, bookmarks, build logs and the reproduction command, including twelve negative controls. |
+
+The full replay adds two checks. The first, extra153.py, works on the positive reciprocal case of v3.152. The new order bound 145 combined with two residue-field computations proves degree 19,085 over the rationals. It shares the new local calculation with negative153.py. The second, integer153.py, checks the integer examples by a separate polynomial implementation using only the Python standard library. It reads the expanded data, takes primitive signed remainders, and counts finite real roots by Sturm's rule. The rows come from the same input forms as sharp153.py.
+
+Use --standard, --supplement or --full with replay.py to select nine, two or all eleven checks. The earlier scale modules are inherited helpers. The present drivers import only the routines used in Section 5. The variable slots m and n denote M and N after specialization. Execute the new drivers in the table to reproduce this version.
+
+### Reading the data
+
+All tables use ASCII, one record per line, without headers.
+
+- integers153.txt has the five forms in (3) followed by the five in (7), in tuple order. Each row gives the ten coefficients of u^i v^(9-i) in increasing order of i, including all zeros.
+- profiles143.txt lists the 964 fixed representatives. Treat all profile words as strings. The first five digits give singleton weights. The next ten give pair weights in lexicographic order.
+- allocations152.txt has 62,232 rows. Each gives the profile, decimal mask, acceptance bit for planes and quadrics, and acceptance bit including cubics. Only weights at least two get a bit, in the same order as the profile, starting at the least significant bit. A set bit denotes a nonreal pair. This release imports the sign results of v3.152. To recover the final set, require the last bit of acceptance, exclude mask 511 of 000002222222220 and retain only mask 16 for 210001211333010 and mask 6 for 211001111003133.
+- pencils152.txt gives the profile, center, plane degree, mark weights in decreasing order and degree of the pencil for each of the 32 centers.
+- minimum153.txt lists all 29 candidate orbits with real multiplicity two. The four fields are the profile, least mask in the orbit, orbit size and comma-separated split:real-multiplicity entries. A 2 on a split permits either two distinct real roots or one double root. These are candidates for further study.
+
+### Optional provenance checks
+
+Put the original distribution ZIPs of v3.140, v3.141, v3.143, v3.148, v3.151 and v3.152 in a sibling directory named priors, keeping their original names such as GST_v3.152_distribution.zip.
+
+~~~sh
+python -B code/priors153.py ../priors
+~~~
+
+This compares six archive digests, 254 internal digests, 283 bilingual displays, ten unchanged files and selected statements. The check uses the prior results as inputs and does not reprove them. Its recorded output is results/priors153.log.
+
+### Typesetting
+
+For two fresh two-pass pdfLaTeX builds, choose a new external directory. The reference version is pdfTeX 1.40.26. Use the same fonts and packages for a strict comparison.
+
+```sh
+python -B code/rebuild.py ../build153
+python -B code/pdf_check.py ../build153
+```
+
+The standalone and enclosed PDFs are identical. The distributed PDF includes additional provenance metadata separate from the typeset pages. Compare the two builds byte for byte with each other and with the recorded TeX output. Compare the distributed PDF with them by text and RGB rendering at 100 and 200 dpi on all pages. The original reference hashes and page digests are in `results/pdf_check.json`. With a different TeX environment, `python -B code/pdf_check.py --visual ../build153` permits a mismatch against the recorded TeX binary only after the two fresh builds agree with each other and all text and render checks pass.

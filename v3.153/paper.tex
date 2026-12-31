@@ -1,0 +1,754 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=29mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{colortbl}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.153 — Sharp Bounds for the Triple Vandermonde GCD of Five Real Binary Nonics},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25626538},pdfkeywords={Binary forms, Vandermonde products, Sharp bounds, Real projective roots, Plane sextics, Birational projections, Scale fibers, Resultants}}
+% Preserve large parentheses when the PDF is copied as text.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.153}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 27 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{7pt}\setlength\emergencystretch{1.5em}\linespread{1.22}\raggedbottom\renewcommand{\arraystretch}{1.22}
+\setlength\abovedisplayskip{9pt}\setlength\belowdisplayskip{9pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{\mbox{DOI #1}}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Res}{\operatorname{res}}
+\hyphenation{dif-fer-en-tial real non-ic non-ics}
+\setcounter{MaxMatrixCols}{13}\begin{document}
+\righthyphenmin=3\relax\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax
+\frenchspacing\clubpenalty=9000\widowpenalty=9000\displaywidowpenalty=9000
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.153\par}
+
+{\sffamily\bfseries\color{ink}\fontsize{15}{19}\selectfont Sharp Bounds for the Triple Vandermonde GCD\\of Five Real Binary Nonics\par}
+\medskip
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25626538}\par}
+
+\subhead{Abstract}
+
+{\small For five distinct real binary forms of degree nine that include zero and have gcd one, the maximum degree of the gcd of their ten triple Vandermonde products is 18. If this gcd has no real projective root, the maximum is 16. We give integer examples attaining both bounds.
+
+When the differences span a space of dimension three, the maximum is 17. At rank three we realize all 90 pairs of degree and real root count allowed by parity through degree 17, each with a squarefree gcd. At rank four we construct squarefree examples of degree 18 with 8, 14 and 16 real roots. Inverting two plane sextic projections gives uniqueness up to equivalence for two labelled profiles. Of these two, the one with 14 real roots is realizable over a real cubic field and has no rational realization.
+
+For a separate normalized complex scheme with prescribed split degrees, we prove that an endpoint product of minus one forces every scale fiber to have length at most one, including nonreduced fibers.}
+
+\subhead{Scope}
+
+Sections 1--4 concern real binary forms. Section 5 uses a separate complex scheme. Its endpoint variables are independent of the source coordinates used in the first four sections.
+
+\subhead{Guide to the proofs}
+
+\begingroup\small\sffamily
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lrr@{}}
+\toprule
+\key{Theorem}&\key{Main step}&\key{Equations}&\key{Pages}\\
+\midrule
+1&Integer examples at both bounds&(1)--(7)&2--3\\
+2&Independent variation of the roots&(8)--(11)&4--5\\
+3&Recovering two plane sextics&(12)--(30)&6--11\\
+4&An all-even example and orbit counts&(31)--(36)&12--13\\
+5&Negative reciprocal endpoints&(37)--(48)&14--18\\
+\bottomrule
+\end{tabular*}
+\endgroup
+
+\smallskip
+{\small References and reproducibility appear on page 19.}
+
+
+\sect{Two sharp bounds}
+
+Let $F_1,\ldots,F_5$ be distinct real binary nonics, one of them zero, with gcd one. All gcds of forms are taken up to nonzero constants. We study
+
+{\small
+\[
+D=\gcd_{i<j<k}(F_i-F_j)(F_j-F_k)(F_k-F_i),\qquad d=\deg D.\tag{1}
+\]}
+
+\panel{\key{Theorem 1.} The maximum of $d$ is 18. Under the additional requirement that $D$ have no real projective root, it is 16. Both maxima occur over the integers with $D$ squarefree.}
+
+\key{Proof.} The two upper bounds are [1] and [5, Theorem 1]. We first give an example for 18. In coordinates $(u:v)$, homogenize the following quadratics and cubics with $t=u/v$.
+
+{\small
+\[
+\begin{aligned}
+ A&=t^2-16t-10,& B&=8t^2-61t-20,\\
+ C&=6t^3-22t^2-45t-10,& E&=12t^3-104t^2-195t-30,\\
+ G&=12t^3-55t^2-48t-30.
+\end{aligned}\tag{2}
+\]}
+
+Take the five forms below. Their factorizations exhibit distinct entries. The first two are coprime by polynomial division.
+
+{\small
+\[
+\begin{aligned}
+ F_1&=-4(u+v)(u+3v)(2u-5v)CE,\\
+ F_2&=-2u(3u+4v)ABG,\\
+ F_3&=-49uv(u+3v)(4u-3v)AC,\\
+ F_4&=-v(u+3v)ABE,\qquad F_5=0.
+\end{aligned}\tag{3}
+\]}
+
+A label denotes one block of a partition into two blocks. For example, $24$ separates indices $2,4$ from $1,3,5$. The next table gives a divisor of every difference within either block.
+
+{\footnotesize
+\[
+\begin{array}{c|cccccccccc}
+ &1&2&12&13&14&15&23&24&25&35\\\hline
+ &A&u+3v&v&B&u&u+v&E&C&G&4u-3v
+\end{array}\tag{4}
+\]}
+
+For example $F_2-F_4=-3(u+v)(4u-3v)ABC$, and $C$ divides $F_1,F_3$ as well. The same divisions in the other columns have zero remainder. The factors are pairwise coprime. Every triple has two indices in one block, so their product divides $D$.
+
+\cont{A construction without real roots}
+
+The product already has degree 18. The discriminants in the order $A,B,C,E,G$ show that only $G$ has a nonreal pair.
+
+{\small
+\[
+\begin{gathered}
+ D=uv(u+v)(u+3v)(4u-3v)ABCEG,\\
+ (296,\ 4361,\ 1574780,\ 497295120,\ -28293384).
+\end{gathered}\tag{5}
+\]}
+
+Thus (3) gives sixteen distinct real roots of $D$, including $(1:0)$. One can also compute the gcd directly. At $v=1$ the Euclidean algorithm on the ten products gives the monic associate of (5) of degree 17. Their largest affine degree is 26, which accounts for one more root at infinity.
+
+\key{A gcd identity.} For coprime nonics $a,b$ and a nonic $c$ giving distinct entries, we have
+
+{\small
+\[
+ (F_1,F_2,F_3,F_4,F_5)=(a,b,a+b,c,0)
+ \quad\Longrightarrow\quad D=\gcd(ab,c(c-a-b)).\tag{6}
+\]}
+
+The triples $(0,a,b)$ and $(0,a,a+b)$ imply $D\mid ab$ since $a-b$ and $a+b$ are coprime. Now use $(0,c,a+b)$ and $\gcd(ab,a+b)=1$. Conversely, modulo any prime power in the indicated gcd, precisely one of $a,b$ vanishes. The other is a unit locally, as is $a+b$. Thus $c$ equals either zero or $a+b$ modulo that power. Each triple has a congruent pair.
+
+\key{Degree sixteen.} Use the following forms in (6).
+
+{\small
+\[
+\begin{gathered}
+ U=u^4+v^4,\quad V=2U-u^4,\quad S=U-u^3v,\quad T=U+(u+v)u^3,\\
+ a=(u+v)SV,\qquad b=(u-2v)UT,\qquad c=(3u+2v)SU,\\
+ c-a-b=vVT,\qquad D=UVST.
+\end{gathered}\tag{7}
+\]}
+
+Indeed $|u^3v|<U$ off the origin, so all four quartics are positive. They are squarefree by differentiation. Subtracting suitable multiples in each pair leaves only products of real linear forms, proving coprimality. The four residual linear factors are distinct. The equality for $c-a-b$ follows by expansion. Both homogeneous gcds are checked directly in \texttt{sharp153.py}. \finish
+
+\sect{Degrees below eighteen}
+
+Write $\rho$ for the total multiplicity of the real projective roots of $D$ and call the dimension of the span of the differences the rank.
+
+\panel{\key{Theorem 2.} At rank three the maximum degree is 17. Every pair $0\le\rho\le d\le17$ with $d-\rho$ even occurs at rank three with $D$ squarefree. At $d=17$ all nine pairs occur over the integers.}
+
+\key{Proof.} By [1] and [6, Theorem 1], degree 18 requires rank four and larger degrees are impossible. In (6) take
+
+{\small
+\[
+\begin{aligned}
+ U&=v^4+\sum_{j=0}^3 c_j u^{4-j}v^j,& V&=2U-u^4,\\
+ S&=U-u^3v,& T&=U+u^4,\\
+ a&=uSV,\quad b=(u-2v)UT,& c&=3uSU.
+\end{aligned}\tag{8}
+\]}
+
+Again $c-a-b=vVT$. For each row the coefficient matrix of $a,b,c$ has rank three, $ab$ is squarefree and both $c$ and $vVT$ are nonzero at $(2:1)$. Thus $D=uSVUT$. The table also gives the rank of the differential defined on the next page.
+
+{\footnotesize
+\[
+\begin{array}{c|rrrr|rr|r}
+ i&c_0&c_1&c_2&c_3&\rho&(17-\rho)/2&\operatorname{rank}\\\hline
+ 0&1&0&0&0&1&8&34\\
+ 1&1&4&6&2&3&7&34\\
+ 2&1&5&5&1&5&6&34\\
+ 3&2&-2&1&-2&7&5&34\\
+ 4&-5&-6&1&5&9&4&34\\
+ 5&1&2&-1&-6&11&3&34\\
+ 6&-2&-3&3&4&13&2&34\\
+ 7&6&-3&-6&2&15&1&34\\
+ 8&4&2&-6&0&17&0&34
+\end{array}\tag{9}
+\]}
+
+All these checks use rational arithmetic. For the real count, apply Sturm's rule at $v=1$ to the squarefree product of degree 17. No point at infinity is missing. The additional root of $ab$ is the excluded point $(2:1)$.
+
+\cont{Moving the roots independently}
+
+Perturb $a,b,c$ as arbitrary real nonics. In the chart $(u:v)=(z:3z+1)$ the 17 marked roots are finite in every row. Group them according to the following factors $g$. At each marked root $\zeta$ evaluate the two corresponding forms $f,h$.
+
+{\small
+\[
+\begin{array}{c|cccc}
+ g&uS&V&U&T\\\hline
+ f&a&a&b&b\\
+ h&c&c-a-b&c&c-a-b
+\end{array}\tag{10}
+\]}
+
+Regard the evaluations as a real map of the 30 coefficients and 17 root coordinates. Use one real variable per real root and two per conjugate pair, moving the conjugates together. The target has real dimension 34. Its value at the starting point is zero.
+
+All 17 root velocities have the form $q(\zeta)$ for a unique real polynomial of degree at most 16, by interpolation and conjugation. Identify the target for a group with two copies of $\mathbb R[z]/(g)$ by evaluation at the distinct roots. The differential is then
+
+{\small
+\[
+ (\delta a,\delta b,\delta c,q)\longmapsto
+ \left((\delta f+qf',\ \delta h+qh')\bmod g\right)_{g=uS,V,U,T}.\tag{11}
+\]}
+
+To reproduce the last column of (9), use powers $1,z,\ldots,z^9$ in each of the first three slots and $1,z,\ldots,z^{16}$ in the fourth. Stack the low to high coefficients of the eight remainders. Exact elimination on this $34\times47$ matrix gives full row rank in all nine cases.
+
+For a shorter check, take columns $0$ through $28$ and $33$ through $37$, numbered from zero as in (11). For each $g$ take $f$ before $h$. All denominators are units modulo 1009. The determinants in row order give $807,979,668,148,894,744,267,195,973$.
+
+By the submersion theorem we may prescribe nearby outputs. Keep every first value zero. Give the second value zero at retained roots and a small nonzero real value at the others, respecting conjugation. The other factor of $c(c-a-b)$ stays nonzero at each marked root since $a+b$ was a unit there. At the root of $ab$ near $(2:1)$, both factors of $c(c-a-b)$ remain nonzero. Thus this eighteenth root stays outside $D$.
+
+Simplicity, coprimality, distinctness and rank three persist locally. The 18 disjoint root neighborhoods exhaust $ab$. For $k=(d-\rho)/2$, take row $8-k$, retain all $k$ pairs and any $\rho$ of its $17-2k$ real roots. This realizes all 90 pairs. \finish
+
+\sect{Two rigid sextic projections}
+
+At a root of $D$ there are exactly two values of the $F_i$ in a local trivialization. Three would contradict (1), and one would contradict primitivity. Differences inside each block vanish to at least the order of $D$ there, by adjoining an index from the other block. Collect the corresponding powers into a split factor $D_B$ for each smaller block $B$ as in [6, (4)--(6)].
+
+List $\deg D_B$ for $1,2,3,4,5$, then $12,13,14,15,23,24,25,34,35,45$. Fix the labels. Subtract the designated entry from each form. Compare these tuples up to common scaling by a nonzero real number and a real projective change of source.
+
+\panel{\key{Theorem 3.} Each of the two labelled profiles below has a unique real realization up to this equivalence. Both have squarefree $D$. Profile I is realized by (3). Profile II is realized over a real cubic field and has no realization over $\mathbb Q$.}
+
+{\small
+\[
+\begin{array}{c|c|c|c|c}
+ &(\deg D_B)_B&J&\text{zero entry}&\rho\\\hline
+ \mathrm{I}&\mathtt{210001211333010}&D_{24}&5&16\\
+ \mathrm{II}&\mathtt{211001111003133}&D_{25}&4&14
+\end{array}\tag{12}
+\]}
+
+\key{Proof.} These are the two centers with mark weights $33321111$ in [5, Theorem 4]. Subtract the indicated entry. The original zero ensures that this preserves primitivity. For the projected coordinates and the height $H$ write
+
+{\small
+\[
+\begin{array}{c|ccccc}
+ \mathrm{I}&JX&H+JZ&JY&H&0\\
+ \mathrm{II}&JX&H+JZ&JY&0&H
+\end{array}\tag{13}
+\]}
+
+The projected triple is primitive. In fact the simultaneous vanishing of the three differences before division gives precisely the center split, and their minimum order there equals the order of $D$ by (1). Thus $(X,Y,Z)$ consists of sextics. By [4, Theorem 4] it maps the source birationally to an integral plane sextic.
+
+\cont{Recovering a line from eight marks}
+
+A row gives a mark $q$ and entries $B:h$. Modulo $D_B$, the triple is proportional to $q$ and $H=hJ$ times its first nonzero coordinate, meaning the coordinate of the triple in the first nonzero position of $q$. This follows by inserting the indicator of $B$ into (13).
+
+{\footnotesize
+\[
+\begin{array}{c|cc|cc}
+ b&q_{\mathrm I}&B:h&q_{\mathrm{II}}&B:h\\\hline
+ 3&(0,1,1)&23:0&(0,1,-1)&35:1\\
+ 3&(1,0,0)&1:0,\ 35:1&(1,0,0)&1:0,\ 34:1\\
+ 3&(1,1,-1)&25:1&(1,1,1)&45:0\\
+ 2&(1,1,0)&13:0&(0,1,0)&3:0,\ 14:1\\
+ 1&(0,0,1)&2:0&(0,0,1)&2:0\\
+ 1&(0,1,0)&15:1&(1,0,-1)&15:1\\
+ 1&(1,0,-1)&14:1&(1,0,1)&12:0\\
+ 1&(1,0,1)&12:0&(1,1,0)&13:0
+\end{array}\tag{14}
+\]}
+
+Let $T_q$ be the product of the split factors in a row. Its degree $b$ is the multiplicity of the image at $q$ by [5, Theorem 4]. Indeed these lower bounds use all ten units of arithmetic genus. On the normalization the common divisor of the three entries of $(X,Y,Z)\times q$ therefore has degree $b$, as seen by pulling back a general line through $q$. It equals $T_q$.
+
+In each case we give three plane sextics $U,V,W$ vanishing to order at least $b$ at each mark. On substitution of the parametrization, each is divisible by
+
+{\small
+\[
+ \mathcal T=\prod_q T_q^{\,b},\qquad \deg\mathcal T=3\cdot9+4+4=35.\tag{15}
+\]}
+
+The quotients are linear. In both cases $V/W$ reduces to a quotient of nonproportional quadrics, hence cannot be constant on the sextic. Use the last two quotients as new source coordinates $u,v$. The first becomes a linear form $x$ in $u,v$.
+
+\cont{Two explicit inverse transformations}
+
+\key{Profile I.} Define the plane forms, then the return map $\Phi$ in coordinates $(x,u,v)$.
+
+{\footnotesize
+\[
+\begin{gathered}
+ A_0=X-Y+Z,\quad B_0=3XY-XZ-3Y^2+2YZ+Z^2,\quad C_0=2X-Y+Z,\\
+ U=-3X(Y+Z)^2 A_0B_0,\quad V=-6YZ(Y+Z)A_0 C_0^2,\quad W=2YZ C_0^2B_0,\\
+ P=3x(u+v)^2+4u^2v+6uv^2,\qquad Q=x(u+v)(u-3v)+2u^2v,\\
+ R=3x(u+v)^2+2u^2v,\qquad S=x(u+v)+uv,\\
+ \Phi=\big(-x(u+v)(u+3v)P,\ uv(u+3v)Q,\ -3(u+v)SQ\big).
+\end{gathered}\tag{16}
+\]}
+
+\key{Profile II.} The analogous formulas are
+
+{\footnotesize
+\[
+\begin{gathered}
+ A_0=X-Z,\qquad B_0=3XY-XZ-YZ-Z^2,\qquad C_0=2X-Y-Z,\\
+ U=-3(X-Y)A_0(Y+Z)^2 B_0,\quad V=2YZ C_0^2 B_0,\quad W=-6YZ A_0(Y+Z)C_0^2,\\
+ P=3x(u+v)^2+2uv^2,\qquad Q=x(u+v)(3u-v)-2uv^2,\\
+ R=P+6u^2v+2uv^2,\qquad S=x(u+v)+uv,\\
+ \Phi=\big(-(3u+v)SP,\ uv(3u+v)Q,\ -3(u+v)SQ\big).
+\end{gathered}\tag{17}
+\]}
+
+Translation to each mark verifies the asserted orders. Substitution and factoring give $\Phi(U,V,W)=c(X,Y,Z)\,(X,Y,Z)$, where every irreducible factor of the nonzero polynomial $c$ has degree at most two. Hence $c$ does not vanish identically on our sextic. On the recovered line, $\Phi$ and the primitive triple have degree six and agree projectively. The proportionality factor is constant and can be absorbed into $J$.
+
+In the order of (14) the row products $T_q$ are, up to constants,
+
+{\small
+\[
+ \begin{array}{c|cccccccc}
+ \mathrm I&P&Q&R&S&u+3v&u+v&u&v\\
+ \mathrm{II}&P&Q&R&S&3u+v&u&v&u+v
+ \end{array}\tag{18}
+\]}
+
+To check the orders one expands at $(X,Y,Z)=q+(\alpha,\beta,\gamma)$ and takes the least total degree. Only four orders exceed $b$. In I, $V$ has order two at row 7 and $W$ at row 8. In II, $V$ has order two at row 6 and $W$ at row 7. Each displayed form in (18) divides $\Phi\times q$ even before restriction. None vanishes identically on the line, since that would give constant image. The degrees are $b$, proving equality with the row products, including multiplicities.
+
+\cont{The height for profile I}
+
+Work at $v=1$ and write $t=u/v$. Let $r$ be the root of the linear split $35$ in $Q$. By (18) it is finite and outside $0,-1,-3$. Also $Q(3)=18$. The equation $Q(r)=0$ fixes $x(r)$. The zero heights in (14) supply factors of total homogeneous degree nine, so rescale the tuple to obtain
+
+{\small
+\[
+ x=a(t-r)-\frac{2r^2}{(r+1)(r-3)},\qquad
+ H=P\frac{Q}{t-r}S(t+3).\tag{19}
+\]}
+
+The factor $v$ of $H$ is implicit here and in profile II. Evaluating $H/Y,H/X,H/X$ respectively at $-1,0,r$ yields
+
+{\small
+\[
+ J(-1)=\frac{2}{r+1},\qquad J(0)=-\frac{3x(0)}r,\qquad
+ J(r)=-\frac{(r+3)Q'(r)}{2r}.\tag{20}
+\]}
+
+At $r$ we evaluate $Q/(t-r)$ by differentiation. Modulo $R$, (14) requires $H=JY$. Cancel the units $Q,t+3$ to get $t(t-r)J=PS$. Here $P\equiv2t(t+3)$ and $3(t+1)S\equiv t(t+3)$. Cancel $t$ and use $\deg_t R=3$ from (18). This yields a polynomial $L$ of degree at most two.
+
+{\small
+\[
+\begin{aligned}
+ 3(t+1)(t-r)J-2t(t+3)^2&=R L,\\
+ L(-1)=4,\quad L(0)=3,\quad L(r)&=\frac{(r+3)(r-3)}{2r}.
+\end{aligned}\tag{21}
+\]}
+
+These three values follow by substitution using (20). Interpolate $L=3-t+3(r-3)t(t+1)/(2r^2)$ and divide in (21) to recover $J$. Its discrepancies from the required values at $-1,r$ are
+
+{\small
+\[
+ \frac{4r-3}{r^2},\qquad
+ \frac{(r+3)\big(a(r+1)^2(r-3)-2r^2\big)}{r(r+1)}.\tag{22}
+\]}
+
+Both must vanish. Thus $r=3/4$, $a=-8/49$ and $J=8C/49$ with $C$ from (2). Multiplying (13) by $49^3/16$ now gives exactly (3). No simplicity assumption entered the reconstruction.
+
+\cont{The height for profile II}
+
+In (17) let $r,s$ be the roots of splits $34,14$ in $Q,S$ respectively. By (18) they are distinct, finite and outside $0,-1,-1/3$. Also $r\ne1/3$ by $Q(1/3)\ne0$. Determine the linear form $x$ by two values, then use the zero heights to fix the common scalar.
+
+{\small
+\[
+\begin{gathered}
+ x(r)=\frac{2r}{(r+1)(3r-1)},\qquad x(s)=-\frac{s}{s+1},\\
+ A=\frac{Q}{t-r},\qquad B=\frac{S}{t-s},\qquad H=ABR(3t+1)(t+1).
+\end{gathered}\tag{23}
+\]}
+
+At $0,r,s$ the conditions are obtained from $H/X,H/X,H/Y$ respectively.
+
+{\small
+\[
+\begin{gathered}
+ J(0)=\frac{x(0)}{rs},\qquad J(r)=-\frac{Q'(r)(r+1)(3r+1)}{2(r-s)},\\
+ J(s)=\frac{S'(s)(s+1)(3s+1)}{s-r}.
+\end{gathered}\tag{24}
+\]}
+
+Modulo $P$, cancel $Q(3t+1)$ in $H=JY$ after clearing denominators. Then $t(t-r)(t-s)J=RS(t+1)$. We have $R\equiv2t(3t+1)$ and $3(t+1)S\equiv t(3t+1)$. As $t$ is invertible and $\deg_t P=3$, we obtain
+
+{\small
+\[
+\begin{gathered}
+ 3(t-r)(t-s)J-2t(3t+1)^2=PL,\qquad\deg L\le2,\\
+ L(0)=1,\qquad L(r)=-\frac{(3r+1)(3r-1)}2,\qquad L(s)=2(3s+1).
+\end{gathered}\tag{25}
+\]}
+
+The second line follows from the first by evaluation. It uniquely determines $L$ and hence $J$. Division is exact since the numerator vanishes at $r$ and $s$. After subtracting the last two required values in (24) we get, with $F,G$ given on the next page,
+
+{\small
+\[
+ -\frac{2(3r+1)F}{3s(r-s)^2(3r-1)},\qquad
+ -\frac{(3s+1)G}{6r(r+1)(r-s)^2(3r-1)}.\tag{26}
+\]}
+
+All displayed denominators and both prefactors are nonzero by the separation of the split divisors. We therefore need $F=G=0$.
+
+\cont{The cubic field and verification}
+
+Expansion of (26) and a four by four Sylvester determinant give
+
+{\footnotesize
+\[
+\begin{aligned}
+ F&=(9r^2-1)s^2+(12r^2+2r)s+2r^2,\\
+ G&=(27r^4+72r^3+42r^2-16r-1)s^2\\
+  &\quad +(12r^3+32r^2-4r)s+12r^4+8r^3+8r^2,\\
+ \operatorname{Res}_s(F,G)&=108r^4(r+1)^2(3r+1)^3 m(r),\\
+ m(r)&=17r^3-3r^2+3r-1.
+\end{aligned}\tag{27}
+\]}
+
+The rational root test and discriminant $-6912$ give an irreducible cubic with one real root, in $(0.28,0.29)$. Over $\mathbb Q[r]/(m)$ the polynomial $[s^2]G\cdot F-[s^2]F\cdot G$ has degree one in $s$. Its root solves both equations and is
+
+{\small
+\[
+ s=(187r^2+18r+37)/10.\tag{28}
+\]}
+
+For existence take this real pair. Compute $x,H$ by (23), $J$ by (25) and $(X,Y,Z)=\Phi$ by (17). Homogenize (13) to degree nine. The following exact checks in the cubic field use reduction by $m$ throughout. The entries are distinct with gcd one and maximum affine degree nine. The ten triple products have maximum affine degree 26, so the common order at infinity is $27-26=1$. This root belongs to split $12$. The affine gcd is squarefree of degree 17. Restoring $v$ gives
+
+{\small
+\[
+ D=PQRST,\qquad T=J(3u+v)uv(u+v).\tag{29}
+\]}
+
+Reduction of all differences modulo the indicated split factors gives exactly (14), with $v$ checked by the leading coefficients. The discriminants of $A,P,R,J$ are respectively
+
+{\footnotesize
+\[
+\begin{gathered}
+ (26911r^2+3360r+5443)/72,\qquad -(51731r^2+5304r+10587)/2,\\
+ (36873r^2+3812r+7627)/2,\qquad (6790157r^2-9445694r+1832949)/5184.
+\end{gathered}\tag{30}
+\]}
+
+The signs are $+,-,+,-$ on the isolating interval, giving a nonreal pair at each of $35,25$. Finally, for rational input the single root of split $34$ is rational by Galois invariance. The recovered parameter $V/W$ is defined over $\mathbb Q$, even after cancelling base factors. Its value $r$ cannot satisfy the irreducible cubic. \finish
+
+\sect{The all-even profile and orbit counts}
+
+\panel{\key{Theorem 4.} The profile $\mathtt{000002222222220}$ occurs with eight distinct real roots and five nonreal pairs. Among the allocations in [5], imposing Theorem 3 leaves 54,514 assignments, or 43,788 up to label permutations preserving the profile. At $\rho=2$ there are still 29 candidate orbits.}
+
+\key{Proof.} Put $w=\sqrt{105}>0$. Use affine polynomials in $t$ and homogenize the final five entries to degree nine. All triples of indices $(i,j,k)$ below are cyclic permutations of $(1,2,3)$.
+
+{\footnotesize
+\[
+\begin{gathered}
+ f=\left(t+1,t-\frac{w+5}2,\frac{5w-63}8\right),\qquad
+ g=\left(\frac{5w+63}8,t+\frac{5-w}2,t-1\right),\\
+ N=t^2-64,\qquad K=63t^3-33wt^2+525t+5w,\\
+ X_i=f_jg_k-f_kg_j,\qquad X=X_1X_2X_3,\qquad S_i=X_i^2 f_i g_i,\\
+ C_i=S_i+\tfrac12(S_1+S_2+S_3+X),\qquad P_i=C_jC_k/N,\qquad H=XK/4,\\
+ F_i=(P_j+P_k-P_i+H)/2,\qquad F_4=H,\qquad F_5=0.
+\end{gathered}\tag{31}
+\]}
+
+The construction uses the identity $(NK)^2=(E+X)^2-64E\prod_i f_i g_i$ where $E=2\sum_i S_i+X$. Using $w^2=105$ gives $t-8\mid C_1$, $N\mid C_2$ and $t+8\mid C_3$. Thus each $P_i$ is a polynomial and $N^2\mid C_1C_2C_3$. The five entries are distinct with gcd one and maximum degree nine. The ten products have maximum degree 27, so infinity contributes nothing. Their squarefree gcd is
+
+{\small
+\[
+ D=X C_1 C_2 C_3/N^2,\qquad \deg D=18.\tag{32}
+\]}
+
+For each pair $ij$ with complement $abc$, take the gcd of $D,F_i-F_j,F_a-F_b,F_a-F_c$. It is one for $45$. The other nine gcds are quadratics whose product gives (32), with discriminant signs
+
+{\small
+\[
+ \begin{array}{c|ccccccccc}
+ ij&12&13&14&15&23&24&25&34&35\\\hline
+ \operatorname{sgn}&-&-&+&-&+&-&+&+&-
+ \end{array}\tag{33}
+\]}
+
+For example the monic factor at $13$ is $t^2+20$. At $23$ it is $t^2+(35-9w)t/8+55-5w$. Signs of opposite terms in $a+bw$ are resolved by comparing $a^2$ and $105b^2$. This verifies the claimed distribution.
+
+\cont{Counting allocations up to relabelling}
+
+Use the 964 representatives of [2] and the sign test results of [5, Theorem 3]. As weights are at most three, a weight of two or three admits one bit indicating a nonreal pair. List these bits in profile order, starting with the least significant bit. For each profile let $G$ be its stabilizer in the 120 permutations and $\Omega$ the set of masks at a given stage.
+
+Verify invariance, take the least mask in each orbit and compare with the fixed point formula. The two counts agree for each profile at every stage.
+
+{\small
+\[
+ |\Omega/G|=\frac1{|G|}\sum_{\sigma\in G}
+ \#\{m\in\Omega:\sigma m=m\}.\tag{34}
+\]}
+
+{\small
+\[
+ \begin{array}{l|rr}
+ &\text{fixed labels}&\text{orbits}\\\hline
+ \text{initial}&62232&50358\\
+ \text{linear and quadratic}&54571&43843\\
+ \text{including cubic}&54549&43823\\
+ \rho\ge2&54548&43822\\
+ \text{including Theorem 3}&54514&43788
+ \end{array}\tag{35}
+\]}
+
+Profiles I and II have trivial stabilizers. Of 24 surviving masks for I, only mask 16 remains. Of 12 for II, only mask 6 remains. This removes 34 orbits. The all-even stabilizer has order 12. Its 512 masks reduce to 511 by the real root requirement, leaving 73 orbits. Example (31) has mask 299. We claim no uniqueness for this example.
+
+For $\rho=2$, group assignments by the weights of the splits carrying real roots. The counts are
+
+{\small
+\[
+ \begin{array}{c|rr}
+ \text{weights}&\text{fixed labels}&\text{orbits}\\\hline
+ 2&9&2\\
+ (1,1)&14&14\\
+ (1,3)&13&13
+ \end{array}\tag{36}
+\]}
+
+The first row belongs entirely to the all-even profile, with representatives $23,35$. The 36 masks span 28 profiles. None has one of the 32 centers listed in [5]. All 964 profiles retain a mask. For $\rho=18$ the zero mask survives in 957 profiles. These counts give necessary conditions only. \finish
+
+\sect{Negative reciprocal endpoints}
+
+We return to the normalized complex scheme and direction map of [2, (1)--(3)], retaining all open conditions. In particular $uvxpyq\ne0$.
+
+\panel{\key{Theorem 5.} If $uv=-1$, every geometric scale fiber has length at most one. This includes nonreduced fibers.}
+
+\key{Proof.} By [2, Theorem 1] it suffices to exclude length two. Assume length two. By [4, Theorem 2] we have $u^2\ne v^2$, so $u^2\ne\pm1$. Normalize $K_0=5$ by [3, Theorem 2]. In [3, (19)] set $v=-1/u$, $m=M/u$, $n=uN$ and write $\Delta=u^2+1$.
+
+{\small
+\[
+\begin{aligned}
+ux&=4u+(2u-1)M,&up&=2u^2+u+\Delta M,\\
+y&=4-(u+2)N,&uq&=u-2+\Delta N.
+\end{aligned}\tag{37}
+\]}
+
+Use [3, (23)--(24)] before diagonal specialization. As in [5, (14)], the kernel vector contains 1 and the scale, a basis of the quadratic scale algebra even at a double scale. Its two coefficient columns are independent, giving rank at most seven. Thus the three direction equations and two minors give five vanishing polynomials after substitution. Number the columns from zero.
+
+{\small
+\[
+\begin{aligned}
+(K,L,J)&=(u^{13}K_{01},u^{14}K_{02},u^{17}K_{12}),\\
+(V,W)&=(u^{18}\det T_2^{\widehat5},u^{17}\det T_2^{\widehat8})/(xy).
+\end{aligned}\tag{38}
+\]}
+
+Their degrees in $(u,M,N)$ are $(26,5,5)$, $(28,6,6)$, $(34,7,7)$, $(36,9,9)$ and $(34,8,8)$. For each $F$ of $u$-degree $d$, direct expansion gives $u^dF(-1/u,-N,-M)=\pm F$ with signs $+,-,+,+,-$ in order. This exchange swaps $(x,p)$ and $(y,q)$ in (37), preserving $xypq\ne0$ and $(x-p,y-q)\ne(0,0)$.
+
+\cont{Five factors after eliminating M}
+
+Set $a=u-1$, $b=u+1$, $j=3u+1$. The following polynomials are irreducible over $\mathbb Q$.
+
+{\footnotesize
+\[
+\begin{gathered}
+ A=u^2-u+1,\quad U=u^2+u+1,\quad C=u^2-u-1,\quad E=u^2+u-1,\\
+ B=u^3+u^2-1,\qquad T=u^3-u+1,\\
+ P=u^7-u^6-u^5-2u^4+u^3+2u^2+4u+5,\qquad R=u^7 P(-1/u).
+\end{gathered}\tag{39}
+\]}
+
+Exchange interchanges the zero sets in each pair $(A,U)$, $(B,T)$, $(P,R)$ and $(u-3,j)$. It preserves the zero sets of $C,E$ separately. Write $[F,Z]=\operatorname{Res}_M(F,Z)$ and $\doteq$ for equality up to a nonzero rational factor.
+
+{\footnotesize
+\[
+\begin{gathered}
+ {}[K,L]\doteq u^{11}ab^2(u-3)\Delta A^5 C^8(D_5D_{14})^2D_{10}D_{24}D_{152},\\
+ G\doteq[K,V]/(12500000u^{12}),\qquad H\doteq[K,W]/(12500000u^{14}).
+\end{gathered}\tag{40}
+\]}
+
+Direct computation gives $\gcd(K,L)=1$ in $\mathbb Q[u,M,N]$. We compute full Sylvester determinants as in [5, (16)]. Set $u=z$, $N=z^\beta$, where $\beta$ exceeds the Sylvester bound on the degree in $u$ by one. The three bases are $297,415,379$, so the exponents decode uniquely. A common finite root still forces vanishing when a degree drops. The primitive irreducible factors $D_i$ in increasing index order have bidegrees $(5,2)$, $(10,2)$, $(14,3)$, $(24,5)$, $(152,30)$ in $(u,N)$. The polynomials $G,H$ have bidegrees $(354,75),(314,68)$ and both vanish at a solution. We use primitive integral representatives of $D_i,G,H$ for all reductions.
+
+Put $R_i=\operatorname{Res}_N(D_i,G)$ and $S_i=\operatorname{Res}_N(D_i,H)$. Exact polynomial remainders give the first four gcds up to constants.
+
+{\footnotesize
+\[
+\begin{array}{c|rr|l}
+ i&\deg R_i&\deg S_i&\gcd(R_i,S_i)\\\hline
+ 5&921&828&u^{320}j^4b^5U^{16}a^{21}C^{26}\\
+ 10&1296&1168&u^{320}\Delta^2A^2E^3b^7U^{16}C^{20}a^{21}\\
+ 14&1883&1693&u^{533}b^2A^2E^3a^9U^{24}C^{28}\\
+ 24&3203&2878&u^{567}b^8j^8(BT)^8E^9a^{18}C^{28}
+\end{array}\tag{41}
+\]}
+
+\cont{Two degree bounds at infinity}
+
+Write $D=D_{152}$. Set $u=1/s$, $N=sz$ as in [5, (18)]. The coefficient of $z^{30}$ in $D^*(0,z)$ is $\pm2554416$, so the degree stays 30.
+
+{\footnotesize
+\[
+\begin{gathered}
+D^*=s^{122}D(1/s,sz),\quad G^*=s^{286}G(1/s,sz),\quad H^*=s^{255}H(1/s,sz),\\
+\operatorname{Res}_z(D^*,G^*)=s^{19980}R_{152}(1/s),\\
+\operatorname{Res}_z(D^*,H^*)=s^{17986}S_{152}(1/s).
+\end{gathered}\tag{42}
+\]}
+
+Since the leading coefficient of $D^*$ is a unit locally, the order of the resultant equals the sum of intersection lengths over the special fiber. At $s=0$ the first three columns of numbers give local orders at each root of $f$. The last two give additional lower bounds after one blowup for the indicated pairs, counting both charts as in [4, (27)--(28)].
+
+{\footnotesize
+\[
+\begin{array}{c|rrr|rr}
+ f&D^*&G^*&H^*&(D^*,G^*)&(D^*,H^*)\\\hline
+ z+1&2&11&10&0&0\\
+ 2z-3&3&3&4&0&0\\
+ 3z^2-9z+13&5&11&10&2&1
+\end{array}\tag{43}
+\]}
+
+Summing products of orders and the extra terms gives $2\cdot11+3\cdot3+2(5\cdot11+2)=145$ and $2\cdot10+3\cdot4+2(5\cdot10+1)=134$. Subtract these from the powers in (42). Modulo each of $1000000007$ and $998244353$, interpolate $R_{152}$ at $u=9,\ldots,19989$ and $S_{152}$ at $u=9,\ldots,17995$. All input degrees are preserved. Direct evaluations at $19990$ and $19991$ check both interpolants. Both primes give
+
+{\small
+\[
+\deg R_{152}=19835,\quad \deg S_{152}=17852,\quad
+\deg\gcd(\overline R_{152},\overline S_{152})=5423.\tag{44}
+\]}
+
+The first two equalities hold over $\mathbb Q$. Since the leading coefficients survive reduction, every primitive common divisor retains its degree, giving the upper bound $5423$ over $\mathbb Q$.
+
+A separate computation for $uv=1$ gives the same table (43). Hence $\deg R_{146}\le19230-145=19085$ in [5, (18)]. The reverse inequality follows from [5, (20)], proving equality in characteristic zero.
+
+\cont{Local contributions at finite endpoints}
+
+At $u=0$ set $N=c+uZ$, divide by the exceptional power and use $Z$ as the next fiber coordinate. The four successive orders are
+
+{\footnotesize
+\[
+\begin{array}{c|rrrr}
+ c&2&-1&-2&1\\\hline
+ D&28&28&12&10\\
+ G&74&63&38&23\\
+ H&67&57&36&21
+\end{array}\tag{45}
+\]}
+
+The products sum to $4522,4114$. Write $D',G',H'$ for the final transforms. At $(u,Z)=(0,-3)$ we have $D'=0$ and $D'_u\ne0$. Put $w=Z+3$. Solve $D'(u,-3+w)=0$ modulo $w^{12}$ by cancelling each coefficient using $D'_u(0,-3)$. Substitution gives
+
+{\footnotesize
+\[
+u=-w^2/25+O(w^3),\qquad
+\operatorname{ord}_w G'(u,-3+w)=\operatorname{ord}_w H'(u,-3+w)=11.\tag{46}
+\]}
+
+Since $w$ is a local parameter, this adds 11 to both bounds. Thus $u^{4125}$ divides both resultants. The next table gives lower bounds per root of $f$, including one blowup. Use the root $Y$ of $y$ for $B,P$ and the root $Q$ of $uq$ for $T,R$ in (37).
+
+{\footnotesize
+\[
+\begin{array}{c|l|rr}
+ f&N&(D,G)&(D,H)\\\hline
+ a&4/3,1/2&154&136\\
+ b&3/2,4,\infty&35&26\\
+ \Delta&(4-7u)/5&2&2\\
+ A&\infty&15&12\\
+ U&\infty&157&144\\
+ C&\infty,(8-u)/5&369&324\\
+ E&(3u+2)/3&24&24\\
+ B,T&Y,Q\ \text{respectively}&24&16\\
+ P,R&Y,Q\ \text{respectively}&3&2
+\end{array}\tag{47}
+\]}
+
+As in [5, (23)], each polynomial remains nonzero on reduction. The intersection formula adds the product of the two orders and the contributions of the strict transforms at common tangent directions. We reverse at full degree for $N=\infty$ and retain Taylor terms through twice the initial order. The smaller totals weighted by $\deg f$ sum to $1298$. Thus $4125+1298=5423$ exhausts the bound in (44).
+
+\cont{The last six endpoint factors}
+
+By (40), (41), (47) and exchange, it remains to test $u-3,U,B,P,E,C$. For the first five factors the table gives a prime and a root of $f$ modulo that prime. The $N$-degrees over $\mathbb Q[u]/(f)$ persist on reduction. The final column gives the modular gcd degree, an upper bound by Sylvester rank.
+
+{\footnotesize
+\[
+\begin{array}{c|rr|rr|r}
+ f&\text{prime}&u&\deg G&\deg H&\deg\gcd\\\hline
+ u-3&1009&3&75&68&0\\
+ U&1009&374&62&56&0\\
+ B&1009&809&75&68&4\\
+ P&1019&739&75&68&2\\
+ E&1009&382&75&68&3
+\end{array}\tag{48}
+\]}
+
+Differentiate in $N$ over each number field. At $y=0$ the orders of $(G,H)$ are $(6,4)$ for $B$ and $(3,2)$ for $P$. For $E$ they are $(3,3)$ at $3N-3u-2=0$. Taking the smaller order attains each bound in (48), so the three gcds are $y^4,y^2,(3N-3u-2)^3$ up to constants. For $B,P$ the only common root violates $y\ne0$. For $E$ substitute $N=u+2/3$ in (38). The monic gcd in $M$ is $M-u-1/3$. Hence $x=p$ and $y=q$, making the two split quadratics identical by [3, (20)].
+
+For $C$, first reduce (38) modulo $C$. The bidegrees of $K,J,W,V$ in $(M,N)$ become $(3,3),(5,5),(8,8),(9,9)$. Recompute $[K,V],[J,V],[W,V]$ at these degrees. Their $N$-degrees $44,80,120$ persist modulo $(1009,u-383)$, where the gcd is one. A common root would be integral at this prime since the first leading coefficient is a unit. It would reduce to a common root over a residue field extension, a contradiction. \finish
+
+\key{Corollary.} Length two requires $u^2+u^{-2}\ne v^2+v^{-2}$. The difference factors as $(u^2-v^2)(u^2v^2-1)/(u^2v^2)$. At length two, [4, Theorem 2] excludes $u^2=v^2$, [5, Theorem 2] excludes $uv=1$ and Theorem 5 excludes $uv=-1$.
+
+\sect{References and reproducibility}
+
+\begingroup\small\raggedright\linespread{1.06}\selectfont
+
+\hangindent=1.8em\hangafter=1\noindent [1] Okino, K. (2026). Generative Structural Theory v3.140 — A Degree Bound of Eighteen for the Triple Vandermonde GCD of Five Real Binary Nonics. SD Lab LLC. \bref{10.5281/zenodo.25583375}
+
+\hangindent=1.8em\hangafter=1\noindent [2] Okino, K. (2026). Generative Structural Theory v3.143 — Complex Scale Fibers of Length at Most Two for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25603211}
+
+\hangindent=1.8em\hangafter=1\noindent [3] Okino, K. (2026). Generative Structural Theory v3.148 — Independent Quadratics, Distinct Endpoints and Double Covers for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25626456}
+
+\hangindent=1.8em\hangafter=1\noindent [4] Okino, K. (2026). Generative Structural Theory v3.151 — Birational Projections, the All-Even Profile and Opposite Endpoints for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25626492}
+
+\hangindent=1.8em\hangafter=1\noindent [5] Okino, K. (2026). Generative Structural Theory v3.152 — A Real Root at Equality, Reciprocal Endpoints and Projection Inverses for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25626511}
+
+\hangindent=1.8em\hangafter=1\noindent [6] Okino, K. (2026). Generative Structural Theory v3.141 — Equality Profiles and Endpoint Multiplicities for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25603172}
+
+\endgroup
+
+\subhead{Reproducing the calculations}
+
+Use Python 3.12, python-flint 0.9.0, SymPy 1.14.0 and PyMuPDF 1.26.6. In the extracted directory run
+
+\begin{verbatim}
+python -B code/replay.py --full
+\end{verbatim}
+
+The README lists the checks, inherited data, build instructions and archive checks for the six references. If \texttt{PYTHONSAFEPATH} is set, follow the search path instructions there. Run \texttt{sharp153.py} to verify (3) and (7) separately.
+
+\subhead{Open questions}
+
+At degree 18, which of the remaining real multiplicities $2,4,6,10,12,18$ occur? Do the other 30 projection centers in [5] yield further examples? Can a complex scale fiber have length two away from the excluded endpoints?
+
+\end{document}
