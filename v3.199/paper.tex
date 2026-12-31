@@ -1,0 +1,972 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=29mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{colortbl}
+\usepackage[protrusion=false]{microtype}
+\usepackage{amsthm,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.199 — Differentiating Multiplier Ideals and the Eleventh Laurent Coefficient},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25788243},pdfkeywords={Laurent coefficients, Monic multipliers, Differentiation, Symmetric polynomials, Numerical semigroups}}
+% Preserve large parentheses when the PDF is copied as text.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{ceilingleftbigg}{2308}
+\pdfglyphtounicode{ceilingrightbigg}{2309}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pdfglyphtounicode{vextendsingle}{23D0}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.199}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 31 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{7pt}\setlength\emergencystretch{3em}\linespread{1.14}\raggedbottom\renewcommand{\arraystretch}{1.14}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{\mbox{DOI #1}}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Res}{\operatorname{res}}
+\hyphenation{dif-fer-en-tial real non-ic non-ics}
+\setcounter{MaxMatrixCols}{13}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\clubpenalty=10000\widowpenalty=10000
+\begin{document}
+\righthyphenmin=3\relax\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax
+% Keep the cases delimiters when copying text.
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{floorleftbigg}{230A}
+\pdfglyphtounicode{floorrightbigg}{230B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\disc}{\operatorname{disc}}
+\pdfglyphtounicode{angbracketleftbigg}{27E8}
+\pdfglyphtounicode{angbracketrightbigg}{27E9}
+\frenchspacing
+{\sffamily\bfseries\large\color{sea}Generative Structural Theory v3.199\par}
+\medskip
+{\sffamily\bfseries\fontsize{18}{23}\selectfont\color{ink}\raggedright Differentiating Multiplier Ideals and the\\Eleventh Laurent Coefficient\par}
+\medskip
+Koji Okino $\cdot$ SD Lab LLC\quad 31 December 2026\\
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\quad \bref{10.5281/zenodo.25788243}
+\begingroup\linespread{1.12}\selectfont
+\subhead{Abstract}
+For a universal centered monic polynomial $W$ of degree $e$ in characteristic zero, require its $m/e$ power to be polynomial, with $m>e$. At a gap $q>m$ of the semigroup generated by $e$ and $m$, let $k$ be the least monic multiplier degree clearing the negative part of the $q/e$ power, or infinity.
+
+For coprime generators with $em-e-m-q=pH$, where $H$ is one generator, $M$ the other and $p$ a nonnegative integer, we have $k=p+1$. For $p\ge1$ we determine a minimal generating set for the cokernel of differentiation between successive multiplier ideals. If $M\ge2p$ and $0\le n\le p$, the maximum number of initial negative coefficients that a monic polynomial of weight and degree $n$ can cancel is $\lfloor n/(e-1)\rfloor$.
+
+For $2\le h<e$ the coefficient of $T^{-h}$ belongs to the ideal of its predecessors exactly when $k<h$ in two ranges. The first is $h\le11$ for all pairs, using 2,175,135 coprime rank certificates over each of two prime fields. The second is $h\le e-e/d+11$ for greatest common divisor $d>1$. The latter includes every noncoprime pair through index 24.
+\subhead{Keywords}
+Laurent coefficients, Monic multipliers, Differentiation, Symmetric polynomials, Numerical semigroups
+\endgroup
+\subhead{Reading guide}
+\begingroup\small\sffamily
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+The coefficient problem & \pageref{setup}\\
+Differentiation and its cokernel & \pageref{pure}\\
+Optimal cancellation and the boundary case & \pageref{sharp}\\
+The eleventh coefficient for coprime generators & \pageref{eleven}\\
+Separating a coprime factor & \pageref{split}\\
+\bottomrule
+\end{tabular*}\par\endgroup
+\clearpage\linespread{1.31}\selectfont\setlength\parskip{9pt}
+\sect{The coefficient problem}\label{setup}
+Let $K$ be a field of characteristic zero. Fix integers $m>e\ge3$ and
+a gap $q>m$ of $\langle e,m\rangle$, the set of nonnegative integer
+combinations. Give $T,x_j$ weights $1,j$ and use expansions at infinity
+with leading coefficient one. Keep nilpotents throughout. Put
+\begin{equation}
+\begin{aligned}
+ W&=T^e+\sum_{j=2}^e x_jT^{e-j},\qquad C_j(u)=[T^{-j}]W^{u/e},\\
+ \mathcal A&=K[x_2,\ldots,x_e]/(C_1(m),\ldots,C_{e-1}(m)),\\
+ R&=\mathcal A[T],\qquad \ell_q(P)=[T^{-1}]PW^{q/e}.
+\end{aligned}
+\end{equation}
+Then $W^{m/e}$ is polynomial. Let $\mathcal I(q)$ be the ideal in $R$
+of all $P$ making $PW^{q/e}$ polynomial. Let $k$ be the least degree
+of a monic member, or infinity. For $2\le h<e$ set $n=h-1$ and
+write $\mathcal C_h$ for the membership statement
+\begin{equation}
+ C_h(q)\in(C_1(q),\ldots,C_{h-1}(q))\subset\mathcal A.
+\end{equation}
+By grading this means $\ell_q(P)=0$ for some monic $P$ of weight and
+degree $n$. When $k\le n$, take the weight $k$ part of a minimizer
+times $T^{n-k}$. We seek the converse. By [1, pp.~2--3], if
+$d=\gcd(e,m)=1$ we have unique indices
+\begin{equation}
+ r=em-e-m-q=ie+jm,\qquad i,j\ge0,\qquad k=(i+1)(j+1).
+\end{equation}
+Call the gap pure when $ij=0$ and mixed otherwise.
+If $d>1$ and $d\nmid q$ then $k=\infty$. For $d>1$ and $d\mid q$
+write, by [5, (3)] and [7, p.~2],
+\begin{equation}
+\begin{aligned}
+ a=e/d,\quad b=m/d,\quad Q=q/d&=ab-Aa-Bb,\quad A,B\ge1,\\
+ k&=AB+(d-1)\min(aA,bB).
+\end{aligned}
+\end{equation}
+Here $Q>b$ is a gap for $a,b$.
+\panel{\key{Two questions.} How many initial negative coefficients can
+one monic polynomial cancel? When does cancellation of the first one
+already imply the existence of a multiplier of the same degree?}
+
+\cont{The pairing and the derivative construction}
+Suppose $d=1$. The composite $L_q$ of $\ell_q$ with a fixed socle
+functional on $\mathcal A$ is supported at weight $r$. By [1, (4)],
+$B(q)=R/\mathcal I(q)$ has perfect complementary pairings under $L_q$.
+The functional is nonzero on $T^r$. Its radical consists of
+multipliers because powers of $T$ extract the negative coefficients and the
+pairing on $\mathcal A$ detects each one. With bars denoting classes, put
+\begin{equation}
+\begin{aligned}
+ G_c(q)&=\sum_{v=0}^c\overline{\mathcal A T^v}\subset B(q),\\
+ J_c(q)&=\{P\in R:\ell_q(T^vP)=0,\ 0\le v\le c\},\\
+ J_c(q)/\mathcal I(q)&=G_c(q)^\perp .
+\end{aligned}
+\end{equation}
+The last equality uses the perfect pairing of $\mathcal A$.
+For $0\le n<k$ let $\delta_n$ be the maximum number of consecutive
+negative coefficients of $PW^{q/e}$ that can vanish starting at
+$T^{-1}$, with $P$ monic of weight and degree $n$. This is finite
+by [1, Theorems 1--2], which also give the dual description and
+monotonicity of $\delta_n$. We allow $n$ outside the range of (2).
+
+Write $n=c(e-1)+b_0$, $0\le b_0<e-1$. With $\partial=d/dT$ and
+falling factorial notation, [1, (26)] gives the candidate
+\begin{equation}
+ P=\frac{W^{-q/e}\partial^c(T^{b_0} W^{q/e+c})}
+ {(q+ce+b_0)_{\underline c}},\qquad
+ \delta_n\ge\left\lfloor n/(e-1)\right\rfloor .
+\end{equation}
+Indeed each derivative replaces $F W^\gamma$ by
+$(WF'+\gamma W'F)W^{\gamma-1}$. The leading term gives the
+denominator. The negative part after $c$ derivatives starts no earlier
+than $T^{-c-1}$. This construction also works without coprimality.
+
+\subhead{From construction to optimality}
+The conjecture of [1, p.~8] is equality in (6) for all coprime gaps.
+We identify a module that measures whether every cancellation
+class can be obtained by differentiation, and determine its minimal
+generators for pure gaps. Even a nonzero module can disappear at the
+weights needed for optimality.
+
+\sect{Differentiation and its cokernel}\label{pure}
+Assume $d=1$ and $r=pH$ with $\{H,M\}=\{e,m\}$. Thus
+$q=H(M-p-1)-M$, $0\le p\le M-2$, $k=p+1$. Put $V=W^{H/e}$,
+$Z=W^{M/e}$ and write
+\begin{equation}
+ Z=T^M+\sum_{b=2}^M z_b T^{M-b},\quad
+ d_j=\frac{\partial^{M-j} Z}{(M-j)!},\qquad
+ b_j=\frac{\partial^{H-j} V}{(H-j)!}.
+\end{equation}
+Use zero outside the respective index ranges and $z_0=1,z_1=0$.
+For $0\le u\le p$ put $q_u=HM-H-M-uH$ and
+$I_u=\mathcal I(q_u)$, $B_u=R/I_u$. All $q_u$ are gaps above $m$.
+By [2, Theorem 2 and (27)] in either orientation,
+\begin{equation}
+ I_u=(d_{u+1},\ldots,d_M),\qquad
+ \partial d_j=(M-j+1)d_{j-1}\quad(1\le j\le M).
+\end{equation}
+Indeed $d_j$ is the coefficient of $s^j$ in $s^M Z(T+1/s)$ in
+both orientations. For $a=M-j$ we have
+$\partial^a Z=V^{M/H-a}P_a$ with $P_a$ polynomial by the product
+rule. Thus $W^{q_u/e}d_j=V^{M-u-1-a}P_a/a!$ is polynomial
+for $j>u$. The generators through $\min(M,H+u)$ suffice by [2].
+
+Hence $\partial I_p\subset I_{p-1}$ for $p\ge1$. Differentiation is
+$\mathcal A$-linear and onto $R$, so induces a surjection
+$B_p\to B_{p-1}$ lowering weight by one. Its kernel modulo $G_0(q)$
+is identified by differentiation with
+\begin{equation}
+ Q_p=I_{p-1}/\partial I_p .
+\end{equation}
+More precisely weight $w$ of that quotient kernel maps to weight $w-1$
+of $Q_p$. This follows by taking any primitive, unique up to a constant
+in $\mathcal A$. Here $\partial I_p$ is an $\mathcal A$-submodule. We never multiply a
+congruence modulo this image by $T$.
+\begin{theorem}
+For $p\ge1$ a minimal homogeneous set of generators of $Q_p$ over
+$\mathcal A$ is
+\begin{equation}
+ [T^a Z],\qquad 0\le a\le\min(2p-M,H-2).
+\end{equation}
+In particular $\partial I_p=I_{p-1}$ exactly when $M>2p$.
+\end{theorem}
+
+\cont{Integration by parts inside the ideals}
+\key{Proof of Theorem 1.}
+Let $D=M-p$ and $U_v=[T^v d_p]$ for $v\ge0$.
+Differentiating $T^{l+1}d_{p+t}$ and iterating gives
+\begin{equation}
+ [T^l d_{p+t}]=
+ (-1)^t\frac{\binom Dt}{\binom{l+t}t}U_{l+t}
+ \qquad(l\ge0,\ 0\le t\le D).
+\end{equation}
+These classes generate. Also $U_v=0$ for $v<D$ by taking the derivative
+of $d_{p+v+1}$ and using (11) at $l=0,t=v$.
+
+For $v\ge p+1$ compare the two expansions of
+$T^{v-p-1}d_p d_{p+1}$. Expanding the second factor gives
+$\binom M{p+1}U_v$ modulo the earlier $U$'s. Expanding the first
+and using (11) gives $-\binom Mp(D/v)U_v$ modulo the same submodule.
+The coefficients differ. Thus $U_D,\ldots,U_p$ suffice, or equivalently
+$[T^a Z]$ for $0\le a\le p-D$. Finally
+\begin{equation}
+ \partial(T^h VZ)=
+ \big(hT^{h-1}V+(1+M/H)T^h V'\big)Z\qquad(h\ge0).
+\end{equation}
+Its class vanishes. The factor before $Z$ has degree $h+H-1$ with
+leading coefficient $h+H+M$, proving generation in (10).
+
+\subhead{Relations needed for minimality}
+In the polynomial ring $S=K[d_1,\ldots,d_M]$ define $b_l$ by
+$(1+\sum_{j=1}^M d_j t^j)^{H/M}$. By [2, (26)--(27)], $R$ is the quotient by
+$b_{H+1},\ldots,b_{H+M-1}$. Moreover
+\begin{equation}
+ d_p,\ldots,d_M,\ b_{H+1},\ldots,b_{H+p-1}
+\end{equation}
+is a regular sequence. Indeed its quotient is the finite complete
+intersection for $p-1$. The logarithmic derivative identity in $S$ is
+\begin{equation}
+ Ml b_l=\sum_{j=1}^M ((H+M)j-Ml)b_{l-j}d_j .
+\end{equation}
+
+\cont{Testing one generator in each weight}
+For $H+p\le l\le H+M-1$ the terms with $j<p$ in (14) involve
+earlier tail coefficients. The resulting relations on $d_p,\ldots,d_M$
+in $R$ are
+\begin{equation}
+ \sum_{j=p}^M ((H+M)j-Ml)b_{l-j}d_j=0 .
+\end{equation}
+Together with the Koszul pairs these generate the syzygies. To see
+this, lift a relation to $S$, expressing its value in the tail ideal.
+Eliminate the highest tail successively by (14), retaining the
+$j\ge p$ terms as coefficients on $d_j$. On reducing back to $R$
+these terms give (15). The remaining relation on (13) is Koszul by
+regularity. Pairs involving a tail have zero $d$-components in $R$.
+
+Fix an index $a$ in (10) and $w=M+a$. Modulo $\mathcal A_+$, the
+positive weight ideal, the free module on the $d_j$ has weight $w$
+symbols $T^{w-j}d_j$. On these symbols take the values
+\begin{equation}
+ \lambda_j=(-1)^{M-j}\binom{w-j}{M-j}\qquad(p\le j\le M).
+\end{equation}
+We have $\lambda_M=1$ and
+$(w+1-j)\lambda_j+(M-j+1)\lambda_{j-1}=0$ for $j>p$.
+Thus the functional kills all derivatives from $I_p$. Koszul pairs start
+at weight $2p+1>w$. In (15) let $l=M+z\le w$ and set $k'=M-j$.
+Since $b_v$ reduces to $\binom Hv T^v$, the required sum is
+\begin{equation}
+\begin{aligned}
+ &\sum_{k'\ge0}\big(M(H-z)-(H+M)k'\big)
+ \binom H{z+k'}\binom{-a-1}{k'}\\
+ &=M(H-z)\binom{H-a-1}{H-z}
+ +(H+M)(a+1)\binom{H-a-2}{H-z-1}=0 .
+\end{aligned}
+\end{equation}
+Indeed $z\ge H-D$ cuts off $k'>D$. Apply Vandermonde's identity
+and its first moment. Both terms vanish since $z\le a\le H-2$.
+Thus each generator survives modulo $\mathcal A_+ Q_p$.
+The weights are distinct, so no generator belongs to the module spanned
+by the others. This proves minimality. \finish
+
+\sect{Optimal cancellation and the boundary case}\label{sharp}
+Continue with the pure notation of Section 2.
+\begin{proposition}
+If $M=2p$ then $H$ is odd. With $g=(H-1)/2$, the module $Q_p$
+is cyclic on $[Z]$ of weight $M$ and
+\begin{equation}
+ Q_p\simeq K[z_2]/(z_2^g),
+ \qquad z_{2i}\mapsto\binom pi(z_2/p)^i,\quad z_{2i+1}\mapsto0 .
+\end{equation}
+The isomorphism shifts the generator to weight $M$.
+The arrows specify the coefficient action for indices at most $M$.
+\end{proposition}
+\key{Proof.} Write $F_h=U_{p+h}$, with $F_h=0$ for $h<0$.
+By (11), $F_0=(-1)^p[Z]$. For $h\ge1$ and
+$1\le t\le\min(p,h)$ expand $T^{h-t}d_p d_{p+t}$ in either order.
+Equation (11) gives
+\begin{equation}
+\begin{aligned}
+ &\sum_{b=0}^{\min(h,2p)} c_{t,b} z_b F_{h-b}=0,\\
+ c_{t,b}&=\binom{2p-b}{p-t}
+ -(-1)^t\frac{\binom pt\binom{2p-b}p}{\binom{p+h-b}t}.
+\end{aligned}
+\end{equation}
+The upper limit uses $F_{h-b}=0$ for $b>h$ and $\deg Z=2p$.
+For $h=1,2$ the row $t=1$ solves for $F_h$. For
+$3\le h\le p+1$ the ratios $c_{2,b}/c_{1,b}$ at $b=0,h$ are
+\begin{equation}
+ \frac{(p-1)(h-2)}{(p+2)(p+h-1)},\qquad
+ \frac{h-2}{p-h+2}.
+\end{equation}
+They differ. For $p+2\le h\le2p$, take $t=1,h-p$ since
+$c_{1,0}>0$, $c_{1,h}=0$, $c_{h-p,h}=1$.
+Induction expresses $F_h$ and $z_h F_0$ as zero in odd weight
+increment and as scalar multiples of $z_2^{h/2}F_0$ in even increment.
+For $h>2p$ the row $t=1$ has $c_{1,0}>0$ and all other
+terms use earlier $F$'s. Hence the reduction of $F_h$ continues
+through $H-1$ even when $H-1>2p$.
+The $z_b$ generate $\mathcal A$ since $W=Z^{e/M}$.
+
+\cont{Computing the boundary action}
+We first determine the universal scalars in (19). Use the polynomial
+$Z_*=(T^2-u^2)^p$ before imposing any tail relations. Replace $d_j$
+by its Taylor coefficient for $Z_*$ and apply the formal integral
+$\int_{-u}^u$ to each representative. Every $d_j$ for $j>p$
+vanishes at both ends, so the integrations by parts giving (11) and
+(19) are valid here. The integral of $Z_*$ is a nonzero rational
+multiple of $u^{M+1}$. Since $z_2=-pu^2$, the uniqueness just proved
+gives the coefficient action in (18).
+
+By (12) the class of $V'Z$ is zero. To evaluate its reduction to
+$F_0$, use (11), (19) and the coefficient action above. Thus use the same
+integral with $V_*$ the polynomial part of $(T^2-u^2)^{H/2}$, since
+the coefficients of $V$ come from $Z^{H/M}$. We find
+\begin{equation}
+ \frac{\int_{-u}^u V_*' Z_*\,\dd T}{\int_{-u}^u Z_*\,\dd T}
+     =c\,u^{H-1},\qquad c\ne0 .
+\end{equation}
+Indeed set $u=1$ and $h_0=H/2$. For $0\le j\le g$, integration by
+parts gives
+\begin{equation}
+ \int_{-1}^1 T^{H-1-2j}(1-T^2)^p\,\dd T
+       =\frac{p!}{\prod_{v=0}^p(h_0-j+v)} .
+\end{equation}
+After multiplying by $(-1)^j(H-2j)\binom{h_0}j$, the ratio to the
+first term is $(-1)^j\binom{h_0+p}j$. The sum of the ratios is
+$(-1)^g\binom{h_0+p-1}g\ne0$. Thus $z_2^g[Z]=0$.
+This computation identifies a coefficient in the reduction of $V'Z$.
+In particular (11) with $t=p$ expresses $[T^h Z]$ as a scalar
+multiple of $F_h$. The integral respects that identity and the
+relations used to reduce $F_h$. This explains why $Z_*$ need not
+satisfy the relations in $\mathcal A$.
+
+\cont{Survival below the last relation}
+For the reverse bound work on the free module on symbols $d_j$,
+$p\le j\le M$. Lift its polynomial coefficients to the centered $z_b$.
+Substitute $Z_*$ and integrate the resulting product as above. Use
+the map
+\begin{equation}
+ \sum P_j d_j\longmapsto
+ \frac{\int_{-u}^u\sum P_{j,*}d_{j,*}\,\dd T}{\int_{-u}^u Z_*\,\dd T}
+ \pmod {u^{H-1}} .
+\end{equation}
+The ratio is polynomial because $\int_{-u}^u T^l d_{j,*}\,\dd T=0$
+for $l<M-j$ by integration by parts. Otherwise its normalized weight
+is $l+j-M\ge0$. Coefficient relations in the $z_b$ start in weight
+$H+1$ by the centered version of [2, (26)] (set $T=0$ in that
+presentation). They disappear in (23). Each lifted generator of $I_p$ vanishes
+at both endpoints after substitution, so the integral of the derivative
+of any lifted member is zero. Koszul pairs cancel identically.
+
+For a relation (15) the substituted sum equals the coefficient of
+$X^v$, $v=H+M-l-1$, in
+\begin{equation}
+ (M V_*' Z_*-H V_* Z_*')(T+X).
+\end{equation}
+Terms with $j<p$ would require $l-j>H$. We have $0\le v\le p-1$,
+and the polynomial being differentiated vanishes to order at least
+$p-1$ at both ends. For total weight $w\le M+H-2$, the multiplying
+polynomial has $T$-degree at most $w-l<v$. Integrating by parts $v$
+times therefore gives zero. Higher weights already vanish in (23).
+This proves that (23) descends to $Q_p$. It sends $z_2^j[Z]$ to
+$(-pu^2)^j$, so all powers with $0\le j<g$ survive. \finish
+
+\panel{\key{Example.} For $(H,M,p)=(7,6,3)$ one has $q=8$.
+The obstruction occurs in weights $6,8,10$, once each. Its nonzero
+classes do not reach the complementary weights used below.}
+
+\cont{All cancellation classes as derivatives}
+For $1\le c\le p$ define
+\begin{equation}
+ \Phi_c(F)=W^{-q/e}\partial^c(F W^{(q+cH)/e}) .
+\end{equation}
+This is polynomial by the calculation in (6) using $V$.
+It gives a map $B_{p-c}\to B_p$ raising weight by $c(H-1)$.
+Indeed it carries multipliers to multipliers. The residue of a
+derivative vanishes. With the same socle functional for both gaps,
+\begin{equation}
+ L_q(P\Phi_c(F))=(-1)^c L_{q+cH}((\partial^c P)F).
+\end{equation}
+\begin{theorem}
+If $M>2p$, at every weight and for $1\le c\le p$,
+\begin{equation}
+ \ker(\partial^c:B_p\to B_{p-c})=G_{c-1}(q),\qquad
+ J_{c-1}(q)/I_p=\Phi_c(B_{p-c}).
+\end{equation}
+For $M=2p$ the first equality holds in weights $w$ outside
+$M+1,M+3,\ldots,M+H-2$, and the second in weights $pH-w$ for
+those same $w$. In both regimes
+\begin{equation}
+ \delta_n=\lfloor n/(e-1)\rfloor\qquad(0\le n\le p).
+\end{equation}
+\end{theorem}
+\key{Proof.} The one-step kernel follows from (9), Theorem 1 and
+Proposition 1. All later steps have $M>2(p-i)$ for $i\ge1$.
+Each space of classes of degree at most $c-2$ lifts by integration
+to degree at most $c-1$, also homogeneously. Induction proves the
+first equality in (27). The second follows by taking orthogonal
+complements using (5) and (26). More explicitly, a linear map
+between perfectly paired finite spaces has adjoint image equal to the
+annihilator of its kernel. At test weight $w$ the target test weight
+is $w-c$, with complement $(p-c)H-(w-c)$ there. Adding the shift
+$c(H-1)$ gives exactly $pH-w$.
+
+\panel{\key{Consequence.} For $M>2p$ the map $\Phi_c$ is injective on
+$B_{p-c}$ by surjectivity of $\partial^c$. Modulo multipliers, every
+class cancelling the first $c$ terms has a unique source class at
+the gap $q+cH$.}
+
+\cont{Where optimality follows}
+For $p=0$ only $n=0$ occurs and (5) gives the result since $B_0=K$.
+Otherwise take $c=\lfloor n/(e-1)\rfloor+1\le p$ for $0\le n\le p$.
+In the boundary case $pH-n\ge pH-p=M+H+q-p>M+H$.
+Thus (27) holds at the needed weights. As $c(H-1)>n$, the image of
+$\Phi_c$ has zero component in weight $n$. Vanishing of the first
+$c$ coefficients would force a multiplier of degree $n<k$.
+Together with (6) this proves (28). \finish
+
+In particular (2) is equivalent to $k<h$ for every admissible
+index in these pure families. When $H=m$ one has $p=j\le e-3$,
+so the depth is zero throughout. For $H=e$ the depth increases at
+the positive multiples of $e-1$ up to $p$. If $e=3$ every gap above
+$m$ is pure with $j=0$, and $3(p+1)<m$ forces $M>2p$.
+For general $M<2p$, (10) also shows that (27) holds for $w\le M$
+and complementary input weights $pH-w$, since successive derivatives
+lower weight. No general equality in (28) is asserted there.
+
+\subhead{A finite test including mixed gaps}
+Use $x=-T$ and the centered power means $y_j$ of the roots of $W$.
+Scale $L_q(x^r)=1$ and put $G(Y)=L_q(x^{r-w}Y)$ for $Y$ centered of
+weight $w\le r$. For the operators $D,A,B$ of [1, (9)--(11)],
+$L_q(D(x^{r-w+1}Y))=0$ by self-adjointness. Consequently
+\begin{equation}
+ w(r+1-w)G(Y)=G(AY)+G(BY)\quad(w>0),\qquad G(1)=1 .
+\end{equation}
+The weights on each path strictly decrease, so $(r!)^2$ clears all
+denominators. At $d_0=\lfloor n/(e-1)\rfloor$ the pairings with
+$x^a y_\lambda$, $0\le a\le d_0$, $|\lambda|=r-n-a$, have full
+column rank on the monomials $x^{n-|\nu|}y_\nu$, $|\nu|\le n$,
+in the following finite range. All parts are in $[2,e]$.
+
+\cont{Checks of the cancellation bound}
+For $3\le e\le10$, $e<m\le60$, coprime generators, $q>m$ a gap,
+$r\le40$ and $k\ge e$, we test $e-1\le n<k$. There are 810 triples
+and 3,229 degrees. In \texttt{depth199.py} the rank test after (29)
+succeeds modulo $1000000007$ at every degree. Full column rank
+excludes a nonzero combination over characteristic zero. The first
+$d_0+1$ coefficients therefore cannot vanish for a monic candidate.
+Together with the construction this gives the following counts.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Depth & 1&2&3&4&5&6\\\midrule
+Degrees&1,866&703&338&182&102&38\\\bottomrule
+\end{tabular}
+\end{center}
+For the 63 triples with $q\le20$ we also check the 162 degrees by
+rational arithmetic directly in (1). In weight $w$ the coefficient
+of the monomial $\prod x_j^{a_j}$ in $[T^{u-w}]W^{u/e}$ is
+\begin{equation}
+ \frac{(u/e)_{\underline A}}{\prod a_j!},
+ \qquad A=\sum a_j,\qquad w=\sum j a_j .
+\end{equation}
+Project the coefficient rows in weights $q+n+t$ modulo all monomial
+multiples of the defining generators. Use one unknown per monomial
+$T^{n-w}\prod x_j^{a_j}$ of weight $n$. Stack the equations for
+$t=1,\ldots,d_0$, then include $t=d_0+1$. Appending the row that
+extracts the leading coefficient increases rank by one in the first
+test and by zero in the second, exactly the monic criterion.
+
+The direct module checks in \texttt{pure199.py} include 124 weight
+spaces across twelve examples, allowing some positive gaps below
+$m$ to test the presentation in [2]. The four boundary examples
+check the coefficient action as well. For $(H,M,p,q)=(11,6,3,16)$,
+the dimensions in weights 14 and 16 are one and zero, respectively.
+This checks the last surviving power and the first vanishing power
+when $H-1>2p$. The finite data give no
+general conclusion about mixed gaps or the other pure range.
+
+\sect{The eleventh coefficient for coprime generators}\label{eleven}
+\begin{theorem}
+For coprime generators and $2\le h\le11$, $h<e$, $q>m$ a gap,
+\begin{equation}
+ \mathcal C_h\quad\Longleftrightarrow\quad k<h .
+\end{equation}
+\end{theorem}
+\key{Proof.} Use [1, Theorem 3] through index ten. Suppose a
+counterexample at $h=11$ has least $e+m$. Thus $k>10$.
+By [3, Theorem 2], the range in (3) is restricted to
+\begin{equation}
+ 12\le e<m<226,\quad q=(e-j-1)m-(i+1)e>m .
+\end{equation}
+The proof uses the accompanying \texttt{ELEVENTH.md} for the precise
+exclusions. Apply [4, (7), (8), (14), (30)--(33)], [5, Theorem 1
+and Propositions 1--2] and [6, Theorem 1] with $n=10$, initially using
+the smaller block cap as in [1, \texttt{TENTH.md}]. Then enlarge the
+cap and apply [3, Proposition 1]. The counts are
+\begin{equation}
+ 5{,}662{,}587\ \longrightarrow\ 5{,}660{,}558\
+ \longrightarrow\ 3{,}620{,}173 .
+\end{equation}
+
+\subhead{All proper enlargements with two coprime generators}
+Test every coprime $12\le E<M$ with $e,m\in\langle E,M\rangle$ and
+$(E,M)\ne(e,m)$. We have $E\le e$, $M\le m$ since otherwise $E$
+would divide both generators or exceed the smaller one.
+For the universal degree-$E$ polynomial $Y$, substitute $W=Y^{e/E}$.
+Both $Y^{e/E}$ and $Y^{m/E}$ are polynomial, and the new coefficients
+are those of $Y^{q/E}$. Dependence transfers. If $q$ stays a gap
+and its minimum stays above ten, this violates minimality
+[5, Proposition 2]. The 153,613 strict inclusions remove 1,406,536
+cases. Two methods compare both the inclusions and the target gap
+sets. There remain 2,213,637 cases.
+
+\clearpage\begingroup\linespread{1.15}\selectfont
+\cont{A conductor in the opposite orientation}
+For a mixed gap exclude
+\begin{equation}
+ e\ge12+3j+2i .
+\end{equation}
+Here are details to justify using the degree argument of [3, p.~6]
+with the generators interchanged. Work with $Z=W^{m/e}$. The normalized
+shifted means $M_l$ agree for both polynomials by logarithmic
+differentiation. On the raw nodes use $j$ variables $u$ and $i$
+variables $v$, mapping $M_l$ for $l>0$ to
+$\sum u_t^l/e+\sum v_t^l/m$. By [3, Theorem 1], retaining all
+nodes tests a multiplier in two rectangular quotients of respective
+widths $m-i,e-j$. This just exchanges the factors of [3, (5)].
+Nonzero symmetric polynomials of individual degrees
+at most these widths survive.
+
+Write $x=M_1=-T$ and $y_l$ for the unshifted means. A conductor
+$D$ here satisfies $Dx^t\in K[y_2,y_3,\ldots]$ on the nodes for all
+$t\ge0$. As in [3, p.~6], if $\ell_q(P)=0$ a centered lift times
+$P$ is a multiplier. Indeed each product of the lift with a test
+agrees on the nodes with a centered element. The difference is in the
+multiplier ideal by the raw substitution kernel inclusion used there.
+Now apply (5).
+
+Scale the weights by $e$ to get $1,\tau=e/m,\eta=e-j-i\tau$
+on $u,v,0$. One block of $i+j+1$ slots in [6, pp.~4--6] uses each
+node once by the squared Vandermonde. The residual ratio is
+$t=(\eta-1)/(\tau-1)$. If integral with $|t|\le i$, then
+$(m-i-t)e=(j+1-t)m$, so $m\mid i+t$. Since $2i<m$, this gives
+$t=-i$ and $e=i+j+1$, contradicting (34). Thus [6, (11)--(12)]
+gives the conductor $\Delta(0,u,v)^2\prod v_t^2$.
+
+The shifted elementary series of $Z$ maps to
+$\prod(1-v_t z)\prod(1-u_t z)^{m/e}$. By [4, (9)--(10)] the
+least total $u$-degree part $f$ of a monic candidate is nonzero.
+Each factor beyond order $i$ costs at least $i+1$, so there are at most $j$ of them by $k>10$.
+The required rectangle in [4, pp.~3--5] has $j$ variables and
+width ten with exponent $m/e$. Its denominator exceeds $j$ and
+the reciprocal denominator exceeds ten. The remaining elementary
+monomials on $v$ are independent.
+The lowest part of the conductor times the candidate is
+\begin{equation}
+ \left(\prod u_t^2\right)\Delta(u)^2 f\,
+ \Delta(0,v)^2\prod v_t^{2j+2}
+\end{equation}
+up to a nonzero factor, with $\Delta$ a Vandermonde. The individual
+degrees are at most $2j+10\le m-i$ and $2i+2j+12\le e-j$.
+Thus (35) survives. The bigrading prevents cancellation.
+This removes 38,502 further cases.\par\endgroup
+
+\cont{The rank certificates}
+The final list has 435 pure and 2,174,700 mixed inputs, including
+18 with $k=11$. In particular $62\le r\le12915$, $e\le119$,
+$m\le191$. We use the full list even where Section 3 applies.
+Normalize $L_q(x^r)=1$. For partitions $\lambda,\nu$ use the entry
+\begin{equation}
+ L_q\big(y_2^{(r-10-|\lambda|)/2} y_\lambda\,
+           x^{10-|\nu|}y_\nu\big),\qquad y_\lambda=\prod_{l\in\lambda}y_l .
+\end{equation}
+Columns use the 42 partitions of weights at most ten with parts at
+least two. Rows use the first 56 partitions of parity $r$ with parts
+at least three, all of weight at most 22. Include the empty partition
+when eligible. Sort by weight, then lexicographically on nonincreasing
+tuples. Every exponent is integral and nonnegative.
+By Newton's identities a monic candidate is a column combination
+with coefficient one on the empty tuple. The row factors are centered.
+Consequently $\ell_q(P)=0$ would give a nontrivial column relation.
+
+Use the first 42 rows after the following omissions, numbered from
+one. Elimination chooses the rows directly. The bits of each mask
+record the rows used, starting at the low bit.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Omitted rows & Mask & Cases\\\midrule
+None &4398046511103&2,171,966\\
+41 &7696581394431&1,526\\
+34 &8787503087615&1,268\\
+24, 41 &16492666028031&327\\
+40, 41 &15942918602751&20\\
+24, 40, 41 &33535096258559&15\\
+33, 34 &17579301142527&13\\\bottomrule
+\end{tabular}
+\end{center}
+Each selected determinant is nonzero modulo both primes
+$2147483647$ and $2147483629$. Either result suffices, as all
+denominators are units. This proves full column rank over $\Q$
+and hence over $K$.
+
+\cont{Computing the entries}
+For reuse in Section 5 give the quadratic step from [4, (23)--(24)]
+in either orientation $(H,M)$ of a coprime pair. Write $E_b^+$ for
+the elementary symmetric polynomial on the shifted roots of the
+degree-$H$ polynomial, using the sign in $\prod(1+v_i z)$.
+Set $Z_\beta=M_2-\beta x^2$ and $d'=r-2a$. Use
+\begin{equation}
+ F_{a,b}=\frac{r!}{(d'-b)!}L_q(x^{d'-b}Z_\beta^a E_b^+)
+ \qquad(0\le b\le\min(H,d')) .
+\end{equation}
+Start at $F_{0,0}=1$. For $a>0$ use the first line below, and for
+$b>0$ the remaining lines. Omit the last term for $a=0$ and use
+zero for column $H+1$.
+\begin{equation}
+\begin{aligned}
+ F_{a,0}&=(H-\beta)(d'+1)(d'+2)F_{a-1,0}-2F_{a-1,2}/H,\\
+ bF_{a,b}&=(H+1-b)(r-M(b-1))F_{a,b-1}\\
+ &\quad-2a\{(H-\beta b)(d'+2-b)F_{a-1,b}-(b+1)F_{a-1,b+1}\}.
+\end{aligned}
+\end{equation}
+Each positive column divides by $b$. For (36) use $H=e$, $M=m$.
+At the first prime use $\beta=1$ and remove a smallest remaining
+part. At the second use $\beta=0$, a binomial transform and a
+largest part. The two contractions are those of [1, \texttt{TENTH.md}]
+and [4, (26) and \texttt{CROSSCHECK.md}]. They reduce to quadratic
+powers, with padded values $d'!F_{a,0}/r!$.
+
+The file \texttt{ELEVENTH.md} gives the arithmetic bounds and
+comparison protocol. The implementations share the reductions to the
+finite problem and (38). We compare every entry at the same prime
+on a sample of 11,826 inputs. All seven masks occur in this
+comparison. For the six cases $r\le70$ we also compute the integer
+determinants after scaling entries by $r!$, using [8, (5)] directly.
+This completes the proof of Theorem 3. \finish
+
+\sect{Separating a coprime factor}\label{split}
+\begin{theorem}
+Let $d=\gcd(e,m)>1$. For $2\le h<e$ and $q>m$ a gap,
+\begin{equation}
+ \mathcal C_h\quad\Longleftrightarrow\quad k<h
+ \qquad\text{if }d\nmid q\ \text{or }\ h\le e-e/d+11 .
+\end{equation}
+In particular the criterion holds through $13d-2$, hence through
+24 uniformly for noncoprime pairs. Together with Theorem 3 it holds
+through eleven for all pairs.
+\end{theorem}
+\key{Proof.} Use [7, Theorem 1] if $d\nmid q$ or $n\le e-e/d+3$.
+In the remaining range use (4) and put
+\begin{equation}
+ C_D=(d-1)D,\quad C=C_a,\quad n=C+s,\quad
+ 4\le s\le10,\qquad a\ge s+2 .
+\end{equation}
+Suppose $\mathcal C_h$ holds with $k>n$. We extend the separation
+in [7, (13)--(17)]. For a monic $P$ of weight and degree $n$
+with $\ell_q(P)=0$ use the triangular coordinates
+\begin{equation}
+ t_j=[z^j]z^e W(T+1/z),\qquad
+ t_j^{[D]}=[z^j]\left(\sum_{v=0}^e t_v z^v\right)^{D/a}.
+\end{equation}
+Indeed $t_1=eT$ and $t_j$ contains $x_j$ with coefficient one for
+$j\ge2$. Write $P=F(t_1,\ldots,t_n)$ homogeneously.
+
+Take a universal centered polynomial $V$ for $(a,b)$ in its own
+coefficient quotient and independently a monic polynomial
+$H(U)=U^C+\sum h_j U^{C-j}$ imposing polynomiality of
+$H_D=H^{D/a}$ for $D=b,Q$ by both tail ideals.
+The specialization
+\begin{equation}
+ T=U+h_1/e,\qquad W(T)=V(U)H(U)
+\end{equation}
+is centered since $h_1-e(h_1/e)=0$. It respects polynomiality at
+$m$ since the power becomes $V^{b/a}H_b$. Translation preserves
+the residue. Here $H$ denotes a polynomial until the change of
+notation at (50).
+
+\cont{The least index in the two tail ideals}
+The element $H_Q(0)$ is regular. Centering $H$ leaves $h_1$ free
+since translation preserves both tail ideals by triangularity.
+The leading term in this variable is $(h_1/C)^{C_Q}$. Extracting
+weight $Q+1$ in the coefficients of $V$ in the residue gives
+\begin{equation}
+ ([U^{-1}]V^{Q/a}) H_Q(0) F(h_1,\ldots,h_C,0,\ldots)=0 .
+\end{equation}
+The smaller weights in $V^{Q/a}$ have no negative powers.
+The first factor is nonzero by [1, proof of Theorem 2] for the
+coprime gap $Q$. Since the two algebras are independent, the
+last factor vanishes in the $H$ quotient. Lifting the two tail ideals
+and the kernel of setting $t_{>C}=0$ gives
+\begin{equation}
+ P=\sum_{D\in\{a,b,Q\}}\ \sum_{l=1}^{n-C_D}
+ t_{C_D+l}^{[D]} f_{D,l},\qquad
+ \operatorname{wt}(f_{D,l})=n-C_D-l .
+\end{equation}
+The coefficients have weight at most $s-1<C$.
+Choose the least $l$ with some nonzero $f_{D,l}$. Define
+\begin{equation}
+ E_j(D)=[z^j]\big(z^a V(U+1/z)\big)^{D/a},
+ \qquad \ell_Q(G)=[U^{-1}]G V^{Q/a}.
+\end{equation}
+In the specialized product for $t_{C_D+l}^{[D]}$ the first possible
+index on the $V$ side is $l$, because $H_D$ has degree $C_D$.
+At $V$-weight $w$, $E_j(D)V^{Q/a}$ has $U$-exponent $Q+j-w$.
+Thus at weight $Q+l+1$ only $j=l$, constant terms on the $H$
+side and $V$-weight zero in $f$ contribute to the residue.
+Cancel $H_Q(0)$ to obtain
+\begin{equation}
+ \sum_D \ell_Q(E_l(D)) H_D(0) f_{D,l}(h)=0 .
+\end{equation}
+In particular the $Q$ tail cannot be dropped from (44) in advance.
+
+\cont{Independence at the separation step}
+Let $w=C+s-1$ and $U_0(z)=1+\sum_{j=1}^C h_j z^j$.
+Modulo $h_C$ consider the following rows for $D=b,Q$:
+\begin{equation}
+ h_\mu [z^{w-|\mu|}]U_0(z)^{D/a},
+ \qquad |\mu|\le w-C_D .
+\end{equation}
+Here $h_\mu$ is a monomial of weight $|\mu|$, allowing parts one.
+The rows include the constant coefficients times all allowed monomials
+and every multiple of a tail generator of weight $w$. We claim
+linear independence. The same then holds at smaller weights by
+multiplication by a power of $h_1$.
+
+If $C\ge3(s-1)$, choose a multiplier monomial of least weight $v$
+occurring in a nonzero relation. Append to it two, then three,
+balanced parts summing to $w-v$. Each part lies in $[s-1,C-1]$
+since $v\le s-2$ gives $3(s-1)\le C+1\le w-v\le 2(C-1)$.
+No multiplier can use such a part, so every
+contributing multiplier must equal the chosen one by minimality.
+After multiplying by factorials of appended multiplicities, the
+two coefficients are
+\begin{equation}
+ (D/a)_{\underline 2},\qquad (D/a)_{\underline 3}.
+\end{equation}
+The exponents are distinct and nonintegral. The ratio of
+the second coefficient to the first is $D/a-2$. This rules out a relation.
+
+Otherwise $s+2\le a\le C<3(s-1)$ and we need $C_b\le w$.
+List $b<Q\le\lfloor w/(d-1)\rfloor$ and one additional case for
+all larger $Q$. The listed $Q$ are below $2a$ and hence gaps.
+In \texttt{independence199.py}, append two or three balanced parts
+to each monomial of weight at most $s-2$, also trying a transfer of
+one unit from smallest to largest. Keep parts in $[1,C-1]$ and remove
+duplicates. Extract these columns by multinomials modulo $65537$
+and by $aU_0 P'=D U_0' P$ for $P=U_0^{D/a}$ modulo $1000000007$.
+All 1,275 matrices have full row rank at both primes, with 36,608
+rows in total per prime and maxima 112 rows and 268 columns.
+The denominators are units. This proves the claim.
+
+A third check evaluates the rows at 144 points over the field of order
+$1009$, setting $h_C=0$. Through degree $w<1009$ the power
+series agrees modulo $1009$ with the ordinary power whose exponent
+is the least nonnegative residue of $D/a$, by the binomial formula.
+All 1,275 evaluation matrices also have full row rank.
+
+\cont{Reducing to one elementary coefficient}
+In (46) append all tail multiples and first reduce modulo $h_C$.
+By (47) all coefficients on the $b,Q$ rows, including the tail
+multiples, vanish. The remaining $h_C f_{a,l}$ is tested in the
+polynomial ring. This works with vector coefficients by choosing
+a $K$-basis. Hence any nonzero $f_{D,l}$ at this index requires
+\begin{equation}
+ \ell_Q(E_l(D))=0,\qquad
+ AB\le l\le s-(d-1)(D-a).
+\end{equation}
+Indeed $E_l(D)$ has leading coefficient $\binom Dl$ in $U$, so
+Theorem 3 applies at $l+1\le11$ and $l+1<a$.
+
+The case $D=Q$ would give $Aa+Bb\le a+lb$ and
+$Q\ge ab-a-lb\ge(Q-s)b-a$. Thus
+$Q\le s+(s+a)/(b-1)<a$, impossible.
+If $A=1$, then $k\le B+C\le n$. If $D=b$ and $B=1$, then
+$k\le A+C_b\le n$. This leaves the orientations
+\begin{equation}
+ (H,M,I,J)=
+ \begin{cases}
+ (a,b,A-1,B-1)&D=a,\\
+ (b,a,B-1,A-1)&D=b .
+ \end{cases}
+\end{equation}
+Here $H$ now denotes the selected degree. Thus $I\ge1$, $J\ge0$, $J>0$ when $H>M$,
+$(I+1)(J+1)\le l\le s-\max(0,H-M)$, and
+$Q=HM-(I+1)H-(J+1)M>\max(H,M)$.
+
+Use the node test of [3, Theorem 1 and p.~6] as in Section 4.
+There are $I$ variables $u$ and $J$ variables $v$, with shifted
+means $\sum u_t^j/M+\sum v_t^j/H$ for $j>0$.
+Write $U_1(z)=\prod(1-u_t z)$ and $V_1(z)=\prod(1-v_t z)$.
+The image of $E_l(H)$ is
+\begin{equation}
+ [z^l]U_1(z)^{H/M}V_1(z).
+\end{equation}
+Its least total $u$-degree part is $[z^{l-J}]U_1^{H/M}$ times
+$(-1)^J\prod v_t$. It is nonzero since $H/M$ is nonintegral.
+
+\cont{Individual degrees and exceptional factors}
+If $J=0$ and $M>2I$, a conductor is $\prod u_t^2$. Indeed center
+the $I$ nodes together with $M-I$ zeros. On these $M$ labelled
+entries sum products of squared differences over $I$ disjoint ordered
+pairs, inserting the $v$th power of the sum of unused entries.
+Every nonzero term pairs each ordinary node with a shifted zero,
+leaving $M-2I$ copies of $-x$. With ordered slots and both
+orientations the sum is $2^I I!(M-I)_{\underline I}(M-2I)^v$
+times $\prod u_t^2(-x)^v$. It is centered by symmetry since the
+power sums of these entries are $M y_j$ for $j>0$.
+Multiplying (51) by the conductor
+gives individual degrees at most $l+2\le H$. It survives the
+rectangular test, contradicting (49).
+
+For $J>0$ and $M\ge(2J+3)I+3$, use the construction of
+[6, (7)--(13)] with $I$ singleton blocks. Put $\tau=M/H$ and
+$\eta=M-I-J\tau$. Both are nonintegral since $0<J<H$.
+If $t=(\eta-I)/(\tau-I)$ is an integer in $[-J,J]$, then
+$(H-J-t)M=(2-t)IH$, so $J+t=0$ or $H$. This gives $M=I(J+2)$
+or $J=H-2$, excluded by the bound on $M$ and $J<l\le H-2$.
+Thus [6] supplies the conductor and [3, Theorem 1] supplies the
+rectangles, exchanging factors if $H>M$. The lowest part is
+\begin{equation}
+ \prod u_t^2\ \Delta(0,v)^{2I}\prod v_t^{2I+2}.
+\end{equation}
+After multiplying by the lowest part of (51), individual degrees
+are at most $l-J+2\le H-J$ and $2IJ+2I+3\le M-I$.
+This again contradicts (49) by the two rectangles.
+
+In the exceptions $M\le2I\le18$ for $J=0$. Otherwise
+$M\le2(I+1)(J+1)+I-2J\le22$ and $H\le M+s\le32$.
+Enumerate the conditions after (50) and these failed conductor
+bounds, retaining coprimality, $a\ge s+2$ and the condition on $Q$.
+This superset needs only the following numbers of scalar tests.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+$s$ &4&5&6&7&8&9&10\\\midrule
+Rows &1&2&9&19&45&90&134\\\bottomrule
+\end{tabular}
+\end{center}
+There are 300 rows, giving 207 distinct tests after omitting $s$.
+For $s=4$ the only row has $(H,M,Q,l)=(6,7,16,4)$.
+
+\cont{The last scalar tests}
+Use $r=IH+JM$ locally and $u=\lfloor(r-l)/2\rfloor$.
+Normalize $L_Q(x^r)=1$. In this orientation
+$E_l^+=(-1)^l E_l(H)$. Use (37)--(38) at $\beta=1$.
+If $r-l=2u$ take $F_{u,l}=r!L_Q(y_2^u E_l^+)$.
+If $r-l=2u+1$ all listed cases have $u>0$. Take
+\begin{equation}
+ r! L_Q(y_2^{u-1}y_3 E_l^+)
+ =\frac{(Q+2-H+2l)F_{u,l}+(l+1)F_{u,l+1}}{2u}.
+\end{equation}
+To verify the identity let $\mathcal K$ act by
+$v_i\mapsto v_i^2-xv_i$ as a derivation on the shifted roots.
+Equivalently it is $\Delta_1-x\Delta_0$ on moments. At weight $r-1$
+equation [1, (5)] gives
+\begin{equation}
+ L_Q(\mathcal K P)=(H-1)(M-1)L_Q(xP).
+\end{equation}
+Indeed $\Delta_j M_t=t M_{t+j}$. Taking $j=1$ in [1, (5)]
+gives $L_Q(\Delta_1 P)=(HM+r-H-M)L_Q(xP)$. Subtracting
+$L_Q(x\Delta_0 P)=(r-1)L_Q(xP)$ gives (54). Directly,
+\begin{equation}
+ \mathcal K y_2=2(y_3+xy_2),\qquad
+ \mathcal K E_l^+=(H-l)x E_l^+-(l+1)E_{l+1}^+ .
+\end{equation}
+Apply (54) to $y_2^u E_l^+$ and use $2u=r-l-1$ and
+$(H-1)(M-1)=Q+r+1$ to obtain (53).
+
+All 300 values are nonzero integers. The file
+\texttt{separate199.py} also uses $\beta=0$ in (38), expanding
+$y_2^u=(M_2-x^2)^u$ and restoring the factorials before comparison.
+The $s=4$ value is $566092800000$. Each test multiplies by a
+centered polynomial, contradicting (49). This proves (39).
+To miss the range one must have $s\ge11$, $a\ge13$, so
+$h=(d-1)a+s+1\ge13d-1$. \finish
+
+Theorem 3 depends only on the coprime screen and certificates.
+Theorem 4 uses Theorem 3 on the separated factor. There is no use
+of the extended noncoprime range in the coprime calculation.
+
+\cont{Verification and open questions}
+Use a fresh extraction and the dependencies in \texttt{README.md}.
+The command recomputes both prime field tables and compares all
+recorded outputs. For the common-prime comparison it tests all
+27,814,752 entries of 11,826 selected matrices.
+
+\verb|python -B code/replay.py --full|
+
+For mixed gaps the optimal depth in (6) remains open in general.
+For $M<2p$ the next step is to determine the action of the centered
+algebra on (10) and which classes obstruct a monic test. At index
+twelve only the coprime case requires a new argument.
+
+\subhead{Series repository}
+\url{https://github.com/Koji-Okino/GST-V3}
+\subhead{References}
+\begingroup\small\linespread{1.01}\selectfont\raggedright
+\noindent[1] Okino, K. (2026). Generative Structural Theory v3.198 — Centered Residue Tests and the Tenth Laurent Coefficient. SD Lab LLC. \bref{10.5281/zenodo.25788211}\par
+\noindent[2] Okino, K. (2026). Generative Structural Theory v3.187 — The Fourth Laurent Coefficient at Semigroup Gaps and Generators of Multiplier Ideals. SD Lab LLC. \bref{10.5281/zenodo.25757846}\par
+\noindent[3] Okino, K. (2026). Generative Structural Theory v3.196 — Tensor Products of Rectangular Quotients and the Eighth Laurent Coefficient. SD Lab LLC. \bref{10.5281/zenodo.25784011}\par
+\noindent[4] Okino, K. (2026). Generative Structural Theory v3.195 — Quadratic Bounds and Complete Tests for the Sixth and Seventh Laurent Coefficients. SD Lab LLC. \bref{10.5281/zenodo.25783939}\par
+\noindent[5] Okino, K. (2026). Generative Structural Theory v3.192 — Algebraic Bounds for Laurent Coefficient Dependence, Multiplier Ranks and Residual Stars. SD Lab LLC. \bref{10.5281/zenodo.25778047}\par
+\noindent[6] Okino, K. (2026). Generative Structural Theory v3.193 — Cubic Bounds for Laurent Coefficients, Sharp Descent and Residual Stars. SD Lab LLC. \bref{10.5281/zenodo.25778068}\par
+\noindent[7] Okino, K. (2026). Generative Structural Theory v3.188 — Laurent Coefficient Ideals for Noncoprime Pairs, Mixed Multipliers and Real Binary Forms. SD Lab LLC. \bref{10.5281/zenodo.25757866}\par
+\noindent[8] Okino, K. (2026). Generative Structural Theory v3.190 — A Complete Fifth Laurent Coefficient Criterion, Mixed Multipliers and Conic Obstructions. SD Lab LLC. \bref{10.5281/zenodo.25757920}\par
+\par\endgroup
+\end{document}
