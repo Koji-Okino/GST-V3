@@ -1,0 +1,1252 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=29mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{colortbl}
+\usepackage[protrusion=false]{microtype}
+\usepackage{amsthm,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.195 — Quadratic Bounds and Complete Tests for the Sixth and Seventh Laurent Coefficients},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25783939},pdfkeywords={Laurent coefficients, Semigroup gaps, Monic multipliers, Residue pairing, Binary forms}}
+% Preserve large parentheses when the PDF is copied as text.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{ceilingleftbigg}{2308}
+\pdfglyphtounicode{ceilingrightbigg}{2309}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pdfglyphtounicode{vextendsingle}{23D0}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.195}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 31 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{7pt}\setlength\emergencystretch{3em}\linespread{1.25}\raggedbottom\renewcommand{\arraystretch}{1.14}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{\mbox{DOI #1}}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Res}{\operatorname{res}}
+\hyphenation{dif-fer-en-tial real non-ic non-ics}
+\setcounter{MaxMatrixCols}{13}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\clubpenalty=10000\widowpenalty=10000
+\begin{document}
+\righthyphenmin=3\relax\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax
+% Keep the cases delimiters when copying text.
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{floorleftbigg}{230A}
+\pdfglyphtounicode{floorrightbigg}{230B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\disc}{\operatorname{disc}}
+\pdfglyphtounicode{angbracketleftbigg}{27E8}
+\pdfglyphtounicode{angbracketrightbigg}{27E9}
+\frenchspacing
+{\sffamily\bfseries\large\color{sea}Generative Structural Theory v3.195\par}
+\medskip
+{\sffamily\bfseries\fontsize{17}{22}\selectfont\color{ink}\raggedright Quadratic Bounds and Complete Tests for the\\Sixth and Seventh Laurent Coefficients\par}
+\medskip
+Koji Okino $\cdot$ SD Lab LLC\quad 31 December 2026\\
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\quad \bref{10.5281/zenodo.25783939}
+\begingroup\linespread{1.10}\selectfont
+\subhead{Abstract}
+Let $W$ be a universal centered monic polynomial of degree $e$ in characteristic zero. Require its $m/e$ power to be polynomial, with $m$ greater than $e$. For a gap $q$ above $m$ of the semigroup generated by $e$ and $m$, consider the $h$th negative Laurent coefficient of the $q/e$ power, with $2\le h<e$. We prove that this coefficient belongs to the ideal of its predecessors exactly when a monic multiplier of degree below $h$ clears the negative part, provided $m$ is at least the floor of $16(h+1)^2/3$. The recursive bounds for coprime and general pairs both have leading term $16(h-1)^2/3$. Their optimality and the existence of a linear bound remain open.
+
+For $h$ from two through seven we prove the same equivalence without the extra bound on $m$. A recurrence for residues with many quadratic factors gives 215,967 finite field certificates, including complete tests for the sixth and seventh coefficients.
+
+For mixed multiplier ranks we exclude new scalar zeros through size $10^{12}$ and prove that the sizes satisfying a necessary divisibility condition have density zero. For one residual star of five real binary forms we obtain a necessary equation of bidegree (88,88) for the quadratic map.
+\subhead{Keywords}
+Laurent coefficients, Semigroup gaps, Monic multipliers, Residue pairing, Binary forms
+\endgroup
+
+\medskip
+\subhead{Contents}
+\begingroup\small\sffamily
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}
+\toprule
+The coefficient problem & 2\\
+A quadratic threshold & 3\\
+Residues with many quadratic factors & 10\\
+Complete tests through index seven & 14\\
+Prime powers in mixed multiplier ranks & 17\\
+A curve for the quadratic maps in row 11 & 23\\
+Verification and references & 28\\
+\bottomrule
+\end{tabular*}
+\endgroup
+\clearpage\linespread{1.32}\selectfont\setlength\parskip{7pt}
+\sect{The coefficient problem}\label{sec:intro}
+Over a field $K$ of characteristic zero take integers $m>e>h\ge2$.
+Let $q>m$ be a gap of $\langle e,m\rangle$, the set of nonnegative
+integer combinations. Set $n=h-1$. Give $T,x_j$ weights $1,j$.
+Expand at infinity with leading coefficient one and put
+\begin{equation}
+ \begin{aligned}
+ W&=T^e+\sum_{j=2}^e x_j T^{e-j},\qquad C_j(u)=[T^{-j}]W^{u/e},\\
+ \mathcal A&=K[x_2,\ldots,x_e]/(C_1(m),\ldots,C_{e-1}(m)),\\
+ \ell(P)&=[T^{-1}]PW^{q/e},\qquad C_j=C_j(q).
+ \end{aligned}
+\end{equation}
+Keep all nilpotents. In this quotient $W^{m/e}$ is polynomial.
+Let $k$ be the least degree of a monic $P\in\mathcal A[T]$ making
+$PW^{q/e}$ polynomial, or infinity. We study the criterion
+\begin{equation}
+ \mathcal C_h:\ C_h\in(C_1,\ldots,C_n)
+       \qquad\Longleftrightarrow\qquad k\le n .
+\end{equation}
+By grading, dependence means $\ell(P)=0$ for a monic $P$ of
+weight and degree $n$. If $k\le n$, use the weight $k$ part of a
+minimizer times $T^{n-k}$. For coprime generators [6, Theorem 1]
+gives unique indices
+\begin{equation}
+ r=em-e-m-q=ie+jm,\qquad i,j\ge0,\qquad k=(i+1)(j+1).
+\end{equation}
+Call this gap pure for $ij=0$ and mixed otherwise.
+
+For $d=\gcd(e,m)>1$, put $a=e/d$, $b=m/d$. If $d\nmid q$,
+then $k=\infty$. Otherwise write $q/d=ab-Aa-Bb$ with
+$1\le A<b$, $1\le B<a$. By [3, Section 1] we have
+$k=AB+(d-1)\min(aA,bB)$. This makes the criterion explicit
+in both cases.
+
+\subhead{Two ways to control size}
+Section~2 gives a quadratic threshold for every index by
+examining the first nonzero part in a rectangular quotient.
+Sections~3 and 4 give an exact test at fixed index. They prove
+(2) for $2\le h\le7$, including all $33{,}090$
+remaining decisions of [1]. The main computational step keeps
+the number of nonquadratic factors small as $r$ grows.
+
+Sections~5 and 6 concern the exceptional rank in the mixed
+multiplier problem and a necessary equation for a residual star.
+Notation is local to each problem. For example, $N=em$ in
+Sections 3 and 4, while $N$ measures size in Section 5.
+
+\sect{A quadratic threshold}\label{sec:cond}
+The earlier construction [1, Theorem 1] has a cubic threshold
+for $m$. The obstruction to a quadratic estimate there is a
+degree test on each variable separately. We replace it by a
+test inside the rectangular quotient, using both orientations
+of a fractional power series.
+
+\begin{theorem}\label{condmain}
+The bounds $F_n,U_n$ defined below suffice for the coefficient
+criterion when $m\ge F_n$ for coprime generators and when
+$m\ge U_n$ in general. They satisfy
+\begin{equation}
+ \begin{aligned}
+ F_n&\le U_n\le \left\lfloor 16(n+2)^2/3\right\rfloor,\\
+ F_n&=\tfrac{16}{3}n^2+O(n),\qquad U_n=\tfrac{16}{3}n^2+O(n).
+ \end{aligned}
+\end{equation}
+\end{theorem}
+The leading coefficient describes this construction. Whether a
+linear threshold suffices remains open.
+
+\subhead{Two descriptions of a rectangle}
+Use $p$ variables $u_a$ and a reduced positive fraction
+$\theta=e/m$, with $p<m$. For $0\le s<e$ put
+\begin{equation}
+ \begin{aligned}
+ U(z)&=\prod_{a=1}^p(1-u_a z)=1+\sum_{a=1}^p d_a z^a,
+ &H_l&=[z^l]U(z)^\theta,\\
+ A_{s,p}&=K[d_1,\ldots,d_p]/(H_{s+1},\ldots,H_{s+p}).
+ \end{aligned}
+\end{equation}
+The empty rectangle gives $K$. By [5, p.~6] all $H_l$ with
+$l>s$ vanish in $A_{s,p}$, its dimension is $\binom{s+p}p$,
+and every nonzero symmetric polynomial of individual degrees
+at most $s$ survives. We may extend the coefficient field.
+
+Exchanging $U$ and $U^\theta$ gives
+$A_{s,p}^{\theta}\simeq A_{p,s}^{1/\theta}$, where superscripts
+indicate the exponent. Indeed the truncated second series
+raised to $1/\theta$ equals $U$ in the first quotient. The
+reverse construction gives the inverse by the same tail
+vanishing and formal composition.
+
+\cont{Two consequences of the rectangle}
+First, all distinct products of at most $p$ factors from
+$H_1,\ldots,H_s$, with repetition allowed, are linearly
+independent. In the exchanged description these are distinct
+monomials in the signed elementary symmetric functions of
+$s$ variables. Each has individual degrees at most $p$.
+The rectangle basis proves independence in the quotient,
+hence also before taking the quotient.
+
+Second, for $s,p\ge1$ there is an injection
+\begin{equation}
+ A_{s,p-1}\longrightarrow A_{s,p},\qquad
+ \bar f\longmapsto H_s f ,
+\end{equation}
+where $f$ is any lift under setting $u_p=0$.
+Indeed $A_{s,p}/(d_p)=A_{s,p-1}$ by tail vanishing.
+The recurrence [5, (9)] at $s+p$ gives
+$(p\theta-s)d_p H_s=0$, with $p\theta\ne s$. Thus the map
+is defined and has image $(H_s)$. Its cokernel is $A_{s-1,p}$,
+again by tail vanishing. Subtraction of dimensions gives
+injectivity. Likewise multiplication by $d_p$ injects
+$A_{s-1,p}$ into $A_{s,p}$ as in [5, p.~6].
+
+\subhead{The enlarged block size}
+For a coprime mixed gap with $k>n$, set $p=i$, $J=j+1$,
+$t=e-j-2\ge1$. Here
+$(e-j-2)m>(i+1)e$ ensures $p<m$ and $t\ge1$. Define
+\begin{equation}
+ c=\max\left\{\left\lfloor\frac{e-\max(n,j)}2\right\rfloor,\
+ 1+\min\left(\left\lfloor\frac{e-n-2+j}2\right\rfloor,
+             \left\lfloor\frac{t+1}4\right\rfloor\right)\right\}.
+\end{equation}
+\begin{proposition}\label{condprop}
+For any partition $p=c_1+\cdots+c_g$ into positive sizes at
+most $c$, dependence is impossible if
+\begin{equation}
+ m\ge n+w,\qquad w=2j+\sum_{a=1}^g(j+c_a)(j+c_a+1).
+\end{equation}
+\end{proposition}
+The original reversed test in [1, Proposition 1] is retained
+without changing its hypotheses.
+
+\cont{The first nonzero part of a monic candidate}
+\key{Proof.}
+Apply [5, (4)] to the free shifted moment symbols of [1, (5)]
+before passing to $\mathcal A[T]$. In this substitution
+the mean of the $l$th powers of the shifted roots maps to
+$\sum_a u_a^l/m+\sum_b v_b^l/e$ for $l>0$, where the second
+sum uses $j$ further variables. Write
+\begin{equation}
+ V(z)=\prod_{b=1}^j(1-v_bz)=\sum_{a=0}^j V_a z^a,\qquad
+ E_l=[z^l]V(z)U(z)^\theta .
+\end{equation}
+These $E_l$ are the images of the signed elementary symmetric
+functions of the shifted roots by [5, (20)]. Through weight $n$
+those functions freely generate the shifted polynomial ring
+in the relevant degrees. Indeed their first coefficient gives
+$eT$, and translation recovers the centered coefficients.
+No relation of weight at most $n$ is imposed by polynomiality.
+
+Suppose dependence holds. Express its homogeneous monic
+candidate $P$ of weight $n$ as a nonzero polynomial in these
+generators. Take the part of least total $u$-degree after
+substitution. On single generators this operation gives
+\begin{equation}
+ E_a\longmapsto V_a\quad(1\le a\le j),\qquad
+ E_{j+b}\longmapsto V_j H_b\quad(b>0).
+\end{equation}
+A monomial contains at most $\lfloor n/J\rfloor\le p$ factors
+of the second kind since $(p+1)J>n$. Their products in the
+$H_b$ are independent by the first consequence with $s=n$.
+For a fixed such product the number of factors $V_j$ supplied
+by it is fixed. The remaining monomials in $V_1,\ldots,V_j$
+are independent. Thus there is no cancellation among the
+initial parts at the least degree.
+
+Denote this nonzero part by $f$ and its total $u$-degree by
+$l$. We have $l\le\max(n-j,0)$. Moreover if $l>0$ and
+$l+2j>n$ then
+\begin{equation}
+ f=H_l\,G(v),\qquad G(v)\ne0 .
+\end{equation}
+Indeed at least one factor of the second kind is needed,
+and two would cost weight at least $l+2j$.
+
+\cont{Survival after multiplication}
+Put $b=2(\max_a c_a-1)$ and let $Z$ be the sum of the products
+of squared Vandermondes over ordered partitions of the $u$
+indices into the given sizes, as in [1, (8)]. Its individual
+degrees are at most $b$. Both $Z$ and $Z|_{u_p=0}$ are nonzero
+by evaluation at distinct rational numbers, one of them zero.
+
+Since $2c\le e-j$, the sampling proof [1, (7)--(12)] constructs
+a conductor $D$ of weight $w$. Thus $Dx^a$ lies in the algebra
+of centered means for every $a\ge0$, where $x=-T$ in the
+shifted description. In that construction the bound
+on the block sizes is used before the rectangle test only to
+exclude $p=g(e-j-1)$, impossible since $e-j\ge3$ and
+$p\le g(e-j)/2$. Its lowest part is a nonzero factor in $v$
+times $d_p^2 Z$.
+
+To see why the rectangle applies, lift $D$ homogeneously in
+the centered means. Its product with any shifted polynomial
+agrees with a centered one modulo the kernel of the node
+substitution. That kernel maps into the multiplier ideal.
+Thus $\ell(P)=0$ and the residue pairing give that the lift
+times $P$ is a multiplier by [5, (5)]. Its weight is at most
+$m$ by (8), so its image vanishes in $A_{e-j,p}$ over $K(v)$
+by [5, pp.~13--14].
+
+That quotient is graded in $u$. Since $e-j=t+2$, two injections
+by $d_p$ show that it suffices for a contradiction to prove
+\begin{equation}
+ Z f\ne0\quad\text{in } A_{t,p}\otimes_K K(v).
+\end{equation}
+If $l+b\le t$, the individual degrees give this at once.
+Otherwise the first option in (7) cannot suffice,
+since $l\le\max(n-j,0)$. The second gives
+\begin{equation}
+ b\le e-n-2+j,\qquad 2b\le t+1,\qquad l>t-b .
+\end{equation}
+Thus $l\ge b$, $l>0$ and $l>n-2j$. Use (11).
+Project $A_{t,p}$ onto $A_{l,p}$, since $l\le t$ by $e\ge n+2$.
+The restriction of $Z$ survives in $A_{l,p-1}$ by its width.
+The injection (6) now gives $H_l Z\ne0$ in
+$A_{l,p}$. This proves (12) and the proposition.
+\finish
+
+\cont{The recursion and its range}
+In [1, (13)--(16)] change only the block cap to
+(7). For clarity put
+\begin{equation}
+ \begin{aligned}
+ L&=n(n+2),& B&=1+n(3n+1)/2,\\
+ a_e&=\min(n,\max(2,e-n-1)),&
+ B_e^*&=L+\tbinom{n-a_e+1}{2},\\
+ G_n&=\max(B,n+2(B-2)).
+ \end{aligned}
+\end{equation}
+For $n+2\le e<L$, $1\le j<n$, $J=j+1$, take
+$\lfloor n/J\rfloor=i_0\le i\le\lfloor(B_e^*-1)/J\rfloor-1$.
+Let $T_i$ be $n$ plus the minimum of $w$ in (8).
+Include $(i+j)(i+j+1)+2i$ in the minimum if $2i+2\le e-n$.
+With $R_e(x)=1+\max\{v\in\mathbb Z:1\le v<x,\ \gcd(v,e)=1\}$
+put
+\begin{equation}
+ \begin{aligned}
+ P_i&=R_e\left(\min\{T_i,\ e+\max(e+1,P_{i-(e-J)})\}\right),\\
+ F_n&=\max\big(\{G_n\}\cup\{P_i:\text{all indicated indices}\}\big),\\
+ U_n&=\max_{1\le l\le n}\lfloor n/l\rfloor F_l .
+ \end{aligned}
+\end{equation}
+Omit the second alternative for $i-(e-J)<i_0$.
+
+\key{Proof of Theorem~\ref{condmain}.}
+The sufficiency argument [1, pp.~7--8] applies verbatim with
+Proposition~\ref{condprop} for the direct test. In particular
+the preliminary exclusions [2, Theorem 1], [3, Theorem 1 and
+Proposition 1] and [5, Theorem 1] use only $G_n$ in that
+argument. The induction with $m-e$ uses the same index range.
+For the noncoprime reduction we still have $U_n>2n$ and
+$U_n/d\ge F_l\ge G_l$ whenever $dl\le n$.
+
+For $1\le n\le12$ both bounds agree with the values in [1].
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}c|rrrrrrrrrrrr@{}}\toprule
+$n$&1&2&3&4&5&6&7&8&9&10&11&12\\
+$F_n=U_n$&3&16&42&70&124&170&252&312&420&496&632&724\\\bottomrule
+\end{tabular}
+\end{center}
+The script \texttt{quadratic195.py} compares the two partition
+optimizations and all possible descent depths at 139,099 states. The larger cap
+alone removes 34 of the 33,090 remaining triples in [1].
+Section~4 treats all of them using the earlier cap.
+
+\cont{Uniform estimates after descent}
+For $n\ge13$ descend $z$ times as in [1, (21)], ending at
+$p=i-z(e-J)$ with $i_0\le p\le t+i_0$. Then
+\begin{equation}
+ \begin{aligned}
+ P_i&\le ze+\max(e+1,T_p),\\
+ ze&\le (B-1)\left(\frac1J+\frac1{e-J}\right)
+     \le (3n^2+7n+2)/4,\qquad pJ\le L .
+ \end{aligned}
+\end{equation}
+For the last bound use $B_e^*=L$ for $e\ge2n+1$.
+For $e\le2n$ use $pJ\le (2n-J)J+n\le n^2+n$.
+When $J,p>n/2$ we have $i_0=1$, hence $p\le e-J$ and
+$ze\le6n+2$.
+
+Choose $g=\lceil p/\min(c,J)\rceil$ balanced blocks.
+Write $S=g(J+p/g)^2$. Then
+\begin{equation}
+ T_p\le3n+S,\qquad S\le gJ^2+3pJ .
+\end{equation}
+Indeed $\sum c_a^2\le p^2/g+g/4$ by balancing, and replacing
+$(J+c_a-1)(J+c_a)$ by $(J+c_a)^2$ saves at least one per
+block. Also $p/g\le J$.
+
+If $g=\lceil p/J\rceil$ then
+$S=4pJ+(gJ-p)^2/g\le4L+J^2/g$.
+For $g\ge2$ this is at most $9n^2/2+8n$, and for $g=1$
+we have $S\le4n^2$ directly. Together with (16)
+these estimates give the upper bound in (4).
+
+\subhead{When the cap forces extra blocks}
+Suppose $g>\lceil p/J\rceil$, so $g=\lceil p/c\rceil\ge2$.
+Since $e-n\le2c+1$ and $i_0\le n-J+1\le t$, we have
+\begin{equation}
+ (g-1)c<p\le 2c+n-J+i_0,\qquad p\le2t .
+\end{equation}
+
+\cont{The quadratic coefficient}
+Suppose first that $g\ge5$. By (18) we get $p<2(n-J+i_0)$,
+so $pJ\le n^2/2+2n$. Also $c\ge\min(J/2,t/4)$.
+If $J>n/2$ then $p\le t+1$ and either $4c\ge t+1$ by
+(7) or $2c\ge J$ and $2c<n-J+1\le J$,
+a contradiction in both cases. Thus $J\le n/2$ and
+$g\le\max(8,2p/J+1)$. By (17),
+$S\le\max(8J^2+3pJ,J^2+5pJ)\le7n^2/2+10n$.
+
+For $g=4$, $J\le n/2$ gives $S\le16J^2\le4n^2$.
+If $J>n/2$ then (18) gives $c\le n-J$,
+so $S\le4(J+c)^2\le4n^2$.
+
+For $g=2,3$ we have $S\le4gJ^2\le3n^2$ if $J\le n/2$,
+and $S\le49n^2/12$ if $p\le n/2$. Otherwise use $ze\le6n+2$.
+Maximizing the convex function $J+L/(gJ)$ at the endpoints
+of $[n/2,n]$ gives
+\begin{equation}
+ S\le
+ \begin{cases}
+ 2(3n/2+2)^2 & g=2,\\
+ 16(n+1)^2/3 & g=3 .
+ \end{cases}
+\end{equation}
+Combining with (16)--(17) gives
+$F_n\le16(n+2)^2/3$ in all cases, since also $e+1\le L$
+and $G_n\le4n^2$. Indeed, away from (19),
+$S\le9n^2/2+10n$ suffices with the general bound on $ze$.
+In (19) add at most $9n+2$ to either estimate.
+This transfers to $U_n$ by $(n/l)(l+2)^2\le(n+2)^2$
+when $nl\ge4$. Smaller cases follow from the first values.
+
+Conversely take $j=n-2$, $t$ the smallest odd integer at least
+$n$, $e=n+t$ and $i=t+1$. For large $n$, $(i+1)J<L$ and
+neither descent nor reversal is available. Now $c=(t-1)/2$,
+so at least three blocks are necessary. By convexity
+$w\ge g(j+i/g)^2$, increasing for $g\ge3$. At $g=3$ the
+lower bound is $16n^2/3+O(n)$. Rounding costs at most $e$,
+which proves both asymptotics. \finish
+
+\sect{Residues with many quadratic factors}\label{sec:fast}
+In this section assume coprimality. For roots $\xi_i$ of $W$
+use $v_i=\xi_i-T$ and the shifted and centered power means
+\begin{equation}
+ M_l=e^{-1}\sum_i v_i^l,\quad x=M_1=-T,\quad
+ y_l=e^{-1}\sum_i (v_i-x)^l,\quad M_0=y_0=1 .
+\end{equation}
+In particular $y_1=0$. Write $L=\Lambda\ell$ for the residue
+functional of [4, Section 1], with $\Lambda$ nonzero on the
+one-dimensional socle and zero off its weight. The composite $L$ is supported
+in weight $r$ and $L(x^r)\ne0$. For a homogeneous $F$ of weight
+$w\le r$ put
+\begin{equation}
+ G(F)=\frac{L(x^{r-w}F)}{L(x^r)},\qquad
+ \Phi(F)=r^{\underline w}G(F)
+ =\frac{L(\exp(x)F)}{L(x^r)/r!}.
+\end{equation}
+Underlining denotes a falling factorial. The last formula
+extends $\Phi$ by zero above weight $r$. By [6, (6)] for
+$\Delta_h v_i=v_i^{h+1}$ and $h\ge0$ we have
+\begin{equation}
+ \begin{aligned}
+ L(\Delta_h F)&=L(H_h F),\qquad N=em,\quad s=e+m,\\
+ H_h&=(r-N-hs)M_h+N\sum_{a=0}^h M_a M_{h-a},\\
+ \Phi(M_{h+1}F)&=\Phi(H_hF-\Delta_hF).
+ \end{aligned}
+\end{equation}
+Indeed $H_0=r$ and differentiating the exponential gives
+the third line since $\Delta_h x=M_{h+1}$. Derivations are
+applied to symmetric representatives before taking the quotient.
+
+\begin{theorem}\label{fastth}
+Fix a bound $D$ on the weight of a product $B$ of centered means
+of orders at least three. All $G(y_2^a B)$ with $2a+\mathrm{wt}(B)
+\le r$ can be computed in $O_D((r+1)(1+\min(e,r)))$ field
+operations. If only $r-2a\le D$ is needed, the storage in field
+elements is $O_D(1+\min(e,r))$.
+\end{theorem}
+This bound counts arithmetic in the field, without a bound
+on rational bit lengths.
+\cont{A recurrence for the quadratic powers}
+\key{Proof.}
+Choose $(A,B)=(e,m)$ or $(m,e)$, now using $B$ for an integer.
+Set $\beta=0$ or $1$ and $Z=M_2-\beta x^2$. Write
+\begin{equation}
+ E(t)=\exp\left(A\sum_{l\ge1}\frac{(-1)^{l-1}M_l t^l}{l}\right)
+ =\sum_{b=0}^A E_b t^b,\qquad F_{a,b}=\Phi(Z^a E_b).
+\end{equation}
+For $A=e$ this is $\prod_i(1+v_i t)$. For $A=m$ it is
+its $m/e$ power, a polynomial by translation of $W^{m/e}$.
+Set $F_{a,A+1}=0$. For $d=r-2a\ge0$ the recurrence is
+\begin{equation}
+ \begin{aligned}
+ F_{0,0}&=1,\\
+ F_{a,0}&=(A-\beta)(d+1)(d+2)F_{a-1,0}
+              -2F_{a-1,2}/A\qquad(a>0),\\
+ b F_{a,b}&=(A+1-b)(r-B(b-1))F_{a,b-1}\\
+ &\quad-2a\big((A-\beta b)(d+2-b)F_{a-1,b}
+                     -(b+1)F_{a-1,b+1}\big).
+ \end{aligned}
+\end{equation}
+Use $1\le b\le\min(A,d)$ and omit terms multiplied by zero.
+The second line follows from $M_2=A x^2-2E_2/A$ and
+$\Phi(xF)=(r-\mathrm{wt}(F))\Phi(F)$.
+
+To obtain the third line let $\mathcal D=t\partial_t$ and
+$S=A\sum_{l\ge0}(-t)^l M_l=A-\mathcal D\log E$. Insert
+$E Z^a$ into (22), multiply by $A(-t)^h$ and sum.
+The left side uses $E\sum A(-t)^hM_{h+1}=E'$. Also
+\begin{equation}
+ \begin{aligned}
+ \sum_{h\ge0}(-t)^h\Delta_h E&=-E\mathcal D S,\\
+ A\sum_{h\ge0}(-t)^h(H_h E-\Delta_h E)
+ &=(r-N)(A-\mathcal D)E+B(A-\mathcal D)^2 E .
+ \end{aligned}
+\end{equation}
+The first line follows by logarithmic differentiation and
+$\Delta_h M_l=lM_{l+h}$. The second uses
+$(A-\mathcal D)^2 E=E(S^2-\mathcal D S)$ and $s-A=B$.
+Finally $[t^{b-1}]E A\sum(-t)^h M_{h+2}=A x E_b-(b+1)E_{b+1}$.
+The derivative of $-\beta x^2$ supplies the correction
+$-\beta b x E_b$ inside the same factor of two. Extracting
+the coefficient gives (24).
+\cont{Reducing the remaining factors}
+Take $A=e,\ \beta=1$. Division of $F_{a,0}$ by
+$r^{\underline{2a}}$ gives $G(y_2^a)$. To evaluate other
+products, use the centered derivation
+$D_h=\sum_{j=0}^h\binom hj(-x)^{h-j}\Delta_j$, $h\ge1$.
+Its action on $v_i$ is $v_i(v_i-x)^h$. Hence
+\begin{equation}
+ \begin{aligned}
+ D_h x &=y_{h+1}+x y_h,\\
+ D_h y_l &=l(y_{l+h}+x y_{l+h-1}-y_{l-1}D_h x),\\
+ L(D_hF)&=L(K_h F),\\
+ K_h&=(r-N)y_h-h(s-1)(y_h+x y_{h-1})\\
+ &\qquad+N\left(\sum_{b=0}^h y_b y_{h-b}
+            +x\sum_{b=0}^{h-1}y_b y_{h-1-b}\right).
+ \end{aligned}
+\end{equation}
+In (22) put the binomial coefficients including powers
+of $-x$ inside the derivative. Differentiating these powers
+and moving the terms to the right adds $h(y_h+x y_{h-1})$.
+The convolution transforms by taking the divided difference
+of $v(v-x)^h$ in two roots and averaging over ordered pairs,
+using the derivative on the diagonal.
+
+To evaluate $L(x^d y_2^a y_{h+2}B)$ in weight $r$, apply
+(26) to $F=x^d y_2^{a+1}B$. Differentiating the
+quadratic factors gives the desired term with coefficient
+$2(a+1)$ and a second term replacing $y_{h+2}$ by $x y_{h+1}$.
+All other terms also lower the total weight outside $x,y_2$.
+Indeed each term from $K_h$ has weight $h$ and each differentiated
+factor increases in weight by $h$. Differentiating $x^d$
+introduces at most weight $h+1$ outside the two factors. Thus this recursion terminates.
+
+For fixed $D$ only boundedly many products of the other
+factors occur per $a$. The earlier array has at most
+$1+\min(e,r)$ entries per row, and needs just two rows at once.
+The falling factorial is updated two factors at a time.
+For the restricted outputs the exponent of $y_2$ never decreases,
+so only boundedly many final base values are needed. This proves
+Theorem~\ref{fastth}. \finish
+\cont{A second computation in shifted means}
+For comparison take $A=m,\ \beta=0$. Convert the base values by
+\begin{equation}
+ \begin{aligned}
+ G(y_2^a)&=\sum_{j=0}^a(-1)^{a-j}\binom aj
+                \frac{F_{j,0}}{r^{\underline{2j}}},\\
+ y_l&=\sum_{j=0}^l\binom lj(-x)^{l-j} M_j .
+ \end{aligned}
+\end{equation}
+Use the second line on every other centered factor. Leave
+quadratic powers intact and replace $M_2$ by $y_2+x^2$ whenever
+it occurs. To reduce $M_{h+2}$ use the original derivations.
+\begin{equation}
+ \begin{aligned}
+ \Delta_h x&=M_{h+1},\quad \Delta_h M_l=l M_{l+h},\\
+ \Delta_h y_2&=2(M_{h+2}-xM_{h+1}).
+ \end{aligned}
+\end{equation}
+In the first line of (22) use $x^d y_2^{a+1}B$
+with a shifted product $B$. Again the leading coefficient
+is $2(a+1)$ and all other terms lower the weight of the
+remaining factors. This method and (26) use different
+alphabets and different tail reductions. They share the
+derivation identity, the elementary recurrence and the
+residue pairing.
+
+\subhead{Checks at low degree}
+For $r\ge2$, (24) gives
+$F_{0,2}=A(A-1)r(r-B)/2$. In particular
+\begin{equation}
+ \begin{aligned}
+ G(y_2)&=\frac{(e-1)(m-1)}{r-1},\\
+ 2G(y_3)&=(N-s-1)G(y_2)-(r-3)G(y_2^2)\quad(r\ge4).
+ \end{aligned}
+\end{equation}
+For the second identity take $h=1$ and $F=x^{r-3}y_2$
+in (26). The derivative of the padding contributes
+$(r-3)G(y_2^2)$, so care is needed when using a padded value.
+\sect{Complete tests through index seven}\label{sec:tests}
+\begin{theorem}\label{complete}
+For every $m>e>h\ge2$, $q>m$ a gap, in characteristic zero,
+the criterion (2) holds for $h\le7$.
+\end{theorem}
+\key{Proof.} The noncoprime case follows from [7, Theorem 1].
+For coprime pairs we need only exclude dependence for $k>n$.
+Choose a counterexample of least $e+m$ at this index if one
+exists. By [1, Theorem 1 and p.~7] we need $m$ below the
+respective thresholds $3,16,42,70,124,170$ for $1\le n\le6$.
+This already settles $n=1$.
+
+Enumerate $e\ge n+2$, $e<m$ with $\gcd(e,m)=1$ and
+$i,j\ge0$ by (3). The condition $q>m$ is precisely
+$(i+1)e<(e-j-2)m$. Positive $i+1,j+1$ here force a gap:
+the smallest nonnegative coefficient of $m$ modulo $e$
+is $e-j-1$, already giving too large a value.
+Use $L,B_e^*$ of (14). Discard $\min(m,k)\ge B_e^*$
+by [3, Theorem 1]. Also discard
+\begin{equation}
+ m-e\ge n+2,\qquad (i-e+j+2)(j+1)>n .
+\end{equation}
+Indeed replace $m$ by $m-e$, and $i$ by $i-e+j+1$,
+keeping $j,q$ fixed as in [1, (17)]. The latter index is
+nonnegative by (30). The new gap has minimum above $n$,
+and the substitution in [3, Proposition 2] transfers dependence
+even if the generators must be reordered. This contradicts
+minimality.
+
+For a pure gap $r=pH$, $\{H,M\}=\{e,m\}$ discard by [5,
+Theorem 1] whenever
+\begin{equation}
+ H\ge n+2\left\lceil p/(M-p-1)\right\rceil .
+\end{equation}
+The denominator is positive because $q=H(M-p-1)-M>0$.
+These reductions use no low-index rank table.
+
+\subhead{A check from the defining ideal}
+Separately, \texttt{ideals.py} tests (2) directly for
+$2\le h\le7$, $h<e\le h+3$, $e<m<15$, $\gcd(e,m)=1$ and
+all gaps $m<q\le23-h$. In weight $q+h$ form the matrix of
+all monomial multiples of the defining relations and of
+$C_1,\ldots,C_n$. Append the row of $C_h$ and compare the two
+ranks over the rationals, clearing denominators in each row.
+Of 420 tests, 58 give dependence and 362 give independence.
+All agree with (3). This check uses no residue formulas.
+\cont{The finite lists}
+For $ij>0$ discard $e\ge L$ by [2, Theorem 1] and the
+following range by [3, Proposition 1].
+\begin{equation}
+ j\ge n,\qquad m\ge L+\binom{n-\min(n,\max(1,j-n))+1}{2}.
+\end{equation}
+Also apply [1, Proposition 1]. Use (8) with
+the first option alone in (7), and the reverse
+test
+\begin{equation}
+ 2i+2\le e-\max(n,j),\qquad m\ge n+(i+j)(i+j+1)+2i .
+\end{equation}
+Using the earlier width makes this finite proof independent of
+Theorem~1. The program \texttt{screen.py} enumerates $(e,m,j,i)$
+with balanced blocks for every permitted block count. A
+second enumeration starts from $m,e$ and positive $i+1,j+1$,
+minimizing the cost of the first block plus the optimal
+cost of the remainder. Their sets agree.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}\toprule
+$h$&Cases&Pure&Min $r$&Max $r$&Columns&Rows\\\midrule
+3&28&0&11&29&2&3\\
+4&1,015&5&11&156&3&4\\
+5&8,926&42&19&525&5&9\\
+6&43,363&95&22&1,221&7&13\\
+7&162,635&199&33&2,346&11&13\\\midrule
+Total&215,967&341&11&2,346&---&---\\\bottomrule
+\end{tabular}
+\end{center}
+
+The sixth list includes all 33,090 triples of [1], including
+108 with $k=10$. It is larger because the proof starts before
+the earlier low-index and small-weight computations.
+
+\subhead{Choosing the rows}
+Write $y_\nu=\prod_{l\in\nu}y_l$ for a partition, including the
+empty one. Index columns by parts at least two, $|\nu|\le n$.
+For rows take parts at least three with $|\lambda|\le r-n$
+and $|\lambda|\equiv r-n\bmod 2$. Order each list by weight,
+then lexicographically on the parts written in decreasing
+order, smallest tuple first. Use the initial number of rows
+in the table. In all cases $|\lambda|\le15$.
+\cont{The rank certificates}
+Form the matrices with entries
+\begin{equation}
+ G\left(y_2^{(r-n-|\lambda|)/2}y_\lambda\,
+                x^{n-|\nu|}y_\nu\right).
+\end{equation}
+The columns span all candidates since the centered means
+through order $n$ generate the centered coefficients through
+that weight by Newton's identities. Higher means in rows
+are interpreted by the same identities. If $\ell(P)=0$,
+multiplying by a row of weight $r-n$ still gives zero after
+applying $\ell$ and then $\Lambda$, as in [4, Proposition 1].
+The coefficient of $x^n$ in $P$ is $(-1)^n$, so the column
+relation would be nonzero.
+
+Start with $F_{0,0}=1$ and reduce the normalized recurrences
+modulo $65537$. The scalar $L(x^r)$ itself need never be reduced.
+The divisors $A,b,2(a+1)$ and all factors of the falling
+factorials used in division are positive and below the prime.
+A nonzero determinant therefore certifies nonvanishing over
+the rationals and hence in characteristic zero.
+
+For each triple the file \texttt{cert}$h$\texttt{.tsv} gives
+an integer mask and the determinant in increasing row order.
+Bit $b-1$ selects row $b$. For instance the seventh list uses
+masks $2047,3967,5119$ with frequencies $162374,258,3$.
+The programs \texttt{pair.cpp} and \texttt{ranks.py} verify
+all 215,967 nonzero determinants both in the prime field
+and by reduction of integer determinants of residue lifts.
+The two methods of Section~3 agree on all 27,616,856 entries.
+They also recover 41,405 selected entries from the older
+recursion of [1] on 845 inputs.
+
+Every matrix therefore has full column rank. This contradicts
+the assumed counterexample and proves Theorem~3. \finish
+
+The sixth and seventh conclusions are new within this series.
+The lower indices serve as checks of the same procedure,
+including a new computation for the fifth coefficient that
+does not use the earlier 17,874 tests of [4].
+
+\sect{Prime powers in mixed multiplier ranks}\label{sec:mix195}
+Use the counting rule of [2, Section 5] for coprime positive
+integers $H,M$, with $i\ge1$, $D=M-i\ge2$ and $H(D-1)-2M>0$.
+In its exception test [2, (29)], $v_*=D$ for $M\le2i$ and
+$v_*=i+1$ otherwise. Here $N=p+\epsilon$, $\epsilon=0,1$,
+$p\ge1$, $H=2R+N-2$ with $R\ge2$, and
+$2v_*-H=3N-2-2\epsilon$. For $N\ge2$ a generator surviving this test
+requires the scalar zero $T(M/H)=0$ of [1, (39)].
+
+\begin{theorem}\label{mixthm}
+Suppose $N\ge2$ and $T(M/H)=0$. Write $L=2N-3$, $A=L!!$.
+For each prime power $\ell^b\mid H$, $b\ge1$, there is an integer
+$h$ satisfying
+\begin{equation}
+ 0\le 2h<L,\qquad \ell^{2(h+1)b}\mid L-2h .
+\end{equation}
+Consequently
+\begin{equation}
+ H^{\lfloor\sqrt L/2\rfloor}\mid A,\qquad
+ N>10^{12},\qquad H^{707106}\mid A .
+\end{equation}
+Thus the counting rule holds for $H\ge2\min(i,D)-(3\cdot10^{12}-4)$,
+or for $M\le2i$ and $H\ge2D-(3\cdot10^{12}-2)$, with the known
+exception at $N=1$, $M\le2i$, $H=2D-1$ and weight $2M$.
+\end{theorem}
+
+\key{Proof.}
+By [1, Theorem 5] and [2, Theorem 4 and its proof], $H,N$
+are odd and $N\ge57$. Treat $c$ as an indeterminate with all
+integer parameters fixed. Use rising factorials $(x)_r$ and
+falling factorials $x^{\underline r}$. Recall [1, (39)] with
+$a=H-N$, $B=2c+2-p$, $C=c+H+i+1$:
+\begin{equation}
+\begin{aligned}
+ F(x)&=(2x+1)(x+c+2-p)_{N-1}\\
+ &=\sum_{j=0}^N v_j(x-a/2)^{\underline j}(2x)_{N-j},\\
+ D_N&=\frac{(a)_{2N+1}}{(a+1)(a+2N-1)},\\
+ T(c)&=\frac{D_N}{2^N}\sum_j\frac{v_j(C)_j(B+j)_{N-j}}{H+j}.
+\end{aligned}
+\end{equation}
+It has degree $2N-1$, integral coefficients and leading
+coefficient $A$ by [2, Section 5]. We need only its top $N$
+coefficients since $v_\ell(A)\le v_\ell(L!)\le L/(\ell-1)<N$
+for odd $\ell$.
+
+\cont{The integral and its moving endpoint}
+First take real $c$ sufficiently large. Give $s\in(0,1)$ the
+normalized density proportional to $s^{C-1}(1-s)^{B-C-1}$.
+By integration by parts $\mathbb E s^j=(C)_j/(B)_j$.
+Write $\Psi_s(F)=\sum_j v_j s^j/(H+j)$, so
+$T=D_N(B)_N\mathbb E\Psi_s(F)/2^N$.
+For $0\le r\le N$,
+\begin{equation}
+ \Psi_s((2x)_r)=\frac1{(N-r)!}\int_0^1
+ t^{a+r-1}[(1-t)(1-s-st)]^{N-r}\,\mathrm{d} t .
+\end{equation}
+Indeed, in [1, (41)] start with $U_r=2^rt^{a+r-1}$.
+Iterating the integral recursion gives
+$\int_0^Z U_N(u)\,\mathrm{d} u$ as the integral of
+$2^ru^{a+r-1}((1-u)^2-(1-Z)^2)^{N-r}/(N-r)!$ from zero
+to $Z$, by integrating one power at a time.
+Set $Z=2s$ and $u=Zt$, then divide by $2^NZ^H$.
+
+Put $y=1-\sqrt{1-\nu}$ and $Q=1-s-t\sqrt{1-\nu}+st^2$.
+Expand $(1-\nu)^{-x}=(1-y)^{-2x}$ in $y$. The operator
+$1+(1-y)\partial_y$ supplies $2x+1$. Terms of index above
+$N$ cannot contribute after differentiation. Thus
+\begin{equation}
+\begin{aligned}
+ \Psi_s(F)={}&\frac1N[\nu^{N-1}](1-\nu)^{-c-2+p}\\
+ &\quad{}\cdot\int_0^1 t^{a-1}
+ (Q^N+Nt\sqrt{1-\nu}\,Q^{N-1})\,\mathrm{d} t .
+\end{aligned}
+\end{equation}
+Here the coefficient operator acts on the entire product.
+
+Set $Y=2s-1$. Move the upper endpoint to
+$t_*=\sqrt{1-\nu}/(1+Y)$. The expected error in
+(39) is $O(c^{-1})$. Indeed assign weights
+$2,1,1$ to $\nu,Y,t-1$. Both $Q$ and $t_*-1$ have weight
+at least two and one respectively. Integration from $1$ to
+$t_*$ gives weight at least $2N-1$, before the outside power
+of $1-\nu$. Every $\nu^uY^v$ thus costs at most
+$O(c^{N-1-u-\lceil v/2\rceil})=O(c^{-1})$ after extraction
+and expectation. To justify this estimate, each coefficient
+through $\nu^{N-1}$ is a polynomial divided by a fixed power
+of $1+Y$. Clearing that power preserves the weight bound.
+The resulting density is proportional to $(1-Y^2)^{c-b_0}$
+times a fixed polynomial for a sufficiently large integer $b_0$.
+Relative to the symmetric density the normalizing factor is
+bounded, since the polynomial at zero is one. Odd moments of
+the symmetric density vanish and even moments of order $2r$
+are $(1/2)_r/(c-b_0+3/2)_r$ by integration by parts.
+
+\cont{Completing the square}
+Set $m=H+p+2i$, $d_0=c-p-H-i$, $K=d_0+3/2$ and
+$E=c-p+(N-H)/2$. Under $t=t_*u$ we have
+\begin{equation}
+ Q=\frac{1-\nu}{4s}\left((1-u)^2+
+ \frac{\nu-Y^2}{1-\nu}\right).
+\end{equation}
+The second term in the integrand of (39)
+supplies $2Nu$ times the bracket to power $N-1$ after
+factoring out $((1-\nu)/(4s))^N$. With the Jacobian and
+$t^{a-1}$ the common factor apart from $u^{a-1}$ becomes
+$2^{-N}(1-\nu)^{(H+N)/2}(1+Y)^{-H}$.
+For the $k$th power of $(\nu-Y^2)/(1-\nu)$, $0\le k<N$,
+the $u$-integral gives $\binom Nk I_{N-k}$, where
+\begin{equation}
+\begin{aligned}
+ I_r&=\int_0^1 u^{a-1}
+ ((1-u)^{2r}+2ru(1-u)^{2r-2})\,\mathrm{d} u\\
+ &=\frac{(a-1)!(2r)!(a+1)(a+2r-1)}{(a+2r)!(2r-1)} .
+\end{aligned}
+\end{equation}
+The $k=N$ term has weight at least $2N$ and is discarded
+by the same estimate. Write $\langle\,\cdot\,\rangle$ for
+expectation under the symmetric density proportional to
+$(1-Y^2)^{d_0}$. Then
+$\mathbb E[(1+Y)^{-H}f(Y)]=R_0\langle(1+Y)^m f(Y)\rangle$,
+where $R_0=\mathbb E(1+Y)^{-H-m}
+=2^{-H-m}(B-H-m)_{H+m}/(C-H-m)_{H+m}$.
+
+Define the unit
+$U=(B)_N R_0 E^{\underline{N-1}}/((2c)^N c^{N-1})$.
+In $c^{-1}$ it has constant term one and dyadic coefficients,
+as seen by making each linear factor monic. Using
+$D_N I_N/(2^N N!)=A$ gives
+\begin{equation}
+\begin{aligned}
+ \frac{T(c)}{Ac^{2N-1}}&=U\sum_{k=0}^{N-1}\frac{\binom Nk I_{N-k}}{I_N}
+ \sum_{j=0}^{\lfloor m/2\rfloor}\binom m{2j} Z_{kj}+O(c^{-N}),\\
+ Z_{kj}&=\frac{[\nu^{N-1}](1-\nu)^{-E+N-2-k}
+ \langle Y^{2j}(\nu-Y^2)^k\rangle}{\binom E{N-1}} .
+\end{aligned}
+\end{equation}
+The displayed terms are rational in $c$. The estimate
+therefore gives an exact identity through degree $N-1$ in
+$c^{-1}$, with no analytic assumption at $c=M/H$.
+
+\cont{Cancellation of the odd factors}
+Since $\langle Y^{2j}\rangle=(1/2)_j/(K)_j$, expansion gives
+\begin{equation}
+ Z_{kj}=\sum_{b=0}^k
+ \frac{(-1)^b\binom kb(1/2)_{j+b}
+ (E+1-K-j)^{\underline b}(N-k-j-1/2)_{k-b}}
+ {(K)_{j+b}(E-N+2)_k}.
+\end{equation}
+Indeed the term using $(-Y^2)^r$ first gives
+$\binom{E+r}{N-1-k+r}$ from the coefficient extraction.
+We can now extract the common factor $(1/2)_j\binom E{N-1-k}/((K)_j\binom E{N-1})$,
+leaving the terms
+$(-1)^r\binom kr(j+1/2)_r(E+1)_r/((N-k)_r(K+j)_r)$.
+Expand $(E+1)_r/(K+j)_r$ as
+$\sum_{b=0}^r\binom rb(E+1-K-j)^{\underline b}/(K+j)_b$
+by the binomial theorem for factorials. For each $b$ sum
+over $r-b$ by
+$\sum_{u=0}^d(-1)^u\binom du(x)_u/(y)_u=(y-x)_d/(y)_d$,
+which follows by induction on $d$. This proves (43).
+
+Write $P_k=\prod_{h=0}^{k-1}(L-2h)$. For $k\ge1$,
+\begin{equation}
+ \frac{\binom Nk I_{N-k}}{I_N}=
+ \frac{(a+2N)(a+2N-2k-1)(a+2N-2k+1)_{2k-2}}
+ {2^k k! P_k}.
+\end{equation}
+The numerator absorbs $k!$ since $2k-2\ge k$ for $k\ge2$.
+Since $E+1-K-j$ is constant in $c$, the term of (43) starts at order $k+j+b$ in $c^{-1}$.
+Its denominator after removing that power is a product of
+monic linear factors in $c$ normalized to constant term one
+in $c^{-1}$, with dyadic coefficients.
+For $k+j+b<N$, the numerator $(N-k-j-1/2)_{k-b}$ supplies the odd
+factors $L-2h$ for $j+b\le h<j+k$, up to powers of two.
+Thus with $d=\min(k,j+b)$ only $P_d$ remains below the line,
+and $(1/2)_{j+b}$ supplies at least the odd product
+$(2d-1)!!$ above it. For $d=0$ the products are empty.
+
+For any odd prime $\ell$, the loss of valuation is at most
+$\max_{0\le h<d}v_\ell(L-2h)$, taken as zero for $d=0$.
+Indeed at each power of $\ell$ the counts of multiples in
+two progressions of $d$ odd numbers with step two differ by
+at most one. The same bound applies to every later coefficient
+of this term, also after multiplication by $U$.
+
+\cont{From local divisibility to a finite exclusion}
+Let $\ell^b\mid H$. After clearing $H^{2N-1}$ the leading term
+has valuation $w=v_\ell(A)$ by coprimality. At a zero some
+coefficient at offset $t\ge1$ from the top must have valuation
+at most $w-tb$ by the same argument. Integrality gives $t<N$.
+By (42) and the preceding bound, some term with
+$2d\le t$ has $v_\ell(L-2h)\ge tb$ for an $h<d$.
+This proves (35). In particular
+$L/\ell\ge\sqrt L\,\ell^{b-1}\ge b\sqrt L$.
+Counting the odd multiples of $\ell$ up to $L$ proves the
+first divisibility in (36).
+
+Assign each exact prime power of $H$ to one witnessing $h$.
+The product assigned to $h$ is at most $L^{1/(2h+2)}$.
+Three or fewer occupied offsets give $H\le L^{11/12}$,
+impossible for $L>4096$ since $H\ge N+2>L/2$.
+Hence for $N\ge2051$ two distinct offsets $h>k\ge2$
+with distinct odd primes are required.
+
+The script \texttt{mixed195.py} lists all pairs $(h,\ell)$ with
+$\ell$ an odd prime, $h\ge1$ and $\ell^{2h+2}+2h\le2\cdot10^{12}-3$.
+There are 249, including 55 with $h\ge2$.
+The latter give 964 pairs with distinct primes and $h>k$.
+For each pair solve the two congruences (35)
+with $b=1$ and $N$ odd by the Chinese remainder theorem.
+Reversing the moduli gives the same classes. Their union up
+to $10^{12}$ contains 8297 integers. For these and the 997
+odd sizes from 57 through 2050 the upper bound
+\begin{equation}
+ H\le\lfloor\sqrt L\rfloor
+ \prod_{(h,\ell)}\ell^{\lfloor v_\ell(L-2h)/(2h+2)\rfloor}
+\end{equation}
+over the full list is always below $N+2$. The first factor
+allows offset zero, and repeated primes only enlarge the bound.
+Thus $L\ge2\cdot10^{12}-1$ and $2v_*-H\ge3\cdot10^{12}-1$.
+These give the remaining assertions by the two values of $v_*$.
+\finish
+
+As a separate check, the script compares (42) with
+the recurrence [1, (53)--(54)] over the rationals on 66
+specializations. All 612 tested coefficients agree. These
+comparisons supplement the proof. The finite exclusion uses
+only integer arithmetic and (35).
+
+\cont{A sparse set of possible sizes}
+We count distinct sizes $N$, allowing the other parameters
+to vary freely within the exception test. The estimate below
+also applies to integers passing the local necessary condition
+alone, with no scalar calculation.
+
+\begin{theorem}\label{mixdensity}
+If $H$ has at most three distinct prime factors, the only
+exception to the counting rule is the stated case at $N=1$.
+For any $\eta>0$, the number of $2\le N\le X$ admitting
+some odd $H\ge N+2$ satisfying (35) for all its
+prime powers is $O_\eta(X^{9/16+\eta})$. In particular the
+possible sizes of new exceptions have natural density zero.
+\end{theorem}
+
+\key{Proof.}
+The first assertion follows from the four required offsets
+and (36). For the second work on $X<N\le2X$
+with $X$ sufficiently large. Assign one offset to each
+exact prime power of $H$ as above. The offsets zero, one and
+two together account for a factor at most $L^{11/12}$.
+The product of the remaining prime powers is therefore at
+least $L^{1/12}/2$. Attach to each remaining triple
+$(\ell,b,h)$ the modulus $q=\ell^{(2h+2)b}$. Their product
+is at least $L^{2/3}/256\ge\sqrt X$, since $h\ge3$.
+Each $q$ is at most $L<4X$.
+
+Select a subset with product $\sqrt X\le Q\le4X$.
+A single modulus at least $\sqrt X$ suffices. Otherwise
+multiply successively until the threshold is reached, giving
+$Q<X$. Each labelled subset yields one residue class of $N$
+modulo $Q$ by (35), since the primes are distinct
+and odd. It accounts for at most $X/Q+1\le5X/Q$ integers.
+
+For $1/8<\sigma<1$ the sum of $Q^{-\sigma}$ over all finite
+labelled subsets with distinct odd primes is
+\begin{equation}
+ \prod_{\ell\ {\rm odd\ prime}}
+ \left(1+\sum_{h\ge3}\sum_{b\ge1}\ell^{-(2h+2)b\sigma}\right)
+ <\infty .
+\end{equation}
+Indeed, summing two geometric bounds gives an inner sum
+$O_\sigma(\ell^{-8\sigma})$. Each selected subset has
+$Q^{-1}\le X^{-(1-\sigma)/2}Q^{-\sigma}$. Summing the
+class counts thus gives $O_\sigma(X^{(1+\sigma)/2})$.
+Choose $\sigma$ close enough to $1/8$ and sum over dyadic
+intervals. \finish
+
+This estimate counts a necessary arithmetic condition.
+It gives no example of a scalar zero or a surviving generator.
+
+\sect{A curve for the quadratic maps in row 11}\label{sec:stars}
+Consider row 11 of [2, Theorem 5] for five real binary forms
+of degree twelve in rank four, with gap six and residual degree
+eight. In this problem the gap is $7n-3d$, where $n$ is the
+common degree and $d$ is the degree of the gcd of the ten
+triple Vandermonde products. The forms include zero and have gcd
+one. Their differences span four dimensions. The eight
+residual edges all meet label one. Retain the labelling and coprimality conditions of
+[1, Section 7]. The two singleton positions are $a,b$ at
+labels $i,h$. The matching $j$ pairs them, and $k,l$ separate
+them. The matching quartics are pullbacks under a quadratic
+map $\phi$ of the three target pairs
+$\{0,\infty\},\{1,-1\},\{\iota,-\iota\}$, where $\iota^2=-1$.
+
+The factors $C,U_i,W_i$ assigned to the pairs containing $i$
+in $j,k,l$ have degrees $1,1,2$. By [1, Theorems 6 and 7]
+the pencil is nondegenerate and $W_i$ takes one point from
+each fiber. Use a complex coordinate $z$ with deck involution
+$z\mapsto-z$ and normalize the root of $C$ to $1$. Write
+$u$ for the root of $U_i$ and $v,w$ for those of $W_i$.
+All four selected points lie in split fibers. They are finite,
+nonzero and have distinct squares. The two unselected fibers
+in $j,k$ may be ramified.
+
+\begin{theorem}\label{starrow}
+Every realization in row 11 requires $b=B(a)$ for the
+projectivity determined by
+\begin{equation}
+ B(1)=1,\qquad B(v)=v/w,\qquad B(w)=w/v .
+\end{equation}
+In particular $B$ is independent of $u$. There is an explicit
+necessary equation $\Pi(v,w)=0$ of bidegree $(88,88)$ and
+total degree $132$, with no vertical component. For each $v$
+there are at most $88$ possible $w$ and at most $352$ ordered
+pairs $(w,u)$. For fixed identification of the target points
+each triple determines $\phi$ in the normalized coordinate.
+\end{theorem}
+
+\cont{Residues in the deck coordinate}
+\begin{proof}
+Write $t=z^2$. The map is a projectivity in $t$. Let
+$K_k,K_l$ be the quadratics in $t$ with roots the corresponding
+target pairs in this coordinate, allowing a root at infinity.
+Then $K_k'K_l-K_kK_l'$ is a nonzero multiple of $K_j$.
+Indeed this holds for every ordering of
+$t^2+1,t^2-1,2t$ by differentiation and is preserved by
+a projectivity by the chain rule.
+
+For the central quadratic $Q$ put $r(s)=Q(s)/s$. By
+[3, (56)--(57)] the projection on $k,l$ annihilating the two
+sign vectors selects the principal parts of
+\begin{equation}
+ \omega=\frac{Q(z)}z\,\mathrm d\log(K_k/K_l)
+\end{equation}
+on $U_i,W_i$, up to a common nonzero scalar. Indeed the
+coefficient is proportional to $QK_j/(K_kK_l)$, and the
+principal parts double on selected factors and cancel elsewhere.
+The residues are $r(u),-r(v),-r(w)$. Their sum is zero by
+[3, (52)]. The differential with just these principal parts is
+unique. By [2, (41)] it vanishes at $a$, and its complement
+in $\omega$ vanishes at $b$, since the projection for $h$
+selects precisely the other principal parts up to scale.
+
+For the other projections use [3, (53)] as in [2, (43)].
+For positions $p,q$ the selected residues acquire weights
+$(p-q)/(p-s)-1=(s-q)/(p-s)$, and their weighted sum is zero.
+Here one compares $C$ with $U_i$ at $a$ and $W_h$ with $C$
+at $b$. These formulas hold homogeneously. In a change of
+chart the quadratic times the ratio of one quartic to two
+quartics times $\mathrm dz$ changes only by a constant.
+The weight changes by a factor independent of $s$.
+
+\cont{Interpolation and the complementary fiber}
+Use affine formulas homogenized separately in each position.
+Write $S=\{u,v,w\}$ and $\epsilon_u=1$, $\epsilon_v=\epsilon_w=-1$.
+The differential for $i$ has numerator proportional to $a-z$
+over $\prod_{s\in S}(z-s)$, also for $a=\infty$ with constant
+numerator. Taking residues and interpolating gives, up to scale,
+\begin{equation}
+ Q(z)=\sum_{s\in S}\epsilon_s s(a-s)(y-t')^2(z-y)(z-t'),
+ \qquad \{y,t'\}=S\setminus\{s\}.
+\end{equation}
+The second projection at $a$ gives
+$r(1)(1-b)(a-u)=r(u)(u-b)(a-1)$. Setting $L=(u-v)(u-w)$,
+the difference factors as $(a-u)(1-u)L(bZ-Y)$ with
+\begin{equation}
+ \begin{aligned}
+ Y&=-a(v^2+w^2-v-w)+vw(v+w-2),\\
+ Z&=a(v+w-2vw)+vw(v+w)-v^2-w^2 .
+ \end{aligned}
+\end{equation}
+The determinant is $-(1-v)(1-w)(v-w)^2(v+w)\ne0$.
+Substitution gives (47) for $B=(Y:Z)$.
+
+The ratio $(t-v^2)/(t-w^2)$ sends the other two target
+pairs to opposite pairs differing by a factor $\pm\iota$.
+Hence the second target point of $k$ is $d/e$, where
+$d=u^2(v^2+w^2)-2v^2w^2$, $e=2u^2-v^2-w^2$, and
+\begin{equation}
+ H=(1-v^2)^2(u^2-w^2)^2+(1-w^2)^2(u^2-v^2)^2=0 .
+\end{equation}
+Indeed one can first send the $l$ pair to zero and infinity
+by a symmetry of the three pairs, using $t\mapsto\iota t$
+and $t\mapsto(t-1)/(t+1)$, then rescale.
+
+\cont{Two binary cubics}
+Write $Q=q_0+q_1z+q_2z^2$ and $J(z)=\prod_{s\in S}(z+s)$.
+After removing the three selected principal parts from
+(48), the coefficient of $\mathrm dz$ is
+$N(z)/(J(z)(ez^2-d))$, where
+\begin{equation}
+ \begin{aligned}
+ N(z)={}&(ez^2-d)\sum_{s\in S}\epsilon_s r(-s)\frac{J(z)}{z+s}\\
+ &+2(eq_1z+eq_0+dq_2)J(z).
+ \end{aligned}
+\end{equation}
+This follows by expanding the logarithmic derivative. Each
+finite pair with square $t_0$ contributes, before its sign,
+$2Q(z)/(z^2-t_0)$, whose constant part $2q_2$ cancels
+in the difference of the two matchings. The displayed formula
+includes $d=0$ and $e=0$. In the latter case the missing
+finite pair contributes $-2q_2$ after subtraction. The
+fourth degree term cancels by the zero residue sum.
+
+Let $F$ be the value of the homogenized cubic $N$ at $(Y:Z)$.
+For $S'=\{-v,-w,1\}$ take signs $+,+,-$ respectively. Set
+\begin{equation}
+ M=\sum_{s\in S'}\epsilon'_s r(s)(s-a)
+       \prod_{t'\in S'\setminus\{s\}}(Y-t'Z).
+\end{equation}
+At a realization $F=M=0$ by the two conditions at $b$.
+Expansion gives $F(1)=-2LH(w-1)^3(v-1)^3(v+w)^4$.
+Thus two necessary binary cubics in $a$ are
+\begin{equation}
+ G=\frac{F-F(1)}{(a-1)L(v+w)},\qquad
+ W=\frac{M}{(a-1)L}.
+\end{equation}
+Here $F$ is homogenized to degree four, so the subtracted
+constant is multiplied by the fourth power of the second
+coordinate. All divisions are exact, and $a=1$ is forbidden.
+
+\cont{Eliminating the singleton and the remaining root}
+Compute resultants in the polynomial ring before specialization.
+The following divisions remove only nonzero factors on the
+admissible locus.
+\begin{equation}
+ \begin{aligned}
+ R&=\frac{\operatorname{Res}_a(G,W)}{2(w-1)^2(v-1)^2(v+w)^2},\\
+ \Pi&=\frac{\operatorname{Res}_u(H,R)}
+ {64(w-1)^2(v-1)^2(w+1)^6(v+1)^6(v+w)^{24}(v-w)^{128}} .
+ \end{aligned}
+\end{equation}
+The binary resultant includes a common root at infinity.
+Thus $\Pi$ must vanish. The integer calculation in
+\texttt{star195.py} checks the divisions and gives degrees
+$15,47,47$ in $u,v,w$ for $R$. For the second resultant,
+take $R(u)R(-u)$ as a degree fifteen polynomial in $t_0=u^2$.
+Write $H=A t_0^2+B_0t_0+D$. Reducing the product multiplied
+by $A^{14}$ modulo $H$ gives $f+gt_0$. The resultant is
+$(Af^2-B_0fg+Dg^2)/A^{14}$ by the sum and product of
+the roots. This exact polynomial identity also covers $A=0$.
+
+A direct resultant agrees on all 23,389 terms before the last
+division. The resulting $\Pi$ has 5941 nonzero terms and the stated
+degrees. The coefficients at powers $0,1,2,3,87,88$ of $w$
+have gcd $16$ in $\mathbb Z[v]$. This constant is a unit over
+$\mathbb Q$, so the six coefficients have no common complex
+zero. Thus no specialization of $v$ kills the polynomial. For each admissible $v,w$ the
+quartic (51) is nonzero as a polynomial in $u$, by
+evaluation at $u=v$. Finally three distinct target images
+determine a projectivity. This proves the bounds.
+\end{proof}
+
+The equation restricts the quadratic map before the final
+reconstruction tests of [3]. It leaves the six profiles open.
+
+\clearpage\linespread{1.18}\selectfont\setlength\parskip{5pt}\cont{Verification and references}\label{sec:end}
+\subhead{Reproduction}
+From a clean extraction with the packages and C++17 compiler
+specified in the README, run
+\begin{verbatim}
+python -B code/replay.py --full
+\end{verbatim}
+The two matrix methods share the pairing and prime. A third
+calculation in \texttt{CROSSCHECK.md} uses (22) and (24) with a
+different derivation. It recovers all recorded determinants and
+checks the same minors modulo $1{,}000{,}000{,}007$. The tests
+use earlier structural results as inputs.
+
+\subhead{Open questions}
+The next unresolved index is eight. A uniform proof would need
+to control the rank without assuming these particular rows work
+in every weight. The arithmetic sieve leaves larger sizes open.
+The curve for row 11 still requires the reconstruction tests.
+
+\subhead{Series repository}
+\url{https://github.com/Koji-Okino/GST-V3}
+
+\subhead{References}
+\begingroup\small\linespread{1.01}\selectfont\raggedright
+\noindent[1] Okino, K. (2026). Generative Structural Theory v3.194 — Grouped Conductors, Equality in Semigroup Descent and Residual Stars. SD Lab LLC. \bref{10.5281/zenodo.25783921}\par
+\noindent[2] Okino, K. (2026). Generative Structural Theory v3.193 — Cubic Bounds for Laurent Coefficients, Sharp Descent and Residual Stars. SD Lab LLC. \bref{10.5281/zenodo.25778068}\par
+\noindent[3] Okino, K. (2026). Generative Structural Theory v3.192 — Algebraic Bounds for Laurent Coefficient Dependence, Multiplier Ranks and Residual Stars. SD Lab LLC. \bref{10.5281/zenodo.25778047}\par
+\noindent[4] Okino, K. (2026). Generative Structural Theory v3.190 — A Complete Fifth Laurent Coefficient Criterion, Mixed Multipliers and Conic Obstructions. SD Lab LLC. \bref{10.5281/zenodo.25757920}\par
+\noindent[5] Okino, K. (2026). Generative Structural Theory v3.189 — The Fifth Laurent Coefficient, Mixed Multiplier Ideals and Quartic Interpolation. SD Lab LLC. \bref{10.5281/zenodo.25757894}\par
+\noindent[6] Okino, K. (2026). Generative Structural Theory v3.184 — Exact Minimum Degrees of Monic Recurrences at Semigroup Gaps and Recovery of Five Binary Forms. SD Lab LLC. \bref{10.5281/zenodo.25741540}\par
+\noindent[7] Okino, K. (2026). Generative Structural Theory v3.188 — Laurent Coefficient Ideals for Noncoprime Pairs, Mixed Multipliers and Real Binary Forms. SD Lab LLC. \bref{10.5281/zenodo.25757866}\par
+\par\endgroup
+\end{document}

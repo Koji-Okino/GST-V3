@@ -1,0 +1,192 @@
+// Two ways to compute G(y_2^a) for the rows: centered powers on the
+// degree-e alphabet or a binomial transform on the degree-m alphabet.
+#ifdef NDEBUG
+#error Enable assertions
+#endif
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cstdint>
+#include <iostream>
+#include <map>
+#include <numeric>
+#include <string>
+#include <vector>
+using namespace std;
+using Z=int64_t;
+using Key=string;
+constexpr int P=65537, W=2400;
+int mod(Z a){ a%=P;return a<0?a+P:a; }
+int inv[W+2],fact[W+2],rec[W+2];
+int wt(const Key& a){return accumulate(a.begin(),a.end(),0);}
+constexpr int L=24;
+using Table=array<int,L+1>;
+Table base(int A,int B,int r,bool centered){
+    vector<Z> old(A+2),f(A+2);
+    vector<Z> powers;
+    Table out{};
+    int b=centered?1:0;
+    for(int a=0;2*a<=r;++a){
+        const int d=r-2*a;
+        f[0]=a?mod(Z(A-b)*(d+1)*(d+2)*old[0]-2*Z(inv[A])*old[2]):1;
+        for(int l=1;l<=min(A,d);l++){
+            Z x=Z(A+1-l)*(r-B*(l-1))*f[l-1];
+            if(a)x-=2*a*(Z(A-b*l)*(d+2-l)*old[l]-(l+1)*old[l+1]);
+            f[l]=mod(Z(mod(x))*inv[l]);
+        }
+        f.swap(old);
+        Z g=mod(old[0]*fact[d]%P*rec[r]);
+        if(!centered)powers.push_back(g);
+        if(d>L)continue;
+        if(centered){out[d]=g;continue;}
+        Z sum=0;
+        for(int j=0;j<=a;j++)
+            sum+=((a-j)%2?-1:1)*Z(rec[j])*rec[a-j]%P*powers[j];
+        out[d]=mod(sum*fact[a]);
+    }
+    return out;
+}
+// A state represents G(y_2^((r-z)/2) times product indexed by t).
+// Edges are affine in 1, N, s and r. z is at most L in this run.
+struct Edge {int index; Z c,N,s,r;};
+struct State {int z; bool division;vector<Edge> terms;};
+struct Graph {
+    bool shifted;
+    vector<State> list;
+    map<pair<int,Key>,int> memo;
+    map<pair<int,Key>,int> change;
+    explicit Graph(bool shifted):shifted(shifted){}
+    int push(State a){
+        int id=list.size();
+        for(auto e:a.terms)assert(0<=e.index && e.index<id);
+        list.push_back(move(a));return id;
+    }
+    int get(int z, Key t){
+        sort(t.begin(),t.end());
+        assert(0<=z && z<=L && wt(t)<=z);
+        auto key=make_pair(z,t);
+        auto it=memo.find(key); if(it!=memo.end())return it->second;
+        if(t.empty())return memo[key]=push({z,false,{}});
+        int d=z-wt(t),h=t.back()-2; t.pop_back();assert(h>0);
+        State node{z,true,{}};
+        auto add=[&](Key u,int zz,int v,int w,Z c,Z N=0,Z s=0,Z r=0){
+            int two=0;
+            for(int val:{v,w}){
+                if(val==1 && !shifted)return;
+                if(val==2)two++;
+                if(val>=3)u+=char(val);
+            }
+            for(int a=shifted?0:two;a<=two;a++){
+                Z f=(two==2 && a==1)?2:1;
+                int id=get(zz-2*a,u);
+                node.terms.push_back({id,c*f,N*f,s*f,r*f});
+            }
+        };
+        if(shifted){
+            add(t,z-2,h,0,0,1,-h,1);
+            for(int l=1;l<h;l++)add(t,z-2,l,h-l,0,1);
+        }else{
+            add(t,z-2,h,0,h-d,-1,-h,1);
+            add(t,z-2,h-1,0,h,0,-h);
+            for(int l=0;l<=h;l++)add(t,z-2,l,h-l,0,1);
+            for(int l=0;l<h;l++)add(t,z-2,l,h-l-1,0,1);
+        }
+        if(d)add(t,z-2,h+1,0,-d);
+        for(int l=0;l<int(t.size());l++){
+            Key y=t;int b=y[l];y.erase(l,1);
+            add(y,z-2,b+h,0,-b);
+            if(!shifted){
+                add(y,z-2,b+h-1,0,-b);
+                add(y,z-2,b-1,h+1,b);
+                add(y,z-2,b-1,h,b);
+            }
+        }
+        int sign=shifted?1:-1;
+        add(t,z,h+1,0,sign*(2-z),0,0,sign);
+        return memo[key]=push(move(node));
+    }
+    // Replace y_l by sum binom(l,k)(-x)^(l-k) M_k.
+    int convert(int z, Key t,Key u=""){
+        if(t.empty())return get(z,u);
+        auto key=make_pair(z,t+char(0)+u);
+        if(change.count(key))return change.at(key);
+        State node{z,false,{}};
+        int l=t.back();t.pop_back();
+        Z c=l%2?-1:1;
+        for(int h=0;h<=l;h++){
+            Key b=u;if(h>=3)b+=char(h);
+            node.terms.push_back({convert(z,t,b),c,0,0,0});
+            if(h==2)node.terms.push_back({convert(z-2,t,b),c,0,0,0});
+            c=-c*(l-h)/(h+1);
+        }
+        return change[key]=push(move(node));
+    }
+    vector<int> outputs;
+    void entry(int z,Key t){
+        outputs.push_back(shifted?convert(z,t):get(z,t));
+    }
+    vector<int> run(int e,int m,int r,Table &y){
+        y=shifted?base(m,e,r,false):base(e,m,r,true);
+        vector<int> values;values.reserve(list.size());
+        for(const State& a:list){
+            assert(a.z<=r);
+            if(a.terms.empty()){values.push_back(y[a.z]);continue;}
+            Z sum=0;
+            for(const Edge &b:a.terms)sum+=(b.c+b.N*(e*m)+b.s*(e+m)+b.r*r)*values[b.index];
+            int w=mod(sum);
+            values.push_back(a.division?mod(Z(w)*inv[r-a.z+2]):w);
+        }
+        vector<int> out;
+        for(int id:outputs)out.push_back(values[id]);
+        return out;
+    }
+};
+vector<Key> parts(int w,int mx){
+  if(!w)return {""};
+  vector<Key> out;
+  for(int l=2;l<=min(w,mx);l++)for(auto t:parts(w-l,l))out.push_back(t+char(l));
+  return out;
+}
+vector<Key> upto(int w){
+  vector<Key> out;
+  for(int l=0;l<=w;l++)for(auto t:parts(l,l))out.push_back(t);
+  return out;
+}
+int main(int argc,char**argv){
+  assert(argc==2);int n=stoi(argv[1]);assert(n>=2 && n<=6);
+  inv[1]=fact[0]=rec[0]=1;
+  for(int l=1;l<=W+1;l++){
+    if(l>1)inv[l]=mod(-Z(P/l)*inv[P%l]);
+    fact[l]=mod(Z(l)*fact[l-1]);rec[l]=mod(Z(inv[l])*rec[l-1]);
+  }
+  auto cols=upto(n);
+  int R=n==2?3:n==3?4:n==4?9:13;
+  Graph g[2]={Graph(false),Graph(false)},b[2]={Graph(true),Graph(true)};
+  for(int parity:{0,1}){
+    int rows=0;
+    for(auto t:upto(15)){
+      int z=n+wt(t);
+      if(z%2!=parity || t.find(char(2))!=Key::npos)continue;
+      for(auto c:cols){
+        int d=z; Key u=t;
+        for(int h:c)if(h==2)d-=2;else u+=char(h);
+        g[parity].entry(d,u); b[parity].entry(d,u);
+      }
+      if(++rows==R)break;
+    }
+    assert(rows==R);
+  }
+  int e,m,q,i,j,r,k;
+  while(cin>>e>>m>>q>>i>>j>>r>>k){
+    assert(e>=n+2 && e<m && m<170 && gcd(e,m)==1 && q>m && r<=W && r>=11);
+    assert(r==e*m-e-m-q && r==i*e+j*m && k==(i+1)*(j+1));
+    Table y,u;
+    auto v=g[r%2].run(e,m,r,y);
+    auto w=b[r%2].run(e,m,r,u);
+    assert(y==u && v==w);
+    cout<<e<<' '<<m<<' '<<q;
+    for(int l:v)cout<<' '<<l;
+    cout<<'\n';
+  }
+  assert(cin.eof());
+}
