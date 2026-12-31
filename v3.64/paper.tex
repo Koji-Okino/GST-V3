@@ -1,0 +1,242 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.64 — The Two-Fifths Law for Four Near-Zero Weights},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25296020},pdfkeywords={Triple root, Weighted truncation, Integer-valued polynomials, Vandermonde determinants, Diophantine approximation, Shrinking targets}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.64}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 17 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{4.5pt}\setlength\emergencystretch{1.5em}\linespread{1.055}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.64\par}
+{\sffamily\bfseries\color{ink}\fontsize{18}{23}\selectfont
+The Two-Fifths Law for Four\\Near-Zero Weights\par}
+\vspace{5pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25296020}\par}
+\subhead{Abstract}
+For $0<\delta<1/13$, three small normalized critical weights can occur within a span of order $(\log d)^{1/3}$. A fourth raises the exponent to $2/5$. We prove a lower bound using the denominators of two rational numbers determined by four integer minors. A polynomial family of four nodes attains the exponent. We also give bounds for any fixed number of small weights and the exact limit inferior for consecutive blocks of every fixed length.
+
+\subhead{What is small?}
+In the expansion of the square-root transition in [1], truncate at term $j$ and vary the nonnegative weights at $j-d$ and $j$. Keep all other weights equal to one. A triple match is a positive zero of multiplicity three of the approximation error. At the last order $n_d=J_d-1$ admitting such a match, let $a_d$ be the required earlier weight. Write
+\[
+ X_d=2(J_d-1/2)^2a_d/d^2,\qquad S_\delta=\{d\ge1:X_d\le d^{-\delta}\}.
+\]
+All logarithms are natural. Write $C_4(\delta)$ for the limit inferior of $H/(\log d)^{2/5}$ over $d<d+x<d+y<d+H$ in $S_\delta$ as $d\to\infty$, with value $+\infty$ if no such sequence exists.
+
+\panel{\key{Theorem 1.} For every $\delta>0$,
+\[
+ C_4(\delta)\ge (96\sqrt3)^{1/5}=2.78077\ldots .
+\]
+For $0<\delta<1/13$,
+\[
+ C_4(\delta)\le 96/1365^{2/5}=5.34832\ldots .
+\]
+Thus the exponent is sharp in the latter range. The optimal constant remains open.}
+
+\subhead{Scope}
+The four points need not be consecutive. Their weights can be positive. For four exact zeros the stronger bound of [1, Theorem 3] still applies. Our construction places all four weights strictly above zero and leaves the existence of an exact zero open.
+
+\sect{When a short cluster forces a quadratic}
+We use two analytic results of [1]. By Lemma 2 there is a smooth function $f$ with
+\[
+ f''(u)\sim1/\log u,\qquad f'''(u)\sim-1/(u\log^2 u).
+\]
+With $r_j=f(j)-n_j$ we have
+\[
+ -O(j^{-6})\le r_j\le1+O(j^{-6}),\qquad
+ X_j=(1+O((\log j)^{-1/2}))r_j+O(j^{-6}). \tag{1}
+\]
+Away from the two boundary strips of width $Cj^{-6}$, for sufficiently large $C$, the fractional part $\{f(j)\}$ equals $r_j$. The second input, [1, Lemma 4], will be used in Sections 4 and 6.
+
+Let $T$ be a finite set of nonnegative integer offsets containing $0,H$ and at least one interior node. Define
+\[
+ V(i,j,k)=(j-i)(k-i)(k-j),\quad
+ G(T)=\gcd_{i<j<k\ \mathrm{in}\ T}V(i,j,k),\quad g=\gcd_{s\in T}s .
+\]
+Call the set primitive if $g=1$. Put $T_0=T/g$, $h=H/g$ and $G_0=G(T_0)$.
+
+\panel{\key{Lemma 2.} Fix $\delta>0$ and $B>0$. If $d+T\subset S_\delta$ and $H\le(\log d)^B$, then for sufficiently large $d$ all ordinates $n_{d+s}$ lie on a single quadratic in $s$. Moreover
+\[
+ 2\log d\le(1+o(1))g^2 G_0. \tag{2}
+\]}
+
+\subhead{Proof}
+Put $L=\log d$ and $\rho=\min(\delta,6)$. Uniformly at the nodes,
+\[
+ n_{d+s}=f(d)+sf'(d)+s^2 f''(d)/2+O(d^{-\rho}+H^3/(dL^2)).
+\]
+For any four offsets the determinant with rows $(1,s,s^2,n_{d+s})$ is an integer of size $O(H^3(d^{-\rho}+H^3/(dL^2)))=o(1)$ by expansion in the last column after subtraction. Hence it vanishes. Interpolation through any three nodes now suffices.
+
+The quadratic coefficient $\alpha$ is $(1+o(1))/(2L)$ by a second divided difference, since the coefficients on distinct integer nodes have absolute value at most one. On $T_0$ this coefficient becomes $g^2\alpha$. Cramer's rule gives $g^2\alpha V(i,j,k)\in\mathbb Z$ for every triple in $T_0$. Thus $g^2\alpha G_0$ is a positive integer, proving (2).\finish
+
+\sect{Four nodes and two denominators}
+\panel{\key{Lemma 3.} Let $T=\{0,x,y,h\}$ be primitive with $0<x<y<h$. Write $G=G(T)$. Then
+\[
+ G\le h^2/2\quad(x+y=h),\qquad
+ G^2\le h^5/(24\sqrt3)\quad(x+y\ne h).
+\]}
+
+\subhead{Proof}
+Delete each node in order and divide the four remaining triple products by $G$ to get positive integers $p,q,r,s$. The signed vector $(p,-q,r,-s)$ annihilates the columns $1,u,u^2$ by cofactor expansion. In particular
+\[
+ p+r=q+s,\qquad ry=qx+sh,\qquad ry^2=qx^2+sh^2.
+\]
+Here $q=hy(h-y)/G$ and $r=hx(h-x)/G$. If $q=r$, then $x+y=h$, so $h\mid 2qx$ and $\gcd(x,h)=1$. Hence $h\le2q\le h^3/(2G)$.
+
+Otherwise eliminate $y$ to get $q(q-r)(x/h)^2+2qs(x/h)+s(s-r)=0$. Since $s+(q-r)x/h=r(y-x)/h>0$, completing the square gives $[q(s+(q-r)x/h)]^2=pqrs$. Thus the positive square root $w=\sqrt{pqrs}$ is rational and hence integral. We obtain
+\[
+ (q-r)x/h=w/q-s,\qquad(q-r)y/h=w/r-s. \tag{3}
+\]
+Let $b_q$ be the reduced denominator of $w/q$. Its square divides $q$ because $(w/q)^2=prs/q$. Likewise $b_r^2\mid r$. Thus $h$ divides both $(q-r)b_q b_r x$ and $(q-r)b_q b_r y$. Primitivity gives
+\[
+ h\le |q-r|b_q b_r\le |q-r|\sqrt{qr}.
+\]
+Set $U=y(h-y)/h^2$ and $W=x(h-x)/h^2$. Substitution gives
+\[
+ G^2\le h^5|U-W|\sqrt{UW}\le h^5/(24\sqrt3).
+\]
+Indeed $U,W\le1/4$ and $(1-z)\sqrt z$ is maximal at $z=1/3$ for the ratio $z$ of the smaller to the larger.\finish
+
+\subhead{Lower bound in Theorem 1}
+Restrict to $H=O(L^{2/5})$. Symmetry would give $2L\le(1+o(1))H^2/2$, impossible. Otherwise (2) gives $4L^2\le(1+o(1))H^5/(24\sqrt3\,g)$. Since $g\ge1$, the claimed bound follows.\finish
+
+\sect{A family attaining the exponent}
+\subhead{Choosing the nodes}
+For integers $t\equiv8\pmod{30}$, $t\ge8$, put
+\[
+ \begin{aligned}
+ x&=t(t-1)(t+3)(5t+3),\\
+ y&=(t+3)(2t+1)(13t^2+14t+5),\\
+ H&=16t(t+1)(2t+1)(3t+1),\\
+ K&=t(t-1)(t+1)(t+3)(2t+1)(3t+1)(5t+3)(7t+5)(13t^2+14t+5).
+ \end{aligned}
+\]
+Then $0<x<y<H$ since $y-x=(t+1)(t+3)(3t+1)(7t+5)$ and $H-y=(t-1)(2t+1)(5t+3)(7t+5)$.
+
+A common prime divisor of $x,y,H$ cannot be two since $y$ is odd. For an odd prime dividing $H$, the cases $t=0,-1,-1/2,-1/3$ modulo that prime give respectively $y=15$, $x=-8$, $x=15/16$, $x=128/81$ modulo the prime. Use only defined fractions. Thus only 3 and 5 remain, and $t\equiv8\pmod{30}$ excludes both by direct substitution.
+
+Direct multiplication gives the triple products in deletion order as
+\[
+ K\big((7t+5)^2,(8t+4)^2,(4t)^2,(t+3)^2\big).
+\]
+The first and third squares are coprime. Thus $G=K\sim2730t^{10}$ while $H\sim96t^4$.
+
+\subhead{Realizing the reciprocal}
+For any primitive node set with at least three nodes containing zero, choose integers $c_u$ with $\sum c_u u=1$. Put $b=\sum c_u u^2$. Since $G$ divides $u v(v-u)$ for every pair, it divides $v^2-bv$ for every node $v$. Thus
+\[
+ Q(v)=(v^2-bv)/G
+\]
+is integral on the nodes. This explicit construction attains the smallest positive quadratic coefficient allowed by the triple products.
+
+\subhead{Matching the curvature}
+Choose the unique sufficiently large real $N$ with $f''(N)=2/K$. Existence and eventual uniqueness follow from the sign of $f'''$ and the limit of $f''$. Then $\log N\sim K/2\sim1365t^{10}$. It remains to match the constant and linear terms simultaneously.
+
+\sect{From integer nodes to small weights}
+\panel{\key{Lemma 4.} Let $N\to\infty$ and let $T\subset[0,H]$ be integer nodes containing $0,H$, where $1\le H\le(\log N)^B$ for fixed $B$. Suppose
+\[
+ Q(u)=vu+f''(N)u^2/2
+\]
+is integral at every node. For fixed $0<\delta<\beta<1/13$, some integer $d\in[N,N+2N^{1-\beta}]$ satisfies $0<X_{d+u}\le(d+u)^{-\delta}$ at every node.}
+
+\subhead{Proof}
+By [1, Lemma 4], in an interval in $[N,2N]$ containing $M\ge N^{1-\beta}$ integers, the number of visits of $(f(d),f'(d))$ modulo one to a rectangle with sides $s,t\ge N^{-\beta}$ is $(1+o(1))Mst$, uniformly in the rectangle and interval.
+
+Put $z=N^{-\delta}$. In the stated interval select a visit with
+\[
+ z/3<\{f(d)\}<z/2,\qquad \|f'(d)-v\|_{\mathbb R/\mathbb Z}<z/(20H).
+\]
+Both side lengths exceed $N^{-\beta}$ eventually and $Mst\to\infty$. Uniformly for $0\le u\le H$,
+\[
+ f(d+u)-f(d)-uf'(d)-f''(N)u^2/2
+ =O\left(\frac{H^2(2N^{1-\beta}+H)}{N\log^2 N}\right)=o(z).
+\]
+At each integer node, after subtracting $Q(u)$ and an integer multiple of $u$, the displacement from $\{f(d)\}$ has magnitude at most $z/20+o(z)$. Thus all fractional parts lie in $(z/4,2z/3)$. They avoid both boundary strips in (1). Since $(d+u)^{-\delta}\sim z$ uniformly, (1) proves the claim.\finish
+
+\subhead{Upper bound in Theorem 1}
+Take $T=\{0,x,y,H\}$ from Section 3 with $v=-b/K$. Lemma 4 applies since $H=O((\log N)^{2/5})$. Along the resulting sequence,
+\[
+ \frac{H}{(\log d)^{2/5}}\longrightarrow \frac{96}{1365^{2/5}} .
+\]
+This completes Theorem 1.\finish
+
+The construction only needs a single visit to a rectangle in two dimensions. All four integer values are arranged before this visit is chosen.
+
+\sect{Bounds for any fixed number of points}
+\panel{\key{Theorem 5.} Fix $k\ge3$, put $m=\lfloor(k-1)^2/4\rfloor$, $P=k(k-1)/2$ and $\eta_k=m/P$. For any $\delta>0$, $k$ distinct members of $S_\delta$ with first point $d$ and span $H$ satisfy
+\[
+ \liminf_{d\to\infty}H/(\log d)^{\eta_k}\ge 2^{\eta_k}.
+\]
+For $0<\delta<1/13$ there exist such sets with $H\sim(k-1)\sqrt{\log d}$.}
+
+\subhead{Proof}
+It suffices for the lower bound to consider $H=O((\log d)^{\eta_k})$. Use the primitive offsets of Lemma 2. For each prime power $\ell^e$ exactly dividing $G_0$, some node $a$ is a unit modulo $\ell$ by primitivity. For every node $u$,
+\[
+ \ell^e\mid au(u-a).
+\]
+Since $\ell$ cannot divide both $u$ and $u-a$, all nodes belong to the two classes $0,a$ modulo $\ell^e$. If one class has size $j$, at least
+\[
+ \binom j2+\binom{k-j}2\ge m
+\]
+pairs have difference divisible by $\ell^e$. Multiplication over the primes gives
+\[
+ G_0^m \ \bigm|\ \prod_{u<v,\ u,v\in T_0}(v-u),\qquad G_0^m\le h^P .
+\]
+Thus $g^2G_0\le g^2 h^{P/m}\le H^{P/m}$ since $P/m\ge2$. Now apply (2).
+
+For the upper construction use offsets $0,a,\ldots,(k-1)a$ as the integer $a$ tends to infinity. Choose $f''(N)=1/a^2$, so $\log N\sim a^2$. The polynomial $Q(u)=u(u-a)/(2a^2)$ takes integer values at these offsets. Lemma 4 gives the assertion.\finish
+
+\subhead{How the bounds compare}
+For $k=3$ the sharp constant is two by [1]. For $k=4$ the pair count alone gives exponent $1/3$, improved to $2/5$ by Theorem 1. For $k=5,6$ the exponent is $2/5$. Since the first four points span at most $H$, Theorem 1 improves the lower bound constant from $2^{2/5}$ to $(96\sqrt3)^{1/5}$ for every $\delta>0$. For $k=7,8$ the pair count gives $3/7$. The exponents tend to $1/2$ as $k$ grows, with $k$ fixed in each limit.
+
+\sect{Consecutive blocks and exact checks}
+\panel{\key{Theorem 6.} For each fixed integer $k\ge3$,
+\[
+ \liminf_{d\to\infty}(\log d)\max_{0\le i<k}X_{d+i}
+ =\frac12\left\lfloor\frac{(k-1)^2}{4}\right\rfloor .
+\]}
+
+\subhead{Proof}
+Write $h=k-1$ and $L=\log d$. Along any subsequence where the scaled maximum is bounded, (1) gives $r_{d+i}=O(1/L)$. All consecutive second differences of the integers $n_{d+i}$ therefore tend to zero and eventually vanish. Subtraction of the affine interpolant gives, for $j=\lfloor h/2\rfloor$,
+\[
+ (1-j/h)r_d+(j/h)r_{d+h}-r_{d+j}
+ =(1+o(1))j(h-j)/(2L).
+\]
+Since $r_{d+j}\ge-O(d^{-6})$, (1) yields the lower bound.
+
+For the reverse inequality put $D=\log N$, $a=\lfloor h/2\rfloor$ and $b=h/2-a$. Fix $0<\beta<1/13$. By [1, Lemma 4] select $N+a\le n\le N+2N^{1-\beta}$ with
+\[
+ D^{-2}<\{f(n)\}<2D^{-2},\qquad
+ \|f'(n)+b f''(N)\|_{\mathbb R/\mathbb Z}<D^{-2}/4 .
+\]
+For $-a\le u\le h-a$ integral, Taylor expansion modulo one gives
+\[
+ f(n+u)\equiv\{f(n)\}+(u^2/2-bu) f''(N)
+ +u\eps+o_h(D^{-2}),\quad |\eps|<D^{-2}/4 .
+\]
+Indeed $f''(n)-f''(N)=O(N^{-\beta}D^{-2})$ by the bound on $f'''$. For $b=1/2$, the quadratic term vanishes at both $u=0,1$. The choice of $\eps$ leaves both values positive. For $b=0$ only $u=0$ is central. All phases lie inside the boundary-safe region, with maximum $(\lfloor h^2/4\rfloor/2+o(1))/D$. Apply (1) at $d=n-a$.\finish
+
+\subhead{Exact integer checks}
+For $h\le200$, \texttt{check.py} tests all $1{,}098{,}601$ primitive sets. Among the $1{,}092{,}486$ asymmetric sets the largest $G^2/h^5$ is $74529/4913000$, attained at $(x,y,h)=(14,65,170)$ and its reflection $(105,156,170)$. The first 1,000 family members also pass the integer identities. These checks concern offsets only.
+\subhead{Reference}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.63 --- How Close Can Three Near-Zero Weights Be? SD Lab LLC. \bref{10.5281/zenodo.25295997}}
+\end{document}
