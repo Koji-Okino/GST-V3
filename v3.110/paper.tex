@@ -1,0 +1,554 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{colortbl}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.110 — Thirteen Moving Roots for Five Binary Forms of Degree Nine},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25453870},pdfkeywords={Binary forms, Vandermonde products, Moving roots, Valuations, Function field heights, Orders of vanishing, Bézout bounds}}
+% Preserve large parentheses when the PDF is copied as text.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.110}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 22 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{8pt}\setlength\emergencystretch{1.5em}\linespread{1.35}\renewcommand{\arraystretch}{1.17}
+\setlength\abovedisplayskip{10pt}\setlength\belowdisplayskip{10pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{\mbox{DOI #1}}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Res}{\operatorname{res}}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.110\par}
+{\sffamily\bfseries\color{ink}\fontsize{19}{24}\selectfont Thirteen Moving Roots for\\Five Binary Forms of Degree Nine\par}
+\medskip
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25453870}\par}
+
+\subhead{Abstract}
+
+Consider five distinct real binary forms of degree nine, including zero, with gcd one. Suppose the gcd of the ten triple Vandermonde products has degree greater than 18. If the normalized coefficient field has transcendence degree one over the rationals, at least thirteen distinct split roots move.
+
+\panel{\key{The twelve-root case.} All 59 movement vectors left in GST v3.109 are excluded. At a pole of the moving root of a partial split, the last two vectors would force a nonzero polynomial of degree at most one to vanish at two distinct fixed points.}
+
+\subhead{Local contacts and global heights}
+
+The positive weights in a local decomposition select a set of mutually compatible columns. We remove pairs that cannot occur together. An integer linear combination of contacts and valuation differences then gives a contradiction after summation over the coefficient curve. This accounts for 56 vectors. We use height parity and an analysis of the moving square for the other three. At thirteen moving roots at most 51 vectors remain in 26 reflection classes.
+
+\subhead{A special first cubic}
+
+For the full normalized model, taking a specific cubic before four quadratic cuts lowers the degree bound to $29\,376$. Each tangent ratio has fibers of size at most $102\,816$. If the normalized labelled real set is finite, it has at most $132\,192$ points. Existence, finiteness and exclusion of the thirteen-root case remain open.
+
+\sect{Splits and motion}
+
+For five distinct real binary forms of degree nine, one zero, with gcd one, suppose
+{\small
+\[
+\mathcal V=\gcd_{a<b<c}\big((F_a-F_b)(F_a-F_c)(F_b-F_c)\big),\qquad \deg\mathcal V>18.\tag{1}
+\]
+}
+By [1, Section 1] this degree is nineteen. At each root the labels fall into two blocks of equal values. The smaller block specifies the split. The pairwise coprime factors have the following degrees, counting multiplicities.
+{\small
+\[
+\begin{array}{c|cc|cccccccccc}
+X&A&B&F&G&H&I&J&K&L&M&N&O\\\hline
+\text{block}&1&2&12&13&14&15&23&24&25&34&35&45\\
+d_X&1&1&2&1&2&2&2&1&2&1&2&2
+\end{array}\tag{2}
+\]
+}
+Set $G=t$, $K=t-1$ and place $M$ at infinity. Take monic finite factors with $A=t-a$, $B=t-b$. Subtract the fifth form, omit it and scale the column $\mathbf F=(x,y,z,w)^{\mathsf T}$ to value $(0,0,1,1)^{\mathsf T}$ at infinity. Let $e_X$ be the indicator of the block away from label 5. Locally, including at infinity, we have
+\[
+\mathbf F\equiv f_X e_X\pmod X,\qquad f_X\text{ a unit modulo }X.\tag{3}
+\]
+The indicators span, so the entries are independent. We use homogeneous degrees, writing the affine versions of the split equations [1, (3)--(4)] when convenient. In particular
+\[
+\begin{aligned}
+w&=ABFGJO,&z&=ABFHKN,\\
+z-y&=AHIJO,&w-x&=BHJLN.
+\end{aligned}\tag{4}
+\]
+Let $k$ be generated over $\mathbb Q$ by the sixteen normalized split coefficients. In Sections 1--8 assume $\operatorname{trdeg}_{\mathbb Q}k=1$. Extend a nonzero derivation $\delta$ of $k$ to the algebraic closure with $\delta t=0$. A root moves if its derivative is nonzero, equivalently if it is transcendental over $\mathbb Q$ [1, Section 1].
+
+\cont{What a stationary evaluation measures}
+
+Let $m_X$ count distinct moving roots on $X$. Call a quadratic full if $m_X=2$, and partial if it has one moving and one stationary simple root. Only $F$ may be double [1, Section 1]. Put $\varepsilon=1$ for a moving double root $q$ and zero otherwise. A stationary double root is allowed. Write
+\[
+m=\sum_Xm_X,\quad s_X=d_X-m_X-\varepsilon\mathbf1_{X=F},\quad \sum_Xs_X=19-m-\varepsilon.\tag{5}
+\]
+Thus $s_X$ counts stationary orders. We write the digits $m_X$ in order $ABFHIJLNO$ and denote the number of full labels by $r$. Reflection interchanges $A,B$ and also $G,K$, $H,J$, $I,L$ and $N,O$.
+
+\panel{\key{Theorem 1.} Under (1), if $\operatorname{trdeg}_{\mathbb Q} k=1$, every nonzero derivation moves at least thirteen distinct split roots.}
+
+Theorem 1 of [1] gives $m\ge12$ and the list \texttt{remaining59.tsv} when $m=12$. Its 59 words form 32 reflection classes. Assume $m=12$ through Section 7. We use 30 global height certificates, then treat the last two classes separately.
+
+Work over $\overline{\mathbb Q}$ on the smooth projective curve of $\overline{\mathbb Q}k$. Write $\mu_v(T)$ for the least coefficient valuation of a nonzero tuple $T$ at a place $v$. A primitive tuple has minimum zero. Products of primitive forms are primitive, by reduction. Let $M_Y$ be the moving part of a split $Y$, including both copies of a moving square. At a stationary mark $c$ use fixed constant homogeneous coordinates, also at infinity. For $m_Y>0$ set
+\[
+\begin{aligned}
+ u_{cY}&=v(M_Y(c))-\mu_v(M_Y)\ge0,\\
+ \sum_v u_{cY}&=-\sum_v\mu_v(M_Y)=h_Y>0,\qquad
+ \#\{c:u_{cY}>0\}\le m_Y .
+\end{aligned}\tag{6}
+\]
+The evaluation is nonzero before reduction, so its principal divisor has degree zero. Removing constant roots leaves a monic form over $\overline{\mathbb Q}k$. Every minimum is nonpositive, and some coefficient is nonconstant and has a pole. This proves positivity [1, (6)]. At each place, distinct marks with positive contact give distinct roots of the primitive reduction. A square stays a square.
+
+\sect{Columns for stationary evaluations}
+
+List each plane spanned by three independent indicators by all labels it contains. There are 45 such planes. At a fixed place scale the entire column $\mathbf F$ to be primitive. For a constant nonzero row $r_P$ annihilating a plane $P$ write
+\[
+ r_P\mathbf F=R_P\prod_{Y\in P}Y,\quad
+ \deg R_P=9-\sum_{Y\in P}d_Y,\quad E_P=\mu_v(r_P\mathbf F).\tag{7}
+\]
+The divisibility follows from (3). Each row is determined up to scale. It can be found by solving $r_Pe_Y=0$ for the three spanning indicators over $\mathbb Q$. Keep the five planes with constant residual and choose further planes from the six with linear residual, from the following lists.
+{\small
+\[
+\begin{aligned}
+(P_1,\ldots,P_5)&=(ABFGJO,ABFHKN,ABFILM,AHIJO,BHJLN),\\
+(T_1,\ldots,T_6)&=(AJKNO,AJLMO,BGHNO,BHIMN,FHLO,FIJN).
+\end{aligned}\tag{8}
+\]}
+Write $E_j=E_{P_j}$. Use every stationary root whose label is omitted by at least two of the five $P_j$, including stationary partners. For stationary $F$ take just one root, even if there are two. Where specified in the certificates also use the stationary singletons among $A,B$. All chosen marks are distinct.
+
+Set $b_P=E_P-E_1$ and $u_c(P)=\sum_{Y\in P,\,m_Y>0}u_{cY}$. For a mark $c$ of $X$, choose any $j$ with $X\notin P_j$. Then for every $P$ omitting $X$,
+\[
+\begin{aligned}
+ D_c&=b_{P_j}+u_c(P_j),\\
+ D_c-u_c(P)&=b_P+\rho_{cP},\qquad
+ \rho_{cP}=v(R_P(c))-\mu_v(R_P)\ge0 .
+\end{aligned}\tag{9}
+\]
+Indeed projected values at $c$ have ratios in $\overline{\mathbb Q}^{\,*}$ by (3), since each row takes a nonzero constant value on $e_X$. Stationary factors on these planes evaluate to units. Hence $D_c$ is independent of $j$ and $\rho_{cP_j}=0$. The term $\rho_{cP}$ measures contact with the residual after primitive scaling. A linear residual has positive $\rho$ at at most one outside mark.
+
+\cont{Retaining a covering list}
+
+We use [1, Sections 2--4] with the marks just specified. A column has coordinates
+\[
+ \big((E_1-E_j)_{j=2}^5,\ (u_{cY})_{c,Y},\
+                  (E_1-E_T)_{T\ {\rm chosen}}\big).\tag{10}
+\]
+Initially the last block is empty. The relation among $w,z,w-z$ forces the minimum of $E_1,E_2,E_3$ to occur at least twice. Fix such a pair and subtract that minimum from the five entries. There are three free parameters. At each mark, equality of the eligible expressions for $D_c$ is a linear system in nonnegative contacts with right side linear in these parameters.
+
+The construction in [1] takes basic solutions and minimal positive dependencies. It subdivides the parameter space at their coordinate and consistency walls and at the coordinate planes. Each cone lies in an orthant. Its rays are found by intersecting two independent walls. One eligible plane gives no equations, which permits a stationary singleton. Every actual vector is a nonnegative combination of the resulting columns with no increase of its contact support.
+
+\subhead{Extending the list}
+
+For a new $T$ take at least two outside marks. By (9), $D_c-u_c(T)$ equals $b_T$ except at most once, where it can be larger. Try each exception. Impose the equalities first, then the weak inequality, and append $-b_T$. To cut at a linear wall $g=0$ take columns on it and also
+\[
+ -g(v)u+g(u)v\qquad(g(u)>0>g(v)).\tag{11}
+\]
+For $g\ge0$ also keep the positive side. Matching opposite contributions proves coverage. Divide by positive common factors and merge duplicates. Split contacts and previous outside residual contacts are nonnegative linear functions on every column. Thus a positive contact persists in every sum using that column with positive weight. Any excess of contacts over the available degrees permits deletion.
+
+\sect{Pairs of columns at one place}
+
+First apply the single-column tests of [1, (12)--(16)] to stability. When specified, build the following graph on the survivors. For column $i$ write $S_Y(i)$ for the marks with $u_{cY}>0$ and $S_T(i)$ for the outside marks with $\rho_{cT}>0$. Include loops. Join $i,j$ exactly when
+\[
+ |S_Y(i)\cup S_Y(j)|\le m_Y,\qquad |S_T(i)\cup S_T(j)|\le1\tag{12}
+\]
+for every moving split and chosen linear residual. Fix a representation of an actual vector. The columns with positive weight form a clique, including their loops. We test an edge by assuming both endpoints have positive weight. Write $C$ for their current common neighbors. Every used column belongs to $C$, even when the edge is a loop.
+
+\subhead{Test A}
+
+On coordinates (10) put $\sigma(x)=\max(0,x_1,x_2,x_3,x_4)$. For the actual vector this equals $E_1$, because $w,z,z-y,w-x$ span the dual and the full column was made primitive. Use
+\[
+ g=\sigma+D_c-u_c(P)\quad(X\notin P),\qquad
+ g=\sigma+b_T\quad(T\ {\rm chosen}).\tag{13}
+\]
+The first family uses all 45 planes, with $X$ the owner of $c$. The actual values are $E_P+\rho_{cP}$ and $E_T$, both nonnegative. Each function is a maximum of linear forms. Hence for our representation
+\[
+ 0\le g\Big(\sum_{s\in C}a_s x_s\Big)\le
+ \sum_{s\in C}a_sg(x_s),\qquad a_s\ge0.\tag{14}
+\]
+Delete the edge if one endpoint gives a negative value and no common neighbor gives a positive one. The earlier single-column test A uses split compatibility alone. Here both conditions of (12) are justified by persistence of contacts.
+
+\cont{Test B and successive deletions}
+
+At a mark $c$ put $S_X=S_X(i)\cup S_X(j)$ and $U_X=\bigcup_{s\in C}S_X(s)$ for each tracked support. For a moving split $Y$ put $t_Y=2$ for a moving square and one otherwise. The order of its reduced moving part at $c$ lies in
+\[
+ \left[t_Y\mathbf1_{c\in S_Y},\
+ t_Y\big(m_Y-|S_Y\setminus\{c\}|\big)\mathbf1_{c\in U_Y}\right].\tag{15}
+\]
+Indeed every other forced mark consumes at least $t_Y$ degrees. Add one at the stationary owner, using $[1,2]$ instead for stationary $F$. A missing moving part contributes zero. For a linear residual $T$ take lower bound $\mathbf1_{c\in S_T}$ and upper bound $\mathbf1_{c\in U_T}$ outside $T$. Inside $T$ use lower bound zero and upper bound $\mathbf1_{S_T=\varnothing}$. For base residuals use zero. Denote lower and upper bounds by $l,h^+$.
+
+Fix a tracked target plane $P$. Collect the other tracked $Q$ for which $b_Q\ge b_P$ throughout $C$ and either the inequality is strict on an endpoint or
+\[
+ l_Q+\sum_{Y\in Q\setminus P}l_Y>
+ h_P^++\sum_{Y\in P\setminus Q}h_Y^+ .\tag{16}
+\]
+Delete the edge when their rows span $r_P$. Indeed scale all projections by a common factor of valuation $-E_P$. A strict comparison at an endpoint forces the corresponding projection to reduce to zero. At equal minima (16) forces higher vanishing at $c$ after cancelling common split orders separately in each comparison. The row relation then contradicts the order of the nonzero target reduction.
+
+Neither test deletes an edge of the fixed clique. For the recorded counts, sort the columns lexicographically and scan edges $(i,j)$ with $i\le j$ in that order. Delete an edge as soon as it fails a test. If an endpoint has already lost its loop, delete the edge when reached. Repeat the scan until no edge is deleted. Keep vertices with loops. The argument works before any extension by (11), since it preserves a representation. Each new stage starts with a fresh graph.
+
+\sect{Summing over the coefficient curve}
+
+The contact totals at different marks give global constraints on the surviving columns. In addition to $u_{MY}$ define
+\[
+ d_{cY}=u_{cY}-u_{MY},\qquad
+ d_j=E_1-E_j+u_M(P_1)-u_M(P_j)\quad(2\le j\le5).\tag{17}
+\]
+Both kinds of differences sum to zero. For the first use (6). For the second, before common scaling each projection is a nonzero scalar times its monic finite factors and possibly the fixed factor at infinity. Each such product has minimum $-u_M(P_j)$. Thus $d_j$ is the valuation of the first scalar divided by the $j$th. In particular, with $\lambda=h-j-1+n-o$ in the coefficient notation of Section 5, [4, (3)--(4)] gives $z-w=\lambda ABFILM$ in homogeneous form. Hence $d_3=-v(\lambda)$, whereas $d_2=d_4=d_5=0$ by (4). The principal divisor formula applies even when $\lambda$ varies.
+
+For every row of \texttt{balance.tsv} an integer linear form in $u_{MY},d_{cY},d_j$ is nonpositive on all final columns. Its coefficients on the $u_{MY}$ are nonnegative, with at least one positive. Summing over the places would give a positive linear combination of heights bounded above by zero. In the file, a letter means $u_{MY}$, a key such as \texttt{G1.N} means $d_{GN}$, and a plane name means the corresponding $d_j$.
+
+\subhead{Six full quadratics}
+
+For $\mathtt{000222222}$ include both stationary singletons. Use $T_5=FHLO$ then $T_2=AJLMO$. The incoming, ordinary and pairwise counts are $(134,116,112)$, $(706,222,125)$ and $(277,136,71)$. All 71 columns satisfy
+\[
+ u_{MJ}-(u_{GN}-u_{MN})+(u_{GO}-u_{MO})\le0.\tag{18}
+\]
+Thus $h_J\le0$, excluding this word even for a stationary double root.
+
+The 30 certificates use 168 stages. Without a pair test, 15 classes give 30 exclusions. With the test at the last stage, 10 more give 17. Using it at every stage gives another nine from five classes. The respective final column totals are $1\,982$, $1\,161$ and $668$.
+
+\sect{Six full quadratics and stationary A, B, F}
+
+This section gives a second proof of the exclusion in (18), independent of the column construction.
+
+Suppose $\mathtt{000222222}$ occurs. Then $A,B,F$ have constant coefficients. We allow a double root of $F$. Fix a place, put $\nu=-v$ and let $x_X$ be the largest $\nu$ of the coefficients of a nonzero polynomial $X$. This order is additive on products. We show that $x_H=0$ at every place.
+
+In polynomial identities let $f,h,i,j,\ell,n,o$ be the linear coefficients in $F,H,I,J,L,N,O$. Put $\lambda=h-j-1+n-o$. Use [4, (30)--(43)] with $S=S_+,Z=Z_+$ and $W=-t+i+2b+1-2(n-o)$, $V=t-\ell-2(n-o)-2a$. Here $IS=JL-AFK$ and $LZ=HI-BFG$. In the checker, capital letters for polynomials give the orders of their values at zero, with suffix 1 at one. These values are nonzero. The letters $R,P,Q,U$ mean $\nu(r),\nu(p),\nu(Q),\nu(P)$, respectively. Lower-case letters give the orders of linear coefficients, and $\mathtt{lam}=\nu(\lambda)$. By [4, (41)--(43)] and reflection we obtain in this notation
+{\small
+\[
+\begin{aligned}
+ H&=R+Q,&N&=R+I,&O&=R+L,\\
+ J&=-L,&H_1&=-I_1,&N_1&=P+I_1,\\
+ O_1&=P+L_1,&\mathtt{lam}&=R+H-L,&U&=\mathtt{lam}+I_1-2P,\\
+ J_1&=P+U,& S&=-I,&S_1&=J_1+L_1-I_1,\\
+ Z&=H+I-L,&Z_1&=-L_1,& W&=I-2L,\\
+ V_1&=L_1-2I_1,&V&=L+H-I,&W_1&=I_1+J_1-L_1 .
+\end{aligned}\tag{19}
+\]}
+In a zero sum the largest order occurs at least twice. Use the endpoint differences of the six monic quadratics and of $W,V$, the definition of $\lambda$, and the expanded equations $k_1=k_2=0$ of [4, (36)]. In each list below, each entry is at most the maximum of zero and the remaining entries.
+{\small
+\[
+\begin{gathered}
+(W,i,n,o),\ (V,l,n,o),\ (Q,h,i,n),\ (U,j,l,o),\ (W,V_1,i,l),\\
+(V,l,\mathtt{lam},h,j),\ (W,i,\mathtt{lam},h,j),\ (Z,Z_1,h,i),\ (S,S_1,j,l).
+\end{gathered}\tag{20}
+\]}
+Use the affine definitions of $W,V,Q,P$, then $W(0)-V(1)=i+\ell+2a+2b$. Substitute $n-o=\lambda-h+j+1$ into $V,W$. Finally the slopes of $Z,S$ are $h+i-f+b$ and $j+\ell-f+a+1$. The bound zero covers a vanishing constant. For any identically zero linear coefficients use a common sufficiently negative order. Each maximum in a zero sum is finite and the bounds in (20) have zero among the alternatives.
+
+\cont{Orders of the polynomial products}
+
+For a monic quadratic $X$, the maximum of zero and the orders of its two endpoint values equals $x_X$ and bounds the order of its linear coefficient. For an affine form use the two endpoints alone. In particular $x_W,x_V\ge0$ by the unit slopes.
+
+We have $x_I+x_O=x_L+x_N$. Divide $z-y,w-x$ by $HJ$ and scale the two quintics together to be primitive. Outside $AHIJO$ there are six stationary orders, from $B,F,G,K,M$. At each the first row is nonzero on the split direction. Thus the second quintic is a constant multiple of the first modulo the stationary power by [1, (3)], since $HJ$ is coprime to it. These congruences survive reduction in local coordinates, also at infinity. If the first reduced to zero, the second would have six zeros counted with multiplicity, impossible in degree five. Interchange the roles using $A,F,G,K,M$ outside $BHJLN$. Thus both minima agree.
+
+By [4, (30)--(31)], in checker notation,
+\[
+ x_H+x_I=x_N+\max(0,Q),\qquad
+ x_J+x_L=x_O+\max(0,U).\tag{21}
+\]
+Indeed $HI+BFG$ has the same order as $HI$ since $BFG$ is fixed and the sum has leading coefficient two. The same applies to $JL+AFK$. Use $HI-BFG=LZ$, $JL-AFK=IS$ and $HKN-GJO=\lambda IL$, respectively. The largest order occurs at least twice in each of
+{\small
+\[
+\begin{gathered}
+(x_H+x_I,0,x_L+\max(Z,Z_1)),\quad
+(x_J+x_L,0,x_I+\max(S,S_1)),\\
+(x_H+x_N,x_J+x_O,\mathtt{lam}+x_I+x_L).
+\end{gathered}\tag{22}
+\]}
+Both $z-y,w-x$ have order $d=x_H+x_J+x_I+x_O$, and $z,w$ have orders at most $d$ by [1, (4)]. Since $x-y+z=FIJN\,V$ and $-x+y+w=-FHLO\,W$ by [4, (40)], we get
+\[
+ x_I+x_J+x_N+x_V\le d,\qquad x_H+x_L+x_O+x_W\le d .\tag{23}
+\]
+The checker \texttt{stationary.py} uses 42 inequalities and 97 maximum rules. Each of the $3\,240$ leaves sums inequalities with positive integer weights to give a positive multiple of $x_H\le0$. Each of the $2\,978$ internal nodes covers all alternatives of one rule and keeps the union of the child assumptions after dropping the chosen alternative from each. The root has no assumptions. Thus $x_H=0$ everywhere by monicity, contrary to positive height [1, (6)].\finish
+
+\sect{Two stationary quadratics}
+
+Consider the remaining fixed word $\mathtt{112202022}$. Only $I,L$ among the seven quadratic splits are stationary. Both singletons move. Put $k_0=\overline{\mathbb Q}$ and $K'=k_0k$. Apply [3, Theorem 1] with $m-8=4$. Select the two monic pairs $H,N$, leaving $F,J,O$ full and untouched. No double root moves. In each of the three projections in that theorem, a determinant of degree ten must vanish to order at least $7+4=11$ in total. The four roots can be supplied by the two monic quadratics. Thus the coefficients of $H,N$ generate $K'$ over $k_0$. We also use the evenness of all split heights, proved for arbitrary $m$ in [2, Theorem 2].
+
+Write $H=t^2+ht+d$, $I=t^2+it+c$, $L=t^2+\ell t+D$, $N=t^2+nt+v$. Thus $i,c,\ell,D$ are constants. By [2, (27)--(29)] and [4, (31), (36), (43)], putting $R=HI$ and $U=tBF$, we have
+\[
+\begin{aligned}
+ R+U&=(t-1)N(2t+Q),& Q&=-cd/v,\\
+ R-U&=L(St+cd/D),& \ell/D&=2h/d-2/Q .
+\end{aligned}\tag{24}
+\]
+Compare the linear coefficients of $2R-L(St+cd/D)$ and $(t-1)N(2t+Q)$. The last equality gives $2hc-\ell cd/D=-2v$, hence
+\[
+ DS=2id+(n-v)Q,\qquad
+ R-U=\frac{cd}{D}L\big(1+(2i/c+1-n/v)t\big).\tag{25}
+\]
+In particular, $Q\ne0$ and the endpoint relation for $\ell$ follows from $r=d/Q$, $r^2Q=\lambda D$ and $2r(h-r)=\lambda\ell$. All fixed endpoint values used as divisors are nonzero by coprimality. Here $S$ denotes a scalar slope, separate from the affine form of Section 5.
+
+\cont{The height contradiction}
+
+For $\mathtt{112202022}$ put $y=d/Q$ and $a_* = \ell/(2D)$. The identities above give
+\[
+ d=Qy,\qquad h=(1+a_*Q)y,\qquad v=-cy.\tag{26}
+\]
+At $t=1$ use $R(1)+U(1)=0$. At degree three compare $2R-L(St+cd/D)$ with $(t-1)N(2t+Q)$. We obtain
+\[
+ S=2R(1)/L(1)-cd/D,\qquad n=h+i+1-S/2-Q/2 .\tag{27}
+\]
+In particular $H,N$ are defined over $k_0(Q,y)$. Conversely the pair $H,N$ generates $K'$. Thus $K'=k_0(Q,y)$.
+
+Substitution into $2id-DS+(n-v)Q=0$ gives
+\[
+ A_*(Q)y+B_*(Q)=0,\qquad \deg A_*,\deg B_*\le 2 .\tag{28}
+\]
+The constant term in $y$ comes from $S_0=2I(1)/L(1)$ and is
+\[
+ B_*(Q)=-DS_0+(i+1-S_0/2)Q-Q^2/2.\tag{29}
+\]
+If $Q$ is nonconstant, $B_*(Q)\ne0$, so $K'=k_0(Q)$. In this parameter
+\[
+ [1:h:d]=[A_*(Q):-(1+a_*Q)B_*(Q):-QB_*(Q)] .\tag{30}
+\]
+Consequently the height of $H$ is at most three. If $Q$ is constant then $K'=k_0(y)$ and the height is at most one.
+
+On the other hand, $U=HI-L(St+cd/D)$ is a constant linear image of the coefficient tuple $(1,h,d)$. Heights cannot increase under such a map and add under products [2, Section 1]. Both $B$ and $F$ move. Evenness gives
+\[
+ 4\le h_B+h_F=\mathcal H(U)\le h_H\le3,\tag{31}
+\]
+a contradiction.\finish
+
+\sect{A pole of the partial split L}
+
+Only $\mathtt{011222112}$ and its reflection $\mathtt{101212221}$ remain. Use the first orientation. Here $A=t-a$ is stationary, $B=t-b$ moves and $F=(t-q)^2$ is a moving square. Both $L,N$ have a constant simple root and a moving simple root. Choose a place with $u_{ML}>0$ by (6).
+
+Use the marks $G,K,M,A$ and the stationary partners on $L,N$. The order of additional planes is $T_4,T_6,T_2,T_5,T_3,T_1$. After ordinary pruning at each stage discard columns with positive $L$ contact away from $M$.
+
+In each round retain only columns compatible under (12) with some current column having $u_{ML}>0$. Build a fresh graph by (12) on the filtered list. Run the edge deletions of Section 3 to completion and keep the vertices with loops. Stop when a full round, including the filter, removes no vertex. The deletion counts in \texttt{last.log} sum over all rounds at each stage.
+
+This preserves coverage. In the actual representation at least one used column has $u_{ML}>0$, and every used column is compatible with that one. The moving part of $L$ has degree one. Thus no used column carries an $L$ contact elsewhere. The code \texttt{last.py} gives the following counts.
+{\small
+\[
+\begin{array}{c|rrrrrrr}
+\text{new plane}&-&T_4&T_6&T_2&T_5&T_3&T_1\\\hline
+\text{input}&129&66&67&26&31&28&28\\
+\text{ordinary}&92&61&60&26&30&28&28\\
+\text{conditional}&60&56&27&26&20&28&27
+\end{array}\tag{32}
+\]}
+As in Section 5 put $\nu=-v$ and $x_Y=-\mu_v(Y)=u_{MY}$ for a moving monic finite split, setting $x_Y=0$ on stationary splits. Every final column satisfies
+\[
+ x_H+x_I=x_B+x_F,\quad x_J+x_L=x_F,\quad
+ u_{GY}=u_{KY}=0\quad(m_Y>0).\tag{33}
+\]
+These are linear conditions and pass to the actual vector. In particular both endpoint values of every moving split have pole order $x_Y$. We have $x_F\ge x_L>0$.
+
+\cont{The unit slopes and the moving square}
+
+Write $X=t^2+\gamma_Xt+X_0$ for each monic quadratic. Use the forms $W,V,S,Z$ of Section 5, now with $B,F$ moving. The identities [4, (41)--(43)] give
+{\small
+\[
+\begin{aligned}
+ W(0)L(0)^2&=a^2I(0),&
+ W(1)L(1)F(1)&=2(1-a)I(1)J(1),\\
+ V(1)I(1)^2&=(1-b)^2L(1),&
+ V(0)I(0)F(0)&=2bL(0)H(0).
+\end{aligned}\tag{34}
+\]}
+By (33) both endpoint orders of $W$ equal $x_I-2x_L$. Both endpoint orders of $V$ equal $2x_B+x_L-2x_I$. Their slopes are $-1,1$. Neither pair of orders can be negative, since the difference of the two values is a unit. Thus
+\[
+ 2x_L\le x_I\le x_B+x_L/2,\qquad x_B>0.\tag{35}
+\]
+
+We claim $x_J\ge x_L$. From $JL-AFK=IS$ we get
+\[
+ \nu(S(0))=\nu(S(1))=x_F-x_I,\qquad
+ [t]S=\gamma_J+\gamma_L-\gamma_F+a+1.\tag{36}
+\]
+Indeed $I(0)S(0)=-2aF(0)$ and $I(1)S(1)=J(1)L(1)$. If $x_J<x_L$, then $x_F=x_J+x_L<2x_L$. The partial factor $L$ has one root with a pole and one fixed finite root, so $\nu(\gamma_L)=x_L$. The square gives $\nu(\gamma_F)=x_F/2<x_L$. Also $\nu(\gamma_J)\le x_J<x_L$, allowing order $-\infty$ for zero. Hence the slope has order $x_L$, but the endpoint difference has order at most $x_F-x_I<0$. This proves the claim, so $x_F\ge2x_L$.
+
+\cont{Two fixed zeros in degree at most one}
+
+Return to $HI-tBF=LZ$. By the value at zero and comparison in degree three,
+\[
+ \nu(Z(0))=x_B+x_F-x_L,\qquad
+ [t]Z=\gamma_H+\gamma_I-\gamma_F+b.\tag{37}
+\]
+Put $d=x_B+x_F$. The slope has order strictly below $d-x_L$. Indeed $x_H=d-x_I\le d-2x_L$, and $x_I\le x_B+x_L/2<d-x_L$ by $x_F\ge2x_L$. The other two terms have orders $x_F/2$ and $x_B$, each strictly smaller than $d-x_L$ by $x_B>0$ and $x_F\ge2x_L$.
+
+Consequently the primitive affine reduction of $Z$ is a nonzero constant. The reduction of $L$ is linear. Since $x_B,x_F>0$, the primitive affine reductions of $B$ and the square $F$ are constants. For $F$ both roots go to infinity together.
+
+Multiply each term of the identity below by the same scalar of valuation $d$ and reduce.
+\[
+ HI+tBF=LZ+2tBF=(t-1)N(2t+Q).\tag{38}
+\]
+The middle expression has reduced degree at most one. Its constant term is nonzero because $\nu(H(0)I(0))=d$. Yet the right side vanishes both at $1$ and at the fixed finite root of $N$, distinct by coprimality. These two zeros persist under common scaling and reduction. This is impossible.
+
+\panel{\key{Conclusion of Theorem 1.} The 30 balance certificates exclude 56 words. Section 6 excludes one more fixed word. The present argument excludes the last two. Thus all 59 words are impossible and $m\ge13$.}\finish
+
+\sect{When thirteen roots move}
+
+Keep the transcendence degree assumption, now with $m=13$.
+\panel{\key{Corollary.} At most 51 movement vectors remain in 26 reflection classes. The only remaining fixed word is $\mathtt{001222222}$.}
+
+By [3, (5)] the partial quadratics must belong to a common marked set. A partial factor has two real roots since conjugation preserves stationarity. The maximal allowed sets are $IL,IO,LN,NO$ when $\varepsilon=0$, and $IO,LN$ when $\varepsilon=1$. The first case includes stationary double roots. Count a moving square once, separately from the partial roots. Given $s$ partial and $r$ full labels, $A,B$ must supply exactly $13-2r-\varepsilon-s$ moving roots.
+
+This gives 67 initial words in 34 classes. The script \texttt{crosscheck.py} recovers the marked sets from the 48 signed orders and the 212 assignments of [3, (5)] and checks the resulting list. Apply Sections 2--4 with the pair tests at every stage. The mark and support arguments depend on individual degrees and quotas, so they also apply here. The eight representatives below are listed with their sequences of plane indices. Include the stationary singleton on the first word.
+{\small
+\begin{center}
+\begin{tabular}{ll@{\hspace{18mm}}ll}
+\toprule
+Word&Planes&Word&Planes\\\midrule
+\texttt{012202222}&264&\texttt{112202212}&1346\\
+\texttt{111202222}&54621&\texttt{112202221}&5624\\
+\texttt{112012222}&1423&\texttt{112212202}&41\\
+\texttt{112022221}&165&\texttt{112212220}&523\\\bottomrule
+\end{tabular}
+\end{center}}
+The 36 stages leave 920 final columns. The integer weights in \texttt{routes13.json} exclude the eight words and their distinct reflections. For $(\varepsilon,r)=(0,5),(0,6),(1,4),(1,5),(1,6)$ the counts fall from $(32,18,2,14,1)$ to $(20,16,2,12,1)$. The selected tests give necessary conditions only. The file \texttt{remaining51.tsv} lists the survivors.\finish
+
+\sect{A special first cubic}
+
+We now work over $\mathbb C$ on the full normalized model, with no transcendence degree assumption. Use the notation of [6, (41)--(43)] and [1, (21)]. In particular $z$ homogenizes the equations, $X=I_0$, $Y_0=L_0$, $I_1=X+i+z$, and
+\[
+ \lambda=h-j-z+n-o,\quad P=j+\ell+f-a+z-2o,\quad Q=h+i+f-b+2z-2n .
+\]
+The graph $Y\subset\mathbf P^{13}$ is the closure on $z\lambda\ne0$ of
+\[
+\begin{aligned}
+ k_1&=2r(h-r)-\lambda\ell,& k_2&=2p(j+2z-p)+\lambda(i+2z),\\
+ X_1&=r^2Q-\lambda Y_0z,& X_2&=p^2P+\lambda I_1z .
+\end{aligned}\tag{39}
+\]
+It is irreducible of dimension nine and degree at most 24 by [4, Section 7]. Number the other nine cubics as in [1, Section 6]. Before imposing the four quadrics $u,e,v,w$, cut $Y$ by
+\[
+ S=D_1-D_4=U_1(0)^{\rm hom}-([t]U_3)^{\rm hom}.\tag{40}
+\]
+With $z=r=p=1,\ h=\ell=2,\ i=-4$ and all other coordinates zero, (39) holds, $\lambda=1$ and $S=-54$. Thus this is a proper cut.
+
+Direct substitution gives $S=0$ when $z=i=p=0$. Two components there are
+\[
+ E_0:\ z=i=p=r=\ell=0,\qquad
+ E_Q:\ z=i=p=Q=k_1=0.\tag{41}
+\]
+Both have dimension eight. The first is linear. In the second eliminate $b$ by $Q$ and replace $n$ by $\lambda$. The quadric $2r(h-r)-\lambda\ell$ is irreducible since its coefficients in $\ell$ are coprime. Both satisfy (39) and have $\lambda\ne0$ generically.
+
+On $\lambda\ne0$, (39) defines the closure as a scheme [1, Section 6]. Indeed, eliminate $\ell,i$ and use $P,Q$ in place of $a,b$. At $z=0$ the remaining equations are $r^2Q=p^2P=0$, so the boundary has dimension eight. The four equations form a complete intersection, smooth on $z\ne0$. Unmixedness excludes associated primes on the boundary, so saturation by $z$ leaves the ideal unchanged.
+
+\cont{Two multiplicities and a finite projection}
+
+At the generic point of $E_0$, eliminate $\ell,i$ by $k_1,k_2$ and then $z$ by $X_1$. This gives $z=r^2Q/(\lambda Y_0)$ with $Q$ and $Y_0$ units. Thus in the completed transverse ring with variables $r,p$ the remaining graph equation is
+\[
+ p^2P+r^2Q I_1/Y_0=0 .
+\]
+Since $S$ vanishes on $z=i=p=0$, its linear part after elimination is $\delta p/\lambda$ with
+\[
+ \delta=(\lambda S_p-2jS_i)|_{z=i=p=0},\qquad
+ \partial_{Y_0}\delta=(\lambda P)|_{z=i=p=0}.\tag{42}
+\]
+On $z=i=p=0$, expansion gives $S_p=P(Y_0-\ell)$ and $S_i=2j\ell-oP$. Both centers have $Y_0$ free and $\lambda P$ generically nonzero. Hence $S$ solves for $p$ of order at least two in $r$. The remaining equation has order two since $QI_1/Y_0$ is a unit.
+
+On $E_Q$ the generic point has $rI_1\ne0$. Use $Q$ in place of $b$. Eliminate $\ell,i$ as before, then $z$ by $X_2$ and $Q$ by $X_1$. Both $z,Q$ have order at least two in $p$, and $S$ has the same nonzero linear coefficient by (42). The lengths are therefore two and one. They are the cycle multiplicities by [5, (76)]. Discarding the two components leaves degree at most $24\cdot3-2-2=68$.
+
+\subhead{Why the remaining cuts are proper}
+
+As in [5, Section 6], work in the affine chart with $\lambda\ne0$ and coprime splits. Remove components of the full system of dimension above one or disjoint from the real realization set. This retains all real realizations. Here $rp\ne0$. Write $u-w=I_0+\alpha,\ v-u=L_0+\beta,\ c=2e+v+w-u$ as in [5, (72)]. Eliminate $I_0,L_0$ by setting them equal to $-\alpha,-\beta$. The equations we use after substitution are
+\[
+ k_1,\ k_2,\ c,\ e,\ X_1,\ Y_1,\ X_2,\ Y_2,\ S ,\tag{43}
+\]
+where $Y_1=2(h-r)L_0-rQ\ell$ and $Y_2=2(j+2-p)I_1-pP(i+2)$ follow from (39) by [5, (73)].
+
+\cont{One empty fiber for the entire pencil}
+
+Use the five affine projection coordinates
+{\small
+\[
+\begin{aligned}
+ x_8&=f-a-h-\ell-n+o,&y_8&=f-b-1-i-j+n-o,\\
+ F'&=f+j+n+o-p,&I'&=i-h+j+n-o-p,\\
+ L'&=\ell+h+j+o+r .
+\end{aligned}\tag{44}
+\]}
+Over $(0,0,1,2,3)$ the nine rows of (43) have degrees $2,2,2,3,3,3,3,3,4$ in $h,j,r,p,n,o$, equal to their total degrees before fixing (44). Their leading forms are therefore independent of the parameters.
+
+At this point multiply each row by all monomials giving degree at most eight. The $5292\times3003$ matrix has rank $2951$ modulo 101. Pivot first in higher degree, breaking ties by smaller exponents first in the order above. The 52 free monomials include 1 and have degree at most three.
+
+All octic columns pivot. Thus the leading forms span all octics by multiplication over the rationals. Reducing monomials gives a finite module over the parameter ring, generated in degrees at most seven. Hence (44) is finite on the closed affine locus of (43).
+
+For the specified fiber choose independent rows on the pivot columns. Their square minor is a unit modulo 101. Over the rationals the chosen rows therefore express all pivot monomials in terms of the other 52, with denominators prime to 101. For the column $b_*$ of these 52 monomials and each remaining variable $v$, this gives a matrix $T_v$ satisfying $T_v b_*=v b_*$ at every common zero.
+
+The rows of the commutators $T_vT_w-T_wT_v$ kill $b_*$. Adjoin all right products of the current rows with each $T_v$ and repeat once. Every new row still kills $b_*$. The successive dimensions modulo 101 are $32,48,52$ by \texttt{special.py}. Hence the final rows span over the rationals, contradicting the entry 1. All reductions agree modulo 101 by the invertible minor.
+
+\sect{Degree bounds for the full model}
+
+\key{Theorem 2.} The bounds (45)--(46) hold without a transcendence assumption. Here $g=y'(0)/w'(0)$ and $q=x'(1)/z'(1)$ use the original entries of (4). Set $\pi_M=[x_8:y_8]$ for $y_8\ne0$ and $[1:0]$ otherwise. Write $\mathcal X$ for the normalized labelled real set.
+
+A finite map has closed image and preserves dimension on closed subvarieties. The missing point in (44) lies in every parameter hyperplane $A x_8+B y_8=0$ with $(A,B)\ne(0,0)$. Thus (43) has dimension at most four, and at most three on each such hyperplane. These bounds apply on our open set.
+
+After (40) cut by four general invertible recombinations of $u,e,v,w$. On the open set the common locus of these four quadrics on $Y\cap\{S=0\}$ has dimension at most four by (43). No larger component is fixed. Discard components missing the open set. Then take three general combinations of the nine cubics. Their common base locus has dimension at most one and at most zero on a fixed fiber hyperplane by [5, Section 6]. Thus the cuts are proper. For each fixed fiber choose the first two cubic combinations after (40) also proper on its positive-dimensional components. The dimension there drops from at most three to at most one. Impose the hyperplane on the retained surfaces before the last cubic as in [6, Section 6].
+
+Counting from $Y$ with only the two subtractions in (41), the curve degree and each $\pi_M$ fiber count are bounded by
+\[
+ B=(24\cdot3-2-2)\,2^4 3^3=29\,376 .\tag{45}
+\]
+The twelve equations still include six quadrics. If these six rows have generic rank below six on a retained curve, the twelve rows have rank below twelve. A length-one section at its generic point would have full rank. Thus the local multiplicity is at least two. Thus [5, (76)--(77)] gives $I_*+3(S_6+2S_{<6})\le3B$ in the notation of [6, (61)]. Substitution in [6, Section 6] gives
+{\small
+\[
+\begin{aligned}
+\#g^{-1}(\eta),\ \#q^{-1}(\eta)&\le7B/2=102\,816,\\
+\#g^{-1}(1),\ \#q^{-1}(1)&\le3B=88\,128,\\
+\#\pi_M^{-1}(\xi)&\le B=29\,376,\\
+\#\mathcal X<\infty\quad&\Longrightarrow\quad\#\mathcal X\le9B/2=132\,192 .
+\end{aligned}\tag{46}
+\]}
+A double split other than $F$ occurs at most $10B=293\,760$ times. The integer projection has at most $B$ exceptional bases and at most $9B/2$ points in each finite real fiber. At original rank fifteen the arc test runs through order $88\,128$ modulo $s^{88\,129}$.\finish
+
+\cont{Verification and references}
+
+Run \texttt{python -B code/replay.py} in the extracted directory. The file \texttt{routes.json} supplies the ordered plane lists and integer weights. The sequences for Section 8 are in \texttt{routes13.json}. The two implementations of the pair tests share the earlier column generator and ordinary deletion routine. The second implementation checks the new edge deletions, including their order. The arithmetic certificate for the alternative proof in Section 5 is \texttt{stationary.json}. The final 27 columns of Section 7 are in \texttt{last27.tsv}.
+
+For the first cubic, \texttt{special.py} and \texttt{second.py} perform the finite matrix calculation with different elimination procedures. Both start from the same normalized equations. These checks establish the finite calculations. Coverage, reduction at a place and properness of the cuts are proved in the text.
+
+Existence and finiteness of the real set, the case of thirteen moving roots and the universal inequality $\deg\mathcal V\le18$ remain open.
+
+\subhead{References}
+
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.109 — Twelve Moving Roots for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25453845}\par}
+
+{\small [2] Okino, K. (2026). Generative Structural Theory v3.108 — Eleven Moving Roots for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25453816}\par}
+
+{\small [3] Okino, K. (2026). Generative Structural Theory v3.105 — Two-Root Recovery and Projection Centers for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25450189}\par}
+
+{\small [4] Okino, K. (2026). Generative Structural Theory v3.104 — Ten Moving Roots for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25450170}\par}
+
+{\small [5] Okino, K. (2026). Generative Structural Theory v3.103 — Jet Lifting and Double Roots for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25450150}\par}
+
+{\small [6] Okino, K. (2026). Generative Structural Theory v3.106 — Projection Heights and Moving Roots for Five Binary Forms of Degree Nine. SD Lab LLC. \bref{10.5281/zenodo.25450215}\par}
+
+\end{document}
