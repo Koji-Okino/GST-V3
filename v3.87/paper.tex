@@ -1,0 +1,398 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.87 — The Twice-Degree Bound through Degree Eight for Five Binary Forms},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25361239},pdfkeywords={Binary forms, Vandermonde products, Polynomial gcd, Degree bounds, Quartic identities, Real projective line, Root multiplicities, Parity}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.87}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 19 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.07}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.87\par}
+{\sffamily\bfseries\color{ink}\fontsize{19}{23}\selectfont The Twice-Degree Bound through Degree Eight\\for Five Binary Forms\par}
+\medskip
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25361239}\par}
+
+\subhead{Abstract}
+Let $v$ be the degree of the gcd of the ten triple Vandermonde products of five distinct real binary forms of common degree $n$, one of them zero and with gcd one. We prove $v\le 2n$ for $1\le n\le 8$. In degree eight, we exclude three of the six remaining profiles by comparing four quadratics at a single point. A quartic identity handles the other three. In the last two cases, counting real roots on a common projective arc gives three incompatible parity conditions. In degree nine, any exception must have $v=19$ and total singleton degree between one and five.
+
+\subhead{Setting and result}
+Let $F_1,\ldots,F_5\in\R[X,Y]_n$ be distinct, with $n>0$, $F_1=0$ and $\gcd_i F_i=1$. Put $T_{ij}=F_i-F_j$ and define
+\[
+ \mathcal V=\gcd_{i<j<k}(T_{ij}T_{ik}T_{jk}),\qquad v=\deg\mathcal V. \tag{1}
+\]
+
+\panel{\key{Theorem 1.} For every such tuple, allowing repeated roots,
+\[
+ 1\le n\le8\quad\Longrightarrow\quad v\le2n. \tag{2}
+\]
+In particular, the case $n=8$, $v=17$ is impossible over both the reals and the rationals.}
+
+\subhead{How the six cases are resolved}
+Theorems 1 and 2 of [1] settle degrees through seven and reduce degree eight to six rows. The proof below uses the multiplicities in those rows. It requires no further enumeration of signed cyclic orders.
+
+Sections 1 and 2 give the notation and two polynomial identities. Section 3 treats the three rows with $d=1$. Sections 4 and 5 reduce the other rows to an equation of degree four or six. Sections 6 and 7 locate the real roots of its quadratic remainder. Section 8 adds three parity equations to finish the proof.
+
+Sections 9 and 10 prove the necessary conditions in degree nine. The accompanying programs check the identities and the profile arithmetic.
+
+\sect{The six profiles in degree eight}
+
+At a projective root of $\mathcal V$ the five values fall into exactly two classes. Three distinct values would give a nonzero triple product. A common value would be zero, contrary to the gcd condition. Work over $\C$ and include the point at infinity.
+
+Let $A$ be the smaller class. The order $r$ of the root is the minimum order of a difference within a class. Every triple contains such a pair, and every such pair can be completed by a label from the opposite class. In a local coordinate $t$ this gives
+\[
+ F=u(t)\mathbf 1+z(t)\mathbf 1_A+t^r W(t),\qquad z(0)\ne0. \tag{3}
+\]
+Collect the factors of full order $r$ into $D_i$ for $A=\{i\}$ and $b_{ij}=b_{ji}$ for $A=\{i,j\}$. Choose real representatives by conjugation, with empty products equal to one. These fifteen forms are pairwise coprime. Write
+\[
+ \begin{aligned}
+ D&=\prod_i D_i,\quad B=\prod_{i<j}b_{ij},\quad d_i=\deg D_i,\quad m_{ij}=\deg b_{ij},\\
+ d&=\deg D,\quad e=\deg B,\quad v=d+e,\quad k=2n-e .
+ \end{aligned} \tag{4}
+\]
+Write $\sim$ for equality up to a nonzero real constant. A difference has the factorization
+\[
+ T_{ij}=\left(\prod_{a\ne i,j}D_a\right)b_{ij}
+ \left(\prod_{\substack{a<b\\a,b\ne i,j}} b_{ab}\right)R_{ij},
+ \qquad q_{ij}=\deg R_{ij}. \tag{5}
+\]
+Here $R_{ij}$ can have further zeros at the splits. Reversing the indices changes only its sign.
+
+\subhead{Input from [1, Theorem 2]}
+Assume $n=8$ and $v>16$. Then $v=17$ and one of the following rows applies after relabelling. Subtracting the new first form restores $F_1=0$ while preserving the differences and gcd condition. Each string lists the $d_i$ in order, then the $m_{ij}$ in the order $12,13,14,15,23,24,25,34,35,45$.
+
+\begin{center}\small\begin{tabular}{@{}rlrrrl@{}}\toprule
+Row & Profile & $d$ & $e$ & $k$ & Exclusion\\ \midrule
+1 & \texttt{100002222011222} & 1 & 16 & 0 & Section 3\\
+2 & \texttt{100002222012122} & 1 & 16 & 0 & Section 3\\
+3 & \texttt{100002222111122} & 1 & 16 & 0 & Section 3\\
+4 & \texttt{111000112112222} & 3 & 14 & 2 & Section 5\\
+5 & \texttt{111001111112222} & 3 & 14 & 2 & Section 8\\
+6 & \texttt{111001112112122} & 3 & 14 & 2 & Section 8\\
+\bottomrule\end{tabular}\end{center}
+
+\sect{Two identities for a distinguished pair}
+
+For a tuple $Z$ let $\bar Z$ be its mean and $p_s=\sum_a(Z_a-\bar Z)^s$. Recall the forms of [1, Sections 4 and 5]. For $I=\{i,j\}$ and its complement $J$ put
+\[
+ \begin{aligned}
+ \varphi(Z)&=(30p_4-7p_2^2)/8,\\
+ K_{ij}(Z)&=\tfrac54(Z_i-Z_j)^2+
+ \tfrac34\left(Z_i+Z_j-\tfrac23\sum_{a\in J}Z_a\right)^2
+ -\tfrac23\sum_{\substack{a<b\\a,b\in J}}(Z_a-Z_b)^2,\\
+ G_{ij}(Z)&=K_{ij}(Z)^2-4\varphi(Z).
+ \end{aligned} \tag{6}
+\]
+They are invariant under common translation. The following evaluations are at the indicators in (3).
+
+\begin{center}\small\begin{tabular}{@{}lrrrr@{}}\toprule
+ & $I$ & Other pairs & Singleton in $I$ & Singleton in $J$\\ \midrule
+$K_{ij}$ & 3 & 0 & 2 & $-1$\\
+$\varphi$ & 0 & 0 & 1 & 1\\
+$G_{ij}$ & 9 & 0 & 0 & $-3$\\
+\bottomrule\end{tabular}\end{center}
+
+The gradient of $G_{ij}$ vanishes in the two columns where its value is zero. Indeed $\nabla\varphi=0$ at all pair indicators. At singleton $i$ the gradients of $K_{ij}$ and $\varphi$ coincide, with entry 4 at $i$ and $-1$ elsewhere. The same holds with $i$ and $j$ exchanged. In (3), vanishing of both the value and gradient forces order at least $2r$ by Taylor expansion. The positivity statement is [1, (16)].
+\[
+ \begin{aligned}
+ C&=\varphi(F)/B^2,\qquad \deg C=2k,\qquad C>0\text{ on }\mathbf P^1(\mathbb R),\\
+ B/b_{ij}&\mid K_{ij}(F),\qquad
+ (D_iD_j B/b_{ij})^2\mid G_{ij}(F).
+ \end{aligned} \tag{7}
+\]
+
+\subhead{Identities used below}
+For distinct labels $1,i,j,h,l$, subtraction in (6) gives
+\[
+ K_{1i}(F)-K_{1j}(F)=3T_{ij}(F_i+F_j-F_h-F_l). \tag{8}
+\]
+For $J=\{c,4,5\}$ set $L_a=T_{ia}T_{ja}$ for $a\in J$. Then
+\[
+ -G_{ij}(F)/3=(L_4+L_5-L_c)^2-4L_4L_5. \tag{9}
+\]
+For instance, translate $F_i,F_j$ to $s,-s$. Each $L_a$ becomes the square of the translated $F_a$ minus $s^2$. Substitution in (6) gives $\sum L_a^2-2\sum_{a<b}L_aL_b$ for the left side of (9), as required.
+
+\sect{Four quadratics and three matchings}
+
+In rows 1--3 put $p_i=b_{1i}$ for $2\le i\le5$. Each $p_i$ is quadratic and $D=D_1$ is linear. By (7), $C$ is a positive constant. At the root of $D$, all four $K_{1i}(F)$ have the same nonzero value $2z(0)^2$. Choose a single sign in $S=\pm\sqrt C\,B$ so that $K_{1i}(F)-2S$ vanishes there for every $i$.
+
+The other factor $K_{1i}(F)+2S$ is a unit there. Equation (7) gives the double zero and divisibility by $B/p_i$. These account for degree $2+14=16$. At each complex root of $p_i$ the value of $K_{1i}(F)$ is nonzero and $S$ vanishes. Consequently
+\[
+ K_{1i}(F)-2S=c_iD^2 B/p_i,\qquad c_i\in\mathbb R^\times,\qquad u_i=p_i/c_i. \tag{10}
+\]
+
+\subhead{Factoring the differences}
+For a matching $r=ij\mid hl$ of $2,3,4,5$ put $A_r=b_{ij}b_{hl}$ and $M_r=\deg A_r$. After a permutation the matchings $x=23\mid45$, $y=24\mid35$, $z=25\mid34$ have degrees $2,3,3$, respectively. For row 3 interchange labels 3 and 5. With $s,t$ the other matchings, set
+\[
+ X_r=\frac{F_i+F_j-F_h-F_l}{D A_s A_t},
+ \qquad T_{ij}=D p_h p_l A_r R_{ij}. \tag{11}
+\]
+The numerator vanishes to full order at $D$ and at each pair crossing the matching, by (3). It is nonzero by (8) and (10), since $u_i,u_j$ are coprime quadratics. Subtract (10) for $i,j$ and cancel in (8) using $B=(\prod p_i)A_xA_yA_z$. This gives
+\[
+ u_j-u_i\sim X_r R_{ij},\quad u_l-u_h\sim X_r R_{hl},
+ \quad \deg X_r=M_r-1,\quad q_{ij}=q_{hl}=3-M_r. \tag{12}
+\]
+
+\subhead{A common evaluation}
+At the root of the linear $X_x$ we have $u_2=u_3$ and $u_4=u_5$. For $y$ and $z$ the residuals in (12) are nonzero constants. If all four values agreed, (12) would force $X_y=X_z=0$ there as well. The three balanced sums in (11) span the differences on labels $2,3,4,5$. After division by $D$ these differences have no common root. Such a root before division must be the singleton 1, where their minimum order is exactly one.
+
+The two values are therefore distinct. The differences for each of $y,z$ are proportional by (12). Evaluation at the root of $X_x$ fixes both ratios to one, giving
+\[
+ u_2-u_4=u_3-u_5,\qquad u_2-u_5=u_3-u_4. \tag{13}
+\]
+Adding yields $u_2=u_3$ identically, contrary to coprimality. \finish
+
+\sect{Removing the common factors in the quartic}
+
+In rows 4--6 the forms $D_1,D_2,D_3$ are linear, $D_4=D_5=1$, and $k=2$. Choose $c\in\{1,2,3\}$ and let $i,j$ be the other two labels in that set. In row 4 take only $c=3$. Use the following notation.
+\[
+ \begin{aligned}
+ b&=b_{45},\qquad P=\prod_{a\in\{c,4,5\}} b_{ia}b_{ja},\qquad H=D_iD_jP,\\
+ Q&=\frac{-G_{ij}(F)}{3(D_iD_jB/b_{ij})^2},\qquad \ell_a=L_a/H .
+ \end{aligned} \tag{14}
+\]
+The form $b$ has degree two throughout. By (7), $Q$ is a polynomial of degree $2(k+m_{ij}-d_i-d_j)=2m_{ij}$. At the root of $D_c$ it is strictly positive. If $m_{ij}=1$, it is strictly negative at the real root of $b_{ij}$. Indeed the denominators are nonzero at those points and the last row of the table in Section 2 gives the signs.
+
+\subhead{The three products}
+Apply (5) to both differences in each $L_a$. The factors of $H$ occur in each product. The quotients are
+\[
+ \begin{aligned}
+ \ell_c&=b^2 R_{ic}R_{jc},\\
+ \ell_4&=D_c^2 b_{c5}^2 R_{i4}R_{j4},\\
+ \ell_5&=D_c^2 b_{c4}^2 R_{i5}R_{j5}.
+ \end{aligned} \tag{15}
+\]
+For example, the complementary pairs in $T_{i4}$ are $jc,j5,c5$ and those in $T_{j4}$ are $ic,i5,c5$. Together with $i4,j4$ they contribute $P b_{c5}^2$.
+
+Since $B/b_{ij}=P b_{c4}b_{c5}b$, division of (9) by $H^2$ gives
+\[
+ (\ell_4+\ell_5-\ell_c)^2-4\ell_4\ell_5=(b_{c4}b_{c5}b)^2 Q. \tag{16}
+\]
+Both $4\ell_4\ell_5$ and the right side are divisible by $(b_{c4}b_{c5})^2$. Unique factorization therefore makes the following quotient a polynomial. Put $R_a=R_{a4}R_{a5}$ for $a=1,2,3$.
+\[
+ N=\frac{\ell_4+\ell_5-\ell_c}{b_{c4}b_{c5}},\qquad
+ N^2-b^2Q=4D_c^4 R_i R_j. \tag{17}
+\]
+All factorizations use full orders. No coprimality of residual factors is required.
+
+\sect{A constant case and two quadratic cases}
+
+The relevant residual degrees follow directly from (5). The last three columns give $q_{a4},q_{a5}$ for $a=1,2,3$, respectively.
+
+\begin{center}\small\begin{tabular}{@{}rccccc@{}}\toprule
+Row & $c$ & $m_{ij}$ & $a=1$ & $a=2$ & $a=3$\\ \midrule
+4 & 3 & 0 & $(0,0)$ & $(0,0)$ & $(0,2)$\\
+5 & $1,2,3$ & 1 & $(0,1)$ & $(1,0)$ & $(0,1)$\\
+6 & $1,2,3$ & 1 & $(0,1)$ & $(0,1)$ & $(0,1)$\\
+\bottomrule\end{tabular}\end{center}
+
+\subhead{Row 4}
+Here $i=1,j=2,c=3$. The form $Q$ is a positive constant, $R_1 R_2$ is a nonzero constant and $N$ is homogeneous of degree two if nonzero. Thus (17) gives
+\[
+ (N-\sqrt Q\, b)(N+\sqrt Q\, b)=4R_1R_2 D_3^4. \tag{18}
+\]
+Both factors are nonzero quadratics and must be multiples of $D_3^2$. Subtraction forces $D_3^2\mid b$, contrary to coprimality. This excludes row 4. \finish
+
+\subhead{Rows 5 and 6}
+For every choice of $c$, the form $Q$ is a sign-changing quadratic and $N$ is cubic. In fact at $D_c=0$ the term $b^2Q$ is positive, so $N$ is nonzero. Each $R_a$ is a nonzero real linear form. At a root of $b$ the values at labels 4 and 5 agree, and the other three share a different value. In particular
+\[
+ T_{a4}=T_{a5}\ne0\quad (a=1,2,3),\qquad
+ \ell_c=0,\quad \ell_4=\ell_5\ne0\qquad (b=0). \tag{19}
+\]
+Thus $R_1 R_2 R_3$ and $N$ have no root in common with $b$, even over $\C$.
+
+\subhead{What remains to prove}
+For each $c$ we will show that $b$ has two distinct real roots and locate the two roots of $R_i R_j$ relative to them. The information we need from $N$ is simply whether its values at the two roots of $b$ have equal signs in a chart with the root of $D_c$ at infinity.
+
+\sect{The quadratic remainder}
+
+In rows 5 and 6 fix $c$ and choose an affine coordinate with $D_c=0$ at infinity. In this chart $D_c$ becomes a nonzero constant. Since $b$ is coprime to $D_c$, it retains degree two. The leading coefficient of $Q$ is positive by Section 4. Its two roots are real and distinct since it changes sign. By an affine change place them at $-1,1$. Divide out the positive leading coefficient of $Q$ and the square of the leading coefficient of $b$ in (17). With $f$ the monic version of $b$ and $U$ a real constant multiple of $N$, this gives
+\[
+ f=t^2+pt+q,\qquad E=U^2-f^2(t^2-1)=\lambda R_i R_j,\qquad
+ \lambda\in\mathbb R^\times. \tag{20}
+\]
+Here the $R$'s are dehomogenized. We retain $E$ as a binary quadratic when counting roots, so a loss of degree records roots at infinity. Since $\deg_t E\le2$, cancellation of the $t^6$ terms forces the leading coefficient of $U$ to be $\pm1$. Choose the positive sign. Comparing the coefficients of $t^5,t^4,t^3$ gives
+\[
+ U=tf-\frac{t+p}{2}. \tag{21}
+\]
+The remaining terms and their discriminant are
+\[
+ \begin{aligned}
+ E&=(q+\tfrac14)t^2+p(q+\tfrac12)t+q^2+\tfrac14p^2,\\
+ \operatorname{disc}E&=q^2(p^2-4q-1)\ge0 .
+ \end{aligned} \tag{22}
+\]
+The inequality holds because $E$ is a scalar multiple of a product of real linear forms. If $q=0$, then $f$ and $U$ both vanish at $-p$, violating (19). Hence $p^2-4q\ge1$, and $b$ has two distinct real roots.
+
+\subhead{Endpoint values}
+Write $f=(t-u)(t-w)$ with $u<w$ in this section and the next. Equations (20)--(22) give
+\[
+ \begin{aligned}
+ (w-u)^2&\ge1,\qquad uw=q\ne0,\\
+ U(u)&=w/2,\quad U(w)=u/2,\quad E(u)=w^2/4,\quad E(w)=u^2/4,\\
+ E'(u)&=w\big(-u(w-u)-\tfrac12\big),\qquad
+ E'(w)=u\big(w(w-u)-\tfrac12\big).
+ \end{aligned} \tag{23}
+\]
+In particular, neither endpoint is a root of $E$.
+
+\sect{Which arc contains the residual roots?}
+
+\subhead{The case $uw>0$}
+Reflect the coordinate if necessary so that $0<u<w$. The leading coefficient $q+1/4$ of $E$ is positive. By (23), $E'(u)<0<E'(w)$, since $w(w-u)>(w-u)^2\ge1$. The vertex lies inside the interval. The minimum is nonpositive by (22), while both endpoint values are positive. Both roots, counted with multiplicity, therefore lie in $(u,w)$.
+
+\subhead{The case $uw<0$}
+Now $u<0<w$. If $E$ had a root in $(u,w)$, its positive endpoint values would require either two roots there or one double root. An affine polynomial of degree below two cannot do this. A quadratic with these roots and positive endpoint values would have $E'(u)<0<E'(w)$. By (23) this would imply
+\[
+ -u(w-u)<\tfrac12,\qquad w(w-u)<\tfrac12,\qquad (w-u)^2<1, \tag{24}
+\]
+a contradiction. Thus both projective roots lie on the complementary open arc. This includes any root at infinity.
+
+\subhead{A projective check}
+Both cases also follow from a single substitution. Let $E_h$ be the homogenization of (22) to degree two. With $[X:Y]=[u+wx:1+x]$, expansion gives
+\begin{center}
+\(4E_h(u+wx,1+x)=u^2x^2-2uw\bigl(2(w-u)^2-1\bigr)x+w^2.\)
+\end{center}
+The two real roots in $x$ have product $w^2/u^2>0$ and sum $2(w/u)(2(w-u)^2-1)$. By (23) both have the sign of $uw$, even if they coincide. Positive $x$ parametrizes $(u,w)$ and negative $x$ the other arc, with $x=-1$ mapping to infinity.
+
+\subhead{Converting signs to parities}
+Let $I_c$ be the open arc between the roots of $b$ avoiding the root of $D_c$. It is $(u,w)$ in the chosen chart. For a form $A$ write $\nu_I(A)$ for the number of real zeros in $I$ counted with multiplicity, reduced modulo two. Set
+\[
+ P_c=b_{c4}b_{c5}R_{i4}R_{j4}. \tag{25}
+\]
+At both endpoints (15), (17) and (19) give
+\[
+ N=\frac{2D_c^2 b_{c5}^2 R_{i4}R_{j4}}{b_{c4}b_{c5}} .
+ \tag{26}
+\]
+Thus $N$ and $P_c$ have the same sign there, since their quotient is $2D_c^2/b_{c4}^2$. By (23) the product of the signs of $N$ is the sign of $uw$. Hence $\nu_{I_c}(P_c)$ is zero for $uw>0$ and one for $uw<0$. The two cases above give the complementary counts for the linear forms $R_i,R_j$. In $\mathbb F_2$ we have
+\[
+ \nu_{I_c}(R_i)+\nu_{I_c}(P_c)
+ =\nu_{I_c}(R_j)+\nu_{I_c}(P_c)=1 . \tag{27}
+\]
+
+\sect{Three incompatible parities}
+
+\subhead{Putting the three choices on one arc}
+Fix either open arc $I$ between the two roots of $b=b_{45}$. For any real binary form $A$ nonzero at the endpoints, the parities on the two arcs sum to $\deg A$ modulo two, by complex conjugation. Each $R_a$ is linear. From (25) we get
+\[
+ \deg P_c=m_{c4}+m_{c5}+q_{i4}+q_{j4}. \tag{28}
+\]
+For $c=1,2,3$ in that order, these degrees are $3,3,5$ in row 5 and $3,3,3$ in row 6. Thus replacing $I_c$ by the complementary arc changes both summands of each equality in (27). The equations remain valid on $I$ for every $c$.
+
+Put
+\[
+ a_c=\nu_I(b_{c4}b_{c5}),\quad
+ t_c=\nu_I(R_c),\quad s_c=\nu_I(P_c),\quad t=a_1+a_2+a_3
+ \quad\text{in }\mathbb F_2. \tag{29}
+\]
+
+\subhead{Counting the same zeros twice}
+For $\{a,h,l\}=\{1,2,3\}$, multiplication of the two factorizations in (5) gives
+\[
+ T_{a4}T_{a5}=(D_hD_l b_{hl})^2
+ \left(\prod_{c=1}^3 b_{c4}b_{c5}\right)R_a. \tag{30}
+\]
+By (19) the left side is positive at both endpoints. Its even degree makes its sign independent of the projective representative. Only zeros of odd order change this sign, so its zero count in $I$ is even. Removing the square gives $t_a=t$ for each $a$. Meanwhile,
+\[
+ P_1P_2P_3=\left(\prod_{c=1}^3 b_{c4}b_{c5}\right)
+                  (R_{14}R_{24}R_{34})^2,\qquad
+ s_1+s_2+s_3=t. \tag{31}
+\]
+Equations (27) on the common arc now say $t+s_c=1$ for each $c$. Adding all three gives
+\[
+ 1=3t+s_1+s_2+s_3=4t=0\qquad\text{in }\mathbb F_2. \tag{32}
+\]
+
+This contradiction excludes rows 5 and 6. Sections 3 and 5 have already excluded rows 1--4. The six rows exhaust the possible exceptions in degree eight by [1, Theorem 2]. Together with [1, Theorem 1], this proves Theorem 1. \finish
+
+\sect{Degree nine and four labels with no residuals}
+
+\panel{\key{Corollary 2.} If $n=9$ and $v>18$, then
+\[
+ v=19,\qquad 1\le d\le5,\qquad e=19-d,\qquad k=d-1. \tag{33}
+\]}
+
+\subhead{The numerical reduction}
+Put $g=v-2n>0$ and $\delta=n-3g$. For $g>0$, [1, Section 1, (4)--(5)] gives $k\ge0$, nonplanarity of the image modulo common translation, and the implication below. These facts precede the restriction to degrees seven and eight in [1]. Since $v=d+e$ and $k=2n-e$ by (4), we have
+\[
+ d=g+k\ge g,\qquad d\ge\delta-1\ \Longrightarrow\ \delta\ge6 . \tag{34}
+\]
+If $g\ge2$ then $\delta\le3$ and $d\ge2\ge\delta-1$, a contradiction. Thus $g=1$, $v=19$ and $\delta=6$. Each singleton contributes to six differences in (5) and each pair to four, so
+\[
+ 0\le\sum_{a<b}q_{ab}=10n-6d-4e=14-2d . \tag{35}
+\]
+This gives $d\le7$. To exclude the two largest values, first recover the pair degrees. Put $a_{ij}=9-d+d_i+d_j-q_{ij}$. By (5) this is $m_{ij}$ plus the sum of the three pair degrees disjoint from $ij$. Summing $a_{hl}$ over pairs disjoint from $ij$ counts $m_{ij}$ three times and each other degree once. Subtracting $e$ and dividing by two gives
+\[
+ m_{ij}=4-d_i-d_j-\tfrac12\sum_{\{h,l\}\cap\{i,j\}=\varnothing}q_{hl}. \tag{36}
+\]
+
+\subhead{A consequence of the Plücker relation}
+Suppose all six $q$'s on a quartet vanish. For a matching $ab\mid hl$ of this quartet, (5) gives $T_{ab}T_{hl}\sim M(b_{ab}b_{hl})^2$ with the same $M$ for all three matchings. The omitted singleton contributes twice, each other singleton once, and every pair containing the omitted label once. Cancel $M$ in
+\[
+ T_{ab}T_{hl}-T_{ah}T_{bl}+T_{al}T_{bh}=0 . \tag{37}
+\]
+The three squares are pairwise coprime and have nonzero real coefficients. The coefficients have both signs. The square with the lone sign has no real root, since such a root would be common to all three. Both factors in that matching must therefore have even degree, since every odd-degree real binary form has a real projective root.
+
+\sect{Excluding the two largest singleton degrees}
+
+For a label $x$ split the other four labels into two pairs. Call the four edges between these pairs the crossing edges. The difference of the two pair sums is a nonzero binary form of degree nine by nonplanarity. By (3) its forced factors include $D_x$ and all four crossing pair factors. Hence
+\[
+ d_x+\sum_{\text{crossing }ij}m_{ij}\le9. \tag{38}
+\]
+
+\subhead{The case $d=7$}
+All $q$'s vanish by (35). Substituting (36) into (38) gives $16-2d+3d_x\le9$, so every $d_x\le2$. The number of odd $d_x$ is one or three, since five odd entries would all equal one. Choose three labels of the same parity and a fourth of the opposite parity. Each matching has a pair joining opposite parities, with odd degree by (36). This contradicts Section 9.
+
+\subhead{The case $d=6$}
+The sum in (35) is two. The two units must occur on the same edge $ab$. Otherwise some three labels contain exactly one of the two distinct edges, contradicting integrality in (36) for the complementary pair. Such a triple is obtained by adjoining to the first edge a label outside both edges.
+
+Write $S$ for the other three labels. Then
+\[
+ m_{ij}=4-d_i-d_j-\mathbf 1_{\{i,j\}\subset S}. \tag{39}
+\]
+When $x=a$ or $b$, exactly two crossing edges in (38) are internal to $S$. Thus $4+3d_x-2\le9$, giving $d_a,d_b\le2$. For $x\in S$, put the other two members of $S$ together. No crossing edge is internal to $S$, so $4+3d_x\le9$ and $d_x\le1$.
+
+At least two members of $S$ have degree one. Consider the quartet $S\cup\{a\}$, on which all residual degrees vanish. If all three members of $S$ have degree one, all three internal edges have odd degree. Otherwise $d_a=d_b=2$. The two members of degree one and $a$ form a triangle of odd pair degrees by (39). In either case each matching contains an odd edge, again contradicting Section 9. This proves Corollary 2. \finish
+
+Whether $n=9$, $v=19$ is realizable remains open.
+
+\subhead{Reference}
+{\small [1] Okino, K. (2026). \emph{Generative Structural Theory v3.86 --- The Twice-Degree Bound through Degree Seven for Five Binary Forms}. SD Lab LLC. \bref{10.5281/zenodo.25330052}\par}
+\end{document}
+
