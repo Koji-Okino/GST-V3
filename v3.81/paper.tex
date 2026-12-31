@@ -1,0 +1,325 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.81 — Two Wronskians and a Lower Bound of 56 Roots for Degree-Thirty Completion},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25326831},pdfkeywords={Binary sextics, Wronskians, Projective roots, Vanishing moments, Residues, Plücker relations, Polynomial congruences}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.81}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 18 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt}\setlength\emergencystretch{1.5em}\linespread{1.13}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.81\par}
+{\sffamily\bfseries\color{ink}\fontsize{18}{22}\selectfont Two Wronskians and a Lower Bound of\\56 Roots for Degree-Thirty Completion\par}
+\medskip
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25326831}\par}
+
+
+\subhead{Abstract}
+A degree-thirty completion requires at least 56 distinct projective roots of the ten sextics, including at least 42 nonreal roots and at least two real roots of odd multiplicity. Each label must meet at least 22 distinct roots. These restrictions allow us to choose two of the original residual Wronskians and decide completion by gcds alone after the constant test. This removes the sextic remainder in [4]. We also give a test using one Wronskian and two congruences. The existence of a completion remains open.
+
+\subhead{How to decide completion}
+Let $I=\{1,2,3,4,5\}$ and let $E$ be its ten pairs. Assign a nonzero rational binary sextic $b_e$ to each edge. Assume the sextics are pairwise coprime. Count distinct projective roots over $\overline{\Q}$. After the constant test of Section 1 put
+\[
+ d_e=6-\deg\rad b_e,\qquad s=\sum_{e\in E}d_e,\qquad
+ d_i^*=\sum_{e\ni i}d_e. \tag{1}
+\]
+\key{1.} Reject if $s>4$ or any $d_i^*>2$. Otherwise choose a pair $p=ij$ for which
+\[
+ d_e=0\quad(e\in\blk_p),\qquad
+ \blk_p=\{ij\}\cup\binom{I\setminus\{i,j\}}2. \tag{2}
+\]
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\small,vertex/.style={circle,draw=sea,fill=white,inner sep=1pt,minimum size=14pt}]
+\foreach \i/\a/\b in {1/2/1.2,2/2/0,3/0/1.2,4/0/.6,5/0/0}{\coordinate (v\i) at (\a,\b);}
+\draw[rust,very thick](v3)--(v1)--(v4)--(v2)--(v5);
+\foreach \i in {1,...,5}{\node[vertex] at (v\i){\i};}
+\node[anchor=west,align=left,text=ink] at (2.8,.6){\textbf{Four edges with repeated roots}\\The path $3,1,4,2,5$ crosses the split $12\mid345$.\\The four sextics on $12,34,35,45$ are squarefree.};
+\end{tikzpicture}
+\end{center}
+\key{2.} Compute $w_i,w_j$ by (6) and their homogeneous gcd $W$. Accept exactly when
+\[
+ \boxed{\deg W=8\qquad\text{and}\qquad \gcd(W,b_{ij})=1.}\tag{3}
+\]
+\panel{\key{Theorem 1.} Whenever the bounds in Step 1 hold, a pair in (2) exists. Any such pair gives an exact decision by (3). On acceptance $w_i/W$ and $w_j/W$ are the two missing quadratic factors up to a common scale.}
+
+Section 5 proves the gcd formula. Only the two selected Wronskians are evaluated. Repeated roots are allowed on the six edges across the split.
+
+\sect{Completion and the residual Wronskians}
+Write $S_d=\Q[X,Y]_d$ and $b_{ji}=b_{ij}$. We seek five distinct forms $F_i\in S_{30}$ of gcd one, with $F_1=0$. The gcd of the ten triple products $(F_i-F_j)(F_i-F_k)(F_j-F_k)$ must have degree 70. Each maximal power of an irreducible factor of this gcd partitions the labels into classes by equality of the forms modulo that power. The product of the powers whose smaller class is $ij$ must be proportional to $b_{ij}$.
+
+\subhead{The constant test and two identities}
+As in [4, Section 1], seek nonzero rational $c_{ij}=-c_{ji}$ with $c_{1j}=1$ for $j>1$ and $c_{23}=1$ satisfying the five Pl\"ucker identities on increasing quadruples. Failure excludes completion. Set
+\[
+ \begin{aligned}
+ P_{ij}&=c_{ij}b_{ij}^2,&
+ P_{ij}P_{kl}-P_{ik}P_{jl}+P_{il}P_{jk}&=0,\\
+ Q_{ij}&=c_{ij}\prod_{e\in\blk_{ij}} b_e,&
+ \kappa_i&=\prod_{j\ne i} c_{ij}.
+ \end{aligned}\tag{4}
+\]
+At a root of $b_e$ of multiplicity $r$, the order of $Q_{ij}$ is $r$ for labels in the same class of $e\mid e^c$ and zero otherwise. We use $P_{ii}=Q_{ii}=0$.
+
+Completion is equivalent to a nonzero tuple $a\in S_2^5$ satisfying the plane equation on distinct labels. The second identity then gives the differences [4, (4)].
+\[
+ Q_{ij}a_k=Q_{ik}a_j-Q_{jk}a_i,\qquad
+ F_j-F_i=Q_{ij}\prod_{t\notin\{i,j\}}a_t. \tag{5}
+\]
+All fifteen factors $b_e,a_i$ are then nonzero and pairwise coprime. The tuple $a$ is unique up to scale.
+
+\subhead{The five decics}
+For the labels other than $i$ in order $j<k<l<n$, put $U=b_{jk}b_{ln}$, $V=b_{jl}b_{kn}$ and $Z=b_{jn}b_{kl}$. Use [2, Lemma 2 and Section 2] with all five weights two.
+\[
+ w_i=(-1)^{i-1}\kappa_i c_{jk}c_{ln}c_{jl}c_{kn}
+ \frac{U_XV_Y-U_YV_X}{12Z},\quad G=\gcd_{i\in I}w_i,\quad g=\deg G. \tag{6}
+\]
+These nonzero decics solve the plane equation. At a root of $b_e$ of order $r$, each $w_i$ with $i\notin e$ has order exactly $r-1$. We have $g\le8$, and completion is equivalent to $g=8$. In that case set $a_i=w_i/G$. All gcds are taken up to a nonzero rational constant.
+
+\sect{Twenty-one moments at each label}
+Assume completion through Section 3. Write $B=\prod_{e\in E} b_e$. Choose a rational determinant-one change of variables so that infinity avoids the roots of $B\prod_i w_i$. Work in $x=X/Y$. In particular every $a_i$ has affine degree two.
+
+\subhead{Lifting the quadratic tuple}
+We first verify the hypotheses of the shift identity in [3, Lemma 5]. There are $z_i\in S_{22}$ with
+\[
+ z_i a_j-z_j a_i=Q_{ij},\qquad
+ f_i=-z_i/a_i,\qquad f_j-f_i=Q_{ij}/(a_i a_j). \tag{7}
+\]
+Indeed choose $z_1$ of affine degree below two with $z_1a_2\equiv Q_{12}\pmod {a_1}$. This is possible by coprimality. Equation (5) then gives $z_1a_j\equiv Q_{1j}\pmod {a_1}$ for all $j$. Put $z_j=(z_1a_j-Q_{1j})/a_1$ for $j>1$. These quotients have degree at most 22. Homogenize all entries to degree 22. For any $i,j$, the plane equation gives
+\[
+ a_1(z_i a_j-z_j a_i)=Q_{1j}a_i-Q_{1i}a_j=Q_{ij}a_1. \tag{8}
+\]
+Cancelling $a_1$ proves (7). This construction is only used in the proof.
+
+\subhead{A common polynomial shift}
+At a root $p$ of $b_e$ write $r_p$ for its multiplicity. Since each $a_i$ is coprime to $b_e$ by Section 1, $a_i(p)\ne0$ for every $i$. Thus all five $f_i=-z_i/a_i$ are finite at $p$. They have value $u_p$ on the pair $e$ and value $v_p$ on its complement, with $u_p\ne v_p$ by (7). Let $\mathcal R_i$ be the set of distinct roots on edges incident with $i$.
+
+For every polynomial $h\in\Q[x]$ of degree at most 20, homogenize $h$ to degree 20 and replace $z_i$ by $z_i-ha_i$. This adds $h$ to every $f_i$ and preserves the determinants in (7). The signed identity [3, (16)--(17)] with $g=8$ and $\delta=20$ gives
+\[
+ \sum_{p\in \mathcal R_i} r_p\,\frac{u_p+v_p+2h(p)}{u_p-v_p}=\frac{64}{3}. \tag{9}
+\]
+Subtract the identity for $h=0$ and use $h=x^m$.
+\[
+ \boxed{\sum_{p\in \mathcal R_i}\lambda_p p^m=0\quad(0\le m\le20),\qquad
+ \lambda_p=\frac{r_p}{u_p-v_p}\ne0.} \tag{10}
+\]
+The weight at a root is the same for both endpoints. This sign agreement will exclude the case of exactly 55 roots.
+
+\sect{Counting distinct roots}
+\panel{\key{Theorem 2.} A completion requires $d_i^*\le2$ at every label and $s\le4$. Equivalently, each label meets at least 22 distinct roots and the ten sextics together have at least 56.}
+
+\subhead{The local bound}
+Write $n_i=|\mathcal R_i|=24-d_i^*$. Form the monic polynomial $D_i$ and the rational function $K_i$ given by
+\[
+ D_i(x)=\prod_{p\in \mathcal R_i}(x-p),\qquad
+ K_i(x)=\sum_{p\in \mathcal R_i}\frac{\lambda_p}{x-p}
+       =\frac{H_i(x)}{D_i(x)}. \tag{11}
+\]
+The data are invariant under conjugation, so $K_i$ is real on the real line away from its poles. Every pole is simple, with nonzero residue. Expansion at infinity and (10) give
+\[
+ K_i(x)=O(x^{-22}),\qquad
+ 0\le\deg H_i\le n_i-22=2-d_i^*. \tag{12}
+\]
+This proves the local bound. Since every edge has two endpoints, $2s=\sum_i d_i^*\le10$.
+
+\subhead{Excluding equality by real signs}
+If $s=5$, every $d_i^*$ is two. All five $D_i$ have degree 22 and all numerators $H_i$ are nonzero real constants. Consequently each $K_i$ has the same sign for large negative and large positive $x$. It has no finite zeros.
+
+At a real root $p$ on $ij$, only $K_i,K_j$ have poles. Both have the same nonzero residue $\lambda_p$. Their signs therefore change together, from negative to positive if $\lambda_p>0$ and in the opposite direction if $\lambda_p<0$. Thus for $M(x)=|\{i:K_i(x)>0\}|$,
+\[
+ M(p^+)-M(p^-)=2\operatorname{sgn}(\lambda_p),\qquad
+ M(+\infty)=M(-\infty). \tag{13}
+\]
+Here the values at infinity denote the eventual counts. There must be equally many upward and downward jumps. The number of real roots is even. But the number of distinct roots is $60-5=55$, and nonreal roots occur in conjugate pairs. This contradiction proves Theorem 2.\finish
+
+\panel{\key{Parity check.} For $R=1,3,\ldots,55$ distinct real roots and $U=0,\ldots,R$ upward jumps, balance requires $2U=R$. None of the $2+4+\cdots+56=812$ pairs $(R,U)$ satisfies this equality. Each pair records only the two counts.}
+
+\cont{How many roots must be nonreal?}
+\panel{\key{Proposition 3.} If a completion exists, $B$ has at least 42 distinct nonreal projective roots. Hence the number of distinct real roots is at most $18-s$.}
+
+\subhead{A second set of moments}
+In the chart of Section 2 let $A$ be the leading coefficient of the cubic interpolating $f_i\mapsto f_i'$. With $C_0=\prod_{i<j}c_{ij}$, the identities in [3, (18)--(19)] give
+\[
+ A=\frac{2G\prod_i a_i}{C_0 B},\qquad
+ L_{ij}+L_{kl}-L_{il}-L_{kj}=A(f_i-f_k)(f_j-f_l),
+ \quad L_{ij}=\frac{f_i'-f_j'}{f_i-f_j}. \tag{14}
+\]
+At a root $p$ of $b_e$ take $i,j$ on the pair and $k,l$ outside. By (7) the first two logarithmic derivatives have residue $r_p$, and the last two are regular. The two differences on the right are units with the same value $u_p-v_p$. Thus $A$ has only simple poles, precisely at the roots of $B$, with
+\[
+ \mu_p=\operatorname{res}_p A=\frac{2r_p}{(u_p-v_p)^2},\qquad
+ \mu_p>0\quad\text{for real }p. \tag{15}
+\]
+The denominator in (14) has degree 60 and the numerator has degree 18. There is no polynomial part. Since $A=O(x^{-42})$, partial fractions give
+\[
+ \sum_{p:\,B(p)=0}\mu_p p^m=0\qquad(0\le m\le40). \tag{16}
+\]
+Each distinct root appears once.
+
+\subhead{Separating real and nonreal roots}
+If there are no real roots, Theorem 2 suffices. Otherwise let $T$ be the monic product of $x-p$ over the distinct nonreal roots. Conjugate pairs give $T(x)>0$ on the real line. If $\deg T\le40$, linearity of (16) over the complex numbers gives $\sum_p\mu_pT(p)=0$. Only the real roots contribute and each term is positive, a contradiction. Thus $\deg T>40$ and even, proving the claim.\finish
+
+\subhead{What the decision uses}
+The lower bound of 56 and the five local bounds suffice for Theorem 1. No real-root isolation is required. The bound of 42 provides a further rejection criterion if the real root count is already available.
+
+\cont{Why at least two roots must be real}
+\panel{\key{Proposition 4.} If a completion exists, some $a_i$ has two distinct real roots at which $B$ has opposite signs. In particular $B$ has at least two distinct real roots of odd multiplicity.}
+
+\subhead{A sum at each quadratic}
+Put $D=\prod_i a_i$ and $U_0=G/D$. From (5), (7) and (14),
+\[
+ A(f_i-f_j)^2=\frac{2}{C_0}\,U_0\,\frac{(F_i-F_j)^2}{B}.\tag{17}
+\]
+At roots of $B$ the residue on the left is $2r_p$ when $i,j$ are in different classes and zero otherwise, by (15). Exactly six edges separate the labels, so these residues sum to $2\cdot6\cdot6=72$. The other possible poles are on $a_i,a_j$. At a zero of $a_i$ the difference between the left side and $Af_i^2$ is regular, since $f_j$ is regular and $A$ contains the full factor $a_i$. This includes double roots.
+
+Write $R_i$ for the sum of the residues of $Af_i^2$ at the roots of $a_i$. The left side of (17) is $O(x^{-2})$. Summing all finite residues gives
+\[
+ R_i+R_j=-72\quad(i\ne j),\qquad R_i=-36\quad(i\in I). \tag{18}
+\]
+\subhead{The odd number of labels}
+Center the five values by $y_i=F_i-\sum_j F_j/5$. The equality in [1, (6)] gives a constant $\eta>0$ with
+\[
+ 30\sum_i y_i^4-7\Big(\sum_i y_i^2\Big)^2=8\eta B^2,\qquad
+ T_{ij}^2\equiv\eta\pmod{a_i},\quad T_{ij}=(F_i-F_j)^2/B.\tag{19}
+\]
+Indeed the other four values agree modulo $a_i$ by (5), so the quartic reduces to $8(F_i-F_j)^4$. The denominator $B$ is a unit there. At each root of $a_i$, $T_{ij}$ is congruent to one of $\pm\sqrt\eta$ modulo the full local power, since the opposite factor is a unit. The choice is independent of $j\ne i$.
+
+If each $a_i$ had just one sign $\epsilon_i$, (17)--(18) would give the residue sum of $U_0$ on $a_i$ as $-18C_0\epsilon_i/\sqrt\eta$. These five sums must add to zero because $U_0=O(x^{-2})$ has no other finite poles. Five signs cannot sum to zero. Thus some $a_i$ has opposite signs at two roots. Conjugate roots would give the same real sign, so both roots are real. The square in $T_{ij}$ is nonzero there. As $B$ has even degree, its sign is well defined on $\mathbf P^1(\mathbf R)$. Its signs at the two roots are opposite, so each arc between them contains a root of $B$ of odd multiplicity.\finish
+
+\sect{A squarefree pair and triangle}
+The support graph has an edge $e$ when $d_e>0$. An allowed pivot is exactly a two-element color class of a proper two-coloring with class sizes two and three.
+
+\panel{\key{Lemma 5.} Under the constant test, if $s\le4$ and every $d_i^*\le2$, a pivot in (2) exists.}
+
+\subhead{Real zeros and cyclic order}
+At a real point off $B$ the rank-two skew matrix $P$ is the matrix of minors of five real columns. Their directions are distinct. Place the labels on a pentagon in the cyclic order of these directions, as in [3, Section 4]. On any four labels the crossing term of the Pl\"ucker relation is the only term of its sign. Indeed, one can cut the projective line off the four directions and use increasing affine coordinates. Rescaling a column multiplies all three terms by the same factor.
+
+Off the zeros, these relative signs are fixed because $P_{ij}=c_{ij}b_{ij}^2$. A real zero on a diagonal would kill the crossing term on a suitable four labels and leave two nonzero terms of the same sign. Thus only sides can have real roots. An odd $d_e$ implies an odd number $6-d_e$ of distinct roots, hence a real one.
+
+\subhead{Balancing the two classes}
+Every edge of weight two is an isolated edge component by the vertex bound. All remaining edges have weight one and lie on a single pentagon. With at most four positive edges this gives a disjoint union of paths, allowing isolated vertices. Alternating colors along each path gives equal class sizes on even-order paths. Each odd-order path has an imbalance of one. There are an odd number of the latter, so orient them to give a total imbalance of one. This proves Lemma 5.\finish
+
+\subhead{The boundary of 56 roots}
+When $s=4$ there are 105 formal candidates, in three weighted shapes.
+\[
+\begin{array}{lrr}
+ \text{Support and weights}&\text{Choices}&\text{Pivots each}\\
+ \text{Five-vertex path, all weights one}&60&1\\
+ \text{Adjacent unit edges plus a disjoint weight-two edge}&30&2\\
+ \text{Two disjoint edges of weight two}&15&4
+\end{array}\tag{20}
+\]
+The first count is $5!/2$. For the second choose the edge of weight two and the middle of the path. For the third choose the isolated vertex and a matching on the other four. It remains open whether any of these 105 candidates occurs in a completion.
+
+\sect{Recovering the full gcd from two entries}
+Assume only the constant test and a squarefree block (2). The next formula holds even if the input cannot be completed.
+
+\panel{\key{Proposition 6.} With $W=\gcd(w_i,w_j)$, the full five-entry gcd satisfies
+\[
+ G\ \sim\ \frac{W}{\gcd(W,b_{ij})}. \tag{21}
+\]
+Here $\sim$ denotes equality up to a nonzero rational constant.}
+
+\subhead{Proof by local orders}
+At every projective point we have
+\[
+ Q_{ij}w_t=Q_{it}w_j-Q_{jt}w_i,\qquad
+ \ord W=\min\{\ord w_i,\ord w_j\}. \tag{22}
+\]
+Off the zeros of $Q_{ij}$, each $w_t$ thus vanishes to at least the order of $W$. At a root of a complementary triangle factor both pivot labels are outside that edge. Squarefreeness and the order formula after (6) give order zero for both entries.
+
+At a root of $b_{ij}$ every outside entry $w_t$ has order zero. The left side of (22) has order one, so $W$ has order at most one. The full gcd has order zero here. Removing $\gcd(W,b_{ij})$ therefore removes exactly the unwanted orders, including any at infinity.\finish
+
+\subhead{Proof of Theorem 1}
+Theorem 2 justifies the preliminary rejections and Lemma 5 gives the pivot. If (3) holds, (21) gives $g=8$, hence completion by Section 1. Conversely at completion $w_i=G a_i$ and $w_j=G a_j$ with coprime quadratics, so $W\sim G$. No outside entry vanishes at a root of $b_{ij}$, proving (3).\finish
+
+\subhead{Reconstruction}
+Put $u=w_i/W$, $v=w_j/W$. For any accepted pair, recover
+\[
+ a_i=u,\quad a_j=v,\quad
+ a_t=\frac{Q_{it}v-Q_{jt}u}{Q_{ij}}\quad(t\ne i,j),\qquad
+ F_1=0,\quad F_h=Q_{1h}\prod_{t\notin\{1,h\}}a_t\quad(h>1). \tag{23}
+\]
+The divisions are exact by (5). Scaling the quadratics by $\rho$ scales the differences by $\rho^3$.
+
+\sect{An alternative with one Wronskian}
+Keep the preliminary tests and any allowed pivot $ij$. Select two distinct edges $e_1,e_2$ of its four-edge block. For each edge $e$ choose $h_e$ across its split from both $i$ and $j$. Solve for $(u,v)\in S_2^2$:
+\[
+ Q_{ih_e}v-Q_{jh_e}u\equiv0\pmod{b_e}\qquad(e=e_1,e_2). \tag{24}
+\]
+Both minors are coprime to $b_e$ since $h_e$ lies in the opposite class. In an affine chart preserving all input degrees they are units modulo $b_e$. Each congruence gives six coefficient rows. These are the local relations in [1, (3)] with the chosen labels.
+
+\panel{\key{Theorem 7.} Require rank five for the $12\times6$ matrix of (24). Require a kernel generator with both entries nonzero and coprime as homogeneous quadratics. Compute only $w_i$ and accept exactly when
+\[
+ u\mid w_i,\qquad \gcd(w_i,b_{ij})=1. \tag{25}
+\]
+This decides completion for all six choices of the two moduli. On acceptance (23) applies.}
+
+\subhead{Necessity}
+At completion $(a_i,a_j)$ solves (24) by (5). For any other solution $(u,v)$, one modulus alone divides the cross product $a_i v-a_j u$, since $Q_{ih_e}$ is a unit modulo that modulus. The cross product has degree at most four, so it vanishes. Coprimality and homogeneity force a common constant multiplier. Thus the kernel has dimension one. Condition (25) follows from $w_i=G a_i$, the fact that $G$ is a unit on the squarefree pivot sextic, and coprimality of all fifteen factors.
+
+\subhead{Sufficiency}
+Suppose the tests pass and write $D_0=w_i/u$ of degree eight. For either chosen edge (22) gives $Q_{ih_e}w_j\equiv Q_{jh_e}w_i$ modulo $b_e$. Subtract $D_0$ times (24) and cancel the unit $Q_{ih_e}$. Hence
+\[
+ b_{e_1}b_{e_2}\mid w_j-D_0v,\qquad 12>10,\qquad w_j=D_0v. \tag{26}
+\]
+The two quadratics are coprime, so $W\sim D_0$. It is coprime to $b_{ij}$ by (25). Theorem 1 proves completion.\finish
+
+The second Wronskian in (26) is used in the proof only. This alternative uses two congruences. The decision on page 1 uses neither.
+
+\sect{Implementation, checks and scope}
+Both procedures accept exact rational input in a chart $x=X/Y$ in which every sextic retains degree six. The routine \texttt{recover81} computes the normalized constants if omitted. Both decision routines take those constants as input and check all five identities and the input hypotheses. No factorization into linear factors is needed. Compute $d_e$ as the degree of $\gcd(b_e,b_e')$ on this chart.
+
+The homogeneous gcd degree in (3) is
+\[
+ \deg_x\gcd(w_i,w_j)+\min\{10-\deg_x w_i,\,10-\deg_x w_j\}. \tag{27}
+\]
+The affine gcd represents the homogeneous one upon restoring the missing power of $Y$. In (25) check exact affine division and a quotient degree at most eight. Two affine quadratics of degree at most two are coprime in homogeneous degree two exactly when their affine gcd is constant and at least one has degree two.
+
+\subhead{Formal counts}
+Of the 43,098 vectors in [4, Section 7], 1,001 satisfy $s\le4$ and 326 also pass the vertex caps. Requiring the odd edges to lie on some pentagon leaves 291. The decision code just searches the ten blocks after checking the caps.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Number of allowed pivots & 1 & 2 & 3 & 4 & 6 & 10\\
+\midrule
+Number of formal vectors & 60 & 120 & 30 & 60 & 20 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are 760 incidences. These counts use labelled edges. The proof of existence of a pivot does not depend on enumeration.
+
+\subhead{Scope of the computation}
+Synthetic tests cover moments, pole signs, homogeneous orders, signed minors, decision matrices and reconstruction. They give no example of a completion. The existence of a degree-thirty completion, the sharpness of the root bounds and the minimality of the tests remain open.
+\subhead{References}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.74 --- One Global Rank Test for Degree-Thirty Completion. SD Lab LLC. \bref{10.5281/zenodo.25325991}\par
+[2] Okino, K. (2026). Generative Structural Theory v3.77 --- A Two-Thirds Degree Bound for Linear Congruences on Five Labels. SD Lab LLC. \bref{10.5281/zenodo.25326380}\par
+[3] Okino, K. (2026). Generative Structural Theory v3.79 --- Any Six Pairs and at Most One Scalar Test for Degree-Thirty Completion. SD Lab LLC. \bref{10.5281/zenodo.25326555}\par
+[4] Okino, K. (2026). Generative Structural Theory v3.80 --- Two Wronskians and One Sextic Remainder for Degree-Thirty Completion. SD Lab LLC. \bref{10.5281/zenodo.25326634}\par
+}
+\end{document}
