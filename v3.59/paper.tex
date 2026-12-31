@@ -1,0 +1,286 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.59 — Sharp Root Counts for Weighted Truncations of the Square-Root Transition},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25258665},pdfkeywords={Weighted truncation, Positive zeros, Sign changes, Borel transform, Laplace transform, Hermite interpolation}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.59}
+\rhead{\sffamily\small\color{ink}FINAL PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 17 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.08}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.59\par}
+{\sffamily\bfseries\color{ink}\fontsize{17}{22}\selectfont
+Sharp Root Counts for Weighted Truncations\\of the Square-Root Transition\par}
+\vspace{5pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25258665}\par}
+\subhead{Abstract}
+Four terms can give five exact matches even when each weight differs from one by less than five parts per million. Yet if every weight lies in $[0,1]$, every nonzero weighted sum has exactly one positive match. For arbitrary nonnegative weights we determine the possible root counts for each pattern of weights below, at and above one. The proof compares slopes at a match and bounds sign changes before Laplace transformation. Interpolation at prescribed points proves sharpness. We also locate the maximum of the normalized remainder asymptotically.
+
+\subhead{The matching problem}
+Put $b(u)=u(1-u)$ and $x=s^2/8>0$. The square-root transition and its expansion at infinity are
+\[
+ F(x)=\Psi(\sqrt{8x})=\int_0^1\max_{0\le u\le1}
+ \left\{2\log(1+e^{-4xb(u)})-4x\frac{(u-v)^2}{b(v)}\right\}\dd v
+ \sim\sum_{k\ge1} c_k x^{-k}.
+\]
+Endpoint values in $v$ are immaterial. Set $T_k=c_kx^{-k}$, $P_n=\sum_{k=1}^nT_k$ and $P_0=0$. For an integer $M\ge1$ and weights $w_k\ge0$, write
+\[
+ S_w=\sum_{k=1}^M w_kT_k,\qquad D_w=F-S_w,\qquad
+ V=\operatorname{var}(1-w_1,\ldots,1-w_M,+1). \tag{1}
+\]
+Here $\operatorname{var}$ counts sign changes after deleting zeros. The empty approximation has no match since $F>0$.
+
+\panel{\key{Theorem 1.} For $w\ne0$ the number $Z$ of positive zeros of $D_w$, counted with multiplicity, satisfies
+\[
+ Z\le V+1,\qquad Z\equiv V+1\pmod 2.
+\]
+For each fixed sign pattern of the deficits $1-w_k$, every nonnegative count allowed by these conditions occurs with all roots simple. Each allowed positive count occurs arbitrarily close to $(1,\ldots,1)$.}
+
+\subhead{The sharp threshold}
+For a nonzero vector in the unit cube $V=0$, even if the first term is absent. The match is simple and $D_w$ crosses upward. In $[0,1+\delta]^M$ for any $\delta>0$, the maximum count is $M+1$. To reach it, the deficits must alternate with no zeros and end negative. Section 5 gives an explicit four-term example.
+\begin{center}
+\small
+\begin{tabular}{@{}lcc@{}}\toprule
+Signs of four deficits & $V$ & Attainable counts with multiplicity\\\midrule
+$+\quad 0\quad +\quad +$ & 0 & 1\\
+$-\quad -\quad 0\quad +$ & 1 & 0, 2\\
+$+\quad -\quad 0\quad +$ & 2 & 1, 3\\
+$+\quad -\quad +\quad -$ & 4 & 1, 3, 5\\\bottomrule
+\end{tabular}
+\end{center}
+
+\sect{Two sufficient conditions for a unique match}
+Write $Y=xF$, $A_k=c_k/k!$ and $Q_w(y)=\sum_{k=1}^M w_kA_k y^k$. We use $0<F\le2\log2$, $c_k>0$ and the real analyticity of $F$ on $x>0$ from [1, 2]. In particular $D_w<0$ near zero for $w\ne0$. At infinity its sign is that of the first nonzero deficit in (1), including the appended positive sign. These facts also imply finiteness of the root count.
+
+\panel{\key{Theorem 2.} A nonzero nonnegative weight vector gives one simple match with $D_w'>0$ there under either condition below.
+\[
+ \text{(i)}\quad w_k\le1\ \text{for all }k,\qquad
+ \text{(ii)}\quad Q_w(1)=\sum_{k=1}^M\frac{w_kc_k}{k!}\le c_1 .
+\]
+Both the common cap 1 and the constant $c_1$ are best possible.}
+
+\subhead{Compare slopes at the same point}
+At any match let $\alpha_k=w_kc_kx^{1-k}$, setting unused entries to zero. Then
+\[
+ \sum_k\alpha_k=Y,\qquad x^2D_w'=xY'+\sum_k(k-1)\alpha_k . \tag{2}
+\]
+At this same $x$ fill the terms $c_kx^{1-k}$ in order until their sum reaches $Y$, taking just the required fraction of the last term. This ends because $c_k\sim(1/2)_{k-1}$ by [1], where $(a)_j$ denotes a rising factorial. Denote the amounts by $\alpha_k^*$. They give $n$ full terms and a fraction $t\in[0,1)$ of the next, with $t>0$ if $n=0$. By [2, Theorem~1], the right side of (2) for these fixed comparison weights is strictly positive.
+
+Under (i), every partial sum of $\alpha^*$ dominates the corresponding sum of $\alpha$. Indeed it equals the smaller of $Y$ and the total capacity through that index. Summing the nonnegative differences of partial sums gives
+\[
+ \sum_k(k-1)(\alpha_k-\alpha_k^*)\ge0.
+\]
+This proves strict positivity in (2) and also identifies the smallest possible slope at a fixed match in the unit cube.
+
+\subhead{A bound that allows some weights above one}
+If $n=0$ then $Y'>0$ at the match by the comparison. For $n\ge1$, let $z_n$ denote the unique solution of $F=P_n$. Since $F(x)\ge P_n(x)$, [2] gives $x\ge z_n$. We use $z_n>n-1$ from [3, Sections 5--6]. For $n\le49$ the enclosing interval starts at $n-1/4$, and for larger $n$ the lower barrier exceeds $n-1/6$. Hence for every $k\ge1$,
+\[
+ \frac{x^{k-1}}{k!}\ge1-\frac{k-1}{n}.
+\]
+For $2\le k\le n$ use $k!\le k(n-1)^{k-2}$, giving at least $(n-1)/k\ge(n-1)/n$. The other cases are immediate.
+
+\sect{From coefficient signs to a global bound}
+If $D_w'\le0$ at the match, then $n\ge1$ and (2) gives
+\[
+ \sum_k(k-1)\alpha_k\le-xY'<\sum_k(k-1)\alpha_k^*\le n(Y-c_1).
+\]
+Multiplying $x^{k-1}/k!\ge 1-(k-1)/n$ by $\alpha_k$ and summing gives
+\[
+ Q_w(1)\ge Y-\frac1n\sum_k(k-1)\alpha_k>c_1,
+\]
+contrary to (ii). In either case of Theorem 2 the sign at infinity is positive. In case (ii), $w_1=1$ forces all later weights to vanish. Thus existence follows by continuity and every root crosses upward, proving uniqueness. Section 4 proves sharpness.\finish
+
+\subhead{The remaining region}
+Suppose $Q_w(1)>c_1$. The averaged Borel transform $B$ of [2, (2)] satisfies
+\[
+ D_w(x)=x\int_0^\infty e^{-xy}E(y)\,\dd y,\qquad E=B-Q_w .
+ \tag{3}
+\]
+On $0<y<1$ the series of $E$ has coefficients $A_k(1-w_k)$ through $M$ and $A_k>0$ afterwards. It has at most $V$ sign changes as a function. Here is a direct proof of the needed rule for series.
+
+\subhead{A sign rule inside the convergence interval}
+In fact the number of zeros there, with multiplicity, is at most the number of coefficient changes. The case of no changes follows by summing terms of one sign. Otherwise let $j$ be the last index of the first run of nonzero coefficients of like sign. Divide by $y^j$ and differentiate. Each coefficient at $k<j$ changes sign, the one at $j$ vanishes and the later signs stay fixed. After clearing any negative powers by a positive monomial, the number of changes has dropped by one. Induction and Rolle's theorem on any finite list of zeros prove the rule. The proof works for a polynomial as well.
+
+\subhead{At most one further change}
+Since $Q_w'(y)\ge Q_w(1)>c_1>0.9$ for $y\ge1$, [2, Lemma~2] gives $E'<0$ on $(1,2)$. For $y\ge2$ the same lemma gives $B(y)<0.9y<Q_w(y)$. Continuity at 1 allows at most one extra change, including a possible change at 1.
+
+By the Laplace argument of [3, Section 7], $Z\le V+1$. Indeed, at a sign change $\rho$ of $E$, multiplying its transform by $e^{\rho x}$ and differentiating replaces $E$ by $(\rho-y)E$ up to a positive factor. This removes one change. Polynomial growth justifies differentiation. Induction from a transform of one strict sign and Rolle's theorem count zeros with multiplicity. For $Q_w(1)\le c_1$ the bound already follows from Theorem 2.
+
+Finally the sign at zero is negative and the eventual sign is $(-1)^V$. A zero changes sign exactly when its multiplicity is odd. This proves the parity assertion of Theorem 1.\finish
+
+\sect{Prescribing the distant matches}
+\panel{\key{Theorem 3.} Fix the deficit signs. Let $0\le r\le V$ with $r\equiv V\pmod 2$. Choose distinct positive nodes $u_i$ with positive integer multiplicities $q_i$ totaling $r$. For every sufficiently small $\eps>0$ there are positive weights tending to one whose matches are precisely the following.
+\[
+ \text{one simple match tending to }z_M,\qquad
+ x_i=\frac{1}{\eps u_i}\quad\text{of multiplicity }q_i .
+\]
+For $r=0$ the list is empty.}
+
+\subhead{A smooth expansion on the required scale}
+On compact subintervals of $u>0$ we have, with any fixed number of derivatives in $u$,
+\[
+ \frac{F(1/(\eps u))-P_M(1/(\eps u))}{\eps^{M+1}}
+ =c_{M+1}u^{M+1}+O(\eps). \tag{4}
+\]
+Indeed, put $Q_l^0=\sum_{k=1}^l A_k y^k$. For $0\le y\le1$ use positivity and $B(1)\le5$ to bound the series tail. For $y\ge1$ use $-2\le B\le5$ from [3, Section 2] and $0\le Q_l^0(y)\le5y^l$. Thus $|B-Q_l^0|\le7y^{l+1}$ everywhere. Apply this with $l=M+1$ in
+\[
+ F(1/(\eps u))=\int_0^\infty u^{-1}e^{-v/u}B(\eps v)\,\dd v .
+\]
+Derivatives of the kernel are bounded by a polynomial in $v$ times a decaying exponential uniformly on the compact interval. This proves (4).
+
+\subhead{An alternating subsequence}
+For $r>0$ select indices $j_1<\cdots<j_r$ from the nonzero deficits, starting at the first one, with signs alternating and ending negative. This is possible by taking the first $r$ sign runs, since the initial sign is $(-1)^r$. Set all unselected deficits to zero temporarily and put
+\[
+ (1-w_{j_i})c_{j_i}=d_i\eps^{M+1-j_i}.
+\]
+Thus $D_w(1/(\eps u))/\eps^{M+1}$ is the left side of (4) plus $\sum_{i=1}^r d_i u^{j_i}$. Impose vanishing derivatives of orders $0,\ldots,q_i-1$ at each node $u_i$. The square linear system is invertible because a nonzero combination of $r$ distinct monomials cannot have $r$ positive zeros with multiplicity, by Section 2.
+
+As $\eps\downarrow0$ the solution tends to the one for the polynomial with leading term $c_{M+1}u^{M+1}$. That polynomial has at least $r$ prescribed zeros, so its $r+1$ coefficients must all be nonzero and alternate. Thus the required signs hold for small $\eps$, and the weights tend to one since $M+1-j_i\ge1$. The transformation between $u$ and $x$ preserves multiplicity. The simple root at $z_M$ persists nearby by the implicit function theorem, and the bound of Section 2 for the reduced pattern excludes further roots and any increase of multiplicities.
+
+\sect{Restoring signs and locating double roots}
+For $r=0$ with some nonzero deficits the first one is positive. Set it equal to $\eps$ and the others to zero. Theorem 2 gives the single simple root near $z_M$. If all deficits vanish there is nothing to restore.
+
+For each fixed small $\eps$, restore the omitted signs by arbitrarily small perturbations. For $r>0$ solve the same linear system again to retain all the prescribed derivatives. The selected signs persist. The first nonzero deficit stays bounded away from zero for this fixed $\eps$, so the expansion gives a uniform sign at infinity in a neighborhood within this pattern. Near zero, $w_M$ stays positive and bounded away from zero. On the remaining compact interval, zeros can occur only near the previous ones. At a prescribed root of multiplicity $q$ the $q$th derivative remains nonzero locally, so the retained conditions exclude any extra zero there. The simple root persists. Choose the restoration step to change the reduced weights by less than $\eps$ in total. This proves the claim.\finish
+
+\subhead{A whole block with one common weight}
+Take $1\le a\le b\le M$, fix $0\le v_k\le1$ for $k>b$, and put
+\[
+ R(x)=\frac{F(x)-P_{a-1}(x)-\sum_{k>b} v_kT_k(x)}{P_b(x)-P_{a-1}(x)}.
+\]
+\panel{\key{Theorem 4.} On $x>0$, $R$ attains its global maximum $L>1$ at just one point, where $R''<0$. For a common weight $\lambda>1$ on the block, $R=\lambda$ has two simple roots for $1<\lambda<L$, one double root at $L$ and no root above $L$. For $0\le\lambda\le1$ Theorem 2 applies unless the sum is empty.}
+
+Indeed $\limsup_{x\downarrow0} R(x)\le0$. Also $R\to1$ at infinity and $R>1$ for $x>z_M$ by [2]. A maximum above one exists. Each level above one has $V=1$, so the global bound is two with multiplicity. At the maximum the multiplicity is at least two. At each intermediate level there is at least one point on either side. This proves the assertions. Taking $a=b=j$ and all later weights zero shows that increasing any one cap above one can destroy uniqueness. Taking $j=1$ proves sharpness of $Q_w(1)\le c_1$.
+
+\subhead{Completing the classification}
+For odd $V$, the first nonzero deficit, at $j$ say, is negative. Take $a=b=j$ and all later weights one. Perturb the later weights slightly to give the prescribed signs. The unique nondegenerate global maximum persists. Indeed the limits at both ends stay uniformly below its value, by positivity of the later weights near one and the expansion at infinity. On a compact neighborhood of the maximum the second derivative stays negative, and the complement has a strict gap in value. Set $w_j$ at the new maximum for one double root or above it for no roots. This completes Theorem 1.
+
+Counting \emph{distinct} roots, every integer from 1 through $V+1$ occurs. For $V\ge1$ use $r=V$ in Theorem 3 and group the $V$ distant roots into any number of nodes from 1 to $V$. One distinct root follows from $r=0$ for even $V$ or the double root for odd $V$. Zero is attainable if and only if $V$ is odd.\finish
+
+\sect{Four terms with five simple matches}
+Set $\eps=10^{-7}$ and choose the four weights by the exact formula
+\[
+ (1-w_k)c_k=b_k c_5\eps^{5-k},\qquad (b_1,b_2,b_3,b_4)=(24,-50,35,-10).
+ \tag{5}
+\]
+By [1, Theorem 1 and Section 3], $\tfrac34 a_k<c_k<a_k$ for $a_k=(1/2)_{k-1}$. For the lower bound, the minimum ratio occurs at $k=2$ and equals $3\eta(4)-2-1/16>3/4$ with $\eta(4)=1-2^{-4}+3^{-4}-\cdots$. Hence $|1-w_k|<5\cdot10^{-6}$ for each $k$. Rounding $w_1$ to one would remove a sign change.
+
+\subhead{One match at ordinary scale}
+At $z_3$ and $z_5$ the unperturbed difference $F-P_4$ equals $-T_4$ and $T_5$, respectively. Both points lie in $(2,6)$ by [3, Section 6]. There $P_4<5$, $T_4>1/6^4$ and $T_5>4/6^5$. The perturbation is less than $25\cdot10^{-6}$ in absolute value. Hence a match lies between $z_3$ and $z_5$.
+
+\subhead{Four distant matches}
+Put $u=1/(\eps x)$. Integrating the bound $|B-Q_6^0|\le7y^7$ from Section 3 gives $|F-P_6|\le7\cdot7!/x^7$. Since $c_5>4$ and $c_6<30$, for $0<u\le9/2$ we obtain
+\[
+ \left|\frac{xD_w(x)}{c_5\eps^4}-\prod_{j=1}^4(u-j)\right|
+ \le\frac{30}4\eps u^5+\frac{7\cdot7!}4\eps^2u^6<0.0015 . \tag{6}
+\]
+At $u=j\pm0.001$ for $1\le j\le4$ the product has magnitude greater than $0.0019$ and opposite signs across each pair. Thus each interval below contains one match. Theorem 1 gives simplicity and excludes all others.
+\[
+ \frac{10^7}{j+0.001}<x_j<\frac{10^7}{j-0.001},\qquad j=1,2,3,4 .
+\]
+\begin{center}
+\begin{tikzpicture}[x=2.9cm,y=.383cm,font=\sffamily\small]
+\foreach \v in {-1,1,3,5}{\draw[ink!15](.45,\v)--(4.55,\v);\node[left,ink] at (.45,\v){$\v$};}
+\draw[ink!75,->](.45,0)--(4.68,0) node[right]{$u$};
+\draw[sea,line width=1.2pt,domain=.5:4.5,samples=161]plot(\x,{(\x-1)*(\x-2)*(\x-3)*(\x-4)});
+\foreach \j in {1,2,3,4}{
+ \draw[ink!25,densely dashed](\j,-1.4)--(\j,0);
+ \fill[rust](\j,0) circle (2.4pt);
+ \node[below,ink] at (\j,-1.5){$\j$};
+}
+\node[ink,above,fill=white,inner sep=3pt] at (2.5,4.2){$\displaystyle\prod_{j=1}^4(u-j)$};
+\end{tikzpicture}
+\end{center}
+{\small The curve is the comparison polynomial in (6). The dots mark its zeros. The true scaled difference lies within $0.0015$ of this curve. Its four zeros in the plotted range lie within $0.001$ of the dots. Increasing $u$ corresponds to decreasing $x$.}
+
+\subhead{Numerical locations}
+The proof above uses only inequalities. For orientation, the five matches in increasing order are approximately
+\[
+ 3.882706,\quad 2{,}500{,}048.449181,\quad 3{,}333{,}272.016014,\quad
+ 5{,}000{,}018.166919,\quad 9{,}999{,}999.243031 .
+\]
+The supplementary program \texttt{example.py} encloses each in an interval of width $10^{-13}$ using [3, (6)] at the first match and the degree-12 version of the remainder bound at the others.
+
+\sect{The maximum of the normalized remainder}
+Put $G_n=(F-P_n)/T_{n+1}$ for $n\ge0$. Theorem 4 with $a=b=M=n+1$ gives a unique maximizer $\xi_n>z_{n+1}$ with height $L_n>1$. On $(z_{n+1},\xi_n)$ the derivative is positive and after $\xi_n$ it is negative. Indeed, a stationary point at any intermediate level would contradict the two simple roots there. The identity
+\[
+ G_{n+1}=\frac{c_{n+1}}{c_{n+2}}x(G_n-1)
+\]
+gives $G_{n+1}'(\xi_n)>0$, so $\xi_{n+1}>\xi_n$.
+
+\panel{\key{Theorem 5.} Put $p=n+1/2$. Define $W(u)=e^{-u^2/2}\int_0^u e^{v^2/2}\,\dd v$ and let $\alpha$ be the unique positive solution of $\alpha W(\alpha)=1$. As $n\to\infty$,
+\[
+ \xi_n=p+\alpha\sqrt p+\frac{\alpha^2}{3}+O(p^{-1/2}),\qquad
+ L_n=\frac{\sqrt p}{\alpha}+\frac23+O(p^{-1/2}).
+\]}
+
+\subhead{The limiting profile}
+Use $g_n$ and $r_n$ of [3, Section 3]. For $x\ge n-1/6$, $n\ge50$, we have
+\[
+ g_n'=1+(p/x-1)g_n,\quad r_n=1+O(p^{-3}),\quad
+ r_nG_n=g_n+E_n,\qquad |E_n|+|E_n'|=O(p^{-3}).
+\]
+By [3, Section 5], $z_n=p-2/3+O(p^{-1})>n-1/6$. Hence $g_n(z_n)=O(p^{-3})$. On $[z_n,p]$ the coefficient of $g_n$ is $O(p^{-1})$ and the length is bounded. The integrating factor gives $g_n(p)=2/3+O(p^{-1})$.
+
+Write $\delta=p^{-1/2}$, $x=p+u\sqrt p$, and $W_p(u)=\delta g_n(x)$. Then
+\[
+ W_p'=1-\frac{u}{1+\delta u}W_p,\quad W_p(0)=2\delta/3+O(\delta^3).
+\]
+On each fixed compact interval $0\le u\le K$ this implies
+\[
+ \delta G_n(p+u\sqrt p)=W(u)+\delta J(u)+O(\delta^2),\qquad
+ J(u)=\frac{u^3 W(u)+2-u^2}{3}, \tag{7}
+\]
+also after one $u$ derivative. Indeed $W'=1-uW$, $J'+uJ=u^2W$. Substitution gives a residual $O(\delta^2)$, so the integrating factor controls the difference and the equation controls its derivative. The errors from $r_n,E_n$ are $O(\delta^6)$ or smaller.
+
+\subhead{Displacement of the maximum}
+Since $W'(0)=1$ and a positive increasing $W$ would eventually have $uW>1$, a stationary point exists. Every such point has $W''=-W<0$, so it is unique. At $\alpha$, $W''=-1/\alpha$, $J=2/3$ and $J'=\alpha/3$. On either side sufficiently close to $\alpha$, (7) gives opposite derivative signs and values of $G_n$ above one. The unique maximum therefore has scaled position $u_n\to\alpha$. Taylor expansion of the derivative first gives $u_n-\alpha=O(\delta)$ and then $u_n=\alpha+\delta\alpha^2/3+O(\delta^2)$. Substitution into (7) gives the height.\finish
+
+For scale, $\alpha\approx1.30692973$ and $1/\alpha\approx0.76515208$. The series check in \texttt{rational.py} uses $e^{u^2/2}(1-uW(u))$ to bracket $\alpha$.
+
+\sect{Why the Borel crossing can split}
+The unit-cube result in Theorem 2 does not extend to a single sign change in the Borel variable. We give examples with arbitrarily small positive first weights.
+
+\panel{\key{Proposition 6.} There are arbitrarily small $w_1>0$ for which $B(y)-w_1c_1y$ changes sign at least three times on $y>0$, while $F(x)-w_1T_1(x)$ has just one positive zero.}
+
+\subhead{Approaching an odd branch point}
+Write $B=\sum_{k\ge1}U_k$ as in [2, Section 1]. At an odd integer $m\ge3$ the first $m$ terms sum to $2\sum_{k=1}^m(-1)^{k-1}/k>2\log2$. Of the next $m$ terms only the $(m+1)/2$ even indices are negative, each of magnitude at most $2/(m+1)$. Beyond $2m$, [2, (4)] gives a total absolute bound $6m\sum_{k>2m}k^{-3}\le3/(4m)$. Thus
+\[
+ 0<2\log2-1-\frac{3}{4m}< B(m)<0.9m .
+\]
+The last bound is [2, Lemma 2]. Let $b_*(y)=B(y)/y$. As $y\uparrow m$ the derivative $U_m'(y)$ tends to $+\infty$. Indeed, with $v=y/m$, [2, (3)] and $|p_m(v)|\le v^{m/2}$ give
+\[
+ U_m'(y)\ge\frac{1-v^{m/2}}{m^3(1-v)^{3/2}}
+ \ge\frac{1}{m^3\sqrt{1-v}}.
+\]
+All other derivatives have bounded sum near $m$ by [2, (4)]. Consequently $b_*'$ is positive just to the left of $m$.
+
+Choose $y_0<m$ nearby and $\lambda$ with $0<b_*(y_0)<\lambda<b_*(m)<c_1$. Near zero, at $y_0$, at $m$ and sufficiently far to the right, the signs of $B(y)-\lambda y$ are respectively $+,-,+,-$. These four nonzero values in increasing order witness at least three sign changes. Set $w_1=\lambda/c_1$. Theorem 2 gives one simple match, while $B(m)\le5$ gives $w_1<5/(mc_1)\to0$.\finish
+
+\subhead{Scope of the classification}
+The sign pattern determines the set of attainable counts as the weights vary. To determine a count for a particular vector one may need the magnitudes as well. Theorem 4 gives the full threshold along a common block of weights. A remaining question is to describe the entire boundary between one and three matches for two independent weights.
+
+\subhead{References}
+{\small
+[1] Okino, K. (2026). Generative Structural Theory v3.53 --- Factorial Growth and Borel Singularities of the Square-Root Transition. SD Lab LLC. \bref{10.5281/zenodo.25239665}\par
+[2] Okino, K. (2026). Generative Structural Theory v3.57 --- Exact Matches and Optimal Truncation at Every Order. SD Lab LLC. \bref{10.5281/zenodo.25258600}\par
+[3] Okino, K. (2026). Generative Structural Theory v3.58 --- Interpolation Reversals at Order Two and Every Order from Nine Onward. SD Lab LLC. \bref{10.5281/zenodo.25258637}\par
+}
+\end{document}
