@@ -1,0 +1,180 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.66 — A Three-Sevenths Lower Bound for Five Near-Zero Weights},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25296077},pdfkeywords={Triple root, Weighted truncation, Vandermonde determinants, Quartic forms, Bernstein polynomials, Shrinking targets}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.66}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 17 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{4.5pt}\setlength\emergencystretch{1.5em}\linespread{1.055}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.66\par}
+{\sffamily\bfseries\color{ink}\fontsize{16}{21}\selectfont
+A Three-Sevenths Lower Bound for Five Near-Zero Weights\par}
+\vspace{5pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25296077}\par}
+\subhead{Abstract}
+For $0<\delta<1/13$, four small gaps can fit within a span of order $(\log d)^{2/5}$ [1]. For every $\delta>0$, five require a larger span. A quartic polynomial supplies the extra divisibility that the ten pairwise differences alone miss. We obtain a lower bound of order $(\log d)^{3/7}$ and compute its constant by an exact maximization. Whether this order can be attained remains open.
+
+\subhead{What counts as a small gap?}
+Following [1], truncate the expansion of the square-root transition at term $j$. Vary the two nonnegative weights at positions $j-d$ and $j$, leaving the others equal to one. A triple match is a positive zero of multiplicity three of the error. Let $J_d-1$ be the last order permitting a triple match and $a_d$ the earlier weight there. For $\delta>0$ put
+\[
+ X_d=2(J_d-1/2)^2a_d/d^2,\qquad S_\delta=\{d\ge1:X_d\le d^{-\delta}\}.
+\]
+A gap is small if it belongs to $S_\delta$. For $k=5,6$, let $D_k(\delta)$ be the limit inferior of $H/(\log d)^{3/7}$ over $k$ distinct small gaps with first gap $d$ and last gap $d+H$ as $d\to\infty$. Use natural logs and the value $+\infty$ if no such sequence exists.
+
+\panel{\key{Theorem 1.} Let $t_0$ be the unique root in $(0,1)$ of
+\[
+44t^6-91t^4+63t^2-12=0.
+\]
+Put $M=t_0^3(1-t_0^2)^2(4t_0^4-7t_0^2+4)/4096$ and $K=(768/M)^{1/14}$. Then for every $\delta>0$,
+\[
+ D_5(\delta)\ge K,\qquad D_6(\delta)>K,\qquad
+ 3.288308819021<K<3.288308819022 .
+\]}
+
+\subhead{Why the fifth gap matters}
+Modulo a prime power dividing all triple products, primitive offsets split into two classes. A split of sizes one and four gives six divisible differences. A split of sizes two and three gives only four. Our quartic vanishes to second order in the latter case, bringing both counts to six. The resulting degree is fourteen, so the exponent is $6/14$.
+
+The exponent bound has an elementary proof. Two finite certificates establish the sharp real maximum used in $K$ and uniqueness of the polynomial under specified degree and vanishing constraints. Section 4 gives an exact arithmetic criterion for the scale to be attained.
+
+\sect{The missing two powers}
+For $T=(u_0,\ldots,u_4)$ in increasing order write $V=\prod_{i<j}(u_j-u_i)$ and let $e_j$ be the elementary symmetric functions. Set
+\[
+ Q=e_1^4-5e_1^2e_2+4e_2^2+6e_1e_3-15e_4,\qquad W=VQ .
+\]
+\key{Lemma 2.} The quartic is translation invariant and positive on five distinct real nodes.
+
+With $p_j=\sum_i(u_i-\bar u)^j$ and $\bar u$ the mean, expansion gives $8Q=30p_4-7p_2^2$. Normalize the centered variables to $p_2=1$. At a minimum of $p_4$ on this compact sphere in the zero-sum hyperplane, all coordinates solve $4x^3=\alpha x+\beta$ by Lagrange multipliers. With two distinct values the multiplicities $1+4$ and $2+3$ give $p_4=13/20$ and $7/30$. With three, the three roots sum to zero. Subtracting this from the weighted zero sum shows that for $3+1+1$ the repeated value is zero, and for $2+2+1$ the singleton is zero. The other values are opposite, giving $1/2$ and $1/4$, respectively. Thus the minimum is $7/30$ and requires repeated nodes.\finish
+
+\panel{\key{Theorem 3.} For integers $0=u_0<\cdots<u_4=h$ with $\gcd_i u_i=1$, let $G$ be the gcd of $(b-a)(c-a)(c-b)$ over triples $a<b<c$ in $T$. Then
+\[
+                         12G^6\mid W(T).
+\]
+The largest universal integer factor multiplying $G^6$ is twelve.}
+
+\subhead{Proof}
+Let $m=\ell^\nu$ be the exact power of a prime dividing $G$. Some node $a$ is a unit modulo $\ell$. Since $m\mid au(u-a)$, each node is $0$ or $a$ modulo $m$. For a $1+4$ split, $m^6\mid V$. For a $2+3$ split, $m^4\mid V$. Translate, permute and write the latter nodes as $(0,my,mz,b,b+mx)$ with $\ell\nmid b$. Direct expansion gives
+\[
+ Q\equiv m^2b^2(3x^2+y^2-yz+z^2)\pmod {m^3}.
+\]
+This proves $G^6\mid W$.
+
+For $\ell=2$, always present in $G$, a group of four gives at least two extra factors of two after division of its differences by $m$, by parity. In the $2+3$ case the product $xy z(y-z)$ is even. If it has only one factor of two, $x$ is odd and $y,z$ are not both even. The parenthesis is then even, supplying the other factor.
+
+If $3\nmid G$, then $3\mid V$ by repetition modulo three. Otherwise a group of four gives an extra three. In a $2+3$ split either $3\mid yz(y-z)$ or $y,z$ are opposite modulo three, so the parenthesis vanishes modulo three. Finally $(0,1,3,4,6)$ and $(0,1,5,6,10)$ give $W/G^6=60$ and $2052$, with gcd twelve.\finish
+
+\sect{The unique maximum on a unit interval}
+Write $w(x,y,z)=W(0,x,y,z,1)$ on $0\le x\le y\le z\le1$. The boundary gives zero. Reflection sends $(x,y,z)$ to $(1-z,1-y,1-x)$ and preserves $w$.
+
+\panel{\key{Lemma 4.} The maximum of $w$ is $M$. Its unique maximizer is
+\[
+                ((1-t_0)/2,\ 1/2,\ (1+t_0)/2).
+\]}
+
+\subhead{The symmetric candidate}
+On the fixed line of the reflection put $t=z-x$. The restriction and its derivative are
+\[
+ F(t)=\frac{t^3(1-t^2)^2(4t^4-7t^2+4)}{4096},\qquad
+ F'(t)=\frac{t^2(t^2-1)}{4096}P(t^2),
+\]
+where $P(u)=44u^3-91u^2+63u-12$. Its derivative is positive by its negative discriminant and positive leading coefficient. Since $P(0)<0<P(1)$, the unique interior maximum on this line is at $t_0$. The full gradient there vanishes by reflection.
+
+\subhead{Excluding all other maxima}
+Here are reproducible details of the exact certificate in \texttt{code/maximum.py}. Bisection of $P(t^2)$ on $[1/2,3/5]$ for 100 steps gives
+\[
+ .552354138990091417<t_0<.552354138990091418 .
+\]
+Bounding the three positive factors of $4096F$ separately on the final interval gives
+\[
+ 44437013044946<10^{18}M<44437013044947 .
+\]
+The code uses the full interval to test the fourteenth powers in Theorem 1. In particular $M>44437/10^9$. The candidate lies inside the box
+\[
+ B=([57,58]\times[127,129]\times[198,199])/256 .
+\]
+
+Use tensor Bernstein degree eight in each variable on the unit cube. In one variable replace $x^j$ by the coefficient list $\binom ij/\binom8j$ for $0\le i\le8$, by the binomial theorem. Values are convex combinations of coefficients. Bisect all three axes at once. The left child uses row $i$ with entries $2^{-i}\binom ij$ and the right child reverses both indices. These follow by affine substitution.
+
+Discard cubes strictly outside the ordered region except possibly for ties (12 leaves), or with all coefficients at most $44437/10^9$ (260 leaves). The two remaining leaves lie in $B$. On $B$ substitute its affine coordinates in the negative Hessian of $w$. All 729 matrix coefficients in the same basis have positive leading principal minors of orders one, two and three. Every convex combination is positive definite. Strict concavity on $B$ completes the proof.\finish
+
+\sect{Uniqueness under the vanishing conditions}
+Set the first coordinate to zero. The fifteen nonzero binary vectors $v\in\{0,1\}^4$ represent the possible splits, with the first node in the zero class. A homogeneous polynomial has order at least $m$ at $v$ if its expansion about $v$ has no term of degree below $m$.
+
+\panel{\key{Proposition 5.} Up to a rational multiple, $W(0,a,b,c,d)$ is the only rational form of degree fourteen having order at least six at all fifteen vectors. For $1\le m\le6$, every nonzero form of order at least $m$ at all fifteen vectors has degree at least $7m/3$.}
+
+\subhead{An exact linear system}
+For a split with a singleton, six differences vanish. Otherwise four vanish and the expansion of $Q$ in Section 1 has no constant or linear term in the within-class differences. Consequently $W$ has order at least six everywhere required.
+
+For a vector $v$, fix its first nonzero coordinate $i$ to one. This affine chart suffices by homogeneity, since near $v$ the missing coordinate can be factored out as a unit. Use columns indexed by monomials of total degree $d$ with exponent vector $a$. Rows correspond to $v$ and multi-indices $b$ with $b_i=0$, $|b|<m$. The entry is the Taylor coefficient
+\[
+ \prod_{j=1}^4\binom{a_j}{b_j}v_j^{a_j-b_j}
+\]
+with value zero if some $b_j>a_j$, and $0^0=1$. Elimination modulo the prime 1009 gives the following ranks. The script \texttt{code/rank.py} builds these rows directly.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Degree & Order & Rows & Columns & Rank modulo 1009\\
+\midrule
+2&1&15&10&10\\
+4&2&60&35&35\\
+6&3&150&84&84\\
+9&4&300&220&220\\
+11&5&525&364&364\\
+13&6&840&560&560\\
+14&6&840&680&679\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each modular rank is a lower bound on rational rank by nonvanishing of a minor. A lower-degree solution could be multiplied by a monomial to reach the tested degree. In the final row the known nonzero solution gives the matching upper bound on rank.\finish
+
+\subhead{Scope}
+This proves optimality only for the stated orders and simultaneous vanishing conditions. It leaves open higher orders, additional arithmetic constraints and the sharp exponent for five gaps. The proof of Theorem 1 does not require Proposition 5.
+
+\sect{From integer offsets to the critical weights}
+\subhead{Proof of Theorem 1}
+Write $L=\log d$. It suffices to consider five small gaps with span $H=O(L^{3/7})$. Subtract $d$ and divide all offsets by their gcd $g$, obtaining a primitive set $T$ with span $h=H/g$. By [1, Lemma 2], $2L\le(1+o(1))g^2G$. Write $R=W(T)/G^6$. Theorem 3 and Lemma 4 give
+\[
+ 64L^6\le(1+o(1))g^{12}G^6
+   =(1+o(1))H^{14}\frac{W(T/h)}{g^2R}
+   \le(1+o(1))H^{14}M/12 .
+\]
+This proves the bound. Even without the maximum certificate, boundedness of $W$ on the compact normalized region gives the exponent $3/7$.
+
+If the scaled span tends to $K$, then eventually $g=1$ and $R=12$ by discreteness. The normalized nodes converge to the unique maximizing shape by compactness. For six gaps, suppose a sequence had scaled span tending to $K$. Every five-node subset containing the two endpoints must converge after normalization to that same shape. Deleting the second or third node forces those two nodes to have the same limit. Deleting the fourth retains both, contradicting distinctness in the limiting shape. This gives strict inequality.\finish
+
+\subhead{An equivalent integer problem}
+Let $A=\limsup G(T)^6/h^{14}$ over primitive five-node sets as $h\to\infty$. Then
+\[
+ \boxed{\displaystyle D_5(\delta)=(64/A)^{1/14}\quad(0<\delta<1/13)}
+\]
+with infinity for $A=0$. Indeed $h$ must diverge along any sequence of bounded scaled span, since bounded $h$ gives $g^2G=O(H^2)=o(L)$. The preceding inequality thus gives the lower bound with $A$ in place of $M/12$.
+
+For $A>0$ take sets approaching the limsup. Choose integers $c_i$ with $\sum_{i\in T}c_i i=1$ and put $b=\sum c_i i^2$. Since $G\mid ij(j-i)$, summation gives $G\mid j^2-bj$ at every node $j$. For the phase $f$ in [1, Section 3], choose $f''(N)=2/G$. Then $\log N\sim G/2$ and $h=O((\log N)^{3/7})$. With $\delta<\beta<1/13$, [1, Lemma 4] applied to $(j^2-bj)/G$ supplies $d\sim N$ with all five weights positive and small. This proves the reverse bound.
+
+Thus $A>0$ is equivalent to unbounded primitive spans with bounded $R$ and all normalized pair distances bounded away from zero, by Lemma 2 and compactness. Among 215,659 primitive sets through span 50, the smallest $R$ is 60, at $(0,1,3,4,6)$ and its reflection. This finite test leaves $A>0$ undecided. The progression construction of [1, Section 5] gives the upper scale $(\log d)^{1/2}$ in the same range of $\delta$.
+
+\subhead{Reference}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.64 --- The Two-Fifths Law for Four Near-Zero Weights. SD Lab LLC. \bref{10.5281/zenodo.25296020}}
+\end{document}
