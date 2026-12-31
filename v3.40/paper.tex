@@ -1,0 +1,182 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref}
+\DisableLigatures{encoding = T1, family = pcr}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.40 — Every 84-Move Geodesic Reaches Cost 42 Exactly Three Times},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25192980},pdfkeywords={Reconfiguration graphs; Shortest paths; Cost barriers; Linear extensions; Generating functions; Path enumeration}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.40}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 15 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.08}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\definecolor{rust}{HTML}{A04422}
+\newcommand{\pat}[1]{\texttt{#1}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Pset}{\mathcal P}
+\newcommand{\T}{\mathcal T}
+\newcommand{\sig}{\sigma}
+\newcommand{\vct}{\boldsymbol u}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.40\par}
+{\sffamily\bfseries\color{ink}\fontsize{20}{24}\selectfont
+Every 84-Move Geodesic Reaches\newline Cost 42 Exactly Three Times\par}
+\vspace{6pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25192980}\par}
+\subhead{Abstract}
+GST v3.39 determines the distance between feasible cost-22 path tuples. We ask how often a shortest walk must reach the cost barrier and how many such walks exist. We fix one equal-boundary profile, one retained ordered pair, one local endpoint configuration and one common path at record 3.
+
+Every feasible walk between opposite orientations has at least three vertex occurrences of cost at least 42. A shortest walk attains this bound for every such pair. At distance 84 the conclusion is stronger. Every shortest walk has precisely three peaks at cost 42 and no higher cost. The middle peak identifies which of two records reverses first.
+\panel{\key{The two possible schedules at distance 84}\par
+\begin{center}
+\begin{tabular}{@{}lcc@{}}\toprule
+First reversal&Stage lengths&Times at cost 42\\\midrule
+Record 7&20, 24, 20, 20&20, 44, 64\\
+Record 17&20, 20, 24, 20&20, 40, 64\\\bottomrule
+\end{tabular}
+\end{center}
+For every fixed ordered endpoint pair at distance 84, exactly half of its shortest walks follow each schedule.}
+
+The 27,433,728 ordered endpoint pairs at this distance yield 957 distinct shortest-walk counts. Nevertheless, a uniformly chosen shortest walk has the same total-cost distribution for every pair. The sum of local costs over all 85 vertices takes exactly the 27 even values from 2,906 through 2,958. We give the distribution by a finite recurrence and count its minimum by a midpoint formula.
+
+\subhead{Scope and conventions}
+A geodesic is a shortest walk in the full feasible tuple graph. Time zero denotes the source. We distinguish walks by their vertex sequences. Cuts and interleavings of the complete histories may be chosen anew at each vertex and contribute no multiplicity. Interleavings of components \emph{within} a local path are part of the tuple and do matter. All statements about 84 moves refer to cost-22 endpoints.
+
+\sect{Three visits are unavoidable}
+\subhead{The inherited graph}
+Use the sign criterion of [1] and distance theorem of [2]. Fix
+$t=(a,36-a,a-5,5,5)$ with $a\in\{19,20,21\}$, one of the twenty retained ordered pairs at record 6, one of eight endpoint configurations, and a common path at record 3. Each background record carries two linear extensions of its local event poset. A move swaps adjacent incomparable events on one side of one record. Local cost summed over records counts pairs of events ordered differently by the two sides. A move changes the sum by one.
+
+At records $(7,15,17)$ a sign means that the two paths place the two connected components in opposite block orders. The choice of side ordering gives $+$ or $-$; all other pairs have sign 0. The component sizes are $(3,4),(5,4),(2,5)$ respectively. Feasibility requires and suffices that the sign triple match one of
+\[
+ +*+,\quad *++,\quad -+*,\quad -*- ,\quad *--,\quad +-*
+\]
+where the star is arbitrary. One swap cannot change a sign directly to its opposite. Deleting consecutive repetitions, every feasible walk projects to a walk on the following cycle, shown as two arcs with common ends.
+\begin{center}
+\begin{tikzpicture}[x=2.04cm,y=.79cm]
+\foreach \i/\s/\t in {0/+0+/+0+,1/+++/+-+,2/0++/+-0,3/-++/+--,4/-+0/0--,5/-+-/---,6/-0-/-0-}{
+\pgfmathsetmacro{\h}{ifthenelse(\i==0 || \i==6,0,1)}
+\ifodd\i\def\col{sea}\else\def\col{ink}\fi
+\node[fill=fog,text=\col,font=\ttfamily\bfseries] (a\i) at (\i,\h) {\s};
+\node[fill=fog,text=\col,font=\ttfamily\bfseries] (b\i) at (\i,-\h) {\t};}
+\foreach \i [evaluate=\i as \j using int(\i+1)] in {0,...,5}{
+\draw[ink] (a\i)--(a\j);\draw[ink] (b\i)--(b\j);}
+\end{tikzpicture}
+
+{\small Figure 1. Each arc contains three fully signed vertices (teal).}
+\end{center}
+The six patterns give exactly the twelve displayed triples. A change of one coordinate through zero gives exactly the displayed edges. A fully signed tuple costs at least $12+20+10=42$ from cross-component pairs alone.
+
+\subhead{Theorem 1. A sharp visit bound for all opposite orientations}
+Any projected walk from \pat{+0+} to \pat{-0-} contains one of the two simple arcs as an ordered subsequence, by erasing loops. Thus at least three vertex occurrences cost at least 42, even if length and peak cost are unrestricted.
+
+For sharpness use the six stages of [2]. Activation rises from 22 to 42, the first half of reversal at 7 falls to 30, paired adjustments stay at 30 or 31, and completing 7 rises to 42. The sequential reversal at 17 falls to 32 then rises to 42. Deactivation falls to 22. Each rise or fall is strict. This shortest walk has precisely three visits. Exchanging sides handles the reverse direction.\finish
+
+\sect{Rigidity at the first opposite distance}
+At cost 22 the signs are \pat{+0+} or \pat{-0-}. Records 7 and 17 have identical internal orders on their two sides, and other background records are matched. Let $E$ count within-component event pairs ordered differently between source and target, summed over records $2,7,12,15,17$ on one side. By [2], equal orientations have distance at most 66 and opposite orientations have distance $84+2E$. Hence distance 84 means opposite orientations with $E=0$. The common words $w,z$ at 15 may still differ in their component interleaving.
+
+\subhead{Theorem 2. Every geodesic has one of two schedules}
+Take an arc subsequence from Figure 1 and mark its three fully signed times. From the initial matched pair at 15 to the first mark, each of its 20 cross pairs must change on at least one side. From the last mark to the target the same bound holds. Between marks, a full sign reversal at 7 or 17 changes every cross pair on both sides. This costs at least 24 or 20 moves. Thus the four disjoint segments already require $20+24+20+20=84$ moves, in the order specified by the arc.
+
+Equality forces each segment to change only its designated record and only the required cross pairs, once each on the required sides. Internal orders never change. At each mark all block words are therefore determined. Conversely, any shortest local routes between these successive pairs concatenate to a feasible walk. In each segment the two fixed signs supply a pattern of Figure 1, regardless of the moving record. These choices are independent.
+
+\subhead{Why no extra visit is possible}
+Activation and deactivation change the cost strictly by one at each step. In a reversal let $n=ab$ be the number of cross pairs. Index the events in the two fixed chains by their internal order. Index the grid so that pairs already flipped by the first side form an order ideal $I$ in $[a]\times[b]$, while those flipped by the other side form a filter $J$. Indeed, moving a B past an A requires crossing all later A's with that B and all earlier B's with that A. Reversing the A index makes these prerequisites coordinatewise predecessors. The opposite side has the reverse prerequisites.
+
+The local disagreement is $n-|I\mathbin{\triangle}J|$. Equality to $n$ requires $I=J$. A set that is both an ideal and a filter in this connected grid is empty or full. These are just the two ends of the reversal. Hence the three marked times are exactly the cost-42 times. Their values are those on page 1.\finish
+
+\subhead{Consequence}
+Every distance-84 geodesic also minimizes the peak number of changed records. Only records 7, 15 and 17 can change, and all three have unequal sides at each marked time.
+
+\sect{Counting every shortest walk}
+\subhead{One rectangular grid}
+Write A and B for the two components in their fixed internal orders. A binary word $u$ with $a$ A's and $b$ B's specifies one interleaving. Let $k$ count B-before-A pairs, and let $f(u),g(u)$ count shortest adjacent-swap sequences from $u$ to $A^aB^b$ and $B^bA^a$. Define
+\[
+ A_{a,b}(u)=\binom{ab}{k} f(u)g(u),\qquad F_{a,b}=f(B^bA^a).
+\]
+This counts shortest activations from $(u,u)$ to a specified signed pair. The two sides take $k$ and $ab-k$ moves and may be interleaved arbitrarily. Swapping sides or reversing time preserves the count. To compute $f$, sum over neighbors with $k-1$ inversions, starting at value one for $k=0$. For $g$ reverse the direction. A full reversal has
+\[
+ R_{a,b}=\binom{2ab}{ab}F_{a,b}^2
+\]
+choices by shuffling two independent block exchanges.
+
+\subhead{Theorem 3. Multiplicity and equal schedule probabilities}
+By Theorem 2 the exact count for a fixed pair at distance 84 is
+\panel{\centering $\displaystyle
+ N(w,z)=2 A_{5,4}(w)A_{5,4}(z)R_{3,4}R_{2,5}.$}
+Here $w,z$ denote the component words. The factor two counts the arcs. Each arc uses the same four factors, so each has probability one half under uniform sampling of geodesics. The recurrence gives
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Grid&$F_{a,b}$&$R_{a,b}$&$\sum_u A_{a,b}(u)^2$\\\midrule
+$3\times4$&462&577,185,873,264&190,875,285,216\\
+$2\times5$&42&325,909,584&163,882,656\\\bottomrule
+\end{tabular}
+\end{center}
+For $5\times4$, $F=1{,}662{,}804$. Each of the 126 words gives an activation count between 1,662,804 and 108,973,522,944. There are 62 distinct counts. As a check, $\sum_u A_{a,b}(u)=2^{ab}F_{a,b}$ because $\sum_{u:k(u)=k}f(u)g(u)=F_{a,b}$ by splitting a block exchange after $k$ moves.
+
+\subhead{Counting endpoint pairs}
+Each ordered $(w,z)$ admits two initial orientations and $2\cdot3\cdot2\cdot12\cdot6$ common internal choices at the five active records [2]. Thus $1{,}728\cdot126^2=27{,}433{,}728$ ordered endpoint pairs occur per fixed setting. Evaluating $N$ on the $126^2$ word pairs gives 957 distinct values. The full frequency table is in \pat{results/counts.csv}.
+
+\sect{A common distribution of total cost}
+For a geodesic $P_0,\ldots,P_{84}$ define $S=\sum_{t=0}^{84}d(P_t)$, including both endpoints. Here $d$ denotes the vertex cost. In a reversal with $n=ab$, write $c_t$ for its moving record's cost after $t$ of the $2n$ moves. Both ends have cost $n$. Since one move changes cost by one,
+\[
+ c_t\ge |n-t|,\qquad c_t-|n-t|\equiv0\pmod 2.
+\]
+Equality at every time is equivalent to having cost zero at the midpoint. Indeed the two halves must then be strictly decreasing and strictly increasing. The midpoint is a matched word $(u,u)$, so exactly $\sum_u A_{a,b}(u)^2$ reversal routes attain this lower bound.
+
+\subhead{Theorem 4. Total cost is even and ranges from 2,906 to 2,958}
+Sum departure costs in each stage and add the last endpoint once. The two outer ramps together contribute $20(22+42)=1{,}280$. A reversal contributes at least $2n(42-n)+n^2$ since $\sum_{t=0}^{2n-1}|n-t|=n^2$. Thus
+\[
+ S_{\min}=1{,}280+864+740+22=2{,}906.
+\]
+For a grid let $P_{a,b}(q)$ count reversal routes by half their excess above the lower bound. Compute it on the ideal and filter states of Section 2, starting at the empty pair with polynomial one. For every legal addition of a single cell to either set, add the current polynomial multiplied by
+\[
+ q^{(n-|I'\mathbin{\triangle}J'|-|n-t'|)/2},\qquad t'=|I'|+|J'|,
+\]
+to the new state's polynomial. Legal additions are exactly adjacent cross swaps, by the grid prerequisites. Every route has one last move, so induction gives the desired polynomial at the full pair. The terminal exponent is zero.
+
+The recurrence gives degrees 16 and 10 for $3\times4$ and $2\times5$. Their product $T$ has positive coefficients in every degree 0 through 26 and leading coefficient 2,160,900. The 27 coefficients are supplied in \pat{results/area.csv}. By independent choices in Theorem 3, for a uniformly chosen geodesic between any fixed distance-84 endpoints,
+\panel{\centering $\displaystyle
+ \Pr(S=2906+2j)=\frac{[q^j]T(q)}{T(1)},\qquad T=P_{3,4}P_{2,5}.$}
+The two activation factors and the choice of arc cancel. In particular the minimum has probability $741791988/4460795053$, approximately $16.63\%$. The mean is $64950863687/22309287$, approximately $2911.38$.\finish
+
+\sect{Verification and scope}
+\subhead{Two finite calculations}
+The word calculation reads the inherited precedence lists for records 7, 15 and 17. It checks the component sizes and extension counts, enumerates feasible sign triples, and constructs the two arcs. Breadth-first search counts shortest word paths from both block orders. A second search on $126^2$ ordered word pairs checks every activation count at record 15.
+
+For each reversal, the word program advances one side toward its target at each move. It tracks accumulated excess and separately counts routes with any interior return to full disagreement. The latter count is zero for both grids. To compute disagreement, sum the absolute differences in the numbers of preceding B's at corresponding A's on the two sides. Each A sees a prefix of the B chain, which proves this rule.
+
+The mask program represents grid subsets as integers. It counts activations by removing maximal ideal cells or minimal filter cells. For reversals it sums absolute departure costs recursively, without subtracting the time-dependent lower bound. The resulting distributions agree with the word calculation on every coefficient and on all 957 multiplicity classes.
+
+\subhead{Reproduction}
+Use Python 3.11 or later on Linux or WSL with assertions enabled. The calculation uses the standard library and an address-space limit of 27,500,000,000 bytes.
+\begin{verbatim}
+sha256sum -c SHA256SUMS.txt
+python3 -B code/verify.py
+python3 -B code/masks.py
+python3 -B code/examples.py
+\end{verbatim}
+The first program checks the tables byte for byte. The second uses the grid recurrences. The third regenerates and checks the four walks in \pat{examples/}, one for each schedule and each extreme total cost. It checks every swap, sign pattern and peak time. All three use the inherited feasibility criterion.
+
+\subhead{Limits}
+The three-visit lower bound applies to arbitrary walks between opposite cost-22 orientations. The exact schedules, multiplicity formula and common law require distance 84. No uniform law is asserted for longer distances or for fixed complete histories.
+
+\subhead{References}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.38 --- Reversing a Cost-22 Path Tuple Requires 84 Moves and a Cost Ceiling of 42. SD Lab LLC. \bref{10.5281/zenodo.25155746}\par
+[2] Okino, K. (2026). Generative Structural Theory v3.39 --- Exact Distances between Cost-22 Path Tuples, with Diameter 110. SD Lab LLC. \bref{10.5281/zenodo.25192956}\par}
+\end{document}
