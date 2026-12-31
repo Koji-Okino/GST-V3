@@ -1,0 +1,377 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.23 — Sharp Background Thresholds for Rewrite Diameters},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25124194},pdfkeywords={Rewrite distance; Saturated chains; Minimum witness covers; Graph diameter; Sharp thresholds; Exact enumeration}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.23}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 13 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt}\setlength\emergencystretch{1.5em}\linespread{1.14}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\A}{\mathcal A}\newcommand{\D}{\mathcal D}
+\newcommand{\I}{\mathrm{I}}\newcommand{\II}{\mathrm{II}}\newcommand{\III}{\mathrm{III}}
+\newcommand{\dc}{\mathrel{\gtrdot}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\definecolor{rust}{HTML}{A04422}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\hgt}{\operatorname{ht}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\seclabel}[1]{\textsf{\small\bfseries\color{rust}#1}}
+\renewcommand{\finish}{\unskip\nobreak\hspace{.3em}\hfill$\square$}
+\newcommand{\lead}[1]{\textsf{\textbf{\color{ink}#1}}}
+\newcommand{\tagg}[1]{\textsf{\small\bfseries\color{rust}#1}}
+\newcommand{\br}[1]{\lbrack #1\rbrack_+}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.23\par}
+{\sffamily\bfseries\color{ink}\fontsize{22}{26}\selectfont
+Sharp Background Thresholds\\for Rewrite Diameters\par}
+\vspace{5pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}
+{\par\small\sffamily\bref{10.5281/zenodo.25124194}\par}
+\subhead{Abstract}
+Two intervals of equal height can have different rewrite diameters. Taking their products with the same background can reverse the comparison. How small can that background be? For saturated reduction histories of minimum witness covers, we lower the sufficient heights of 18 and 33 to sharp thresholds of 3 and 4 in ideals II and III, respectively. Two plans for gathering the background steps give upper bounds for arbitrary interleavings. Shortest paths with one marked cut give ties just below the thresholds.
+
+\panel{\key{Theorem 1. Sharp uniform thresholds}\par
+Fix any minimum rule system and a graded or split background of height $m$ as in Section 1. Write $D(u)$ for the product diameter with lower vertex $u$ at position 6.
+\begin{center}
+\begin{tabular}{@{}llcc@{}}\toprule
+Ideal & Strict inequality & Sufficient in [7] & Least uniform $m$\\\midrule
+II & $D(443)<D(447)$ & 18 & \textbf{3}\\
+III & $D(443)<D(448)$ & 33 & \textbf{4}\\
+\bottomrule\end{tabular}
+\end{center}
+The inequality holds at and above the stated height. One level below it, equality is possible in each ideal.}
+
+\subhead{What happens before the threshold?}
+In ideal III the standard rules give local diameters 18 at 443 and 17 at 448. A single background step erases this difference. The diameters still tie with two steps. With three steps, the larger local diameter gives the smaller product diameter.
+
+Changing only row 745 delays the first tie until height two and the strict inequality until height four. In fact, each of the nine variable rows in the focal interval can change the threshold. We classify all 16,384 assignments and find six comparison patterns. The 5,216 assignments with $D(443)>D(448)$ at height one are exactly those with equality at height three.
+
+\smallskip
+{\small\key{Scope.} We compare fixed endpoint pairs of unordered violation profiles. Background height sums the maximum lengths at the other positions. All row choices remain fixed during a rewrite.}
+
+\sect{The comparison problem}
+\subhead{Profiles and paths}
+We use the separated GST family on rings of 155 and 156 columns at storage times 62 and 63, with one canonical word fixed [1--4]. A record labels the 45 saved states $(\bot,a,b)$, $0\le a\le b\le8$, by distinct six-bit words. Of the 140 distinct nonsingleton decoder cells, it violates precisely those $C$ whose labels fail to be distinct modulo $2^{\lceil\log_2 |C|\rceil}$. A record covers a query if it violates none of the requested cells. A minimum cover for answerable queries of size at most 37 has 65 records [1].
+
+Retain the unordered profile of violation sets. In a source ideal each record can shrink to any realizable subset of its source set. For a violation set $W$, write $E(W)$ for the active reduced dictionary entries contained in $W$. These sets are nonempty and pairwise disjoint across records. For every realizable $W'\subseteq W$, we have $\varnothing\ne E(W')\subseteq E(W)$. This recovers the parent position uniquely. Shrinking preserves query coverage. By [2--6] each interval below the source is a product of 65 local intervals.
+
+A saturated step follows one downward cover at one position. A history projects to a path at each position, with the global order given by a shuffle. Height is the maximum path length. In a graded interval all paths have this length.
+
+\subhead{Moves and indexing}
+Fix one of the $4{,}458{,}050{,}224{,}128$ minimum systems of [5]. It selects one reversible rule per row, 748 forced and 23 variable. A move exchanges adjacent steps on distinct records or replaces a consecutive block on one record by the other side of a selected rule. Each side has at most four steps. Each move costs one. Diameter is the maximum shortest distance between histories with the specified endpoints.
+
+All indices start at zero. Vertices are ranked by the integer mask of their violated cells. Cells are ordered by size and then by increasing state lists, with states in lexicographic order. Rows are ordered by upper and lower vertex. Paths are ordered lexicographically across lengths. Within a row take the Cartesian product of the two sorted lists of component paths in the component order of [5]. The standard choice is digit zero.
+
+\subhead{Position 6 and its background}
+In II compare $584\to443$ with $584\to447$. In III compare $571\to443$ with $571\to448$. Denote the competing lower vertex by $v$ and the common height by $h$. Fix both endpoints at all 64 other positions. Either all these intervals are graded, or position 7 is $383\to302$ and all others are graded. The latter is the split case. The sum $m$ of background heights can exceed the length of a particular background history in that case.
+
+We seek the least integer $t\ge0$ such that every allowed background of height $m\ge t$ gives $D(443)<D(v)$ for every system. For a single assignment the quantifier over systems is restricted to its extensions. The signs below will be independent of the remaining choices, even though the diameters themselves can depend on them.
+
+\sect{Two bounds for product distances}
+For a vector $b$ of lengths let $J(b)=\sum_{i<j}b_i b_j$. With background heights $b$ and local background diameters $d_i$, put $F=J(b)+\sum_{i\ne6}d_i$. The position-6 data come from [5--7]. The competitor at $v$ is graded with diameter $d_0$.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrl@{}}\toprule
+Ideal & $h$ & $v$ & Paths to $v$ & $d_0$ & Paths to 443 by length\\\midrule
+II & 7 & 447 & 7 & 4 & $6:3,\quad 7:7$\\
+III & 9 & 448 & 180 & 17 & $7:5,\quad 8:90,\quad 9:293$\\
+\bottomrule\end{tabular}
+\end{center}
+
+\subhead{Grouping upper bound}
+For two input histories with length vectors $a,a'$ and projection distances $\delta_i$, stable grouping in an order of positions and its reverse gives complementary inversion counts. Use the cheaper common order, rewrite within the grouped blocks and undo the target grouping. The cost is at most
+\[
+ \left\lfloor\frac{J(a)+J(a')}{2}\right\rfloor+\sum_i\delta_i
+ \ \le\ F+hm+\delta_6 .
+\]
+Only positions 6 and 7 can fall short of their heights. Starting at full height, the first missing step reduces the corresponding cross term sum by at least $h+m-\max(h,7)=m$. Thus the last bound improves by $\lceil m/2\rceil$. For graded backgrounds and focal lengths $r,s$, the more precise bound is $F+\lfloor m(r+s)/2\rfloor+\delta_6$.
+
+\panel{\key{Competitor identity}\quad $D(v)=F+hm+d_0$ for every background here.}
+
+\textit{Proof.} For graded factors take locally diametral paths and reverse their block order. Projection forces the local costs. Naming each step by position and ordinal forces every inverted pair to exchange, since all local changes preserve length.
+
+For a split background use the diametral paths at position 7 from [6,7]. Take path 164 (194 if the choices at $(403,424,454,477)$ are all 1) and path 284. Cut the first path after one step and the second after six. Insert the other graded blocks there in reverse orders with local diametral paths. Each named outside step observes vertex 381 on one side and 356 on the other. Their undirected cover distance is seven. A rewrite is contiguous, so it preserves the observed vertex. Only an exchange with position 7 changes it, by one edge. This forces seven exchanges per outside step. The other inversions and all local costs are separate. The argument in [7] works at every height where a split background exists.\finish
+
+\sect{A pair of gathering plans}
+\key{Lemma 2.} Suppose both background projections have length $m$. A plan consists of two walks of local rewrites from the two focal paths $p,q$ to one common path $t$, and a cut $k$ of $t$. The walks may pass through different lengths. The cut after $j$ focal steps is numbered $j$, including both end cuts.
+
+On either walk start with $f(j)=|j-k|$ on $t$. Propagate backwards. If a move replaces the segment from cut $a$ to $b$ by one from $a$ to $c$, the preceding vector is
+\[
+ g(j)=\begin{cases}
+ f(j)&j\le a,\\
+ \min\{j-a+f(a),\ b-j+f(c)\}&a<j<b,\\
+ f(j+c-b)&j\ge b .
+ \end{cases}
+\]
+Call the resulting vectors $f_p,f_q$. For multiplicities $x_j,y_j$ of background steps at the input cuts, a plan using $r$ local rewrites costs at most
+\[
+ F+r+\langle x,f_p\rangle+\langle y,f_q\rangle .
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt]
+\foreach \j in {0,...,3}{
+\fill[ink!90] (78+66*\j,32) rectangle (138+66*\j,46);}
+\foreach \j in {0,...,4}{\draw[sea,line width=1pt] (75+66*\j,29)--(75+66*\j,49);}
+\foreach \j in {1,2,3}{\fill[rust] (75+66*\j,58) circle(3.3pt);}
+\draw[sea,->,thick] (137,58)--(78,58);
+\draw[sea,->,thick] (203,61) to[bend right=14] (76,61);
+\draw[sea,->,thick] (277,58)--(336,58);
+\node[anchor=east,font=\sffamily\small] at (67,39){$a$};
+\node[anchor=west,font=\sffamily\small] at (347,39){$b$};
+\foreach \j in {0,1,2}{\fill[sea] (78+88*\j,4) rectangle (160+88*\j,18);}
+\foreach \x in {62,70,344}{\fill[rust] (\x,11) circle(3.3pt);}
+\node[anchor=west,font=\sffamily\small] at (358,11){$c$};
+\end{tikzpicture}\par
+\small\textbf{Figure 1.} Three background steps leave the interior of a four-step block. With equal future costs at the endpoints, the middle step goes left. A three-step replacement can now act.
+\end{center}
+
+\textit{Proof.} Regard each background step as a marker. Send each interior marker to the cheaper endpoint, breaking ties to the left. The left cost minus the right cost increases with $j$. Thus a prefix goes left and the rest go right. Move the left group from left to right and the right group from right to left, preserving the order of all background steps. No marker remains inside the block. Apply the local move and repeat. Finally gather all markers at $k$ stably. These moves charge exactly the stated vector costs. The two backgrounds are now contiguous at the same cut. The grouping bound on the background alone costs at most $F$. Reverse the second walk with its exchanges.\finish
+
+\subhead{Why the moves can be shared}
+A cut may contain many markers. Moving them as a group charges one exchange per marker per focal step crossed. Markers sent to the same endpoint retain their relative order, including with markers already at that endpoint. Thus the next move is applied once to the focal path, irrespective of how many background steps the plan has moved.
+
+\sect{Uniform upper bounds and sharp witnesses}
+\subhead{Taking the cheaper of two plans}
+Choose plans $A,B$ for the same pair $p,q$. They may have different target paths and cuts. Write $C=r_A+r_B$ for their combined number of local rewrites and put
+\[
+ H=\max_j(f^A_p(j)+f^B_p(j))+\max_l(f^A_q(l)+f^B_q(l)).
+\]
+\panel{\key{Corollary 3.} The distance between the two histories is at most
+\[
+ F+\left\lfloor\frac{C+mH}{2}\right\rfloor .
+\]
+This holds for every interleaving with $m$ background steps on each side.}
+Indeed $\sum x_j=\sum y_l=m$. Add the two estimates of Lemma 2, bound the two scalar products by the corresponding maxima times $m$, then use the cheaper plan. Integrality gives the floor. In particular a bound of $F+hm+L$ follows from
+\[
+ C+mH\le 2(hm+L)+1 .
+\]
+If $H\le 2h$, the same comparison persists at larger $m$ whenever both background projections have full length. Each individual plan is fixed before the interleaving is known. The choice between them can depend on the interleaving.
+
+\subhead{A lower bound with a marked cut}
+Assume a graded background and $m\ge1$. A marked state $(p,k)$ records a cut of a focal path. Moving the cut one step costs $m$. A local rule costs one and must act entirely on one side of the cut. A replacement $[a,b]\to[a,c]$ leaves $k\le a$ fixed and sends $k\ge b$ to $k+c-b$. Write $M_m$ for shortest distance in this graph.
+
+Use two locally diametral background block histories in opposite position orders. Insert them at the two prescribed cuts. By [7, Theorem 4] the distance for this pair is exactly
+\[
+ F+M_m((p,k),(q,l)).
+\]
+To see the lower bound, delete the focal steps. At least $F$ moves remain. Among the $m$ names of background steps choose one exchanging least often with the focal position. Following its cut and every focal rewrite produces a marked walk. Its weighted cost is at most the focal rewrite count plus all focal exchanges. A background rewrite preserves the ordinals and is contiguous, so the observed cut survives even if the background has split apart. Conversely, move the whole block along a marked walk, then transform it at cost $F$. These two arguments give equality for the chosen histories. Maximizing over marked states gives a lower bound on the product diameter.
+
+\sect{The three-step threshold in ideal II}
+The focal interval $584\to443$ has ten paths. Row 767 is the only variable row. Its choices give local diameters four and five, respectively. Within the seven long paths the forced edges give distance at most three except for paths 0 and 9, at distance four [7]. If an input is short and $m\ge3$, Section 2 gives
+\[
+ F+7m+5-\lceil m/2\rceil\le F+7m+3.
+\]
+It remains to treat the exceptional pair for full inputs.
+
+\subhead{Two cuts of the same path}
+Both walks end at path 5, whose vertex sequence is $(584,582,575,497,489,479,443)$. Use these walks twice, with terminal cuts 2 and 4.
+\begin{center}
+\begin{tabular}{@{}cllr@{}}\toprule
+Row 767 & From path 0 & From path 9 & Moves per plan\\\midrule
+0 & $0,1,2,5$ & $9,3,6,5$ & 6\\
+1 & $0,1,2,8,5$ & $9,6,5$ & 6\\
+\bottomrule\end{tabular}
+\end{center}
+Lemma 2 yields identical vectors for the two choices of row 767.
+\begin{center}\small
+\begin{tabular}{@{}ccrrrrrrrr@{}}\toprule
+Input & Target cut & $j=0$ & 1 & 2 & 3 & 4 & 5 & 6 & 7\\\midrule
+0 & 2 & 2 & 2 & 3 & 2 & 1 & 2 & 3 & 4\\
+0 & 4 & 4 & 4 & 3 & 2 & 1 & 0 & 1 & 2\\
+9 & 2 & 2 & 2 & 1 & 0 & 1 & 2 & 3 & 4\\
+9 & 4 & 4 & 4 & 3 & 2 & 1 & 0 & 1 & 2\\
+\bottomrule\end{tabular}
+\end{center}
+The two maxima are both six. Hence $C=12$, $H=12$. The exceptional pair costs at most $F+6m+6$. For $m\ge3$ this is at most $F+7m+3$, strictly below the competitor $F+7m+4$.
+
+\subhead{Why two steps are insufficient}
+At $m=1,2$ the background is graded. The ordinary bound gives at most $F+7m+4$ for long inputs. A shorter input saves at least one, offsetting the possible local diameter five. For either digit the marked distance from $(0,0)$ to $(9,7)$ is 11 at $m=1$ and 18 at $m=2$. Thus $D(443)=D(447)$ in both cases. At $m=0$ there is a tie for digit zero and a strict excess for digit one. This proves Theorem 1 in II.\finish
+
+\sect{The four-step threshold in ideal III}
+At $571\to443$ there are 388 paths. Their 880 forced edges give four components [7]. The 293 nine-step paths form one component. Of their $\binom{293}{2}=42{,}778$ unordered pairs, exactly 17 have distance above 16 using forced edges alone. Adding the selected variable edges can shorten these distances.
+\begin{center}\small
+\begin{tabular}{@{}rl@{}}\toprule
+Distance & Path pairs\\\midrule
+18 & $(1,373),\ (252,367)$\\
+17 & $(1,369),\ (1,372),\ (1,387),\ (2,373),\ (3,373)$\\
+ & $(40,373),\ (70,367),\ (70,372),\ (222,367),\ (222,369)$\\
+ & $(252,340),\ (252,368),\ (253,367),\ (254,367),\ (311,335)$\\
+\bottomrule\end{tabular}
+\end{center}
+
+\subhead{Only two rows are needed for the uniform upper bound}
+For each pair and each choice of rows 725 and 745, the archive gives a pair of plans using only those two variable rows and forced moves. The following counts group the 68 certificates by their combined cost $C$. Every one has $H=16$.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+$C$ & 32 & 34 & 36 & 37 & 38 & 39 & 40\\\midrule
+Certificates & 8 & 20 & 18 & 2 & 12 & 2 & 6\\
+\bottomrule\end{tabular}
+\end{center}
+Corollary 3 bounds each exceptional pair with full inputs by
+\[
+ F+20+8m\le F+16+9m \qquad(m\ge4).
+\]
+For any other long pair the ordinary bound already suffices. For a short input use the local diameter bound 18 from the complete census in [7]. The resulting upper bound is $F+9m+18-\lceil m/2\rceil$, at most $F+9m+16$ even at $m=3$. This includes a deficit at position 7 in a split background.
+
+\panel{\key{A sharp obstruction at height three}\par
+Take digit 1 in row 745, zero elsewhere. In the marked graph,
+\[
+ M_3((1,8),(372,1))=44=9\cdot3+17 .
+\]
+Both forced-distance-18 pairs have certificates with $C\le38$ and $H=16$ for every choice of the two rows. At $m=3$ these give at most $F+43$. All remaining pairs cost at most $F+44$. By Section 4 the displayed witness gives equality with the competitor in every background of height three.}
+This proves Theorem 1 in III. Section 9 verifies the existence of all the required heights.\finish
+
+\sect{Checking every smaller height in III}
+At $m=0$ read the local diameter from [7]. At heights 1 through 3 the backgrounds are graded. In this section subtract $F$ from both sides of every bound. The competitor is then $9m+17$. To certify a tie we need an upper bound and a witness. A strict advantage for 443 requires only an upper bound below the competitor.
+
+\subhead{Height three}
+Section 6 gives an upper bound of 44. To lower it to 43, it suffices to have $C+3H\le87$ for each of the 17 pairs in Section 6. Applicable plans give this bound for 11,168 assignments. Each of the other 5,216 has a marked witness of cost 44.
+
+\subhead{Height two}
+The two pairs at forced distance 18 have $C+2H\le70$, giving 35. All other pairs cost at most 35, including shorter inputs. To prove 34 it suffices to check $C+2H\le69$ for the 17 long pairs and every pair of lengths eight and nine at actual distance 18. Indeed, for lengths summing to at most 16, the grouping bound is at most $16+18$. For sum 17 and distance at most 17 it is at most $17+17$.
+
+For each of the 2,048 strict assignments we search from every eight-step path. The only extra obligations, listed with the shorter path first, are $(145,130)$ in 1,076 assignments, $(145,340)$ in 528 and $(370,1)$ in 1,580. These sets can overlap. The applicable plans cover all 3,184 occurrences. The other 14,336 assignments have witnesses of cost 35.
+
+\subhead{Height one}
+The background has a single step and $F=0$. Let $d$ be the full local diameter at 443. The ordinary bound is $9+d$. A shorter input improves this to $8+d$. For two long paths with cuts $k,l$, gathering the step at one end gives
+\[
+ \delta_6+\min(k+l,18-k-l).
+\]
+Let $U$ be the claimed upper bound. Each assignment has $U=9+d$ or $U=8+d$. Only the latter needs further work. If $k+l\ne9$, the minimum is at most eight. Otherwise only pairs with $\delta_6>U-9\ge16$ need testing. Their forced distance is at least $\delta_6$, so they occur in Section 6. For each such pair we test all ten cuts $(k,9-k)$. This gives 510 tests for $U=25$ and 118,240 for $U=26$. One marked pair attains $U$ for each assignment.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+$D(443)$ at height one & 25 & 26 & 27\\\midrule
+Assignments & 11 & 11,157 & 5,216\\
+\bottomrule\end{tabular}
+\end{center}
+
+\smallskip
+\key{Logical scope.} No inference of strictness rests on a failed search for a witness. Every strict upper bound has a covering certificate or the explicit height-one calculation.
+
+\sect{Six patterns and nine essential rows}
+The active rows and their respective radices are
+\[
+ (626,631,689,705,718,725,736,745,756),\qquad (4,4,4,4,2,2,2,2,4).
+\]
+ The last digit varies fastest. Each assignment has $272{,}097{,}792$ extensions to a complete minimum system. Let $\tau$ be the least $m$ at which $D(443)<D(448)$. The sign compares the diameter at 443 to the diameter at 448.
+
+\panel{\key{Theorem 4. Complete comparison in ideal III}\par
+\begin{center}
+\begin{tabular}{@{}lccccc rr@{}}\toprule
+Example & $m=0$ & 1 & 2 & 3 & $\ge4$ & $\tau$ & Assignments\\\midrule
+\texttt{000000010} & $>$ & $>$ & $=$ & $=$ & $<$ & 4 & 5,216\\
+\texttt{000000000} & $>$ & $=$ & $=$ & $<$ & $<$ & 3 & 8,972\\
+\texttt{000000012} & $>$ & $=$ & $<$ & $<$ & $<$ & 2 & 1,724\\
+\texttt{000010102} & $=$ & $=$ & $=$ & $<$ & $<$ & 3 & 148\\
+\texttt{000010002} & $=$ & $=$ & $<$ & $<$ & $<$ & 2 & 313\\
+\texttt{000011012} & $=$ & $<$ & $<$ & $<$ & $<$ & 1 & 11\\
+\bottomrule\end{tabular}
+\end{center}
+For a fixed assignment the first strict advantage persists. A strict excess at height one is equivalent to equality at height three.}
+
+\textit{Proof.} Sections 6 and 7 give the signs and their multiplicities. In particular, the equivalence follows by checking both signs on each assignment. Of the 5,216 last ties, 3,520 have digits $(1,0)$ at $(725,745)$ and 1,696 have $(0,1)$.\finish
+
+\subhead{Every digit can change the threshold}
+Each row below gives two assignments differing only at the indicated coordinate. The threshold can depend on more than the two rows used for the uniform bound.
+\begin{center}\small
+\begin{tabular}{@{}rllc@{}}\toprule
+Variable row & First assignment & Second assignment & Thresholds\\\midrule
+626 & \texttt{000000011} & \texttt{100000011} & $3\to4$\\
+631 & \texttt{000011012} & \texttt{010011012} & $1\to2$\\
+689 & \texttt{001000010} & \texttt{002000010} & $4\to3$\\
+705 & \texttt{000001002} & \texttt{000101002} & $3\to4$\\
+718 & \texttt{000000002} & \texttt{000010002} & $3\to2$\\
+725 & \texttt{000000000} & \texttt{000001000} & $3\to4$\\
+736 & \texttt{000010002} & \texttt{000010102} & $2\to3$\\
+745 & \texttt{000000000} & \texttt{000000010} & $3\to4$\\
+756 & \texttt{000000010} & \texttt{000000011} & $4\to3$\\
+\bottomrule\end{tabular}
+\end{center}
+
+\sect{Counting systems and backgrounds}
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt]
+\foreach \y/\lab/\w/\n in {78/1/11/11,53/2/2037/{2,037},28/3/9120/{9,120},3/4/5216/{5,216}}{
+\node[anchor=east,font=\sffamily\small,text=ink] at (49,\y+7){$\tau=\lab$};
+\fill[fog] (56,\y) rectangle (330,\y+14);
+\fill[sea] (56,\y) rectangle ({56+274*(\w/9120)},\y+14);
+\node[anchor=east,font=\sffamily\bfseries\small,text=ink] at (381,\y+7){\n};}
+\end{tikzpicture}\par
+\small\textbf{Figure 2.} Local assignments by first strict advantage in III. Bar lengths are proportional to the counts. Only 11 assignments give a strict advantage at height one.
+\end{center}
+Multiplying by the number of extensions per assignment gives the following counts.
+\begin{center}\small
+\begin{tabular}{@{}crr@{}}\toprule
+$\tau$ & Local assignments & Complete minimum systems\\\midrule
+1 & 11 & 2,993,075,712\\
+2 & 2,037 & 554,263,202,304\\
+3 & 9,120 & 2,481,531,863,040\\
+4 & 5,216 & 1,419,262,083,072\\\midrule
+Total & 16,384 & 4,458,050,224,128\\
+\bottomrule\end{tabular}
+\end{center}
+
+\subhead{Where every system gives strict inequality}
+At background position $i$ let $g_i(x)$ count graded local endpoint pairs by length, including stationary pairs. As in [7] the two types have polynomials
+\[
+ G(x)=\prod_{i\ne6}g_i(x),\qquad T(x)=x^7\prod_{i\ne6,7}g_i(x).
+\]
+In $T$ the pair at position 7 is fixed. For reduced lower profiles restrict each lower vertex to a minimal element. Both focal alternatives and vertex 302 are minimal. In either count $G$ has positive coefficients at every degree from zero through 46 in II and 41 in III. Sections 5 and 8 exclude every lower height from the uniform guarantee. Summing both polynomials from degree three in II and four in III gives the exact counts.
+\begin{center}\footnotesize
+\begin{tabular}{@{}llrrr@{}}\toprule
+Ideal & Lower ends & Graded & Split & Total\\\midrule
+II & All & 7,571,850,156,865,104,768 & 7,358,847,500,264,832 & 7,579,209,004,365,369,600\\
+II & Reduced & 58,827,363,231,080 & 402,927,412,500 & 59,230,290,643,580\\
+III & All & 128,231,780,855,442,048 & 124,726,228,818,048 & 128,356,507,084,260,096\\
+III & Reduced & 3,921,732,779,032 & 26,861,827,500 & 3,948,594,606,532\\
+\bottomrule\end{tabular}
+\end{center}
+Each comparison uses the same 64 endpoint pairs on both sides. Reduced counts are subsets of the all-endpoint counts. Other types of background are outside this count.
+
+\sect{Finite proof and scope}
+\subhead{How to check the certificates}
+The archive retains the scientific inputs of [7]. The file \file{data/plans.json} stores 258 pairs of plans. Two are for II. In III, 68 prove the uniform bound, 66 further entries target height three, 35 supplement that height and 87 supplement height two. A certificate applies wherever its listed row choices match. Its walks need only be legal. No optimality of the walks or completeness of the plan search is assumed.
+
+To find plans one may start at target cuts, propagate vectors backwards, and keep nondominated costs for each path. For fixed $m$, a walk of length $r$ has vector entries $r+mf(j)$. Componentwise dominance is preserved by a common preceding move. Verification simply follows the stored walks, checks the selected rules and evaluates $C$ and $H$. The checker tests coverage for every required pair and assignment.
+
+The marked graph in III has 3,780 states. The 35,936 witnesses and 118,750 balanced cuts give 154,686 shortest path searches. Positive weights and targets at most 44 allow the search to stop at cost 44. A zero in the census at height two or three requests a strict upper bound.
+
+A second check, \file{validation/masks.py}, derives the local rules from cell inclusion and propagates sets of assignments by cost. It checks the same witnesses and balanced cuts, using the two path fragments at each cut. These checks share finite inputs. Independent scientific verification is pending.
+
+\subhead{Scope}
+At each fixed width of at least seven bits, queries of size at most 38 add one immobile reduced record [1--7]. The inherited isomorphism preserves paths, background heights and all comparisons. The unrestricted order and arbitrary replacements of up to four steps per side remain open. We determine the signs here, without claiming the exact size of every strict gap.
+
+\subhead{References}
+\begingroup\fontsize{9.5}{11.3}\selectfont\setlength\parskip{3pt}
+[1] Okino, K. (2026). Generative Structural Theory v3.14 --- Minimum Witness Covers for Optimal Prefix Reads. SD Lab LLC. \bref{10.5281/zenodo.25093453}
+
+[2] Okino, K. (2026). Generative Structural Theory v3.17 --- One Minimum Witness Cover Can Reach 819,200 Reduced Profiles. SD Lab LLC. \bref{10.5281/zenodo.25107725}
+
+[3] Okino, K. (2026). Generative Structural Theory v3.18 --- 822,085,189,632,000 Minimum-Cover Profiles Below Three Starting Covers. SD Lab LLC. \bref{10.5281/zenodo.25107737}
+
+[4] Okino, K. (2026). Generative Structural Theory v3.19 --- Exact Reduction Histories: Twelve to Fifty-Eight Steps from One Minimum Cover. SD Lab LLC. \bref{10.5281/zenodo.25124126}
+
+[5] Okino, K. (2026). Generative Structural Theory v3.20 --- Rewriting Saturated Reduction Histories in Blocks of at Most Four Steps. SD Lab LLC. \bref{10.5281/zenodo.25124149}
+
+[6] Okino, K. (2026). Generative Structural Theory v3.21 --- Four Binary Choices Determine the Rewrite Diameter. SD Lab LLC. \bref{10.5281/zenodo.25124158}
+
+[7] Okino, K. (2026). Generative Structural Theory v3.22 --- A Larger Local Rewrite Diameter Can Give a Smaller Product Diameter. SD Lab LLC. \bref{10.5281/zenodo.25124176}
+\endgroup
+\end{document}
