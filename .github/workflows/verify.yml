@@ -89,15 +89,22 @@ jobs:
                       for path in changed if path
                   }
 
-                  targets = [
-                      v for v in folders if v in names
-                  ]
-
-                  if ".github/workflows/verify.yml" in changed:
-                      targets = sorted(
-                          set(targets + [folders[-1]]),
-                          key=lambda v: int(v.split(".")[1])
+                  workflow = ".github/workflows/verify.yml"
+                  if workflow in changed:
+                      names.add(folders[-1])
+                      # Recheck versions whose replay case labels changed in this push.
+                      patch = subprocess.check_output(
+                          ["git", "diff", "--unified=0", before, after, "--", workflow],
+                          text=True
                       )
+                      for line in patch.splitlines():
+                          rule = re.fullmatch(
+                              r"[+-]\s*(v3\.[0-9]+(?:\|v3\.[0-9]+)*)\)\s*", line
+                          )
+                          if rule:
+                              names.update(rule.group(1).split("|"))
+
+                  targets = [v for v in folders if v in names]
               else:
                   targets = folders
 
@@ -155,7 +162,19 @@ jobs:
 
       - name: Run full research verification
         working-directory: ${{ matrix.version }}
-        run: python -B code/replay.py --full
+        env:
+          GST_VERSION: ${{ matrix.version }}
+        run: |
+          set -euo pipefail
+          case "$GST_VERSION" in
+            v3.126|v3.127)
+              # Both archived scripts run every check without an argument.
+              python -B code/replay.py
+              ;;
+            *)
+              python -B code/replay.py --full
+              ;;
+          esac
 
       - name: Verification completed
         env:
