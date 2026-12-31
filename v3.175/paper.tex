@@ -1,0 +1,631 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=29mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{colortbl}
+\usepackage[protrusion=false]{microtype}
+\usepackage{booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.175 — A Residual Degree Bound at Gap Six and Recovery of Five Binary Nonics},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25707401},pdfkeywords={Binary forms, Vandermonde products, Residues, Cross ratios, Reconstruction, Local rings, Ramification}}
+% Preserve large parentheses when the PDF is copied as text.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.175}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 29 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{8pt}\setlength\emergencystretch{1.5em}\linespread{1.33}\raggedbottom\renewcommand{\arraystretch}{1.14}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{\mbox{DOI #1}}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Res}{\operatorname{res}}
+\hyphenation{dif-fer-en-tial real non-ic non-ics}
+\setcounter{MaxMatrixCols}{13}\begin{document}
+\righthyphenmin=3\relax\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax
+% Keep the cases delimiters when copying text.
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{floorleftbigg}{230A}
+\pdfglyphtounicode{floorrightbigg}{230B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\disc}{\operatorname{disc}}
+\frenchspacing
+{\sffamily\bfseries\large\color{sea}Generative Structural Theory v3.175\par}
+\medskip
+{\sffamily\bfseries\LARGE\color{ink}\raggedright A Residual Degree Bound at Gap Six\\and Recovery of Five Binary Nonics\par}
+\medskip
+Koji Okino $\cdot$ SD Lab LLC\quad 29 December 2026\\
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\quad \bref{10.5281/zenodo.25707401}
+\begingroup\linespread{1.10}\selectfont\subhead{Abstract}
+
+Let five distinct binary forms of degree n in characteristic zero include zero and have gcd one. Suppose their differences span four dimensions. Write d for the degree of the gcd of their ten triple Vandermonde products and g for 7n minus 3d.
+
+At gap six over the reals in degrees 12 and 15 we prove that the residual degree lies between four and twelve. Residues for individual labels and two cross ratios reduce 199 profiles to 74. The 404 profiles outside the residue test remain, leaving 478 of the original 603.
+
+For nonics with d equal to 18 we improve 242 bounds for recovery from five quadratic records. With profile, labels and source coordinates fixed, at most seven geometric completions occur in 5,150 of the 5,166 choices. The other sixteen retain the bound eight.
+
+For real forms with n greater than four times g and g from six through fifteen, the Laurent coefficients generate the obstruction ideal of the marked incidence after extension to the algebraic closure.
+
+\subhead{Keywords}\raggedright
+Binary forms, Vandermonde products, Residues, Cross ratios, Reconstruction, Local rings, Ramification
+\par\endgroup
+\subhead{Guide to the results}
+\begingroup\linespread{1.04}\small\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lr@{}}
+\toprule
+\key{Section}&\key{Subject}&\key{Pages}\\
+1&Missing singleton labels and residual triangles&2--4\\
+2&Two cross ratios and the exclusion of degree two&5--9\\
+3&Five quadratic records for nonics&10--15\\
+4&Residual orders and the marked local ring&16--21\\
+\bottomrule
+\end{tabular*}\endgroup
+
+\sect{A residue for each label}
+
+Take five distinct binary forms $F_i$ of degree $n$ over a field of characteristic zero. They include zero, have gcd one and their differences span four dimensions. Work geometrically, embedding the field generated by the coefficients into $\C$. Put
+
+\[
+ d_{ij}=F_i-F_j,\quad d=\deg\gcd_{i<j<k}(d_{ij}d_{jk}d_{ki}),\qquad g=7n-3d.\tag{1}
+\]
+
+At a root of this gcd the five values have exactly two blocks. Three distinct values give a nonvanishing triple and one value gives a common zero. Call it a mark and index its split by the smaller block $s$. The factor $P_s$ is the gcd of the differences internal to either block, taken together. The order $m$ of the mark is the least internal order, by adjoining a label of the opposite block. Thus the product of all $P_s$ is the triple gcd up to scale. Set
+
+\[
+\begin{gathered}
+ P=\prod_iP_i,\quad B=\prod_{i<j}P_{ij},\quad
+ Q_{ij}=d_{ij}\Big/\!\!\prod_{|s\cap\{i,j\}|\ne1}P_s,\quad Q=\prod_{i<j}Q_{ij},\\
+ A=\deg P,\quad b=\deg B,\quad E=\deg Q=10n-6A-4b,\quad d=A+b .
+\end{gathered}\tag{2}
+\]
+
+At a pair mark let $k$ be the internal order of the pair and $l$ the least order in the triple. Write $D$ for the number of marks with $(k,l)=(2,1)$. At gap six, counting degrees gives
+
+\[
+ g=6,\quad n=3h,\quad d=7h-2,\quad A=h+4-E/2,\quad b=6h-6+E/2 .\tag{3}
+\]
+
+Write $w_s=\deg P_s$, $a_i=w_{\{i\}}$ and $Z=\{i:a_i=0\}$. The residual graph has $\deg Q_{ij}$ copies of edge $ij$.
+
+\panel{\key{Theorem 1.} Suppose $g=6$, $h\ge3$ and $A\ge5$. Each $i\in Z$ requires a separate residual triangle avoiding $i$. These triangles and the $D$ edges of the required pair marks use disjoint edge copies. In particular $3|Z|+D\le E$ and $D\ge1$.}
+
+\cont{Residues in regular frames}
+
+We use $h\ge3$ in applying [1, Theorem 1]. Its proof uses $38n-264+19E\ge78$ at the start and $h-2>0$ just after [1, (14)]. It gives $D\ge1$. In a local frame with parameter $t$, [1, (4)--(11)] supplies the cubic below. We differentiate it in $X$ to define a form for each label.
+\[
+\begin{aligned}
+ f_i'&=C(f_i),\qquad C(X)=a_0+b_1X+cX^2+uX^3,\\
+ \lambda_i&=C_X(f_i)\,\mathrm dt=(b_1+2cf_i+3uf_i^2)\,\mathrm dt .
+\end{aligned}\tag{4}
+\]
+A change $f_i\mapsto\alpha f_i+\beta$ adds $\mathrm d\log\alpha$ to $\lambda_i$, by differentiating the transformed cubic in its argument. Parameter changes preserve the form. Thus residues are intrinsic in regular frames. Passing from the affine frame to the frame at infinity multiplies the entries by $t^{-n}$ for the affine coordinate $t$. With $s=1/t$ the added form is $n\,\mathrm ds/s$, of residue $n$. The residue theorem in the affine frame therefore gives
+\[
+ \sum_x\operatorname{res}_x\lambda_i=n .\tag{5}
+\]
+Locally set two entries with distinct limits to zero and one. Then $a_0=0$ and $c=-b_1-u$. For any other entry $y$ we have $y'/y=b_1+cy+uy^2$.
+
+\subhead{Marks at which the label lies in a repeated block}
+At a pair mark place the triple at zero. If the pair and triple have orders $k,l$, the residues of $b_1,u$ are $l,k+l$, with at most simple poles. Thus $\lambda_i$ has residue $k$ on the pair and $l$ on the triple. Both are at least $m$.
+
+At a singleton mark place the four at zero. With distinct leading terms in the four, $u$ has pole order at most $m$ by [1, (9)]. The logarithmic derivative then gives residue $m$ for each of the four labels. The exceptional case has three close entries and one outlier in the four.
+
+\cont{The cost of a missing singleton}
+
+In the exceptional case place one close entry at zero. The other two close entries have order $m+1$, the outlier $y$ has order $m$, and $u$ has pole order $m+1$. Indeed all three extra orders of [1, (9)] are needed among the close entries. Thus $b_1$ has residue $m+1$ by a close entry, and $uy$ has residue one by the outlier. The four residues are $m+1,m+1,m+1,m-1$. The loss below $m$ is at most one and costs three orders in $Q$.
+
+\subhead{Unmarked points}
+Away from collisions interpolation is regular. By [1, Section 1] the only unmarked collisions have three distinct limiting values. With two pairs of orders $l,k$ at zero and one, the last limit is $l/(k+l)$ and $k+l\le3$. The residues are $l,k$ on the corresponding pairs and $-lk/(k+l)$ on the remaining label. The loss is at most $2/3$.
+
+With a triple at zero, each internal order is one. Writing $p$ for the residue of $u$, the other two limits are $1,1/p$, and $b_1$ has residue one. Thus the five residues are
+\[
+ 1,\quad 1,\quad 1,\quad p-1,\quad 1/p-1 .\tag{6}
+\]
+Fix $i\in Z$. It belongs to a repeated block at every mark. Unless its residue has real part strictly below $-2$ at some unmarked triple, each loss from the mark order (zero at unmarked points) is at most the local order of $Q$. But $E\le2(h-1)$, so summation would give
+\[
+ n\ge d-E\ge 5h>3h=n .\tag{7}
+\]
+At most one of $p,1/p$ has real part below $-1$, since that requires modulus greater than one. Thus different missing labels require distinct triples. 
+
+\key{Edge multiplicities.} Index the copies of $ij$ by $(x,\nu)$ with $1\le\nu\le\operatorname{ord}_x Q_{ij}$. An unmarked triple uses copy $(x,1)$ on each internal edge. Each mark counted by $D$ uses $(x,1)$ on its pair by [1, (8)]. The chosen points are all distinct, so no copy is used twice.\nobreak\finish
+
+\sect{Residual degree two at gap six}
+
+\panel{\key{Theorem 2.} For real forms of rank four with $g=6$ and $n=12$ or $15$, one has $4\le E\le12$. Up to label permutations the tests leave at most 202 degree profiles for $n=12$ and 276 for $n=15$.}
+
+The upper bound follows from $A\ge(n-g)/3$ in [2, (15)]. The residual degree is even and [1, Section 1] excludes zero. Take the list of [1, (28)] including profiles outside its collision test. Read weights in order
+\[
+ 1,2,3,4,5,\quad 12,13,14,15,23,24,25,34,35,45 .\tag{8}
+\]
+The inherited list has four profiles with $E=2$.
+\[
+\begin{array}{c|cc|cc}
+ n&\text{profile}&pq&A&|Z|\\\hline
+12&\texttt{012224333112011}&15&7&1\\
+15&\texttt{012235333332111}&25&8&1\\
+15&\texttt{112224333333111}&12&8&0\\
+15&\texttt{111233422422321}&35&8&0
+\end{array}\tag{9}
+\]
+The only residual edge $pq$ occurs twice. Theorem 1 excludes the first two rows since $3|Z|+D\ge4$. In particular the degree twelve row fails already for label one. Its residue sum would be at least $26-2=24$ instead of twelve.
+
+For the last two rows [1, (22) and the paragraph following it] gives either two marks of type $(2,1)$ or one of type $(2,1)$ and one of type $(3,2)$, all on $pq$. We next compare two maps to the same projective line. The letters $u,v,D,H$ in this argument are local to Section 2.
+
+Use the following labels for the last two rows.
+\[
+\begin{array}{c|cc|ccc|c}
+ &p&q&i&j&k&w_{pq}\\\hline
+\texttt{112224333333111}&1&2&3&4&5&4\\
+\texttt{111233422422321}&3&5&1&2&4&2
+\end{array}\tag{10}
+\]
+
+To check coverage directly, take $E=2$ and all $a_i>0$ by Theorem 1. By [1, (14) and the discussion after (22)] there is one doubled edge $pq$, with $w_{pq}\ge2$. For any pair $rs$ we have $w_{rs}=h+1-a_r-a_s-\mathbf1_{\{r,s\}\cap\{p,q\}=\varnothing}$. We complete this check after (18).
+
+\cont{Two cross ratios and four graphs}
+
+As shown in (10), $p,q$ are the endpoints of the unique residual edge, of
+multiplicity two. Work over an algebraic closure. For $s=p,q$ put
+\[
+ f_s=\frac{d_{si}d_{jk}}{d_{sj}d_{ik}},\qquad
+ 1-f_s=\frac{d_{sk}d_{ij}}{d_{sj}d_{ik}}.\tag{11}
+\]
+Writing $o$ for the omitted label, the common factor removed from
+these three products is, up to scale,
+$P_o^2\prod_{r\ne o}(P_rP_{or})$ by the same factor count as in [2, (21)]. Indeed no difference in any matching uses the residual edge $pq$.
+The reduced products are scalar multiples of the squares of the
+corresponding matching factors, for instance $(P_{si}P_{jk})^2$.
+The three factors are pairwise coprime. Thus both $f_s$ and $1-f_s$
+are squares of rational functions.
+
+For $f_s=X^2$ and $1-f_s=Y^2$ parametrize $X^2+Y^2=1$ by
+$X=(z+z^{-1})/2$, $Y=(z-z^{-1})/(2\sqrt{-1})$.
+Hence
+\[
+ f_p=R(u),\quad f_q=R(v),\quad
+ R(z)=\frac{(z+z^{-1})^2}{4},\qquad
+ \Gamma=\{z,-z,1/z,-1/z\}.\tag{12}
+\]
+The four transformations in $\Gamma$ form the Klein four group and
+preserve $R$. Each branch fiber over $0,1,\infty$ has two points of
+index two, fixed by the same nonidentity involution. Permute the three target values simultaneously before taking the lifts. The square property persists under these permutations. Take the
+fiber corresponding to $ij$ to be $\infty$, with involution $-z$.
+The two matching degrees for $p,q$ are $4,4$ in the first profile
+and $6,4$ in the second. Thus $(\deg u,\deg v)$ is $(2,2)$ or $(3,2)$.
+
+\subhead{The coincidence divisor}
+
+The determinant of the two pairs defining $f_p,f_q$ before cancellation
+is, up to sign, $d_{pq}d_{ij}d_{ik}d_{jk}$. Dividing by the two
+common factors above and using the split factorizations gives
+\[
+ (P_{pq}P_{ij}P_{ik}P_{jk})^2 Q_{pq}\tag{13}
+\]
+up to a nonzero factor. In particular the maps are distinct. The same
+divisor is the sum of the four divisors $u=\sigma(v)$,
+$\sigma\in\Gamma$, each of degree $M=\deg u+\deg v$.
+Indeed the coincidence equation of $R$ on the product of two projective
+lines has bidegree $(4,4)$ and contains each of the four distinct
+graphs of bidegree $(1,1)$.
+
+\cont{Counting the graph intersections}
+
+View the four graphs as vertices. At a mark of $ij,ik,jk$ of order
+$m$ the lifts both reach the relevant branch fiber with order $m$,
+by the squared matching factors. Exactly two graphs occur, related
+by the corresponding involution. Each contributes at least $m$,
+hence exactly $m$ by the coincidence divisor. Draw $m$ edges between
+these two vertices, colored by the split. Each color permits the two
+opposite edges of one perfect matching, and the three matchings differ.
+At a $pq$ mark both cross ratios avoid the three branch values, so
+exactly one vertex receives the entire contribution. For a balanced
+mark of order $m$ it is $2m$. For types $(2,1)$ and $(3,2)$ it is
+$3$ and $5$ respectively, by [1, (8)].
+
+For \texttt{112224333333111}, $M=4$ excludes a contribution of five.
+The two contributions of three must lie at different vertices.
+The remaining contribution from $pq$ is even at each vertex.
+Consequently precisely two vertices have odd edge degree. Yet
+$w_{ij}=w_{ik}=w_{jk}=1$, so one edge from each matching is selected.
+These three edges form a star or a triangle, giving four or zero
+vertices of odd degree. This excludes the first profile.
+
+\subhead{The last profile}
+
+For \texttt{111233422422321}, $w_{pq}=2$ excludes the combination
+$(2,1),(3,2)$, which uses weight three. Thus two contributions of
+three occur, at distinct vertices since $M=5$. The required edge
+degrees are $2,2,5,5$ and the color counts are $3,2,2$ for
+$ij,ik,jk$. The $ij$ matching pairs the two vertices of degree two. Indeed the sum of those two degrees minus the sum of the other
+two is $-6$. Only edges internal to either pair contribute to this
+difference, by $2$ or $-2$ each. Thus all three $ij$ edges join the
+vertices of degree five. The other two matchings each split as
+$1+1$, since after removing these three edges every vertex has
+degree two and each remaining color occurs twice.
+
+Compose $u$ with a deck transformation so the degree two vertices are $u=\pm v$. At $ij$ the other two graphs $u=\pm1/v$ meet, so the lifts take opposite values $0,\infty$ with equal orders. The zero and pole orders of $v$ there total three, each subtotal at most two. Inverting both lifts if needed gives two zeros and one pole with multiplicity. This exhausts the zeros of $v$. Its pole $r$ there is simple and distinct from its other pole $z$. The poles of $u$ are the zeros of $v$ and one further simple pole. By (13) only $ij$ can put both lifts in $\{0,\infty\}$.
+
+\cont{Two polynomials of degree five}
+
+Take a source coordinate $t$ putting the two $pq$ marks at $0,\infty$
+in the order $u=v,u=-v$, and the further pole of $u$ at $1$.
+Write $G=t^2+xt+y$ for the monic polynomial of the zeros of $v$.
+A repeated root of $G$ is allowed. At $1$ the function $v$ is finite and nonzero. At $z$ the same holds for $u$. Thus
+\[
+ v=\frac{\lambda G}{(t-r)(t-z)},\qquad
+ \frac uv=\frac ND,\qquad D=(t-1)G^2,\qquad
+ N=(t-r)^2(t-z)C\tag{14}
+\]
+with $\lambda\ne0$, $\deg C=2$ and $N,D$ coprime. In particular
+$r,z$ are finite, distinct and outside $\{0,1\}$. Write $D=L+t^3H$,
+where $L,H$ have degree at most two. The contacts of order three
+at $0,\infty$ force $N=L-t^3H$ by comparing the lowest and highest
+three coefficients. The other four roots of $u=\pm v$ are exactly
+the four distinct $ik,jk$ marks, since each of these colors splits
+as $1+1$. Each color contributes one mark to each of $u=v$ and $u=-v$. These are the zeros of $LH$ since $N-D=-2t^3H$ and $N+D=2L$. All four satisfy $uv=\pm1$,
+while $uv=\lambda^2C/((t-1)(t-z))$. Hence for nonzero constants
+$c,d_0$ we have
+\[
+ C^2-c(t-1)^2(t-z)^2=d_0 LH .\tag{15}
+\]
+The left side cannot vanish identically since $uv$ has a pole at $1$.
+
+Multiply by $(t-r)^4(t-z)^2$ and use $N^2=D^2-4t^3LH$.
+Since $D(1)=0$ and $N(1)\ne0$, we have $LH(1)\ne0$. Comparison modulo $(t-1)^2$ gives
+\[
+ d_0=\frac{-4}{(1-r)^4(1-z)^2},\qquad
+ 3=\frac4{1-r}+\frac2{1-z},\qquad z=\frac{r+3}{3r+1}.\tag{16}
+\]
+The middle equality is obtained by taking the logarithmic derivative at $1$ of the two unit terms after cancellation of $LH$. It gives $(3r+1)z=r+3$, which also excludes $3r+1=0$.
+
+At $t=z$ use $4z^3 L(z)H(z)=D(z)^2$ and
+$N'(z)=(z-r)^2 C(z)$. Thus the following four expressions vanish:
+\[
+ N(r),\quad N'(r),\quad N(z),\quad
+ (z-r)^4D(z)^2+z^3N'(z)^2(1-r)^4(1-z)^2 .\tag{17}
+\]
+
+\cont{An exact elimination}
+
+Substitute for $z$. Clear the third denominator with $(3r+1)^5$ and the fourth with $(3r+1)^{14}$. Call the polynomials $e_1,\ldots,e_4$.
+Write $R_{ab}=\operatorname{Res}_y(e_a,e_b)$. The three resultants
+$\operatorname{Res}_x(R_{12},U)$ for $U=R_{13},R_{23},R_{14}$
+have degrees $102,94,268$ in $r$. Their monic gcd over $\mathbb Q$ is
+\[
+ r^{12}(r-1)^8(r+1)^{12}.\tag{18}
+\]
+The calculation is reproduced in \texttt{exclude111233.py}.
+Every common solution forces all three resultants to vanish.
+Since $r\ne0,1$, we must have $r=-1$, giving $z=r$, a contradiction.
+
+\subhead{Why the two rows in (10) suffice}
+Return to $n=3h$. Here $A=h+3$. Omitting $q$ gives even matching degree $w_{pi}+w_{jk}=h-2+a_q$ by [2, (21)]. Likewise $a_p\equiv a_q\equiv h\bmod 2$, while $a_p+a_q\le h-1$. This excludes $h=4$. For $h=5$ the endpoint weights are $(1,1)$ or $(1,3)$ up to order. For any $k$ outside $pq$, let $i,j$ be the two remaining labels. Rank four makes $F_p+F_q-F_i-F_j$ nonzero, and $P_k P_{pi}P_{pj}P_{qi}P_{qj}$ divides it by [2, (18)]. Thus $2h-2+3a_k\le3h$, so $a_k\le2$. The other weights are respectively $(2,2,2)$ or $(1,1,2)$, giving precisely (10).
+
+\subhead{Counting the remaining profiles}
+For each row with $A\ge5$, reserve one copy of an edge $ij$ with $w_{ij}>0$ for a mark counted by $D$. For each label in $Z$, choose three of the other four labels and subtract the three edges among them. Accept if some sequence keeps all multiplicities nonnegative. This tests a necessary part of Theorem 1. The final two columns of exclusions use the arguments above.
+\[
+\begin{array}{c|rr|rrr|r}
+ n&\text{input}&A<5&\text{residues}&\text{parity}&\text{elimination}&\text{left}\\\hline
+ 12&237&191&35&0&0&202\\
+ 15&366&213&88&1&1&276\\\hline
+ \text{all}&603&404&123&1&1&478
+\end{array}\tag{19}
+\]
+The tests leave 74 of 199 profiles in scope, plus all 404 outside. The scripts \texttt{gap175.py} and \texttt{profilecheck175.py} check the table in opposite orders, reserving the edge first or last. Eleven profiles have $E=4$, three in degree twelve and eight in degree fifteen. \finish
+
+\sect{Five quadratic records for nonics}
+
+In characteristic zero take rank four, $n=9$ and $d=18$. Fix the labels, the source coordinates and one of the 196 profiles of [1, Section 3]. At each of five distinct splits $i$ with $w_i\ge2$, prescribe a quadratic divisor $D_i$ of $P_i$. Double roots are allowed. Count distinct geometric completions up to common translation and scale, without scheme multiplicity.
+
+\panel{\key{Theorem 3.} Of the 5,166 choices, 5,150 have at most seven completions and the other sixteen at most eight. The same individual bounds apply to the degree of the coefficient field of each normalized completion over the record field.}
+
+The bounds in [1, (29)] change as follows. Columns give upper bounds, not numbers of realized completions.
+\[
+\begin{array}{c|rrrrrrr}
+ &1&2&4&5&6&7&8\\\hline
+ \text{previous}&1135&404&2236&411&681&179&120\\
+ \text{here}&1135&404&2423&392&562&234&16
+\end{array}\tag{20}
+\]
+A single plane with two simple splits gives most of the improvements. When the two splits share a height, the same polynomial must vanish at two distinct points per completion. When both heights differ, eight completions would force linear dependence among the heights. The last two tests use a second plane.
+\[
+\begin{array}{l|rrr}
+ \text{test}&\text{old}&\text{new}&\text{choices}\\\hline
+ \text{shared height}&5&4&19\\
+ \text{shared height}&6&4&119\\
+ \text{shared height}&8&4&49\\
+ \text{distinct heights}&8&7&31\\
+ \text{one and two records}&8&7&21\\
+ \text{two triples}&8&7&3
+\end{array}\tag{21}
+\]
+
+\cont{Projection from the two missing splits}
+We use [1, Theorem 3] for the previous bounds. In the choices to be improved, write $O$ for the five recorded splits and $a,b$ for the two unrecorded splits of weight at least two. Both have weight two. Regard splits as projective indicator vectors modulo constants. Write
+\[
+ L=\langle a,b\rangle,\quad Z_s=\langle L,s\rangle,\quad
+ o_s=|Z_s\cap O|,\quad D_T=\prod_{i\in T}D_i,\quad D=D_O .\tag{22}
+\]
+Here $v_i$ denotes a vector representing split $i$. The five recorded directions span projective three-space and miss $L$. The total weight on $L$ is four. After the five records and the two centers, four orders remain, possibly including further orders at recorded splits. At least one split off $L$ has weight one. Some plane through $L$ carries at least four orders off $L$. These are finite checks. Assume $N\ge5$ completions, so the records are pairwise coprime. By [2, Section 3] degree four for the primitive projection from $L$ would give $N\le4$. Hence we have the quintic pencil of [1, (31)] in coordinates ending in $v_b,v_a$,
+\[
+ F=(AB f_1,AB f_2,AH,BG),\qquad A=P_a,\quad B=P_b .\tag{23}
+\]
+Distinct completions give distinct parameters $\lambda$. The pencil $(f_1,f_2)$ has determinant proportional to $D$. In source $t$ and parameter $\lambda$, the bidegrees of $B,H$ are $(2,e_B),(7,1+e_B)$ with $e_B=1$ or $2$. The source coefficients of $B$ span all parameter forms of degree $e_B$. The triple $(B f_1,B f_2,H)$ is primitive at every parameter giving a completion. The same holds for $A,G$ with $e_A$.
+
+For $s$ of weight one, the projected direction equation divided by $D_{Z_s\cap O}$ gives the graph $\lambda=\Lambda_s(t)$ of degree $5-2o_s$ by [2, (32)]. Its equation is primitive and linear in $\lambda$. Thus vanishing on the graph implies polynomial divisibility. Congruences below use the full record divisors, including double roots.
+
+\cont{A plane with one record}
+Let $Z_s\cap O=\{k\}$. Choose coordinates $v_k=(1,0,0,0)$, $v_s=(1,0,r_s,l_s)$ and $v_i\sim(z_i,1,r_i,l_i)$ for $i\in O\setminus\{k\}$. Put $f_2=D_k U$. A star denotes substitution on the graph of $U$, of degree three. By the pencil determinant $f_1^*\sim D/D_k$. The record conditions give
+\[
+ \begin{gathered}
+ h=H^*/f_1^*,\qquad g=G^*/f_1^*,\\
+ T_s=h-r_s B^*,\qquad S_s=g-l_s A^* .
+ \end{gathered}\tag{24}
+\]
+Indeed $H\equiv r_i B f_2$ and $G\equiv l_i A f_2$ modulo each outside record $D_i$, so the quotients are polynomial. Every completion supplies a common root of the two tests off $D$ determining its parameter. Their degrees are $2+3e_B$ and $2+3e_A$. Thus eight completions require $e_A=e_B=2$ once nonvanishing is proved.
+
+Both tests are nonzero. Otherwise, say $T_s=0$, and graph divisibility gives
+\[
+ H-r_s B f_1=U W,\qquad W\equiv(r_i-r_s z_i)D_k B\pmod{D_i}.\tag{25}
+\]
+Here $W$ has bidegree $(4,e_B)$. At each outside record root, primitivity makes $U$ a unit over the parameter field, also modulo the full power of the root. This justifies cancellation in (25). For $e_B=1$ the determinant of the parameter coefficient rows $W,B$ has degree six and vanishes on eight orders. For $e_B=2$ change the basis so the entries of $B$ become $t_0^2,t_0t_1,t_1^2$. Then $t_1 W_j-t_0 W_{j+1}$ vanishes on the same eight orders in degree five for each adjacent pair. Either way $W$ is rationally proportional to $B$. The factor of $B$ left after removing its source content thus divides $W$ and $H$ by Gauss’s lemma. This factor has positive source degree by the coefficient span and stays nonzero at a true parameter, contradicting primitivity. The other test follows by symmetry.
+
+\cont{Two simple splits in that plane}
+Let $s,t'$ be two such splits. Their $2N$ roots are distinct since the graph determines the parameter and distinct split factors are coprime. If a center lies on the line joining them, one height agrees and the corresponding nonzero test has at least ten roots in degree at most eight. Thus $N\le4$ even if the common height is zero, since (25) did not divide by a height.
+
+In the remaining tests, whenever we use a simple split in a plane with one record, neither line joining the split to a center contains the record. Suppose now that both heights differ between $s,t'$ and $N=8$. Both parameter degrees must be two, and each pair of tests is proportional since it shares eight roots. Thus
+\[
+ h-r_j B^*=c_j(g-l_j A^*)\qquad(j=s,t'),\qquad c_j\ne0 .\tag{26}
+\]
+Equal ratios would make a nontrivial constant combination of $A,B$ divisible by $U$, impossible in source degree two by coprimality at a true parameter. Thus $h,g$ are constant linear combinations of $B^*,A^*$. Both vanish at every root of $D_k$ by the choice of $v_k$. Neither $B^*$ nor $A^*$ vanishes there, since this would add a ninth test root. The constant matrix is singular, so $p h+q g=0$ for constants not both zero. Now $U$ and $D_k$ are coprime and both divide $pH+qG$. Hence
+\[
+ pH+qG=f_2 K,\qquad K\equiv p r_i B+q l_i A\pmod{D_i}\quad(i\ne k).\tag{27}
+\]
+The parameter coefficient rows $K,B,A$ have determinant zero by eight orders in degree six. As in [1, (35)], $B,A$ are primitive independent rows by invertibility and coprimality at a true parameter. Write $B\wedge A=R W_0$ with $W_0$ primitive. A constant normal would contradict invertibility, so $\deg R\le3$. Taking exterior products with $A,B$ gives
+\[
+ RK=P B+Q A,\qquad (R,P,Q)\equiv R(1,p r_i,q l_i)\pmod{D_i}.\tag{28}
+\]
+Write $K\wedge A=P W_0$ and $B\wedge K=Q W_0$. Nonzero multipliers have degree $\deg R$. At each record root some entry of $W_0$ is a unit. Thus (28) keeps full multiplicities without cancelling $R$. For $pq\ne0$ three vectors on the right are independent since the records span and $v_k$ is the first basis vector. Each dual basis functional on $(R,P,Q)$ vanishes on two records, hence identically in degree at most three. This contradicts $R\ne0$. If $q=0$, $K\wedge B$ vanishes by eight orders in degree four. Thus $K$ is a constant multiple of $B$, forcing all four $r_i$ equal, contrary to spanning. The case $p=0$ is symmetric. This excludes eight.
+
+\cont{A second plane with two records}
+Still suppose $N=8$. Let $x$ have weight one with $I=Z_x\cap O$ of size two. Neither line joining $x$ to a center meets $I$. Take $e_A=e_B=2$, justified below in both applications. Use $v_x=(1,0,0,0)$, put $P=D_I$, and now write $f_2=P U$. A star now denotes substitution at $\Lambda_x$, a projectivity. The two height tests at $x$ have degree at most four by [2, (33)], hence vanish identically. By [2, (42)] we obtain
+\[
+ H=U H',\quad G=U G',\quad f_1^*\sim D/P,\quad A^*=c B^*,\quad B^*\sim P,\quad c\ne0 .\tag{29}
+\]
+Indeed on the graph both heights vanish. At the two records in $I$ their prescribed values differ from those at $x$ in both coordinates, forcing $P$ to divide each substituted quadratic. Both are nonzero at a true mark of $x$ and have degree four.
+
+Take a split $s$ from the one-record test with record $k$, and write $v_s=(z,1,r,l)$. Then $e_A=e_B=2$. The test proportionality on $\Lambda_s$ gives nonzero constants $p,q$ with
+\[
+ V=(f_1-z f_2)/D_k,\qquad V\mid p(H'-r P B)+q(G'-l P A).\tag{30}
+\]
+Indeed the heights tested on this graph are $H-r B f_2$ and $G-l A f_2$ with a common divisor removed. To see this use projected coordinates $(f_2,f_1-zf_2)$. Translating a height to make it zero at $k$ shifts its target at $s$ by the same amount on this graph. Finally $U$ is coprime to $V$. Now $V^*\sim D/(P D_k)$. For each of the two records $m$ outside $I\cup\{k\}$ write $v_m\sim(z_m,1,r_m,l_m)$. Modulo $D_m$ the record conditions give $H'\equiv r_m P B$ and $G'\equiv l_m P A$ by cancelling $U$. Substitute $\Lambda_x$ and cancel $P B^*$ to get
+\[
+ (r_m-r)p+(l_m-l)cq=0 .\tag{31}
+\]
+This excludes independent rows of differences and any row with exactly one nonzero entry, since $pcq\ne0$.
+
+\cont{Two different triples of records}
+Retain $x$ and choose $s$ of weight one with $o_s\le1$. For $o_s=1$ the tests in (24) force both parameter degrees to be two. For $o_s=0$ the nonzero tests in [1, (32)] have degrees $2+5e_A$ and $2+5e_B$. Degree seven cannot accommodate eight distinct roots, so the same conclusion holds. Suppose two planes through $s$, each containing one center and three records, miss $x$ and have distinct record triples $T$. Evaluate each plane equation on $F$ and divide by the center factor and $D_T$. Each quotient $L_T$ has bidegree $(1,3)$ by the record conditions. At every true parameter it is nonzero by rank four and has its only root at the mark of $s$. The determinant of the two linear forms has degree six and vanishes at eight parameters, so is identically zero. Removing parameter content gives a common primitive form $L_0$ of bidegree $(1,j)$.
+
+On $\Lambda_x$ the plane equation reduces to a nonzero multiple of $A^* B^* f_1^*$ since the plane misses $x$. Cancelling one center factor and $D_T$ gives $L_T^*\sim D/D_T$. Hence $L_0^*$ is nonzero of degree $1+j$ and divides both products of omitted records. They share at most one record, so $j\le1$. The root of $L_0$ defines a morphism $t(\lambda)$ of degree $j$. Substitution into the graph equation for $s$ gives a form of degree at most $5j+1$ vanishing at eight parameters. Identical vanishing would give a right inverse to a map of degree three or five. This contradicts multiplicativity of degrees.
+
+The incidence checks use exact minors of the indicator vectors modulo constants. For the field bound subtract the fifth form and normalize the first nonzero coefficient to one. The normalized solutions form a finite constructible set over the record field. Their coordinates are algebraic over it, and separability counts the distinct conjugates of each solution in that set.
+
+The files \texttt{records175.py} and \texttt{incidence175.py} verify the hypotheses of the indicated tests using two coordinate systems. The table \texttt{witnesses175.tsv} gives the splits used in all 242 improvements and identifies the sixteen remaining bounds of eight. \finish
+
+\sect{Residual orders and the marked local ring}
+
+Use [1, Section 4] over an algebraically closed field $K$ of characteristic zero. Assume rank four, $g<A$ and $b>0$. Mark every split root with its exact multiplicity, impose the internal divisibilities at the moving marks and fix three marks. Use projective coefficients and retain rank, primitivity, distinct marks and exact split degrees as open conditions.
+
+At each unmarked critical point $p$ write the centered affine components as $t^e,F(t),G(t)$, with $e=e_p$ the least positive order. Write $W_p=T^e+\sum_{j=0}^{e-2}a_{p,j}T^j$. In the notation of [1, (39)] let $S$ be the series ring in the free coefficients of the monic polynomials $W_p$ of degree $e_p$. The ideal $J_p$ is generated by the negative Laurent coefficients of $F(W_p^{1/e}),G(W_p^{1/e})$, using the root reducing to $T$. Set $J=\sum_p S J_p$. The completed local ring is $S/I$ with $I\subseteq J$.
+
+Let $h_p$ be the largest negative index in absolute value giving a nonzero class in $J_p/\mathfrak m_pJ_p$, or zero for an empty list. By [2, Section 4] we have $h_p\le e_p(e_p-1)-1$. At other unmarked points put $h_p=0$, $e_p=1$. Write
+\[
+ H=\sum_{p\ \mathrm{unmarked}}\max(0,h_p-e_p),\qquad
+ U=J/(I+\mathfrak mJ).\tag{32}
+\]
+
+\panel{\key{Theorem 4.} We have
+\[
+ \dim_K U\le\max\{0,1+H-(n-g)/3\}.\tag{33}
+\]
+In particular $3H<n-g$ implies $I=J$. For real forms with $n>4g$ this equality holds at every gap from six through fifteen after extending scalars to the algebraic closure.}
+
+The bound in [2, (48)] was $\max(0,1+H+g-A)$. We recover at least half the degree $E$ of the residual product $Q$ in the divisor estimate.
+
+\cont{A variation with prescribed poles}
+
+Choose $N$ so large that $J\cap\mathfrak m^N\subseteq\mathfrak mJ$. In $R=S/(I+\mathfrak mJ+\mathfrak m^N)$ we have $JR=U$ and $\mathfrak mU=0$. By [2, (49)--(51)] the generic substitution and the true deformation agree modulo $U$. Apply a functional on $U$ to their difference to get a rational variation $v$. Its poles are confined to unmarked critical points and have orders at most $h_p$. It satisfies the linearized moving mark conditions. Put
+\[
+ \omega=\prod_{i<j}(f_i-f_j)\sum_i
+ \frac{\mathrm d f_i}{\prod_{j\ne i}(f_i-f_j)},\qquad
+ \sigma=\frac{\omega(v)}{P^4B^3}.\tag{34}
+\]
+Here $P,B$ are the singleton and pair products. By the cited proof $v$ satisfies the linearization of $\omega(f')=0$, and $\sigma$ is a rational section of $\mathcal O(g-A)$.
+
+We work in a local parameter $t$, fixing two entries with distinct limits at zero and one. Variations in these coordinates are denoted by $v_x,v_y,\ldots$. At a mark of order $m$ subtract a local multiple of $f'$ to freeze its position. Internal differences then vary by multiples of $t^m$. This reparametrization preserves the linearized equation and $\sigma$. For $\alpha$ equal to $\omega$ times a nonzero rational function of the target coordinates, linearization gives
+\[
+ (\alpha(v))'=-\mathrm d\alpha(v,f').\tag{35}
+\]
+Indeed the extra term from varying the factor vanishes since $\omega(f')=0$.
+
+\key{Injectivity.} In the chart $(0,1,x,y,z)$ we find \mbox{$\omega\wedge\mathrm d\omega=-V\,\mathrm dx\wedge\mathrm dy\wedge\mathrm dz$}, with $V=\prod_{i<j}(f_i-f_j)$. If $\sigma=0$, both $v$ and $f'$ lie in the contact plane, on which $\mathrm d\omega$ is nondegenerate. They pair to zero by (35). Thus $v$ is generically proportional to $f'$. At each critical point in (32) its first component in the normal coordinates is divisible by $t^{e-1}$, since the two maps have the same $W_p$ and their regular parameters differ by a term in $U$. The multiplier is regular there. The functional therefore kills all polar coefficients, whose images span $U$ because the negative coefficients generate $J$. This proves injectivity.
+
+At an unmarked point (35) gives $\operatorname{ord}\sigma\ge-\max(0,h_p-e_p)$ by taking $\alpha=\omega$. We improve this estimate at collisions. Four distinct limiting values are impossible. The cubic differential equation of [2, (3)] has regular coefficients there by interpolation at four values, whereas the logarithmic derivative of the colliding difference has a pole. At three values the patterns are $311$ and $221$.
+
+\cont{A triple of coincident entries}
+
+For a triple, use $(0,x,xq,1,z)$. Both at an unmarked $311$ and at a marked pair the three internal orders of the triple coincide, say at $l$. Indeed [2, (6)] bounds the cubic coefficients by simple poles using two further entries with different limits. The logarithmic derivatives inside the triple then have equal residues. Thus $\operatorname{ord} x=l$ and $q,1-q$ are units. Direct substitution gives, up to a unit,
+\[
+\begin{gathered}
+ \omega=x^2(z-1)\alpha,\qquad \alpha=\mathrm dq-a\,\mathrm dx-xb\,\mathrm dz,\\
+ a=\frac{q(1-q)(1+z-x-xq)}{(1-x)(z-x)},\qquad
+ b=\frac{q(1-q)(1-xq)}{z(z-x)(z-1)} .
+\end{gathered}\tag{36}
+\]
+
+At $311$ the limit of $z$ differs from zero and one. All coefficients are regular. Write $e=e_p$, $h=h_p$. The equation $q'=ax'+xbz'$ gives $\operatorname{ord} q'\ge e-1$. Its linearization implies that $v_q$ has pole order at most $h$. Indeed a larger pole of order $r$ would give order $r+1$ on the left and at most $\max(r,h+1)$ on the right. Applying the derivative identity to $\alpha$ in these coordinates gives
+\[
+ \operatorname{ord}\sigma\ge 2l-\max(0,h-e).\tag{37}
+\]
+Here $\operatorname{ord} Q=3l$.
+
+At a marked pair set $y=z-1$, $k=\operatorname{ord} y$, $m=\min(k,l)$. The last term of $\alpha$ is $-xb_0\,\mathrm d\log y$ with $b_0=yb$ a unit. If $l\ge k$, then $v_y/y$ is regular. Linearizing $q'=ax'+xb_0 y'/y$ gives a regular coefficient on $v_q$ and regular remaining terms since $v_x$ vanishes to order at least $m$. Thus $v_q$ is regular. If $k\ge l$, regularity of $v_q$ follows from $v_{xq},v_x\in t^lK[[t]]$. The same equation then makes $xb_0(v_y/y)'$ regular. Hence $xv_y/y$ is regular as well. In both cases $\alpha(v)$ is regular and
+\[
+ \operatorname{ord}\sigma\ge 2l+k-3m\ge\tfrac23(k+3l-4m)=\tfrac23\operatorname{ord} Q.\tag{38}
+\]
+
+\cont{Two pairs and a singleton mark}
+
+For unmarked $221$ take $(0,x,1,1+y,z)$ with $x,y$ of orders $l,k$ and $z$ tending to neither zero nor one. Factoring the three coefficients gives
+\[
+ \omega=xy\alpha,\qquad
+ \alpha=L\,\mathrm d\log x+M\,\mathrm d\log y+N\,\mathrm dz,\tag{39}
+\]
+with $L,M$ units and $N$ regular. Put $e=e_p$, $h=h_p$, $s=\min(l,k)\ge e$. Both $v_x/x$ and $v_y/y$ have pole order at most $h+s$. This holds directly for the smaller order. If the other ratio had larger pole order $r$, its derivative alone would have order $r+1$ in the linearized source equation. The terms from varying the coefficients have pole order at most $h+1$. Thus $\mathrm d\alpha(v,f')$ has pole order at most $h+s-e+1$, using the orders of the two log derivatives and of $f'$. Consequently
+\[
+ \operatorname{ord}\sigma\ge l+k-(h+s-e)=\max(l,k)+e-h.\tag{40}
+\]
+The improvement is at least $(l+k)/2=(\operatorname{ord} Q)/2$.
+
+At a singleton mark of order $m$ take $(0,x,xq,xr,1)$ with $\operatorname{ord} x=m$. The variations of $x,q,r$ are regular after freezing the mark. Directly $\omega=x^4\alpha$ with
+\[
+\begin{aligned}
+ \alpha={}&xqr(q-1)(r-1)(q-r)\,\mathrm dx\\
+ &+(1-x)r(r-1)(1-xr)\,\mathrm dq\\
+ &-(1-x)q(q-1)(1-xq)\,\mathrm dr .
+\end{aligned}\tag{41}
+\]
+Distinct leading values in the four give $\operatorname{ord} Q=0$. A single repeated pair is impossible. Choose $q$ tending to zero and $r$ to neither zero nor one. Then the equation makes $q'/q$ regular. Two pairs would give $q\to0$, $r\to1$ and opposite residues for $q'/q$ and $r'/(r-1)$ after division by $q(r-1)$, also impossible.
+
+\cont{The divisor estimate}
+
+In the remaining singleton case choose $q,r$ tending to zero. Dividing the source equation by $qr$ gives equal orders $s>0$ for $q,r$. Put $w=r/q$. Then $\alpha=q^2\beta$, where $\beta$ is regular in $x,q,w$ and has a unit coefficient of $\mathrm dw$. Indeed in the coefficient of $\mathrm dq$ after $r=qw$ the terms of first order in $q$ cancel. The equation expresses $w'$ as a regular linear combination of $x',q'$. Its linearization forces $v_w$ regular, since any pole would increase in order only on the left. If $w$ tended to one, the same argument on the original equation with the three entries permuted would give equal orders for $q$ and $r-q$. Thus $\operatorname{ord}(r-q)=s$. We obtain $\operatorname{ord}\sigma\ge2s$ and $\operatorname{ord} Q=3s$.
+
+Let $\delta_p$ be zero at marks and $\max(0,h_p-e_p)$ elsewhere. The local bounds, with the orders in $Q$ counted in full, are
+\par\smallskip\begingroup\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}cc@{}}
+\toprule
+\key{Local type}&$\operatorname{ord}_p Q$&\key{Lower bound on }$\operatorname{ord}_p\sigma+\delta_p$\\
+\midrule
+Unmarked triple&$3l$&$2l$\\
+Unmarked pairs&$l+k$&$\max(l,k)$\\
+Pair mark&$k+3l-4m$&$2l+k-3m$\\
+Singleton with a close triple&$3s$&$2s$\\
+Other points&$0$&$0$\\
+\bottomrule
+\end{tabular*}\par\endgroup
+Hence at every point
+\[
+ \operatorname{ord}_p\sigma\ge \tfrac12\operatorname{ord}_p Q-
+ \begin{cases}0&\text{at a mark},\\
+ \max(0,h_p-e_p)&\text{otherwise}.
+ \end{cases}\tag{42}
+\]
+Put $L=\sum_p\lceil\operatorname{ord}_p Q/2\rceil[p]$ and $R_1=\sum_p\delta_p[p]$. We obtain an injection $U^*\hookrightarrow H^0(\mathbf P^1,\mathcal O(g-A)(R_1-L))$. Since $\deg L\ge E/2$ and $\deg R_1=H$, the dimension is at most $\max(0,1+g-A+H-E/2)$. Now $A-g=(n-g)/3-E/2$. Thus (33) follows. Since $(n-g)/3$ is integral, $3H<n-g$ makes $U=0$, so Nakayama's lemma gives $I=J$.
+
+For real forms with $n>4g$ and $6\le g\le15$, [2, (15)] gives $A>g$. Then $b=2n-g+E/2>0$ and $38n-44g+19E>0$. By [2, Theorem 1 and (27)], $M=\sum_p(e_p-1)\le\lfloor(g-6)/2\rfloor$ over the unmarked points. By the cutoff recalled above,
+\[
+ H\le\sum_p\max(0,(e_p-1)^2-2)\le\max(0,M^2-2).\tag{43}
+\]
+Thus $H\le g$ and $3H\le3g<n-g$. See \texttt{contact175.py} for the local identities and bounds. \finish
+
+\cont{An equality criterion from weights}
+
+\panel{\key{Corollary.} In the marked setting of Theorem 4, suppose that $J$ is generated by homogeneous polynomials for some positive integer weights on the parameters. Then $I=J$.}
+
+Let $\mathcal E$ be the Euler derivation, sending each parameter to its weight times itself. It preserves $J$ and $\mathfrak mJ$. On $J/\mathfrak mJ$ it is invertible since the classes of homogeneous generators span and their weights are positive in characteristic zero. Contract [1, (40)] with this derivation. Since $\mathcal E(\mathfrak m)\subseteq\mathfrak m$, the result is
+\[
+ \mathcal E(J)\subseteq S\,\mathcal E(I)+\mathfrak m J .\tag{44}
+\]
+Here the images under $\mathcal E$ are vector spaces. On passing to $J/\mathfrak mJ$ the images of $I$ under the induced automorphism therefore span. Applying the inverse gives $J=I+\mathfrak mJ$, as required by Nakayama's lemma. This argument needs no grading on $I$.
+
+\subhead{A block with ten minimal generators}
+For a block with pure powers, assign weight $e-j$ to the coefficient of $T^j$ in $W$. Then $[T^{-k}]W^{m/e}$ has weight $m+k$. Thus the criterion applies if all blocks are of this form.
+
+Take the local example of [1, Section 4] with $e=6$, $F=t^8$, $G=t^9$. Write $S_p$ for its five variable ring. For $m=8,9$ put $Z=W^{m/6}$ and $C_k=[T^{-k}]Z$. In $6WZ'=mW'Z$ compare the coefficients at $T^{5-k}$ for $k\ge6$. The multiplier of $C_k$ is $-6(k+m)$. The other terms involve $a_{p,6-w} C_{k-w}$ for $2\le w\le6$, with zero multiplier for $C_0$ when $k=w=6$. Thus $C_k\in\mathfrak m_pJ_p$ for every $k\ge6$. By Nakayama the first five coefficients for each power suffice. Counting standard monomials over the rationals in \texttt{block175.py} gives
+\[
+ \ell(S_p/J_p)=73,\qquad \ell(S_p/\mathfrak m_pJ_p)=83,\qquad
+ \mu(J_p)=83-73=10 .\tag{45}
+\]
+The last equality uses the kernel $J_p/\mathfrak m_pJ_p$ of the quotient map. Thus the block has height five and is not a complete intersection. The ten generating classes thus form a basis. Both classes at $k=5$ are therefore nonzero, giving $h_p=5$ and zero contribution to $H$. No global realization is assumed. \finish
+
+\cont{Open questions and references}
+
+\subhead{Gap six}
+We have excluded residual degree two in degrees twelve and fifteen. We do not know whether gap six occurs in either degree. The next cases are the eleven rows with residual degree four in \texttt{gap175.tsv}. Every one of these rows has all five singleton labels, so the missing label argument alone cannot decide them.
+
+\subhead{Five records}
+Eight remains an upper bound in sixteen choices. Five of these admit a triple of collinear simple splits in a plane without records through the two centers. The resultant bound of [1, Section 3] permits equality there. Attainment of eight remains open. For the fourteen profiles at total real multiplicity two the previous 784 bounds persist, with 183 at one, 39 at two and 562 at four. Real multiplicities two, four and six at nonic equality remain unresolved.
+
+\subhead{Marked incidence}
+Outside the sufficient conditions here and in [1], equality of the obstruction ideals remains open. One test case is an ideal with one more minimal generator than its height and no positive grading.
+
+\subhead{Reproduction}
+The scripts verify the finite tests and selected identities. The general arguments use the cited results. From a clean extraction run
+
+\texttt{python -B code/replay.py -{}-full}
+
+\subhead{References}
+\begingroup\linespread{1.15}\selectfont\raggedright
+\par\hangindent=2.1em\noindent\makebox[2.1em][l]{\key{[1]}}Okino, K. (2026). Generative Structural Theory v3.174 — A Necessary Collision at Gap Six and Recovery of Five Binary Nonics from Five Quadratic Records. SD Lab LLC. \bref{10.5281/zenodo.25707388}\par\smallskip
+
+\par\hangindent=2.1em\noindent\makebox[2.1em][l]{\key{[2]}}Okino, K. (2026). Generative Structural Theory v3.173 — A Sharp Uniform Degree Bound for Five Real Binary Forms and Recovery from Five Quadratic Records. SD Lab LLC. \bref{10.5281/zenodo.25707361}\par\smallskip
+
+\endgroup
+\end{document}
