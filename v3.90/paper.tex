@@ -1,0 +1,982 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=22mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.90 — All Ten Pair Factors Are Necessary in Degree Nine for Five Binary Forms},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25361330},pdfkeywords={Binary forms, Vandermonde products, Polynomial gcd, Split multiplicities, Plücker relations, Resultants, Real projective line, Signed cyclic orders}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.90}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 20 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.055}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.90\par}
+{\sffamily\bfseries\color{ink}\fontsize{19}{23}\selectfont All Ten Pair Factors Are Necessary\\in Degree Nine for Five Binary Forms\par}
+\medskip
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25361330}\par}
+
+
+
+\subhead{Abstract}
+
+For five distinct real binary forms of degree nine, let $v$ be the degree of the gcd of their ten triple Vandermonde products. Assume one form is zero and the five have gcd one. If $v>18$, every pair of labels occurs as the smaller class at a root of this gcd. We exclude all eight profiles with a missing pair in GST v3.89. For the last profile, a quartic with zero quadratic coefficient restricts two rational functions. A rational inequality completes the exclusion. The tests leave 17 profiles and 2,930 signed cyclic orders. Realizability remains open.
+
+\subhead{The degree-nine question}
+
+Take $F_1,\ldots,F_5\in\mathbb R[X,Y]_9$ as above, $T_{ij}=F_i-F_j$, and set
+
+\[
+ \mathcal V=\gcd_{i<j<k}(T_{ij}T_{ik}T_{jk}),\qquad v=\deg\mathcal V .\tag{1}
+\]
+
+At each projective root of $\mathcal V$, exactly two values occur. Three values would give a nonzero triple product and one value would give a common root. Assign the full multiplicity to the smaller class of labels. Write $d_i,m_{ij}$ for the totals at singleton $i$ and pair $ij$, and $d=\sum d_i$. Repeated roots are allowed.
+
+\panel{\key{Theorem 1.}
+
+If $v>18$, then $v=19$, $2\le d\le4$, $d_i\in\{0,1\}$ and
+
+\[
+ \boxed{1\le m_{ij}\le3\qquad(1\le i<j\le5).}
+\]
+
+In particular, a single constant pair factor forces $v\le18$. Under $v>18$, only 17 profiles remain up to relabelling. For $d=4$ the only one is $\mathtt{111101112112222}$.}
+
+\subhead{What changes in degree nine}
+
+The bounds on $v,d,d_i$ and the upper bound on $m_{ij}$ are from [1]. That paper required at least nine nonconstant pair factors. We exclude all 878 orders with exactly nine, and also remove sixteen orders with all ten. The number of profiles drops from 25 to 17.
+
+\sect{Split factors and the input from GST v3.89}
+
+Assume $v>18$ throughout. Write $L_A$ for the real form collecting the complex roots assigned to the split $A$, with their multiplicities. Set $D_i=L_{\{i\}}$, $b_{ij}=L_{\{i,j\}}$ and $w_A=\deg L_A$. These factors are pairwise coprime. A profile lists their degrees in the order
+
+\[
+ 1,\ 2,\ 3,\ 4,\ 5,\quad 12,\ 13,\ 14,\ 15,\ 23,\ 24,\ 25,\ 34,\ 35,\ 45 .\tag{2}
+\]
+
+Sort singleton degrees in decreasing order, allowing ties, then minimize the pair string lexicographically. We use the 25 profiles and 3,824 words of [1, Sections 9 and 10]. The two input files are exact copies of its result tables. Relabelling and common translation preserve all differences up to order and sign. Each local calculation below specifies its own variables.
+
+At a split root of order $r$, all within-class differences vanish to order at least $r$, by taking a triple with one label in the opposite class. Thus locally $F=u\mathbf1+z\mathbf1_A$ modulo the local parameter to power $r$, with $z$ a unit. For $i<j$ define
+
+\[
+ T_{ij}=R_{ij}\prod_{A:\,\#(A\cap\{i,j\})\ne1}L_A,\qquad q_{ij}=\deg R_{ij} .\tag{3}
+\]
+
+Residuals may share roots with split factors. For $a<b<c<d$ use the matchings $ab,cd$ then $ac,bd$ then $ad,bc$, with signs $\epsilon_M=+1,-1,+1$. The identity $T_{ab}T_{cd}-T_{ac}T_{bd}+T_{ad}T_{bc}=0$ reduces by (3), as in [1, (25)], to
+
+\[
+ \sum_M\epsilon_M\left(\prod_{e\in M}b_e\right)^2\prod_{e\in M}R_e=0 .\tag{4}
+\]
+
+\subhead{Reading a signed order}
+
+Mark each distinct real split root of odd multiplicity once. Follow a continuous half-turn starting just before the root of $D_1$. Encode (2) by A through O when $z>0$ and a through o when $z<0$, normalizing the first sign to be positive. Both orientations are retained. If $n_A$ is the letter count, $w_A-n_A$ is nonnegative and even.
+
+Start all $L_A$ positive at the cut. A letter is visible to $ij$ when exactly one of $i,j$ belongs to its split. There $T_{ij}$ has sign $\operatorname{sgn}(z)(\mathbf1_A(i)-\mathbf1_A(j))$. Flip this sign once per earlier invisible letter to get the sign of $R_{ij}$ by (3). Even orders cause no sign change.
+
+\sect{Three profiles with six constant residuals}
+
+The following rows share one normalization. Compute the last column from (3) in the indicated label order. Write $ij$ for the missing pair and $r,s,5$ for the remaining labels.
+
+\[
+\begin{array}{cccrc}
+\text{Profile}&ij&rs&\text{Orders}&(q_{rs},q_{r5},q_{s5})\\ \hline
+\mathtt{110001222222022}&34&12&558&(4,2,2)\\
+\mathtt{111100122122122}&12&34&132&(2,0,2)\\
+\mathtt{111100221221122}&12&34&16&(4,0,0)
+\end{array}
+\]
+
+For example, in the middle row the nonconstant factors in (3) for $34,35,45$ have the following degrees. Subtract the last column from nine to obtain $2,0,2$, respectively.
+\[
+ \begin{array}{c|l|c}
+ ij & \text{Forced factors} & \text{Total degree}\\ \hline
+ 34 & D_1D_2 b_{34} b_{15} b_{25} & 1+1+1+2+2=7\\
+ 35 & D_1D_2D_4 b_{35} b_{14} b_{24} & 1+1+1+2+2+2=9\\
+ 45 & D_1D_2D_3 b_{45} b_{13} b_{23} & 1+1+1+2+1+1=7
+ \end{array}
+\]
+
+The six residuals joining $\{i,j\}$ to $\{r,s,5\}$ are constant. Translate the forms so that $(F_i,F_j,F_r,F_s,F_5)=(t,-t,u,v,w)$. Here and below we reuse $v$ locally as a form. Choose coordinates $x,y$ proportional to $D_r,D_s$ such that $c=x-y$ is proportional to $b_{rs}$. This is possible because the three linear factors have distinct roots. Put
+
+\[
+ I=D_iD_j,\qquad D=xy,\qquad E=c^2,\qquad C_z=b_{iz}b_{jz}\quad(z=r,s,5).
+\]
+
+Take $I=1$ in the first row. Let $V$ be a nonzero multiple of $C_rC_sC_5$. Multiplying the two differences from each $z$ to $i,j$ in (3) gives
+
+\[
+\begin{aligned}
+ u^2-t^2&=VI A^2,\quad v^2-t^2=VI B^2,\quad w^2-t^2=VI Z,\\
+ A&=ya,\quad B=xb,\quad Z=\ell D^2 E,\quad a\sim b_{s5},\quad b\sim b_{r5}.
+\end{aligned}\tag{5}
+\]
+
+Here $\sim$ means proportional by a nonzero real constant, $a,b$ are quadratic and $\ell\ne0$. At $c=0$ we have $u=v\ne0$ and $w=t=0$. Thus the constants in the first two products have the same sign. Absorb them into $V,a,b$ and take $A=B$ there. A common rescaling gives $a(0,1)=1$, with $V,\ell$ adjusted accordingly.
+
+\subhead{A relation of degree six}
+
+Modulo $b$ we have $u=w$ and $v=t=0$. Subtraction in (5) gives $b\mid a^2-\ell x^2E$ by coprimality. Likewise $a\mid b^2-\ell y^2E$. Thus both $a$ and $b$ divide $(A-B)^2-Z$. Since $c$ divides $A-B$, the same expression is divisible by $E$. Comparing degrees gives
+
+\[
+ (A-B)^2-Z=h abE,\qquad Q_0^2-\ell D^2=h ab,\qquad Q_0=(A-B)/c .\tag{6}
+\]
+
+Evaluation at $(0,1)$ gives $h\ne0$.
+
+\cont{Determining the quadratics and three products}
+
+\subhead{A single parameter}
+
+Write $\rho=b(1,0)\ne0$. Equation (6) at the two coordinate points fixes the end coefficients. The equality $a(1,1)=b(1,1)$ then gives, for a real $\sigma$,
+
+\[
+\begin{aligned}
+ a&=(\rho/h)x^2+(\sigma+\rho+1/h)xy+y^2,\\
+ b&=\rho x^2+(\sigma+1+\rho/h)xy+y^2/h,\\
+ Q_0&=-\rho x^2-(\sigma+\rho+1)xy-y^2 .
+\end{aligned}
+\]
+
+If $h=1$ then $a=b$, impossible. The coefficients of $xy^3,x^3y$ in $Q_0^2-hab$ are, in that order,
+
+\[
+ -\frac{(h-1)(h\sigma+h-1)}{h},\qquad
+ -\frac{\rho(h-1)(h\rho+h\sigma-\rho)}{h}.
+\]
+
+Both are zero. Hence $\sigma=(1-h)/h$ and $\rho=1$. Reading the coefficient of $x^2y^2$ gives the last equality below.
+
+\[
+ ha=x^2+2xy+hy^2,\qquad hb=hx^2+2xy+y^2,\qquad
+ \ell=-\frac{(h-1)^3}{h^2} .\tag{7}
+\]
+
+\subhead{Three products of sums}
+
+At a split $ir$ or $jr$ the values $v,w$ agree with the member of $t,-t$ opposite to $u$, to the full split order. Thus $C_r$ divides both $u+v$ and $u+w$. Cycling $r,s,5$ gives the other divisibilities. Also $x$ divides $v+w$ and $y$ divides $u+w$ by the singleton splits. In particular the following are polynomials.
+
+\[
+ L=\frac{(u+w)(v+w)}{V},\qquad P=\frac{(u+v)(u+w)}{V},\qquad Q=\frac{(u+v)(v+w)}{V}.
+\]
+
+Modulo $a$ we have $v=w$ and $u=t=0$, so $L=2IZ$ modulo $a$. The same holds modulo $b$. Both $L$ and $Z$ are divisible by $xy$. Since $xyab=AB$, there is a form $M$ of degree $\deg I$ (possibly zero as a polynomial) with
+
+\[
+ L=ABM+2IZ,\qquad P=(A^2+Z)I+ABM,\qquad Q=(B^2+Z)I+ABM .\tag{8}
+\]
+
+The last two identities follow from (5) by subtraction. At $c=0$, $L=IA^2$ gives $M(1,1)=I(1,1)$. In particular the first row has $M=I=1$.
+
+\sect{The square obstruction for 558 orders}
+
+\subhead{A square in the fraction field}
+Put
+\[
+ L=AB+2Z,\qquad P=A^2+AB+Z,\qquad Q=B^2+AB+Z.
+\]
+At $c=0$ we have $A=B\ne0$ and $Z=0$, so $L,P,Q$ are nonzero forms. Adding $u^2-w^2$ or $v^2-w^2$ to $(u+w)(v+w)=VL$ gives
+\[
+ (u+w)(u+v)=VP,\qquad (v+w)(u+v)=VQ.
+\]
+Thus $u+v\ne0$ in the fraction field. With $r=V/(u+v)$ we obtain
+\[
+ u+w=rP,\qquad v+w=rQ,\qquad V=r^2PQ/L.
+\]
+Write $S=A^2+B^2+4AB+3Z$. Subtracting $u-w=V(A^2-Z)/(rP)$ from $u+w$ gives
+\[
+ 2w=r\left(P-\frac{Q(A^2-Z)}{L}\right)=\frac{rZS}{L}.
+\]
+Since $t^2=w^2-VZ$, it follows that
+\[
+ 4L^2t^2/r^2=ZH,\qquad H=ZS^2-4LPQ.
+\]
+
+\subhead{Two simple roots}
+Expanding and using $(A-B)^2-Z=habE$, $AB=Dab$ and $Z=\ell D^2E$ gives
+\[
+ \begin{aligned}
+ H&=-\big((A+B)^2-Z\big)\big(4A^2B^2-(A^2+B^2-6AB)Z+Z^2\big)\\
+  &=-D^2a^2b^2FG,\\
+ F&=hE+4D,\qquad G=4ab+4\ell DE-h\ell E^2 .
+ \end{aligned}
+\]
+As $E=c^2$ and $-\ell$ is a nonzero complex square, $FG$ must be a square in $\mathbb C(x,y)$. But the normalized quadratics give
+\[
+ h^2ab=hE^2+(6h+2)DE+(h+3)^2D^2 .
+\]
+The discriminant of $F$ is $16(1-h)\ne0$. At either root of $F$, we have $E\ne0$ since $c$ is coprime to $D$. Substituting $D=-hE/4$ and $\ell=-(h-1)^3/h^2$ gives
+\[
+ G=\tfrac94(h-1)^2E^2\ne0 .
+\]
+Thus $FG$ has order one at each root of $F$, a contradiction.
+
+\sect{Two remainder tests for four singletons}
+
+For the last two rows of the three-profile table $I,M$ are quadratic. None of the 148 words contains $35$ or $45$, so the quadratics $a,b$ have no simple real roots. By (7), $4(1-h)\le0$, and $h\ne1$ forces $h>1$.
+
+\subhead{Extracting the required divisors}
+
+To simplify the coefficients, multiply $a,b$ by $h$, replace $V$ by $V/h^2$ and multiply $\ell$ by $h^2$. Then (5) and (8) still hold with $I,M$ unchanged. In this scaling put
+
+\[
+ F=\frac{A^2-B^2}{c},\qquad X=\frac{a^2-\ell x^2E}{b},\qquad Y=\frac{b^2-\ell y^2E}{a}.
+\]
+
+These are forms of degrees $5,2,2$. Use (3) and the divisibilities of the sums established above to write
+
+\[
+ \begin{aligned}
+ u-v&\sim IcC_5 R_{rs}, &u+v&\sim C_r C_s F_0,\\
+ u-w&\sim Iyb C_s R_{r5}, &u+w&\sim y C_r C_5 X_0,\\
+ v-w&\sim Ixa C_r R_{s5}, &v+w&\sim x C_s C_5 Y_0 .
+ \end{aligned}\tag{9}
+\]
+
+Multiplying across each row and cancelling in (5) gives $F\sim F_0R_{rs}$, $X\sim X_0R_{r5}$, $Y\sim Y_0R_{s5}$. Using $V\sim C_r C_s C_5$ in the three products gives
+\[
+ P\sim y C_r F_0 X_0,\qquad Q\sim x C_s F_0 Y_0,\qquad L\sim xy C_5 X_0Y_0 .
+\]
+In particular the following conditions are necessary.
+
+\[
+ F_0\mid P,\qquad X_0Y_0\mid L,\qquad I(1,1)-M(1,1)=0 .\tag{10}
+\]
+
+\subhead{The matrices}
+
+Use $y=1$, so $a=x^2+2x+h$, $b=h x^2+2x+1$ and $Z=-(h-1)^3x^2(x-1)^2$. The leading coefficients of $F$ and $XY$ are $-h^2$ and $h^2(h^2-3h+3)$, both nonzero. Neither form has a root at infinity. Use the six columns
+
+\[
+ (I_0,I_1,I_2,M_0,M_1,M_2),\qquad I=\sum_{j=0}^2 I_j x^j,\quad M=\sum_{j=0}^2 M_j x^j.
+\]
+
+Start each matrix with the row for $I(1)-M(1)$. Append the coefficients of the indicated remainder from (8) in increasing powers of $x$, beginning at the constant term.
+
+\cont{The 132 orders of \texttt{111100122122122}}
+
+\subhead{Two possible cubic divisors}
+
+Here $(r,s)=(3,4)$. Reading $\mathtt{2000000202}$ in order (2) gives $(q_{34},q_{35},q_{45})=(2,0,2)$. In (9) the degrees of $C_3,C_4,C_5$ are $2,4,4$. Hence $\deg F_0=3$, $X_0\sim X$ and $Y_0$ is constant. We require $F_0\mid P$ and $X\mid L$. In this chart,
+\[
+ \begin{aligned}
+ F&=-(x+1)f_1f_2,\qquad J=h^2-3h+3,\\
+ f_1&=hx^2+(3-h)x+h,\quad f_2=hx^2+(1+h)x+h,\\
+ X&=Jx^2+(4h-2h^2)x+h^2 .
+ \end{aligned}
+\]
+The discriminants of $f_1,f_2$ are $-3(h-1)(h+3)$ and $-(h-1)(3h+1)$. Both are negative. Thus $F_0\sim(x+1)f_j$ for $j=1$ or $2$.
+
+Form $N_j$ with the evaluation row, three rows for $P$ modulo $(x+1)f_j$, then two for $L$ modulo $X$. Polynomial division and expansion give
+\[
+ \begin{aligned}
+ K&=\frac{2h^3(h-1)^{15}(h+3)^3(4h-3)}{J^6},\\
+ \det N_1&=K(h+3)^2,\qquad \det N_2=9K(h^2-12h-21).
+ \end{aligned}\tag{11}
+\]
+Since $I\ne0$ and $K>0$, only $j=2$ and $h=6+\sqrt{57}>12$ remain.
+
+\subhead{A sign from two cofactors}
+
+Let $\eta$ be the first column of $\operatorname{adj}(N_2)$, with entries numbered from zero. Thus $\eta_j$ is $(-1)^j$ times the minor deleting the first row and column $j+1$ in ordinary one-based indexing. Expansion gives
+\[
+ \begin{aligned}
+ W&=\frac{9h^3(h-1)^{14}(h+3)^2(4h-3)}{J^6},\\
+ \eta_2&=-W(2h^3-h^2+36h-21),\\
+ \eta_3&=Wh(h^4+2h^3+35h^2-40h-14).
+ \end{aligned}
+\]
+For $h>12$ these entries have opposite signs. At the exceptional value $N_2$ has rank five and $\eta$ spans its kernel. Thus $I_2M_0<0$.
+
+\subhead{A sign from the marked roots}
+By (9), $Q\sim x C_4(x,1)(x+1)f_2$. The marks C and D are the roots of $x\sim D_3$ and $y\sim D_4$. In the 132 words, count H and K together, ignoring case, strictly between C and D in the written word. The count is zero in 120 words and two in 12. The marks H and K record the odd real roots of $C_4=b_{14}b_{24}$. The complementary count is also even since this form has degree four. Hence $C_4(0,1)$ and $C_4(1,0)$ have the same nonzero sign. The cubic has equal end coefficients $h$. Therefore $[x]Q$ and $[x^8]Q$ have the same sign. By (8) they are $hM_0$ and $h^2I_2$, contradicting $I_2M_0<0$.\finish
+
+\cont{A second test at the exceptional value}
+
+The following argument excludes the same value of $h$ without the count between C and D. It uses only the product identities and the second matrix in (11).
+
+\subhead{A polynomial square}
+
+Put $T=(u+v)(u+w)(v+w)$. The definitions of $P,Q,L$ give $PL+QL-PQ=2wT/V^2$ and $PQL=T^2/V^3$. As $w^2-t^2=VIZ$, we have
+\[
+ H=(PL+QL-PQ)^2-4PQLIZ=\left(\frac{2tT}{V^2}\right)^2 .
+\]
+The left side is a polynomial in $x$ and is homogeneous of degree four in the six coefficients of $I,M$. Hence it remains a square in $\mathbb C(x)$ on replacing their vector by $\eta$. A polynomial square in the fraction field is a square in $\mathbb C[x]$, by cancellation of coprime numerator and denominator.
+
+\subhead{Two evaluations modulo seven}
+
+At $h=6+\sqrt{57}$, the entries of $N_2$ and $\eta$ lie in $\mathcal A=\mathbb Z[h,1/(hJ)]$ by the leading coefficients of the two divisors. The minimal polynomial $h^2-12h-21$ vanishes at $5$ modulo $7$, and $J$ maps to $6$. Thus $h\mapsto5$ defines a reduction to $\mathbb F_7$. Reducing the matrix and forming the first column of its adjugate gives
+\[
+ N_2\equiv
+ \begin{pmatrix}
+ 1&1&1&6&6&6\\5&3&2&0&5&6\\4&6&6&4&4&0\\
+ 4&5&2&2&1&6\\1&0&4&6&2&6\\0&1&5&4&5&6
+ \end{pmatrix},\qquad
+ \eta\equiv(1,1,2,2,3,6)^{\mathsf T}.
+\]
+In particular $\eta\ne0$. Substituting this column in (8) and then in $H$ gives
+\[
+ \begin{array}{c|rrrrrrrrr}
+ x&A&B&Z&I&M&P&Q&L&H\\ \hline
+ 2&6&1&3&4&4&5&5&6&3\\
+ 4&1&6&3&2&5&3&3&0&4
+ \end{array}\qquad(\bmod\,7).
+\]
+Since $H(2)$ reduces to $3$, we can normalize $H(2+z)/H(2)=g(z)^2$ with $g(0)=1$. For $j\ge1$ the coefficient $g_j$ satisfies
+\[
+ 2g_j=[z^j]\frac{H(2+z)}{H(2)}-\sum_{i=1}^{j-1}g_i g_{j-i}.
+\]
+All coefficients thus lie in $\mathcal A[1/(2H(2))]$, where reduction is defined. At $z=2$ this gives $g(2)^2\equiv4/3\equiv6$. The squares modulo seven are $0,1,2,4$. This is a second contradiction.\finish
+
+\cont{The 16 orders of \texttt{111100221221122}}
+
+\subhead{A linear common divisor}
+
+Now $q_{r5}=q_{s5}=0$ and $q_{rs}=4$. Thus $XY\mid L$ and $F_0$ is linear. Use the four coefficients of the remainder of $L$ modulo $XY$. Deleting the column of $M_0$ from this five by six matrix gives the minor
+
+\[
+ \frac{16(h-1)^{12}(h+3)^4}{h^3(h^2-3h+3)^2} .\tag{12}
+\]
+
+This is nonzero since $h>1$ and $h^2-3h+3>0$. Direct substitution gives the following vector in the kernel. Its fourth entry is nonzero, so it spans the kernel.
+
+\[
+\begin{aligned}
+ \xi&=(p,q,p,\lambda,\mu,\lambda)^{\mathsf T},\\
+ p&=h(h^2+6h-15),& q&=-2(h^3+7h^2-9h+9),\\
+ \lambda&=-8h(h^2-3h+3),& \mu&=2(8h^3-25h^2+18h-9).
+\end{aligned}
+\]
+
+Use these coefficients in (8) to obtain $P_\xi$. Since $F_0$ divides both $F$ and $P$, and $P$ is proportional to $P_\xi$, the following resultant must vanish. We put the five shifted rows of $P_\xi$ first, followed by the seven shifted rows of $F$, in descending powers of $x$.
+
+\[
+ \operatorname{Res}_x(P_\xi,F)=-324h^{14}(h-1)^{20}(h+3)^8(h+6)(4h-3).\tag{13}
+\]
+
+Indeed $[x^7]P_\xi=-8h^2J\ne0$ and $\deg F=5$. Interchanging the row blocks changes the sign by $(-1)^{35}$. All factors in (13) are nonzero for $h>1$. This excludes the last row.\finish
+
+\subhead{Exact verification}
+
+The script \texttt{code/normal.py} computes the remainders over $\mathbb Q(h)$ and checks the determinants, cofactors, square identities, kernel and both orders of the Sylvester matrix. The script \texttt{code/verify.py} checks the degrees in (9) and counts the marks in the 132 orders.
+
+The separate integer check in \texttt{code/audit132.py} multiplies each of the three cubic remainder rows by $h^5$ and each of the two quadratic remainder rows by $J^6$. The dividends have degree at most seven in $x$ and three in $h$. The five and six division steps increase the degree in $h$ by at most five and twelve, respectively. Hence the scaled determinants have degree at most $3(3+5)+2(3+12)=54$. The scaled expressions in (11) have degree 51. Equality at the 55 integers from 2 through 56 proves both identities.
+
+\sect{Twenty orders and a ratio of two cubics}
+
+The profile $\mathtt{111100112112223}$ has residual degrees $\mathtt{0010010121}$. None of its twenty words contains the pair $25$ or $35$. Thus $b_{25}$ and $b_{35}$ have no real roots of odd order. We allow double roots. Write $(A,B,C,D)=(D_1,D_2,D_3,D_4)$ and
+\[
+ (G,H,I,J,K,L,M,N,O)=(b_{13},b_{14},b_{15},b_{23},b_{24},b_{25},b_{34},b_{35},b_{45}).
+\]
+Here $A,B,C,D,G,H,J,K$ are linear, $I,L,M,N$ are quadratic and $O$ is cubic.
+
+\subhead{The critical point of a ratio of cubics}
+On $1235$ the Plücker relation after cancellation gives
+\[
+ \alpha(GL)^2+\beta(IJ)^2=N^2R,\qquad \alpha\beta\ne0,
+\]
+with $R$ a nonzero quadratic. If $\alpha,\beta$ have opposite signs, the left side factors into two coprime real cubics. Since $N$ is either irreducible over the reals or a linear square up to scale, one cubic would be divisible by $N^2$. Thus the signs agree. Coprimality of $GL,IJ$ now implies that $N$ has no real root.
+
+Put the root of $G$ at infinity. By an affine change and rescaling the factors take $G=1$, $N=x^2+1$, $J=x-t$, with $I,L$ monic. Set $P=IJ$ and $Q=L$. For some $\lambda>0$, $N^2$ divides $P^2+\lambda^2Q^2$. The two complex factors are coprime. Hence one has a double root at $\mathrm i$, and for real $a,b$ we obtain
+\[
+ \begin{aligned}
+ P\pm\mathrm i\lambda Q&=(x-\mathrm i)^2(x+a+\mathrm i b),\\
+ P&=(x^2-1)(x+a)+2bx,\qquad
+ \pm\lambda Q=(b-2)x^2-2ax-b .
+ \end{aligned}
+\]
+Since $Q$ has no real root of odd order, its discriminant is nonpositive. Thus $a^2\le b(2-b)$, so $b\ge0$ and $|a|\le1$. For $|x|>1$ the expression for $P$ has the sign of $x$. Consequently $|t|\le1$.
+
+For a factor $Z$ write $Z_*=(Z'/Z)(\mathrm i)$ when defined. The double root above implies $P_*=Q_*$, or $L_*=I_*+J_*$. We next obtain an incompatible restriction on $J_*$.
+
+\cont{Two linear observations at the same point}
+After a common rescaling of the five forms the difference factorizations give
+\[
+ T_{12}=CDMNO,\qquad T_{13}=\ell BDKLO,\qquad T_{23}=r ADHIJO
+\]
+for nonzero real constants $\ell,r$. The following two linear observations factor completely.
+\[
+ U=F_1+F_4-F_3-F_5=m BIMO,\qquad V=F_2+F_4-F_3-F_5=n AJLMO .
+\]
+Indeed, their invisible splits are respectively $2,13,15,34,45$ and $1,23,25,34,45$. In either case the forced homogeneous degree is nine. The first observation is nonzero at the first singleton and the second at the second singleton, so $m,n$ are nonzero. Recall that $G=1$ in this chart.
+
+The identities $T_{12}=T_{13}-T_{23}=U-V$ now yield
+\[
+ X=NCM=\ell BKL-r AHIJ,\qquad Y=NCD=m BI-n AJL .
+\]
+At $\mathrm i$, the split $35$ gives $F_3=F_5$ and $F_1=F_2=F_4$, hence $U=2T_{13}\ne0$. Since $N$ is simple there and the other split factors are units, $X'/Y'=M/D$. Combining this with $m IMO=2\ell DKLO$ gives, at $\mathrm i$,
+\[
+ \frac{X'}{\ell BKL}=2\frac{Y'}{m BI}.
+\]
+In each difference defining $X,Y$ the two terms agree at this point. Applying the product rule gives
+\[
+ B_*+K_*+L_*-A_*-H_*-I_*-J_*
+   =2(B_*+I_*-A_*-J_*-L_*).
+\]
+Substitute $L_*=I_*+J_*$ to obtain
+\[
+ A_*-B_*+K_*-H_*+4J_*=0 .
+\]
+For a real linear factor $Z$ with root $z$, the value $Z_*=1/(\mathrm i-z)$ lies on the circle of centre $-\mathrm i/2$ and radius $1/2$. Each difference of two such values has modulus at most one. This gives $4|J_*|\le2$, whereas $4|J_*|=4/\sqrt{1+t^2}\ge2\sqrt{2}$. This excludes all twenty orders.
+
+\sect{Four orders and the signs of a quadratic}
+
+The profile $\mathtt{111100121121223}$ has residual degrees $\mathtt{0010010301}$. Its four words are \texttt{AGCJBLdoi}, \texttt{AGCJBLODi}, \texttt{AIdolbjcg} and \texttt{AIODlbjcg}. Drop the signs, reverse the last two orders and cut at $13$. Each list becomes
+\[
+ 3,\ 23,\ 2,\ 25,\ \{4,45\},\ 15,\ 1 ,
+\]
+with the braced entries in either order. Place $13$ at infinity, $23$ at $-1$ and $15$ at $1$. Let $x_i$ be the singleton roots and $t$ the root of $25$. Choose $D_i=x-x_i$ for $1\le i\le4$ and $D_5=1$. Thus $x_3<-1<x_2<t<x_4<1<x_1$. Write $D=\prod_iD_i$. Evaluate homogeneous forms at $(x,1)$ and at $(1,0)$ for infinity.
+
+\subhead{A matrix of linear forms}
+All residual degrees on $I=\{1,2,3,5\}$ vanish. Set $\tilde u_i=D_i b_{i4}$ for $i\in I$. These are pairwise coprime cubics. For $\{i,j,k,l\}=I$, $T_{ij}$ is proportional to $D_4 b_{ij}b_{kl}\tilde u_k\tilde u_l$. Normalize $P=b_{35}$ to be monic. The Plücker relation after cancellation and comparison of leading terms gives $P^2=(x^2-1)^2+\gamma(x-t)^2$ with $\gamma\ne0$, since $b_{12},b_{13}$ are constant in this chart. The cubic and linear coefficients give $P=x^2+p$ and $t=0$. Thus $p^2=1$ and $2p=\gamma-2$, forcing $p=1$.
+
+Take rows of homogeneous linear forms written in affine notation,
+\[
+ v_1=(x,-1),\quad v_2=(1,x),\quad v_3=(x,1),\quad v_5=(-1,x).
+\]
+Their minors $h_{ij}=\det(v_i,v_j)$ satisfy
+\[
+ h_{12}=h_{35}=x^2+1,\qquad h_{13}=h_{25}=2x,\qquad h_{15}=-h_{23}=x^2-1 .
+\]
+Write $T_{ij}=c_{ij}D_4 h_{ij}\tilde u_k\tilde u_l$. The three products of opposite minors span a space of dimension two. Hence the Plücker relations for $T$ and $h$ imply $c_{12}c_{35}=c_{13}c_{25}=c_{15}c_{23}$. Put $\kappa=c_{13}c_{12}/c_{15}$ and multiply $\tilde u_1,\tilde u_2,\tilde u_3,\tilde u_5$ respectively by $c_{23}/\kappa,c_{13}/\kappa,c_{12}/\kappa,1$. The resulting cubics satisfy
+\[
+ T_{ij}=\kappa D_4 h_{ij}u_k u_l .
+\]
+
+\cont{Two columns of quadratics}
+For $i\in I$ put
+\[
+ s_i=\frac{D u_i}{\kappa D_4\prod_{j\in I}u_j}
+       \left(3F_i+F_4-\sum_{j\in I}F_j\right).
+\]
+The prefactor is proportional to $D_i/\prod_{j\in I,\ j\ne i}b_{j4}$. Each denominator factor divides the observation in parentheses, since the coefficients sum to zero in each class at the split $j4$. Thus $s_i$ is a cubic. Subtraction gives $s_i u_j-s_j u_i=3D h_{ij}$. The two columns $s,u$ therefore span the same plane over the function field as the two columns of the matrix of rows $v_i$, by proportionality of their minors. It follows that
+\[
+ u_i=v_i(a,b)^{\mathsf T},\qquad s_i=v_i(c,d)^{\mathsf T},\qquad cb-da=3D .
+\]
+All four entries are binary quadratics. Indeed Cramer's rule expresses each as a quartic divided by $h_{12}$ and also as a quartic divided by $h_{13}$. These two denominators are coprime.
+
+\subhead{Signs at four points}
+At $x_i$ for $i=1,3$ the observation defining $s_j$ for $j\ne i$ equals $-T_{ij}$. After cancelling the singleton factor in the prefactor we get $s_j(x_i)=-h_{ij}(x_i)D'(x_i)/u_i'(x_i)$. Also $s_i(x_i)=0$. Thus at $x_i$,
+\[
+ (c,d)=(v_{i,2},-v_{i,1})D'/u_i' .
+\]
+At $13$ take $(i,j)=(1,2)$, and at $25$ take $(i,j)=(2,1)$. At each point the observation for $s_j$ is $-2T_{ij}$, giving $s_j=-2D h_{ij}/u_i$. At infinity $s_2=d$, $u_1=a$, $h_{12}=1$. At zero $s_1=-d$, $u_2=a$, $h_{21}=-1$. Thus $d=-2D/a$ and $cb=D$ at both points.
+
+By a common rescaling of the cubics $u_i$ and adjustment of $\kappa$ take $u_1(\infty)=u_3(\infty)=a(\infty)>0$. For $i=1,2,3$ the only odd-order real root of $u_i$ is the simple root $x_i$. Even roots do not affect the signs and coprimality keeps them off the other marked points. Thus $u_1'(x_1),u_3'(x_3)>0$. Since $x_1,x_3$ are the extreme singleton roots,
+\[
+ c(x_1)=-D'(x_1)/u_1'(x_1)<0,\qquad c(x_3)=D'(x_3)/u_3'(x_3)<0.
+\]
+Yet $b(0)=u_3(0)>0$. At $x_1$, $b=x_1a$ and $u_3=2x_1a>0$, so $u_2=(1+x_1^2)a>0$. Hence $b(\infty)=u_2(\infty)>0$. As $D(0),D(\infty)>0$, this gives $c(0),c(\infty)>0$. The signs of the quadratic $c$ alternate at $\infty,x_3,0,x_1$ in cyclic order, a contradiction.
+
+\begingroup\small\sect{The eight orders of profile 110002222223011}
+Translate the forms by $-(F_3+F_4)/2$ and write them as $(u,v,t,-t,w)$. The residual degrees are $\mathtt{5002111000}$. Take the independent linear factors $x=D_1$, $y=D_2$ as coordinates and write $a=b_{15}$, $b=b_{25}$, $c=b_{12}$. The eight words in [1] are
+\[
+ \begin{array}{llll}
+ \mathtt{AGJBnHjOgLh}&\mathtt{AGlHnBLOgLh}&\mathtt{AGlHnKgObkh}&\mathtt{AGlHnlbOgLh}\\
+ \mathtt{AHKBoGkNhLg}&\mathtt{AHlGoBLNhLg}&\mathtt{AHlGoJhNbjg}&\mathtt{AHlGolbNhLg}.
+ \end{array}
+\]
+Neither F nor I occurs in either case of the alphabet. Thus we can take the two quadratics $a,c$ nonnegative on the real line, allowing double roots. Let $M$ be a constant multiple of the product of the six pair factors joining $\{1,2,5\}$ to $\{3,4\}$. Multiplying the corresponding differences in [1, (5)] and normalizing $M$ gives
+\[
+ \begin{gathered}
+ u^2-t^2=MA^2,\qquad v^2-t^2=MB^2Q,\qquad w^2-t^2=MZ,\\
+ A=yb,\qquad B=xa,\qquad Z=-\ell x^2 y^2 c^2,\qquad\ell>0 .
+ \end{gathered}
+\]
+To check the minus sign, start all split factors positive just before A and use [1, Section 8]. The first visible signs of $(R_{13},R_{14})$ are $(+,+)$. Those of $(R_{35},R_{45})$ are $(-,+)$ for words starting AG and $(+,-)$ for AH. All four residuals are constant. Squares in the products absorb any subsequent choices of factor signs.
+
+The quadratic $Q$ is a nonzero multiple of $R_{23}R_{24}$. These linear factors have distinct roots. A common root would give $F_2=F_3=F_4$ and, since $R_{34}$ is constant, would be a split of some order $m$. Both $T_{23}$ and $T_{24}$ would vanish to order at least $m+1$, whereas their difference has order exactly $m$.
+\subhead{Two quadratic observations}
+Use $K_{ij}$ of [1, (19)]. At the indicator of any occupied pair $K_{34}=0$, and at either singleton $K_{34}=-1$. The combination $K_{12}+2K_{34}$ vanishes at all occupied indicators except $12$. The forced products have degree 17 in both cases. Hence there are linear forms $L,W$ such that
+\[
+ K_{34}=MabcL,\qquad K_{12}+2K_{34}=3MABW.
+\]
+We may take $L=x+y$. Indeed, if $L=L_x x+L_y y$, both coefficients are nonzero by evaluation at the singleton roots. Replace $(x,y,M)$ by $(L_x x/L_y^2,y/L_y,L_y^2 M)$ and adjust the other coefficients accordingly. Expanding gives
+\[
+ \begin{aligned}
+ K_{34}&=5t^2-u^2-v^2-w^2+2(uv+uw+vw),\\
+ K_{12}+2K_{34}&=3(2t^2+uv+uw+vw-w^2).
+ \end{aligned}
+\]
+Substituting the three products of differences gives
+\[
+ abcL=Z+2ABW-A^2-B^2Q,\qquad (u+w)(v+w)=M(ABW+2Z).
+\]
+\cont{Normalizing the two quadratics}
+Modulo $c$ we have $u=v$, $t=w=0$ and $A^2=ABW=B^2Q$. Since $A,B$ are coprime to $c$, there are a quadratic $S$ and a constant $\delta$ with
+\[
+ A-BW=cS,\qquad W^2-Q=\delta c.
+\]
+Since $Q$ has two distinct real roots and $c$ is nonnegative, $\delta>0$. Substituting in the expression for $abcL$ and using coprimality of $a,c$ gives a quadratic $H$ with
+\[
+ abL=\delta x^2a^2-c(S^2+\ell x^2y^2),\qquad S^2+\ell x^2y^2=aH.
+\]
+In particular $a$ is positive definite since it has no common root with $xy$. Eliminating $b$ between $yb=xaW+cS$ and $bL=\delta x^2a-cH$ gives
+\[
+ ax(\delta xy-WL)=c(SL+yH).
+\]
+Coprimality gives $WL-\delta xy=rc$ and $SL+yH=-rax$ for a scalar $r$. At $x=-y\ne0$ we get $rc>0$, so $r>0$. Eliminate $H$ to obtain
+\[
+ yS^2+a(x+y)S+rxa^2+\ell x^2y^3=0.
+\]
+At $x=0$ we have $S\ne0$ by $yb=xaW+cS$, hence $S=-a$ there. At $y=0$ we have $S=-ra$. Write $S+a=xT$ and $S+ra=yU_0$. The last equation gives $ST+aU_0=-\ell xy^2$, so
+\[
+ x(T^2+\ell y^2)=a(T-U_0).
+\]
+Thus $T-U_0=\kappa x$ and $T^2+\ell y^2=\kappa a$ with $\kappa>0$. Since $(1-r)a=(x-y)T+\kappa xy$, evaluation at $x=y$ shows that $r<1$. Set $T/\kappa=sx+d y$. Comparing coefficients in
+\[
+ (1-r)\big((sx+d y)^2+\ell y^2/\kappa^2\big)=(x-y)(sx+d y)+xy
+\]
+gives $s=1/(1-r)>1$, $d=1-s$ and $\ell/\kappa^2=s-1$. Here $s\ne0$ because $a(1,0)>0$. We have proved
+\[
+ \begin{aligned}
+ a_0=a/\kappa&=s^2x^2+2s(1-s)xy+s(s-1)y^2,\\
+ S_0=S/\kappa&=-(s-1)\big(s(x-y)^2+xy\big).
+ \end{aligned}
+\]
+\subhead{A pair of nonreal roots}
+By the split orders, for some quadratic forms $P,P'$,
+\[
+ \begin{aligned}
+ u+w&=y b_{13}b_{14}b_{35}b_{45}P,\qquad u-w=y a b_{23}b_{24}P',\\
+ x b_{23}b_{24}b_{35}b_{45}&\mid v+w.
+ \end{aligned}
+\]
+Multiplying the first two expressions and using the formula for $(u+w)(v+w)$ as well, we find
+\[
+ P\mid b^2+\ell x^2c^2,\qquad P\mid ABW+2Z.
+\]
+The first dividend is strictly positive on the real projective line by coprimality. At either root of $P$, the values $x,y,c,A$ are nonzero, $A^2=Z$ and $BW=-2A$. Hence $cS=3A$ and $S_0^2+9(s-1)x^2y^2=0$ there.
+\cont{Two incompatible signs}
+Put $\tau=\sqrt{s-1}$. Choose the conjugate root $(z,1)$ of $P$ for which $S_0(z,1)=-3i\tau z$. Substitution in $S_0$ and in $3BW+2cS=0$ gives
+\[
+ z+1/z=(2s-1+3i/\tau)/s,\qquad a_0(z,1)W(z,1)=2i\tau c(z,1).
+\]
+Write $W/\delta=\lambda x+\nu y$. The identity $rc=WL-\delta xy$ at $(0,1)$ gives $\nu>0$, since $c$ is nonnegative and coprime to $x$. At $(z,1)$ the same identity and $a_0(z,1)/z=sz+1-s+3i\tau$ give
+\[
+ 1=(\lambda z+\nu)P_z,\qquad P_z=1+1/z+\frac{i\tau}{2s}(sz+1-s+3i\tau).
+\]
+Let $h=|z|^2$ and $g=z+\bar z$. Adding and subtracting the two conjugate relations for $z+1/z$ gives
+\[
+ g=\frac{2h(2s-1)}{s(h+1)},\qquad i\tau=\frac{(2z-g)(h-1)s(s-1)}{6h}.
+\]
+Squaring the latter and using $(2z-g)^2=g^2-4h$ gives
+\[
+ F=s^2(s-1)(h+1)^2(h-1)^2-(2s-1)^2(s-1)h(h-1)^2-9h(h+1)^2=0.
+\]
+Write $P_z=\alpha+\beta z$ by reducing the following expression modulo $z^2-gz+h$.
+\[
+ 1+\frac{g-z}{h}-\frac{3(s-1)}{2s}
+ +\frac{(2z-g)(h-1)(s-1)(sz+1-s)}{12h}.
+\]
+Set $U=-\beta$, $V=\alpha+\beta g$ and $D=\alpha^2+\alpha\beta g+\beta^2h=|P_z|^2>0$. Inverting $P_z$ gives $\lambda=U/D$, $\nu=V/D$. Thus $V>0$. The discriminant of $Q=W^2-\delta c$ is $\delta^4 J/(r^2D^2)$, so the two distinct real roots require
+\[
+ J=(U+V-D)^2-4UV/s>0.
+\]
+\subhead{Elimination in one variable}
+For $s>1$ the two solutions of the equation for $z+1/z$ are reciprocal and neither lies on the unit circle. They give continuous branches $0<h_-<1<h_+$. Define
+\[
+ V_n=6s(h+1)^2V,\qquad J_n=1296h^2s^4(h+1)^6J .
+\]
+The following exact computations are reproduced by the accompanying program.
+\[
+ \begin{aligned}
+ \operatorname{Res}_h(F,V_n)&=-2592s^7(s-1)^3(2s-1)^4,\\
+ \operatorname{Res}_h(F,J_n)&=-180551034077184s^{22}(s-1)^9(2s-1)^{12}R(s-1).
+ \end{aligned}
+\]
+The coefficients of $R$ in ascending order are
+\[
+ (6561,28107,50220,49518,32274,14508,3933,439,16).
+\]
+Neither resultant vanishes for $s>1$, so each sign is constant on each branch. At $s=2$ the two positive roots of $F$ lie in $(19/100,21/100)$ and $(5,6)$ by opposite endpoint signs and Descartes' rule. On the first interval $J_n<0$, and on the second $V_n<0$. Indeed, in each interval $(a,b)$ substitute $h=(a+bX)/(1+X)$ into the indicated polynomial and multiply by $(1+X)$ to its degree in $h$. Every coefficient is negative. Thus on either branch a necessary sign fails for all $s>1$. \finish
+
+\clearpage\endgroup\sect{Counting unrecorded orders in two factors}
+
+For any quartet choose two matchings $I,J$ in (4) for which all four residuals are constant. Call the remaining matching $K$. Put $P=\prod_{e\in I}b_e$, $Q=\prod_{e\in J}b_e$, $T=\prod_{e\in K}b_e$. We have $\deg P=\deg Q=h$ and
+
+\[
+ \alpha P^2+\beta Q^2=T^2 W,\qquad
+ \alpha=\epsilon_I\prod_{e\in I}R_e,\quad \beta=\epsilon_J\prod_{e\in J}R_e .\tag{14}
+\]
+
+Here $W$ absorbs the remaining residuals and sign. If $\alpha\beta>0$, coprimality excludes any real root of $T$. When no such root is marked we allow this alternative. Test any unknown coefficient sign by allowing either choice.
+
+\subhead{Opposite signs}
+
+For $\alpha\beta<0$ rescale $P,Q$ by positive constants so that $T^2$ divides $(P+Q)(P-Q)$. The two factors are coprime. Write $s,t$ for the signs of $P,Q$, starting at $+,+$ and changing at their respective letters. At a marked root of $T$ precisely one factor vanishes. Its identity and every usable sample are given by
+
+\[
+\begin{array}{ccc}
+ &P+Q&P-Q\\ \hline
+ P=0&t&-t\\
+ Q=0&s&s\\
+ T=0,\ s=t&s&0\\
+ T=0,\ s=-t&0&s
+\end{array}
+\]
+
+In each column let $n_\pm$ count the indicated zeros. Divide the factor by a squared linear factor at each of them. This preserves signs at all nonzero samples. Let $c_\pm$ count changes among those samples, closing with the first sign multiplied by $(-1)^h$. Use zero for an empty list.
+
+The unrecorded degree $k=\deg T-n_+-n_-$ is even. Each pair of unrecorded orders, whether at a real root or a conjugate pair, costs four degrees in a single column because the factors are real and coprime. These fourth powers or squared conjugate products may be removed without affecting the samples. This includes extra even orders at marked points. Each sign change still needs a root in a disjoint open interval. Hence
+
+\[
+ r_\pm=h-2n_\pm-c_\pm\ge0,\qquad
+ \left\lfloor\frac{r_+}{4}\right\rfloor+\left\lfloor\frac{r_-}{4}\right\rfloor\ge k/2 .\tag{15}
+\]
+
+\cont{Applying the count to all five quartets}
+
+After the six whole-profile exclusions, apply (14)--(15) to every available choice. The following counts use the first failing test for each word.
+
+\[
+\begin{array}{ccccc}
+\text{Profile}&\text{Quartet}&h&\text{Test}&\text{Removed}\\ \hline
+\mathtt{110002122223012}&1345&3&\text{unrecorded orders}&12\\
+\mathtt{111002211222220}&1245&3&\text{unrecorded orders}&4\\
+\mathtt{111002211222220}&1345&3&\text{unrecorded orders}&4\\
+\mathtt{111001122212212}&2345&4&\text{sign changes}&16
+\end{array}
+\]
+
+For example, in the first row $I=(13,45)$ and $J=(14,35)$. All twelve orders have $\alpha\beta<0$ and no $15$ letter. Here $T$ is proportional to $b_{15}$, of degree two. The square of an irreducible quadratic or the fourth power of a linear form cannot divide either cubic. This removes the seventh profile.
+
+\subhead{Which of three quadratics can have real roots?}
+
+Among the remaining profiles only $\mathtt{111002211222220}$ has a missing pair. Its first three labels have singleton degree one. For each of $12,13,23$ take the quartet formed by adjoining $4,5$. Use the two matchings that join these first two labels to $4,5$, respectively. They have constant residuals. Since $b_{45}$ is constant, $T$ is proportional to the indicated quadratic.
+
+Of the 128 input words, 120 have passed (15). The first column below identifies the only pair among $12,13,23$ that occurs. It occurs twice. The three signs are those of $\alpha\beta$ in (14).
+
+\[
+\begin{array}{ccccc}
+ \text{Pair}&1245&1345&2345&\text{Orders}\\ \hline
+ 12&-&+&+&4\\
+ 13&+&-&+&4\\
+ 23&+&+&-&112
+\end{array}
+\]
+
+The positive signs exclude even double real roots of the other two quadratics. The two marks of the remaining quadratic give two distinct simple real roots. We next exclude the first two rows together.
+
+\sect{The eight orders without a 23}
+Consider $\mathtt{111002211222220}$, with residual vector $\mathtt{2200400000}$. Among its orders in [1] exactly eight have no letter $23$. Ignore signs. Reverse if needed so the first pair after $1$ contains $1$. Exchange $2,3$ if $13$ occurs, then exchange $4,5$ if $15$ precedes $14$ starting at $1$. Both exchanges preserve the two vectors. Cutting at $15$ gives
+\[
+34,\ 12,\ 35,\ 3,\ 34,\ 1,\ 14,\ 35,\ 12,\ 2.
+\]
+\subhead{Three quotients}
+For $\{i,j,k\}=\{1,2,3\}$ set $p_i=b_{i4},\ q_i=b_{i5},\ a_i=b_{jk}$. The residuals for $i4,i5$ are constant, giving
+\[
+ L_i=T_{i4}/T_{i5}=\lambda_i p_i q_jq_k/(q_i p_jp_k)=U_i/(U_jU_k),
+ \qquad U_i=c_i p_i/q_i.
+\]
+Take $c_i^2=1/(\lambda_j\lambda_k)$. Choose either square root for $c_1,c_3$ and put $c_2=c_1/(\lambda_1 c_3)$. Then $c_i/(c_jc_k)=\lambda_i$ for all three indices. At $a_i=0$ the four differences in $L_j,L_k$ are nonzero, and $L_j=L_k=1$ modulo $a_i$ because $a_i\mid T_{45}$. Multiplication gives $a_i\mid p_i^2-\lambda_j\lambda_k q_i^2$, or $U_i^2=1$ modulo $a_i$. As $p_1,q_1$ are independent linear forms, $\lambda_2\lambda_3>0$ would force two distinct real roots of $a_1$, contrary to the absence of $23$. Hence $\lambda_2\lambda_3<0$. For $i=3$ the real roots force $\lambda_1\lambda_2>0$. Also $U_j^2-U_k^2$ vanishes to twice the prescribed order or more at $a_i$, since $L_j/L_k=U_j^2/U_k^2$ and $T_{j4}T_{k5}-T_{j5}T_{k4}=T_{jk}T_{45}$ is divisible by $a_i^2$.
+
+\subhead{A complex double root}
+Writing $\mathrm i^2=-1$, take $U_1=\mathrm i t$, $U_2=-\mathrm i f_0(t)$, $U_3=Z(t)=R(t)/S(t)$ where $f_0,Z$ are quotients of real quadratics and $S$ is monic. Choose the signs of $c_1,c_3$ so $t$ increases along the list and $Z$ increases between poles. Indeed $t=0$ at $14$ and $t=\infty$ at $15$. The zeros $34$ and poles $35$ interlace, so both residues have the same sign and we take them negative. Beyond the last pole $Z$ stays negative. Thus $R$ has negative leading coefficient and both its roots are negative, making all its coefficients negative.
+
+The coprime cubics $R\pm\mathrm i t S$ have product divisible by $a_2^2$. Neither has a real zero, so $a_2$ has conjugate roots and $R+\mathrm i t S$ has a double root $c$. As $Z$ maps the upper half-plane into itself by its negative residues, $Z(c)=-\mathrm i c$ gives $c=\rho(-1+\mathrm i \nu)$ with $\nu>0$ and real $\rho\ne0$. The constant term gives
+\[
+ R+\mathrm i t S=\mathrm i(t-c)^2(t-e),\quad e=-\mathrm i H\bar c^2/|c|^2,\quad H>0 .
+\]
+The linear coefficient of $R$ is $2\rho(\rho \nu-H)<0$, so $\rho>0$. Its leading coefficient is $2\rho \nu-H(1-\nu^2)/(1+\nu^2)<0$, hence $\nu<1$. Finally $a_2(c)=0$ gives $U_2(c)^2=1$, so $f_0(c)$ is purely imaginary.
+\cont{Two tangencies and a nonzero real part}
+Use $s=t/\rho$, $\zeta=-1+\mathrm i \nu$, $w=\nu^2$, $h=H\nu/(\rho(1+w))$. Write $Z(\rho s)=\rho P(s)/Q(s)$. Expanding the cubic gives, with $m=(1-w)/(1+w)$,
+\[
+ \begin{aligned} P&=(2\nu-Hm/\rho)s^2+2(\nu-H/\rho)s-H(1+w)/\rho,\\
+ Q&=s^2+2(1-h)s+1-w-2h(1+w).\end{aligned}
+\]
+Let $-a,b$ be the two $12$ roots in this chart, $a,b>0$. At them $U_3^2=1$. The order gives $Z(-\rho a)=1$ and $Z(\rho b)=-1$. We claim
+\[
+ a>1+w,\qquad A:=a-b<2-2h<4/3,\qquad A<2-2w.
+\]
+Indeed $Q(-1-w)=w(w-1)<0$ and $-a$ precedes both poles. The signs of the leading coefficient of $P$ and of $Q(0)$ give $h>\max(2w/(1-w),(1-w)/(2+2w))>1/3$. At $s=-2/3$ both $P$ and $P'$ are negative by substitution. Thus $P(h-1)<0$. Reflect $-a$ about $h-1$. The reflected point is beyond both poles with the same positive denominator. The two numerator values sum to a negative number by concavity, so $Z$ there is below $-1$. Monotonicity puts $b$ beyond that point, proving the claim.
+
+The quotient $f(s)=f_0(\rho s)/\rho$ agrees with $-s$ at $-a$ and $s$ at $b$ to order at least two, by $U_2=U_1U_3$ there and the double orders above. The quadratics for $24,25$ have no odd real roots. With monic denominator, both are positive at zero since $f(b)=b>0$. Thus $f=N/D$ with $g>0$ and
+\[
+ L=(s+a)^2(s+g),\quad M=(s-b)^2(a^2g/b^2-s),\qquad
+ N=b^2(L+M),\ D=b^2(L-M)/s.
+\]
+Indeed, with the original monic denominator, $f+s$ and $f-s$ have cubic numerators $L,M$ with equal positive constants. Set $B=ab$, $q=1+w$. Expansion gives
+\[
+ \Re(N(\zeta)\overline{D(\zeta)})=b^4(a+b)E_0+2b^2gE_1+(a+b)g^2E_2,
+\]
+\[
+\begin{aligned}
+ E_0&=-A^3+4A^2-6qA+4q^2+(4-2A-4w)B,\\
+ E_1&=A^2(q^2-A^2w)+2B^3+(A^2-4A+12-12w)B^2+(2q^2+4Aq-8A^2w)B,\\
+ E_2&=qA^3+4B^3+(6A+4-4w)B^2+(4A^2+2Aq)B.
+\end{aligned}
+\]
+If $A\ge0$, then $h<1$ and $h>2w/(1-w)$ give $w<1/3$. The constant term of $E_0$ in $B$ increases for $q\ge1$ from $(2-A)(A^2-2A+2)>0$. Its linear coefficient is positive by $A<2-2w$. In $E_1$ we have $q^2>A^2w$, $A^2-4A+12-12w>0$ and $q>2Aw$ by $A<4/3$ and $w<1/3$. All terms of $E_2$ are nonnegative.
+
+If $A<0$, then $E_0>0$ directly. Only in this case put $a=q+r$, $b=a+n$, with $r,n>0$. The constant in $r,n$ of $E_1$ is $2q^4(w^2-4w+8)>0$. After removing it, both the remainder and $E_2$ have nonnegative coefficients in $r,n,w$. Thus in either case $\Re f(\zeta)>0$, contrary to $f(\zeta)=f_0(c)/\rho$.\finish
+
+\sect{The last 112 orders with a missing pair}
+
+For $\mathtt{111002211222220}$ the two label exchanges in the previous section and reversal act on the signed words. Reversal fixes the initial A, reverses the rest and changes the case of each reversed letter. The new lift visits the antipodes of those points, and the degree is odd. Each exchange preserves the sign of the jump and fixes the starting label.
+
+The 112 words form fourteen orbits of size eight. In each orbit take one word, ignore its signs and cut at the unique letter I (pair $15$), omitting that letter. The representatives below are chosen with one M before the first J and one between the two J positions. The program checks coverage of all 112 words.
+
+\[
+\begin{array}{ll}
+\mathtt{KKMBJCMAHJ} & \mathtt{MBJCMKKAHJ} \\
+\mathtt{MBJCLAMLHJ} & \mathtt{MBJHAKKMCJ} \\
+\mathtt{MBJCLLMAHJ} & \mathtt{MBJHAMCJ} \\
+\mathtt{MBJCLNNAMLHJ} & \mathtt{MBJHAMLLCJ} \\
+\mathtt{MBJCLNNLMAHJ} & \mathtt{MBJHLLAMCJ} \\
+\mathtt{MBJCMAHJ} & \mathtt{MBJHLMALCJ} \\
+\mathtt{MBJCMALLHJ} & \mathtt{MBJHLMANNLCJ} \\
+\end{array}
+\]
+
+\subhead{Necessary conditions on two rational functions}
+
+Take constant singleton factors equal to one and use the quotients $U_i$ of the preceding section. Since $a_1=b_{23}$ has two real roots, $\lambda_2\lambda_3>0$. For $i=2,3$ the signs in (14) are positive for the quartet on the other two singleton labels and $4,5$. Indeed (3) gives $\lambda_j=R_{j4}/R_{j5}$, and the matching signs are opposite. Thus $\lambda_j\lambda_k<0$ for those two choices of $i$. Write
+
+\[
+ U_1=t,\qquad U_2=\mathrm i P/Q,\qquad U_3=-\mathrm i R/S.
+\]
+
+Here $t$ is a real projective coordinate and $P,Q,R,S$ are real quadratics, proportional to $b_{24},b_{25},b_{34},b_{35}$ respectively. Use monic $Q,S$ and write $C,B$ for the monic representatives of $b_{12},b_{13}$ in this chart. None of these six quadratics vanishes at infinity, which is the root of $b_{15}$. The roots of $b_{23}$ are $1,-1$ since $U_1^2=1$ there.
+
+At $C=0$ the difference $U_1^2-U_2^2$ vanishes to order at least two, and the analogous assertion at $B=0$ uses $U_3$. Thus there are monic quadratics $\alpha,\beta$ satisfying
+
+\[
+ P^2+t^2Q^2=\alpha C^2,\qquad R^2+t^2S^2=\beta B^2 .\tag{16}
+\]
+
+Both are strictly positive on the real line. The equations $L_2=1$ at the roots of $b_{23}C$ and $L_3=1$ at those of $b_{23}B$ give polynomials $X,Y$ of degree at most three with
+
+\[
+ PS+tRQ=(t^2-1)X,\quad RQ+tPS=(t^2-1)Y,\quad C\mid X,\quad B\mid Y .\tag{17}
+\]
+
+\cont{A zero coefficient in a positive quartic}
+
+We derive one more necessary condition for the fourteen representatives. The two equations in (16) will force the quadratic coefficient of $\alpha\beta$ to vanish. In (17) solve for $PS=tY-X$ and $RQ=tX-Y$. Write $D=BC$. Direct expansion gives
+
+\[
+\begin{aligned}
+ N&=t^2(Q^2S^2+X^2+Y^2)-2tXY\\
+  &=\alpha C^2 S^2+(t^2-1)X^2\\
+  &=\beta B^2 Q^2+(t^2-1)Y^2 .
+\end{aligned}
+\]
+
+By (17), $N$ is divisible by $C^2$ and $B^2$, hence by $D^2$. It is monic of degree ten. Since $N(0)=0$ and $D(0)\ne0$, there is a real number $b$ with
+
+\[
+ N=(t^2+bt)D^2,\qquad b=-2X(0)Y(0)/D(0)^2 .
+\]
+
+Multiply the two equations in (16) and subtract $t^2N$. The result is
+
+\[
+ (\alpha\beta-t^4-bt^3)D^2=P^2R^2+t^2(X^2+Y^2)-2t^3XY .
+\]
+
+The right side has degree at most nine and $\deg D^2=8$. Consequently
+
+\[
+ \alpha\beta=t^4+bt^3+ct+d_0,\qquad c=-2[t^3]X\,[t^3]Y,\qquad d_0>0 .\tag{18}
+\]
+
+Here $[t^3]$ takes the cubic coefficient. In particular, writing $\alpha=t^2+u t+p^2$ and $\beta=t^2+v t+q^2$ for $p,q>0$ gives
+
+\[
+ uv=-(p^2+q^2),\qquad p^2+q^2<4pq,\qquad 2-\sqrt3<p/q<2+\sqrt3 .\tag{19}
+\]
+
+Indeed the two discriminants are negative, so $|u|<2p$ and $|v|<2q$. The linear coefficients have opposite signs.
+
+\cont{The real roots and the two cubics}
+
+Choose the sign of $t$ so the fourteen lists cut at $\mathtt I$ run in increasing order, with $\mathtt H$ at zero and $\mathtt J$ at $-1,1$. Choose the common sign of $P,R$ so that $R$ has positive leading coefficient $\ell$. Its two roots $\mathtt M$ are $m_0<-1$ and $-1<m<1$. Write $\mu=\operatorname{sgn} m$. In every list the roots $\kappa,\xi,\eta$ of $D_1,D_2,D_3$ satisfy
+\[
+ |\kappa|<1,\qquad \xi<-1,\qquad |\eta|<1,\qquad \operatorname{sgn}\eta=\mu .
+\]
+The two marks of any of $P,Q,S$ that has simple real roots lie on the same side of zero and below $1$. Between the two marks of $Q$ or $S$ there is no mark of its respective numerator $P$ or $R$. Unmarked double roots do not change signs. Thus $Q(0),S(0),Q(1),S(1)>0$. By (17), $P(1)<0$, so $[t^2]P=-r<0$, $P(0)<0$ and $\operatorname{sgn} R(0)=-\mu$.
+
+Write $L_i-1=T_{54}/T_{i5}$. After removing the common factors of $T_{i4},T_{i5}$, the numerator has precisely the split factors $D_i b_{ij}b_{ik}$ for $\{i,j,k\}=\{1,2,3\}$. Indeed $R_{45}$ is constant, and the reduced numerator and denominator are coprime since the six cross residuals are constant. Thus (3), (17) and the leading coefficients give
+\[
+ tQS-PR=(t-\kappa)BC,\quad X=\ell(t-\xi)C,\quad Y=-r(t-\eta)B . \tag{20}
+\]
+By (16) the coprime conjugate cubics $P\pm\mathrm i tQ$ each contain one of the conjugate roots of $C$ at least twice. The same applies to $R,S,B$. Write
+\[
+ P+\mathrm i tQ=\mathrm i(t-w)^2(t-e),\qquad
+ R+\mathrm i tS=\mathrm i(t-z)^2(t-e'). \tag{21}
+\]
+Thus $C=(t-w)(t-\bar w)$, $B=(t-z)(t-\bar z)$ and $|e|=p$, $|e'|=q$.
+
+\subhead{The half-planes}
+Put $f=P/(tQ)$. The quotient $(f+\mathrm i)/(f-\mathrm i)$ tends to $-1$ at both ends of the real line. For each numerator root $a$ in (21), the factor $(t-a)/(t-\bar a)$ has argument derivative $2\Im(a)/|t-a|^2$. Its integral is $2\pi\sgn\Im(a)$. Equivalently, count signed crossings of $1$. At a pole $b$ of order $j$ with $f\sim\rho(t-b)^{-j}$, the quotient is $1+(2\mathrm i/\rho)(t-b)^j+O((t-b)^{j+1})$. A simple pole contributes the sign of its residue and a double pole contributes zero. The two simple poles from $Q$, if present, have opposite residue signs by the lists. At zero the residue is negative. Thus $2\sgn\Im w+\sgn\Im e=-1$, so $w$ is below and $e$ above the real axis. The count for $R,S$ is $-\mu$.
+
+\cont{The sign of the inner root}
+
+Use $U,V>0$ and real $h,k$ to write
+\[
+ w=h-\mathrm i U,\qquad z=\mu(k-\mathrm i V),\qquad
+ W=h^2+U^2,\quad Z=k^2+V^2 .
+\]
+Comparing constant terms in the cubics gives $P(0)=-pW$, $R(0)=-\mu q Z$ and
+\[
+\begin{aligned}
+ e&=p(s+\mathrm i\gamma), & s&=2hU/W, & \gamma&=(U^2-h^2)/W,\\
+ e'&=\mu q(H+\mathrm i\delta), & H&=2kV/Z, & \delta&=(V^2-k^2)/Z .
+\end{aligned} \tag{22}
+\]
+Both $\gamma,\delta$ are positive by the half-plane count. Expanding the cubics, with $[t]$ denoting the linear coefficient, gives
+\[
+\begin{aligned}
+ r&=2U-p\gamma, & [t]P&=2h(p+U), & [t]Q&=-2h-ps,\\
+ \ell&=-\mu(2V-q\delta), & [t]R&=2k(q+V), & [t]S&=-\mu(2k+qH).
+\end{aligned}
+\]
+Since $m_0+m<0$, $[t]R>0$ and $k>0$. Now $u=-2ps$, $v=-2\mu qH$, so (19) gives $\operatorname{sgn} s=-\mu$.
+
+\subhead{Exclusion of $m>0$}
+At the two roots of $b_{23}$, $U_2^2-U_3^2$ vanishes to order at least two. By (17) and coprimality, $PS+RQ$ vanishes twice or more at $1$, and $PS-RQ$ twice or more at $-1$. Since these sums and differences are $(t-1)(X+Y)$ and $(t+1)(Y-X)$, respectively,
+\[
+ X(1)=-Y(1),\qquad X(-1)=Y(-1).
+\]
+If $m>0$, then $0<\eta<1$. Substituting the factorizations of $X,Y$ gives
+\[
+ \frac{B(1)}{B(-1)}
+ =\frac{1-\xi}{-1-\xi}\,\frac{1+\eta}{1-\eta}\,
+ \frac{C(1)}{C(-1)}
+ >\frac{C(1)}{C(-1)} .
+\]
+But $\Re z=k>0$ and $\Re w=h<0$, making the left ratio less than one and the right ratio greater than one. This excludes $m>0$.
+
+\cont{A coefficient bound when the inner root is negative}
+
+Suppose $m<0$. Now $s,H,h,k$ are positive. The constant and fourth-degree coefficients of $tQS-PR=(t-\kappa)BC$ give $\kappa=-pq$ and $\kappa=ps-qH-r\ell$. Comparing the linear coefficient in (18) and using (19) gives, in all,
+\[
+ pq=qH-ps+r\ell<1,\qquad r\ell=pq(pH-qs),\qquad
+ 4sH=p/q+q/p . \tag{23}
+\]
+Also $qH>ps$ since $b=2(qH-ps)=-2X(0)Y(0)/D(0)^2>0$ by $\xi<0$, $\eta<0$.
+
+Insert $Y=-r(t-\eta)B$ and $X=\ell(t-\xi)C$ into (17). Compare the constant and fourth-degree coefficients on each side. This gives
+\[
+\begin{aligned}
+ -qQ(0)&=r\eta=2h(p+U)-rqH+\ell,\\
+ pS(0)&=-\ell\xi=2k(q+V)-\ell ps-r .
+\end{aligned}
+\]
+The first cubic gives $Q(0)=2Up-\gamma W=pr+\gamma(p^2-W)$. Substitute this and $qH=pq+ps-r\ell$ in the first line. Using $2h(p+U)-rps=s\gamma(p^2-W)+2h\{U(1+\gamma)-p\gamma\}$ yields
+\[
+ (q+s)\gamma(W-p^2)=\ell(1+r^2)+2h\{U(1+\gamma)-p\gamma\} . \tag{24}
+\]
+In all the lists with $m<0$ every mark $\mathtt K$ lies below zero. Yet $P$ is strictly negative on $t\le0$ by its coefficients. Thus $P$ has no simple real root, so
+\[
+ \operatorname{disc} P=4U^2\big((p-U)^2+h^2-U^2\big)\le0 . \tag{25}
+\]
+As $h>0$, this gives $p<2U$. Hence $U(1+\gamma)-p\gamma>U(1-\gamma)>0$ and $W>p^2$. As $2U^2=(1+\gamma)W$, we obtain
+\[
+ r>p\big(\sqrt{2+2\gamma}-\gamma\big)\ge p .
+\]
+Consequently $2V=q\delta+\ell<q(\delta+pH-qs)$. The second line of the coefficient comparison, with $S(0)>0$, requires $2k(q+V)>p$.
+
+\subhead{Two bounded parameters}
+Put $y=\sqrt{p/q}$ and $a=k/V$. Since $0<s,H<1$ and $4sH\ge2$, both exceed $1/2$. The inequalities $pH>qs$, $qH>ps$ give $1/2<y^2<2$. Thus
+\[
+ 7/10<y<3/2,\qquad 0<a<1,\qquad
+ H=\frac{2a}{1+a^2},\qquad \delta=\frac{1-a^2}{1+a^2}.
+\]
+
+\cont{An exact bound on a rectangle}
+
+Since $pq<1$, we have $q<1/y$. Using $4sH=y^2+y^{-2}$ gives
+\[
+ \frac{2V}{q}<\delta+q(y^2H-s)<\delta+yH-\frac{y+y^{-3}}{4H}=:J .
+\]
+With $k=aV$ and $p=y^2q$ we conclude
+\[
+ 1<\frac{2k(q+V)}{p}<\frac{aJ(1+J/2)}{y^3}. \tag{26}
+\]
+We bound the right side on $720$ rectangles using rational arithmetic. For $21\le i<45$, $0\le j<30$, put
+\[
+ y_0=i/30,\quad y_1=(i+1)/30,\qquad
+ a_0=j/30,\quad a_1=(j+1)/30.
+\]
+On $[y_0,y_1]\times[a_0,a_1]$ with $a>0$, $H$ increases and $\delta$ decreases with $a$. Hence
+\[
+ J\le T:=\delta(a_0)+y_1H(a_1)-\frac{y_0+y_1^{-3}}{4H(a_1)} .
+\]
+Of the 720 rectangles, 131 have $T\le0$ and cannot meet $J>0$. On the other 589 rectangles the bound increases with $T$, since $T>0$. The largest bound occurs at $(i,j)=(27,21)$. The complete check in \texttt{end.py} gives
+\[
+ \max_{T>0}\frac{a_1T(1+T/2)}{y_0^3}
+ =\frac{10913385035385981580721}{12035785115970572140800}
+ <\frac{91}{100}. \tag{27}
+\]
+This contradicts the required strict lower bound of one and excludes $m<0$. As $m$ cannot be zero, the last profile with a missing pair is excluded.\finish
+
+\sect{The seventeen remaining profiles}
+
+Starting with 3,824 orders, the six profile proofs remove 738, the factor count removes 36 more and the two arguments for the last missing pair remove 8 and 112. All ten pair degrees in every remaining row are positive. This proves Theorem 1.
+
+\begin{center}\renewcommand{\arraystretch}{1.1}\begin{tabular}{r@{\quad}l@{\quad}l@{\quad}r}\toprule $d$&Profile&Residual degrees&Orders\\\midrule
+2 & \texttt{110001123222121} & \texttt{4200002002} & 66\\
+2 & \texttt{110002111122223} & \texttt{0022222000} & 32\\
+2 & \texttt{110002111222222} & \texttt{1111222000} & 156\\
+2 & \texttt{110002112121223} & \texttt{0131113000} & 114\\
+2 & \texttt{110002112221222} & \texttt{1220113000} & 284\\
+2 & \texttt{110002112222122} & \texttt{2111113000} & 224\\
+2 & \texttt{110002122212122} & \texttt{2202022000} & 712\\
+2 & \texttt{110002122222112} & \texttt{3111022000} & 348\\
+2 & \texttt{110002222222111} & \texttt{4111111000} & 180\\
+\midrule
+3 & \texttt{111001112112232} & \texttt{0201201011} & 8\\
+3 & \texttt{111001112122222} & \texttt{1110201011} & 84\\
+3 & \texttt{111001112212222} & \texttt{1200111020} & 144\\
+3 & \texttt{111001122211222} & \texttt{1300011110} & 152\\
+3 & \texttt{111001122212212} & \texttt{2200020020} & 342\\
+3 & \texttt{111001211222221} & \texttt{2100300110} & 12\\
+3 & \texttt{111001222222111} & \texttt{4100100110} & 16\\
+\midrule
+4 & \texttt{111101112112222} & \texttt{0110110011} & 56\\
+\bottomrule\end{tabular}\end{center}
+
+\subhead{Scope and reproduction}
+
+The counts for $d=2,3,4$ are 2,116, 758 and 56 orders, respectively. There are nine, seven and one profiles in these groups. The table gives necessary conditions. We have neither constructed a realization nor ruled out $v=19$.
+
+The archive contains the input, every excluded and retained word, and exact checks for the polynomial calculations. Run the commands in the README to verify the reduction. The proofs explain why the discrete tests apply.
+
+\subhead{Reference}
+
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.89 — Root Comparisons and Twenty-Five Candidate Profiles in Degree Nine for Five Binary Forms. SD Lab LLC. \bref{10.5281/zenodo.25361301}}
+\end{document}

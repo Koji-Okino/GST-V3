@@ -134,7 +134,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
-          python-version: '3.12'
+          python-version: ${{ contains(fromJSON('["v3.81","v3.82","v3.83","v3.84","v3.85","v3.86","v3.87","v3.88","v3.89","v3.90"]'), matrix.version) && '3.12.16' || '3.12' }}
 
       - name: Install dependencies
         run: |
@@ -167,6 +167,39 @@ jobs:
         run: |
           set -euo pipefail
           case "$GST_VERSION" in
+            v3.81)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              for name in local81 one81 moments81 recover81 doc81; do
+                python -B "code/$name.py" > "$out/$name.log"
+                cmp "results/$name.log" "$out/$name.log"
+                echo "$name matched"
+              done
+              python -B code/pdf_check.py
+              ;;
+            v3.82)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              for name in lattice82 arcs82 residue82 doc82; do
+                python -B "code/$name.py" > "$out/$name.log"
+                cmp "results/$name.log" "$out/$name.log"
+                echo "$name matched"
+              done
+              python -B code/pdf_check.py
+              ;;
+            v3.83|v3.84|v3.85|v3.86|v3.87|v3.88)
+              python -B "code/verify${GST_VERSION#v3.}.py"
+              ;;
+            v3.89)
+              python -B code/verify.py --pdf
+              python -B code/identities.py
+              ;;
+            v3.90)
+              python -B code/run.py
+              python -B code/documents.py
+              python -B code/regression.py
+              python -B code/pdf_check.py
+              ;;
             v3.91|v3.92)
               python -B code/run.py
               python -B code/documents.py
