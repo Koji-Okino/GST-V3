@@ -1,0 +1,218 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref}
+\DisableLigatures{encoding = T1, family = pcr}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.47 — Counting Minimizing Cost Traces Two Columns Beyond a Square},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25194705},pdfkeywords={Cost traces, Rectangular grids, Binomial products, Asymptotic enumeration, Binary words}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.47}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 16 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.08}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\definecolor{rust}{HTML}{A04422}
+\newcommand{\pat}[1]{\texttt{#1}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Pset}{\mathcal P}
+\newcommand{\T}{\mathcal T}
+\newcommand{\sig}{\sigma}
+\newcommand{\vct}{\boldsymbol u}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.47\par}
+{\sffamily\bfseries\color{ink}\fontsize{16}{21}\selectfont
+Counting Minimizing Cost Traces\\Two Columns Beyond a Square\par}
+\vspace{5pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25194705}\par}
+\subhead{Abstract}
+On a grid with two more columns than rows, each of $2^n$ minimal cost traces generates a family of minimizing traces, where $n$ is the number of rows minus two. These families differ in size. We encode their sizes by binary words and compute the limiting ratio of the mean family size to the size of one specified family. The ratio tends to $4e^{1/4}/\pi$, with a logarithmic correction. We also prove that the growth rate per cell remains $e$ whenever the difference between the two sides is sublinear in the shorter side.
+
+\subhead{What is counted?}
+Order the cells of $[a]\times[b]$ coordinatewise. A route grows an order ideal and an order filter from empty to full. Each move adds one cell to one set. The cost starts at $ab$, falls by one on the first addition of a cell and rises by one on its second. Routes distinguish both the chosen set and the cell. A cost trace records the costs from start to finish.
+
+A trace is \emph{minimizing} if its number of routes is the least positive one on the grid. A \emph{minimal} trace has a coordinatewise minimal list of first-addition counts before successive second additions. We count each distinct minimizing trace once.
+
+\panel{\key{Main result.} Write $a=n+2$, $b=a+d$ and let $M_{n,d}$ count minimizing traces. Let $S_j=M_{j,0}$ and $U_n=M_{n,2}$. Then
+\[
+ \frac{(n+1)U_n}{2^n S_{n+1}}
+ =\frac{4e^{1/4}}{\pi}\left(1-\frac{\log n}{2n}+O(n^{-1})\right).
+\]
+For all nonnegative integer sequences $d=o(n)$,
+\[
+ M_{n,d}^{1/((n+2)(n+d+2))}\longrightarrow e .
+\]}
+The square used in the ratio has side $a+1$, so its area exceeds that of the rectangle by exactly one cell. All logarithms are natural.
+
+\sect{The two choices at each return}
+\subhead{Counting input from GST v3.45}
+Let $n\ge1$ and $d\ge1$. By [1, Sections 1 and 4, Theorem 1], minimal lists correspond to paths from $(1,1)$ to $(a-1,b-1)$ with height $h=c-r$ in $[0,d]$ at point $(r,c)$. A column step $C$ increases $c$ and a row step $R$ increases $r$. Each path gives one disjoint family of minimizing traces. Its size is the product over departures of
+\[
+ \binom{L+m-2}{L-1},\qquad
+ L=\begin{cases}r&\text{after }C,\\ c&\text{after }R,\end{cases}
+ \qquad
+ m=\begin{cases}a-r&\text{before }C,\\ b-c&\text{before }R.\end{cases}
+\]
+At the start $L=1$. The terminal factor is one. Here $L$ is the number of closures in the block and $m$ is the rise to the next opening count. The first closure stays fixed. The other $L-1$ entries form a nondecreasing list with $m$ possible values.
+
+\subhead{Binary words when $d=2$}
+The first and last steps must be $C$. Between them, each departure from height one leads to height zero or two and forces an immediate return. Hence every path has the form
+\[
+ C\,E_1 E_2\cdots E_n\,C,\qquad E_k=CR\text{ if }b_k=0,\quad E_k=RC\text{ if }b_k=1.
+\]
+There are $2^n$ minimal traces. Write $W(b)$ for the family size of word $b$ and $N(b)$ for the number of adjacent occurrences of $01$ within the word. Set
+\[
+ B_j=\prod_{i=0}^j\binom ji,\qquad
+ x_k=\frac{(k+1)(n+1-k)}{k(n+2-k)},\qquad z=1+\frac1{n+1}.
+\]
+\panel{\key{Theorem 1.} For $n\ge1$ and every word of length $n$,
+\[
+ W(b)=W_0\,z^{N(b)}\prod_{k=1}^n x_k^{b_k},
+ \qquad W_0=\frac{B_nB_{n+1}}{n+1}=\frac{S_{n+1}}{n+1}.
+\]
+Consequently $U_n=W_0 Z_n$, where $Z_n=\sum_b z^{N(b)}\prod_k x_k^{b_k}$.}
+For $n=2$ the words $00,01,10,11$ give family sizes $6,6,8,6$, respectively. Thus four minimal traces account for all 26 minimizing traces on $4\times6$.
+
+\sect{Exact weights and a two-state recurrence}
+\key{Proof of Theorem 1.}
+At the $i$th return, including $i=0$ just after the first column step, the point is $(i+1,i+2)$. Divide its departure weight by $p_i=\binom ni$. The row of the following matrix is the incoming step and the column is the outgoing step, both in order $C,R$.
+\[
+ \begin{pmatrix}
+ 1 & (n+1)/(n+1-i)\\
+ (n+1)/(i+1)&(n+2)(n+1)/((i+1)(n+1-i))
+ \end{pmatrix}.
+\]
+Indeed the unscaled entries are $\binom ni,\binom{n+1}i,\binom{n+1}{i+1},\binom{n+2}{i+1}$ in row order. Only the incoming $C$ is used at $i=0$ and only the outgoing $C$ at $i=n$.
+
+The entries factor into a row multiplier for incoming $R$, a column multiplier for outgoing $R$, and an extra factor $z$ when both occur. This last case means that the preceding excursion was $CR$ and the next is $RC$, precisely an internal $01$.
+
+At the outer point of excursion $k$ the weight is $p_{k-1}$ for $CR$ and $p_k$ for $RC$, by the departure formula. For the all-zero word the height-one points contribute $B_n$ times the row multipliers for $i=1,\ldots,n$. Thus
+\[
+ W_0=B_n^2\prod_{i=1}^n\frac{n+1}{i+1}
+ =B_n^2\frac{(n+1)^n}{(n+1)!}=\frac{B_nB_{n+1}}{n+1}.
+\]
+Here $B_{n+1}/B_n=(n+1)^{n+1}/(n+1)!$ and $S_{n+1}=B_{n+1}B_n$ by [2, Proposition 1]. Changing excursion $k$ to $RC$ replaces its outer factor, adds the column multiplier at $i=k-1$ and removes the row multiplier at $i=k$. Apart from the already counted $01$ factors this gives
+\[
+ \frac{p_k}{p_{k-1}}\frac{n+1}{n+2-k}\frac{k+1}{n+1}=x_k .
+\]
+Multiplication proves the formula, including both ends.\finish
+
+\subhead{Summation with two running values}
+For fixed $n$, initialize $(u_1,v_1)=(1,x_1)$. For $2\le k\le n$ use
+\[
+ u_k=u_{k-1}+v_{k-1},\qquad
+ v_k=x_k(zu_{k-1}+v_{k-1}),\qquad Z_n=u_n+v_n.
+\]
+The two sums collect prefixes ending in zero and one. Only appending one to zero creates a new $01$. This takes $O(n)$ arithmetic operations after normalization, with no claim of constant bit cost.
+
+\sect{The contribution from single positions}
+\panel{\key{Theorem 2.} As $n\to\infty$,
+\[
+ \frac{Z_n}{2^n}=\frac{4e^{1/4}}{\pi}
+ \left(1-\frac{\log n}{2n}+O(n^{-1})\right).
+\]}
+\key{Proof.} Give the bits independent distributions with $\Pr(b_k=1)=q_k=x_k/(1+x_k)$. Expanding the finite expectation gives
+\[
+ \frac{Z_n}{2^n}=P_n\,\mathbb E[z^N],\qquad
+ P_n=\prod_{k=1}^n\frac{1+x_k}{2},\qquad N=N(b).
+\]
+This separates the contribution from single positions from that of adjacent pairs.
+
+\subhead{Single positions}
+Put $l=n+1-k$. Since $x_k x_l=1$, the product of all $x_k$ is one. In each factor we may therefore divide by $\sqrt{x_k}$ without changing the product. Direct multiplication gives
+\[
+ \frac{1+x_k}{2\sqrt{x_k}}
+ =\frac{2k+1}{2\sqrt{k(k+1)}}\frac{2l+1}{2\sqrt{l(l+1)}}
+ \left(1-\frac1{(2k+1)(2l+1)}\right).
+\]
+The product of the first two factors over all positions is
+\[
+ D_n=\prod_{k=1}^n\frac{(2k+1)^2}{4k(k+1)}
+ =\frac{(2n+1)^2}{n+1}\left(4^{-n}\binom{2n}n\right)^2
+ =\frac4\pi(1+O(n^{-1})).
+\]
+The last estimate follows by inserting the factorial formula of [2, Section 2], whose remainder is $O(1/n)$ because its integral kernel is bounded.
+
+Write $y_k=1/((2k+1)(2l+1))$. Partial fractions and reflection give
+\[
+ \sum_{k=1}^n y_k=\frac1{n+2}\sum_{k=1}^n\frac1{2k+1}
+ =\frac{\log n}{2n}+O(n^{-1})
+\]
+by integral comparison. Since $\max y_k=O(1/n)$, the sum of squares is $O(\log n/n^2)$. Expanding $\log(1-y_k)$ and then exponentiating yields
+\[
+ P_n=\frac4\pi\left(1-\frac{\log n}{2n}+O(n^{-1})\right).
+\]
+Here $(\log n)^2/n^2=O(1/n)$. It remains to estimate the expectation.
+
+\sect{The contribution from adjacent pairs}
+\subhead{Mean and variance}
+Let $\delta_k=q_k-1/2$. With $l=n+1-k$ we have
+\[
+ \delta_k=\frac{l-k}{2(2kl+k+l)},\qquad
+ |\delta_k|\le\frac14\left(\frac1k+\frac1l\right).
+\]
+Thus $\sum_k\delta_k^2=O(1)$ uniformly in $n$. Independence gives
+\[
+ \mathbb E N
+ =\sum_{k=1}^{n-1}(1-q_k)q_{k+1}
+ =\frac{n-1}{4}+\frac{\delta_n-\delta_1}{2}
+ -\sum_{k=1}^{n-1}\delta_k\delta_{k+1}
+ =\frac n4+O(1).
+\]
+The last sum is bounded by the sum of squares. Two indicators of $01$ are independent if their starting positions differ by at least two. At neighboring positions the events are mutually exclusive, so their covariance is nonpositive. In particular $\operatorname{Var}N\le(n-1)/4$.
+
+\subhead{A bounded exponential}
+Set $s=\log z=1/n+O(n^{-2})$. Then $0\le sN\le1$. Taylor's theorem about $s\mathbb E N$ makes the linear term vanish under expectation and gives
+\[
+ 0\le\mathbb E[e^{sN}]-e^{s\mathbb E N}
+ \le \frac e2 s^2\operatorname{Var}N=O(n^{-1}).
+\]
+Since $s\mathbb E N=1/4+O(n^{-1})$, we have $\mathbb E[z^N]=e^{1/4}(1+O(n^{-1}))$. Combining this with the preceding product proves Theorem 2.\finish
+
+\panel{\key{Corollary 3.} The ratio of the mean family size to the all-zero family size tends to $4e^{1/4}/\pi$. Equivalently,
+\[
+ U_n\sim\frac{4e^{1/4}}{\pi}\frac{2^n}{n+1} S_{n+1}.
+\]}
+The factor $2^n$ counts the choices of minimal trace. The additional constant measures the effect of the different family sizes. Although $z$ tends to one, dropping it would miss the factor $e^{1/4}$.
+
+\subhead{A numerical illustration}
+At $n=16{,}384$, the recurrence divided by two at each position gives $P_n\approx1.272845$ and $\mathbb E[z^N]\approx1.283959$. Their product is about $1.634281$, compared with the limit $1.634872$. These rounded values illustrate the proof.
+
+\sect{Growing differences between the sides}
+\panel{\key{Theorem 4.} For $1\le d\le n$,
+\[
+ B_n B_{n-d}\le M_{n,d}\le
+ \binom{2n+d}{n} B_{n+d}B_{n+2d}.
+\]
+If $d=d(n)\ge0$ is integral and $d=o(n)$, then $\log M_{n,d}/((n+2)(n+d+2))\to1$.}
+
+\key{Proof.} In the departure weight write $i=r-1$, $j=c-1$, $u=L-1$ and $v=m-1$. Then $i\le u\le j\le i+d$. The weight $\binom{u+v}u$ is nondecreasing in either argument.
+
+At row departures $i$ runs once through $0,\ldots,n-1$ and $v=n+d-j$. Thus $(u,v)$ lies coordinatewise between $(i,n-i)$ and $(i+d,n+d-i)$. Multiplying gives at least $B_n$ and at most $B_{n+2d}$, since the upper factors are distinct positions in that row of Pascal's triangle.
+
+At column departures $j$ runs once through $0,\ldots,n+d-1$ and $v=n-i$. The upper pair $(j,n+d-j)$ gives at most $B_{n+d}$ in product. For $d\le j\le n$ the lower pair $(j-d,n-j)$ gives precisely $B_{n-d}$ in product. All other factors are at least one.
+
+At least one path exists, for example $(CR)^n C^d$. At most $\binom{2n+d}n$ paths exist even without the height restriction. Summing proves the bounds.
+
+By [2, Proposition 1 and Section 4], $B_m^2=M_{m,1}$ and $2\log B_m=m^2-m\log m+O(m)$. Each product bound thus has logarithm $n^2+O(nd+n\log n)$ for $d=o(n)$, and the path factor adds at most $(2n+d)\log 2$. The area is asymptotic to $n^2$. The square case follows from $S_n=B_nB_{n-1}$, also covering sequences that return to zero.\finish
+
+\subhead{Finite checks and scope}
+All three finite checks use the counting formula of GST v3.45 [1]. The code checks 8,190 individual words for $1\le n\le12$, compares the two recurrences through $n=60$, and checks 253 pairs $1\le d\le n\le22$. The bounds do not settle the limit for a fixed aspect ratio greater than one.
+
+\subhead{References}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.45 --- Counting All Cost Traces with the Fewest Grid Routes. SD Lab LLC. \bref{10.5281/zenodo.25193233}\par
+[2] Okino, K. (2026). Generative Structural Theory v3.46 --- How Fast Do Minimizing Cost Traces Grow on Squares? SD Lab LLC. \bref{10.5281/zenodo.25194666}\par}
+\end{document}
