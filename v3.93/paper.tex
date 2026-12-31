@@ -1,0 +1,539 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=22mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{tikz}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.93 — A Forced Path of Linear Pair Factors in Degree Nine for Five Binary Forms},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25384311},pdfkeywords={Binary forms, Vandermonde products, Polynomial gcd, Split multiplicities, Vieta's formulas, Argument principle, Quadratic interpolation, Signed cyclic orders}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.93}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 20 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.055}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.93\par}
+{\sffamily\bfseries\color{ink}\fontsize{19}{23}\selectfont A Forced Path of Linear Pair Factors\\in Degree Nine for Five Binary Forms\par}
+\medskip
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25384311}\par}
+
+\subhead{Abstract}
+
+Let five distinct real binary forms of degree nine have gcd one and include the zero form. Suppose the gcd of their ten triple Vandermonde products has degree greater than 18. If three singleton factors are nonconstant, the four linear pair factors form a path on five vertices. Root sums exclude one triangle profile, and incompatible signs at a common quadratic factor exclude the other. Across all ten profiles, 66 integer certificates based on root sums exclude 256 of the 1,210 signed cyclic orders. The sign argument, a five-zero test and two tangency conditions bring the total to 338 distinct exclusions. Eight profiles and 872 orders remain.
+
+\subhead{The graph}
+
+Let $F_1,\ldots,F_5$ be distinct real binary forms of degree nine with one zero and gcd one. Set $T_{ij}=F_i-F_j$ and
+
+\[
+V=\gcd_{i<j<k}(T_{ij}T_{ik}T_{jk}),\qquad v=\deg V.\tag{1}
+\]
+
+At a root of $V$ the five values split into exactly two classes. Assign its full multiplicity to the smaller class. Write $d_i,m_{ij}$ for the degrees assigned to singleton $i$ and pair $ij$, and $d=\sum d_i$. Join $i$ to $j$ if $m_{ij}=1$.
+
+\panel{\key{Theorem 1.} If $v>18$ and $d=3$, the graph is a path. Its endpoints are exactly the labels with $d_i=0$. After relabelling, $d_1=d_2=d_3=1$ and the path is $4,2,1,3,5$. Every other pair factor is quadratic.}
+
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt,pt/.style={circle,fill=sea,draw=sea,text=white,minimum size=23pt,font=\sffamily\bfseries,inner sep=0pt},endpt/.style={pt,fill=white,text=ink}]
+\draw[ink,line width=1.3pt] (0,0)--(316,0);
+\foreach \x/\l/\style in {0/4/endpt,79/2/pt,158/1/pt,237/3/pt,316/5/endpt}{\node[\style] at (\x,0) {\l};}
+\foreach \x/\l in {39.5/K,118.5/F,197.5/G,276.5/N}{\node[text=sea] at (\x,10){$\l$};}
+\end{tikzpicture}\par
+{\small\sffamily Filled vertices have singleton degree one. Letters refer to (3).}
+\end{center}
+
+\subhead{Scope}
+
+Repeated roots are allowed. We take the catalogue in GST v3.92 [1] as input. Sections 1--5 prove the theorem. Sections 6 and 7 give additional exclusions. Among the 240 input orders with $d=3$, only 134 remain. The existence of a degree-nine example with $v=19$ is open.
+
+\sect{The input and the signs}
+
+Assume $v>18$. By [1, (3)] we have
+
+\[
+v=19,\qquad 2\le d\le3,\qquad d_i\in\{0,1\},\qquad 1\le m_{ij}\le5-d.\tag{2}
+\]
+
+Three distinct values would leave a nonzero triple product. One value would give a common root. Thus the split used on page one is defined at every complex projective root of $V$. Let $L_S$ collect all roots of class $S$, with multiplicities, and put $b_{ij}=L_{\{i,j\}}$. The factors are real and pairwise coprime. Profiles list their degrees in this order.
+
+\[
+\begin{array}{c|ccccc|cccccccccc}
+ &A&B&C&D&E&F&G&H&I&J&K&L&M&N&O\\ \hline
+ S&1&2&3&4&5&12&13&14&15&23&24&25&34&35&45
+\end{array}\tag{3}
+\]
+
+An edge $e=ij$ sees $S$ if $|S\cap e|=1$. For two labels on the same side of a split, a triple using one label on the other side shows that their difference vanishes to at least the order of $V$ there. Consequently
+
+\[
+T_e=R_e\!\!\prod_{|S\cap e|\ne1} L_S,\qquad q_e=\deg R_e=9-\!\!\sum_{|S\cap e|\ne1}\deg L_S.\tag{4}
+\]
+
+\subhead{Signed orders}
+
+Mark each real root of odd multiplicity once. Follow continuous representatives over a half-turn starting just before A. At a mark the five values are $u\mathbf1+z\mathbf1_S$. Use upper case for $z>0$ and lower case for $z<0$. Normalize the first A to be positive. A second half-turn reverses all signs since the forms have odd degree. We index marks from zero and input rows from one.
+
+\subhead{The three profiles for $d=3$}
+
+Theorem 1 and Section 8 of [1] give the following complete input for $d=3$. The middle column lists the linear pairs.
+
+\[
+\begin{array}{c|c|r}
+\mathtt{111001112122222}&12,13,14,23&16\\
+\mathtt{111001112212222}&12,13,14,24&2\\
+\mathtt{111001122212212}&12,13,24,35&222
+\end{array}\tag{5}
+\]
+
+The triangles in the first two rows have different singleton degrees on their vertices. We treat the second row first.
+
+\sect{Root sums at a marked point}
+
+For an integral vector $a=(a_1,\ldots,a_5)$ with $\sum a_i=0$, put $a(S)=\sum_{i\in S}a_i$. A split is invisible to this linear combination if $a(S)=0$. The local argument for (4) gives
+
+\[
+P_a=\sum_i a_i F_i=D_a\!\prod_{a(S)=0}L_S,\qquad r_a=9-\sum_{a(S)=0}\deg L_S.\tag{6}
+\]
+
+Indeed, modulo the full power of a split root the five forms are a common function plus a multiple of $\mathbf1_S$. At a visible mark, $P_a=z\,a(S)\ne0$. We only use combinations with at least one such mark, so $\deg D_a=r_a$.
+
+\subhead{The intervals containing residual roots}
+
+Between consecutive visible marks with signs $s,t$ of $P_a$, let $k$ count the intervening marks. The forced product changes sign $k$ times. The sign test forces a root of $D_a$ in that interval if
+
+\[
+t\ne(-1)^k s.\tag{7}
+\]
+
+Negate the first sign on closing the turn. If exactly $r_a$ intervals require roots, each contains one simple root and there are no other residual roots. Coincidence with an intervening invisible mark is allowed.
+
+\subhead{Lemma 2. A simultaneous linear bound}
+
+Place a mark of class $S_*$ at infinity, preserving order. Use only $a$ with $a(S_*)\ne0$. For $i\in S_*$ and $j\notin S_*$, put $z_*=[t^9](F_i-F_j)\ne0$. This difference is independent of the chosen labels. Define $\sigma_i=-[t^8](F_i-F_5)/z_*$. For every invisible class let $s_S$ be the sum of its finite roots with multiplicity. Vieta's formula gives the sum of the roots of $D_a$ as
+
+\[
+Z_a=\frac{\sum_i a_i\sigma_i}{a(S_*)}-\sum_{a(S)=0}s_S.\tag{8}
+\]
+
+The leading coefficient of $P_a$ is $z_*a(S_*)$, so no root has been lost. In the saturated case above, $Z_a$ is strictly between the sums of the left and right endpoints when $r_a>0$. Omit a bound if its endpoint sum is infinite. For $r_a=0$ use $Z_a=0$. All combinations use the same $\sigma_i$ and $s_S$. Subtract the marked roots from each $s_S$ and retain one variable for the remaining sum, real even for a conjugate pair.
+
+For instance, an order-three split with a single mark contributes that mark once and the remaining sum once. This covers a triple root, a simple root with a double root, and a simple root with a conjugate pair. No assertion on the signs of these unmarked sums is used.
+
+\sect{The two orders with triangle 124}
+
+Input rows 987 and 988 are $\mathtt{AbNhLcKgLNf}$ and $\mathtt{AFnlGkClHnB}$. They differ by reversing the half-turn about A and reversing the case of the other letters. Use the first word and put K, at position 6, at infinity. In the original indices the finite order is
+
+\[
+t_7<t_8<t_9<t_{10}<t_0<t_1<t_2<t_3<t_4<t_5.\tag{9}
+\]
+
+Write $Z_i$ for (8) in row $i$ below. The third column gives the nonconstant invisible factors. The fourth gives $a(24)$, since K represents 24. The final column gives the residual interval from (7), or a dash for degree zero.
+
+\[
+\begin{array}{c|rrrrr|c|r|c}
+ i&\multicolumn{5}{c|}{a}&\text{factors}&a(24)&\text{interval}\\ \hline
+1&0&0&0&1&-1&ABCFGJO&1&-\\
+2&0&0&1&-1&0&ABFILM&-1&-\\
+3&0&1&0&0&-1&ACGHLM&1&(-\infty,t_9)\\
+4&1&-1&0&0&0&CFMNO&-1&(t_4,+\infty)\\
+5&1&0&-1&1&-1&BGIMO&1&(t_4,t_5)\\
+6&1&0&0&-1&0&BCHJLN&-1&-\\
+7&1&0&1&-1&-1&BHIMN&-1&(t_8,t_{10})
+\end{array}\tag{10}
+\]
+
+\subhead{A certificate by addition}
+
+The intervals imply $E<0$, where
+
+\[
+\begin{aligned}
+ E={}&2Z_1-Z_2+(Z_3-t_9)+(t_4-Z_4)\\
+    &+(t_4-Z_5)-2Z_6+2(Z_7-t_{10}).
+\end{aligned}\tag{11}
+\]
+
+But substitution of (8) cancels all four coefficient variables and the unmarked sums for I, J, M and O. Collecting the remaining terms gives
+
+\[
+\begin{aligned}
+ E={}&2(t_8-t_7)+2(t_0-t_{10})+4(t_1-t_0)\\
+    &+4(t_2-t_1)+3(t_3-t_2)+4(t_4-t_3)>0 .
+\end{aligned}\tag{12}
+\]
+
+This excludes both words. The calculation uses the full multiplicity of each invisible factor, including a possible double real root.\finish
+
+\subhead{Extension to the catalogue}
+
+The archive gives 66 certificates of this form, including (11)--(12). They combine 634 bounds or equalities from (8) with 290 strict gap inequalities. They cover 256 distinct input rows after relabelling and reversal.
+
+\sect{Counting zeros on two branches}
+
+For a quartet of labels use its three perfect matchings. Let $P,Q,T$ be the products of the two pair factors in each matching. Expanding the identity among the three products of differences and cancelling common factors in (4) gives
+
+\[
+\mathcal A P^2-\mathcal B Q^2=\mathcal C T^2.\tag{13}
+\]
+
+The calligraphic letters are the corresponding products of residuals with signs. Indeed, a split with two quartet labels on each side contributes twice in just one matching. All other splits contribute equally in each matching. At a root of $T$, the four edges in $P,Q$ are visible. Hence $\mathcal A\mathcal B PQ$ is a unit there.
+
+\subhead{The case of two endpoints}
+
+We use [2, Sections 3--5] with $\deg(\mathcal A\mathcal B)=2$ and both roots real. Displace the two roots slightly along the real projective line to make them distinct and avoid split roots. Denote the new forms by $\mathcal A',\mathcal B'$. On the upper half-plane choose a square root and write
+
+\[
+S=\sqrt{\mathcal B'/\mathcal A'},\qquad f_\pm=P\pm S Q.\tag{14}
+\]
+
+The negative arc of the ratio is the cut. Take infinity on the positive arc away from all exceptional points. Let $\Delta$ be the change of argument of $f_+$ along the cut in units of $\pi/4$. With $m=\deg P$ and $\alpha=\deg\mathcal A$, the counts of zeros on the positive arc plus twice those in the upper half-plane are
+
+\[
+K_\pm=m+\alpha/2\pm\Delta/4.\tag{15}
+\]
+
+Here and below zeros count with multiplicity. The argument principle gives (15) since the large semicircle contributes $m\pi$ and each pole of the ratio contributes $\pi/2$ on an upper indentation [2, (16)].
+
+\subhead{Which zeros persist}
+
+Before displacement exactly one branch vanishes at a target root. Its order is at least twice the target multiplicity by (13). Fix the sign so that the displaced square root converges to the original one at one point in the upper half-plane. Analytic continuation gives local uniform convergence near every target, using reflection across the real axis at real targets. Rouché's theorem preserves the zero count in small disjoint disks about the targets. A real disk is symmetric, so each conjugate pair there counts twice. A real double root or a conjugate pair of $T$ thus costs at least four on a single branch. We never assume (13) after displacement.
+
+If two endpoints coincide, allow either order after displacement. An endpoint at an invisible mark may move to either side. A real target lies strictly inside the positive region before displacement, since $\mathcal B/\mathcal A=(P/Q)^2$ there. It stays outside the cut. Thus enumerating all separated orders with this property covers the limiting cases.
+
+\sect{The sixteen orders with triangle 123}
+
+For the first profile of (5), exchanging 2 and 3 and reversing the signed half-turn give four orbits of size four. Representatives are
+
+\[
+\mathtt{AFBhCGJ},\quad\mathtt{AFBhCkkGJ},\quad
+\mathtt{AFBJGCh},\quad\mathtt{AFBJGMMCh}.\tag{16}
+\]
+
+The factors $F,G,J$ are linear. The quadratic $O=b_{45}$ has no mark, hence has either a real double root or two conjugate roots. Fix its root $\omega$ in the closed upper half-plane. For $1\le i<j\le3$ use
+
+\[
+\begin{aligned}
+ P&=b_{i4}b_{j5},&Q&=b_{i5}b_{j4},&T&=b_{ij}b_{45},\\
+ \mathcal A&=R_{i4}R_{j5},&\mathcal B&=R_{i5}R_{j4},&
+ \mathcal C&=R_{ij}R_{45}.
+\end{aligned}\tag{17}
+\]
+
+Of the six cross residuals, only $R_{14},R_{25},R_{35}$ have positive degree, each one. Choose their square roots and those of the three constants once on the upper half-plane. Use the meromorphic functions
+
+\[
+D_i=\frac{b_{i4}\sqrt{R_{i4}}}{b_{i5}\sqrt{R_{i5}}},\qquad
+ \left(\frac{D_i}{D_j}\right)^2=\frac{\mathcal A P^2}{\mathcal B Q^2}.\tag{18}
+\]
+
+At $\omega$ and at the real root $r_{ij}$ of $b_{ij}$ the ratio $D_i/D_j$ is $+1$ or $-1$ by (13). Use upper boundary values at real points. A change of affine chart preserving orientation multiplies a chosen square root of the ratio by at most a common choice of sign after accounting for degrees. Thus agreement of the two signs is intrinsic. More explicitly, $P/Q$ and $\sqrt{\mathcal B/\mathcal A}$ have the same homogeneous degree, so their quotient on the upper half-plane is unchanged up to sign.
+
+\subhead{Opposite signs}
+
+We show on the next page that $\max K_\pm\le5$ in every case. Equal signs at the two points would assign both roots to the same branch, even after sufficiently small displacement in the sense of Section 4. It would need at least $4+2=6$ zeros. Consequently
+
+\[
+\frac{D_i(\omega)}{D_j(\omega)}
+ =-\frac{D_i(r_{ij})}{D_j(r_{ij})}.\tag{19}
+\]
+
+This also holds with $i,j$ interchanged. The choices of square roots must be common to all three comparisons.
+
+\cont{The cut counts and the product of signs}
+
+Number each gap by the preceding index. Formula (7) for the three linear residuals gives these allowed gaps, in the order of (16).
+
+\[
+\begin{array}{c|l|l|l}
+ &14&25&35\\ \hline
+1&1,2,3,4&2,3,4,5&6,0,1,2,3\\
+2&1,2,3,4&2,3,4&8,0,1,2,3\\
+3&4,5,6&3,4,5,6,0&5,6,0,1,2\\
+4&4&3,4,5,6,7,8,0&7,8,0,1,2
+\end{array}\tag{20}
+\]
+
+Insert the two relevant endpoints $a$ for $\mathcal A'$ or $b$ for $\mathcal B'$, allowing both orders in a shared gap. Retain just the endpoints and marks of $P,Q,T$. Start at the endpoint entering the cut, which must avoid the T mark. For 12 and 13, $(m,\alpha)=(3,2)$. For 23 it is $(4,1)$. The distinct lists give
+
+\[
+\begin{array}{r|c|l}
+ \Delta&(K_+,K_-)&\text{lists}\\ \hline
+ 0&(4,4)&\mathtt{aaTP,\ aPaT,\ aaPT,\ aaQQTP}\\
+ &&\mathtt{aPaQQT,\ aaPQQT,\ aQQPaT,\ aQQaPT}\\
+ -2&(4,5)&\mathtt{abT,\ baT,\ abPPT,\ baPPT}\\
+ &&\mathtt{abTQQ,\ bQQaT,\ baTQQ}\\
+ 2&(5,4)&\mathtt{bQaTQ}
+\end{array}\tag{21}
+\]
+
+To check (21), normalize $P,SQ$ positive just before entry. Start $\Delta=-1$ with $x=\operatorname{sgn} P=1$ and $y=\operatorname{sgn}\operatorname{Im}(SQ)$ equal to $1$ at entry $a$ or $-1$ at entry $b$. At P add $2xy$ and flip $x$. At Q add $-2xy$ and flip $y$. At exit add $xy$ for $a$ or $-xy$ for $b$ [2, (17)]. Even contacts change neither sign.
+
+\subhead{The contradiction}
+
+Take infinity just before A. In units of $\pi/2$ modulo four, the phases of
+
+\[
+\frac{D_1(r_{12})}{D_1(r_{13})},\qquad
+ \frac{D_2(r_{23})}{D_2(r_{12})},\qquad
+ \frac{D_3(r_{13})}{D_3(r_{23})}\tag{22}
+\]
+
+are $(-1,1,0)$ for the first two words and $(0,0,0)$ for the other two. Indeed a linear residual root traversed to the right contributes $-1$ to its square root from above, and an odd split root contributes $2$ to its factor. Subtract denominator phases. For example, from F to G in the first two words one crosses H and the root of $R_{14}$. From F to J one crosses the root of $R_{25}$ and zero or two K marks. The third ratio has phase zero by (20).
+
+Thus the product in (22) is positive. Regrouping at the three marks gives a product of three signs, hence $+1$. Multiplying (19) cyclically now gives $1=-1$ at $\omega$. Both triangles are excluded. The last row of (5) proves Theorem 1.\finish
+
+\sect{Five zeros on one branch}
+
+We now return to $d=2$. For profile $\mathtt{110002112121223}$ use (13) with
+
+\[
+P=b_{12}b_{34},\quad Q=b_{13}b_{24},\quad T=b_{14}b_{23},\quad
+ (\deg P,\deg Q,\deg T)=(4,3,2).\tag{23}
+\]
+
+Here $\mathcal A$ is constant, $\mathcal B$ is a product of two linear residuals and $\mathcal C$ is, up to sign, $R_{14}R_{23}$ of degree four. Require P to have no marks, so we may take $P\ge0$. The two T marks are distinct. Select a real root $c$ of $R_{23}$ or $R_{14}$ in an interval forced by (7). For $R_{14}$ a single forced interval suffices even though its degree is three.
+
+\subhead{Why the extra root counts}
+
+Every split in $P,Q$ is visible to either selected edge, so $P(c)Q(c)\ne0$. By (13), $\mathcal B/\mathcal A>0$ at $c$ and at both T marks. For small displacements all three points remain on the positive arc. Inside the cut, $f_+$ lies in the closed right half-plane and avoids zero. Both endpoint limits are positive since both endpoints are zeros of $\mathcal B'$ away from split roots. Hence
+
+\[
+\Delta=0,\qquad K_+=K_-=4.\tag{24}
+\]
+
+If the number of Q marks between each two consecutive samples among $\mathrm T,\mathrm T,c$ on the positive arc is even, all three require zeros of the same branch. Indeed $S$ has constant sign there in a continuous trivialization, and $P$ is positive at the samples. Through infinity the odd signs of $Q$ and $S$ cancel. The cost is at least $2+2+1=5$. If $c$ coincides with a target mark, (13) gives order at least three there. Use one disk for the combined multiplicity as in Section 4.
+
+\subhead{Exhausting the possible positions}
+
+Try every gap in each forced interval, both sides of any invisible mark and all orders within a gap. Start at either displaced endpoint and keep a list if the cut contains neither T nor $c$. Accept an exclusion only for a nonempty collection in which every list satisfies the parity condition. For instance, row 173 has word $\mathtt{AjHlGbO}$ and lists including $\mathtt{bQbTTc}$ and $\mathtt{bbTcTQ}$.
+
+Using $R_{23}$ first gives 60 words, then $R_{14}$ gives 12 more. The 72 rows have 690 lists counted separately by row, with 51 distinct strings. Of the 72 rows, 58 also have root-sum certificates. This leaves 14 additional exclusions.
+
+When $c$ is an invisible mark, it cannot be a Q mark by visibility. Moving its symbol just to either side preserves the parity test, including at a T mark. A displaced endpoint cannot approach $c$ arbitrarily closely for the fixed original configuration, because $\mathcal B(c)\ne0$. The enumeration therefore also covers coincident samples.
+
+\sect{Two tangencies on the path}
+
+For the last row of (5) use [1, Section 6]. Use the letters in (3) for forms. Choose the roots of K and N at zero and infinity, and the arc containing B, C, F and G as the positive axis. Choose the scale so the root of F is 1 before normalizing the factors. Denote the roots of B, C and G by $b,c,g$. Put
+
+\[
+\begin{aligned}
+ X&=p(t-1)(t-b),&Y&=q(t-g)(t-c),\\
+ H&=X+t,&I&=Y+t,\\
+ W&=LM=HI+XY,&S&=W-t^2=YH+XI .
+\end{aligned}\tag{25}
+\]
+
+In [1, (27)--(28)] replace $L,M$ by $\sqrt\lambda L,M/\sqrt\lambda$ since $\lambda>0$. Choose the common sign so $M(1)>0$. Then
+
+\[
+D=tIM-HL\ \propto\ AFGO,\qquad M(1)=1,\qquad |M(g)|=|H(g)|/\sqrt g.\tag{26}
+\]
+
+In all 222 words the numbers of H and I marks from either F or G to N are even, separately for each letter. Thus $p,q,H(g),I(1)>0$ by $H(1)=1$ and $I(g)=g$. Require also even counts of M from F and from G to N. This gives $M(g)>0$ and $m=[t^2]M>0$. Indeed all these factors are nonzero at the relevant endpoints, and only odd real roots change signs.
+
+\subhead{Ratios of differences}
+
+The identities of [1, (21)--(27)] give
+
+\[
+\frac{T_{25}}{T_{45}}=\frac{HW}{XS},\quad
+ \frac{T_{34}}{T_{45}}=-\frac{IW}{YS},\quad
+ \frac{T_{15}}{T_{45}}=\frac{tIM}{D},\quad
+ \frac{T_{14}}{T_{45}}=\frac{HL}{D}.\tag{27}
+\]
+
+For clarity, in the notation of [1] the original factors are $H_0=\eta u_0 H$, $I_0=-\eta v_* I$, $X_0=u_0 X$ and $Y_0=v_* Y$. The two equations in [1, (23)] become $c_0JO=\eta u_0v_* S$ and $c_0L_0M_0=\rho u_0v_* W$. Substitution gives the first two ratios. The signs can also be checked at the endpoints. At the root of K we have $T_{25}=T_{45}$, and at the root of N we have $T_{34}=-T_{45}$. At both endpoints $W/S=1$. The two terms of $D$ come from $T_{15}-T_{14}=T_{45}$ after dividing out the same factor.
+
+The roots 1 and $g$ of $T_{45}$ are simple since $T_{45}$ is proportional to $ABCJOFG$. By (4), $T_{12}(1)=T_{13}(g)=0$. Thus $T_{12}/T_{45}$ is regular at 1 and $T_{13}/T_{45}$ is regular at $g$.
+
+Here $S$ is a nonzero multiple of $JO$, so $S(1)S(g)\ne0$. The zeros of $X$ at 1 and $Y$ at $g$ are simple. In particular, regularity gives a condition on the first derivative in addition to the values already used in [1].
+
+\cont{Interpolation of a quadratic factor}
+
+Subtract the appropriate ratios in (27). The denominators $DXS$ and $DYS$ vanish to order two at 1 and $g$, respectively. The numerators therefore vanish at least twice. Divide them by $M$ and $L$, respectively, which are units there. Use $HW-XS=tI(2H-t)$ and $IW-YS=tH(2I-t)$ to obtain
+
+\[
+\begin{aligned}
+ (t-1)^2&\mid tIXS-DHL=H^2L^2-t^2I^2(2H-t),\\
+ (t-g)^2&\mid HYS+DIM=t\{I^2M^2-H^2(2I-t)\}.
+\end{aligned}\tag{28}
+\]
+
+Define
+
+\[
+z=\sqrt g,\quad h=g-1,\quad U=H(g)/g,\quad V_0=I(1),\quad a=X'(1).\tag{29}
+\]
+
+At 1 the first tangency gives $L'/L=1/2+I'/I$ by logarithmic differentiation. Since $W'(1)=V_0+I'(1)+a(2V_0-1)$, this determines $M'(1)$. At $g$ the second tangency gives $M'/M=H'/H-1/(2g)$. Each factor divided out is nonzero by coprimality and the endpoint values in (25). With $M(g)=zU$ we have
+
+\[
+M'(1)=\tfrac12+a(2-1/V_0),\qquad
+ M'(g)=\{H'(g)-U/2\}/z.\tag{30}
+\]
+
+The secant slope of a quadratic is the mean of the two endpoint derivatives. Apply this first to $H$, giving $H'(g)=2(gU-1)/h-1-a$. For $M$ use the secant and Taylor identities
+
+\[
+2(zU-1)=h\{M'(1)+M'(g)\},\qquad zU-1=hM'(1)+h^2m.\tag{31}
+\]
+
+Set $u=U-1$, $v_0=V_0-1$, $\alpha=(z-1)^2$, $k=z^2-z+1$ and $\delta=(2z-1)V_0-z$. Substitution in the first equation gives the first line below after cancelling $z-1\ne0$. Substitute that line in the second equation, then eliminate $a\delta$. This gives
+
+\[
+\begin{aligned}
+ u&=\frac{\alpha}{z+1}+\frac{2a\delta}{V_0},\\
+ 2h^2m&=\frac{2a}{V_0}(\alpha+2kv_0)+\frac{\alpha(z-1)}{z+1},\\
+ 2h^2\delta m&=\alpha(u-v_0)+2kuv_0 .
+\end{aligned}\tag{32}
+\]
+
+No division by $\delta$ is required.
+
+\cont{Three impossible orders}
+
+For this page assume the parity conditions on the preceding pages. In particular $p,q,m,U,V_0$ are positive. The signs for the three arguments follow from
+
+\[
+a=p(1-b),\qquad u=p(g-1)(g-b)/g,\qquad v_0=q(1-g)(1-c).\tag{33}
+\]
+
+\subhead{Case 1. Both B and C follow G}
+
+Suppose $1<g<\min(b,c)$. Then $z>1$ and $u<0<v_0$. Hence $\delta=(z-1)+(2z-1)v_0>0$. The last line of (32) has a positive left side and a negative right side.
+
+\subhead{Case 2. F lies between C and B}
+
+Suppose $\max(c,g)<1<b$. Then $z<1$, $a<0$ and $v_0>0$. Both terms on the right of the second line of (32) are negative, contradicting $m>0$.
+
+\subhead{Case 3. B lies between G and F}
+
+Suppose $g<b<1<c$. Then $0<z<1$, $a>0$, $u>0$ and $-1<v_0<0$. Now $\delta=-(1-V_0)z+V_0(z-1)<0$. The first line of (32) gives $0<u<\alpha/(z+1)$. For fixed $u,z$, the last right side is affine in $v_0$. Its values at $0$ and $-1$ are
+
+\[
+\alpha u>0,\qquad \alpha-(z^2+1)u>0,\tag{34}
+\]
+
+since $z^2+1<z+1$. This contradicts the negative left side.\finish
+
+\subhead{Reading the 222 orders}
+
+Read the positive arc from K to N. The exchange $(2\,3)(4\,5)$ reverses the arc and interchanges B with C, F with G, H with I and L with M. Checking both labellings gives the following disjoint exclusions. Only B, C, F and G are shown after the parity check.
+
+\[
+\begin{array}{c|cc|r}
+ &\text{direct}&\text{exchanged}&\text{total}\\ \hline
+ 1&\mathtt{FGBC}\ (10)&\mathtt{BCFG}\ (10)&20\\
+ 2&\mathtt{GCFB}\ (18)&\mathtt{CGBF}\ (18)&36\\
+ 3&\mathtt{GBFC}\ (8)&\mathtt{BGCF}\ (8)&16
+\end{array}\tag{35}
+\]
+
+Four words with arcs $\mathtt{GOMLBFALMOC}$ or $\mathtt{BOLMAGCMLOF}$ fail the required parity for the relevant labelling in Case 3. They are omitted. Among the 72 exclusions, 16 already have root-sum certificates.
+
+\sect{Eight remaining profiles}
+
+The columns below count orders in the input, orders excluded by at least one test, and orders left. The residual degrees follow the order F through O in (3).
+
+\begin{center}\small\begin{tabular}{@{}cllrrr@{}}\toprule
+$d$ & Profile & Residual degrees & Input & Out & Left\\\midrule
+2 & \texttt{110001123222121} & \texttt{4200002002} & 62 & 14 & 48\\
+2 & \texttt{110002111122223} & \texttt{0022222000} & 20 & 4 & 16\\
+2 & \texttt{110002111222222} & \texttt{1111222000} & 60 & 24 & 36\\
+2 & \texttt{110002112121223} & \texttt{0131113000} & 86 & 84 & 2\\
+2 & \texttt{110002112221222} & \texttt{1220113000} & 176 & 52 & 124\\
+2 & \texttt{110002122212122} & \texttt{2202022000} & 526 & 54 & 472\\
+2 & \texttt{110002122222112} & \texttt{3111022000} & 40 & 0 & 40\\
+\midrule
+3 & \texttt{111001112122222} & \texttt{1110201011} & 16 & 16 & 0\\
+3 & \texttt{111001112212222} & \texttt{1200111020} & 2 & 2 & 0\\
+3 & \texttt{111001122212212} & \texttt{2200020020} & 222 & 88 & 134\\
+\midrule & Total && 1,210 & 338 & 872\\\bottomrule\end{tabular}\end{center}
+
+\subhead{Overlaps}
+
+Let $V_s$ be the set covered by the root sums, $T_s$ the sixteen orders of Section 5, $F_s$ the exclusions of Section 6 and $P_s$ those of Section 7. The last three sets concern different profiles. Subtracting their intersections with $V_s$ gives the following count.
+
+\[
+\begin{array}{c|rrr}
+ &\text{total}&\text{already counted}&\text{new}\\ \hline
+ V_s&256&0&256\\
+ T_s&16&4&12\\
+ F_s&72&58&14\\
+ P_s&72&16&56\\ \hline
+ &&&338
+\end{array}\tag{36}
+\]
+
+Of the 256 orders in $V_s$, 218 have $d=2$ and 38 have $d=3$. In particular, the path contributes $222-32-72+16=134$ remaining orders. Altogether
+
+\[
+\begin{array}{c|rrr}
+ d&\text{input}&\text{excluded}&\text{left}\\ \hline
+ 2&970&232&738\\
+ 3&240&106&134\\ \hline
+ &1210&338&872
+\end{array}\tag{37}
+\]
+
+The two orders left in the fourth row are $\mathtt{AjOgBhL}$ and $\mathtt{AlHbGoJ}$. They are related by signed reversal. None of the eight remaining profiles is asserted to occur.
+
+\cont{Reproducing the calculation}
+
+\subhead{Input and scope}
+
+The two input tables are the output of [1]. The verifier checks their digests, the split and residual degrees, the multiplicity available for every mark and the counts by profile. We use the completeness of those tables as a result of [1]. The graph theorem uses only the three rows of (5) and their signed orders.
+
+\subhead{Root-sum certificates}
+
+Each line of \texttt{data/vieta.jsonl} gives an input row, profile, word, list of covered rows, pole index, and weighted terms. A positive integer multiplies each term. An integer tag $i$ means $t_i-t_{i+1}<0$, with indices taken cyclically and neither endpoint at the pole. A tag $(a,s)$ with $s=1$ means $Z_a$ minus the sum of the right endpoints. For $s=-1$ use the sum of the left endpoints minus $Z_a$. Both expressions are strictly negative for positive residual degree and zero for degree zero.
+
+All coefficients must cancel, with at least one strict term. One verifier uses the positions themselves and the other uses consecutive gaps. The search used linear programming. Verification uses only integer and rational arithmetic.
+
+The optional search tries primitive vectors with $|a_i|\le2$ and $0\le r_a\le7$. For each pole it seeks nonnegative multipliers annihilating every variable, with the sum on strict rows set to one. Clear denominators and check the resulting integer identity. Only certified exclusions are used.
+
+\subhead{Symmetry and output}
+
+Use every permutation preserving the profile, in both traversal directions. Rotate to start at the singleton A. Reverse the case of the moved prefix, then reverse all cases if necessary to start with upper case. The resulting orbit, intersected with the input, must equal the supplied list of rows.
+
+Run \texttt{python3 -B code/run.py} from the archive root. It checks both expansions of all 66 certificates, reconstructs the branch and path tests, and compares eight tables. The file \texttt{results/index.txt} gives every applicable exclusion from the four sets for each excluded input row. The two output lists partition the input.
+
+\subhead{References}
+
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.92 — Linear Pair Graphs in Degree Nine for Five Binary Forms. SD Lab LLC. \bref{10.5281/zenodo.25384283}}
+
+{\small [2] Okino, K. (2026). Generative Structural Theory v3.91 — At Most Three Nonconstant Singleton Factors in Degree Nine for Five Binary Forms. SD Lab LLC. \bref{10.5281/zenodo.25384244}}
+
+\end{document}
