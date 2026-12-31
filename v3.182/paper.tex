@@ -1,0 +1,548 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=29mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{colortbl}
+\usepackage[protrusion=false]{microtype}
+\usepackage{booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.182 — Residual Degree at Least Six for Real Binary Forms of Degree Fifteen at Gap Six},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25741470},pdfkeywords={Binary forms, Residual degree, Rational maps, Reconstruction, Resultants, Numerical semigroups, Laurent coefficients}}
+% Preserve large parentheses when the PDF is copied as text.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.182}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 30 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{8pt}\setlength\emergencystretch{1.5em}\linespread{1.23}\raggedbottom\renewcommand{\arraystretch}{1.14}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{\mbox{DOI #1}}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Res}{\operatorname{res}}
+\hyphenation{dif-fer-en-tial real non-ic non-ics}
+\setcounter{MaxMatrixCols}{13}\begin{document}
+\righthyphenmin=3\relax\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax
+% Keep the cases delimiters when copying text.
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{floorleftbigg}{230A}
+\pdfglyphtounicode{floorrightbigg}{230B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\disc}{\operatorname{disc}}
+\frenchspacing
+{\sffamily\bfseries\large\color{sea}Generative Structural Theory v3.182\par}
+\medskip
+{\sffamily\bfseries\LARGE\color{ink}\raggedright Residual Degree at Least Six for Real Binary\\Forms of Degree Fifteen at Gap Six\par}
+\medskip
+Koji Okino $\cdot$ SD Lab LLC\quad 30 December 2026\\
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\quad \bref{10.5281/zenodo.25741470}
+\begingroup\linespread{1.08}\selectfont\subhead{Abstract}
+
+Let five distinct binary forms of degree n in characteristic zero include zero and have gcd one. Suppose their differences span four dimensions. Write d for the degree of the gcd of their ten triple Vandermonde products and g for 7n minus 3d.
+
+For real forms of degree fifteen with g equal to six, we prove that the residual degree is at least six. In the last possible profile of residual degree four, a quintic map would have a nonreal pole to the left of the mean real part of its four nonreal zeros. A product of pairwise sums of translated poles rules this out.
+
+For binary nonics with d equal to 18, we lower the bound on the number of completions from seven to six in eight choices of five quadratic records. For three further choices we obtain a necessary resultant identity.
+
+We also prove independence of the fourth Laurent coefficient at gaps above the larger exponent when the exponents have a common divisor greater than one and the smaller exponent is at least five. For coprime exponents we give recurrences and a counterexample at a mixed difference.
+
+\subhead{Keywords}\raggedright
+Binary forms, Residual degree, Rational maps, Reconstruction, Resultants, Numerical semigroups, Laurent coefficients
+\par\endgroup
+\subhead{Guide to the results}
+\begingroup\linespread{1.04}\small\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lr@{}}
+\toprule
+\key{Section} & \key{Main conclusion} & \key{Pages}\\
+\midrule
+1\quad Real forms & Exclusion at residual degree four & 2--6\\
+2\quad Five records & Eight improved bounds and a square resultant & 7--12\\
+3\quad Laurent series & The fourth coefficient at a gap & 13--17\\
+\bottomrule
+\end{tabular*}\endgroup
+\sect{Residual degree in degree fifteen}
+
+Let $F_1,\ldots,F_5$ be distinct real binary forms of degree $n$ including zero. Assume gcd one and a four-dimensional span of differences $d_{ij}=F_i-F_j$. Count roots over the complex numbers. Put
+\[
+ d=\deg\gcd_{i<j<k}(d_{ij}d_{jk}d_{ki}),\qquad g=7n-3d .\tag{1}
+\]
+At a root of this gcd there are exactly two blocks of equal values. Three distinct values would give a nonzero product and a single value would contradict primitivity. Index each split by its smaller block $s$. Let $P_s$ be the gcd of the differences internal to the two blocks taken together. At a mark the least internal order gives the order of the triple gcd by adjoining one label from the opposite block. Thus $d$ is the sum of the split degrees.
+
+Remove from each $d_{ij}$ all factors $P_s$ for which $i,j$ are in the same block, obtaining $Q_{ij}$. Put $A=\sum_i\deg P_i$. Each singleton accounts for six internal differences and each pair for four. Hence
+\[
+ \begin{gathered}
+ E=\sum_{i<j}\deg Q_{ij}=10n-6A-4(d-A),\\
+ g=6\ \Longrightarrow\ A=n/3+4-E/2 .
+ \end{gathered}\tag{2}
+\]
+A profile lists the five singleton degrees and then the ten pair degrees in lexicographic order. We count profiles up to relabelling.
+
+\panel{\key{Theorem 1.} If $n=15$ and $g=6$, then $6\le E\le12$. There remain at most 262 profiles, of which twelve have $E=6$.}
+
+By [6, Theorem 1] we have $4\le E\le12$. Since $E$ is even it suffices to exclude $E=4$. By [2, Theorem 2] the only remaining profile is \texttt{111224422422330}. We use two consequences of the real order and the ramification in [1]. The key step will be a bound for the real parts of both conjugate pairs of poles of a quintic.
+
+\cont{One map from the last profile}
+
+Assume this profile occurs. In the coordinates of [1, (30)--(33)], write $M=P_{34}$ and $N=P_{35}$. These are cubics, each with one real root, respectively $b$ and $a$. Write $X,Y$ for the real parts of their respective conjugate pairs. The first quintic of [1] has the form
+\[
+ Z(t)\sim\frac{M(t)(t^2+ct+d_0)}{N(t)(t^2+s)},\qquad
+ a<0<b,\qquad 0<c/2<X<Y<b .\tag{3}
+\]
+Here $\sim$ means up to nonzero scale, $s>0$ and $4d_0>c^2$. The scale is the one in [1] with $Z'(b)>0$. Its value $\lambda$ at infinity is positive, since $b$ is its last real zero or pole.
+
+By [1, (35)--(36) and their proofs], there are real $A_0,B_0,H$ with $u=A_0-B_0>0$, $H>0$ and
+\[
+ \frac{Z-\mathrm i}{Z+\mathrm i}
+ =\frac{\lambda-\mathrm i}{\lambda+\mathrm i}
+ \left(\frac{t-\alpha}{t-\bar\alpha}\right)^3
+ \left(\frac{t-\beta}{t-\bar\beta}\right)^2,\quad
+ \alpha=A_0+2\mathrm i H,\quad\beta=B_0-3\mathrm i H .\tag{4}
+\]
+The signs follow from the orientation in [1]. The signed count over zero is $+1$, equal to $\operatorname{sgn}H$ in (4). The logarithmic derivative at $b>C_1$ then gives $Hu>0$, where $C_1$ is the finite real critical point.
+
+Set $\mu=(3A_0+2B_0)/5$, $T=5(t-\mu)/u$, $h=5H/u$, $p=h^2$ and $z=1+\mathrm i h$. Define real polynomials $R,I$ by
+\[
+ \begin{aligned}
+ P(T)&=(T-2z)^3(T+3z)^2=R(T)+\mathrm i h I(T)\\
+ &=T^5-15z^2T^3+10z^3T^2+60z^4T-72z^5 .
+ \end{aligned}\tag{5}
+\]
+Solving (4) gives
+\[
+ Z=\frac{\mathcal N}{\mathcal D},\qquad
+ \mathcal N=\lambda R+hI,\qquad \mathcal D=R-\lambda hI .\tag{6}
+\]
+The polynomials $P,\bar P$ have disjoint roots, so there is no cancellation. Both root sums in $T$ are zero. In the original coordinate the denominator therefore gives $5\mu=a+2Y$, so $a<\mu<b$. The numerator gives $5\mu=b+2X-c$.
+
+\cont{A bound for the two pairs of poles}
+
+\panel{\key{Proposition 1.} In (5)--(6) let $h,\lambda>0$. Suppose the only real roots of $\mathcal N,\mathcal D$ are simple and equal to $4w>0$ and $r<0$, respectively. Then every nonreal root of $\mathcal D$ has real part strictly greater than $-w$.}
+
+\key{Proof.} For $T\ge0$ the monic $\mathcal D$ is positive. Also $\mathcal N(0)<0$. Direct evaluation gives
+\[
+\begin{aligned}
+ \mathcal D(2)&=-240p^2-8\lambda h p(25-9p)>0,\\
+ hI(0)&=\frac{\mathcal N(0)-\lambda\mathcal D(0)}{1+\lambda^2}
+ =-72h(p^2-10p+5)<0 .
+\end{aligned}\tag{7}
+\]
+Thus $p>25/9$ and then $p>5+2\sqrt5>9$. For $T\ge4w$ we have $(1+\lambda^2)R=\mathcal D+\lambda\mathcal N>0$. As $R(4)=392-240p-120p^2<0$, we get $w>1$.
+
+Translate the poles by $w$. Since $hI(4w)=-\lambda R(4w)$, the polynomial with these translated roots is
+\[
+\begin{aligned}
+ D(t)&=R(t-w)R(4w)+pI(t-w)I(4w)=R(4w)\mathcal D(t-w)\\
+ &=a_5t^5+a_4t^4+a_3t^3+a_2t^2+a_1t+a_0,\quad a_5=R(4w)>0 .
+\end{aligned}\tag{8}
+\]
+For its roots $\rho_i$, with multiplicities, use
+\[
+\begin{aligned}
+ \Delta&=(a_4a_3-a_5a_2)(a_2a_1-a_3a_0)-(a_4a_1-a_5a_0)^2\\
+ &=a_5^4\prod_{i<j}(\rho_i+\rho_j).
+\end{aligned}\tag{9}
+\]
+Indeed the first line is minus the resultant of $a_5v^2+a_3v+a_1$ and $a_4v^2+a_2v+a_0$. For a monic polynomial it vanishes when two roots are opposite, since their square is a common root, also for a double zero. Its degree in the roots is ten. The ten linear factors exhaust it, and $(t+1)^5$ fixes the constant at one.
+
+\cont{The positive coefficient certificate}
+
+Exact expansion of (5), (8) and (9) yields
+\[
+ \Delta=8192\,a_5\big((2w-1)^2+p\big)^6 F(w-1,p-9) .\tag{10}
+\]
+Here $F(x,y)=\sum_{i+2j\le13} f_{ij}x^iy^j$. The table gives $f_{ij}$ by row $i$ and column $j$, with blank entries zero.
+
+\begingroup\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrrr@{}}
+\toprule
+$i$ & 0 & 1 & 2 & 3 & 4 & 5 & 6\\\midrule
+0 & 202214745000 & 82208659500 & 13459179150 & 1131934345 & 51349284 & 1186650 & 10935\\
+1 & 748606968000 & 288783157200 & 44807167740 & 3583263724 & 156145095 & 3534435 & 32805\\
+2 & 863190770400 & 281446726560 & 34779831264 & 2021039184 & 54360000 & 523665 & \\
+3 & 679357876480 & 198708207864 & 21763577148 & 1143861770 & 30807765 & 384750 & \\
+4 & 389489014264 & 101029975332 & 9300683994 & 375459515 & 5977980 &  & \\
+5 & 178208999616 & 41867409672 & 3343763160 & 113171610 & 1436868 &  & \\
+6 & 63991729024 & 13264713984 & 836180040 & 17524228 &  &  & \\
+7 & 18272500096 & 3329063040 & 164000928 & 2288728 &  &  & \\
+8 & 3981348864 & 601913088 & 18567936 &  &  &  & \\
+9 & 675934208 & 82120704 & 1511808 &  &  &  & \\
+10 & 86239232 & 7025664 &  &  &  &  & \\
+11 & 8798208 & 411648 &  &  &  &  & \\
+12 & 622592 &  &  &  &  &  & \\
+13 & 32768 &  &  &  &  &  & \\
+\bottomrule
+\end{tabular*}\par\endgroup
+
+For a direct check, \texttt{poles182.py} divides (9) in $\mathbb Z[w,p]$ and shifts the quotient. The sum of the 56 coefficients is $4296583719512$. Alternatively, \texttt{grid182.py} interpolates the quotient using the Sylvester determinant and checks (10) at $0\le x\le30$, $0\le y\le15$ integral. Both sides have weight at most 30 for weights $1,2$ on $w,p$, since $a_i$ has weight at most $10-i$. The grid therefore certifies the identity by univariate interpolation twice. The actual degrees of $\Delta$ in $w,p$ are $30,14$.
+
+On the grid the divisor $8192\,a_5((2w-1)^2+p)^6$ never vanishes. At $w=1$ we have $a_5=R(4)<0$. At $w\ge2$ direct expansion of $R(4w)$ in $w-2,p-9$ gives twelve positive coefficients with constant term $68256$. This verifies all 496 divisions.
+
+For the poles in Proposition 1 we have $a_5=R(4w)>0$ by (8). Together with $w>1$ and $p>9$, this gives $\Delta>0$ by (10). Let $L,U$ be the real parts of the two conjugate pairs before translation. Apart from $2(L+w)$ and $2(U+w)$, the pair sums in (9) occur in conjugate pairs. Their product is nonnegative. Hence $(L+w)(U+w)>0$. Since $L+U=-r/2>0$, both shifted real parts are positive. \finish
+
+\cont{Exclusion and the new boundary}
+
+Return to (3). The pole pair from $t^2+s$ has real part $L=-5\mu/u$ in $T$, and the real zero has coordinate $4w=5(b-\mu)/u$. Since $a<\mu<b$, Proposition 1 applies. But the numerator root sum gives
+\[
+ L+w=\frac{5}{4u}(b-5\mu)=\frac{5}{4u}(c-2X)<0 .\tag{11}
+\]
+This is impossible. It excludes the last profile at residual degree four and proves the degree bound of Theorem 1.
+
+\subhead{Counting profiles}
+Start with the 454 candidates in [1], retaining the same conventions as in [2]. The script \texttt{census182.py} checks the split sums and all ten residual degrees from the input rows, removes the one excluded profile and gives the following counts. The row for degree twelve uses [5, Theorem 1].
+\[
+ \begin{array}{c|rrrrr|r}
+ &E=4&6&8&10&12&\text{total}\\\hline
+ n=12&0&0&54&57&80&191\\
+ n=15&0&12&37&165&48&262\\\hline
+ \text{total}&0&12&91&222&128&453
+ \end{array}\tag{12}
+\]
+This proves the remaining assertions of Theorem 1. \finish
+
+There are 49 candidates with $A\ge5$ and 404 with $A<5$. The new boundary consists of 54 profiles in degree twelve with $A=4$ and twelve in degree fifteen with $A=6$. These are necessary degree data. Existence at either boundary remains open.
+
+\subhead{Scope of the pole test}
+In the original coordinates Proposition 1 puts every nonreal pole strictly to the right of $(5\mu-b)/4$. This is the mean of the real parts of the four nonreal zeros. The information from the second map in [1] enters through (3). Once that order is known, the first map alone yields the contradiction.
+
+\sect{Eight choices of five quadratic records}
+
+Consider five distinct binary nonics including zero with gcd one and rank four over an algebraically closed field of characteristic zero with triple gcd degree $18$. Fix the profile, labels and source coordinates. Prescribe a quadratic divisor of the split factor at each of five distinct splits. Count geometric completions up to common translation and scale as in [1, Section 3]. Retain the IDs of [1, (48)].
+
+\panel{\key{Theorem 2.} For each of the following choices every assignment of the five records admits at most six completions.}
+\[
+\begin{array}{r|c|l|c}
+\text{ID}&\text{Profile}&\text{Records}&\text{Centers}\\\hline
+5&100002122211222&14,23,34,35,45&12,15\\
+6&100002122211222&15,23,34,35,45&12,14\\
+7&100002122222121&12,23,24,25,35&14,15\\
+8&100002122222121&14,23,24,25,35&12,15\\
+11&100002221222211&13,23,24,25,34&12,14\\
+12&100002221222211&14,23,24,25,34&12,13\\
+31&110002122212022&12,14,23,35,45&15,25\\
+33&110002222221210&12,14,15,24,34&13,23
+\end{array}\tag{13}
+\]
+
+Suppose there are seven completions. We recall the pencil and the two projectivities of [1, (49)--(52)] and [4, (31)--(33), Proposition 1]. The central record $C$ has direction $(1,0,0,0)$, the outside records $D_i$ have directions $(z_i,1,r_i,w_i)$, and two simple splits have directions $(1,0,c_j,c_j)$ for distinct nonzero $c_1,c_2$. All records are pairwise coprime. Write $D_0=\prod_{i=1}^4 D_i$. The pencil is
+\[
+(ABf_1,ABf_2,AH,BG),\qquad f_2=CU .\tag{14}
+\]
+In source $t$ and parameter $\lambda$, the centers $A,B$ have bidegree $(2,2)$ and coefficient rank three, the $f_i$ have bidegree $(5,1)$ and $H,G$ have bidegree $(7,3)$. Both $H,G$ are divisible by $C$. On $D_i$ we have $f_1=z_i f_2$, $H=r_i B f_2$ and $G=w_i A f_2$, including multiplicities.
+
+\cont{A plane of parameter quadratics}
+
+Write a star for substitution on the cubic graph $U=0$, with $U$ primitive and $f_1^*=D_0$. For each $j=1,2$ there are independent source linears $l_j,m_j$, a nonzero septic $J_j$ and a form $K_j$ of bidegree $(5,2)$ with
+\[
+\begin{aligned}
+ (H^*/D_0,G^*/D_0)-c_j(B^*,A^*)&=J_j(l_j,m_j),\\
+ m_1l_2-m_2l_1&=C,\\
+ m_jH-l_jG-c_j f_1(m_jB-l_jA)&=U K_j .
+\end{aligned}\tag{15}
+\]
+Each $J_j$ vanishes at seven distinct marks, one for each completion. Indeed at the mark of the corresponding simple split, $A,B,C$ are nonzero and (14) gives $U=0$, $H=c_j f_1 B$ and $G=c_j f_1 A$. This forces $J_j=0$ by (15). The graph determines the parameter, which distinguishes completions by [4, text following (31)]. At a mark of the other split, the first line of (15) has left side \mbox{$(c_{3-j}-c_j)(B^*,A^*)\ne0$}.
+
+Regard parameter quadratics as rows of length three. By [1, Theorem 3 and pp.~23--24], $B,A$ span a plane over the source field, containing both $K_j$. Their three minors have gcd of degree three in the eight choices. Thus the primitive normal $n$ obtained from their cross product has degree one. Its two coefficient vectors are independent, since otherwise its entries would have a common factor.
+
+Use source coordinates $x,y$ and a constant basis of parameter quadratics in which $n=(0,x,y)$. Its kernel has the basis $R=(1,0,0)$ and $S=(0,-y,x)$ at every source point. Any polynomial row in the kernel has polynomial coordinates in this basis by coprimality of $x,y$. Write
+\[
+ (B,A)=R\,u_0+S\,u_1,\qquad
+ u_0=(b_0,a_0),\quad u_1=(b_1,a_1).\tag{16}
+\]
+Here $u_0$ consists of quadratics and $u_1$ of linears. Neither $b_1$ nor $a_1$ is zero by coefficient rank three. The basis change describes rows only. We still multiply forms in the original parameter variables.
+
+We may exchange the two simple splits. We may also swap the heights by interchanging $H,G$ and $B,A$ together with $l_j,m_j$, negating each $K_j$. Either exchange reverses the determinant in (15). Negating one row $(l_j,m_j)$ and its $J_j,K_j$ restores the normalization.
+
+\cont{A nonvanishing condition on the central record}
+
+We arrange that $K_1$ is nonzero as a row at every point of $C$. Use the triple of equal entries and the two distinct companion entries in [1, p.~24], exchanging splits or heights as needed. Subtract constant multiples of $B f_2,A f_2$ from $H,G$, respectively. This translates $r_i,w_i$ and adds to each $K_j$ a combination of $C m_j B,C l_j A$, preserving (15) and membership in the plane. After ordering the records the list is
+\[
+ (r_i-c_1z_i,w_i-c_1z_i)_{i=1}^4
+ =\big((r,0),(0,0),(r',w'),(0,0)\big),\qquad rw'\ne0 .\tag{17}
+\]
+By [1, (52)] the row $K_1$ is divisible by $D_2D_4$ and equals $r C m_1 B$ on $D_1$. Consequently
+\[
+ K_1=D_2D_4(LR+dS)\tag{18}
+\]
+for a source linear $L$ and a scalar $d$. This row is nonzero since $D_1$ cannot divide $m_1$ and $B$ vanishes nowhere as a row. If $d\ne0$ the claim follows. Otherwise $D_1\mid m_1 b_1$ by the $S$ coordinate. Both factors are nonzero linears, so $m_1\mid D_1$ and the $R$ coordinate gives $m_1\mid L$. Thus $L$ has no root on $C$.
+
+At each $P$ on $C$ work modulo its local equation in $\mathcal O_{\mathbf P^1,P}/(C)$. At a double root this retains the linear term in a local parameter. By (15) and the unit $f_1^*=D_0$, we have
+\[
+ m_1B-l_1A=U M,\qquad K_1=-c_1 f_1 M .\tag{19}
+\]
+Indeed $U,f_1$ form a basis of parameter linears. Evaluation at $U=0$ gives the first equality and cancellation of the nonzero divisor $U$ gives the second. By (18), $M$ has a unit coefficient. Thus $UM,f_1M$ are independent over the residue field. Their determinant in the basis $R,S$ is a unit, so $R,S$ both share $M$ modulo $C$ with full multiplicity.
+
+The resultant $Z=\operatorname{Res}_{\lambda}(R,S)$ is a source quadratic. It is nonzero since a common factor over the source field would divide $A,B$, contrary to [1, p.~23]. By (19), $C\mid Z$, hence $Z\sim C$. The map taking parameter linears $P,Q$ to $RP+SQ$ has determinant $\pm Z$. Apply its adjugate to $H/C,G/C$ and absorb a nonzero constant to obtain polynomial pairs
+\[
+ (H,G)=R V_0+S V_1,\qquad
+ \deg V_0=(7,1),\quad\deg V_1=(6,1).\tag{20}
+\]
+The degrees follow from Cramer's rule since $R$ is constant in the source and $S$ is linear. On $D_i$ the determinant is a unit. The height congruences give $V_k=f_2(r_i b_k,w_i a_k)$ there for $k=0,1$. Thus $D_0$ divides each $V_k^*$. Put $v_k=V_k^*/D_0$, of degree $2-k$.
+
+\cont{A lift from the cubic graph}
+
+For each $j$ the first line of (15) now reads
+\[
+ R^*(v_0-c_j u_0)+S^*(v_1-c_j u_1)=J_j(l_j,m_j).\tag{21}
+\]
+At all seven marks of $J_j$ the two rows in parentheses are dependent since $R^*,S^*$ cannot vanish together there by (16). Their determinant has degree three, so it vanishes identically. Over the source field the two rows therefore lie on the line of $(l_j,m_j)$ by (21). Since these linears are coprime, there are polynomial multipliers $p_{jk}$ with $v_k-c_j u_k=p_{jk}(l_j,m_j)$.
+
+Subtract for each $k$ to obtain $(c_2-c_1)u_k=p_{1k}(l_1,m_1)-p_{2k}(l_2,m_2)$. These are source identities, so (16) gives, before graph substitution,
+\[
+ (c_2-c_1)(m_2 B-l_2 A)=-C(R p_{10}+S p_{11}).\tag{22}
+\]
+By (15), $K_2$ vanishes on $C$. There the two pairs $(m_j,l_j)$ are proportional by a local unit. Since $H,G$ vanish there, (15) makes $K_1$ vanish as well, contradicting (18). This proves Theorem 2. \finish
+
+\subhead{Bounds for the five records}
+
+The script \texttt{seven182.py} checks (17) using split indicators modulo constants. It enumerates the choices in the 196 inherited profiles and changes only the eight bounds in (13). A second calculation in \texttt{vectors182.py} recovers (17) and (24) from label differences and checks all five entries of each reconstructed indicator modulo constants. The counts by assigned upper bound are
+\[
+\begin{array}{c|rrrrrrr}
+\text{Bound}&1&2&4&5&6&7&8\\\hline
+\text{Previous}&1135&404&2814&172&601&37&3\\
+\text{Current}&1135&404&2814&172&609&29&3
+\end{array}\tag{23}
+\]
+Thus 5134 of the 5166 choices have bound at most six. Of the 29 at seven, 16 retain the two projectivities of [1, Section 3]. The choices with bound eight retain IDs $2,29,30$. The bounds do not assert attainment.
+\cont{Three choices with two pairs of equal values}
+
+\panel{\key{Corollary 1.} In IDs $1,9,32$ seven completions force the gcd of the minors of $B,A$ to have degree two. The primitive normal has three independent quadratic entries. Its kernel has a basis of two rows of source degree one with parameter resultant proportional to $C^2$.}
+
+By [1, p.~24] the gcd degree is two or three. After the same translations and ordering as before, the indicator check in \texttt{seven182.py} gives
+\[
+\begin{aligned}
+ (r_i-c_1z_i,w_i-c_1z_i)_{i=1}^4
+ &=\big((r,w),(0,0),(r,w),(0,0)\big),\\
+ P=D_2D_4,\quad Q=D_1D_3,&\qquad rw(r-w)\ne0 .
+\end{aligned}\tag{24}
+\]
+With the normalization in \texttt{vectors182.py}, the pairs $(r,w)$ for IDs $1,9,32$ are $(1,-1),(-1,1),(-2,-1)$, respectively.
+
+Write $m=m_1,l=l_1$. Then $K_1=P T$ for a row $T$ of source degree one, and $P T=C(rmB-wlA)$ on $Q$. Thus $T\ne0$, since otherwise $Q$ divides the cubic row $rmB-wlA$, contradicting independence over the source field.
+
+At gcd degree three use (16). If $T$ vanishes anywhere on $C$, it is a linear multiple of $R$ by (18). Hence $Q\mid rm b_1-wl a_1$. This forces $b_1=\mu l,a_1=\nu m$ with $r\mu=w\nu\ne0$. At that zero (15) gives $mB=lA$, so both $m,l$ are nonzero there and the $S$ coordinate gives $\mu=\nu$, impossible. Thus $K_1$ is nonzero everywhere on $C$, and (19)--(22) exclude this degree.
+
+At gcd degree two, if the entries of the primitive normal were dependent, write it as $(0,F,G')$ with coprime quadratics $F,G'$ in a constant basis. Then $T$ lies along the fixed row $(1,0,0)$. The coefficients of $B,A$ along $(0,-G',F)$ are nonzero constants by coefficient rank. On $Q$ this makes $rm,wl$ proportional, impossible for independent linears.
+
+\cont{The square of the central record}
+
+Take the normal to be $(x^2,xy,y^2)$. Its kernel has the basis $(-y,x,0),(0,-y,x)$ everywhere, with polynomial coordinates for polynomial rows. Indeed the first component of any such row is divisible by $y$ and the last by $x$. In particular $T$ is a nonzero constant combination, so take $R=T$ and a complementary basis row $S$. Use (16) with both $u_k$ now of degree one. Comparing the $R$ coordinates on $Q$ gives
+\[
+ P-C(rm b_0-wl a_0)=\tau Q,\qquad \tau\ne0 .\tag{25}
+\]
+Here $\tau$ is constant and nonzero by coprimality of $P,C$.
+
+Again $K_1$ is nonzero everywhere on $C$. By (19) the quartic $Z=\operatorname{Res}_{\lambda}(R,S)$ has the form $Cz$ for a nonzero quadratic $z$. Applying the Sylvester adjugate to $H/C,G/C$ as in (20) gives
+\[
+ z(H,G)=R V_0+S V_1,\qquad \deg V_0=\deg V_1=(8,1).\tag{26}
+\]
+On $D_i$ the adjugate identity gives $V_k=Z U(r_i b_k,w_i a_k)$, even if $Z$ vanishes there. Indeed apply the adjugate to $(H/C,G/C)=U(r_i B,w_i A)$ on $D_i$. Thus $v_k=V_k^*/D_0$ are pairs of cubics.
+
+In (21) replace $c_j$ by $z c_j$ and $J_j$ by $zJ_j$. The determinant of the two rows now has degree six and still vanishes at the seven marks. Thus $v_k-z c_j u_k=p_{jk}(l_j,m_j)$ as before. The left side of (22) gains a factor $z$. Consequently $z(m_2B-l_2A)=0$ on $C$. The row in parentheses is a local unit multiple of $UM$ there by (19) and has a unit coefficient. Thus $C\mid z$ with full multiplicity, proving the corollary. \finish
+
+\subhead{A consequence for the centers}
+Let $E_0$ be the gcd of the three minors. In this basis $E_0$ is proportional to $b_0a_1-b_1a_0$ because the minors of $R,S$ are coprime. In the Sylvester matrix of two quadratics the basis change acts twice, once per parameter monomial of degree one. Thus
+\[
+ \operatorname{Res}_{\lambda}(B,A)
+ =(b_0a_1-b_1a_0)^2 Z\ \sim\ (E_0 C)^2 .\tag{27}
+\]
+This strengthens the divisibility conditions of [1] to a prescribed square up to scale. It leaves the bound at seven in these three choices.
+
+\sect{The fourth Laurent coefficient}
+
+Use a field $K$ of characteristic zero and the notation of [2, (1)]. Here $e\ge4$, $m>e$, $e\nmid m$ and $q>m$ is a gap of $\langle e,m\rangle$. Give $x_i$ weight $i$ in $R=K[x_2,\ldots,x_e]$. Put
+\[
+\begin{gathered}
+ W=T^e+\sum_{i=2}^e x_iT^{e-i},\qquad C_i(u)=[T^{-i}]W^{u/e},\\
+ D_m=(C_i(m)\mid 1\le i<e),\qquad \mathcal A=R/D_m,\\
+ X=-2x_2/e,\quad Y=-3x_3/e,\quad d=\gcd(e,m).
+\end{gathered}\tag{28}
+\]
+Use the expansion at infinity with leading coefficient one. Thus $X,Y$ are the normalized power sums of orders two and three. Dependence of the fourth coefficient on the preceding ones means
+\[
+ C_4(q)\in D_m+K X C_2(q)+K Y C_1(q).\tag{29}
+\]
+These are all possible multipliers by weight. Results over the algebraic closure apply by extension of scalars, since membership in each fixed weight is a linear system over $K$.
+
+\panel{\key{Theorem 3.} For $e\ge5$ and $d>1$, (29) never holds. For $d=1$ and $f=em-e-m$ it holds whenever $f-q$ is one of $0,e,m,2e,2m$. It can fail for $f-q=e+m$. For $e=4$ it always holds.}
+
+Indeed for $e=4$ the coefficient of $T^{-1}$ in $W'W^{q/4}$ vanishes since the product is a derivative up to scale. This gives $4C_4(q)+2x_2C_2(q)+x_3C_1(q)=0$ already in $R$.
+
+For the noncoprime assertion set $e=da$, $m=db$, with $b>a\ge2$. Assume (29), so for some $\alpha,\beta\in K$,
+\[
+ [T^{-1}]P W^{q/e}=0\quad\text{in }\mathcal A,\qquad
+ P=T^3-\alpha XT-\beta Y .\tag{30}
+\]
+This must hold under every substitution making $W^{m/e}$ polynomial, including substitutions into rings with nilpotents. For $e\ge5$ and $d>1$, excluding (29) makes the first four classes independent modulo the positive weight ideal times the ideal of all $C_i(q)$ in $\mathcal A$, by [3, Section 1 and Lemma 1] and [2, Theorem 1] for the first three.
+
+\cont{Perturbations of a perfect power}
+
+First suppose $d\nmid q$ and $d\ge3$. For a centered monic polynomial $V$ of degree $d$ take
+\[
+ W=V^a+\varepsilon T^{e-l},\qquad 4\le l\le e,\qquad \varepsilon^2=0 .\tag{31}
+\]
+Indeed $W^{m/e}=V^b+(b/a)\varepsilon T^{e-l}V^{b-a}$, and the perturbation leaves $X,Y$ unchanged.
+
+For $d\ge5$ set $\varepsilon=0$ and $V=T^d+uT^{d-4}+vT^{d-5}$. Then $X=Y=0$. Yet $C_4(q)$ is nonzero since $q+4\ge12$ is a sum of fours and fives and $q/d$ is nonintegral.
+
+For $d=4$ take $V=T^4+v$ and $l=4+(q\bmod 4)$. Again $X=Y=0$. Put $k=(q+4-l)/4$. The coefficient of $\varepsilon v^k$ in $C_4(q)$ is $(q/e)\binom{q/4-a}{k}\ne0$, a contradiction.
+
+For $d=3$ start with $\varepsilon=0$, $V=T^3+uT+v$. Taking the residue, meaning the coefficient at $T^{-1}$, of the derivative of $TV^{1+q/3}$ gives
+\[
+ (q+4)C_4(q)+(q/3+2)u C_2(q)+v C_1(q)=0 .\tag{32}
+\]
+The last two products are independent. In the row $u^i v^j$ with $2i+3j=q+4$ their coefficients, before the factor $q/3+2$, are a common nonzero multiple of $(i,j)$ by the binomial formula. There are at least two solutions since $q+4\ge14$. As $X=-2u/3$, $Y=-v$, (30) forces (32) also after perturbation.
+
+Set $u=0$, $l=4+(q\bmod 3)$, $k=(q+4-l)/3$ and $y=q/3-a$. In (32) the coefficient of $\varepsilon v^k$ is
+\[
+ \frac qe\binom yk\left(q+4+\frac{q+4-l}{l-1-e}\right).\tag{33}
+\]
+The numerator in parentheses after clearing the denominator is $(q+4)(l-e)-l<0$, a contradiction.
+
+\cont{Two clusters for an odd gap}
+
+Suppose $d=2$ and $q$ is odd. Then $a\ge3$ and $b\ge4$. Use variables $h,\ell$ of weights two and three, discarding all monomials of weight at least five. Set
+\[
+ \begin{aligned}
+ W&=(T+1)^a\big((T-1)^a+h(T-1)^{a-2}+\ell(T-1)^{a-3}\big),\\
+ x_2&=-a+h,\qquad x_3=2h+\ell .
+ \end{aligned}\tag{34}
+\]
+The power $W^{m/e}$ is polynomial since the exponent of $T-1$ in each retained term is at least $b-4$.
+
+Use the rows $h,\ell,h^2$ and the columns $C_4(q),x_2C_2(q),x_3C_1(q)$. Put $z=q/2$, $t=(q+1)/2$ and divide every column by $(-1)^t\binom zt$. For $u=2i+3j$ the coefficient of $h^i\ell^j$ in $W^{q/e}$ before normalization is
+\[
+ \frac{(z/a)_{i+j}}{i!\,j!}(T+1)^u(T^2-1)^{z-u} .\tag{35}
+\]
+Use falling factorials with $(x)_{-k}=1/(x+k)_k$ for $k>0$. To extract $T^{-n}$ sum over terms $T^r$ of $(T+1)^u$ with $r+n$ odd. For $k=u-(r+n-1)/2$ the normalized contribution apart from the prefactor in (35) is
+\[
+ (-1)^k\binom ur\frac{\binom{z-u}{t-k}}{\binom zt}
+ =(-1)^k\binom ur\frac{(t)_k(z-t)_{u-k}}{(z)_u} .\tag{36}
+\]
+Indeed the binomial expansion of $(T^2-1)^{z-u}$ needs index $t-k$. Here $t\ge5$, $u\le4$ and the lower indices of the binomial coefficients are nonnegative. The determinant is
+\[
+ \frac{-48(q-1)(q+1)^2\big(q^2-6q+12-a(q-2)\big)}
+ {a^2(q-6)(q-4)^2(q-2)^3} .\tag{37}
+\]
+The script \texttt{fourth182.py} checks this rational identity. Since $q\ge2a+3$, the last factor in the numerator is at least $(q^2-7q+18)/2>0$. This contradicts (30).
+
+\cont{A gap divisible by the common divisor}
+
+Let $q=dQ$. Then $Q>b$ is a gap for $a,b$, so $a\ge3$. Use $d$ independent copies of the algebra (28) for $a,b$, taking their tensor product over $K$. Write $V_i$ for the monic polynomials of degree $a$ and $X_i,Y_i$ for their normalized power sums. For indeterminates $z_i$ subject to $\sum z_i=0$ set
+\[
+ \begin{aligned}
+ W&=\prod_{i=1}^d V_i(T-z_i),\qquad X=\frac1d\sum_i(z_i^2+X_i),\\
+ Y&=\frac1d\sum_i(z_i^3+3z_iX_i+Y_i).
+ \end{aligned}\tag{38}
+\]
+Each $V_i^{b/a}$ is polynomial by the recurrence of [2, p.~3]. This also works at $a=3$ since at index $a$ the constant term has multiplier zero and the diagonal coefficient is $a+b\ne0$. Let $P_0$ denote $P$ when all $V_i=T^a$.
+
+Set all but the first copy to zero in positive weights. Shift $T$ by $z_1$, preserving the residue. The coefficient at $T^{-1}$ of $V_1^{Q/a}$ is $c_1\ne0$ by [6, Section 3]. In weight $Q+1$ of the first copy, (30) gives
+\[
+ c_1 P_0(z_1)\prod_{i\ne1}(z_1-z_i)^Q=0 .\tag{39}
+\]
+By permuting the copies every $z_i$ is a root of $P_0$, impossible for $d\ge4$. For $d=2$ this forces $\alpha=1$. For $d=3$ it gives $P_0=\prod(T-z_i)$ and $\alpha=3/2$. In both cases $P_0'(z_1)\ne0$ for generic shifts. Only polar terms contribute after the shift, and their multipliers are read by Taylor expansion at $z_1$. At weight $Q+2$ replace $c_1P_0(z_1)$ in (39) by $([T^{-2}]V_1^{Q/a})P_0'(z_1)$, since there are no corrections of weight one. Thus $Q=ab-a-b$ by [3, Lemma 1].
+
+Each $V_i^{Q/a}$ now has polar part $c_i/T$ by the socle weight $Q+1$ [3, Section 1]. Restore the second copy. At weights $(Q+1,2)$ and $(Q+1,3)$ only the first polar part contributes, since the second has weight $Q+1>3$ in its own copy. Terms using $P_0(z_1)$ vanish, and there is no multiplier of weight one. Up to the common nonzero factor $-c_1\prod_{i\ne1}(z_1-z_i)^Q/d$ the two expressions are $(\alpha z_1+3\beta z_2)X_2$ and $\beta Y_2$. Both power sums are nonzero since relations start at weight $b+1$. Products with $c_1$ stay nonzero by the tensor product. This forces $\beta=\alpha=0$, a contradiction.
+
+\cont{Recurrences and a mixed gap}
+
+Now let $d=1$. For $q=f-jm>m$ with $j\ge0$ put $Z=W^{m/e}$ and $k=e-1-j$. The identity $W(T+vZ)=0$ modulo $W$ in $\mathcal A[v,T]$ from [2, (3) and its proof] gives
+\[
+ W\mid W^{(k)}Z^k,\qquad Z^k/W=W^{q/e} .\tag{40}
+\]
+Indeed take the coefficient of $v^k$, as in [1, text preceding (5)]. Normalize $W^{(k)}$ to a monic polynomial $T^{j+1}+\sum_{l=2}^{j+1}a_l T^{j+1-l}$. Its product with $W^{q/e}$ is polynomial. Thus in $\mathcal A$,
+\[
+ C_i(q)+\sum_{l=2}^{j+1}a_l C_{i-l}(q)=0\qquad (i\ge j+2) .\tag{41}
+\]
+Each $a_l$ has weight $l$. For $q=f-je>m$ interchange $W,e$ with $Z,m$ in this argument, using $W=Z^{e/m}$. The same trace argument applies since both polynomials are monic and centered and $eWZ'=mW'Z$. For $j\le2$ this proves (29). Moreover the ideal of all $C_i(q)$ in $\mathcal A$ then has exactly $j+1$ minimal generators. The first is nonzero by [6, Section 3]. The second for $j\ge1$ and third for $j=2$ are independent of their predecessors by [3, Lemma 1] and [2, Theorem 1], respectively.
+
+For the mixed difference take $(e,m,q)=(5,6,8)$. Then $f-q=11=e+m$. Write $D_i=C_i(6)$ for $1\le i\le4$. In weight twelve use the columns
+\[
+\begin{gathered}
+ x_2x_3D_1,\ x_5D_1,\ x_2^2D_2,\ x_4D_2,\ x_3D_3,\ x_2D_4,\\
+ x_3 C_1(8),\ x_2 C_2(8),\ C_4(8).
+\end{gathered}\tag{42}
+\]
+The first six span $(D_6)_{12}$. Order the monomials by increasing exponent tuples of $(x_5,x_4,x_3,x_2)$ lexicographically and omit $x_2^6$. The determinant is $-4478976/5^{25}$ by binomial expansion, checked by \texttt{fourth182.py}. This proves failure of (29) and completes the proof. \finish
+
+As a separate check, \texttt{ranks182.py} computes ranks over the rationals in the original variables at 33 triples. It compares the span of the relations and the preceding coefficients with the span obtained by adjoining $C_i(q)$ in weight $q+i$, for $1\le i\le4$. The script \texttt{alternate182.py} recomputes these ranks by direct multinomial expansion and integer elimination. It also checks (37) by a residue recurrence and (42) by direct expansion.
+
+For $f-q=e+m$ we have \mbox{$q+4=(e-2)(m-2)$}. There are eight triples with $\gcd(e,m)=1$, $q>m>e\ge5$ and $q+4\le31$. In each case adjoining $C_4(q)$ increases the rank by one. A full converse for coprime exponents remains open.
+
+\cont{Scope and references}
+
+The lower bound leaves twelve profiles at residual degree six in degree fifteen. Whether any is realized remains open. Among the 5166 choices of records, 29 still have bound seven and three have bound eight. The homogeneous recurrences in Section 3 do not settle arbitrary corrections in the local series. The obstruction ideal equality in [1, Theorem 1] remains available under its assumptions through generator excess three.
+
+\subhead{Reproduction}
+Run the following command from a clean extraction of the archive.
+
+\texttt{python -B code/replay.py -{}-full}
+
+The two checks of (10) use polynomial division and interpolation. The other programs verify the indicator patterns, the Laurent determinants and the counts from the inherited data. The arguments establishing the geometric hypotheses are in the text and the cited papers.
+
+\subhead{References}
+\begingroup\linespread{1.04}\small\selectfont\raggedright
+\par\hangindent=2.1em\noindent\makebox[2.1em][l]{\key{[1]}}Okino, K. (2026). Generative Structural Theory v3.181 — Equality of Obstruction Ideals at Generator Excess Three for Five Binary Forms. SD Lab LLC. \bref{10.5281/zenodo.25721083}\par\smallskip
+\par\hangindent=2.1em\noindent\makebox[2.1em][l]{\key{[2]}}Okino, K. (2026). Generative Structural Theory v3.180 — Third Laurent Coefficients at Semigroup Gaps and Recovery of Five Binary Forms. SD Lab LLC. \bref{10.5281/zenodo.25721065}\par\smallskip
+\par\hangindent=2.1em\noindent\makebox[2.1em][l]{\key{[3]}}Okino, K. (2026). Generative Structural Theory v3.179 — Equality of Obstruction Ideals at Generator Excess Two for Five Binary Forms. SD Lab LLC. \bref{10.5281/zenodo.25721042}\par\smallskip
+\par\hangindent=2.1em\noindent\makebox[2.1em][l]{\key{[4]}}Okino, K. (2026). Generative Structural Theory v3.178 — Local Generator Bounds and Equality of Obstruction Ideals for Five Binary Forms. SD Lab LLC. \bref{10.5281/zenodo.25716383}\par\smallskip
+\par\hangindent=2.1em\noindent\makebox[2.1em][l]{\key{[5]}}Okino, K. (2026). Generative Structural Theory v3.177 — Residual Degree at Least Eight for Real Binary Forms of Degree Twelve at Gap Six. SD Lab LLC. \bref{10.5281/zenodo.25716377}\par\smallskip
+\par\hangindent=2.1em\noindent\makebox[2.1em][l]{\key{[6]}}Okino, K. (2026). Generative Structural Theory v3.176 — Real Pole Signs at Gap Six and Recovery of Five Binary Nonics. SD Lab LLC. \bref{10.5281/zenodo.25716318}\par\smallskip
+\endgroup
+\end{document}
