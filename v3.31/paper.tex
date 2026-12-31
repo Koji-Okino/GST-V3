@@ -1,0 +1,384 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.31 — Eleven Count Profiles Satisfy the Inequalities but Cannot Be Realized},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25149701},pdfkeywords={Event-count profiles; Realizability; Rewrite distance; Order-preserving maps; Finite certificates; Saturated histories}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.31}
+\rhead{\sffamily\small\color{ink}FINAL VERSION}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 14 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt}\setlength\emergencystretch{1.5em}\linespread{1.14}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\definecolor{rust}{HTML}{A04422}
+\newcommand{\DD}{\mathsf D}
+\newcommand{\EE}{\mathsf E}
+\newcommand{\NN}{\mathsf N}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+
+\newcommand{\st}{\star}
+\newcommand{\gap}{\Delta}
+\newcommand{\sig}{\sigma}
+\newcommand{\win}{\mathcal W}
+\newcommand{\codes}[1]{\texttt{#1}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Sums}{\mathcal S}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.31\par}
+{\sffamily\bfseries\color{ink}\fontsize{20}{24}\selectfont
+Eleven Count Profiles Satisfy the Inequalities\newline
+but Cannot Be Realized\par}
+\vspace{5pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25149701}\par}
+
+\subhead{Abstract}
+The inequalities of GST v3.30 classify a supplied pair of actual histories. They do not guarantee that an arbitrary aggregate count profile comes from histories. We settle this realization question for all 12,656 formal profiles satisfying those inequalities. Exactly eleven are impossible:
+\[
+                 (a,b,c,e,f)=(a,40-a,a-1,1,1),\qquad 15\le a\le25.
+\]
+Each would require two isolated background events, whereas the complete maximum-height background has at most one. Every other profile is realizable on every one of the twenty universal local path pairs. A 227,626-byte certificate supplies 12,645 explicit constructions. Eight cut pairs per local pair suffice for all of them.
+
+If each background record must follow the same local path in both histories, exactly 10,683 profiles are realizable. A subset-sum criterion proves this count and supplies constructions using path zero on nine fixed intervals. Thus 1,962 realizable profiles necessarily change a background local path. All counts refer to aggregate profiles, not to full histories.
+
+\panel{\key{The realization gap left by v3.30}\par
+\[
+ \underbrace{12{,}656}_{\text{formal profiles}}
+ =
+ \underbrace{10{,}683}_{\text{matching background paths}}
+ +
+ \underbrace{1{,}962}_{\text{a path change is necessary}}
+ +
+ \underbrace{11}_{\text{no actual histories}}.
+\]
+This partition is the same for each of the twenty universal local pairs. Every realized profile gives histories attaining the maximum gap in all $4{,}458{,}050{,}224{,}128$ minimum rule systems.}
+
+\subhead{What is new}
+We replace a formal count relaxation by an exact realization classification. The proof combines the finite event posets of [1], the universal-placement criterion of [2], a structural obstruction, and a directly checked existence cover. It does not infer realizability from the inequalities alone.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}\toprule
+Result&Proof mechanism\\\midrule
+Exactly eleven impossible profiles&Two isolated events are needed; at most one exists\\
+Every other profile is realizable&12,645 checked component assignments\\
+Eight marks suffice&A normalization to two four-element diamonds\\
+Matching paths realize exactly 10,683&Two subset-sum interval tests\\\bottomrule
+\end{tabular}
+\end{center}
+
+\sect{Domain and formal count profiles}
+We use the one-retained-nongraded-record domain of GST v3.30 [2]. The twenty universal local path pairs lie on $571\to v$ at position 6 of ideal III. The endpoints $v$ are 497, 489, 479 and 443. The other 64 records have the event representation of [1], or matching graded paths as permitted by [2]. All indices are zero-based. A local path is indexed lexicographically by its vertex sequence.
+
+For a chosen oriented pair $(p,q)\in\U$, let $H$ be its maximum local path length and
+\[
+ J=\{k:p_k\in\{499,491,481,445\}\},\qquad l=\min J,\quad r=\max J.
+\]
+Here $H\in\{6,7,8,9\}$ and $5\le l\le r\le H-1$. Reversal is identified as in [2].
+
+An event has cut pair $(i,j)$ when it follows $i$ retained steps initially and $j$ finally. The allowed support consists of
+\[
+ A_H=\{0,1,2\}\times\{3,\ldots,H\},\qquad
+ B_H=\{4,\ldots,H\}\times\{0,1,2\}.
+\]
+The five counts, with multiplicity, are
+\begin{center}\small
+\begin{tabular}{@{}cl@{}}\toprule
+Count&Cut pairs counted\\\midrule
+$a$&All of $A_H$\\
+$b$&$J\times\{1\}$, the central part of $B_H$\\
+$c$&$\{(1,4),(2,4)\}$, the central part of $A_H$\\
+$e$&$\{r+1,\ldots,H\}\times\{0\}$, the boundary part of $B_H$\\
+$f$&$\{0\}\times\{5,\ldots,H\}$, the boundary part of $A_H$\\\bottomrule
+\end{tabular}
+\end{center}
+The remaining counts are $a-c-f$ in $A_H$ and $41-a-b-e$ in $B_H$. We call these events neutral. This is only a category name; their crossings still contribute to distance.
+
+\subhead{The formal set}
+Let $\mathcal F$ consist of the nonnegative integer tuples satisfying
+\[
+ c+f\le a\le41,\qquad b+e\le41-a,\qquad
+                 2b\ge a+e+2,\quad 2c\ge42-a+f.
+\]
+There are $1{,}370{,}754=\binom{46}{5}$ six-category tuples of total 41, of which 12,656 lie in $\mathcal F$. The inequalities imply $14\le a\le26$ and $e+f\le12$ [2].
+
+For an \emph{actual} supported history pair with a local pair in $\U$, [2, Theorem 1] says that its profile belongs to $\mathcal F$ exactly when it maximizes the gap in every rule system. The question here is existential: for a specified profile, do any such actual histories exist? We allow every background endpoint and path admitted by the original domain.
+
+\sect{The entire background at forty-one events}
+Universal attainment needs all 41 background events [2]. Reconstructing every graded interval below each of the 64 background sources gives the following complete list of positive maximum heights. Every interval attaining a listed maximum has the event representation of [1].
+\begin{center}\small
+\begin{tabular}{@{}rrrrl@{}}\toprule
+Record&Upper&Lower&Events&Connected component sizes\\\midrule
+2&441&435&4&4\\
+3&273&247 or 260&4&$1+3$ or $4$\\
+7&383&255&7&$3+4$\\
+12&57&49&4&4\\
+14&289&287&2&2\\
+15&242&93&9&$5+4$\\
+16&47&45&2&2\\
+17&428&72 or 73&7&$2+5$ in either case\\
+18&285&281 or 282&2&2 in either case\\\bottomrule
+\end{tabular}
+\end{center}
+Every unlisted background record is fixed. The heights sum to 41, so every maximum must be attained. There are eight choices of background endpoint configuration. No unlisted endpoint or non-event interval reaches these heights.
+
+\subhead{Event posets}
+The representation in [1] identifies local states with order ideals of an event poset. A saturated path is a linear extension. Thus two histories on a background record give two orders of the same events. Their cut coordinates are order-preserving: if event $x$ precedes $y$ in the poset, then
+\[
+                         i(x)\le i(y),\qquad j(x)\le j(y).
+\]
+Conversely, any such cut assignment is realizable. Sort events by the first cut and a fixed linear extension to obtain the first path, and similarly by the second cut for the second path. Interleave those orders with the retained steps at their prescribed cuts.
+
+A connected component means a component of the undirected comparability graph. An isolated event is a component of size one. The table shows that the entire background has \emph{at most one} isolated event, present only when record 3 ends at 247. This statement covers all eight endpoint configurations.
+
+\subhead{A fixed background for every construction}
+For sufficiency we always choose the first lower endpoint in each row and take the indicated upper endpoint. Its component-size multiset is
+\[
+                  1,\quad 2^4,\quad 3^2,\quad 4^4,\quad 5^2,
+\]
+where exponents denote multiplicities. These thirteen components contain all 41 events. Three of the size-four components have two minimal events and the same poset shape; the fourth has a different shape. No choice of background endpoints is needed from one realized profile to another.
+
+\sect{Eight cut pairs suffice}
+Every cut in $A_H$ is incomparable with every cut in $B_H$ in the coordinatewise order. Hence a connected event component must lie entirely in one rectangle. Within either rectangle, central and boundary cuts are incomparable. Each of those two subsets is order-convex: an allowed cut between two of its cuts stays in that subset.
+
+\panel{\key{Lemma 1. Normalization to eight marks}\par
+For any event posets and any supported order-preserving cut assignment, another supported assignment has the same five counts and uses only
+\[
+\begin{array}{c|rrrr}
+ &\text{lower neutral}&\text{central}&\text{boundary}&\text{upper neutral}\\\hline
+A_H&(0,3)&(1,4)&(0,5)&(2,H)\\
+B_H&(4,0)&(l,1)&(r+1,0)&(H,2).
+\end{array}
+\]
+The two assignments need not have the same local paths or event orders.}
+
+\subhead{Proof}
+Fix one connected component, and let $C,F$ be its central and boundary events. They are incomparable to one another and individually order-convex. Their union $U=C\cup F$ is therefore convex. Put
+\[
+                  I=\{x\notin U:x<y\text{ for some }y\in U\}.
+\]
+Convexity makes $I$ an order ideal, and $I\cup U$ is an order ideal. Send $I$ to the lower neutral mark, $C$ to the central mark, $F$ to the boundary mark, and all remaining events to the upper neutral mark. For $U=\varnothing$, send the whole component to the upper neutral mark.
+
+These four marks have the order of a diamond: the neutral marks are bottom and top, while the central and boundary marks are incomparable. The map preserves order and every category count. Apply it to each component. The converse is immediate because all eight displayed marks belong to the required categories.\finish
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.75cm,every node/.style={font=\sffamily\small}]
+\foreach \x/\lab in {0/$A_H$,5.5/$B_H$}{
+ \node[font=\sffamily\bfseries] at (\x,3.9){\lab};
+ \draw[sea,thick] (\x,0)--(\x-1.2,1.6)--(\x,3.2)--(\x+1.2,1.6)--cycle;
+ \node[fill=white] at (\x,0){$O_-$};\node[fill=white] at (\x,3.2){$O_+$};
+ \node[fill=white,text=sea] at (\x-1.2,1.6){$C$};
+ \node[fill=white,text=rust] at (\x+1.2,1.6){$F$};}
+\end{tikzpicture}\par
+\small\textbf{Figure 1.} The eight marks form two disjoint diamonds. Order increases upward. A connected event component cannot cross between rectangles.
+\end{center}
+Thus realizability of aggregate counts reduces to coloring each event component by central, boundary and neutral, with the first two colors convex and mutually incomparable. The locations within a category do not add an aggregate obstruction.
+
+\sect{The eleven impossible profiles}
+\panel{\key{Theorem 1. A structural obstruction}\par
+No actual histories in the stated domain have a universal profile
+\[
+                \boxed{(a,b,c,e,f)=(a,40-a,a-1,1,1),\quad15\le a\le25.}
+\]
+Every one of these eleven tuples belongs to $\mathcal F$.}
+
+\subhead{Proof}
+For such a profile, $c+f=a$ and $b+e=41-a$, so there are no neutral events. All cuts belong to one of the four central or boundary sets. Distinct sets are pairwise incomparable: this holds across the two rectangles and between central and boundary cuts within either rectangle.
+
+Comparable events must therefore have the same category, and each connected component is monochromatic. Since $e=f=1$, each boundary event must occupy a component of size one. The background would need at least two isolated events. Section 2 proves that it has at most one in every endpoint configuration, a contradiction.
+
+Conversely, substituting this tuple in the two inequalities gives $a\le25$ and $a\ge15$. The other nonnegativity conditions also hold. There are exactly eleven such formal profiles.\finish
+
+\subhead{The obstruction is not a tight inequality}
+For example, $(20,20,19,1,1)$ satisfies both inequalities with slacks
+\[
+              2b-a-e-2=17,\qquad 2c+a-f-42=15.
+\]
+The inequalities leave considerable room, yet no histories realize the profile. The failure comes from the connected event components, not from a small numerical margin.
+
+\begin{center}
+\begin{tikzpicture}[x=.39cm,y=.31cm,every node/.style={font=\sffamily\scriptsize}]
+\draw[->] (13.5,13.5)--(27,13.5) node[right]{$a$};
+\draw[->] (13.5,13.5)--(13.5,27) node[above]{$b$};
+\foreach \x in {14,16,18,20,22,24,26}{\draw (\x,13.5)--(\x,13.2);\node[below] at (\x,13.2){\x};}
+\foreach \y in {14,16,18,20,22,24,26}{\draw (13.5,\y)--(13.2,\y);\node[left] at (13.2,\y){\y};}
+\draw[rust!50] (15,25)--(25,15);
+\foreach \a in {15,...,25}{\fill[rust] (\a,40-\a) circle (.14);}
+\node[anchor=west] at (18,25.5){$b=40-a,\ c=a-1,\ e=f=1$};
+\end{tikzpicture}\par
+\small\textbf{Figure 2.} The eleven excluded count profiles. Every point represents one complete five-count tuple.
+\end{center}
+The remainder of the proof is constructive: we cover every profile of $\mathcal F$ outside this set. The impossibility argument above does not depend on a generator failing to find a witness.
+
+\sect{A complete existence cover}
+\panel{\key{Theorem 2. Exactly 12,645 profiles are realizable}\par
+For each of the twenty local pairs in $\U$, a profile in $\mathcal F$ is realizable if and only if it is not one of Theorem 1's eleven tuples. Every realizable profile has a realization on the fixed background of Section 2 using the eight marks of Lemma 1.}
+
+\subhead{Finite local data}
+For a component of size $k$, all axial pairs $(x,0),(0,x)$ with $0\le x\le k$ occur as its central and boundary counts. The additional mixed pairs are listed below. Vertices are numbered in a fixed linear extension; edges are cover relations. The multiplicities describe the chosen thirteen components.
+\begin{center}\small
+\begin{tabular}{@{}crrlp{43mm}@{}}\toprule
+Type&$k$&Multiplicity&Cover relations&Mixed count pairs\\\midrule
+$P_1$&1&1&none&none\\
+$P_2$&2&4&$0<1$&none\\
+$P_3$&3&1&$0<1<2$&none\\
+$P_4$&3&1&$0<1,\ 0<2$&$(1,1)$\\
+$P_5$&4&3&$0<2,\ 1<2,\ 2<3$&$(1,1)$\\
+$P_6$&4&1&$0<1,\ 0<2,\ 2<3$&$(1,1),(1,2),(2,1)$\\
+$P_7$&5&2&$0<1<2,\ 0<3<4$&$(1,1),(1,2),(2,1),(2,2)$\\\bottomrule
+\end{tabular}
+\end{center}
+These sets are computed both from convex colorings and, separately, from all 1,684 maps of the seven component types into a four-element diamond. The feasible count sets agree.
+
+\subhead{Proof of sufficiency}
+The certificate contains one record for each of the 12,645 nonexcluded formal profiles, in lexicographic order. A record consists of its five counts and thirteen component-option indices. Each option fixes a rectangle and an explicit convex coloring. The verifier checks the profile, every index, every coloring, and the sum of all component contributions.
+
+For a component of size $k$ with central count $x$ and boundary count $y$, its contribution to $(a,b,c,e,f)$ is
+\[
+              (k,0,x,0,y)\quad\text{in }A_H,\qquad
+              (0,x,0,y,0)\quad\text{in }B_H.
+\]
+The checked records cover precisely $\mathcal F$ minus the eleven exceptions, with no duplicate or missing profile. Lemma 1 converts every coloring into an order-preserving assignment; Section 2 converts it into actual local paths and interleavings. The twenty palettes have identical order relations and category memberships, so the same component choices work on every local pair. The criterion of [2] then proves universal maximum-gap attainment. Necessity is Theorem 1.\finish
+
+The certificate is an existence cover, not an assertion that the generator is optimal. Its 227,626 bytes can be checked without rerunning the generator. The generator is also supplied and reproduces every byte.
+
+\sect{When background paths must remain the same}
+Suppose each background record uses the same local path in both histories. Its events then have the same total order in the two histories, so its marks form a chain in the product order. An entire record must lie in one rectangle. It also cannot contain both a central and a boundary event.
+
+Let the nine record lengths, in record order, be
+\[
+                   (k_1,\ldots,k_9)=(4,4,7,4,2,9,2,7,2).
+\]
+For a subset $R\subseteq\{1,\ldots,9\}$, put $k(R)=\sum_{i\in R}k_i$ and
+\[
+                        \Sums(R)=\{k(Q):Q\subseteq R\}.
+\]
+
+\panel{\key{Theorem 3. An exact matching-path criterion}\par
+A profile $(a,b,c,e,f)\in\mathcal F$ is realizable with matching background paths if and only if some subset $R$ satisfies
+\[
+\boxed{\begin{gathered}
+ k(R)=a,\\
+ \Sums(R)\cap[c,a-f]\ne\varnothing,\qquad
+ \Sums(R^c)\cap[b,41-a-e]\ne\varnothing.
+\end{gathered}}
+\]
+Exactly 10,683 profiles pass. Each is realizable with path zero on all nine fixed background intervals, for every local pair in $\U$.}
+
+\subhead{Proof}
+Take $R$ to be the records assigned to $A_H$. The total capacity is $a$. Records containing central events cannot contain boundary events. Assign any neutral-only records to either group. If the central group's capacity is $s$, then $c\le s$ and $f\le a-s$. This is the first subset-sum interval condition. The same argument in $B_H$ gives the second. It applies to every matching-path realization, regardless of its endpoint choices or local path indices, because the maximum record lengths are fixed.
+
+Conversely, choose subsets realizing the two sums. Distribute $c$ and $b$ central events across their selected records, and $f$ and $e$ boundary events across the complements. Each required total is no larger than its capacity. On each record put neutral events at the lower neutral mark first, then its central or boundary events. The marks form a chain along path zero, so both histories can use that same path. Interleave them as in Section 2.
+
+Enumerating all 512 subsets and their subset sums for the 12,656 formal profiles gives exactly 10,683 successes. The complete accepted/rejected table and deterministic constructions are supplied.\finish
+
+It follows from Theorem 2 that $12{,}645-10{,}683=1{,}962$ profiles are realizable but necessarily change at least one background local path. We do not determine the minimum number of changed records for each profile.
+
+\sect{Counts by rectangle and boundary}
+The counts below are for one specified local pair. They are unchanged across all twenty pairs. Matching means that every background local path can remain the same in the two histories.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$a$&Formal&Realizable&Matching&Change necessary\\\midrule
+14&140&140&137&3\\
+15&360&359&234&125\\
+16&714&713&594&119\\
+17&1020&1019&820&199\\
+18&1330&1329&1139&190\\
+19&1512&1511&1272&239\\
+20&1628&1627&1394&233\\
+21&1584&1583&1349&234\\
+22&1464&1463&1276&187\\
+23&1200&1199&1008&191\\
+24&910&909&792&117\\
+25&540&539&420&119\\
+26&254&254&248&6\\\midrule
+Total&12656&12645&10683&1962\\\bottomrule
+\end{tabular}
+\end{center}
+All eleven impossible profiles have boundary total $z=e+f=2$. At $z=0$, all 959 formal profiles are realizable with matching paths. At $z=12$, all 26 formal profiles are realizable, but only 16 admit matching paths.
+
+\begin{center}
+\begin{tikzpicture}[x=.47cm,y=.00125cm,every node/.style={font=\sffamily\scriptsize}]
+\draw[->] (-.7,0)--(13.1,0) node[right]{$z$};
+\draw[->] (-.7,0)--(-.7,2000);
+\foreach \y in {0,500,1000,1500,2000}{\draw[black!15] (-.7,\y)--(12.7,\y);\node[left] at (-.7,\y){\y};}
+\foreach \x/\m/\r in {0/959/959,1/1296/1524,2/1609/1780,3/1500/1820,4/1456/1700,5/1152/1464,6/968/1190,7/708/888,8/502/621,9/296/380,10/161/209,11/60/84,12/16/26}{
+ \fill[sea] (\x-.29,0) rectangle (\x+.29,\m);
+ \fill[rust!65] (\x-.29,\m) rectangle (\x+.29,\r);
+ \node[below] at (\x,-30){\x};}
+\fill[black!65] (1.71,1780) rectangle (2.29,1791);
+\draw[->,black!70] (4.7,1930)--(2.3,1791);
+\node[anchor=west] at (4.7,1930){11 excluded};
+\end{tikzpicture}\par
+\small\textbf{Figure 3.} Formal profiles by $z$. Teal: matching paths are possible. Rust: a path change is necessary. The black cap at $z=2$ comprises the eleven impossible profiles.
+\end{center}
+Multiplying by twenty gives 252,900 realizable \emph{local-pair/profile combinations}. Neither that number nor 12,645 counts full history pairs, placements of named events, or distinct cut-multiplicity arrays. Many such objects can have the same five counts.
+
+\sect{Explicit histories and distance checks}
+The archive's constructor accepts the five counts and a local pair. It either supplies an actual history pair, identifies one of the eleven structural exceptions, or reports that matching paths are impossible when that restriction is requested. It does not treat a formal profile as an already existing history.
+
+\subhead{Examples on $571\to497$, paths 2 and 139}
+\begin{center}\small
+\begin{tabular}{@{}lrrl@{}}\toprule
+Profile $(a,b,c,e,f)$&$K$&Distance&Changed background records\\\midrule
+$(20,21,20,0,0)$&420&575&none\\
+$(14,22,14,5,0)$&488&659&3, 7, 15, 17\\
+$(21,20,19,0,2)$&458&616&3\\
+$(19,20,19,2,0)$&458&618&3\\\bottomrule
+\end{tabular}
+\end{center}
+These distances are independent of the rule system by [2]. The changed-record lists describe the supplied constructions; they are not asserted to minimize the number of changed records. The last two profiles also pass Theorem 3 and have other realizations with no background path change.
+
+The impossible profile $(20,20,19,1,1)$ has no history or distance attached to it. Moving the two boundary events into one rectangle yields the last two displayed realizable profiles, with the corresponding adjustment of $a$.
+
+\subhead{Checks against the earlier distance implementation}
+The 36 stored actual-history examples comprise one construction on each of the twenty local pairs, thirteen sharp-tradeoff profiles from [2], and three additional examples. Each is evaluated in both the all-zero system and the system with rows 626, 725 and 756 set to 1, 1 and 2, respectively. The final v3.26 solver [1] gives 72 exact distance comparisons, all agreeing with the distance returned by the inherited v3.30 classifier. The gaps are 41 and 43 in the two systems.
+
+Separately, all 12,645 general constructions and all 10,683 matching-path constructions are converted to actual input histories and passed through the v3.30 classifier, giving 23,328 checks on the representative pair. All twenty eight-mark palettes are checked to have the same order relations and category assignments; Lemma 1 transfers these constructions to the other pairs.
+
+\subhead{Reproduce or construct}
+\begin{verbatim}
+python3 -B code/run.py
+python3 -B code/run.py --rebuild \
+  --solver /path/to/v326/code/distance.py
+python3 -B code/realize.py 14 22 14 5 0 --out history.json
+python3 -B code/realize.py 14 22 14 5 0 --matching
+python3 -B code/realize.py 20 20 19 1 1
+\end{verbatim}
+The last two commands report, respectively, that a background path change is required and that no realization exists. The output histories use the v3.26 input format.
+
+\sect{Certificate, dependencies and scope}
+\subhead{A small certificate with complete coverage}
+The binary certificate begins with an eight-byte format tag, a four-byte record count, and two two-byte values specifying thirteen components and an eighteen-byte record size. Each record contains five count bytes and thirteen option bytes:
+\[
+                         16+12{,}645\cdot18=227{,}626.
+\]
+All multibyte integers are little-endian. The verifier consumes the last byte, checks sorted unique profiles, matches the full list of nonexcluded formal profiles, validates every component coloring, and reconstructs the histories. The component options and their deterministic ordering are rebuilt from the inherited event-poset data.
+
+The optional generator uses a Boolean dynamic program over the five aggregate counts. It stores reachable partial sums after each component, then backtracks one witness for each desired profile. The thirteen stage sizes are recorded for reproducibility. No claim about a missing profile is based solely on that search: the eleven exclusions have the separate component argument of Theorem 1.
+
+\subhead{What is inherited and what is checked here}
+The event representation and exact distance implementation come from [1]. The twenty local pairs, 41-event requirement, supported-placement inequalities and universal-gap conclusion come from [2]. This paper does not rerun [2]'s arbitrary-walk closure proof or the earlier global maximum-gap enumeration.
+
+The new work checks all maximal background intervals and their components, the normalization palettes, all formal profiles, the existence cover, the matching-path criterion and constructions. It also regenerates the certificate and executes the selected earlier-solver comparisons. Shared finite inputs and prior theorems remain dependencies. The supplied review summary reports separate reconstruction checks and no new findings. Release validation distinguishes those reported checks from freshly executed computations and records a saved-package readback. These checks do not remove the stated dependencies.
+
+\subhead{Limits}
+A profile determines five counts, not a complete placement or its distance. Our constructor supplies one realization when one exists; changing event orders or marks can change the inversion count and distance. The number of actual history pairs, the number of realizable full multiplicity arrays, and the minimum number of background records that must change remain separate questions. Two retained nongraded records are outside the present domain.
+
+\subhead{References}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.26 --- Exact Rewrite Distance by Searching at Most Two of 65 Records. SD Lab LLC. \bref{10.5281/zenodo.25125078}\par
+[2] Okino, K. (2026). Generative Structural Theory v3.30 --- Two Rule Systems Test Whether the Same Histories Always Maximize the Gap. SD Lab LLC. \bref{10.5281/zenodo.25149690}\par}
+\end{document}
+
