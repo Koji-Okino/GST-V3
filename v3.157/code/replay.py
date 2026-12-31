@@ -1,0 +1,59 @@
+"""Run from a clean extraction in a trusted Python environment."""
+
+import argparse, sys, subprocess, os
+from pathlib import Path
+from hashlib import sha256
+from zipfile import ZipFile
+
+if not __debug__:
+    raise RuntimeError("Assertions required")
+base = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser(allow_abbrev=False)
+parser.add_argument(
+    "--full", action="store_true", help="Run all eight checks (default)."
+)
+parser.add_argument(
+    "--archive", type=Path, help="Also compare all files with this ZIP."
+)
+args = parser.parse_args()
+files = {
+    p.relative_to(base).as_posix(): p.read_bytes()
+    for p in base.rglob("*")
+    if p.is_file()
+}
+manifest = "SHA256SUMS.txt"
+assert files[manifest].decode() == "".join(
+    sha256(files[n]).hexdigest() + "  " + n + "\n"
+    for n in sorted(files)
+    if n != manifest
+)
+if args.archive:
+    with ZipFile(args.archive) as z:
+        assert sorted(z.namelist()) == sorted(files)
+        for n, data in files.items():
+            assert z.read(n) == data
+print("Manifest OK", len(files) - 1, "digests", flush=True)
+# Keep user-provided dependency paths even when the children change directory.
+# Skip empty entries so safe-path mode never adds the working directory implicitly.
+paths = [str(base / "code")]
+paths.extend(
+    os.path.abspath(p) for p in os.environ.get("PYTHONPATH", "").split(os.pathsep) if p
+)
+env = {**os.environ, "PYTHONPATH": os.pathsep.join(paths), "PYTHONUTF8": "1"}
+for script in [
+    "cube",
+    "symcube",
+    "even157",
+    "contact",
+    "octic",
+    "decic",
+    "counts",
+    "documents",
+]:
+    data = subprocess.check_output(
+        [sys.executable, "-B", str(base / "code" / (script + ".py"))],
+        cwd=base,
+        env=env,
+    )
+    assert data.replace(b"\r\n", b"\n") == files["results/" + script + ".log"], script
+    print(script, "OK", flush=True)

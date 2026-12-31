@@ -1,0 +1,305 @@
+"""Reconstruct the octic table and count masks over R and Q, with Burnside checks."""
+
+import limit
+from collections import Counter
+from itertools import combinations, permutations
+from pathlib import Path
+
+data = Path(__file__).resolve().parents[1] / "data"
+vertices = "12345"
+labels = list(vertices) + ["".join(p) for p in combinations(vertices, 2)]
+
+
+def rows(stem):
+    for line in (data / (stem + ".txt")).read_text(encoding="ascii").splitlines():
+        yield line.split()
+
+
+def key(pair):
+    return "".join(sorted(pair))
+
+
+def bits(word):
+    return [i for i, d in enumerate(word) if d >= "2"]
+
+
+def rho(m):
+    return 18 - 2 * m.bit_count()
+
+
+def encode(word, pairs):
+    order = [labels[i] for i in bits(word)]
+    return sum(1 << order.index(s) for s in pairs.split())
+
+
+# The two inherited sign flags and the subsequent v3.152-v3.155 filters.
+flags = {}
+for word, m, s, t in rows("allocations152"):
+    f = flags.setdefault(word, {})
+    assert int(m) not in f and 0 <= int(t) <= int(s) <= 1
+    f[int(m)] = int(s) + int(t)
+assert len(flags) == 964 and sum(map(len, flags.values())) == 62232
+prior = {
+    "000002222222220": set(range(511)),
+    "210001211333010": {16},
+    "211001111003133": {6},
+    "100000322310321": {32},
+    "110002311210330": {0, 8, 16},
+    "111001103113023": {3, 4, 8},
+    "111101102103033": {6},
+    "211001021032203": {39},
+}
+excluded = {
+    "211001111003133",
+    "110002311210330",
+    "111001103113023",
+    "111101102103033",
+    "211001021032203",
+}
+real = {w: {m for m in flags[w] if flags[w][m] == 2} for w in flags}
+for w, keep in prior.items():
+    real[w] &= keep
+rational = {w: real[w] for w in real if w not in excluded}
+
+# Enumerate each stabilizer in S5. Keep repeated actions on the bits, since
+# the action on masks need not be faithful. Check profile inequivalence too.
+actions = []
+for p in permutations(vertices):
+    sub = dict(zip(vertices, p))
+    actions.append(tuple(labels.index(key(sub[j] for j in s)) for s in labels))
+assert len(set(actions)) == 120
+canonical = set()
+order, rep, fixes = {}, {}, {}
+for w in flags:
+    assert len(w) == 15 and set(w) <= set("0123") and sum(map(int, w)) == 18
+    b = bits(w)
+    assert set(flags[w]) == set(range(1 << len(b)))
+    images = ["".join(w[i] for i in p) for p in actions]
+    assert min(images) not in canonical
+    canonical.add(min(images))
+    group = [tuple(b.index(p[i]) for i in b) for p, v in zip(actions, images) if v == w]
+    order[w] = len(group)
+    rep[w], fixes[w] = {}, {}
+    for m in flags[w]:
+        orbit = [sum(((m >> i) & 1) << j for i, j in enumerate(g)) for g in group]
+        assert all(flags[w][n] == flags[w][m] for n in orbit)
+        rep[w][m] = min(orbit)
+        fixes[w][m] = orbit.count(m)
+
+
+def counts(w, masks):
+    # Check closure and Burnside's lemma separately for every real multiplicity.
+    assert all((m in masks) == (r in masks) for m, r in rep[w].items())
+    sizes = Counter(rho(m) for m in masks)
+    orbits = Counter(rho(m) for m in masks if rep[w][m] == m)
+    fixed = Counter()
+    for m in masks:
+        fixed[rho(m)] += fixes[w][m]
+    assert fixed == Counter({r: order[w] * n for r, n in orbits.items()})
+    return sizes, orbits
+
+
+def report(stage, table, expected):
+    masks, orbits = Counter(), Counter()
+    for w, values in table.items():
+        assert values
+        a, b = counts(w, values)
+        masks.update(a)
+        orbits.update(b)
+    total = len(table), masks.total(), orbits.total()
+    assert total == expected
+    print(stage, "profiles, masks, orbits", *total)
+    print("rho, masks, orbits", [(r, masks[r], orbits[r]) for r in sorted(masks)])
+
+
+def minimum(table):
+    records = []
+    for w, values in table.items():
+        for m in sorted(values):
+            if rho(m) != 2 or rep[w][m] != m:
+                continue
+            size = sum(rep[w][n] == m for n in values)
+            degrees = list(map(int, w))
+            for j, i in enumerate(bits(w)):
+                degrees[i] -= 2 * ((m >> j) & 1)
+            pairs = ",".join(f"{s}:{d}" for s, d in zip(labels, degrees) if d)
+            records.append([w, str(m), str(size), pairs])
+    assert sorted(records) == sorted(rows("minimum153"))
+    assert len(records) == 29 and sum(int(r[2]) for r in records) == 36
+    assert len({r[0] for r in records}) == 28
+
+
+# A through F, with the two possible heights H/J = 0 or 1 at each mark.
+marks = [(1, 1, 0), (1, 0, 1), (0, 1, 1), (1, 1, 1), (1, 0, 0), (0, 1, 0)]
+weights = [4, 4, 4, 3, 1, 1]
+for (x, y, z), value in zip(marks, [(0, 0)] * 4 + [(1, 0), (0, 1)]):
+    assert ((x - z) * (x + z - y), (y - z) * (y + z - x)) == value
+assert 2 * 8 - sum(weights[:4]) == 1
+# Linear forms and their forced degree-eight factors.
+for coeff, factors in [
+    ((1, 1, -1), "BC"),
+    ((1, -1, 1), "AC"),
+    ((-1, 1, 1), "AB"),
+    ((1, 0, -1), "BDF"),
+    ((0, 1, -1), "CDE"),
+]:
+    zeros = [
+        i for i, pt in enumerate(marks) if sum(a * b for a, b in zip(coeff, pt)) == 0
+    ]
+    assert "".join("ABCDEF"[i] for i in zeros) == factors
+    assert sum(weights[i] for i in zeros) == 8
+
+
+def normalize(w, i):
+    # For center i, split labels are represented by a binary vector with
+    # the base entry o set to zero. The i-coordinate then gives the height.
+    d = dict(zip(labels, map(int, w)))
+    assert i in vertices and d[i] == 1
+    orders = []
+    for x, y, z, o in permutations(vertices.replace(i, "")):
+        pairs = [
+            (x + y, z + o),
+            (x + z, y + o),
+            (y + z, x + o),
+            (i + o, o),
+            (x, i + x),
+            (y, i + y),
+        ]
+        if [d[key(a)] + d[key(b)] for a, b in pairs] != weights:
+            continue
+        assert d[z] == d[key(i + z)] == 0
+        orders.append((i + x + y + z + o, pairs))
+    assert len(orders) == 2
+    first, second = (item[0] for item in orders)
+    assert second == i + first[2] + first[1] + first[3:]
+    name, pairs = min(orders)
+    _, x, y, z, o = name
+    seen = set()
+    for pt, pair in zip(marks, pairs):
+        for h, s in enumerate(pair):
+            seen.add(key(s))
+            assert tuple(int((j in s) != (o in s)) for j in x + y + z + i) == (*pt, h)
+    assert seen | {i, z, key(i + z)} == set(labels)
+    # H, H-JX, H-JY, H-JZ, including all factors at infinity.
+    heights = [
+        sum(n for s, n in d.items() if (i in s) == (j in s)) for j in o + x + y + z
+    ]
+    for j in range(4):
+        assert heights[j] == sum(
+            d[key(pair[((0,) + pt)[j]])] for pt, pair in zip(marks, pairs)
+        )
+    assert max(heights) <= 9
+    return name, [d[key(a)] for a, _ in pairs], heights
+
+
+report("v3.155 R", real, (964, 54458, 43734))
+report("v3.155 Q", rational, (959, 54449, 43725))
+minimum(real)
+pencils = list(rows("pencils152"))
+assert len(pencils) == len({r[0] for r in pencils}) == 32
+assert Counter(r[2] for r in pencils) == {"6": 6, "7": 1, "8": 25}
+octics = {}
+print(
+    "word iXYZ0 h0(A..F) forced_degrees(H,H-JX,H-JY,H-JZ) masks orbits masks12 orbits12"
+)
+for w, i, degree, shape, k in pencils:
+    if degree != "8":
+        continue
+    assert (shape, k) == ("444311", "2")
+    name, zeros, heights = normalize(w, i)
+    a, b = counts(w, real[w])
+    octics[w] = {m for m in real[w] if rho(m) == 12}
+    print(
+        w, name, "".join(map(str, zeros)), *heights, a.total(), b.total(), a[12], b[12]
+    )
+
+
+def octic_summary(pending):
+    hits = [w for w in pending if octics[w]]
+    n = sum(len(octics[w]) for w in hits)
+    q = sum(counts(w, octics[w])[1][12] for w in hits)
+    print(
+        "pending octics, profiles at rho=12, masks, orbits",
+        len(pending),
+        len(hits),
+        n,
+        q,
+    )
+    return len(pending), len(hits), n, q
+
+
+assert octic_summary(octics) == (25, 23, 333, 255)
+u, v, w = "100000131321321", "100000311321321", "210001121011323"
+single = {s: m for s, m in octics.items() if len(m) == 1}
+assert single == {u: {11}, v: {11}, w: {19}}
+assert [encode(u, "14 23 34"), encode(v, "13 23 34"), encode(w, "1 14 45")] == [
+    11,
+    11,
+    19,
+]
+assert encode(u, "34") == 8 and encode(w, "34") == 4
+
+# Results of the three classifications, in the original split order.
+updates = {u: {8}, v: set(), w: {0, 4, 19}}
+for s, old_length in zip((u, v, w), (8, 8, 11)):
+    assert len(real[s]) == old_length and order[s] == 1 and updates[s] <= real[s]
+    print(
+        s,
+        "unique rho=12",
+        *single[s],
+        "prior",
+        sorted(real[s]),
+        "now",
+        sorted(updates[s]),
+    )
+    if updates[s]:
+        real[s] = updates[s]
+    else:
+        del real[s]
+    del rational[s]
+assert octic_summary(set(octics) - updates.keys()) == (22, 20, 330, 252)
+report("v3.156 R", real, (963, 54435, 43711))
+report("v3.156 Q", rational, (956, 54422, 43698))
+minimum(real)
+minimum(rational)
+print("120 permutations, Burnside counts and all 29 minimum candidates verified")
+
+
+def discard(w):
+    assert w in octics and w in real and w in rational
+    a, b = counts(w, real[w])
+    print(
+        "Excluded",
+        w,
+        "masks/orbits",
+        a.total(),
+        b.total(),
+        "profile stabilizer",
+        order[w],
+    )
+    del real[w], rational[w]
+    updates[w] = set()
+
+
+discard("110002011333111")
+discard("111102000223122")
+assert octic_summary(set(octics) - updates.keys()) == (20, 18, 311, 241)
+report("v3.157 R", real, (961, 54376, 43675))
+report("v3.157 Q", rational, (954, 54363, 43662))
+minimum(real)
+minimum(rational)
+print("All 29 minimum candidates retained.")
+
+word = "000002222222220"
+contact_masks = {342, 299, 217, 186, 199, 309, 185, 214, 295, 341, 314, 203}
+assert contact_masks <= real[word]
+assert {0, 17} <= real[word]
+assert {rho(m) for m in contact_masks} == {8}
+assert encode(word, "12 23") == 17 and rho(17) == 14
+assert real["220000222222011"] >= {255}
+print(
+    "Quadratic contact examples, two cubic examples and cube candidate found in the real table."
+)
+print(
+    "Contact mask orbit representatives", sorted({rep[word][m] for m in contact_masks})
+)
