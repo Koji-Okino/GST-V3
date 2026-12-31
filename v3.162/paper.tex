@@ -1,0 +1,718 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=29mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{colortbl}
+\usepackage[protrusion=false]{microtype}
+\usepackage{booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.162 — Projective Rigidity of Split Directions and Three Exclusions for Five Binary Nonics},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25656528},pdfkeywords={Binary forms, Vandermonde products, Projective rigidity, Real projective roots, Plane cubics, Plane octics, Galois groups}}
+% Preserve large parentheses when the PDF is copied as text.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.162}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 28 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt}\setlength\emergencystretch{1.5em}\linespread{1.18}\raggedbottom\renewcommand{\arraystretch}{1.14}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{\mbox{DOI #1}}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Res}{\operatorname{res}}
+\hyphenation{dif-fer-en-tial real non-ic non-ics}
+\setcounter{MaxMatrixCols}{13}\begin{document}
+\righthyphenmin=3\relax\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax
+% Keep the cases delimiters when copying text.
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+
+\frenchspacing
+{\sffamily\bfseries\large\color{sea}Generative Structural Theory v3.162\par}
+\medskip
+{\sffamily\bfseries\LARGE\color{ink}\raggedright Projective Rigidity of Split Directions\\and Three Exclusions\\for Five Binary Nonics\par}
+\medskip
+Koji Okino $\cdot$ SD Lab LLC\quad 28 December 2026\\
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\quad \bref{10.5281/zenodo.25656528}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\subhead{Abstract}
+
+Over a field of characteristic zero, the fifteen splits of five labels define fifteen points in projective three-space. We classify the subsets for which every projectivity mapping them into this configuration comes from a permutation of the labels. Exactly 7872 of the 32768 subsets have this property.
+
+Let five distinct binary forms of odd degree n include zero and have gcd one. If their differences span four dimensions and the gcd of their ten triple Vandermonde products has degree 2n, the supported split directions have this rigidity.
+
+For real binary nonics, suppose the gcd of the ten products has degree 18. We exclude three more profiles at total real multiplicity two, leaving 15 candidates. We also classify an octic projection by a polynomial of degree nine with Galois group S9. Of nine labelled complex classes exactly one is real. It has 16 real roots and minimum coefficient field degree nine.
+
+\panel{\key{Guide.} Section 2 treats arbitrary odd degree. Sections 3 and 4 give lower bounds of eight, six and four for the three profiles. Section 5 classifies the octic and Section 6 counts the remaining candidates.}
+
+{\small\key{Keywords}\quad Binary forms, Vandermonde products, Projective rigidity, Real projective roots, Plane cubics, Plane octics, Galois groups}
+
+\sect{Splits and the real minimum}
+
+Let $F_1,\ldots,F_5$ be distinct real binary forms of degree nine, one zero, with gcd one. We also consider complex coefficients where specified. Write
+
+\[
+\begin{gathered}
+V_{ijk}=(F_i-F_j)(F_j-F_k)(F_k-F_i),\\
+\mathcal D=\gcd_{i<j<k}V_{ijk},\qquad \deg\mathcal D=18,\\
+\rho=\sum_{P\in\mathbf P^1(\mathbb R)}\operatorname{ord}_P\mathcal D .
+\end{gathered}\tag{1}
+\]
+
+At a geometric root exactly two values occur. Three values contradict one product, and a single value contradicts primitivity. The smaller block labels the split. Its factor collects the roots with their orders in $\mathcal D$. The order at each root equals the least order of a difference within either block, by adjoining a label of the opposite block. A profile lists the degrees of the split factors in the order
+
+\[
+1,2,3,4,5,12,13,14,15,23,24,25,34,35,45.\tag{2}
+\]
+
+Throughout we first subtract a specified entry from all five forms. This preserves the differences and primitivity. We identify tuples up to a common nonzero scale and a projective change of source over the ground field, keeping labels fixed. The minimum coefficient field degree is the least degree over $\mathbb Q$ of a field of definition of a representative.
+
+For a real tuple a mask records the split factors containing a nonreal pair. On the candidate list every degree is at most three. Give each position of degree at least two a bit in the order (2), starting with the least significant. The stabilizer of the profile acts on masks by permuting the labels. An orbit of masks can contain the allocations of several inequivalent tuples.
+
+\subhead{Two questions}
+
+First, how many split directions determine the ambient projective coordinates up to a permutation? This question concerns the values of the forms modulo a common translation. It is separate from changes of the source coordinate on the projective line.
+
+Second, how few real roots can occur? We start with the 18 candidate profiles at $\rho=2$ in [1, Section 6]. Six have no singleton split. Three of those six are treated here. The general bounds on the minimum remain two and eight. All root counts include infinity. A definite quadratic has no real projective root.
+
+\sect{Recognizing split directions}
+
+Work over a field of characteristic zero. Put $V=K^5/K(1,1,1,1,1)$ and let $\Omega$ consist of the fifteen projective classes of the indicator vectors of the splits in (2). Subtracting the fifth entry gives four coordinates. Call $S\subseteq\Omega$ rigid if every projectivity carrying $S$ into $\Omega$ is induced by a permutation of the five labels. The individual images need not be prescribed.
+
+\panel{\key{Theorem 1.} Up to relabelling the minimal rigid subsets are exactly the eight rows below. The maximal nonrigid subsets are the five rows on the next page. Of the 32768 subsets exactly 7872 are rigid.}
+
+\[
+\begin{array}{l|l}
+ S&\text{ordered frame}\\\hline
+ 1,12,13,23,24,25&1,12,13,24,25\\
+ 12,13,14,15,23,45&12,13,14,15,23\\
+ 1,2,12,13,14,15,34&1,2,13,14,15\\
+ 1,2,13,23,34,35,45&1,2,13,34,35\\
+ 1,12,13,14,15,23,24&1,12,13,14,15\\
+ 12,13,14,15,23,24,25&12,13,14,15,23\\
+ 1,2,3,4,15,25,35,45&1,2,15,35,45\\
+ 1,2,12,13,14,23,24,34&1,2,13,24,34
+\end{array}\tag{3}
+\]
+
+In a frame any four representatives are independent. There are 488 unordered frames by determinant tests. Permutations act freely on ordered frames since a projectivity fixing a frame is the identity and the action on singletons is faithful. Hence there are also 488 orbits of ordered frames.
+
+For an ordered frame $F$ let $A$ consist of its first four columns and $e$ be the fifth. Normalize every point by
+
+\[
+ T_F(x)=\left[\frac{(A^{-1}x)_i}{(A^{-1}e)_i}\right]_{i=1}^4 .\tag{4}
+\]
+
+For each row and its displayed frame $F$, test $T_F(S)\subseteq T_{F'}(\Omega)$ for one $F'$ in each target orbit. This is equivalent to the unique projectivity taking $F$ to $F'$ sending $S$ into $\Omega$. In each row only one orbit passes. It contains $F$, proving rigidity. The script \texttt{rigidity.py} uses integer determinants throughout.
+
+\cont{Maximal exceptions and loss of observations}
+
+The five maximal exceptions and the rows of their witness matrices are given below. Each four-character string gives one row, with $a=-1$ and $b=-2$.
+
+\[
+\begin{array}{l|llll}
+ B&\multicolumn{4}{c}{\text{matrix rows}}\\\hline
+ 1,2,3,4,5,12,13,14,23,24,35,45&100a&010a&0010&001a\\
+ 1,2,3,4,12,13,14,15&1000&0110&0101&0011\\
+ 1,12,13,14,15,23&a1a0&a1a1&020a&02b0\\
+ 1,5,12,13,14,23,24,34&1aa1&0002&0b02&00b2\\
+ 5,12,13,14,15,23,24,34&b000&aa11&a1a1&a11a
+\end{array}\tag{5}
+\]
+
+Each matrix is invertible and carries precisely the indicated points of $\Omega$ back into $\Omega$. It cannot be a relabelling. Taking all translates in (3) and (5) gives respectively 270 and 120 sets, with no proper inclusions within either list. Exhaustion by bit masks gives 7872 subsets containing a set from the first list and 24896 contained in a set from the second. They partition all subsets, proving the theorem. \finish
+
+Every one of the 964 profiles contains between 4 and 75 distinct translates of the first two rows of (3) in total. Thus six suitably chosen points suffice, and no five can suffice. The exact minimum number of points to erase to destroy rigidity, and the minimum total weight to erase, are respectively
+
+\[
+ d(S)=\min_B|S\setminus B|,\qquad
+ d_w(S)=\min_B\sum_{s\in S\setminus B}w_s .\tag{6}
+\]
+
+Here $B$ ranges over the 120 translates in (5). This follows by retaining the intersection with each $B$. For the 18 input profiles at two, the counts at $(d,d_w)=(1,2),(1,3),(2,3),(3,4)$ are respectively $4,1,11,2$. In particular the six without singleton splits all remain rigid after any one point is lost.
+
+\cont{An odd degree theorem}
+
+\panel{\key{Theorem 2.} For five distinct binary forms of odd degree $n$ including zero, with gcd one and four independent differences, suppose $\deg\mathcal D=2n$. Then the supported split directions form a rigid set.}
+
+Every plane in projective three-space carries total weight at most $n$. Independence makes the pullback of its defining linear form a nonzero form of degree $n$. Modulo each split factor the tuple is a multiple of the split indicator up to a common translation. Thus each factor on the plane divides the pullback, and the factors are pairwise coprime. First suppose the pairs $15,25,34$ are absent. Use the following eight plane normals.
+
+\[
+\begin{array}{c|cccccccc}
+ & A&B&C&D&E&F&G&H\\\hline
+ &0001&0010&0a01&0a10&a001&a010&a100&aa11
+\end{array}\tag{7}
+\]
+
+Each of $ABCD,ABEF,ABGH$ covers every allowed mark twice, with excesses of two at $1$, two at $2$ and one at $12$, respectively. Hence $w_1=w_2=w_{12}=0$ and all eight planes have weight $n$. The first two together now give $w_5=0$. Plane $H$ and equality of the weights on $C,E$ give
+
+\[
+ w_{13}+w_{24}=w_{14}+w_{23}=n/2,\tag{8}
+\]
+
+impossible for odd $n$. Discarding supports missing a translate of this triple eliminates 24416 subsets. The 7872 rigid sets need no further test. Of the others, 420 are covered by two distinct planes spanned by triples of marks with at least one supported point on both. This contradicts the plane bound. We enumerate the 45 planes by taking all independent triples. The last 60 sets have three representatives. For each we give four plane normals.
+
+\[
+\begin{array}{l|llll}
+ 1,2,3,14,24,34,45&1000&0001&0010&1b1a\\
+ 1,12,13,14,23,24,34&1aa1&01aa&0100&1a1a\\
+ 12,13,14,15,23,24,34&1aa1&1000&1a2a&11aa
+\end{array}\tag{9}
+\]
+
+In every row six points are covered twice and one three times. This again contradicts the bound. \finish
+
+\sect{A cubic through two coordinate vertices}
+
+\panel{\key{Theorem 3.} For $\mathtt{000003222222120}$ the split factors on 23, 13 and 12 have respectively two, two and three distinct real roots. Hence $\rho\ge8$.}
+
+Subtract entry 5. Use [3, (7), (9)] with $H=F_4$ and cyclic $i,j,k$ in $1,2,3$. Denote the split factors on $jk,i4,i5$ by $X_i,Y_i,Z_i$. Write $W_i=Y_iZ_i$, $T=\prod W_i$, $X=\prod X_i$. Here $\deg X_i=2,2,3$ and $\deg W_i=4,4,3$ in order. Thus
+\[
+\begin{gathered}
+P_i=F_j+F_k-H=W_jW_kN_i,\quad S_i=F_i(F_i-H)/T,\quad e=\sum S_i,\\
+2\sum S_i^2-e^2=\kappa^2 X^2,\qquad
+S_i+(e+cX/4)/2=W_iN_jN_k .
+\end{gathered}\tag{10}
+\]
+These identities use only the block values and total degree as in [3]. The $S_i$ have degree seven, the $N_i$ degrees $2,2,1$. All $P_i$ are units on $X$, and $P_i$ is a unit on $W_i$. The $S_i$ have no common zero by the argument of [3, p.~6]. If $\kappa=0$ all their orders at any point have equal parity and hence are even, impossible.
+
+The rank one matrix of [3, (9)] has entry degrees $7-\deg X_i-\deg X_j$. Its two primitive columns have degrees $p-\deg X_i$ and $7-p-\deg X_i$, so $p=3$ or 4. Conjugation cannot exchange unequal degrees. Choose the sign giving $p=3$, take real columns $f,g$ and normalize $f_3=1$. Reset $X_i$ to the entries of $f\times g$ and $S_i$ to $X_i^2 f_i g_i$. This rescales $cX/4$ to $\lambda X$ with $\lambda=c/(4\kappa)$. Put
+\[
+ b=(g_1 f_2,g_2 f_1,g_3 f_1 f_2),\qquad
+ b_k-b_j=f_iX_i .\tag{11}
+\]
+Two $f$ entries or two $g$ entries cannot vanish together since this kills a third $X$ and two $S$ entries. Nor can $f_i,g_i$ vanish together by coprimality of the $X_i$. Thus $b$ is a cubic morphism through the first two coordinate vertices, missing the third and $(1:1:1)$. The line through those vertices has third coordinate zero, whereas $g_3 f_1 f_2$ is nonzero as a polynomial. The degree of the image times the degree of the map is three. Thus $b$ normalizes an irreducible cubic $D=0$.
+
+\cont{Nodes prescribed by the residual factors}
+
+At a zero of $N_i$, $S_j=S_k$ and $s=S_i/X$ satisfies $1=s(2s+\lambda)$ by (10). The three $N_i$ are pairwise coprime, since a shared root forces all three right sides to vanish, hence all $S_i$ equal, contradicting the real value of $\lambda$ in (10). If $s\ne\pm1$, taking ratios in [3, (9)] gives
+\[
+ h=(1-s)/(1+s),\qquad (b_i:b_j:b_k)=(1:-h:-1/h)=p_i(h).
+ \tag{12}
+\]
+For $\lambda\ne\pm1$, use the root of $N_3$ to fix $h=r$ and set
+\[
+ A=r^2-1,\quad B=r^2-6r+1,\quad \lambda=B/A,\quad
+ t=(3-r)/(1-3r).\tag{13}
+\]
+The two possible values are real since the discriminant in $s$ is $\lambda^2+8$. They are $r,t$ and $r\notin\{-1,0,1/3,1,3\}$. These computations hold modulo the full local factor of $N_i$ since the quadratic in $s$ has distinct roots. Conversely at a preimage of $p_i(h)$ the two expressions on the left of (10) indexed $j,k$ in its last equality vanish, and the one indexed $i$ is a unit. Their minimum order equals the order of $N_i$ by coprimality of $W_j,W_k$. The two expressions, after division by a local unit, are polynomials in affine plane coordinates vanishing at $p_i(h)$. Thus their minimum order bounds the branch multiplicity from above, while (12) gives the reverse bound. Hence the multiplicities on the cubic above this point sum to the assigned degree of $N_i$. In particular two assignments to the same point force a singularity. This can happen for at most one index, which we may take to be 1 by exchanging 1 and 2 before fixing $r$.
+
+Use plane variables $b_i$ to form $X_i^*=b_k-b_j$, $S_i^*=b_i(X_i^*)^2$, $X^*=\prod X_i^*$ and
+\[
+ E=2A\sum S_i^*+BX^*,\qquad
+ \mathcal H=(BE+A^2 X^*)^2-64A^3E b_1b_2b_3 .\tag{14}
+\]
+On (11) the starred $S_i,X$ acquire the common multiplier $f_1 f_2$. The square identity [3, (14)] gives $\mathcal H(b)$ square up to scale with $N$ there replaced by $N_1N_2N_3$. Indeed after rescaling the last equality of (10) to $C_i=2AS_i+Ae+BX$, the corresponding $P_i$ equal $C_jC_k/(N_1N_2N_3)$. Substitution in $4F_i(F_i-H)=(P_j+P_k-P_i)^2-H^2$ gives the identity.
+
+\cont{A quartic on the normalized sextic}
+
+Put $(u_1,u_2,u_3)=(u,v,-u-v)$. The normalization of (14) from [3, (16)] is
+\[
+ \nu_i=\left[u_j u_k\big((1-3r)u_j+r(r-3)u_k\big)\right]^2 .\tag{15}
+\]
+Indeed substitution gives zero. The forms have no common zero, and each vertex has only one preimage, $u_i=0$. A covering of degree greater than one would be totally ramified at three points, impossible by Riemann--Hurwitz. Thus the image is the sextic. The vertices contribute at least three to its genus defect, the six distinct points $p_i(r),p_i(t)$ contribute six more and $(1:1:1)$ contributes one. The latter seven have two distinct preimages each, as checked by binary gcds in \texttt{cubic.py}. This exhausts the arithmetic genus ten, so the seven are ordinary nodes and all remaining points outside the vertices are smooth.
+
+Write $U_i(h)$ for the quadratic gcd of $\nu_j+h\nu_i$ and $\nu_i+h\nu_k$. By (14) each branch of $D$ meets the sextic to even order. At a node the two smooth transverse branches therefore have equal intersection parity with each branch of $D$. This parity equals the multiplicity of that branch of $D$ modulo two since at least one intersection has that minimal order. Each vertex has a single preimage. Consequently the quotient below is a quartic square up to scale.
+\[
+ \frac{D(\nu)}{u^2 v^2 U_2(r) U_2(t) U_3(r) J},
+ \qquad J=U_1(r)U_1(t)\quad\text{or}\quad U_1(h)^2 .\tag{16}
+\]
+Here $h=r$ or $t$ for a repeated assignment. At the first two vertices the intersection order is at least two. At a repeated node each of the two intersection orders is at least two.
+
+In plane coordinates $x,y,z$ write $\delta_1,\delta_2$ for the discriminants of $D(x,y,y)/y$ and $D(x,y,x)/x$. Also put $\delta_3=\operatorname{disc} D(x,x,z)$, a binary cubic discriminant. Each positive discriminant forces all the roots of the corresponding $X_i$ to be real and distinct. Indeed the residual intersections are simple away from the known vertex and lift to real points. A residual intersection at the vertex lifts to the real zero of $f_i$ itself, by (11).
+
+\cont{The square test and its exceptions}
+
+Use the following ordered basis of cubics through the vertices.
+\[
+ x^2y,\ x^2z,\ xy^2,\ xz^2,\ y^2z,\ yz^2,\ xyz,\ z^3 .\tag{17}
+\]
+Impose the five assigned points. At a repeated point impose the value and both affine first derivatives. The dimensions are three for distinct points and two for a repetition. In (16) the first three or two coefficients in ascending powers of $u$ at $v=1$ determine the cubic, respectively.
+
+Suppose the square root has zero constant term. For a repetition the first two coefficients vanish, forcing $D=0$. For distinct points, substituting $(mu+nu^2)^2$ into the two linear relations on the quartic coefficients gives $m((r-1)m-(r+1)n)=0$ and $(r-1)^2m^2=r(r+1)n^2$. Since $r\ne0,\pm1$, both cases force $m=n=0$. Thus we may normalize the quartic to $(1+mu+nu^2)^2$.
+
+For distinct assignments the two remaining equations, after elimination of $n$, give the product
+\[
+\begin{aligned}
+ &(1-3r)m^2+(2r^2+6r-4)m-3r^2+3,\\
+ &(3r^2-4r+1)m^2+(-4r^2+12r)m-4r-4 .
+\end{aligned}\tag{18}
+\]
+The first equation before elimination is linear in $n$ with nonvanishing leading coefficient on both factors. On each factor all three discriminants $\delta_i$ are positive. The code checks that the resultants in $m$ have no zeros on the allowed real domain and tests both roots at $-2,-1/2,1/4,1/2,2,4$. The factors have positive discriminants and fixed degree on each interval.
+
+For either repeated assignment use the first of three equations to eliminate $n$ from the other two. Their resultant in $m$ leaves $21r^3-41r^2+47r-19$. Its single real root determines $m,n$ uniquely and gives three positive discriminants. All rank tests and discarded factors are checked over the indicated real domain.
+
+The seventh real root provided by these three factors is accompanied by the linear split 34. This gives eight distinct real roots in the ordinary cases. The contact cases for this and the next profile are treated together below.
+
+\cont{Shifting the linear residual factor}
+
+\panel{\key{Theorem 4.} For $\mathtt{000002232210222}$ both quadratic factors on 34 and 13 have two distinct real roots. Hence $\rho\ge6$.}
+
+Use order $14325$. Now $X_i$ again have degrees $2,2,3$ but the degrees of $W_i$ are $4,3,4$ and those of $N_i$ are $2,1,2$. Equations (10)--(15) still hold, now fixing $r$ at the root of $N_2$. Continue to assume $\lambda\ne\pm1$. The five node factors in (16) now come from the assignments of degrees $2,1,2$.
+
+Use the same interpolation with the shifted assignments. Write the quartic as $(Z v^2+muv+nu^2)^2$ after scaling. For five distinct points the two relations obtained by restricting the cubic to (15) are
+\[
+\begin{aligned}
+ &(m-n-Z)(m+(r-2)n-rZ)=0,\\
+ &-(r^2+3r)Z^2+2(r+1)mZ+(r-1)(m^2+2Zn)\\
+ &\hspace{30mm}+(r^2-4r+1)n^2=0.
+\end{aligned}\tag{19}
+\]
+In the monomial order (17), columns $1,2,3,4,6$ give a nonsingular minor of the five point conditions throughout the real domain. The code checks the relations on a basis. Substitution of either linear factor gives a quadratic in $n$ whose leading coefficient never vanishes. Thus $Z\ne0$ and we take $Z=1$. Each quadratic has discriminant $4(r^4-3r^3+8r^2-3r+1)>0$.
+
+Recover $D$ by equating the first three coefficients of the restriction over the rational function field, reducing modulo this quadratic and cancelling common factors. The simplified denominators have no allowed real zeros. Substitution checks the full pullback identity modulo the quadratic, so the formulas work even where the original minor vanishes. The pullback is injective on cubics since its image curve has degree six. The same resultant and interval tests as for (18), now in $n$, give $\delta_1,\delta_2>0$.
+
+\cont{Repeated points and contacts}
+
+For a repeated assignment at $p_1(r)$ or $p_3(t)$ the first two coefficients again recover $D$. The three equations after setting $Z=1$ have no common solution by successive resultants in $n,m$. For $p_1(t)$ or $p_3(r)$ the three necessary relations are
+\[
+\begin{aligned}
+ &(3-r)Z^2+2(r-1)mZ=0,\\
+ &(3-r)Z^2+(3r-1)(m^2+2Zn)+8mn+(r-19)n^2=0,\\
+ &(-r^2+2r+3)Z^2+(3r^2+2r-1)(m^2+2Zn)\\
+ &\hspace{32mm}+(r^2-14r+1)n^2=0 .
+\end{aligned}\tag{20}
+\]
+At $Z=0$ the last two binary quadratics have no common root. At $Z=1$ eliminate $m$ using the first relation. The resultant in $n$ has no allowed real zero.
+
+We now treat $\lambda=\pm1$ for both theorems. Exchange 1 and 2 if needed to take $\lambda=-1$. The ordinary value is $h=3$. Otherwise $s=1$ gives $f_k=g_j=0$ by (10) and the cross product. The contact is simple since $f_k$ is then linear and $S_k$ vanishes to full order. This is impossible for index 1. For indices 2 and 3 contact forces tangency to $z=0$ at the first vertex and to $x=0$ at the second, respectively.
+
+Record the degrees of $N_i$ as a word $d$ and the contact indicators at 2 and 3 as $c_2,c_3$. Subtract $(0,c_2,c_3)$ from the degrees to get $k_i$ ordinary assignments to $p_i(3)$. At most one $k_i$ is two. Impose the ordinary points, both first derivatives there if repeated, and the indicated tangencies. The latter kill the coefficients of $x^2y$ and $y^2z$, respectively. Linear algebra gives
+\[
+\begin{array}{c|c|l}
+ d&c_2c_3&\text{fixed factor or dimension}\\\hline
+ 221&10,11&x+3z,\quad 2\\
+ 212&01,11&x+3z,\quad z(x+3z)\\
+ 122&01,10,11&3y+z,\quad (x+3z)(3y+z),\quad 3
+\end{array}\tag{21}
+\]
+
+\cont{The two remaining contact systems}
+
+A fixed factor contradicts irreducibility. For the two remaining systems apply (14) with $r=3$. Now $\nu=(v^4w^2,w^4u^2,u^4v^2)$ up to scale with $w=-u-v$. The same degree argument applies. Each vertex has multiplicity two with tangent contact four, hence contributes at least two to the genus defect since the strict transform is still singular after one blowup. The three points $p_i(3)$ and $(1:1:1)$ have two preimages each, exhausting the defect. Thus they are ordinary nodes. The same parity argument requires a square after removing
+\[
+ u^4v^4\prod_i U_i(3)^{k_i}.\tag{22}
+\]
+Indeed at each of the two vertices shared with $D$ tangency gives order at least four.
+
+Normalize the coefficient of $z^3$ to one since $D$ misses the third vertex. For $221$ with two contacts the cubic has coefficient vector in (17)
+\[
+ (0,3p-53/9,-1/9,9p-79/3,0,3p-6,p,1).\tag{23}
+\]
+Equating the quartic to the square of a quadratic gives the unit ideal. For $122$ with two contacts take the coefficient vector
+\[
+ \left(0,p-3,\frac{p-3q}{26},\frac{75p+9q}{26}-\frac{26}{3},
+ 0,p,q,1\right).\tag{24}
+\]
+In both tests a constant multiplier can be absorbed over $\mathbb C$. Comparing the five coefficients now forces
+\[
+ p=287/96,\quad q=35/96,\qquad
+ (\delta_1,\delta_2)=(7/16,175/16).\tag{25}
+\]
+In Theorem 4 the two quadratics give four distinct roots. The cubic on 14 and the linear split 24 each contribute at least one more. This completes both proofs. \finish
+
+\sect{Two nodes at one index}
+
+\panel{\key{Theorem 5.} For $\mathtt{000002322212022}$ at least one of the three quadratics on $25,15,12$ has a real projective zero. In particular $\rho\ge4$.}
+
+Take the order $12534$ and subtract the last entry. Use (10) and [2, (4)--(10)]. Here $X_i$ correspond to $25,15,12$, the $Y_i$ to $13,23,35$ and the $Z_i$ to $14,24,45$. We have
+\[
+\begin{gathered}
+F_i=X_i Z_iY_jY_k L_i,\qquad F_i-H=X_iY_iZ_jZ_k M_i,\\
+S_i=X_i^2 L_iM_i,\quad \deg(W_i)=(5,3,4),\quad \deg(N_i)=(2,0,1),\\
+\deg(L_i)=(1,1,0),\qquad \deg(M_i)=(1,1,2).
+\end{gathered}\tag{26}
+\]
+
+Suppose all three $X_i$ are definite. Again the $S_i$ have no common zero. If $\kappa=0$, all their orders are even. Thus $L_2,M_2$ have the same real root, where $F_2=H=0$. It is off $T$ since labels 4 and 5 agree there, and off $X$ by hypothesis. The identity forces $S_1=S_3$, hence $F_1^2=F_3^2$. Equality of $F_1,F_3$ would give a split, so $P_2=0$, impossible since $N_2$ is constant.
+
+For nonzero $\kappa$ the primitive factors $f,g$ have degrees adding to two, with $f_i g_i=L_i M_i$. No row can vanish since that would kill two $X_i$. If $\kappa$ is nonreal the matrix transposes under conjugation, so $g$ is proportional to $\bar f$. The real zero of $L_1$ contradicts the row condition. Use real columns and reset $X_i,S_i$ as before.
+
+The cubic on 13 and the linear factor on 24 already contribute two real roots counted with multiplicity. Any real zero of a quadratic contributes two more in total.
+
+At a zero of $N_i$ use (12)--(13). Indeed $S_j=S_k$ and $1=s(2s+\lambda)$ hold to full order, and $N_1,N_3$ are coprime. For $\lambda^2=1$ change the sign of $\kappa$ if needed to use $\lambda=-1$. The ordinary value is then $h=3$. The contact $h=0$ has $g_j=f_k=0$ and $b_i=g_i/f_i$ finite and nonzero.
+
+\cont{Why fractional linear rows suffice}
+
+First let one column be constant, say $f$ after transposition. Contacts of either orientation require a zero in each column. Then $b=(g_i/f_i)$ defines a quadratic map into the plane without base points. It is nonconstant by coprimality of the differences. It cannot cover a line twice. Indeed $S_i,X$ are cubics in $b$ up to common scale. The two expressions with indices 1 and 2 in the last equality of (10) vanish at the zero of $N_3$, and the third is a unit there. Thus the full fiber would contribute at least two to $N_3$ by coprimality of $W_1,W_2$.
+
+Hence the map embeds a conic. The two assignments of $N_1$ must be distinct since a double node would give zero derivative by the full congruence (12). Thus both $p_1(r)$ and $p_1(t)$ occur, at real parameters by injectivity. The middle of the three real numbers $b_i$ cannot change index around the real projective line since the differences are definite. Yet in $(1,-h,-1/h)$ it is the first, second or third entry according as $h<0$, $0<h<1$ or $h>1$. The two values in (13) give different indices.
+
+It remains to treat two linear columns. Each $b_i$ is a fractional linear automorphism, and their poles are distinct since two vanishing $f_i$ would put two zero $S$ values on a split $X_k$. Three equal ordinary assignments are impossible. They give $b_3/b_1=-1/h$ to total order three, forcing the same pole. A contact is simple because $S_j$ has a simple zero. In the ordinary cases $r$ now denotes the first assignment at index 1. With a contact take $\lambda=-1$. The assignments for $N_1,N_1,N_3$ up to interchange of the first two are
+\[
+\begin{array}{c|ccc}
+ &\text{first}&\text{second}&\text{third}\\\hline
+ \mathrm A&r&t&r\\
+ \mathrm B&r&r&t\\
+ \mathrm C&r\text{ doubled}&&t\\\hline
+ \text{contact}&3&3&0\\
+ &3&0&3\\
+ &3&0&0\\
+ &3\text{ doubled}&&0
+\end{array}\tag{27}
+\]
+
+\cont{Interpolation of the rows and the cubic}
+
+For distinct nodes take $0,1,\infty$ as source coordinates, allowing a complex change. Use cyclic triples $(1,-h,-1/h)$ with multipliers $k,1,l$, respectively, interpreting contact by limits. For one row write the three values as homogeneous pairs $p,q,d$. With a double node take $0,\infty$ and multipliers $1,k$. Fix the derivative of $b_1$ at zero to be one, possible by invertibility. Each derivative then equals the corresponding value by (12). For pairs $(a:b),(c:d)$ at $0,\infty$, put $\Delta=bc-ad$. The two interpolation formulas are
+\[
+\begin{aligned}
+(g_i,f_i)&=\det(q,d)p+x\det(p,q)d,\\
+(g_i,f_i)&=\Delta(a,b)+xab(c,d).
+\end{aligned}\tag{28}
+\]
+In the second formula the first value is ordinary. For multiplier $k$ use $(-kh:1),(-k:h)$ for the other entries, clearing denominators in $h$. Remove common scalar factors. None can vanish for distinct prescribed values.
+
+Reset the products using these rows. With $N=x(x-1)$ or $x^2$ in the affine chart, including one factor at infinity, [2, (9)--(10)] gives
+\[
+\begin{gathered}
+E=2Ae+BX,\quad P=BE+A^2X,\quad C'_i=2AS_i+Ae+BX,\\
+P'_i=C'_jC'_k/N,\qquad H'=XK,\\
+K^2=J=(P^2-64A^3 E\prod f_i g_i)/N^2 .
+\end{gathered}\tag{29}
+\]
+Here the $P'_i$ have a common scale relative to $P_i$ and we scale the tuple accordingly. For ordinary cases transpose if needed so $M_1=f_1$ up to scale. Both assignments in (13) change to their reciprocals, leaving (27) exhaustive. Put
+\[
+ U=M_1M_2M_3=f_1\,(f_2\text{ or }g_2)\,f_3g_3,\qquad U\mid P-NK.\tag{30}
+\]
+Indeed for $D_i=P'_j+P'_k-P'_i$ expansion gives $ND_i-PX=4AS_i(3Ae-2AS_i+BX)$. Use $D_i-H'=2(F'_i-H')$ and cancel $X_i$. The other two $X$ factors are units on $M_i$ by the split values. At a shared root of two $M_i$ we have $P=(A\pm B)^2 X\ne0$, so (29) puts the full multiplicity on this side.
+
+\cont{Ordinary assignments and the common curve}
+
+As $U$ is a unit at the nodes, the quadratic $(P-NK)/U$ is obtained by interpolating $P/U$ there, using a derivative for a double node. Clear denominators by $s_*=U_0U(1)U_4$ or $U_0^2U_4$ for a double node. Write $I$ for the cleared interpolant. Use
+\[
+ K_*=(s_*P-IU)/N,\quad D=(K_*^2-s_*^2J)/U,\quad
+ D(1)=D_0=D_1=D_2=0 .\tag{31}
+\]
+Subscripts denote coefficients. All divisions are exact. Remove all powers of factors of $rA(r-3)(3r-1)kl$, the three row determinants and the three pairwise resultants of $X_i$. Omit $l$ for C. Call the product of forbidden factors $W$.
+
+In A and B take the three resultants of the first equation with the others in $l$. Strip again and take squarefree parts. Their bidegrees in $(r,k)$ and the degrees of the two further resultants in $k$ pairing the first with the others are
+\[
+\begin{array}{c|ccc|cc}
+ &1&2&3&&\\\hline
+ \mathrm A_f&(47,15)&(83,26)&(66,19)&2301&1759\\
+ \mathrm A_g&(44,12)&(79,19)&(63,16)&1345&1085\\
+ \mathrm B_f&(8,2)&(31,9)&(26,6)&117&86\\
+ \mathrm B_g&(6,0)&(26,3)&(25,2)&-&-
+\end{array}\tag{32}
+\]
+Subscripts specify $M_2$. In $\mathrm A_g$ divide out the common gcd before the second step. Its only real possibility is the first equation below. Substitute in (31), clear denominators and take the gcd in $r,l$. After stripping, this gives the second equation.
+\[
+ k=\frac{r(r+1)^3}{(r-3)(r-1)^3},\qquad l=\frac{3(1-r^2)}{r(r-3)} .\tag{33}
+\]
+Here $\operatorname{disc}(X_1)$ is nonnegative, a square times a positive constant after clearing square denominators. The two different assignments at index 1 ensure real source coordinates. Dividing the substituted equations by their gcd and taking all pairwise resultants in $l$ leaves no admissible real $r$.
+
+\cont{Exceptional factors and contacts}
+
+For C pair $D_0$ with $D_1,D_2$ in $k$. For $\mathrm B_g$ use the first column of (32). Otherwise take the gcd of the two final resultants. After stripping, the only factors with real roots are
+\[
+\begin{array}{c|l}
+ \mathrm A_f&9r^3-77r^2+11r-31\\
+ \mathrm A_g&7r^2-2r-1,\ r^2+2r-7,\ 19r^4+108r^3-78r^2+108r+19\\
+ \mathrm B_g,\mathrm C_g&7r^2-2r-1
+\end{array}\tag{34}
+\]
+In the last row the reduced $D_0$ is a unit. In $\mathrm A_g$ the first quadratic gives a unique lift in $k,l$ at which the forbidden factor $rl+3r-3l-1$ vanishes. For the second the gcd in $k$ is $k^2$, so $k=0$ is excluded before solving for $l$. The cubic and quartic give unique linear lifts with positive first discriminant at every real embedding.
+
+For contacts use (29) with $(A,B)=(1,-1)$. For the coefficients $a,b,d,e,m,n,p$ of $J$ in ascending and then descending order require
+\[
+\begin{gathered}
+u=4ad-b^2,\quad v=8a^2e-bu,\\
+u^2+4bv-64a^3m=uv-64a^4n=v^2-256a^5p=0.
+\end{gathered}\tag{35}
+\]
+These follow by expanding a cubic square, even at $a=0$. Strip using only the multipliers, row determinants and pairwise resultants. The doubled case has unit gcd. In the other three cases pair the first test with the second and fourth in $l$. The stripped squarefree gcd gives respectively
+\[
+ 27k^2+26k+27,\quad
+ (2k+1)(7k^3-14k^2+5k-1)\quad\text{in both remaining cases}.\tag{36}
+\]
+At $k=-1/2$ the monic gcds in $l$ for the assignments $3,0,3$ and $3,0,0$ are $(l+1)^2$ and $(l-1/2)^2$, respectively. Both divide the corresponding specialized $W$. The cubic has one real root and its unique lift gives positive first discriminant. Here the different assignments at index 1 again give real coordinates. For the quadratic, $k=b_1(0)/b_1(1)$ is nonreal, so conjugation exchanges the first two nodes. The unique lift gives $\operatorname{disc}(X_2)/\operatorname{lc}(X_2)^2=-36/5$. Its two roots have midpoint on $\Re x=1/2$ by conjugation $x\mapsto1-\bar x$ and their difference is purely imaginary, so both lie on this real locus. Every case contradicts definiteness. The script \texttt{rows.py} checks the eliminations and signs. \finish
+
+\sect{A quadratic product for an octic}
+
+\panel{\key{Theorem 6.} The profile $\mathtt{211001122001223}$ has nine labelled classes over $\mathbb C$, one over $\mathbb R$ and none over $\mathbb Q$. Each class has squarefree $\mathcal D$, minimum coefficient field degree nine and normal closure group $S_9$. The real mask is 8, with $\rho=16$.}
+
+Use the order $23541$ and subtract label 1. The gcd of the three entries at labels $3,5,4$ is the linear split 2, since their common zeros are exactly the points where all entries except label 2 agree with zero, with the same orders. Write
+\[
+\begin{gathered}
+ (H,JX,JY,JZ,0),\\
+ t=\frac{(X-Z)(X+Z-Y)}{(Y-Z)(Y+Z-X)},\\
+\begin{array}{c|rrrrrrrrrrr}
+ &J&a&p&b&q&c&r&d&e&\infty&0\\\hline
+ \text{split}&2&35&14&34&15&45&13&12&1&3&25\\
+ \text{weight}&1&2&2&2&2&3&1&1&2&1&1
+\end{array}
+\end{gathered}\tag{37}
+\]
+
+Use the conic pencil of [1, Section 4]. The octics $X,Y,Z$ take the values $(1:1:0),(1:0:1),(0:1:1),(1:1:1)$ on the respective products $A=ap,B=bq,C=cr,de$. Both conics vanish there with the full prescribed orders by the within-block differences. After cancelling degrees $4+4+4+3$ at most one degree remains. Splits 3 and 25 give infinity and zero, so $t$ is intrinsic.
+
+Normalize $J$ to be monic and $X$ to have leading coefficient $-2$ by a common scaling of the tuple and a choice of the factor $J$. At infinity $Y,Z$ vanish. Give $A,B,C$ leading coefficients $-1,-1,1$. Then $Y+Z-X,X+Z-Y,X+Y-Z$ are $2AB,2AC,2BC$ by the eight forced zeros and leading terms. Hence
+\[
+\begin{gathered}
+ X=C(A+B),\quad Y=B(A+C),\quad Z=A(B+C),\\
+ B-A=de,\qquad C-A=tde.
+\end{gathered}\tag{38}
+\]
+Indeed $de$ divides $B-A$ by $Y-Z=C(B-A)$, and $t=(C-A)/(B-A)$ fixes the scale. Take $a,b,c,d,r$ monic. Then $e$ has leading coefficient 2.
+
+\cont{Two factors of degree at most three}
+
+The forced degrees of $H,H-JX,H-JY,H-JZ$ are $9,9,9,8$. All but $H-JX$ vanish at infinity. The leading term of $H-JX$ fixes its scalar. With $N$ of degree at most one and a nonzero scalar initially written as $m^2$, we have
+\[
+\begin{aligned}
+ H-JX&=pqce,& H-JY&=m^2tpbre,\\
+ H-JZ&=aqreN,& L&=a^2N-m^2tb^2 .
+\end{aligned}\tag{39}
+\]
+
+Subtracting gives $arN-pc=tJbd$ and $aqN-m^2tpb=Jcd$. Multiply by $c,b$ respectively and substitute (38) to obtain
+\[
+\begin{aligned}
+ (a^2N-c^2)p&=td(Jbc-aNe),\\
+ Lp&=d(Jbc-aNe),\\
+ (mtb-c)(mtb+c)&=(t-1)a^2N .
+\end{aligned}\tag{40}
+\]
+
+Thus $m=c(1)/b(1)$ is a valid choice in the coefficient field since $b,c$ are coprime. The factors on the left are coprime since $c(0)\ne0$. Neither can contain a fourth power, so $a$ has two distinct roots with one assigned to each factor. Denote the root on the minus side by $x$ and the other by $kx$. Each is recovered by a linear gcd. The minus side takes the additional factor $t-1$ even if $x=1$, so $m\ne1$. Comparing leading and constant terms gives
+\[
+\begin{aligned}
+ a&=(t-x)(t-kx),\\
+ mtb-c&=(m-1)(t-x)^2(t-1),\\
+ mtb+c&=(t-kx)^2\big((m+1)t+(m-1)/k^2\big),\\
+ N&=(m-1)\big((m+1)t+(m-1)/k^2\big).
+\end{aligned}\tag{41}
+\]
+
+These formulas allow $m=-1$, in which case the plus side is quadratic. We use only the following exclusions in the elimination.
+\[
+ xk(k-1)m(m-1)\big(k^2(m+1)x+m-1\big)\ne0 .\tag{42}
+\]
+The last factor is nonzero by coprimality at $x$.
+
+\cont{Recovering a product before its factors}
+
+Put $D=Jd$. By (40) and coprimality of $p,d$, the polynomial $S=L/d$ is defined. Use (38) to recover the other two products from the first.
+\[
+\begin{aligned}
+ pS&=Jbc-aNe,\\
+ qS&=Jac-m^2tbe,\\
+ rS&=Jab-ce .
+\end{aligned}\tag{43}
+\]
+
+For the last identity use $c^2=m^2tb^2-(t-1)L$. Multiply $rL=Dab-dce$ by $t-1$ and reduce modulo $c$. Since $mtb\equiv (m-1)(t-x)^2(t-1)$, cancelling the units $b,t-1,t-x$ gives
+\[
+ (t-kx)D-m(m-1)(t-x)r\equiv0\pmod c .\tag{44}
+\]
+The left side and $c$ are monic cubics, so they coincide. At $kx$ this determines the monic linear factor $r$. We obtain
+\[
+ r=t-kx+\frac{(kx-x)(kx-1)}{2m},\qquad
+ D=\frac{c+m(m-1)(t-x)r}{t-kx}.\tag{45}
+\]
+
+Write $d=t-v$. At zero we have $A=C=-B$ and $H=JY$, giving $ce=2Jab$ by (39). At $v$ we have $A=B=C$ and $H=0$, giving $ce=-2Jab$. Since $L(0)=c(0)^2$, the identity for $rL$ at zero and its derivative at $v$ give
+\[
+\begin{gathered}
+ (rc^2+Dab)(0)=0,\qquad D(v)=L(v)=R(v)=0,\\
+ R=rL'-3D'ab .
+\end{gathered}\tag{46}
+\]
+Here $D'(v)=J(v)$ and $L'(v)=S(v)$. This uses the derivative of a polynomial identity and requires no assumption on the multiplicities of the roots of $L$.
+
+\cont{Elimination to a nonic}
+
+At each step through the construction of $T_i$, take numerators and remove all powers of irreducible factors dividing (42). Work up to nonzero rational scalars. Let $Z_0$ be the reduced first expression in (46). Put $G=L\bmod D$ and $U=R\bmod D$. Take the resultants in $t$ of $G,D$ then $U,D$ then $U,G$, with the same removal, to get $E_1,E_2,E_3$. Set $T_i$ equal to the reduced resultant of $Z_0,E_i$ in $x$. All removals are after forming the indicated resultant. The degrees are
+\[
+\begin{array}{c|rrrr}
+ &Z_0&E_1&E_2&E_3\\\hline
+ \deg_{x,m,k}&(2,2,5)&(5,7,10)&(8,11,18)&(6,8,13)\\
+ \deg_{m,k}T_i&& (14,21)&(24,40)&(18,29)
+\end{array}\tag{47}
+\]
+In particular $2mk+k+1$ is retained in $T_1$. We now keep all factors. Up to scale the gcd of the two resultants in $m$ of $T_1$ with $T_2,T_3$ equals
+\[
+\begin{gathered}
+ k^{174}(k-1)^{111}(k+1)^{14}(k^2+3)^{13}(3k+1)^{10}(2k-1)P_3P_9,\\
+ P_3=k^3-k^2+7k-3,\\
+\begin{aligned}
+ P_9={}&18k^9-32k^8+4103k^7-3236k^6+2895k^5\\
+ &-2580k^4+717k^3-620k^2+59k-44 .
+\end{aligned}
+\end{gathered}\tag{48}
+\]
+
+Adjoin each exceptional factor to the three $T_i$ and compute a reduced lexicographic basis in order $m,k$. At $k=1/2,-1/3,-1$ the equations in $m$ are respectively $m-1,(m-1)^3,m(m-1)^2$, all impossible. For $k^2+3$ and $P_3$ the basis is $1$. Finite common roots survive the resultant step even if a leading coefficient vanishes.
+
+For $P_9$ the basis gives a unique $m$ polynomial in $k$. After substitution the basis of $Z_0,E_1,E_2,E_3,P_9$ in $x,k$ gives a unique $x$. That of $D,L,R,P_9$ in $t,k$ gives a unique $v$.
+
+\cont{The real class and three fields}
+
+Modulo $7,13,19$ the squarefree factor degrees of $P_9$ are $9$, $1+8$ and $2+7$. The first gives irreducibility. The eight-cycle gives double transitivity, and the seventh power at 19 gives a transposition. Thus the group is $S_9$.
+
+Work over $\mathbb Q[k]/(P_9)$. Recover $a,b,c,N,r,D$ by (41) and (45), then $J=D/d$, $S=L/d$ and $e=(Jab-rS)/c$. Recover $p,q$ by (43). The divisions are exact. Use (38) and (39) to obtain the original order
+\[
+ (0,H,JX,JZ,JY),\qquad
+ (\deg H,\deg JX,\deg JZ,\deg JY)=(8,9,8,8).\tag{49}
+\]
+
+The script \texttt{octic.py} verifies all eliminations, primitivity and every split by gcds of differences. All ten products are nonzero with maximum degree 26. Their affine gcd is squarefree of degree 17. Infinity contributes one simple root on split 3. The unique real root of $P_9$ lies in $(0,1)$. Rational isolation and root counts for the reduced discriminants give signs $+,+,+,-,+,+$ on $1,14,15,34,35,45$ in order. Since $k$ is intrinsic, the nine conjugates separate the classes and each forces its field of degree nine. \finish
+
+\subhead{Joint degrees with the two profiles of [1]}
+
+The splitting field of $P_9$ is linearly disjoint from the compositum in [1, Theorem 5]. Indeed
+\[
+ \operatorname{disc}(P_9)=2^{32}3^7\cdot107^2\cdot29140373\cdot115530756827^2 .\tag{50}
+\]
+A nontrivial intersection would contain the sign field of $S_9$ by its normal subgroups. Every quadratic character of $S_4\times W(D_{17})$ is a product of the two permutation signs. Indeed the flips of two pairs are conjugate and two overlapping flips multiply to another such flip, forcing every character to kill them. The sign fields have square classes $-1187$ and the discriminant of the trace polynomial in [1, (41)]. Neither is divisible at the prime $29140373$. Their products have even valuation there, unlike (50).
+
+Specify $u$ distinct new classes, $s$ distinct quartic classes and classes meeting $r$ reciprocal pairs of [1]. The minimum degree for simultaneous definition is
+\[
+ \frac{9!}{(9-u)!}\,\frac{4!}{(4-s)!}\,2^{\min(r,16)}\frac{17!}{(17-r)!} .\tag{51}
+\]
+Indeed this is the index of the pointwise stabilizer. Each parameter is forced and suffices. An unused pair can correct parity. At $r=17$ only the $2^{16}$ even choices remain. Thus one class from each of the three profiles requires and attains degree $9\cdot136=1224$. All nine real classes together require and attain $9\cdot391680=3525120$.
+
+\sect{Counting candidates}
+
+Use the masks in [1] with one bit per split of degree at least two. A set bit denotes a nonreal pair. Start from 50299 masks in 40904 orbits over the reals and 50241 masks in 40868 orbits over the rationals. In the table below $t$ is a bit mask for the listed splits.
+
+\[
+\begin{array}{c|c|r|rr|rr}
+ & & &\multicolumn{2}{c|}{\text{before}}&\multicolumn{2}{c}{\text{after}}\\
+ \text{profile}&\text{splits}&t&\text{masks}&\text{orbits}&\text{masks}&\text{orbits}\\\hline
+ \mathtt{000002232210222}&13,34&34&204&204&64&64\\
+ \mathtt{000002322212022}&12,15,25&41&222&222&194&194\\
+ \mathtt{000003222222120}&12,13,23&19&224&126&32&20
+\end{array}\tag{52}
+\]
+
+In the first and third rows reject a mask if it has any bit of $t$ set. In the second row reject it if all three bits of $t$ are set. These removals are the same over both fields. The first two stabilizers are trivial. The third exchanges 1 and 2, preserving the test.
+
+For the octic profile $\mathtt{211001122001223}$ the stabilizer is trivial. Of 28 masks only mask 8 survives over the reals, and none survives over the rationals. The four profiles are distinct, so the reductions add.
+
+\[
+\begin{array}{c|rr|rr}
+ &\multicolumn{2}{c|}{\mathbb R}&\multicolumn{2}{c}{\mathbb Q}\\
+ \text{removed}&\text{masks}&\text{orbits}&\text{masks}&\text{orbits}\\\hline
+ t=34&140&140&140&140\\
+ t=41&28&28&28&28\\
+ t=19&192&106&192&106\\
+ \text{octic}&27&27&28&28\\\hline
+ \text{Total}&387&301&388&302
+\end{array}\tag{53}
+\]
+
+The script \texttt{counts.py} checks closure under each stabilizer and verifies the orbit counts independently by counting fixed masks.
+
+\cont{The remaining candidates}
+
+The new lists contain 961 profiles over the reals and 941 over the rationals. The counts by real multiplicity are
+
+\[
+\begin{array}{r|rr|rr}
+ &\multicolumn{2}{c|}{\mathbb R}&\multicolumn{2}{c}{\mathbb Q}\\
+ \rho&\text{masks}&\text{orbits}&\text{masks}&\text{orbits}\\\hline
+ 2&15&15&15&15\\
+ 4&182&147&182&147\\
+ 6&1208&919&1208&919\\
+ 8&4636&3569&4624&3568\\
+ 10&10779&8512&10775&8508\\
+ 12&14970&12114&14967&12112\\
+ 14&11993&9929&11985&9923\\
+ 16&5187&4456&5163&4440\\
+ 18&942&942&934&934\\\hline
+ \text{Total}&49912&40603&49853&40566
+\end{array}\tag{54}
+\]
+
+At two, four and six together, 1405 masks in 1081 orbits remain on 334 profiles. These counts describe candidates passing necessary tests. The existence of a realization at any of these three multiplicities remains open.
+
+\subhead{The list at two}
+
+All 15 candidates in \texttt{minimum162.txt} have mask 255. Eleven have no cubic split factor and four have one. Three profiles have no singleton split, ten have one and two have two. The three without singletons are the first three entries in the list.
+
+\subhead{The octics}
+
+Of the 25 octics in the original list, twelve are now classified. Adding the six sextics and the septic gives 19 of 32 projections. The 13 remaining octics account for 742 masks in 582 orbits. At $\rho=12$ they account for 254 masks in 197 orbits.
+
+\cont{Open problems and verification}
+
+\subhead{Where the minimum remains open}
+
+The three profiles without singletons still possible at two are
+\begin{center}
+\texttt{000001222222122}\quad\texttt{000002221221222}\quad\texttt{000002223221220}.
+\end{center}
+In the first the two real splits are disjoint. In the other two they share a label. One can ask which distributions of the residual degrees permit a conic or cubic image as in Sections 3 and 4. The other twelve profiles require at least one singleton. A construction at six would reduce the general upper bound on the minimum from eight to six.
+
+\subhead{Reproducibility}
+
+Extract the archive into an empty directory. From its root run
+
+\begin{center}\texttt{python -B code/replay.py -{}-full}\end{center}
+
+An optional \texttt{-{}-archive} followed by the ZIP path compares every member. The six checks cover the finite configuration, cubic images, fractional linear rows, octic and field calculations, candidate counts and documents. Nine data files are inherited from [1]. The earlier results are inputs. See \texttt{README.md} for the environment and the two-pass typesetting check.
+
+\subhead{References}
+
+{\small
+[1] Okino, K. (2026). Generative Structural Theory v3.161 — Eight Real Roots from Split Degrees and a Reciprocal Octic Projection for Five Binary Nonics. SD Lab LLC. \bref{10.5281/zenodo.25656511}
+
+[2] Okino, K. (2026). Generative Structural Theory v3.159 — The 48 Real Classes of the All-Even Profile for Five Binary Nonics. SD Lab LLC. \bref{10.5281/zenodo.25656491}
+
+[3] Okino, K. (2026). Generative Structural Theory v3.160 — Three Exclusions at Real Multiplicity Two and Two Octic Projections for Five Binary Nonics. SD Lab LLC. \bref{10.5281/zenodo.25656501}
+\par}
+
+\end{document}
