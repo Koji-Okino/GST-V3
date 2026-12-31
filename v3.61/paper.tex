@@ -1,0 +1,340 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.61 — When Triple Matches Disappear and Never Return},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25258715},pdfkeywords={Weighted truncation, Triple root, Cusp, Threshold asymptotics, Square-root transition}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.61}
+\rhead{\sffamily\small\color{ink}FINAL PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 17 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.08}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.61\par}
+{\sffamily\bfseries\color{ink}\fontsize{17}{22}\selectfont
+When Triple Matches Disappear\\and Never Return\par}
+\vspace{5pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25258715}\par}
+\subhead{Abstract}
+Varying the nonnegative weights on the last two terms of a truncated expansion allows a triple match with the square-root transition at orders two through seven. Starting at order eight, even deleting the earlier term allows three simple matches, and the triple match never returns. We prove that this change occurs exactly once for every fixed gap $d$ between the two terms. We certify the first 1,000 thresholds. The threshold order grows as $d^2/(2\log d)$, and the difference between successive thresholds grows as $d/\log d$.
+
+\subhead{The question}
+Let $x=s^2/8>0$, $h(u)=u(1-u)$ and
+\[
+ F(x)=\Psi(\sqrt{8x})=\int_0^1\max_{0\le u\le1}
+ \left\{2\log(1+e^{-4xh(u)})-4x\frac{(u-v)^2}{h(v)}\right\}\dd v
+ \sim\sum_{k\ge1}T_k,\qquad T_k=c_k x^{-k}.
+\]
+Endpoint values in $v$ are immaterial. Put $P_n=\sum_{k=1}^nT_k$. Fix integers $1\le d<j$ and set $i=j-d$. We truncate at $j$ and vary only the weights $a,b\ge0$ at $i,j$. A match is a positive solution of
+\[
+ F(x)=P_{j-1}(x)+(a-1)T_i(x)+bT_j(x).
+\]
+A triple match is a root of multiplicity three. When the two boundaries of the region of three simple matches meet, this root occurs at their cusp [3].
+
+\panel{\key{Theorem 1.} For every gap $d$ there is a first order $J_d$ with the following classification.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}\toprule
+Order & Triple match possible & Three simple matches with $a=0$\\\midrule
+$d<j<J_d$ & Yes & No\\
+$j\ge J_d$ & No & Yes\\\bottomrule
+\end{tabular}
+\end{center}
+The thresholds are strictly increasing. The first eight are
+\[
+\begin{array}{c|rrrrrrrr}
+ d&1&2&3&4&5&6&7&8\\ \hline
+ J_d&8&19&33&49&68&88&111&135.
+\end{array}
+\]
+For $j\ge J_d$ every $a\in[0,1)$ admits an open interval of $b$ giving three simple matches.}
+
+\begin{center}
+\begin{tikzpicture}[x=.121cm,y=.315cm,font=\small\sffamily]
+\foreach \v in {0,2,4,6}{
+ \draw[ink!14] (2,\v)--(100,\v);
+ \node[left,text=ink] at (2,\v){\v};}
+\foreach \j/\k in {8/1,19/2,33/3,49/4,68/5,88/6}{
+ \draw[ink!20] (\j,0)--(\j,\k);
+ \node[below,text=ink] at (\j,0){\j};}
+\draw[very thick,sea] (2,0)--(8,0)--(8,1)--(19,1)--(19,2)--(33,2)--(33,3)--(49,3)--(49,4)--(68,4)--(68,5)--(88,5)--(88,6)--(100,6);
+\foreach \j/\k in {8/1,19/2,33/3,49/4,68/5,88/6}{\fill[rust] (\j,\k) circle[radius=1.75pt];}
+\node[right,text=sea] at (100,6){$D_j$};
+\node[below,text=ink] at (100,0){$j$};
+\end{tikzpicture}\\[-1pt]
+{\small $D_j$ counts gaps for which deleting the earlier term permits three simple matches.}
+\end{center}
+\sect{Comparing two successive orders}
+Write $p=j-1/2$, $H_j=(F-P_{j-1})/T_j$ and let $\xi_j$ maximize $H_j$. Our $H_j,\xi_j$ correspond to $G_{j-1},\xi_{j-1}$ in [2, Section 6]. Define
+\[
+ C_{j,d}=\frac{c_i}{c_j},\quad
+ A_{j,d}(x)=\frac{-H_j'(x)}{d C_{j,d}x^{d-1}}\quad(x>\xi_j),\qquad
+ M_{j,d}=\max_{x>\xi_j} A_{j,d}(x).
+\]
+The matching equation is $H_j+C_{j,d}(1-a)x^d=b$. Thus $M_{j,d}$ is the ratio $T/C$ of [3, Theorems 1--3]. A triple match exists exactly when $M_{j,d}\le1$, at $a=1-M_{j,d}$. Equality $M_{j,d}=1$ gives a triple match at $a=0$. When $M_{j,d}\le1$, three simple matches require $a>1-M_{j,d}$, which excludes $a=0$. If $M_{j,d}>1$, every $0\le a<1$ admits three simple matches for suitable $b$. We also use two facts from [3, Section 1]. The inequalities $H_j>1$, $H_j'<0$ characterize $x>\xi_j$. Every stationary point of $A_{j,d}$ at height at most one is its unique global maximizer.
+
+\subhead{Keeping the earlier position fixed}
+Since $H_{j+1}=x(c_j/c_{j+1})(H_j-1)$ and $\xi_{j+1}>\xi_j$ by [2, Section 6], for $x>\xi_{j+1}$ we have
+\[
+ A_{j+1,d+1}(x)=\frac{d}{d+1}A_{j,d}(x)
+ -\frac{H_j(x)-1}{(d+1)C_{j,d}x^d}.
+\]
+At the maximum on the left this proves
+\[
+ M_{j+1,d+1}<\frac{d}{d+1}M_{j,d}. \tag{1}
+\]
+The harder comparison increases $j$ while keeping $d$ fixed.
+
+\subhead{The first branch and its error}
+Let $\beta_k=(1/2)_{k-1}$ be a rising factorial and $r_k=c_k/\beta_k$. By [2, Section 5], $3/4<r_k<1$. Use the first branch $g=g_{j-1}$ of [1, Section 3], obtained by replacing $F$ by $\int_0^1 e^{-xy}(1-y)^{-1/2}\dd y$ and $c_k$ by $\beta_k$ in $H_j$. For $j\ge51$ put $\epsilon_p=10^{-4}p^{-3}$. By [1, (4) and Lemma 1],
+\[
+ g'=1+(p/x-1)g,\qquad g_j=\frac{x}{p}(g-1),\qquad
+ r_j H_j=g+E,\quad 1-r_j,\ |E|,\ |E'|<\epsilon_p\quad(x\ge p-2/3).
+\]
+For $z_k$ the zero of $F-P_k$, [1, Section 5] puts $z_{j-1}$ between
+\[
+ p-\frac23+\frac8{405p}+\frac{\lambda}{p^2},
+ \qquad \lambda=0.009,\ 0.016. \tag{2}
+\]
+In particular $p+2>z_{j+1}>z_j$ by shifting the index in (2). For $x>z_k$ we have $H_k(x)>1$, since $F-P_k$ crosses zero upwards [2, Theorem 2]. As $|g(z_{j-1})|<\epsilon_p$, the integrating factor on $[z_{j-1},p]$ gives $0<g(p)<1$. The interval has length between $0.6$ and $2/3$ and the amplification is at most $e^{1/(p-1)}$. For $x\ge p$, $0<g\le1+\sqrt p$ by $g'\le1$ up to $p+\sqrt p$ and the constant supersolution thereafter. On $[p,p+2]$, $g\le3$ and $g'>1-6/p$. Thus $\xi_j>p+2$ since $p+2>z_j$ and $H_j'(p+2)>0$.
+
+\sect{Why a triple match cannot return}
+\panel{\key{Lemma 2.} For every $j\ge51$ and $1\le d<j$,
+\[
+ M_{j,d}\ge1\quad\Longrightarrow\quad M_{j+1,d}>1 .
+\]}
+For $x\ge p$ define
+\[
+ B(x)=d\,\frac{\beta_i}{\beta_j}x^{d-1},\qquad V(x)=-g'(x)/B(x).
+\]
+Then $|r_i A_{j,d}-V|<\epsilon_p/B$ wherever $A_{j,d}$ is defined. Also
+\[
+ B(x)\ge\frac d p\prod_{k=1}^d(1-k/p)^{-1}\ge \frac d p e^{d^2/(2p)}.
+\]
+At a point with $A_{j,d}\ge1$ we have $(3/4)B<\sqrt p+\epsilon_p$ since $-g'\le\sqrt p$. Thus $d<p/2$, as $(3/8)e^{p/8}>\sqrt p+1$ for $p\ge50$. Now $i\ge26$. The bound $\sum_{k\ge1}2^k(\beta_k-c_k)/k!\le4$ in [1, Section 3] gives
+\[
+ 1-r_i\le4i(2i-1)2^{-i}<1/(100p).
+\]
+Indeed $i!/\beta_i\le i(2i-1)$, $p<2i$ and $8i^2(2i-1)2^{-i}<0.01$ from $i=26$ onward.
+
+\subhead{A gain over a quarter step}
+The maximum $m$ of $V$ on $[p,\infty)$ satisfies $m>1-1/(100p)-p\epsilon_p$. It occurs at some $x_0>p+2$. Indeed $g'>0$ up to $p+2$, and $g\to1$ by comparison in its differential equation with constant damping rates $1$ and $1-\varepsilon$ for large $x$, so $g'\to0$.
+
+Let $V_+$ denote the model at $(j+1,d)$. Differentiating the equation for $g$ gives $xg''=1-g+(p-x-1)g'$ and $xg'''+(x-p+2)g''+2g'=0$. Thus $p g_j'=(p-1)g'-xg''$ by the recurrence. Substituting $g'=-BV$ yields
+\[
+ \begin{gathered} V_+=V-\frac{x}{p-d}V',\qquad V''+P V'+Q V=0,\\
+ P=\frac{x-p+2d}{x},\quad Q=\frac{d+1-(d-1)(p-d)/x}{x}.\end{gathered} \tag{3}
+\]
+For $x\ge p$ we have $0<P<2$ and $2/x\le Q\le2$. Set $S=-V'$ and $y=x_0+1/4$. While $V>0$ on this step, $S'+PS=QV$ gives $S\ge0$ and $S'\le2m$. Hence $V(x_0+s)\ge m(1-s^2)>m/2$ throughout the step. The integrating factor gives
+\[
+ S(y)\ge e^{-1/2}m/(4y)>m/(8y),\qquad
+ m-V(y)\le e^{1/2}S(y)/4<S(y)/2.
+\]
+It follows that
+\[
+ V_+(y)>m+\left(\frac{y}{p-d}-\frac12\right)S(y)
+ >m\left(1+\frac1{16p}\right)>1+(p+1)\epsilon_{p+1}.
+\] At the next order the new denominator is at least $1/(p+1)$. The error estimate and $r_{i+1}<1$ give $-H_{j+1}'(y)>(d C_{j+1,d})y^{d-1}$. As $y>p+2>z_{j+1}$, $H_{j+1}(y)>1$ and $y>\xi_{j+1}$. This proves the lemma.\finish
+
+\sect{The first four transitions}
+\subhead{A finite test through order 50}
+For $2\le j\le51$, $M_{j,d}$ decreases strictly in $d$. Indeed the ratio of successive functions $A$ on their common ray is $d c_i/((d+1)x c_{i-1})<1$ for $i\ge2$. Here $x>\xi_j>z_j>j-1\ge i$ by [1, Sections 5--6], and \texttt{finite.py} checks $c_i<i c_{i-1}$ for $2\le i\le50$.
+
+To prove $M_{j,d}>1$ it suffices to exhibit $H_j>1$ and $A_{j,d}>1$ at one point. To prove $M_{j,d}<1$ we enclose a short interval on which $H_j>1$ and $0<A_{j,d}<1$. At its endpoints we check that $xH_j''-(d-1)H_j'$ has signs $-,+$. An interior stationary point then gives the global maximum by Section 1. For $j=2,\ldots,50$ the results are
+\[
+\begin{array}{c|ccccc}
+ j&2\text{--}7&8\text{--}18&19\text{--}32&33\text{--}48&49\text{--}50\\ \hline
+ D_j=\#\{d:M_{j,d}>1\}&0&1&2&3&4.
+\end{array}
+\]
+At each $j$ we test the first gap above the count and, when the count is positive, the last gap within it. The two columns of function values give strict lower endpoints of intervals of width $10^{-8}$. The last column evaluates $A$ at the stated argument, without maximizing it.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$d$ & $j$ & $M_{j-1,d}$ & Witness at $j$ & $A_{j,d}$ there\\\midrule
+1&8&0.94658990&14.5735&1.15147742\\
+2&19&0.96494925&28.4041&1.05071865\\
+3&33&0.97884948&44.9551&1.02974956\\
+4&49&0.97077293&63.2448&1.00566547\\\bottomrule
+\end{tabular}
+\end{center}
+\subhead{Error control}
+The program uses [1, (6) and Section 6] for $F$ and the coefficients. From [2, Sections 2--3], the Borel remainder after $j-1$ terms has absolute value at most $7y^j$. Differentiating its Laplace integral with prefactor $x^{j+1}/c_j$ gives, for $x\ge j$, $0\le k\le4$,
+\[
+ |H_j^{(k)}(x)|\le\frac{7j!}{c_j}\left(\frac{2(j+4)}x\right)^k<10^8 .
+\]
+Here $2\le j\le50$ and $j!/\beta_j\le j(2j-1)$. For centered first and second differences with step $10^{-12}$, a radius of $10^{-16}$ covers both truncation errors. On a bracket of width $w=4\cdot10^{-11}$ with left end $l$, $H_j'$ varies by at most $w(|H_j''(l)|+10^8 w)$. Multiplying the resulting bound on $|H_j'|$ by $w$ controls the variation of $H_j$.
+
+At order 50 only gaps $1$ through $4$ have $M_{50,d}\ge1$. Section 4 gives $M_{51,4}>1$, so the strict decrease in $d$ gives $M_{51,d}>1$ for all four gaps. The finite table therefore extends the implication in Lemma 2 to every lower order. For each $d$, [3, Theorem 5] guarantees eventual $M_{j,d}>1$. Iterating (1) gives $M_{d+1,d}\le M_{2,1}/d<1$. Thus each gap starts below one and crosses the threshold just once. At $j=J_{d+1}$, (1) forces $M_{j-1,d}>1$, hence $J_{d+1}\ge J_d+1$. Thus $D_j$ counts an initial segment and $D_{j+1}-D_j\in\{0,1\}$. Equality $M_{j,d}=1$ is possible only at $j=J_d-1$.
+
+\sect{Certifying the first thousand thresholds}
+\panel{\key{Theorem 3.} For $1\le d\le1000$, the column \texttt{first\_j} of \texttt{thresholds.csv} gives $J_d$ exactly. For these gaps $M_{J_d-1,d}<1$ strictly. Selected entries are
+\[
+\begin{array}{r|rrrrrrrr}
+d & 5 & 8 & 10 & 20 & 50 & 100 & 500 & 1000\\ \hline
+J_d &68&135&188&539&2279&7011&104635&346838 .
+\end{array}
+\]}
+
+\subhead{Two tests using only the first branch}
+Let $j\ge51$, $z=x-p>0$ and $\Delta=z(z+d-1)-p$. The equation for $g$ gives
+\[
+ xz V'=p/B-\Delta V .
+\]
+For $\Delta>0$ write $U=p/(\Delta B)$, a strictly decreasing function. The program \texttt{orders.py} uses the following strict tests at $x>p+2$.
+
+\key{Test 1} $\boldsymbol{(M_{j,d}>1)}$. If $V(x)>1+p\epsilon_p$, then $-r_j H_j'(x)/B(x)>1$ since $B\ge 1/p$. As $x>z_j$, we have $H_j(x)>1$ and hence $x>\xi_j$. Thus $r_i A_{j,d}(x)>1$, and $r_i<1$ gives the claim.
+
+\key{Test 2} $\boldsymbol{(M_{j,d}<1)}$. Suppose $i\ge51$, $\Delta(x)>0$ and $V(x)<U(x)<1-\epsilon_{p-d}-p\epsilon_p$. At any zero of $V-U$ we have $V'=0$ and $U'<0$, so the crossing is upward. Hence $V<U$ and $V$ increases up to $x$ wherever $\Delta>0$. Earlier, where $\Delta\le0$, it increases whenever nonnegative. After $x$, the derivative of $V$ is negative at the level $U(x)$, so $V$ cannot cross it upwards. Thus $V\le U(x)$ on $[p,\infty)$. Since $r_i>1-\epsilon_{p-d}$, we get $r_i M_{j,d}\le U(x)+p\epsilon_p<r_i$.
+
+We bisect $\Delta B/p=1+10^{-3}/p^2$ in $(x-p)/\sqrt p\in[1,5/2]$ and check the inequalities directly at the chosen point. At $(j,d)=(51,4)$, Test 1 needs only $r_{47}<1$ for the earlier coefficient. For each proposed threshold $J_d$ with $5\le d\le1000$, we apply Test 2 at $J_d-1$ and Test 1 at $J_d$. This proves Theorems 1 and 3 subject to the error bound below.
+
+\subhead{A polynomial with a checked residual}
+Take $m$ in (2) with $\lambda=0.0125$. Since $|m-z_{j-1}|<0.0035/p^2$, the integrating factor gives $|g(m)|<0.01/p^2$. Put $s=(x-m)/\sqrt p$, $\mu=(m-p)/\sqrt p$, $D=m/p+s/\sqrt p$. Then $Y(s)=g(x)/\sqrt p$ solves
+\[
+ DY'=D-(\mu+s)Y .
+\]
+Choose $P(s)=\sum_{k=1}^{120}b_k s^k$ by cancelling the coefficients of $DP'-D+(\mu+s)P$ through degree 119 in order. On $[0,3]$, which contains the test point, the absolute residual is at most
+\[
+ R=3^{120}\left(\left|(\mu+120/\sqrt p)b_{120}+b_{119}\right|+3|b_{120}|\right).
+\]
+Interval arithmetic encloses the exact coefficients and verifies $R<10^{-18}$. Since $D>1/2$, the positive part of $-(\mu+s)/D$ integrates to at most $\mu^2<1/p$. The amplification is below two. Combining the initial error with the integral of $2R$ over a length of at most three gives
+\[
+ |Y-P|\le 1/(50p^{5/2})+12R .
+\]
+This bound is included before evaluating $V$.\finish
+
+\sect{A local test for a growing gap}
+Let $p=j-1/2$, $L=\sqrt{\log p}$ and $y=d/\sqrt p$. We now let $j$ tend to infinity. Use
+\[
+ W(u)=e^{-u^2/2}\int_0^u e^{v^2/2}\dd v,\qquad
+ \alpha W(\alpha)=1,\quad \alpha>0 .
+\]
+The positive solution $\alpha\approx1.30692973$ is unique [2, Section 6]. For $L/2\le y\le2L$, restrict $A_{j,d}$ to the segment
+\[
+ x=p+u\sqrt p,\qquad u=\alpha+v/y,\qquad 1/2\le v\le2 .
+\]
+Write $m_{j,d}$ for its maximum there.
+
+\panel{\key{Lemma 4.} Uniformly in this range, for all sufficiently large $j$,
+\[
+ \sgn(m_{j,d}-1)=\sgn(M_{j,d}-1).
+\]
+Every maximizer on the segment satisfies $v=1+O(1/y)$, and
+\[
+ \log m_{j,d}=\frac{L^2-y^2}{2}-\alpha y-2\log y-\log\alpha-1
+ -\frac{\alpha}{2y}+O(y^{-2}). \tag{4}
+\]}
+
+\subhead{The two factors in the slope}
+By [2, Theorem 5 and (7)], $\xi_j=p+\alpha\sqrt p+O(1)$, so the segment lies to its right. Uniformly on fixed compact intervals of $u>0$,
+\[
+ H_j'(p+u\sqrt p)=W'(u)+p^{-1/2}J'(u)+O(p^{-1}),
+ \qquad J(u)=\frac{u^3 W(u)+2-u^2}{3}.
+\]
+Since $W'=1-uW$, $W''(\alpha)=-1/\alpha$ and $W'''(\alpha)=1$. Hence
+\[
+ -H_j'(x)=\frac{v}{\alpha y}\bigl(1-\alpha v/(2y)+O(y^{-2})\bigr).
+\]
+The other factor follows by summing the logarithms of $x/(p-k)$ for $1\le k\le d$ and using $r_i/r_j=1+O(p^{-3})$,
+\[
+ \log(C_{j,d}x^d)=d\log(1+u/\sqrt p)-\sum_{k=1}^d\log(1-k/p)
+ +O(p^{-3})=uy+y^2/2+O(L^3/\sqrt p).
+\]
+Thus $\log A_{j,d}$ equals the right side of (4) with $-1-\alpha/(2y)$ replaced by $\log v-v-\alpha v/(2y)$. Here $L^3/\sqrt p=o(y^{-2})$.
+
+\subhead{Why a local comparison suffices}
+On the segment $\log v-v\le-1-(v-1)^2/8$. Comparison with $v=1$ gives $|v-1|=O(1/y)$ at each maximizer and (4) by completing the square. The maximum is interior. If its value is at most one, the stationary point criterion in Section 1 makes it global. If it exceeds one, the global maximum does too.\finish
+
+\sect{The threshold in both directions}
+\panel{\key{Theorem 5.} Set $C_0=\alpha^2/2-\log\alpha-1$. As $j\to\infty$,
+\[
+ \frac{D_j}{\sqrt p}
+ =L-\alpha+\frac{C_0-2\log L}{L}
+ +\frac{3\alpha}{2L^2}+O\!\left(\frac{(\log L)^2}{L^3}\right).
+\]
+As $d\to\infty$, write $Z=\sqrt{2\log d}$. Then
+\[
+ \frac{d}{\sqrt{J_d-1/2}}
+ =Z-\alpha+\frac{C_0-3\log Z}{Z}
+ +\frac{5\alpha}{2Z^2}+O\!\left(\frac{(\log Z)^2}{Z^3}\right).
+\]
+In particular $D_j\sim\sqrt{p\log p}$ and $J_d\sim d^2/(2\log d)$.}
+
+\subhead{Inverting the local estimate}
+For $k=2,3$ introduce the explicit function
+\[
+ \Phi_k(t,y)=\frac{t^2-y^2}{2}-\alpha y-k\log y-\log\alpha-1-\frac{\alpha}{2y}.
+\]
+Equation (4) gives $\log m_{j,d}=\Phi_2(L,y)+O(y^{-2})$. Since $p=d^2/y^2$, the same expression equals $\Phi_3(Z,y)+O(y^{-2})$. Both derivatives in $y$ are $-y-\alpha-k/y+\alpha/(2y^2)$. Put
+\[
+ Y_k(t)=t-\alpha+\frac{C_0-k\log t}{t}+\frac{(k-1/2)\alpha}{t^2}.
+\]
+Completing the square in $y+\alpha$ gives $\Phi_k(t,Y_k(t))=O((\log t)^2/t^2)$. Indeed the linear correction from $-k\log y-\alpha/(2y)$ at $y=t-\alpha+O(\log t/t)$ is $(k-1/2)\alpha/t$.
+
+For a sufficiently large fixed $K$, take the two values
+\[
+ Y_k(t)\pm K(\log t)^2/t^3.
+\]
+At the smaller one the logarithm in (4) is positive and at the larger one it is negative, even with the error included, since the derivative is asymptotic to $-t$.
+
+\subhead{Returning to integers}
+At fixed $j$, use $k=2$, $t=L$ and round $\sqrt p\,y$ to a neighboring integer gap. The change in $y$ is at most $p^{-1/2}$. Lemma 4 and the initial segment property bracket $D_j$.
+
+At fixed $d$, use $k=3$, $t=Z$ and round $d^2/y^2+1/2$ to a neighboring integer order. Now $L\sim Z$, so both tests lie in the range of Lemma 4. The change in $y$ is $O(Z^3/d^2)$. The smaller $y$ gives the larger order. Theorem 1 therefore brackets $J_d$. Both rounding errors are smaller than the displayed remainders.\finish
+
+\subhead{Accuracy at a finite gap}
+The leading term alone underestimates the threshold substantially at $d=1000$. It gives $10^6/(2\log1000)\approx72{,}382$, compared with the certified $346{,}838$. The strict comparisons in Theorem 3 decide the individual thresholds. Whether equality $M_{J_d-1,d}=1$ can ever occur beyond the certified range remains open.
+
+\sect{How far apart are consecutive thresholds?}
+\panel{\key{Theorem 6.} As $d\to\infty$,
+\[
+ \boxed{\displaystyle J_{d+1}-J_d\sim\frac{d}{\log d}.}
+\]}
+The error bound in Theorem 5 is too large to determine the spacing by subtraction. We compare the local maxima from Lemma 4 at adjacent lattice points.
+
+\subhead{One step in each direction}
+Suppose $y\sim L$. We prove the two estimates
+\[
+ \begin{aligned}
+ \log m_{j+1,d}-\log m_{j,d}&\sim y^2/(2p),\\
+ \log m_{j,d+1}-\log m_{j,d}&\sim-y/\sqrt p .
+ \end{aligned} \tag{5}
+\]
+Compare first at the same $u$, with $v=y(u-\alpha)=1+o(1)$. For the order step let $x'=p+1+u\sqrt{p+1}$. The derivative expansion in Section 5 gives a difference of $O(1/p)$ in the two derivatives, each of magnitude asymptotic to $1/(\alpha y)$. The change in the log of their magnitudes is $O(y/p)$. Also
+\[
+ \log(C_{j,d}/C_{j+1,d})=-\log(1-d/p)+O(p^{-3}),\qquad
+ \log(x'/x)=1/p+O(p^{-3/2}).
+\]
+Subtracting $(d-1)\log(x'/x)$ from the coefficient change gives $y^2/(2p)+O(y/p+y^3/p^{3/2})$. For the gap step the exact ratio of slopes is
+\[
+ \frac{d}{d+1}\frac{c_i}{x c_{i-1}}
+ =\frac{d}{d+1}\frac{p-d-1}{x}\bigl(1+O(p^{-3})\bigr).
+\]
+Its logarithm is asymptotic to $-y/\sqrt p$. In either comparison the maximizing $u$ for each side belongs to both segments for large $d$, since $v\to1$ and the two $y$ values have ratio tending to one. Testing both maximizers bounds each change from both sides and proves (5).
+
+\subhead{Summing the order steps}
+Set $j=J_d$. Lemma 4 and the first estimate of (5) give $0<\log m_{j,d}=O(y^2/p)$ by comparison with $j-1$. Hence $\log m_{j,d+1}\sim-y/\sqrt p$. At $J_{d+1}$ the positive log is again $O(y^2/p)$. By Theorem 5, $J_{d+1}/J_d\to1$. Throughout this interval $y\sim L$ uniformly, so the relative error $O(1/y+y/\sqrt p)$ in the order step tends uniformly to zero. Each step is therefore asymptotic to $y^2/(2p)$ with $p,y$ evaluated at $J_d$. Summing gives $J_{d+1}-J_d\sim 2\sqrt p/y\sim d/\log d$.\finish
+
+The ratio in Theorem 6 approaches one slowly. At $d=999$, we have $J_{1000}-J_{999}=604$. This certified difference is about $4.18$ times the leading estimate $999/\log 999\approx144.64$.
+
+\subhead{References}
+{\small
+[1] Okino, K. (2026). Generative Structural Theory v3.58 --- Interpolation Reversals at Order Two and Every Order from Nine Onward. SD Lab LLC. \bref{10.5281/zenodo.25258637}\par
+[2] Okino, K. (2026). Generative Structural Theory v3.59 --- Sharp Root Counts for Weighted Truncations of the Square-Root Transition. SD Lab LLC. \bref{10.5281/zenodo.25258665}\par
+[3] Okino, K. (2026). Generative Structural Theory v3.60 --- One or Three Exact Matches with Two Variable Weights. SD Lab LLC. \bref{10.5281/zenodo.25258689}\par}
+\end{document}
