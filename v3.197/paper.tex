@@ -1,0 +1,826 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=29mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{colortbl}
+\usepackage[protrusion=false]{microtype}
+\usepackage{amsthm,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.197 — Recovering Multiplier Ideals from Rectangular Quotients and the Ninth Laurent Coefficient},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25784034},pdfkeywords={Laurent coefficients, Monic multipliers, Symmetric polynomials, Differential operators, Binary forms}}
+% Preserve large parentheses when the PDF is copied as text.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{ceilingleftbigg}{2308}
+\pdfglyphtounicode{ceilingrightbigg}{2309}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pdfglyphtounicode{vextendsingle}{23D0}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.197}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 31 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{7pt}\setlength\emergencystretch{3em}\linespread{1.25}\raggedbottom\renewcommand{\arraystretch}{1.14}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{\mbox{DOI #1}}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Res}{\operatorname{res}}
+\hyphenation{dif-fer-en-tial real non-ic non-ics}
+\setcounter{MaxMatrixCols}{13}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\clubpenalty=10000\widowpenalty=10000
+\begin{document}
+\righthyphenmin=3\relax\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax
+% Keep the cases delimiters when copying text.
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{floorleftbigg}{230A}
+\pdfglyphtounicode{floorrightbigg}{230B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\disc}{\operatorname{disc}}
+\pdfglyphtounicode{angbracketleftbigg}{27E8}
+\pdfglyphtounicode{angbracketrightbigg}{27E9}
+\frenchspacing
+{\sffamily\bfseries\large\color{sea}Generative Structural Theory v3.197\par}
+\medskip
+{\sffamily\bfseries\fontsize{17}{22}\selectfont\color{ink}\raggedright Recovering Multiplier Ideals from Rectangular\\Quotients and the Ninth Laurent Coefficient\par}
+\medskip
+Koji Okino $\cdot$ SD Lab LLC\quad 31 December 2026\\
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\quad \bref{10.5281/zenodo.25784034}
+\begingroup\linespread{1.11}\selectfont
+\subhead{Abstract}
+For a universal centered monic polynomial $W$ of degree $e$ in characteristic zero, require its $m/e$ power to be polynomial, with $m>e$. At any gap $q>m$ of the semigroup generated by $e$ and $m$, the coefficient of $T^{-h}$ in the $q/e$ power belongs to the ideal of its predecessors exactly when a monic multiplier of degree below $h$ clears the negative part, for $2\le h\le9$ and $h<e$. The ninth case uses 707,562 rank certificates over each of two prime fields. At index ten we prove the criterion when the least monic multiplier degree is at most ten.
+
+For coprime generators a differential operator recovers the multiplier ideal from any one rectangular tensor test. Among compositions of multiplications and this operator, we determine the fewest lowerings needed to recover the top moment. We give a test at one commutator level and a separate proof for two nodes of each type at index nine.
+
+For mixed multiplier ranks the number of candidate sizes up to $X$ is $O(X^{9/46})$. For five real binary forms at gap six we exclude the residual star in row 11, leaving 392 profiles.
+\subhead{Keywords}
+Laurent coefficients, Monic multipliers, Symmetric polynomials, Differential operators, Binary forms
+\endgroup\subhead{Reading guide}
+\begingroup\small\sffamily\setlength{\tabcolsep}{0pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr}
+\toprule
+Recovery and a finite multiplier test & \pageref{s2}\\
+Information retained by the first two means & \pageref{s3}\\
+A separate argument for two nodes of each type & \pageref{s4}\\
+The ninth coefficient & \pageref{sec:nine}\\
+Counting possible exceptional sizes & \pageref{sec:mix197}\\
+Excluding a residual star & \pageref{sec:star197}\\
+\bottomrule
+\end{tabular*}\par\endgroup
+\clearpage\linespread{1.35}\selectfont\setlength\parskip{8pt}
+\sect{The coefficient problem}\label{sec:intro}
+Over a field $K$ of characteristic zero take integers $m>e>h\ge2$.
+Let $q>m$ be a gap of $\langle e,m\rangle$, the set of nonnegative
+integer combinations. Set $n=h-1$. Give $T,x_j$ weights $1,j$.
+Expand at infinity with leading coefficient one and put
+\begin{equation}
+ \begin{aligned}
+ W&=T^e+\sum_{j=2}^e x_j T^{e-j},\qquad C_j(u)=[T^{-j}]W^{u/e},\\
+ \mathcal A&=K[x_2,\ldots,x_e]/(C_1(m),\ldots,C_{e-1}(m)),\\
+ \ell(P)&=[T^{-1}]PW^{q/e},\qquad C_j=C_j(q).
+ \end{aligned}
+\end{equation}
+Keep all nilpotents. In this quotient $W^{m/e}$ is polynomial.
+Let $k$ be the least degree of a monic $P\in\mathcal A[T]$ making
+$PW^{q/e}$ polynomial, or infinity. We study the criterion
+\begin{equation}
+ \mathcal C_h:\ C_h\in(C_1,\ldots,C_n)
+       \qquad\Longleftrightarrow\qquad k\le n .
+\end{equation}
+By grading, dependence means $\ell(P)=0$ for a monic $P$ of
+weight and degree $n$. If $k\le n$, use the weight $k$ part of a
+minimizer times $T^{n-k}$. For coprime generators [2, Theorem 1]
+gives unique indices
+\begin{equation}
+ r=em-e-m-q=ie+jm,\qquad i,j\ge0,\qquad k=(i+1)(j+1).
+\end{equation}
+Call this gap pure for $ij=0$ and mixed otherwise.
+
+For $d=\gcd(e,m)>1$, put $a=e/d$, $b=m/d$. If $d\nmid q$,
+then $k=\infty$. Otherwise write $q/d=ab-Aa-Bb$ with
+$1\le A<b$, $1\le B<a$. By [8, (3)] we have
+$k=AB+(d-1)\min(aA,bB)$. This makes the criterion explicit
+in both cases.
+
+\subhead{Scope of the arguments}
+In Sections 2 to 4 assume $\gcd(e,m)=1$ and put $N=em$, $f=N-e-m$. Section 5 proves (2) through index nine for all pairs, independently of Sections 2 to 4. Sections 6 and 7 concern different questions. Symbols redefined in each section are local, including the node coordinates, $N$ in Section 6 and $s,t$ in Section 7.
+\sect{Recovering the multiplier ideal}\label{s2}
+Use the free polynomial ring $S=K[M_1,M_2,\ldots]$ with weights equal to indices. Map $M_l$ to the mean of $(\xi-T)^l$ over the roots $\xi$ of $W$, using symmetric functions. Write $x=M_1=-T$, $y=M_2$. Let $\mathcal I\subset S$ be the preimage of the ideal of all $P\in\mathcal A[T]$ for which $PW^{q/e}$ is polynomial. By Newton's identities $M_1,\ldots,M_e$ generate the image $\mathcal A[T]$.
+
+Take the socle functional of $\mathcal A$ after $\ell$, scaling the composite $L$ by $L(x^r)=1$. By [2, (5)--(9) and their proof] it is supported at weight $r$, and
+
+\begin{equation}
+ \mathcal I=\{P:L(PB)=0\ \text{for all }B\in S\}.
+\end{equation}
+Indeed powers of $T$ extract each negative coefficient and the perfect pairing of $\mathcal A$ detects it. Thus $C=S/\mathcal I$ is finite, with one-dimensional top and perfect complementary pairings.
+
+Write $\partial_a=\partial/\partial M_a$ and $\Delta_j M_l=lM_{l+j}$ for $j\ge0$, extending by derivation. By [2, (6)], $L(\Delta_j B)=L(H_j B)$ with
+
+\begin{equation}
+ \begin{aligned}
+ H_0&=r,\quad H_j=(N+r-j(e+m))M_j+
+ N\sum_{l=1}^{j-1}M_lM_{j-l}\quad(j>0),\\
+ D&=\sum_{a\ge1}a H_{a-1}\partial_a-
+ \sum_{a,b\ge1}abM_{a+b-1}\partial_a\partial_b .
+ \end{aligned}
+\end{equation}
+Apply the identity to $(\partial_a P)B$ and sum with weights $a$. Symmetry of the middle expression gives
+
+\begin{equation}
+ L((DP)B)=\sum_{a,b\ge1}abL(M_{a+b-1}\partial_a P\,\partial_b B)
+ =L(P\,DB).
+\end{equation}
+Thus $D$ preserves $\mathcal I$. With $E$ the weight operator and $\mu$ multiplication, direct differentiation gives
+
+\begin{equation}
+ [D,\mu_x]=r-2E,\qquad D x^b=b(r-b+1)x^{b-1}\quad (b>0).
+\end{equation}
+\cont{Exact recovery at the top}
+Let $P_l(u)=\sum u_a^l$. For $p$ nodes put
+
+\begin{equation}
+ A^\theta_{b,p}=K[u_1,\ldots,u_p]^{S_p}/
+ \left([z^l]\prod_{a=1}^p(1-u_a z)^\theta:l>b\right).
+\end{equation}
+For $0\le I\le i$, $0\le J\le j$, [1, Theorem 1] gives a map killing $\mathcal I$,
+
+\begin{equation}
+ \begin{aligned}
+ T_{I,J}&=A^{e/m}_{e-J,I}\otimes_K A^{m/e}_{m-I,J},\\
+ \Phi(M_l)&=P_l(u)/m+P_l(v)/e,\quad \Phi:S\longrightarrow T_{I,J},\\
+ s&=Ie+Jm-2IJ,\qquad d=r-s,\qquad z=\Phi(x).
+ \end{aligned}
+\end{equation}
+The reduced denominators exceed the respective node counts. By [6, p.~6] both factors are graded complete intersections with rectangular bases, with the empty factor $K$. The first power sum reaches the top in each [1, proof of Lemma 1]. Thus $z^s$ spans the top by the unique surviving bidegree in its binomial expansion.
+
+\begin{theorem}
+For every target in (9) and every $U\in S_r$ the recovery formula below holds. Consider compositions of multiplications in $S$ and applications of $D$ followed by a projection (9). Optimizing over targets, the minimum number of applications of $D$ needed to recover $L$ on $S_r$ is $d_*$.
+
+\begin{equation}
+ \Phi(D^d U)=\frac{d!\,r!}{s!} L(U)z^s,\quad
+ s_*=\max(ie,jm,r-2ij),\quad d_*=r-s_* .
+\end{equation}
+\end{theorem}
+\key{Proof.} By (4), $U-L(U)x^r\in\mathcal I$. Apply (6) and (7). The maximum of $s$ occurs at a corner by separate affinity. Hence $d_*=\min(ie,jm,2ij)$. Any word in multiplications and fewer than $d_*$ copies of $D$ sends $x^r$ above every target top or to zero. Since $L(x^r)=1$, even all such observations cannot suffice. \finish
+
+Apply $D$ before projection. For $\ell(P)=0$ at weight $w\le r$, test (10) for vanishing on $PB$ with $B$ in the centered coefficient algebra of weight $r-w$, by socle duality. For a multiplier, $B$ may also involve $T$.
+
+\cont{One commutator level suffices}
+Fix any one target in (9). For $P\in S_w$ write
+
+\begin{equation}
+ Q_b=(\operatorname{ad}D)^b\mu_P,\qquad
+ Q_0=\mu_P,\quad Q_{b+1}=[D,Q_b],\qquad a=\min(2w,d).
+\end{equation}
+\begin{theorem}
+For $0\le w\le r$, $P\in\mathcal I$ if and only if $\Phi(Q_a B)=0$ for all monomials $B$ in $M_1,\ldots,M_e$ of length at most $a$ and weight
+
+\begin{equation}
+ \max(0,a-w)\le\mathrm{wt}(B)\le\min(r,s+a-w).
+\end{equation}
+\end{theorem}
+Weights above $r$ belong to the ideal automatically. For the full target one can take $a=\min(2w,2ij)$, independent of generator sizes for fixed $i,j,w$.
+
+\key{Proof.} Multiplications and $D$ preserve $\mathcal I$ by (6), so each $Q_b$ descends to $C$. For $P\in\mathcal I$, even $Q_0$ is zero on $C$, proving necessity. On $S$, commutation with $D$ raises differential order by at most one since the leading derivatives cancel. Thus $Q_a$ has order at most $a$. Its iterated commutators with $a+1$ multiplications still vanish on $C$.
+
+Inputs above weight $r$ vanish in $C$. The other omissions in (12) give output weights outside $[0,s]$ since $Q_a$ shifts weight by $w-a$. Induct on monomial length in $M_1,\ldots,M_e$. Commute $Q_a$ successively with multiplication by the first $a+1$ factors and apply this zero operator to the remaining product. After projection, all terms except the desired one vanish by induction since $\Phi$ is multiplicative.
+
+By Newton's identities each $B\in S$ is congruent modulo $\mathcal I$ to a polynomial in $M_1,\ldots,M_e$. Since $Q_a$ preserves $\mathcal I\subseteq\ker\Phi$, this gives $\Phi Q_a=0$ on all of $S$.
+
+By (7) and the Jacobi identity,
+
+\begin{equation}
+ [Q_b,\mu_x]=-b(2w-b+1)Q_{b-1}\qquad(b\ge1).
+\end{equation}
+The coefficient starts at $-2w$ and changes by $-2(w-b)$ from $b$ to $b+1$. Thus $\Phi Q_b=0$ at all lower levels since $a\le2w$.
+
+\cont{The stopping point and a test for all weights}
+If $Q_0$ acts nontrivially on $C$, take the least positive $b$ for which $Q_b=0$ on $C$. This exists since its weight shift is $w-b$ and $C$ is supported in $[0,r]$. By (13) that first index must be $2w+1$. Thus in all cases $Q_b=0$ on $C$ for $b>2w$.
+
+The commutator expansion now gives
+
+\begin{equation}
+ \Phi D^d\mu_P=\sum_{b=0}^d\binom db\Phi Q_bD^{d-b}=0 .
+\end{equation}
+On inputs of weight $r-w$, (10) gives $L(PB)=0$, proving sufficiency by (4). \finish
+
+\subhead{What changes when one tests a single coefficient?}
+
+In the free ring $S$ for coprime $e,m$, $\mathcal I$ is the largest $D$-stable ideal inside any one $\ker\Phi$. Indeed a stable ideal there kills every test (10) on products. For an inhomogeneous input, apply $D^{r-s}$ to its product with a homogeneous test and retain the weight $s$ part. This tests one homogeneous component at a time.
+
+The condition $\ell(P)=0$ only allows tests by coefficients independent of $T$. For (2) one still needs to bridge this restriction. Formula (14) does not show that those tests can be shortened to length $a$, since (13) uses multiplication by $x=-T$.
+
+For example, with $i=j=1$, $d_*=2$ even as $e,m$ grow. Plain substitution misses $x^{r-1}$ and $x^r$ in every target. Yet for every positive weight at most two commutations are required with the full target. The number of inputs in (12) can still grow with $e$.
+
+\subhead{A rational check}
+
+The program \texttt{recover197.py} evaluates (10) on every partition of $r$ for $(e,m)=(5,7),(5,8),(6,7),(5,9)$ with $i=j=1$ and all four targets. It compares the resulting 1,656 images with [2, (9)]. For 104 choices of parameters, target and weight it compares the kernel in Theorem 2 with (4) by stacking both matrices and checking three ranks.
+
+\sect{What the two lowest means retain}\label{s3}
+We describe the simultaneous kernel in $K[x,y]$ by finite matrices and give a closed test in degree at most one in $y$. In (8) use free power sums $P_l$ and write $D_{b,p}^\theta$ for (5) with $M_l$ replaced by $P_l$ and
+
+\begin{equation}
+ H_0=bp,\quad H_j=(b+p\theta-j(1+\theta))P_j
+        +\theta\sum_{l=1}^{j-1} P_lP_{j-l}\quad (j>0).
+\end{equation}
+This descends to the rectangle. Take $t^2=1/\theta$ in [2, (10)--(13)], with parameters $bt,p/t$, set the free symbols there to $P_l/t$, and divide the operator by $t$. This gives (15). After adjoining $t$, its two node substitutions use $p$ copies of $1/t$ or, exchanging the parameters, $b$ copies of $t$. Both kernels are stable by the chain rule there. In the $P_l$ variables the two kernels impose the tails above $p,b$ of $U=\exp(-\sum P_l z^l/l)$ and $U^\theta$ respectively by Newton's identities. Their sum defines (8).
+
+On (9) define
+
+\begin{equation}
+ F=mD^{e/m}_{e-J,I}+eD^{m/e}_{m-I,J},\quad
+ [F,\mu_z]=s-2E,\qquad \tau_s(V)=F^sV/(s!)^2.
+\end{equation}
+Here $V$ has weight $s$. As in (7), $\tau_s(z^s)=1$. In weight $w$ use columns $x^{w-2b}y^b$ for $0\le2b\le w$. For every target with $s\ge w$ take rows $\tau_s(B\Phi(-))$ for all products of power sums of weight $s-w$, using indices through $I,J$ in the respective alphabets. By perfect pairing their joint nullspace is exactly the common kernel.
+
+For $\mathcal I\cap K[x,y]$ use $D^r(B\,\cdot)/(r!)^2$ with $B$ in $S_{r-w}$ by (10) at the empty target. For either kernel $J'$ lift bases of $J'_w/(xJ'_{w-1}+yJ'_{w-2})$ through $s_*+2$ or $r+2$ respectively. This gives minimal generators since higher monomials have a factor leaving weight above the cutoff.
+
+\cont{A closed formula for two columns}
+\begin{proposition}
+For the ordered pair $x^w,x^{w-2}y$, $w\ge2$, stack the following rows over all targets. The nullspace equals the common kernel on these columns. Ignore $s<w$. For $s\ge w$ use $(1,c)$ with
+
+\begin{equation}
+ \begin{aligned}
+ A&=I(e-J),\qquad B=J(m-I),\qquad s=A+B,\\
+ U&=f+eI-mJ,\quad V=f+mJ-eI,\quad c=\frac{UA+VB}{s(s-1)} .
+ \end{aligned}
+\end{equation}
+Add $(0,1)$ if $IJ>0$ and $w<s$, or if $IJ=0$, $I+J\ge2$ and $w\le s-2$.
+
+\end{proposition}
+\key{Proof.} Write $z=X+Y$ with $X=P_1(u)/m$, $Y=P_1(v)/e$. By (15), $FX=A$, $FY=B$ and $F\Phi(y)=2(UX+VY)$. Hence $Z=\Phi(y)-cz^2$ satisfies $F^2 Z=0$. For a homogeneous vector $V'$ of weight $l$, (16) gives
+
+\begin{equation}
+ F(z^k V')=z^k F V'+k(s-2l-k+1)z^{k-1}V'\quad(k>0).
+\end{equation}
+Therefore $F^s(z^{s-2}Z)=0$, so $z^{s-2}Z=0$ by the top test. This gives the first row by multiplying by $z^{s-w}$. For $IJ>0$, $U\ne V$ by coprimality and $0<I<m$, so $FZ\ne0$ by independence of $X,Y$. For $k=w-2\le s-3$, $F^{k+1}(z^k Z)$ is a positive integer multiple of $FZ$. Indeed all coefficients in (18) are nonnegative along this expansion and lowering $Z$ first contributes strictly positively.
+
+With one alphabet, $FZ=0$. For a single node $Z=0$. For at least two nodes $Z\ne0$ since there is no quadratic relation on the first two power sums. By (18), $z^k Z\ne0$ through $k=s-4$. At $k=s-3$ it vanishes by perfect pairing since weight one is spanned by $z$. \finish
+
+\cont{A relation lost below the cutoff}
+For a mixed gap the actual multiplier kernel on the same pair is equally explicit. When $w>r$ both columns are in $\mathcal I$. Otherwise the first row for that kernel is
+
+\begin{equation}
+ (1,c_0),\qquad c_0=\frac{f+r}{r-1}.
+\end{equation}
+Add $(0,1)$ exactly when $w\le r-2$. Indeed $D(y-c_0x^2)=0$ by (5), and this vector survives in $C$ since its image in $T_{1,1}$ is nonzero by Proposition 1. Now use (18) with $D,x,r$ and the perfect pairing on $C$ as in the one-alphabet argument.
+
+\subhead{Example with two nodes}
+
+Take $(e,m,i,j)=(5,7,1,1)$. Then $q=11$, $r=12$ and $s_*=10$. At weight ten only $T_{1,1}$ contributes. Formula (17) gives $c=13/5$. Thus every projection kills
+
+\begin{equation}
+ P=x^8y-\tfrac{13}{5}x^{10},\qquad DP=8x^7(y-x^2).
+\end{equation}
+Yet $DP$ survives in $T_{1,1}$ by Proposition 1. This loss occurs one weight earlier than the first missed pure power of $x$.
+
+For the full binary ring the following ranks are dimensions of the graded pieces of $K[x,y]$ modulo the respective kernels. They follow by rational reduction in \texttt{binary197.py}.
+
+\begin{equation}
+\begin{array}{c|rrrrrrrrrrrrrr}
+ w&0&1&2&3&4&5&6&7&8&9&10&11&12&13\\ \hline
+ \text{joint}&1&1&2&2&3&3&4&4&3&2&1&0&0&0\\
+ \text{multiplier}&1&1&2&2&3&3&4&4&4&3&2&1&1&0
+\end{array}
+\end{equation}
+The minimal generator weights are $8,8,9$ for the joint kernel and $8,9,10$ for the multiplier kernel. In particular the full binary example already loses a dimension at weight eight.
+
+\sect{Two nodes of each type at index nine}\label{s4}
+\begin{proposition}
+If $h=9$ and $i=j=2$, dependence is impossible.
+
+\end{proposition}
+\key{Proof.} Here $k=9$. For $m\ge20$ use [1, (10)--(11)] with block cap at least two and $g=1$. For $10\le e<m\le19$ there are 32 coprime pairs. All give $q=em-3e-3m>m$.
+
+First substitute in the polynomial ring on $a,b,c,d$ before imposing either rectangle. Give the nodes weights $1/m,1/m,1/e,1/e$ in the means, with remaining mass at zero. Let $\Delta$ be the Vandermonde and set
+
+\begin{equation}
+ V=\Delta(0,a,b,c,d),\qquad A=(Vab)^2,\quad B=(Vcd)^2 .
+\end{equation}
+These are the two weight 24 conductors of [7, (7)--(12)] with one block in either orientation, up to nonzero scalars. The exceptional equalities reduce to $m=5$ or $e=5$, both impossible. By the argument in [1, proof of Proposition 1] and [6, (5)], a centered lift of either conductor times a candidate $P$ with $\ell(P)=0$ belongs to $\mathcal I$. Indeed the conductor times any test polynomial on the nodes coming from $S$ has a centered lift. The difference from the original product vanishes on the nodes, hence is a multiplier by [6, p.~3]. Pairing against $P$ proves the claim by (4).
+
+One can also see the kernel inclusion directly. By the chain rule (23) below, the kernel of the polynomial node substitution is $D$-stable. Setting the nodes to zero places it in the kernel of the empty target, so Section 2 puts it in $\mathcal I$.
+
+By (6) their images in $T_{2,2}$ must therefore vanish both directly and after one lowering. The 22 partitions of eight give a basis for the free candidates in $S_8$. The centered columns $x^{8-|\nu|}y_\nu$ with parts of $\nu$ at least two are another basis by translation, where $y_l$ is the mean of $\xi^l$ and $y_\nu=\prod_{l\in\nu}y_l$. A monic candidate has nonzero coefficient on $x^8$ in the latter basis.
+
+\cont{One lowering resolves the last pair}
+Write $z=(a,b,c,d)$ and $\omega=(e,e,m,m)$. Under $M_l\mapsto\sum\omega_i z_i^l/N$ the operator $D$ becomes
+
+\begin{equation}
+ \begin{aligned}
+ D_{\rm node}g={}&\sum_i\left((N+r-\omega_i)g_i
+                  -(N/\omega_i)z_i g_{ii}\right)\\
+ &+2\sum_{i<j}\frac{\omega_j z_jg_i-\omega_i z_ig_j}{z_i-z_j}.
+ \end{aligned}
+\end{equation}
+Subscripts denote derivatives. The chain rule matches the second order terms in (5). For the first order terms check on each mean using $\omega_i+N/\omega_i=e+m$, $\sum\omega_i=r$ and [2, (13)]. Each displayed division is exact on polynomials in the means.
+
+\subhead{Reduction in two variables per factor}
+
+The script \texttt{square197.py} works modulo $1\,000\,000\,007$. In weight $l$ of a two-node factor of width $b$ take the coefficients of $u_1^{l-j}u_2^j$ for $0\le2j\le l$. Form all symmetric monomial multiples of the two relations in weights $b+1,b+2$. They generate the tail by differentiation of the defining series [6, p.~6]. Use the nullspace of the relation rows in each factor to project the products at each bidegree.
+
+The quotient dimension is checked against $\max(0,1+\lfloor l/2\rfloor-\max(0,l-b))$ whenever $0\le l\le2b$. Thus pivots lift over the localization at this prime. Bidegrees outside the top range are discarded. All series denominators are units. The combined ranks for the two conductors are
+
+\begin{equation}
+\begin{array}{c|cc}
+ (e,m)&\text{direct}&\text{direct and lowered}\\ \hline
+ (10,11)&10&22\\
+ \text{other 31 pairs}&22&\text{unneeded}
+\end{array}
+\end{equation}
+Hence all 22 columns are independent in characteristic zero. This proof uses no ninth-coefficient moment minors. \finish
+
+\sect{The ninth Laurent coefficient}\label{sec:nine}
+\begin{theorem}\label{thm:nine}
+In characteristic zero, for $m>e>h\ge2$ and a gap
+$q>m$ of $\langle e,m\rangle$, the criterion
+$\mathcal C_h\iff k<h$ holds whenever $h\le9$.
+\end{theorem}
+
+\key{Proof.} By [1, Theorem 3] take $h=9$, so $n=8$.
+The noncoprime case follows from [4, Theorem 1].
+If $k\le8$, homogeneity gives dependence. Suppose instead
+that dependence holds with $k>8$ and minimize $e+m$ among
+coprime counterexamples. By [1, Theorem 2] and [2, Theorem 1]
+we need only
+\begin{equation}
+ 10\le e<m<157,\quad q=(e-j-1)m-(i+1)e>m,\quad
+ (i+1)(j+1)>8
+\end{equation}
+with $i,j\ge0$. Indeed $e-j-1$ is the least nonnegative
+coefficient of $m$ giving the required residue modulo $e$,
+and this multiple already exceeds $q$.
+
+Apply [1, Section 4, pp.~14, 17] at $n=8$, using [5, (14),
+(30)--(33)] and the first width in [5, (7)] for [5, (8)].
+In particular $m-e\ge10$ and $(i-e+j+2)(j+1)>8$ together
+allow descent to $m-e,e$ in increasing order, against
+minimality. The mixed cutoff on $e$ is $80$.
+The two enumerations in \texttt{screen9.py} agree at each step.
+One balances groups for fixed group count. The other minimizes
+recursively over the size of the first group.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}\toprule
+Stage & Cases\\\midrule
+Initial list & 1,139,329\\
+Removed by the full cap in [5, (7)] & 682\\
+Removed next by [1, Proposition 1] & 431,085\\
+\rowcolor{fog} Tested for rank & 707,562\\\bottomrule
+\end{tabular}
+\end{center}
+The final list includes 496 pure gaps. Of the 43 cases
+with $k=9$, the counts for $(i,j)=(0,8),(2,2),(8,0)$
+are respectively $5,32,6$.
+
+\cont{Which rows must be omitted?}
+Use $x=-T$, the centered means $y_l$ and the normalized
+functional $G$ of [5, (20)--(22)]. As in [1, (26)] form
+\begin{equation}
+ G\left(y_2^{(r-8-|\lambda|)/2} y_\lambda\,
+                x^{8-|\nu|}y_\nu\right),\qquad r=ie+jm .
+\end{equation}
+Order partitions by weight and then lexicographically on
+nonincreasing tuples, smallest first. The 22 columns have
+$|\nu|\le8$ and parts at least two. Use the first 26 rows of
+parts at least three with $|\lambda|\equiv r\bmod 2$.
+The largest row weights are 14 and 15, so $r\ge42$ permits
+the indicated padding.
+
+Newton's identities give all candidate columns. The rows
+belong to the coefficient algebra, even above index $e$.
+A monic candidate of weight eight with zero residue thus
+gives a column relation by [3, Proposition 1]. The coefficient
+of $x^8$ is one. For our minors take the first 22 rows left
+after the following omissions, numbering from one.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Condition & Omit & Mask & Cases\\\midrule
+$(10,11)$, $r$ odd & 14,23,24 & 20963327 & 8\\
+$(10,11)$, $r$ even & 20,21 & 15204351 & 8\\
+$e=10$, $m>11$, $r$ odd & 14 & 8380415 & 207\\
+$e\le11$, $m>11$, $r$ even & 21 & 7340031 & 696\\
+Otherwise & None & 4194303 & 706,643\\\bottomrule
+\end{tabular}
+\end{center}
+
+By [1, (27)], singleton rows $(11),(12),(13)$ reduce to
+earlier rows when their order exceeds $e$. They occupy
+positions 14, 21 and 24 in the respective parities.
+For $(e,m)=(10,11)$ divide each identity of order 12 by its
+parameter and subtract the version for 10 from that for 11.
+This cancels the singleton and leaves coefficient $1/27$ on
+$y_9y_3$ in row 20. At order 13 the coefficient is $1/30$
+on $y_{10}y_3$ in row 23. All other products are earlier
+after absorbing $y_2$ into the padding.
+
+\cont{Two finite field certificates}
+For each case \texttt{data/cert9.tsv} gives the parameters,
+the mask with bit zero selecting row one and the two signed
+determinants in increasing row order.
+Both programs start [5, (24)] at one with $A=e$, $B=m$
+and keep the unnormalized $F_{a,b}$. They divide its
+column zero by $r^{\underline{2a}}$ to obtain padded powers.
+
+For $\beta=1$ this gives the centered powers directly.
+Using [5, \texttt{CROSSCHECK.md}], \texttt{rank9.cpp}
+removes a smallest part by the derivation
+$Dv_i=(v_i-x)^{l+1}-(-x)^{l+1}$ on shifted roots.
+It selects pivots from the left and corrects the determinant
+by the inversion parity of the pivot columns.
+
+For $\beta=0$, \texttt{other9.cpp} recovers the centered
+powers by [5, (27)]. It removes a largest part by [5, (26)]
+and eliminates the prescribed minor from the right, accounting
+for row exchanges.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Computation & Prime & Nonzero minors of order 22\\\midrule
+First & 1,000,000,007 & 707,562\\
+Second & 998,244,353 & 707,562\\\bottomrule
+\end{tabular}
+\end{center}
+The bounds $e\le81$, $m\le129$, $r\le6630$ place all positive
+factors of the recurrence denominators below both primes.
+The full column rank therefore holds in characteristic zero,
+contradicting dependence. \finish
+
+Both tests share the residue identities and quadratic recurrence.
+For the 37 cases with $r\le60$, \texttt{moments9.py} also
+recovers both residues from [3, (5)] without that recurrence.
+It shifts the columns by a unitriangular change of basis. The script also checks 24 cases directly in the defining ideal. The separate \texttt{same9.py} compares all 404,725,464 entries over the first field, including unused rows.
+The file \texttt{NINTH.md} details the screens, integer ranges
+and replay.
+
+\cont{The boundary at index ten}
+\begin{proposition}
+For $h=10$ the criterion holds when $k\le10$.
+\end{proposition}
+\key{Proof.} Only $k=10$ requires work. Use [4, Theorem 1] for noncoprime pairs. By [1, Theorem 2] take $11\le e<m<190$. The four index pairs below exhaust $(i+1)(j+1)=10$. Impose $q>m$. For pure gaps $r=9H$ write $\{H,M\}=\{e,m\}$ and use [5, (31)]. For mixed gaps use [1, Proposition 1] with its full cap $c$ in [1, (10)]. Thus keep, respectively,
+\begin{equation}
+ H<9+2\left\lceil\frac9{M-10}\right\rceil,\qquad
+ m<3i+2j\lceil i/c\rceil+11 .
+\end{equation}
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+$(i,j)$ & $(0,9)$ & $(1,4)$ & $(4,1)$ & $(9,0)$\\\midrule
+Cases & 3 & 38 & 70 & 9\\\bottomrule
+\end{tabular}
+\end{center}
+
+Use (26) with eight replaced by nine, the 30 columns of parts at least two and weight at most nine, and the first 48 rows of parts at least three in the parity of $r-9$. These rows have weight at most 18. Here $56\le r\le153$, $e\le23$ and $m\le30$. The script \texttt{ten197.py} verifies full column rank for all 120 cases by both methods over both fields. The proof uses neither descent nor the following count. \finish
+
+\subhead{What remains at index ten}
+The two enumerations of \texttt{next197.py} apply the screens of Section 5 with $n=9$. From 2,623,781 cases the full cap and conductor remove 1,099 and 972,538. The 1,650,144 survivors include exactly the 120 cases just handled. This leaves 1,650,024 inputs for further analysis. We make no claim of full rank on that list.
+
+\sect{Counting possible exceptional sizes}\label{sec:mix197}
+As in [1, Section 5], let $E(X)$ count $2\le N\le X$ for which
+some odd $H\ge N+2$ satisfies the following test. For each
+$\ell^b\Vert H$ with $\ell$ prime, some integer $h$ satisfies
+\begin{equation}
+ L=2N-3,\qquad 0\le 2h<L,\qquad \ell^{(2h+2)b}\mid L-2h .
+\end{equation}
+This includes all possible new exceptional sizes of the mixed
+multiplier test. The previous bound was $O(X^{16/79})$.
+The size-one exception lies outside this count. The finiteness
+of the candidate set and the existence of further exceptions
+remain open.
+\begin{theorem}\label{thm:mix197}
+For every $\eta>0$ we have $E(X)=O_\eta(X^{17/87+\eta})$.
+In particular $E(X)=O(X^{9/46})$.
+\end{theorem}
+The improvement comes from counting the offsets three and
+four together. Their moduli are eighth and tenth powers
+dividing odd numbers at distance two. This forces a relation
+between two rational ratios with a very small error.
+
+\key{Proof.} Work on $X<L\le2X$ with large $X$. Assign each
+exact power to one witness. Let $u_h$ be their product there,
+one if unused, $q_h=u_h^{2h+2}$ and $P_d=\prod_{h\ge d}q_h$.
+The $q_h$ are pairwise coprime and divide $L-2h$.
+
+As in [1, (29)--(31)], we may take $P_3\ge X$ apart from
+$O(X^{3/16}\log X)$ values. Indeed if $q_0q_1\ge X^{29/16}$
+the cofactors of $q_0,q_1$ in $L,L-2$ have product at most
+$4X^{3/16}$ and [1, (30)] gives $O(1)$ sizes per pair.
+Otherwise $(u_0u_1)^4\le 2X^{45/16}$, $u_2\le(2X)^{1/6}$
+and $H>X/2$, giving $P_3\gg X^{25/24}$.
+
+For $P_d\le Y$, [1, (31)] counts $O_d(Y^{1/(2d+2)})$
+tails, even on a subset of offsets. Selected moduli of product
+$Q$ give at most $1+X/Q$ sizes by the Chinese remainder theorem.
+For $P_5\ge X$ take successive factors up to the first product
+at least $X$, hence at most $2X^2$, costing $O(X^{1/6})$.
+If $P_5<X\le P_4$, counting $u_4$ and the tail separately
+costs $O(X^{1/10+1/12})$.
+
+\cont{The two offsets that require a joint count}
+Put $\rho=17/87$, $x=u_3$, $y=u_4$, $P=P_5$. Retain $P_4<X$.
+For $Y\le Q<2Y$ with $Y\le2X$, the count
+for $Q=q_3$ or $P_4$ is $O(XY^{-1+1/k})$, with
+$k=8,10$ respectively. For $Q=q_3$ count $x$ directly.
+For $P_4$ use the tail count with $d=4$. Summing by doubling
+from $X^{(1-\rho)k/(k-1)}$ costs $O(X^\rho)$ since the
+resulting geometric series decreases. Discarding $O(X^\rho)$ sizes we thus have
+\begin{equation}
+ x\le X^{10/87},\qquad y^{10}P\le X^{700/783}.
+\end{equation}
+If $x^8P\ge X$, these moduli alone cost
+$O(X^{10/87+700/(783\cdot12)})=O(X^\rho)$. Otherwise
+the same doubling argument for $Q=x^8P$ uses $d=3$ with
+offset four omitted, hence $k=8$, and allows $x^8P\le X^{80/87}$.
+
+Group $x,y,P$ separately in doubling intervals. In each box
+$P_3\ge X$ gives a count $O(xyP^{1/12})$, using any sizes
+in the box. There are $O((\log X)^3)$
+boxes, so we may take $xyP^{1/12}>X^\rho$ by removing
+smaller products. Then $xP^{1/12}\le X^{10/87}$ and
+$yP^{1/12}\le X^{70/783}$ by the two product bounds,
+since $P\ge1$. Substituting these inequalities gives
+\begin{equation}
+ y\gg X^{7/87},\qquad x\gg X^{83/783}.
+\end{equation}
+
+Write $L-6=A x^8$, $L-8=B y^{10}$. The pairs $(x,y)$ and
+$(A,B)$ are coprime since the two odd numbers differ by two.
+Consider twelve integer entries for each solution,
+\begin{equation}
+ A x^j y^{4-j}\quad(0\le j\le4),\qquad
+ B x^j y^{6-j}\quad(0\le j\le6).
+\end{equation}
+Here $x>y$ for large $X$. Each entry is
+$O(X^{77/87})$ since $Ax^4\le2X/x^4$ and
+$Bx^6\le 2X x^6/y^{10}$.
+
+\cont{A determinant for nearby ratios}
+In a box take $S$ the ratio of the lower ends for $x,y$,
+$s=x/(Sy)$ and $t=B y^2/(AS^8)$. Then
+$t=s^8(1-2/(L-6))$ with $1/2\le s\le2$.
+The entries above are $s^j,ts^j$ multiplied by a row factor
+$Ay^4$ and column factors $S^j,S^{j+8}$. Each combined
+factor is $O(X^{77/87})$ by the same bounds.
+
+\subhead{The twelve smallest exponents}
+Take $\delta$ just above $\rho$, below $1/5$. In an interval
+of length $X^{-\delta}$ starting at $s_0$, expand these
+normalized columns in $s-s_0$ and $t-s^8$ with bounded
+coefficients. In a determinant of twelve rows, repeated
+monomials give zero. A column of exponents $a,b$ costs a
+factor $O(X^{-a\delta-b})$ since $t-s^8=O(X^{-1})$.
+The twelve least costs $a\delta+b$
+for distinct monomials of exponents $a,b\ge0$ come from
+$b=0$, $0\le a\le8$ and $b=1$, $0\le a\le2$. Indeed $5\delta<1<6\delta$ and
+$8\delta<1+3\delta<2$. Thus the
+integer determinant has absolute value
+\begin{equation}
+ O(X^{12\cdot77/87-39\delta-3})=o(1).
+\end{equation}
+It vanishes since $12\cdot77/87=39\rho+3$.
+
+\subhead{A binary form on each interval}
+Select a maximal independent set of rows. Taking minors
+on independent columns and one further column gives
+a nonzero relation of height $X^{O(1)}$ throughout the
+interval, of the form
+$AF(x,y)+BG(x,y)=0$ with integral forms of degrees four
+and six. If a form is zero, or a common factor vanishes,
+only boundedly many slopes occur. Each slope fixes the
+positive coprime pair and hence $O(1)$ sizes by
+$x^8y^{10}\gg X^{8\cdot83/783+70/87}>X$ for large $X$.
+
+Remove the common factor. The coprime forms $F,G$ still have
+polynomially bounded height. Indeed on setting $y=1$ this
+follows from the root bound and divisibility of leading
+coefficients for integral factors. Now $G=Ag$, $F=-Bg$
+at the pair for a nonzero integer $g$. Thus $Ax^8-By^{10}=2$ yields
+\begin{equation}
+ x^8 G(x,y)+y^{10} F(x,y)=2g .
+\end{equation}
+
+\cont{A uniform bound for binary forms}
+The integer $g$ divides a fixed nonzero integer of size
+$X^{O(1)}$ per relation. Indeed the two univariate Bezout
+identities in the charts $x=1,y=1$ give, after homogenizing,
+integer multiples of powers of $x,y$ in $(F,G)$. The multipliers
+are bounded by minors, and $\gcd(x,y)=1$ makes $g$ divide
+their product. The form on the
+left has at least two distinct linear factors over $\C$.
+Its $x$ exponents lie in two nonempty groups separated by a
+gap, impossible for a power of one linear form.
+
+Here is an elementary uniform estimate. For an integral binary
+form $D$ of fixed degree $d$ with two distinct factors as above,
+count primitive pairs $z$ with $D(z)=m\ne0$. Suppose heights,
+$|m|$ and coordinates are at most $X^{O(1)}$. Divide $D,m$
+by the content of $D$, assuming solutions exist.
+For each $p^a\Vert m$ partition the pairs into at most $2d$
+classes such that within each class
+$p^a\mid D(z+Tw)$ coefficientwise for any two pairs $z,w$.
+
+Indeed choose a unit coordinate and work in that chart.
+For its polynomial $f$, primitive at $p$, cover roots modulo
+$p^a$ by residue classes $r+p^k\mathbb Z$ with
+$p^a\mid f(r+p^kT)$ coefficientwise. At most $d$ suffice.
+Split first by roots modulo $p$. For a root of multiplicity
+$j$, the content valuation of $f(r+pT)$ is between one and
+$j$, and after removing this power its degree modulo $p$
+is at most $j$. Stop if the required valuation is reached,
+else recurse with smaller exponent. Summing multiplicities
+proves the bound. Homogenizing in the unit chart gives the
+assertion. For example, if $z_2,w_2$ are units, then
+$z_1-rz_2$ and $w_1-rw_2$ are both divisible by $p^k$.
+
+Factor $D$ over $\C$ with each linear factor normalized to
+maximum coefficient one. The outside scalar is $X^{O(1)}$
+by compactness. Each factor value thus lies in magnitude
+between $X^{-O(1)}$ and $X^{O(1)}$. Group also by dyadic
+magnitudes. There are at most
+$(2d)^{\omega(|m|)}O_d((\log X)^d)$ groups, where $\omega$
+counts distinct primes. Fix $z$ in a group. Each factor ratio at $w,z$ has modulus at most two. In $D(z+Tw)/m$ the coefficient of $T^j$ is therefore an integer of absolute value at most $2^j\binom dj$. Each ratio is the negative reciprocal of a root of one of these $O_d(1)$ polynomials. Two independent linear factors then determine $w$. The number of groups and choices
+of $g$ is $X^{o(1)}$ by the divisor bound. Thus each box
+costs $O(X^{\delta+o(1)})$. Taking $\delta$ arbitrarily close
+to $\rho$ and summing the boxes and dyadic ranges proves
+the theorem, since $9/46-\rho=1/4002$. \finish
+
+\sect{Excluding the residual star in row 11}\label{sec:star197}
+
+Consider five real binary forms of degree twelve, including zero, with gcd one and difference space of dimension four. If $d$ is the gcd degree of the ten triple Vandermonde products, assume $7\cdot12-3d=6$. Use the six labelled residual stars of [9, Theorem 5] with the coprimality conditions of [7, Section 7]. All eight residual edges meet label one.
+
+\begin{theorem}\label{thm:star197}Row 11 has no real realization. The list of 393 profiles in [7] drops to 392, with $50$, $221$ and $121$ at residual degrees $8,10,12$, respectively. Five of the six stars remain open.\end{theorem}
+
+\begin{proof}Use the normalization of [1, Section 6], justified for real realizations by [7, Theorems 6 and 7]. In the deck coordinate $z$, the roots assigned to pairs containing the first singleton label are $1$ in matching $j$, $u$ in $k$ and $v,w$ in $l$. All are finite, nonzero and have distinct squares. Keep the singleton positions $a,b$, the quadratic $Q$, $b=(Y:Z)$, the equation $H=0$ and the cubics $G,W$ of [5, (49)--(54)]. Thus $G=W=0$. Also take $D=0$ from [1, (42)].
+
+Keep the determinant of [8, (54)] as an identity in $z$. Set
+
+\begin{equation}
+\begin{aligned}
+ A&=(z^2-v^2)(1-w^2),\quad B=(z^2-w^2)(1-v^2),\\
+ K_j&=A^2-B^2,\quad K_k=\iota(A^2+B^2),\quad K_l=2AB .
+\end{aligned}
+\end{equation}
+
+Here $\iota^2=-1$. The ratio $A/B$ sends the $l$ pair to zero and infinity and the selected $j$ point to one. Thus the quartics have the right fibers by [5, (51)]. Their squares have one common scale relative to [1], since in each triple the sum is zero and no two are proportional. Scale $\kappa^2$ accordingly to $K_j'(1)^2/4$ by [1, p.~27].
+
+\cont{Two differences remove the singleton poles}
+
+Use $r,I_s,\lambda,\mu,q_2$ of [1, (37)--(38)] and put $L=(u-v)(u-w)$, $C=(v-w)^2$, $B_b=Zz-Y$. Work first with affine $a$. Set $\delta_j=1$, $\delta_k=\delta_l=-1$ and
+
+\begin{equation}
+ h_s=I_s+2q_2+\frac{\lambda}{2(z-a)}+\frac{\delta_s\mu Z}{2B_b}.
+\end{equation}
+
+Thus $T_s=Q K_s'/(zK_s)-2h_s$. Use $\sum K_s^2=0$, $\sum (K_s')^2=4\kappa^2z^2$ in $\sum K_s^2T_s^2=36\kappa^2Q^2$ of [1, p.~27]. Subtract the $k$ component inside both weighted sums to get
+
+\begin{equation}
+\begin{aligned}
+ J_s&=K_s(h_s+h_k)-Q K_s'/z,\\
+ 0&=K_j(h_j-h_k)J_j-K_l(h_k-h_l)J_l-8\kappa^2 Q^2.
+\end{aligned}
+\end{equation}
+
+Direct substitution of $Q,Y,Z$ gives
+
+\begin{equation}
+\begin{aligned}
+ h_j-h_k&=\frac{(a-z)(1-u)r(1)C}{(z-1)(z-u)B_b},\\
+ h_k-h_l&=\frac{(a-z)L^2 C}{(z-u)(z-v)(z-w)}.
+\end{aligned}
+\end{equation}
+
+Multiply the right side of the determinant identity by $(z-u)^2B_b/(L^2 C)$ and call the result $F(z)$. The factors $a-z$ cancel the pole at $a$. In $J_j$ the $b$ terms cancel, and in $J_l$ the factor $B_b$ clears that pole. The remaining divisions are exact as checked in \texttt{star197.py}. We get degrees $7,4,3$ in $z,u,a$ and $F(1)=-4(a-1)(1-v^2)^2(1-w^2)^2D$.
+
+Homogenize to degree three in $a$. Indeed for $a=(a_0:a_1)$ replace $a-z$ by $a_0-za_1$, $1/(z-a)$ by $a_1/(za_1-a_0)$, and use the linear homogeneous $Q,Y,Z$. This proves necessity even at infinity.
+
+\cont{Three minors in two variables}
+
+Put $v=x+\iota y$, $w=x-\iota y$. Neither $x$ nor $y$ vanishes. Write
+
+\begin{equation}
+\begin{aligned}
+ c&=x^2-y^2,\quad f=2xy,\quad R=x^2+y^2,\\
+ d_0&=1-c+f,\qquad n_0=c+f-R^2,\\
+ H/2&=(d_0u^2-n_0)((1-c-f)u^2-c+f+R^2).
+\end{aligned}
+\end{equation}
+
+Swapping $v,w$ if needed gives $d_0u^2=n_0$. Both $d_0,n_0$ are nonzero since $u\ne0$ and $d_0-n_0=(1-v^2)(1-w^2)$. This choice persists under $z\mapsto1/z$, since $x,y$ then become $x/R,-y/R$ and $d_0,n_0$ become $-n_0/R^2,-d_0/R^2$.
+
+Form six cubics in $a$, in the indicated order,
+
+\begin{equation}
+ G,\quad W,\quad D,\quad aD,\quad [z^0]F,\quad [z^7]F.
+\end{equation}
+
+Here $D,aD$ mean $a_1D,a_0D$. All six are symmetric in $v,w$, so substitute $v+w=2x$, $vw=R$. For each cubic take itself and its product by $u$, in that order. Replace $u^2$ by $n_0/d_0$ and clear denominators. Use the eight columns $a^j,u a^j$ in two groups with $0\le j\le3$, homogenized as above. The evaluation vector is nonzero, so all eight-row minors vanish. Number rows from zero and use
+
+\begin{equation}
+ \begin{gathered}
+ (0,1,2,3,4,5,6,7),\qquad(2,3,4,5,6,7,8,9),\\
+ (0,1,2,3,4,5,6,10).
+ \end{gathered}
+\end{equation}
+
+Remove all powers of $x,y,R,1+R\pm2x,n_0,d_0$ from each minor and discard integer content. These factors are nonzero at a realization since $R=vw$ and $1+R\pm2x=(1\pm v)(1\pm w)$.
+
+\cont{Inversion and the final univariate gcd}
+
+Set $(v-1)/(v+1)=X+\iota Y'$, $(w-1)/(w+1)=X-\iota Y'$. With $U=X^2+(Y')^2$, $J=1+U-2X$ we have $x=(1-U)/J$, $y=2Y'/J$. Here $J,U,Y',1-U$ are nonzero. Substitute in the three minors, clear $J$ and divide out all powers of $J$. The inverted configuration also satisfies the same necessary equations, since the deck involution and the marked root $1$ are preserved and both singleton charts were allowed. Inversion negates $X,Y'$, so the odd and even parts vanish separately. Use respectively the odd, even and even parts. Put
+
+\begin{equation}
+ s=X/Y',\qquad p=(Y')^2,\qquad t=(1+s^2)p-1.
+\end{equation}
+
+After replacing $X$ by $sY'$, remove $Y'$ from the odd part. Express all three in $s,p$, stripping powers of $p,1+s^2,U-1,(1+U)^2-4s^2p$. The last is $J$ times its image under inversion. Replace $p$ by $(1+t)/(1+s^2)$, clear denominators and remove powers of $1+s^2$ and integer content. The resulting $P_0,P_1,P_2$ have bidegrees $(23,24),(28,28),(26,28)$ in $s,t$.
+
+For $i=1,2$ form $R_i=\operatorname{Res}_t(P_0,P_i)$. The degree bounds in $s$ are $1316,1268$ by the Sylvester matrix. The script uses exact forward differences on $1317,1269$ consecutive integers respectively, retaining the homogeneous degrees at every specialization. It gives
+
+\begin{equation}
+ \begin{aligned}
+ (\deg R_1,\deg R_2)&=(1009,948),\\
+ \gcd_{\mathbb Q[s]}(R_1,R_2)&=s^2(s+1)^5(s^2+1)^{39}.
+ \end{aligned}
+\end{equation}
+
+Since $1+s^2=U/p\ne0$, only $s=0,-1$ remain. The respective triples of degrees in $t$ drop to $(23,28,27)$ and $(23,26,26)$. A common root at infinity can make a resultant vanish. We therefore compute the monic gcds in the affine variable $t$ directly. They are $t+1$ and $1$, respectively. Since $t+1=U\ne0$, this excludes the row.\end{proof}
+
+\cont{Verification and open questions}
+The archive supplies the two rank calculations, the separate conductor test, rational tests of recovery, checks of the counting argument and the integer elimination. Both rank implementations share the moment identities. The finite results depend on the cited reductions.
+
+Index ten remains open beyond the boundary proved here. The general problem is to pass from tests with centered coefficients to unrestricted tests. Finiteness of the exceptional sizes and realization of the remaining five stars are open.
+
+\verb|python -B code/replay.py --full|
+\subhead{Series repository}
+\url{https://github.com/Koji-Okino/GST-V3}
+
+\subhead{References}
+\begingroup\small\linespread{1.01}\selectfont\raggedright
+\noindent[1] Okino, K. (2026). Generative Structural Theory v3.196 — Tensor Products of Rectangular Quotients and the Eighth Laurent Coefficient. SD Lab LLC. \bref{10.5281/zenodo.25784011}\par
+\noindent[2] Okino, K. (2026). Generative Structural Theory v3.184 — Exact Minimum Degrees of Monic Recurrences at Semigroup Gaps and Recovery of Five Binary Forms. SD Lab LLC. \bref{10.5281/zenodo.25741540}\par
+\noindent[3] Okino, K. (2026). Generative Structural Theory v3.190 — A Complete Fifth Laurent Coefficient Criterion, Mixed Multipliers and Conic Obstructions. SD Lab LLC. \bref{10.5281/zenodo.25757920}\par
+\noindent[4] Okino, K. (2026). Generative Structural Theory v3.188 — Laurent Coefficient Ideals for Noncoprime Pairs, Mixed Multipliers and Real Binary Forms. SD Lab LLC. \bref{10.5281/zenodo.25757866}\par
+\noindent[5] Okino, K. (2026). Generative Structural Theory v3.195 — Quadratic Bounds and Complete Tests for the Sixth and Seventh Laurent Coefficients. SD Lab LLC. \bref{10.5281/zenodo.25783939}\par
+\noindent[6] Okino, K. (2026). Generative Structural Theory v3.189 — The Fifth Laurent Coefficient, Mixed Multiplier Ideals and Quartic Interpolation. SD Lab LLC. \bref{10.5281/zenodo.25757894}\par
+\noindent[7] Okino, K. (2026). Generative Structural Theory v3.194 — Grouped Conductors, Equality in Semigroup Descent and Residual Stars. SD Lab LLC. \bref{10.5281/zenodo.25783921}\par
+\noindent[8] Okino, K. (2026). Generative Structural Theory v3.192 — Algebraic Bounds for Laurent Coefficient Dependence, Multiplier Ranks and Residual Stars. SD Lab LLC. \bref{10.5281/zenodo.25778047}\par
+\noindent[9] Okino, K. (2026). Generative Structural Theory v3.193 — Cubic Bounds for Laurent Coefficients, Sharp Descent and Residual Stars. SD Lab LLC. \bref{10.5281/zenodo.25778068}\par
+\par\endgroup
+\end{document}
