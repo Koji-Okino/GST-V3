@@ -1,0 +1,280 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.75 — Three Wronskians Decide Degree-Thirty Completion},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25326114},pdfkeywords={Binary forms, Wronskians, Plücker relations, Polynomial gcd, Multiple roots, Syzygies}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.75}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 18 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt}\setlength\emergencystretch{1.5em}\linespread{1.115}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.75\par}
+{\sffamily\bfseries\color{ink}\fontsize{18}{22}\selectfont Three Wronskians Decide\\Degree-Thirty Completion\par}
+\medskip
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25326114}\par}
+
+\subhead{Abstract}
+After the constant test, three Wronskians decide whether ten pairwise coprime rational binary sextics admit a degree-thirty completion. A completion requires at least 52 distinct projective roots. This leaves at least two squarefree sextics. Choose any squarefree input and take the three residual Wronskians indexed by the labels outside its pair. Completion is equivalent to their greatest common divisor having degree eight. The proof also gives the least solution degree for inputs of any common degree, a root bound and a characterization by a quartic syzygy. Existence in degree thirty remains open.
+
+\subhead{The completion problem}
+Let $S_d=\Q[X,Y]_d$, with $S_d=0$ for $d<0$. Write $I=\{1,2,3,4,5\}$ and let $E$ consist of its ten unordered pairs. Fix nonzero pairwise coprime $b_{ij}=b_{ji}\in S_6$. As in [1,2], seek five distinct forms $F_i\in S_{30}$ with $F_1=0$, $\gcd_i F_i=1$ and
+\[
+ \deg\gcd_{i<j<k}\big((F_j-F_i)(F_k-F_i)(F_k-F_j)\big)=70.
+\]
+For each irreducible factor of this gcd, group the labels by equality modulo its full power in the gcd. The product of the powers with smaller class $\{i,j\}$ must be $b_{ij}$ up to scale.
+
+\panel{\key{Theorem 1.} Apply the constant test of [1]. Failure excludes completion. On success put $B=\prod_e b_e$ and count its distinct roots on $\mathbb P^1(\overline{\Q})$. If their number $N$ is below 52, reject. Otherwise choose any squarefree $b_{pq}$. With $W_i$ as in Section 1,
+\[
+ \boxed{\ \text{completion}\quad\Longleftrightarrow\quad
+ \deg\gcd_{i\notin\{p,q\}} W_i=8.\ }
+\]
+The gcd is homogeneous and includes any common zero at infinity.}
+
+The test uses no global rank computation. To reconstruct a completion, compute the two remaining Wronskians, rescale all five and remove their common divisor. Section 3 gives the formulas. Sections 4 and 5 prove the root bound and the reduction to three Wronskians.
+
+\sect{Residual Wronskians}
+Let the ten nonzero, pairwise coprime inputs have any common degree $m\ge1$. We assume that nonzero rational constants $c_{ij}=-c_{ji}$ have been chosen so that $P_{ij}=c_{ij}b_{ij}^2$ satisfies
+\[
+ P_{jk}P_{ln}-P_{jl}P_{kn}+P_{jn}P_{kl}=0
+ \qquad(j<k<l<n). \tag{1}
+\]
+In the sextic test the normalization is $c_{1j}=1$ for $j>1$ and $c_{23}=1$. Write $B_i=\prod_{j\ne i}b_{ij}$, $\kappa_i=\prod_{j\ne i}c_{ij}$, and put
+\[
+ Q_{ij}=\frac{BP_{ij}}{B_iB_j}
+       =c_{ij}b_{ij}\!\!\!\prod_{\{r,s\}\cap\{i,j\}=\varnothing}\!\!b_{rs}.
+\]
+Set $P_{ii}=Q_{ii}=0$. For $i\ne j$, each $Q_{ij}$ has degree $4m$. Since every term of (1) picks up the same multiplier, $Q$ also satisfies (1). Define $T_d\subset S_d^5$ by
+\[
+ Q_{ij}a_k=Q_{ik}a_j-Q_{jk}a_i\qquad(i,j,k\text{ distinct}). \tag{2}
+\]
+For sextics, [2, Theorem 1 and Section 1] gives completion exactly when $T_2\ne0$.
+
+\subhead{Construction}
+For each $i$ write $I\setminus\{i\}=\{j,k,l,n\}$ in increasing order. Set
+\[
+\begin{array}{lll}
+ U=b_{jk}b_{ln}, & V=b_{jl}b_{kn}, & Z=b_{jn}b_{kl},\\
+ \alpha=c_{jk}c_{ln}, & \beta=c_{jl}c_{kn}, & \gamma=c_{jn}c_{kl}.
+\end{array}
+\]
+Thus $\alpha U^2-\beta V^2+\gamma Z^2=0$. For forms of degree $2m$ use
+$\Wr(U,V)=(U_XV_Y-U_YV_X)/(2m)$. On $Y=1$ this is $U'V-UV'$. Define
+\[
+ W_i=\frac{\Wr(U,V)}{Z},\qquad
+ w_i=(-1)^{i-1}\kappa_i\alpha\beta W_i. \tag{3}
+\]
+
+\subhead{Divisibility and exact orders}
+Differentiation on an affine chart gives $\alpha U\Wr(U,V)=-\gamma Z\Wr(Z,V)$. Since $U,V,Z$ are pairwise coprime, the quotient in (3) is a form of degree $2m-2$. It is nonzero because $U/V$ is nonconstant in characteristic zero.
+
+If $z$ is a root of $b_e$ of multiplicity $r$ and $i\notin e$, exactly one of $U,V,Z$ has order $r$. At a zero of $U$ or $V$, the numerator has order $r-1$. At a zero of $Z$, use $W_i=-\gamma\Wr(Z,V)/(\alpha U)$. Exchanging the two charts changes the derivative convention only by a sign. Hence
+\[
+ \ord_z W_i=r-1\qquad(i\notin e). \tag{4}
+\]
+
+\sect{Why the five derivatives solve the same system}
+\panel{\key{Lemma 2.} The vector $w$ in (3) belongs to $T_{2m-2}$. The factors multiplying $W_i$ matter for reconstruction. They have no effect on the gcd.}
+
+Work on $Y=1$ over $K=\Q(x)$. Write
+\[
+ P_{st}=u_su_t(f_t-f_s),\qquad u_s\in K^\times,\quad f_s\in K.
+\]
+Indeed the columns $(1,0)^t$, $(0,P_{12})^t$ and $(-P_{2j}/P_{12},P_{1j})^t$ for $j>2$ have these prescribed minors by (1). A common determinant-one change of basis makes all first coordinates $u_s$ nonzero. Take $f_s$ to be second coordinate divided by first. The $f_s$ are distinct.
+
+\subhead{A four-row determinant}
+Let $D_i$ be $(-1)^{i-1}$ times the minor obtained by deleting row $i$ from the matrix with rows $(1,f_s,f_s^2,f_s')$. For the four remaining labels in order, put
+\[
+ A=(f_k-f_j)(f_n-f_l),\qquad L=(f_l-f_j)(f_n-f_k).
+\]
+Before applying the deletion sign, the minor is $A'L-AL'$. To see this, compare the coefficients of $f_s'$ by expanding the last column. For instance that of $f_j'$ is
+$-(f_l-f_k)(f_n-f_k)(f_n-f_l)$, and the other three are the corresponding signed Vandermonde products.
+
+Write $u_*=\prod_s u_s$ and $C_i=\prod_{s\ne i}u_s$. Then $C_iA=\alpha U^2$ and $C_iL=\beta V^2$. The terms containing $C_i'$ cancel. Since $UVZ=B/B_i$,
+\[
+ D_i=\frac{(-1)^{i-1}2\alpha\beta\,UVZ W_i}{C_i^2}
+     =\frac{2B}{u_*^2}\frac{B_i u_i^2 w_i}{\prod_{s\ne i}P_{is}}. \tag{5}
+\]
+The second equality uses $\prod_{s\ne i}P_{is}=\kappa_i B_i^2$.
+
+\subhead{Eliminating the auxiliary coordinates}
+The signed minors annihilate each column. For any triple $i,j,k$ with remaining labels $l,n$, apply this to $(f_l-f_s)(f_n-f_s)$ as a function of the row index $s$. Only the three rows in the triple remain. Substitution of (5) cancels $P_{sl}P_{sn}$ and gives
+\[
+ \frac{B_i w_i}{P_{ij}P_{ik}}+
+ \frac{B_j w_j}{P_{ji}P_{jk}}+
+ \frac{B_k w_k}{P_{ki}P_{kj}}=0.
+\]
+Multiply by $P_{ij}P_{ik}P_{jk}B/(B_iB_jB_k)$ to get (2) for $w$. Homogenizing proves the lemma.\finish
+
+\sect{The gcd gives the least solution degree}
+Let $G=\gcd_i W_i=\gcd_i w_i$ up to scale. Put $g=\deg G$, $a_i=w_i/G$ and $\mu=\min\{d:T_d\ne0\}$.
+
+\panel{\key{Theorem 3.} For every common input degree $m$ satisfying the assumptions in Section 1,
+\[
+ \boxed{\ \mu=2m-2-g,\qquad \lceil m/3\rceil\le\mu\le2m-2.\ } \tag{6}
+\]
+The primitive tuple $a$ generates all solutions in the range
+\[
+ T_d=S_{d-\mu}a\qquad(0\le d<4m-\mu). \tag{7}
+\]}
+
+\subhead{Proof}
+Let $d_0=2m-2-g$. By Lemma 2 the tuple $a$ belongs to $T_{d_0}$ and its entries have gcd one. Over the fraction field, (2) describes the plane spanned by rows 1 and 2 of $Q$. Indeed the two rows satisfy (2) by the Pl\"ucker identities, and the first two entries determine every other entry.
+
+For $v\in T_d$, the minors $a_iv_j-a_jv_i$ therefore equal $\lambda Q_{ij}$ with the same rational function $\lambda$ for all pairs. The ten $Q_{ij}$ have gcd one, since every $b_e$ is missing from a product $Q_{ij}$ whose pair meets $e$ once. Thus $\lambda$ is a polynomial. If $d+d_0<4m$, all minors vanish by degree. Then $v$ is a polynomial multiple of $a$ by primitivity.
+
+Since $2d_0<4m$, this proves minimality and (7). The lower bound follows from [2, Section 4, (8)]. In particular $m=1$ cannot satisfy the assumptions.\finish
+
+\subhead{The sextic case}
+For $m=6$ we get $2\le\mu=10-g\le10$ and $0\le g\le8$. By [2, Theorem 1], with the global matrix $M$ defined there,
+\[
+ \text{completion}\ \Longleftrightarrow\ \operatorname{rank}M=5
+ \ \Longleftrightarrow\ T_2\ne0\ \Longleftrightarrow\ g=8. \tag{8}
+\]
+If $g=8$, [2, Section 3] gives pairwise coprimality of the five $a_i$ and ten $b_e$. In this case the quadratics $a_i$ are unique up to a common scale. Recover the five forms by taking
+\[
+ F_1=0,\qquad F_j=Q_{1j}\!\prod_{k\notin\{1,j\}}a_k\quad(j>1).
+\]
+Equation (2) then gives $F_j-F_i=Q_{ij}\prod_{k\notin\{i,j\}}a_k$ for every pair.
+
+\sect{How many distinct roots are necessary?}
+Count all geometric projective roots, including infinity. Write $R=B/\rad B$, where $\rad B$ is the product of distinct irreducible factors. Then $\deg R=10m-N$.
+
+\panel{\key{Theorem 4.} Under the assumptions of Section 1,
+\[
+ N\ge \lceil 20m/3\rceil+4+g.
+ \tag{9}
+\]
+In particular $N\ge44+g$ for sextics. For a degree-thirty completion,
+\[
+ G=R\,D,\quad \gcd(D,B)=1,\quad \deg D=N-52
+ \quad\text{up to scale}. \tag{10}
+\]}
+
+\subhead{The exact count at completion}
+At any root $z$ of $B$ exactly one factor $b_e$ vanishes. Let $r=\ord_z b_e$. By (4), $\ord_z G\le r-1$. At completion all $a_i$ are coprime to $B$. Hence $\ord_z G=r-1$, since for any $i\notin e$ we have $w_i=Ga_i$. Thus $G$ contains precisely the part $R$ over the roots of $B$. The other roots contribute $8-(60-N)=N-52$ to its degree. This proves (10).
+
+\subhead{Proof of the general bound}
+At each such $z$ put $h_z=r-1-\ord_z G\ge0$ and let $\eta=\sum_{z\mid B}h_z$. For $h=h_z>0$, the three $a_i$ outside $e$ have order exactly $h$. At least one entry on $e$ is a unit by primitivity. Apply (2) to $e$ and any outside label. The two cross coefficients are units, so reduction at $z$ shows that the other entry on $e$ is also a unit.
+
+Construct $F_i$ as at the end of Section 3 using the primitive tuple of degree $\mu$. All differences are nonzero of degree $4m+3\mu$. For $h>0$, their orders follow from the product formula.
+\[
+\begin{array}{lccc}
+\toprule
+\text{Pair of labels} & e & \text{both outside }e & \text{one in each class}\\
+\midrule
+ \ord_z(F_j-F_i) & r+3h & r+h & 2h\\
+\bottomrule
+\end{array}
+\]
+Let $L_e$ have order $h_z$ at every root of $b_e$ and no other roots. These orders are constant on conjugacy classes, so $L_e$ can be chosen over $\Q$. The table and $F_1=0$ show that $(\prod_e L_e)^2$ divides every $F_i$. After division the two within-class orders are at least $r-h$, so we can use $b_e/L_e$ as modulus. At $h=0$ the original congruences suffice.
+
+The reduced moduli are still pairwise coprime, and the five forms remain distinct after division. The quartic bound [2, Lemma 2] gives $10m-\eta\le2(4m+3\mu-2\eta)$, so $\eta\le2\mu-2m/3$. Since $10m-N=\eta+\sum_{z\mid B}\ord_zG\le\eta+g$, substitution of (6) proves (9).\finish
+
+\sect{When three Wronskians suffice}
+\panel{\key{Proposition 5.} For any pair $e=\{p,q\}$ one has, up to a nonzero scalar,
+\[
+ \gcd_{i\notin e}W_i=G L_e, \tag{11}
+\]
+where $L_e$ is the factor from Section 4. In particular a squarefree $b_e$ gives the full gcd from just three residuals.}
+
+\subhead{Proof}
+Divide by $G$. If two entries $a_i,a_j$ vanish at a point, (2) forces $Q_{ij}$ to vanish there, since some entry of the primitive tuple is a unit. Away from $B$ this is impossible. At a root of $b_f$, $Q_{ij}$ vanishes precisely when $i,j$ are in the same class of $f\mid f^c$.
+
+Thus any three vanishing entries must be exactly the three labels in $f^c$. The three entries outside $e$ can share a root only over $b_e$. At such a root, all three have order $h_z$ by (4). This proves (11), including multiplicities.\finish
+
+\subhead{Proof of Theorem 1}
+In degree six, (10) rules out $N<52$. If $N\ge52$, there are at most eight excess multiplicities among the ten sextics. Each nonsquarefree input uses at least one, so at least two are squarefree. Choose any one of them. Equations (8) and (11) prove the claim.\finish
+
+\subhead{Two residuals with additional divisions}
+There is also a test at any pair $i,j$. Put $J=\gcd(w_i,w_j)$, $u=w_i/J$, $v=w_j/J$. For sextics, completion holds exactly when
+\[
+ \deg J=8,\qquad Q_{ij}\mid Q_{ik}v-Q_{jk}u
+ \quad\text{for every } k\notin\{i,j\}. \tag{12}
+\]
+At completion the two primitive entries are coprime, so $J=G$ up to scale and (2) gives the divisions in (12). Conversely, by (2) the three quotients in (12) are $w_k/J$. Thus $J$ divides all five entries, so $J\mid G$. Since $G\mid J$ by definition, $g=\deg J=8$ and (8) gives completion. The divisions require the normalization in (3).
+
+\subhead{Counting at infinity}
+Choose a rational affine chart in which each input retains degree six. The root count is $60-\sum_e\deg\gcd(b_e,b_e')$. Even in this chart the residuals may drop in affine degree. For any selected set of residuals the homogeneous gcd degree is the affine gcd degree plus $10-\max_i\deg W_i(x,1)$ over that set.
+
+\sect{A quartic relation and its converse}
+Return to sextics. A quartic syzygy here means a vector $s\in S_4^5$ satisfying $Ps=0$. For such a vector let $t_i=\kappa_i s_i$.
+
+\panel{\key{Theorem 6.} Completion is equivalent to a nonzero quartic syzygy satisfying the single polynomial identity
+\[
+ \big(Q_{13}^2t_2+Q_{23}^2t_1-Q_{12}^2t_3\big)^2
+       =4Q_{13}^2Q_{23}^2t_1t_2. \tag{13}
+\]
+Such a syzygy satisfying (13) is unique up to scale and is represented by $s_i=a_i^2/\kappa_i$.}
+
+\subhead{The kernel of the original matrix}
+Work over $\Q(x)$ as in Section 2 and write $Q_{ij}=v_iv_j(z_j-z_i)$ with all $v_i$ nonzero and all $z_i$ distinct. We claim that
+\[
+ Ps=0\quad\Longleftrightarrow\quad
+ t_i=v_i^2 q(1,z_i)\quad(i\in I)
+\]
+for a binary quadratic $q$ over this field. Indeed $\prod_{k\ne j}Q_{jk}=\kappa_j B^2/B_j$ gives
+\[
+ \frac{(Ps)_i}{B B_i}
+ =\sum_{j\ne i}\frac{Q_{ij}t_j}{\prod_{k\ne j}Q_{jk}}
+ =\frac{v_i}{\prod_k v_k}
+   \sum_j\frac{(z_j-z_i) q(1,z_j)}{\prod_{k\ne j}(z_j-z_k)}
+\]
+when $t$ has the indicated form. The last sum is the degree-four coefficient in Lagrange interpolation of a polynomial of degree at most three, hence zero. The map from $q$ is injective, and the kernel of the rank-two matrix $P$ has dimension three. This proves the claim.
+
+\subhead{One triple detects rank one}
+Put $V_i=v_i(1,z_i)^t$ and let $b_q$ be the symmetric bilinear form with $b_q(V,V)=q(V)$. The identity $Q_{12}V_3=Q_{13}V_2-Q_{23}V_1$ shows that the expression inside the square on the left of (13) equals $2Q_{13}Q_{23} b_q(V_1,V_2)$. Since $V_1,V_2$ are a basis, (13) says exactly that the matrix of $q$ has determinant zero.
+
+For a nonzero syzygy satisfying (13), $q$ has rank one. Thus $q=\lambda\ell^2$ for a linear form $\ell$ and a field scalar $\lambda\ne0$, by completing the square. The values $\ell(V_i)$ solve (2). Clear denominators, divide by their gcd and homogenize to their maximum degree $d$ to obtain a primitive tuple $u\in T_d$. Then $t_i=\rho u_i^2$ with a common rational function $\rho$. It is polynomial since the $u_i^2$ have gcd one. An entry of affine degree $d$ gives $2d\le4$, hence $d=2$ by (6) and $\rho$ is constant. Conversely, $a\in T_2$ at completion is an evaluation of a linear form on the $V_i$. Squaring gives the stated syzygy. Uniqueness follows from (7).\finish
+
+\sect{An example and verification}
+\subhead{One set of four labels}
+For a single ordered set $j<k<l<n$, take the six sextics below.
+\[
+\begin{array}{ll}
+ b_{jk}=X^6-2Y^6, & b_{ln}=X^6+2Y^6,\\
+ b_{jl}=X^6-2X^3Y^3+2Y^6, & b_{kn}=X^6+2X^3Y^3+2Y^6,\\
+ b_{jn}=X^6, & b_{kl}=2Y^6 .
+\end{array}
+\]
+The three matching products are $U=X^{12}-4Y^{12}$, $V=X^{12}+4Y^{12}$ and $Z=2X^6Y^6$. The products are pairwise coprime, as are the factors in each displayed row. Direct calculation gives
+\[
+ U^2-V^2+4Z^2=0,\qquad
+ \frac{\Wr(U,V)}{Z}=48 X^5Y^5. \tag{14}
+\]
+Both roots of $Z$ have multiplicity six. Each contributes five to the residual, exhausting its degree. This example tests the quotient and the point at infinity for four labels. It does not supply the other four sextics of a five-label input.
+
+\subhead{What the checks cover}
+The accompanying code checks the four-row determinant identity symbolically. It also tests the signs in (5) and the plane equations on local power series. In these tests exactly one pair of the $f_i$ coalesces to order $2r$, for $r=1,2,3,6$. The other three values are distinct from the pair and one another at the center. Varying their derivatives tests both zero and positive values of $h_z$.
+
+The local series need not be global sextics. The tests of the gcd threshold and degree loss at infinity use synthetic polynomials. The code also checks the identities behind (13) on rational data. The mathematical results do not rely on these computations.
+
+\panel{\key{Scope.} The criterion gives necessary and sufficient conditions for prescribed sextics. We have no ten-sextic example that passes both the constant test and the completion test. In particular, 52 is a necessary lower bound. Its attainability remains open.}
+
+\subhead{References}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.71 --- A Six-Variable Test for Completing Ten Sextics at Degree Thirty. SD Lab LLC. \bref{10.5281/zenodo.25316032}\par
+[2] Okino, K. (2026). Generative Structural Theory v3.74 --- One Global Rank Test for Degree-Thirty Completion. SD Lab LLC. \bref{10.5281/zenodo.25325991}\par}
+\end{document}
