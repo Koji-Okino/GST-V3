@@ -1,0 +1,255 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,hyperref}
+\usepackage{bookmark}
+\DisableLigatures{encoding = T1, family = pcr}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.57 — Exact Matches and Optimal Truncation at Every Order},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25258600},pdfkeywords={Optimal truncation, Borel transform, Laplace transform, Asymptotic expansions, Square-root transition, Cost traces}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.57}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 16 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.08}\renewcommand{\arraystretch}{1.12}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.57\par}
+{\sffamily\bfseries\color{ink}\fontsize{17}{22}\selectfont
+Exact Matches and Optimal Truncation\\at Every Order\par}
+\vspace{5pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\par
+{\small\sffamily\bref{10.5281/zenodo.25258600}\par}
+\subhead{Abstract}
+Every nonempty partial sum of the divergent expansion of the square-root transition matches the function exactly once on the positive axis. The result still holds if we keep the first term and independently retain any fraction of each of finitely many later terms. We prove that the averaged Borel transform crosses the corresponding polynomial exactly once, between 1 and 2. A separate convexity argument covers positive fractions of the first term alone. Each order, including zero, minimizes absolute error on one interval. Successive switches skip no order.
+
+\subhead{The transition and its partial sums}
+Put $b(a)=a(1-a)$, $x=s^2/8>0$ and
+\[
+ F(x)=\Psi(\sqrt{8x})=\int_0^1\max_{0\le u\le1}
+ \left\{2\log(1+e^{-4xb(u)})-4x\frac{(u-a)^2}{b(a)}\right\}\dd a .
+\]
+Endpoint values in $a$ are immaterial. Write $F(x)\sim\sum_{k\ge1}c_k x^{-k}$ at infinity, $T_k=c_k x^{-k}$, $P_N=\sum_{k=1}^N T_k$ and $P_0=0$. The coefficients are $c_k=A_k/8^k>0$ by [1, Theorem 1].
+
+\panel{\key{Theorem 1.} For every integer $N\ge0$ and every $0\le t\le1$, the equation
+\[
+                  F(x)=P_N(x)+tT_{N+1}(x) \tag{1}
+\]
+has exactly one positive solution $X_N(t)$ except at $(N,t)=(0,0)$, where there is none. At each solution the derivative of the left side minus the right side is strictly positive. The solution increases strictly with $t$ on its domain.}
+
+\subhead{The threshold}
+The least order for which uniqueness holds for every $t\in[0,1]$ is therefore $N_0=1$. Sections 1--3 prove a stronger statement with independent weights. Section 4 treats fractions of the first term. Section 5 shows how the exact matches determine the optimal order.
+
+\subhead{The first five optimal intervals}
+\begin{center}
+\begin{tikzpicture}[x=0.207\linewidth,y=1pt,font=\small]
+\foreach \a/\b/\n/\shade in {0/0.388896/0/9,0.388896/1.488807/1/17,1.488807/2.418799/2/9,2.418799/3.388338/3/17,3.388338/4.362233/4/9}{
+  \fill[sea!\shade] (\a,0) rectangle (\b,22);
+  \node[text=ink] at ({(\a+\b)/2},11) {$N=\n$};
+}
+\draw[ink,->,thick] (0,0)--(4.53,0) node[right] {$x$};
+\foreach \a/\n in {0.388896/0,1.488807/1,2.418799/2,3.388338/3,4.362233/4}{
+ \draw[ink] (\a,22)--(\a,-4) node[below] {$w_{\n}$};
+}
+\draw[ink,fill=white] (0,0) circle (2pt) node[below=4pt] {$0$};
+\foreach \a/\n in {1.072167/1,1.950131/2,2.918728/3,3.882703/4}{
+ \fill[sea] (\a,0) circle (2.5pt) node[below=4pt,text=sea] {$z_{\n}$};
+}
+\end{tikzpicture}\par
+{\small The dots mark exact matches $z_N$. The boundaries $w_N$ mark ties between orders $N$ and $N+1$.}
+\end{center}
+
+\sect{Signs of the individual Borel contributions}
+Let $B=(B^++B^-)/2$ be the average of the two boundary values, denoted by $B^0$ in [2]. The reconstruction formula and the series in [2, Theorem 1 and (4)] give
+\[
+ F(x)=x\int_0^\infty e^{-xy}B(y)\dd y,\qquad
+ B(y)=\sum_{m\ge1}U_m(y),\qquad U_m(y)=\frac4{m^2}h_m(y/m). \tag{2}
+\]
+For $0\le v<1$ the averaged coefficient $h_m=h_m^0$ of [2] equals $[r^m]H(v,r)$, where
+\[
+ H(v,r)=\frac{r}{2(1+r)^2}+
+ \frac{\sqrt{1+r(2+r)v}-(1+r)}{2(1+r)^2\sqrt{1-v}} .
+\]
+We have $h_m(0)=0$. Rationalizing the numerator of the second term gives
+\[
+ \sqrt{1+r(2+r)v}-(1+r)
+ =-\frac{(1-v)r(2+r)}{\sqrt{1+r(2+r)v}+1+r}.
+\]
+The second term thus tends to zero coefficient by coefficient as $v\uparrow1$. This agrees with the averaged value $h_m(v)=(-1)^{m-1}m/2$ for $v\ge1$ in [2, (3)].
+
+\subhead{A coefficient bound that preserves the sign}
+The derivative identity in [1, Section 1] reads
+\[
+ 4(1-v)^{3/2}\partial_v H=(1+r(2+r)v)^{-1/2}-(1+r)^{-1}.
+\]
+Set $q=-r$ and $p_m(v)=[q^m](1-2vq+vq^2)^{-1/2}$. Taking the coefficient of $r^m$ gives
+\[
+ 4h'_m(v)=\frac{(-1)^{m-1}(1-p_m(v))}{(1-v)^{3/2}}. \tag{3}
+\]
+As in the argument following [2, (6)], factor the quadratic as $(1-\alpha q)(1-\bar\alpha q)$ with $\alpha=v+i\sqrt{v(1-v)}$. Write $b_j=4^{-j}\binom{2j}{j}$. Since $(1-q)^{-1/2}(1-q)^{-1/2}=(1-q)^{-1}$, we have $\sum_{j=0}^m b_j b_{m-j}=1$. Keeping $|\alpha|=\sqrt v$ in every power sharpens the bound of one in [2] to
+\[
+ |p_m(v)|\le\sum_{j=0}^m b_j b_{m-j}|\alpha|^j|\bar\alpha|^{m-j}
+ =v^{m/2}<1\qquad(0\le v<1,\ m\ge1).
+\]
+
+\panel{\key{Lemma 1.} Each $U_m$ has sign $(-1)^{m-1}$ for $y>0$. Its magnitude increases strictly up to $y=m$ and then stays at $2/m$. For $0\le y<m$,
+\[
+ |U'_m(y)|\le\frac{2}{m^3(1-y/m)^{3/2}},\qquad
+ |U_m(y)|\le\frac4{m^2}\big((1-y/m)^{-1/2}-1\big). \tag{4}
+\]}
+Indeed $U'_m(y)=4h'_m(y/m)/m^3$, so (3) gives the sign and the first bound. Integration gives the second. By (4) the tail and its derivative converge absolutely and uniformly on compact intervals. At zero, (3) gives $c_1=B'(0)=\sum_{m\ge1}(-1)^{m-1}/m^3$. The alternating sums through 10 and 17 give $0.9<c_1<0.9017$.
+
+\sect{A linear bound beyond the first branch point}
+\panel{\key{Lemma 2.} On $1<y<2$ we have $B'(y)<0.9$. On $y\ge2$ we have $B(y)<0.9y$.}
+\subhead{Between one and two}
+The first contribution is constant. Discarding negative derivatives and using (4) for odd $m\ge3$ gives
+\[
+ B'(y)\le 2\cdot3^{3/2}\sum_{m\ge3,\ m\ {\rm odd}}m^{-3}
+ <11(1/27+1/36)<0.9.
+\]
+For each positive odd $\ell$, comparison on successive intervals of length two gives
+\[
+ \sum_{\substack{m\ge\ell\\m\ {\rm odd}}}m^{-3}
+ \le\ell^{-3}+\tfrac12\int_\ell^\infty u^{-3}\dd u
+ =\ell^{-3}+\frac1{4\ell^2}.
+\]
+
+\subhead{Between two and three}
+Now $U_1+U_2=1$. For $a\le y\le b$ in the table, $C\ge2(1-b/5)^{-3/2}$, so all positive contributions with $m\ge5$ sum to at most $Cb(1/125+1/100)$ by integrating the derivative bound. Use $U_3\le4/9$ up to $9/4$ by (4), and $U_3\le2/3$ thereafter.
+\begin{center}
+\begin{tabular}{@{}cccrr@{}}\toprule
+$[a,b]$ & $C$ & Bound on $U_3$ & Bound on $B$ & $0.9a$\\\midrule
+$[2,9/4]$ & 5 & $4/9$ & $5929/3600$ & $9/5$\\
+$[9/4,5/2]$ & 6 & $2/3$ & $581/300$ & $81/40$\\
+$[5/2,3]$ & 8 & $2/3$ & $787/375$ & $9/4$\\\bottomrule
+\end{tabular}
+\end{center}
+Each upper bound is strictly below the line at the left endpoint.
+
+\subhead{All remaining intervals}
+For $k=\lfloor y\rfloor\ge3$ the first $k$ contributions sum to at most $5/3$ by alternation. For $m>2k+2$ the derivative bound gives a total absolute contribution at most
+\[
+ 6y\sum_{m>2k+2}m^{-3}\le\frac{3y}{(2k+2)^2}\le\frac3{4(k+1)}.
+\]
+Here $y/m<1/2$ in the tail, so $2(1-y/m)^{-3/2}<6$. In the middle range $k<m\le2k+2$ the number of odd indices is $k+1-\lceil k/2\rceil=\lfloor(k+2)/2\rfloor$.
+
+For $k=3$ only $m=5,7$ contribute positively in the middle range. For $k\ge4$ the positive terms there contribute at most $(k+2)/(k+1)\le6/5$. Thus
+\[
+ B(y)\le
+ \begin{cases}
+ 5/3+2/5+2/7+3/16<2.7 & (k=3),\\
+ 5/3+6/5+3/20<3.6 & (k\ge4).
+ \end{cases}
+\]
+Thus $B(y)<0.9y$. The first $k$ terms have positive sum, and $\sum_{k<m\le2k+2}2/m\le 2(k+2)/(k+1)$. Together with continuity on $[0,3]$, these estimates bound $|B|$ uniformly.\finish
+\sect{Independent fractions and a single crossing}
+\panel{\key{Theorem 2.} Fix an integer $M\ge1$, $\lambda_1=1$ and $0\le\lambda_k\le1$ for $2\le k\le M$. Put
+\[
+ S(x)=\sum_{k=1}^M\lambda_k T_k(x),\qquad
+ Q(y)=\sum_{k=1}^M\lambda_k c_k\,y^k/k!.
+\]
+Then $B-Q$ changes sign exactly once, at a point $\rho\in(1,2)$. The difference $F-S$ has exactly one zero on the positive axis. At that zero it crosses from negative to positive with positive derivative.}
+\subhead{Proof in the Borel variable}
+For $0<y<1$ the convergent series $B(y)=\sum_{k\ge1}c_k y^k/k!$ of [2] has positive coefficients by [1]. Thus $D=B-Q$ is at least $c_{M+1}y^{M+1}/(M+1)!$. Continuity gives strict positivity also at one. On $(1,2)$ Lemma 2 and $Q'\ge c_1>0.9$ imply $D'<0$. From two onward $B(y)<0.9y<c_1y\le Q(y)$. This proves the first assertion.
+
+\subhead{Proof in the original variable}
+Integrating the polynomial term by term in (2) gives
+\[
+ J(x)=\frac{e^{\rho x}}{x}(F(x)-S(x))
+     =\int_0^\infty e^{-x(y-\rho)}D(y)\dd y.
+\]
+For $0<a\le x\le b$, boundedness of $B$ gives an integrable bound $C(1+y^{M+1})e^{-ay}$ for the integrand and its $x$-derivative. Differentiating under the integral gives
+\[
+ J'(x)=\int_0^\infty(\rho-y)e^{-x(y-\rho)}D(y)\dd y>0. \tag{5}
+\]
+The strict inequality follows on both sides of $\rho$. For small $x$, $F\le2\log2$ and $S\ge c_1/x$, so $J<0$. As $x\to\infty$, the integral over $[1/4,1/2]$ grows without bound. The magnitude of the negative part is bounded by its value at $x=1$ for $x\ge1$. Hence $J$ has a unique zero $X$ with $(F-S)'(X)=Xe^{-\rho X}J'(X)>0$.\finish
+
+\subhead{Dependence on the weights}
+Increasing any one of the free weights $\lambda_2,\ldots,\lambda_M$ strictly increases the root. Indeed, at the old root the new difference is negative. Locally, implicit differentiation gives
+\[
+ \frac{\partial X}{\partial\lambda_j}=\frac{T_j(X)}{(F-S)'(X)}>0,\qquad 2\le j\le M,
+\]
+with one-sided derivatives on the boundary. Taking all terms through $N\ge1$ and a fraction $t$ of the next proves Theorem 1 for $N\ge1$.
+
+For example, $T_1+\tfrac12 T_3$ has a unique match even though $T_2$ is absent. Its match lies strictly between those of $T_1$ and $T_1+T_3$. The first weight remains fixed throughout.
+
+\sect{The empty sum and fractions of the first term}
+For $N=0$, (1) becomes $xF(x)=tc_1$. Section 3 fixed the first weight at one. To vary it, we first locate every relevant level of $xF(x)$ on a short interval. Write $L=5/4$.
+
+\subhead{A short interval of strict increase}
+The defining maximum is convex in $x$ because each candidate is a convex log-sum plus a linear function. Integration preserves convexity. The trial value $u=a$ and the upper bound $2\log2$ give
+\[
+ 2\log(1+e^{-x})\le F(x)\le 2\log2
+\]
+because $b(a)\le1/4$. Thus $F$ extends continuously to $F(0)=2\log2$. For $x>0$ differentiability follows from (2). The tangent inequality gives
+\[
+ (xF(x))'=F(x)+xF'(x)\ge 2F(x)-2\log2. \tag{6}
+\]
+Choose $u=a$ in the maximum. Jensen's inequality in $b(a)$ and $\int_0^1 b(a)\dd a=1/6$ yield for $0<x\le L$
+\[
+ F(x)\ge 2\log(1+e^{-2x/3})\ge 2\log(1+e^{-5/6})
+ =2\log2-5/6+2\log\cosh(5/12).
+\]
+For $r\ge0$, $\tanh r\le r$ implies $(\tanh r)'\ge1-r^2$. Integrating twice yields $2\log\cosh r\ge r^2-r^4/6$. Also $0.69314<\log2<0.7$ by the first five terms of $2\operatorname{arctanh}(1/3)$ for the lower bound and the degree-four exponential sum at $0.7$ for the upper bound. Consequently
+\[
+ F(x)>1.38628-5/6+(5/12)^2-(5/12)^4/6>0.7215.
+\]
+In particular $(xF(x))'>2(0.7215-0.7)=0.043$ on this interval. At its right endpoint,
+\[
+ LF(L)>\tfrac54\cdot0.7215=0.901875>0.9017>c_1 .
+\]
+
+\subhead{Exclusion of later roots}
+Since $xF(x)\to0$ at zero, every level $tc_1$ for $0<t\le1$ is attained exactly once in $(0,L)$. The root at $t=1$ is the unique root $z_1=X_1(0)$ for $S=P_1$ in Theorem 2. Its sign conclusion gives $xF(x)>c_1$ for all $x\ge L$. Thus no level is repeated. At a root, $(F-tc_1/x)'=(xF)'/x>0$, and the root increases strictly with $t$.
+
+Finally $F(x)>0$ everywhere by the trial value $u=a$, so $t=0$ gives no solution. This completes Theorem 1.\finish
+
+\subhead{Approach to the missing endpoint}
+Continuity and strict increase give $X_0(t)\to0$ as $t\downarrow0$. Substitution in (1) gives $X_0(t)\sim c_1t/(2\log2)$. The continuous limiting location zero lies outside the positive axis.
+\sect{Every order is optimal on one interval}
+Write $z_N=X_N(0)$ for $N\ge1$ and $w_N=X_N(1/2)$ for $N\ge0$. Optimality means minimum absolute error among all finite partial sums at the same $x$.
+
+\panel{\key{Theorem 3.} The locations interlace as
+\[
+ 0<w_0<z_1<w_1<z_2<w_2<\cdots,\qquad w_N\to\infty.
+\]
+With the convention $w_{-1}=0$, the unique optimal order is $N$ on $(w_{N-1},w_N)$. At $w_N$ only $N$ and $N+1$ tie for the minimum.}
+\subhead{Proof}
+The identity $X_N(1)=z_{N+1}$ and strict increase give the ordering. For each fixed $x>0$, $P_N(x)\to\infty$ by the factorial growth in [1, Theorem 1]. Thus eventually $F(x)<P_N(x)$, whence $x<z_N$ by Theorem 1 and its crossing direction. The locations are unbounded.
+
+Since $P_{j+1}>P_j$, order $j$ beats $j+1$ precisely when $F<(P_j+P_{j+1})/2$, equivalently $x<w_j$. On $(w_{N-1},w_N)$ successive errors therefore strictly decrease through order $N$ and strictly increase thereafter. At $w_N$ only the comparison at $j=N$ becomes equality.\finish
+
+\subhead{Small orders}
+Using [2, (1)] at 40 and 58 decimal digits, we find differences below $10^{-25}$ at all 18 locations. Direct maximization with 144 and 192 Gauss--Legendre nodes on $[0,1/2]$ and reflection agrees to 16 significant digits. The values below are rounded without certified error bounds.
+\begin{center}
+\begin{tabular}{@{}crrr@{}}\toprule
+$N$ & $z_N$ & $w_N$ & $z_{N+1}$\\\midrule
+0 & --- & 0.388895825 & 1.072167109\\
+1 & 1.072167109 & 1.488807038 & 1.950130629\\
+2 & 1.950130629 & 2.418798658 & 2.918728225\\
+3 & 2.918728225 & 3.388337672 & 3.882702687\\
+4 & 3.882702687 & 4.362232852 & 4.861565700\\
+5 & 4.861565700 & 5.347381545 & 5.849285243\\
+6 & 5.849285243 & 6.339252960 & 6.842613476\\
+7 & 6.842613476 & 7.335113009 & 7.839053336\\
+8 & 7.839053336 & 8.333107163 & 8.837154952\\\bottomrule
+\end{tabular}
+\end{center}
+For small $N\ge1$, we leave open how often $X_N(t)=(1-t)z_N+tz_{N+1}$ for $0<t<1$.
+
+\subhead{References}
+{\small [1] Okino, K. (2026). Generative Structural Theory v3.53 --- Factorial Growth and Borel Singularities of the Square-Root Transition. SD Lab LLC. \bref{10.5281/zenodo.25239665}\par
+[2] Okino, K. (2026). Generative Structural Theory v3.54 --- Recovering the Square-Root Transition from Its Borel Transform. SD Lab LLC. \bref{10.5281/zenodo.25239720}\par}
+\end{document}
