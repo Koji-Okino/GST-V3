@@ -1,0 +1,274 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}
+\definecolor{fog}{HTML}{EDF5F4}\definecolor{clay}{HTML}{964326}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.13 — All 204 Smallest Prefix Obstructions and Their Exchange Distances},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25093216},pdfkeywords={Checkpoint compression, Minimum unsatisfiable subset, Prefix obstruction, Hitting set, Reconfiguration, Proof certificate}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.13}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 12 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.07}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\F}{\mathcal F}\newcommand{\A}{\mathcal A}\newcommand{\B}{\mathcal B}
+\newcommand{\I}{\mathcal I}\newcommand{\K}{\mathcal K}
+\begin{document}
+\pdfbookmark[1]{Overview}{overview}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.13\par}
+{\sffamily\bfseries\color{ink}\fontsize{22}{25}\selectfont All 204 Smallest Prefix Obstructions\\and Their Exchange Distances\par}
+\vspace{6pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}
+{\par\small\sffamily \bref{10.5281/zenodo.25093216}\par}
+
+\subhead{Abstract}
+A checkpoint record can distinguish all saved states while failing to attain the shortest possible read in some decoder cells. Which smallest collections of cells force such a failure? We classify them all for the 140 distinct nonsingleton cells in a fixed-word, 45-state hidden layer of the separated GST family, on rings of 155 and 156 columns at storage times 62 and 63.
+
+At six bits there are exactly 204 incompatible families of minimum size 37. At every fixed length of at least seven bits, and when any finite length is allowed, there are exactly 204 of minimum size 38. Adjoining the whole layer $X$ pairs the two lists. Every 38-cell family on the list contains the same 30 cells. Of these, 21 occur in every obstruction at arbitrary finite length. Each of the other nine can be absent from a larger obstruction.
+
+\panel{\key{Two classes.} A single exchange replaces one cell while preserving a smallest obstruction. The exchange graph has components of sizes \textbf{168} and \textbf{36}. Allowing up to two replacements per move connects the components through 72 edges and gives diameter four. More generally, for any integer $r\ge2$, the shortest path from $S$ to $T$ with at most $r$ replacements per move has length $\lceil |S\setminus T|/r\rceil$.}
+
+The proof separates coverage from incompatibility. Forty-two previously supplied violation sets leave 5,824 candidate extensions of the 21 conditions. Nine more six-bit records exclude 5,620 of them. A single formula asks whether \emph{any} of the 204 survivors admits a record. Its refutation uses 35,500 verified reverse-unit-propagation lemmas. Prefix equality relations encode binary refinement without choosing bit names.
+
+The same 72 records decide compatibility for every family of at most 38 cells when any finite length is allowed. Their 71 six-bit members decide every family of at most 37 cells at six bits. We supply the complete catalogue, witnesses for all 7,752 one-cell deletions from the 38-cell list, exact choice rules and solver-free verification programs.
+
+\subhead{Scope}
+We count distinct cell sets with unit weight. The graph interpretation uses the earlier GST structural classifications. The classification of larger inclusion-minimal obstructions remains open. All checks reported here are author-side work. Independent scientific verification remains open.
+
+\sect{From one smallest obstruction to all of them}
+The encoder fixes a binary record before learning the future horizon or the decoder's local history. A decoder cell is a set of saved states consistent with the decoder's information. The decoder chooses a prefix length from this information before seeing any bit. The same record must work for every selected cell.
+
+\subhead{The finite family}
+For each fixed canonical word the hidden layer in [1--3] has the form
+\[
+ X=\{(\bot,a,b):0\le a\le b\le8\},\qquad |X|=45.
+\]
+Use integer parameters. Take the distinct nonsingleton sets of the two forms
+\[
+\begin{aligned}
+ R_{b,c,d}&=\{(\bot,a,b):d\le a\le c\}, &&0\le d\le\min(c,4),\quad c\le b\le8,\\
+ T_{c,d}&=\{(\bot,a,b):d\le a\le b\le c\}, &&0\le d\le\min(c,4),\quad c\le8 .
+\end{aligned}
+\]
+There are 110 rows and 30 triangles, giving $|\F|=140$. Number the states from zero in lexicographic order of $(a,b)$. Number the cells from zero by size and then lexicographically by their sorted state IDs. In particular $X=T_{8,0}$ has ID 139. Repeated occurrences carry no extra weight.
+
+Put $\beta_C=\lceil\log_2|C|\rceil$. An $L$-bit solution for $S\subseteq\F$ is an injection $f:X\to\{0,\ldots,2^L-1\}$ for which $f\bmod 2^{\beta_C}$ is injective on every $C\in S$. The least significant bit is read first. A family is compatible at arbitrary finite length if it has a solution for some finite $L$. An obstruction is an incompatible family in the specified regime. A \emph{smallest} obstruction minimizes cardinality over all obstructions in that regime.
+
+\subhead{Theorem 1. Complete minimum-cardinality classification}
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Storage regime & Minimum size & Number & Common cells\\\midrule
+Six bits &37&204&29\\
+Each fixed $L\ge7$ &38&204&30\\
+Any finite length &38&204&30\\\bottomrule
+\end{tabular}
+\end{center}
+The 38-cell list consists precisely of the two classes in Section 4. Removing $X$ from every member gives the six-bit list. Each resulting 37-cell family requires exactly seven bits for compatibility. The example of [3] is member 203 in our zero-based ordering.
+
+\subhead{Why the regimes correspond}
+The seven-bit record of [2] satisfies all cells except $X$. For any family containing $X$, the condition $\beta_X=6$ makes truncation to six bits injective and preserves all requirements. At six bits $X$ is automatic. Consequently $S$ has a six-bit solution exactly when $S\cup\{X\}$ has a finite solution. Appending zeros at the high end gives stabilization at seven bits [3].
+
+Suppose the minimum at arbitrary finite length is 38. If $S$ is a six-bit obstruction with $|S|\le37$, its extension $S\cup\{X\}$ must then have size 38. Thus $|S|=37$ and $X\notin S$. Conversely, every 38-cell obstruction contains $X$ and loses exactly one cell when $X$ is removed. This proves the correspondence once we establish the 38-cell list.
+
+\sect{A small set of records covers every positive case}
+For an injective record $g$, define its violation set by
+\[
+ V(g)=\{C\in\F:\exists u\ne v\in C,\quad g(u)\equiv g(v)\pmod{2^{\beta_C}}\}.
+\]
+If $S$ misses $V(g)$ then $g$ solves $S$. Thus an obstruction must hit every supplied violation set. We use this standard hitting-set principle [4] in one direction only until the refutation in Section 3.
+
+\subhead{The 21 forced cells}
+For each of the following IDs, [2] supplies a record violating exactly that one cell. The record for 139 uses seven bits and the others use six.
+\[
+ \I=\{1,8,9,30,45,51,56,75,95,100,104,107,125,126,127,128,129,134,135,136,139\}.
+\]
+Every arbitrary-length obstruction therefore contains $\I$. At size at most 38 this leaves a budget of 17 other cells. The next 42 six-bit records from [3] and nine new ones have nonempty violation sets disjoint from $\I$.
+
+\subhead{Exhausting the budget}
+Given residual edges $E$ and budget $k$, return $\{\emptyset\}$ when $E$ is empty. Return no solutions if a greedy packing finds more than $k$ disjoint edges. Otherwise choose a shortest edge $D$ and branch on each $v\in D$. In that branch remove all edges containing $v$, decrease $k$ by one and adjoin $v$ to each returned set. Deduplicate by set equality.
+
+Every returned set hits all edges. Every inclusion-minimal hitting set $H$ within budget is returned. Indeed, for a chosen $v\in H\cap D$, $H\setminus\{v\}$ is minimal for the residual edges, since a proper hitting subset together with $v$ would contradict minimality of $H$. Induction on $k$ proves the claim.
+
+On the first 42 edges the budget-16 search returns nothing. Hence every hitting set of size 17 is minimal, and the budget-17 search lists all 5,824. Filtering in the supplied order gives
+\begin{center}\small
+\begin{tabular}{lrrrrrrrrrr}\toprule
+New tables used &0&1&2&3&4&5&6&7&8&9\\\midrule
+Survivors &5,824&1,372&686&560&448&406&364&316&252&204\\\bottomrule
+\end{tabular}
+\end{center}
+A direct run on all 51 edges returns the same 204 extensions. These computations visit 578, 1,328 and 5,573 distinct residual problems respectively. Each discarded family misses a known violation set, which identifies an explicit solution.
+
+An additional count splits the search into disjoint cases according to whether a chosen cell belongs to the hitting set. If included, discard the edges it hits and add one to the residual cost. If excluded, erase that cell from every edge. Keep the cheaper branch, adding the counts in case of a tie. The empty edge family has cost zero and one solution. An empty edge makes a branch infeasible. This calculation reproduces both lists of minimum hitting sets.
+
+\panel{\key{Coverage at the boundary.} Every family of size at most 38 outside the list has a solution among the 72 records. For a six-bit query of size at most 37, first add $X$. The only seven-bit record in our collection violates $X$, so any solution supplied by this cover for the augmented query uses six bits. Section 3 proves that no survivor can be solved.}
+
+\sect{One refutation for 204 alternatives}
+Every surviving candidate contains $X$, so it suffices to test six bits. We encode the existence of a labeling for \emph{at least one} candidate. Refuting a formula that imposed all candidates together would leave the individual cases unsettled.
+
+\subhead{Equivalence relations for prefixes}
+Let $M$ be the intersection of the 204 candidates. For a pair of different states $u,v$, let $b_{uv}$ be the least $\beta_C$ over $C\in M$ containing both. It exists because $X\in M$. Let $E^h_{uv}$ mean that the first $h$ bits agree. At depth zero it is true, and for $h\ge b_{uv}$ it is false. Only the remaining cases need variables. We use unordered pairs and take reflexivity as implicit.
+
+For $h=1,\ldots,6$, impose refinement $E^h_{uv}\Rightarrow E^{h-1}_{uv}$ and transitivity at depth $h$. For each triple $u<v<w$ impose
+\[
+ E^{h-1}_{uv}\land E^{h-1}_{uw}
+ \quad\Longrightarrow\quad E^h_{uv}\lor E^h_{uw}\lor E^h_{vw}.
+\]
+This forces each parent class to have at most two children. Triples with a pair already separated at the parent can be skipped. Such a triple cannot share a parent, and no two child equalities can hold by parent transitivity and refinement. At depth six the remaining 617 triple clauses exclude a fifth-level class with three or more states.
+
+Every six-bit record satisfying $M$ induces these relations. Conversely, starting at the root, give distinct bit values to the children of each class and use zero for a sole child. This realizes the relations by induction. At depth six every pair has separated, so the resulting labels are globally injective.
+
+\subhead{Choosing the family}
+Give each of the 19 varying cells a gate $z_C$ and each surviving family $S$ a variable $y_S$. Require $\bigvee_S y_S$. Impose $y_S\Rightarrow z_C$ for $C\in S\setminus M$ and $z_C\Rightarrow\neg E^{\beta_C}_{uv}$ for each pair in $C$. A satisfying assignment solves every selected family. A solution for one family extends to an assignment by selecting just that family and its gates.
+
+\subhead{Checkable contradiction}
+The resulting formula in conjunctive normal form (CNF) has $3,750+19+204=3,973$ variables. Its 197,391 clauses comprise 2,766 refinements, 136,418 transitivity clauses, 56,467 binary-split clauses, 107 cell guards, 1,632 choice guards and one disjunction.
+
+The reverse-unit-propagation (RUP) verifier rebuilds this CNF, assumes the negation of each proposed lemma, and uses only earlier clauses in the order supplied. Every hint must be unit until the last hint gives a conflict [5]. All 35,500 lemmas and 1,963,942 hints pass, ending with the empty clause. Thus each survivor is incompatible. Together with Section 2 this proves the exact lists, subject to the identification in Section 4.\finish
+
+\subhead{Checking each catalogue member separately}
+A second checker fixes each choice of $S$ and sets every equality forbidden by $S$ to false. It fixes the selectors and gates accordingly, omits all 1,740 clauses involving them and retains the 195,651 structural clauses. It then replays the same lemmas for all 204 choices in parallel. Every case reaches the empty clause. This check reuses the proof trace and prefix semantics.
+
+\sect{A choice rule for the complete catalogue}
+Put $M=\I\cup\K$ where the nine additional common IDs are
+\[
+ \K=\{11,12,13,38,61,62,66,79,96\}.
+\]
+Each member consists of $M$ and eight additional cells selected by the rules below. A pair in the table contributes both of its entries. The subscripts are one-based positions within the table.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{c@{\qquad}cc@{\qquad}c}\toprule
+$i$ & $P_i$ & $Q_i$ & $R_i$\\\midrule
+1 & $\{2,15\}$ & $\{4,71\}$ & $\{64,116\}$\\
+2 & $\{2,60\}$ & $\{17,71\}$ & $\{78,116\}$\\
+3 & $\{15,60\}$ & $\{26,71\}$ & $\{78,113\}$\\
+4 & $\{60,101\}$ & $\{4,26\}$ & ---\\
+5 & $\{60,110\}$ & $\{17,26\}$ & ---\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{Class A. Exactly 168 families}
+Form
+\[
+ M\cup P_i\cup Q_j\cup\{18,a,b,c\},\quad
+ a\in\{3,16\},\quad b\in\{10,21\},\quad c\in\{113,116\}.
+\]
+Take $1\le i,j\le5$ with $i\le3$ or $j\le3$. This excludes the four combinations in which both indices exceed three. There are $(25-4)2^3=168$ choices. For example, $i=5,j=3,a=16,b=21,c=116$ gives the original family from [3].
+
+\subhead{Class B. Exactly 36 families}
+Form
+\[
+ M\cup P_i\cup Q_j\cup R_k\cup\{109,b\},\quad
+ i\in\{2,3\},\quad j,k\in\{1,2,3\},\quad b\in\{10,21\}.
+\]
+This gives $2\cdot3\cdot3\cdot2=36$ choices. The supports of the choice blocks within either class are disjoint, so every choice can be recovered uniquely. ID 18 distinguishes Class A and ID 109 distinguishes Class B. The verifier compares the two generated sets of families against the survivors by exact set equality. This completes Theorem 1.\finish
+
+\subhead{Which cells matter at the minimum?}
+The intersection has 30 cells. Another 19 occur in some members, leaving 91 absent from the entire 38-cell list. Deleting $X$ reduces the intersection to 29, with the same varying cells. By the single-exception classification [2], none of the nine in $\K$ is indispensable to arbitrary-length obstructions of unrestricted size. Each can therefore be omitted by some larger inclusion-minimal obstruction. Indeed, delete that cell from $\F$ and minimize the remaining incompatible family by inclusion. The result has at least 39 cells, since it omits a member of $M$. The witness may depend on the omitted cell.
+
+\sect{Exact distances under cell exchange}
+Fix either list. A move of budget $r$ replaces between one and $r$ cells with as many others, keeping the result on that list. Write $\delta(S,T)=|S\setminus T|$ and let $d_r$ count moves in a shortest path. The map adjoining $X$ preserves all differences, so the proof applies to both lists.
+
+\subhead{Theorem 2. One exchange gives exactly two components}
+For $S,T$ in the same class, $d_1(S,T)=\delta(S,T)$. The diameters of Classes A and B are seven and five, respectively. No single exchange joins the two classes.
+
+\emph{Proof.} At least $\delta$ moves are needed. In A, consider the $P$ or $Q$ block separately. Distinct intersecting pairs are one exchange apart. For disjoint pairs in $P$, one is $P_1$ and the other is $P_4$ or $P_5$. Pass through $P_2$. For disjoint pairs in $Q$, pass through $Q_3$. In both cases the intermediate pair meets both ends, giving two exchanges.
+
+These shortest block paths respect the excluded four combinations. First move any block that starts above three and ends at or below three. Next make any changes confined to the first three indices. Finally move the block, if any, whose target exceeds three. Its opposite block now has index at most three. This order works because paths between the first three indices stay within them. The three binary choices change independently. The bound $2+2+3=7$ is attained by taking $(i,j)=(4,1)$ and $(1,5)$ and reversing all three binary choices.
+
+In B, changing either $P$ or $Q$ costs at most one, as does changing $b$. The $R$ choices form a path $R_1,R_2,R_3$ with disjoint ends. All choices are independent, so the diameter is $1+1+1+2=5$. Across classes, an A member has 18 and one of $\{3,16\}$, both absent in B. The lower bound of two excludes every cross-class edge.\finish
+
+\subhead{Theorem 3. Two exchanges give a connected graph of diameter four}
+For all members $S,T$,
+\[
+ d_2(S,T)=\left\lceil\delta(S,T)/2\right\rceil .
+\]
+Within a class combine consecutive moves on a shortest one-exchange path. For $S\in\A$ and $T\in\B$, replace 109 and the element of $\{64,78\}$ in $T$ with 18 and the choice from $\{3,16\}$ in $S$. This produces a valid A member $T'$ with $\delta(S,T')=\delta(S,T)-2$. One move to $T'$ and the within-class formula attain the counting lower bound. There are exactly $36\cdot2=72$ cross-class edges, since any two replacements must remove precisely those two B-only cells. The eight varying cells give $\delta\le8$. The distance-seven example above therefore certifies diameter four.\finish
+
+\subhead{Corollary. Larger exchange budgets}
+For all pairs, $d_r=\lceil\delta/r\rceil$ for every integer $r\ge2$. Within a class, group the single exchanges in blocks of at most $r$. Across classes, start on the B side with the double replacement above, followed by $\delta-2$ single replacements. Group the double replacement with up to $r-2$ of the singles, then group the rest in batches of $r$. All retained endpoints are on the list. The lower bound follows because a move replaces at most $r$ cells.
+
+In fact $\max\delta=7$. Within classes this follows from Theorem 2. Across classes the B member uses $P_2$ or $P_3$, and each of these pairs intersects every $P_i$ in A. Thus the members share at least one of their eight additional cells. The diameter for every $r\ge2$ is consequently $\lceil 7/r\rceil$.
+
+\sect{Catalogue statistics and graph checks}
+\subhead{Read-length profiles}
+The columns $n_j$ count cells with $\beta_C=j$. The size-38 list has five distinct profiles. Removing the sole six-bit requirement $X$ gives the corresponding six-bit-storage profiles. The example from [3] has profile $(10,12,7,5,3,1)$, shared by 48 members including itself.
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{rrrrrr@{\qquad}r}\toprule
+$n_1$&$n_2$&$n_3$&$n_4$&$n_5$&$n_6$&Families\\\midrule
+9&13&7&5&3&1&36\\
+10&12&7&5&3&1&48\\
+11&12&6&5&3&1&48\\
+12&11&6&5&3&1&56\\
+13&10&6&5&3&1&16\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{Exchange checks}
+The one-exchange graph has 732 edges in A and 96 in B. Breadth-first searches from every vertex check Theorems 2 and 3 on all $\binom{204}{2}=20,706$ unordered pairs. With two replacements allowed per move the distribution is
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+Shortest distance &1&2&3&4\\\midrule
+Unordered pairs &3,638&11,332&5,608&128\\\bottomrule
+\end{tabular}
+\end{center}
+\subhead{A cross-class move}
+Start with the B choices $P_2,Q_1,R_1,b=10$. Keep $P_2,Q_1,10,116$ and replace $\{109,64\}$ by $\{18,3\}$. This reaches the A member with $a=3$ and $c=116$. The other A neighbor of the same B member uses 16 in place of 3.
+
+\subhead{Graph interpretation}
+The check uses the separated family and the cyclic-array representations of [1--3]. On each ring we evolve all 4,018 initial classes and construct local observation histories. For each $s=62,63$ we use integer horizons $s\le t\le115$ and $t=135$. The 109 time pairs per ring give 875,924 input/time comparisons. Grouping by final graph and history recovers all 140 cells for each of fourteen canonical words at each ring and storage time.
+
+There are 228,620 projected hidden-layer occurrences including singletons, with 442,540 saved-state cases. All 72 records are fixed at storage. For each cell and record the decoder uses its shortest separating prefix, yielding $442,540\cdot72=31,862,880$ recoveries and 3,395,560 optimal-read checks on nonviolated nonsingleton occurrences. These tests concern the stated layers. The arbitrary-length result follows from the truncation and padding arguments.
+
+\sect{Reproduction, limits and references}
+\begingroup\small
+\subhead{What the archive checks}
+The following commands run from the unpacked directory under Linux or WSL, with Python 3.10 or later, assertions enabled and NumPy installed. Each entry point sets an address-space limit of 27,500,000,000 bytes.
+\begin{center}
+\begin{tabular}{ll}\toprule
+Command & Main output checked\\\midrule
+\texttt{python -B verify\_cover.py}& Witnesses, exhaustive cover and deletion index\\
+\texttt{python -B verify\_union.py}& Rebuilt CNF and every hinted RUP step\\
+\texttt{python -B verify\_structure.py}& Catalogue, choice rules and exchange distances\\
+\texttt{python -B check\_graphs.py}& Graph evolution, histories and frozen records\\\bottomrule
+\end{tabular}
+\end{center}
+The finite checks reconstruct 1,760 nonsingleton occurrences over integer horizons through 115. They compare 10,080 cell reads and 126,720 table/occurrence pairs. For each listed family and each deleted cell they identify a table violating just that cell within the family. The $204\cdot38=7,752$ cases include 204 deletions of $X$ using seven bits and 7,548 other deletions using six bits. The latter also cover all single deletions from the six-bit list.
+
+The optional \texttt{reproduction/check\_specializations.py} also partitions hitting sets according to whether they contain a chosen cell. It recovers all 5,824 and 204 minimum hitting sets and checks the proof under the 204 fixed choices described in Section 3.
+
+Discovery used PySAT [6] with CaDiCaL. The four checks require no SAT solver. The hinted RUP checker accepts a restricted format and uses no discovery encoder. An early search omitted the depth-six check, yielding duplicate labels. A separate recursive experiment was stopped. The archive records these attempts and the rerun after a change in the monitored file list. Neither exploratory outcomes nor solver status enter the proof.
+
+\subhead{Limits}
+The catalogue counts cell families, without quotienting by symmetries or weighting repeated occurrences. The minimum number of records sufficient for the cover remains open. The result does not classify larger inclusion-minimal obstructions or all correction sets, extend to larger rings, or settle the universal early-storage endpoint $57\le E\le61$. Independent scientific verification remains open.
+\endgroup
+
+\subhead{References}
+\begingroup\fontsize{9.5}{11.4}\selectfont\setlength\parskip{5pt}
+[1] Okino, K. (2026). Generative Structural Theory v3.9 --- A Sharp Ring Threshold and the Cost of Optimal Short Reads. SD Lab LLC. \bref{10.5281/zenodo.25073559}
+
+[2] Okino, K. (2026). Generative Structural Theory v3.11 --- All Single-Exception Locations: Twenty at Six Bits, One More at Seven. SD Lab LLC. \bref{10.5281/zenodo.25093159}
+
+[3] Okino, K. (2026). Generative Structural Theory v3.12 --- Smallest Prefix Obstructions: Thirty-Seven at Six Bits, Thirty-Eight at Seven. SD Lab LLC. \bref{10.5281/zenodo.25093195}
+
+[4] Bailey, J., and Stuckey, P. J. (2005). Discovery of Minimal Unsatisfiable Subsets of Constraints Using Hitting Set Dualization. \emph{Practical Aspects of Declarative Languages}, LNCS 3350, 174--186.\newline\url{https://doi.org/10.1007/978-3-540-30557-6_14}
+
+[5] Wetzler, N., Heule, M. J. H., and Hunt, W. A., Jr. (2014). DRAT-trim: Efficient Checking and Trimming Using Expressive Clausal Proofs. \emph{Theory and Applications of Satisfiability Testing -- SAT 2014}, LNCS 8561, 422--429.\newline\url{https://doi.org/10.1007/978-3-319-09284-3_31}
+
+[6] Ignatiev, A., Morgado, A., and Marques-Silva, J. (2018). PySAT: A Python Toolkit for Prototyping with SAT Oracles. \emph{Theory and Applications of Satisfiability Testing -- SAT 2018}, LNCS 10929, 428--437.\newline\url{https://doi.org/10.1007/978-3-319-94144-8_26}
+\endgroup
+\end{document}
