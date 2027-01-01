@@ -22,15 +22,15 @@ Generative Structural Theory (GST) is a long-term mathematical research program 
 
 ## Latest Published Paper
 
-GST v3.206
+GST v3.207
 
-Flatness for Arf Semigroups, Sharp Weight Bounds and Centered Fourth Powers
+Exact Loss for Non-Arf Semigroups and a Finite Test for First Differentiation
 
 Published: 2027-01-01
 
-https://doi.org/10.5281/zenodo.25828103
+https://doi.org/10.5281/zenodo.25830674
 
-[Research materials and reproducibility resources](./v3.206/)
+[Research materials and reproducibility resources](./v3.207/)
 
 ## Research Materials
 
