@@ -1,0 +1,340 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}
+\definecolor{fog}{HTML}{EDF5F4}\definecolor{clay}{HTML}{964326}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.16 — Exact Label Counts for Reduced Minimum Witness Covers and a Length Transfer Law},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25107710},pdfkeywords={Checkpoint compression; Prefix codes; Witness covers; Exact enumeration; Dynamic programming; Label assignments}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.16}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 13 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.07}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\F}{\mathcal F}\newcommand{\A}{\mathcal A}\newcommand{\B}{\mathcal B}
+\newcommand{\I}{\mathcal I}\newcommand{\K}{\mathcal K}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\R}{\mathcal R}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\cut}[1]{\mathcal D(#1)}
+\newcommand{\rowname}[1]{\mathsf{#1}}
+\begin{document}
+\pdfbookmark[1]{Overview}{overview}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.16\par}
+{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont
+Exact Label Counts for Reduced Minimum\\Witness Covers and a Length Transfer Law\par}
+\vspace{6pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}
+{\par\small\sffamily \bref{10.5281/zenodo.25107710}\par}
+
+\subhead{Abstract}
+How many actual binary records realize the minimum covers classified by their violation sets in GST v3.15? We fix the 45 saved states and 140 nonsingleton decoder cells of the separated family on rings of 155 and 156 columns at storage times 62 and 63. We count unordered covers, retaining every distinction between assignments of binary labels to named states.
+
+\panel{\key{Reduced minimum covers counted by their labels}\par\smallskip
+\centering
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Width & Query bound & Records & Decimal digits & Approximate count\\\midrule
+6 bits & 37 & 65 & 1,487 & $2.03593119\times10^{1486}$\\
+7 bits & 38 & 66 & 2,403 & $6.97809874\times10^{2402}$\\
+8 bits & 38 & 66 & 3,298 & $1.94497881\times10^{3297}$\\
+9 bits & 38 & 66 & 4,192 & $3.24653237\times10^{4191}$\\\bottomrule
+\end{tabular}\par\smallskip
+\raggedright Section 4 gives the exact six-bit integer in compact form. Section 3 gives a common multiplier for every fixed width of at least seven bits.}
+
+The multiplier also transfers the number of all minimum covers, including those admitting further reductions. Its exceptional factor comes from an enumeration of six-bit prefixes that separate every proper cell optimally. Such a map has one to six two-state classes and no larger class.
+
+The 2,288,053,248 reduced minimum profiles have unequal multiplicities. The most frequent six-bit violation total moves from 229 under uniform profile sampling to 226 under uniform sampling of labelled covers. The largest multiplicity is about 873,932 times the smallest. In all, 4,096 profiles attain the minimum and 24,576 attain the maximum.
+
+\subhead{One additional record}
+Keeping the unique largest feasible subset of the original records leaves a 44-cell requirement. Exactly $2{,}526{,}780{,}389{,}048{,}359{,}992{,}912{,}783{,}605{,}760$ six-bit assignments meet it. A repair can have one, two, four or eight distinct reduced outcomes. We give their exact frequencies and an explicit repair with all eight outcomes.
+
+The archive includes integer recurrences, separate checks and indexed reconstruction. The unrestricted six-bit total across all minimum covers remains open.
+
+\sect{The finite problem and the counting convention}
+Fix one canonical word in the separated family [1--5]. Under the inherited graph classification each saved state is indexed by a triple in
+\[
+ X=\{(\bot,a,b):0\le a\le b\le8\}.
+\]
+Order the 45 states by $(a,b)$. The cell family $\F$ consists of the distinct nonsingleton sets
+\[
+ R_{b,c,d}=\{(\bot,a,b):d\le a\le c\},\qquad
+ T_{c,d}=\{(\bot,a,b):d\le a\le b\le c\}
+\]
+for $0\le d\le\min(c,4)$, $c\le8$, and $c\le b\le8$ for rows. There are 110 rows and 30 triangles. Sort cells by size and then by their increasing lists of state indices. All indices start at zero. Cell 139 is $X$.
+
+\subhead{How a cover answers a query}
+A record of width $L$ is an injection $f:X\to\{0,\ldots,2^L-1\}$. Read low bits first. Put $\beta_C=\lceil\log_2|C|\rceil$. Its violation set is
+\[
+ V(f)=\{C\in\F:f\bmod 2^{\beta_C}\text{ fails to separate the states of }C\}.
+\]
+A query is a subset $S$ of $\F$. It is compatible at width $L$ when a record at that width has $V(f)\cap S=\varnothing$. A cover supplies such a record for every compatible query up to the stated bound. All cells in a query must use the same record.
+
+We fix the width across the collection. Reordering records leaves the cover unchanged. A change to a state's label changes its record, even when induced by a permutation of the binary prefix tree. We keep the state names fixed. No quotient by label permutations is taken.
+
+\subhead{Inputs from earlier versions}
+At six bits the bound is 37 and the minimum is 65 records. At each width $L\ge7$ the bound is 38 and the minimum is 66 [3,4]. A profile is the unordered family of violation sets. A record is reduced if no attainable violation set is a proper subset of its own. A cover is reduced when every record is reduced. Version 3.15 [5] gives 2,288,053,248 reduced minimum profiles in each regime.
+
+\panel{\key{Counting principle.} In a minimum cover no two violation sets are comparable, even by equality. Otherwise one record could be discarded. Hence the violation set identifies the position of each record without imposing an order. For a given profile the number of labelled covers is exactly the product of the multiplicities of its sets.}
+
+A reduction replaces a record by one whose violation set is a proper subset of the original set. It preserves all previous successes. Strict reductions terminate because the total $W=\sum_f|V(f)|$ decreases. Multiple reductions of the same profile may end at different reduced profiles. Section 7 gives explicit examples.
+
+\sect{Counting the labels of one record}
+Let $S$ be the cells on which the record must attain its shortest prefix. For an ordinary six-bit record we require $X\in S$. For the exceptional record we first require every proper cell and count six-bit maps that may collide on $X$.
+
+\subhead{Lemma 1. Binary splitting recurrence}
+At depth $d$, let $A$ be a block of states sharing the same $d$ low bits. For $0\le d<6$ split it into the ordered children $(B,A\setminus B)$. At the split keep precisely the choices satisfying
+\[
+ |D\cap C|\le 2^{\beta_C-d-1}
+ \quad(D=B,A\setminus B,\ C\in S,\ \beta_C>d).
+\]
+Write $H_d(A)$ for the number of suffix completions of a block whose preceding splits passed the tests. With unit weight at the leaves,
+\[
+ H_d(A)=\sum_{B\ \mathrm{kept}} H_{d+1}(B)\,H_{d+1}(A\setminus B),
+ \qquad H_6(A)=1 .
+\]
+The empty block contributes one at every depth. The required count is $H_0(X)$.
+
+\key{Proof.} A child has only $2^{\beta_C-d-1}$ prefixes of length $\beta_C$ available within it. The bound is necessary. At the split reaching $\beta_C$, it enforces at most one state of $C$ in each child, which is sufficient. Later bits cannot merge separated prefixes. Distinct children have disjoint prefixes and can be completed independently. Each map determines one ordered sequence of splits. This also proves the recurrence with multiplicative terminal weights.\finish
+
+\subhead{Two ways to enumerate the splits}
+The first implementation assigns states to children one at a time. It stops a branch as soon as a capacity is exceeded. For a nonempty block it places one specified state on the left and doubles the answer. Interchanging children is a bijection. The cache identifies subsets related by permutations within identical membership classes of all cells with future deadlines. Such permutations preserve the remaining constraints. Each original split still contributes with its full multiplicity.
+
+The second implementation joins two states by an edge when a cell containing both is due at the next split. A valid split must give a proper two-colouring. A nonbipartite component is impossible. Otherwise the two orientations of each connected component, including an isolated vertex, enumerate all choices. Later capacity tests prune the orientation search.
+
+\subhead{From requirements to exact violation sets}
+For a reduced violation set $V$ put $S=\F\setminus V$. Any assignment counted for $S$ has violation set contained in $V$. Since $V$ is reduced, no attainable violation set is a proper subset of $V$. Thus every such assignment has violation set exactly $V$. For the unrestricted repair problem in Section 6 we count all solutions of its positive requirements directly.
+
+\sect{One length multiplier for every minimum profile}
+Every minimum cover at width $L\ge7$ contains exactly one record violating $X$, and it violates only $X$ [5]. To see why, adjoin $X$ to each compatible six-bit query of size at most 37. These queries require at least 65 records whose six-bit prefixes are injective. Now remove $X$ from a smallest 38-cell obstruction. The remaining 37 cells form a compatible query, but its witness must violate $X$. This accounts for the last of the 66 records.
+
+Adding any proper cell to those 37 still gives a compatible query. Indeed, all 204 smallest obstructions at this width contain $X$ [3]. Only the exceptional record can solve the enlarged query, so it must satisfy every proper cell.
+
+The ordinary records truncate to injections on six bits. Conversely, any six-bit cover extends by appending arbitrary high bits to its records and adjoining one exceptional record. Queries omitting $X$ use that record. Queries containing $X$ reduce to the six-bit problem. Strengthening an ordinary record preserves its success on $X$. Thus this correspondence applies both with and without reduction.
+
+\subhead{Six-bit maps satisfying all proper cells}
+Cells 137 and 138 are triangles of size 36. Together they cover every state except $(\bot,0,8)$. Each requires injectivity at depth six, so a block at that depth has size at most three. In Lemma 1 give a doubleton weight $x$, a triple weight $y$ and all other leaves weight one. For $S=\F\setminus\{X\}$ the exact result is
+\[
+ \begin{aligned}
+ D(x,y)&=2^{64}(984x+2765x^2+2803x^3+1269x^4+269x^5+22x^6)\\
+ &=2^{64}x(x+1)^2(11x+41)(2x^2+13x+24).
+ \end{aligned}
+\]
+The recurrence includes triples throughout. Their coefficients vanish. Every surviving map has between one and six doubletons and all other occupied blocks are singletons.
+
+\subhead{Theorem 1. Transfer of labelled counts}
+Let $q=2^{L-6}$ for $L\ge7$. For any collection of six-bit minimum profiles, let $A_6$ be its labelled count and $A_L$ the labelled count after adjoining $\{X\}$ to each profile. Then
+\panel{\centering
+$\displaystyle A_L=A_6\,2^{64}q^{2964}(q-1)(2q-1)^2(52q-11)(39q^2-17q+2).$}
+
+\key{Proof.} A map with $p$ doubletons has $45-2p$ singleton states and $p$ distinct pairs. The high suffixes contribute $q^{45-2p}[q(q-1)]^p$. Summation gives $q^{45}D(1-1/q,0)$ exceptional records. Each ordinary record contributes a further $q^{45}$ per six-bit assignment. The substitution in $D$ contributes a denominator $q^6$. Thus the power of $q$ outside the factors is $45\cdot65+45-6=2964$. The unique exceptional record and the six-bit truncations prevent double counting.\finish
+
+In particular $A_7/A_6=2^{3030}\cdot3^3\cdot31^2$ for a nonempty collection. The same formula applies to all minimum covers even though their unrestricted six-bit count is unknown.
+
+\sect{The exact reduced count at six bits}
+For each of the 138 ordinary violation sets that occur in reduced minimum covers [5], let $m_j$ be the six-bit count from Lemma 1. These counts take 78 distinct values. For example, dictionary entry 113 has $1{,}844{,}674{,}407{,}370{,}955{,}161{,}600$ assignments. Dictionary IDs in this paper refer to [5] unless the original v3.13 collection is specified.
+
+\subhead{The finite product}
+Use the complete parametrization from [5]. The 21 forced singletons and 21 one-option groups fix 47 records. Removing the exceptional singleton leaves a set $K$ of 46 fixed records. The other 15 groups together select 19 records. Each option $t$ specifies one or two dictionary IDs. Group supports are disjoint, pairs are unordered, and every accepted tuple describes a different profile.
+
+For each option put $w_t=\sum_{j\in t}|V_j|$, $m_t=\prod_{j\in t}m_j$. Assign weight zero to any option using an inactive ID. No accepted tuple uses such an ID. Let $L_t$ be the indices among the 49 tests of [5] that meet every violation set of $t$. All fixed records fail all 49 tests. On the six-bit side remove cell 139 from each test, which leaves each ordinary failure unchanged.
+
+\subhead{Theorem 2. Counting labelled covers}
+Let $D$ be the set of tests still failing. Process the variable groups in the order of [5] using
+\[
+ F_i(D;z)=\sum_{t\in\Omega_i}m_t z^{w_t}F_{i+1}(D\cap L_t;z).
+\]
+After all groups the value is $m_Kz^{w_K}$ for $D=\varnothing$ and zero otherwise, with the same product and sum conventions for $K$. Write $F(z)$ for the initial polynomial, starting with all 49 indices. Its coefficient at $z^w$ counts exactly the labelled reduced minimum covers with $W=w$.
+
+\key{Proof.} A test fails the partial choice precisely when it fails every chosen option. The intersection records this condition. By [5] the empty final mask characterizes covers within this product. Independent label choices multiply within a tuple by Section 1, and different tuples give disjoint collections of covers. Induction on the remaining groups proves the recurrence.\finish
+
+\panel{\key{Exact value.} $N_6=F(1)=2^{4308}M$. The four lines below concatenate to the 190 decimal digits of $M$.\par\smallskip
+\centering\ttfamily\small
+296170484723365211041388379564018212559057025641\\
+841583615760229182100882572092165742596393522460\\
+714274947381330458303281261168977947008424657622\\
+8372515641673984403293849714100360870361328125}
+The total has 1,487 digits. At width $L\ge7$ the generating polynomial is $zF(z)$ times the multiplier in Theorem 1. The extra violation comes from the exceptional record.
+
+\sect{What changes when labels are counted}
+\begingroup\setlength\parskip{3pt}\setlength\abovedisplayskip{4pt}\setlength\belowdisplayskip{4pt}
+\setlength\topsep{3pt}
+\subhead{A second summation using 23 tests}
+Let $J$ index the 23 sufficient tests of [5]. A tuple fails all tests in $B\subseteq J$ precisely when every chosen option satisfies $B\subseteq L_t$. Inclusion--exclusion gives
+\[
+ F(z)=m_K z^{w_K}\sum_{B\subseteq J}(-1)^{|B|}
+ \prod_{i=1}^{15}\left(\sum_{\substack{t\in\Omega_i\\B\subseteq L_t}}m_t z^{w_t}\right).
+\]
+Combine identical tuples of option lists. Discard terms with an empty list or zero signed coefficient. The remaining 8,676 terms reproduce all 36 coefficients for $215\le W\le250$.
+
+\subhead{Six groups can be chosen freely}
+Every option in these six groups fails all 23 tests. Feasibility therefore depends only on the other nine groups.
+\begin{center}\setlength\parskip{0pt}
+\begin{tabular}{lrrrrrr}\toprule
+Group & $Q_{14}$ & $J_{79}$ & $J_{62a}$ & $Q_7$ & $Q_{18}$ & $Q_{20}$\\\midrule
+Choices & 2 & 2 & 8 & 2 & 13 & 6\\\bottomrule
+\end{tabular}
+\end{center}
+The two options of $Q_{14}$ differ only on tests 28 and 30, both outside $J$. Each of the $458{,}344$ feasible choices in the nine groups admits $4{,}992$ choices in the other six.
+
+\subhead{Uniform profiles and uniform labelled covers}
+\begin{center}\setlength\parskip{0pt}
+\begin{tabular}{@{}lrr@{}}\toprule
+Six-bit statistic & Uniform profiles & Uniform labelled covers\\\midrule
+Unique most frequent $W$ & 229 & 226\\
+Probability of $W=215$ & $16/744809$ & $8.30296933\times10^{-7}$ (approx.)\\\bottomrule
+\end{tabular}
+\end{center}
+The exact probability in the last column is
+\[
+ \frac{[z^{215}]F(z)}{F(1)}=\frac{215933152374775338048}{260067385396792369845560791}.
+\]
+Every reduction decreases $W$. Thus the $1{,}481$-digit coefficient of $z^{215}$ counts all minimum covers at the smallest possible $W$, even when reduction is optional.
+
+\subhead{How many profiles attain each extreme?}
+The multiplicity is a fixed weight times two positive factors, one for each group of choices. Both factors must attain their respective minima or maxima. Thus the tie counts multiply. Indices start at zero [5].
+\begin{center}\setlength\parskip{0pt}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Multiplicity & Ties in 9 groups & Ties in 6 groups & Profiles & Representative index\\\midrule
+Minimum & 32 & 128 & 4,096 & 644,572,686 (first)\\
+Maximum & 192 & 128 & 24,576 & 2,238,047,710 (last)\\\bottomrule
+\end{tabular}
+\end{center}
+All minimizers have $W=224$. Among the maximizers, 6,144 have $W=236$ and 18,432 have $W=237$. At each larger width, Theorem 1 shifts both distributions of $W$ up by one and preserves the multiplicity ratio
+\[
+ \frac{\max}{\min}=\frac{1360108780628787}{1556309375}\simeq873{,}932.14.
+\]
+\endgroup
+
+\sect{Every repair of the maximum-retention collection}
+Start with the 72 concrete records of [3] and delete IDs $23,42,43,50,52,58,67$. At six bits also delete old ID 20. These are the unique retained subsets at maximum retention in a minimum-size cover [5]. Keep all their labels fixed. For a larger width, pad the retained records with high zeros. This fixes 64 records at six bits and 65 at every larger width. We call the one new record a repair.
+
+\subhead{Theorem 3. Repair count without a reduction requirement}
+The retained records leave exactly 36 compatible queries uncovered. At the 38-cell bound their union is
+\[
+ S_*=(U\setminus\{62,3,16,18,101,110\})\cup\{34\},
+\]
+where $U$ is the union of the 204 smallest obstructions in [3]. The set $S_*$ has 44 cells, including $X$. One repair has to satisfy all 44, even though each query contains at most 38. At six bits, the removed cell $X$ is automatically satisfied. The same condition applies.
+
+\panel{\key{Number of possible new records}\par\smallskip
+$\displaystyle R=2{,}526{,}780{,}389{,}048{,}359{,}992{,}912{,}783{,}605{,}760$ at six bits.\par
+$\displaystyle R_L=R\,2^{45(L-6)}$ at every fixed width $L\ge7$.}
+
+\key{Proof.} The repair criterion follows by taking the union of the 36 requirements [5]. Applying Lemma 1 to $S_*$ gives $R$. As $X\in S_*$, its six-bit map is injective. Higher bits of the new record are free. The retained labels are fixed here, so only one record receives new bits.\finish
+
+\subhead{The eight best violation sets}
+By the local list for role $62a$ in [5], each repair contains in its violation set at least one member of
+\[
+ \B=\left\{\{6,18,19,41,62,67\}\cup\{a,b,c\}:
+ a\in\{5,63\},\ b\in\{27,72\},\ c\in\{28,73\}\right\}.
+\]
+All eight sets are attainable and reduced. Lemma 1 gives the counts below for each fixed triple.
+\begin{center}
+\begin{tabular}{lrr}\toprule
+Choice & Sets & Six-bit assignments per set\\\midrule
+$a=5$ & 4 & $16{,}270{,}028{,}273{,}011{,}824{,}525{,}312$\\
+$a=63$ & 4 & $9{,}297{,}159{,}013{,}149{,}614{,}014{,}464$\\\bottomrule
+\end{tabular}
+\end{center}
+Exactly $102{,}268{,}749{,}144{,}645{,}754{,}159{,}104$ assignments have the minimum of nine violations. Their fraction among all repairs is $11/271779840$, unchanged by increasing the width.
+
+\sect{Nonunique reduction and its exact frequencies}
+Each of the 65 retained original violation sets contains exactly one eligible reduced set [5]. At six bits the same holds for the remaining 64. For an added record, the possible reductions are precisely the members of $\B$ contained in its violation set. Indeed any strengthening still solves $S_*$. Conversely, choosing any such member preserves coverage, as does reducing each retained record. Thus the choices count distinct final profiles, irrespective of the order of the changes.
+
+\subhead{Theorem 4. A three-coordinate distribution}
+For the ordered pairs $(5,63),(27,72),(28,73)$, write 0 if both cells are violated, 1 if the first is satisfied and 2 if the second is satisfied. Satisfying both is impossible by Section 6. Write $(i,j,k)$ for the three statuses. Under a uniform choice from the $R$ repairs, their joint law is
+\[
+ \Pr(i,j,k)=\frac{A_{ij}}{17694}\,\frac{b_k}{6},\qquad
+ A=\begin{pmatrix}790&2756&588\\894&5898&2055\\0&3142&1571\end{pmatrix},
+ \quad b=(1,4,1).
+\]
+Thus the last coordinate is independent of the first two. Three patterns are impossible, all with $i=2,j=0$. Each zero coordinate allows either member of its pair in a reduction. A status triple with $d$ zeros gives $2^d$ outcomes.
+
+\key{Proof.} For $u\in\{0,1,2\}^3$ add the cells indicated by the nonzero entries of $u$ to $S_*$. Let $T(u)$ be the result of Lemma 1. With $n(v)$ the count for exact status $v$, we have $T(u)=\sum_{v\succeq u}n(v)$, where $v$ agrees with all nonzero entries of $u$. Subtract the strict extensions in decreasing order of the number of specified coordinates. The 27 resulting integers are $R A_{ij}b_k/(17694\cdot6)$. The archive supplies both columns of counts. Grouping by $d$ gives the table.\finish
+
+\begin{center}
+\begin{tabular}{rrr}\toprule
+Outcomes & Six-bit repair assignments & Fraction\\\midrule
+1 & 1507300045575078542172173107200 & $10555/17694$\\
+2 & 805797415805934930108654551040 & $8464/26541$\\
+4 & 194880353279152741249103953920 & $2047/26541$\\
+8 & 18802574388193779382851993600 & $395/53082$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{One record with all eight outcomes}
+In state order, the following 45 six-bit labels solve $S_*$ and violate both cells in each pair.
+\begin{center}\ttfamily\small
+0 1 4 3 7 5 2 12 16 11 13 6 44 48 10\\
+14 26 18 9 21 19 23 33 15 8 30 20 27 35 42\\
+31 58 28 39 25 17 22 37 43 29 34 24 32 46 36
+\end{center}
+The added record has 42 violations. The resulting minimum cover reduces to the eight profiles with v3.15 indices $580746969+156h$, $0\le h\le7$.
+
+\sect{Indexed construction and reproducibility}
+\subhead{Recovering a labelled cover without enumerating its predecessors}
+Use indices from zero. At six bits, order the profiles as in [5]. Replace each profile by a consecutive interval of length equal to its multiplicity. To locate an index, start with the first variable group. For each option, multiply the current prefix multiplicity by the option multiplicity and by the suffix value of Section 4 at $z=1$. Skip intervals by subtracting these lengths. At a chosen option update the prefix product and the remaining test mask.
+
+Inside the selected profile, use the mixed radices $m_j$ in ascending dictionary order, taking the first remainder for the smallest ID. For each ordinary record, the ordered splits of Lemma 1 have branch lengths equal to the two child counts multiplied together. The quotient and remainder by the right count locate the two child assignments. The counting cache may use equivalent states. The construction visits the original states in the requested block.
+
+For $L\ge7$ divide the full index by the multiplier in Theorem 1. The quotient selects the six-bit cover. The remainder supplies the ordinary suffixes in base $q$, followed by an exceptional index. For the latter, weight a final block of size $n$ by the number $(q)_n$ of injections into $q$ suffixes. Its ordered splits are traversed by their weighted lengths. This constructs each labelled cover once. For a repair, divide its index by $R$. The remainder selects the six-bit map under $S_*$, and the quotient gives the high suffixes in state order, least significant digit first.
+
+\subhead{Checks and deliverables}
+The archive includes the following entry points. Run them in an extracted copy using Linux or WSL with Python assertions enabled, a C++17 compiler, GMP development files and NumPy for the inherited graph check.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}\toprule
+Command or file & Purpose\\\midrule
+\texttt{bash run.sh} & Recompute counts and check indexed examples\\
+\texttt{bash run.sh full} & Add the component replay and six inherited checks\\
+\texttt{code/select\_cover.py} & Construct a labelled cover or one repair\\
+\texttt{data/counts.json} & Single records and all 27 repair patterns\\
+\texttt{data/weighted.json} & Exact integer totals and 36 coefficients\\
+\texttt{data/extrema.json} & Ties, first and last indices, and violation totals\\
+\texttt{examples/patterns.json} & Labels for all 24 attainable patterns\\\bottomrule
+\end{tabular}
+\end{center}
+
+A direct check marks failed cells at their deadlines, combining failures by union. This counts exact patterns without subtraction. For this calculation, states 8 and 16 occur only in $X$ among the required and marked cells. Removing them leaves 43 distinct labels. There are $21\cdot20$ ways to put them back.
+
+Two further checks are described in the README. One enumerates the 458,344 and 4,992 choices separately and ranks all 28,672 tied profiles. The other recovers the indices of 414 ordinary and nine exceptional records from their labels, including the high suffixes for exceptional records.
+
+The sample search uses PySAT [6]. The counts and direct checks require no solver. The package retains 55 files from [5], including the 52 monitored inputs and the two records used by its proof checker.
+
+\sect{Scope and references}
+\subhead{What has been counted}
+The six-bit absolute count in Section 4 covers all reduced minimum profiles, with every choice of labels on the fixed states. Theorem 1 also gives the ratio of the unrestricted counts at different widths. The unrestricted six-bit base count remains open. Theorem 3 counts every repair once when the specified original records are kept exactly.
+
+\panel{\key{Why the unrestricted problem is different.} The repair in Section 7 is one labelled record with eight distinct reduced outcomes. Summing over reduced profiles and counting every possible enlargement separately would count its original cover eight times. A general count must resolve such overlaps.}
+
+The enumeration uses the previous finite obstruction and cover classifications. It applies to the stated cell family, query bounds and fixed record widths. A separate copy of the same finite problem for another canonical word introduces no factor into these counts. Simultaneous assignments across words and quotients under state symmetries lie outside this count.
+
+The separate implementations use the same finite inputs. All computational checks were performed during preparation of this preprint. Independent scientific verification remains open.
+
+\subhead{References}
+\begingroup\fontsize{10}{12.5}\selectfont\setlength\parskip{6pt}
+[1] Okino, K. (2026). Generative Structural Theory v3.9 --- A Sharp Ring Threshold and the Cost of Optimal Short Reads. SD Lab LLC. \bref{10.5281/zenodo.25073559}
+
+[2] Okino, K. (2026). Generative Structural Theory v3.11 --- All Single-Exception Locations: Twenty at Six Bits, One More at Seven. SD Lab LLC. \bref{10.5281/zenodo.25093159}
+
+[3] Okino, K. (2026). Generative Structural Theory v3.13 --- All 204 Smallest Prefix Obstructions and Their Exchange Distances. SD Lab LLC. \bref{10.5281/zenodo.25093216}
+
+[4] Okino, K. (2026). Generative Structural Theory v3.14 --- Minimum Witness Covers for Optimal Prefix Reads. SD Lab LLC. \bref{10.5281/zenodo.25093453}
+
+[5] Okino, K. (2026). Generative Structural Theory v3.15 --- 2,288,053,248 Reduced Minimum Witness Covers for Optimal Prefix Reads. SD Lab LLC. \bref{10.5281/zenodo.25107704}
+
+[6] Ignatiev, A., Morgado, A., and Marques-Silva, J. (2018). PySAT: A Python Toolkit for Prototyping with SAT Oracles. \emph{Theory and Applications of Satisfiability Testing -- SAT 2018}, LNCS 10929, 428--437.\newline\url{https://doi.org/10.1007/978-3-319-94144-8_26}
+\endgroup
+\end{document}
