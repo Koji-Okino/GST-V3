@@ -1,0 +1,252 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,graphicx}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}
+\definecolor{rust}{HTML}{AB461C}\definecolor{fog}{HTML}{EFF5F5}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.1 — Persistent Global Ambiguity under Local Observation},pdfauthor={Koji Okino},pdfkeywords={Graph rewiring, local observation, observability, exact counting, rooted graph isomorphism, transient dynamics, cellular automata},pdfsubject={DOI 10.5281/zenodo.25053238; research draft 02}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.1}
+\rhead{\sffamily\small\color{ink}RESEARCH DRAFT\enspace 02}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 11 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5.2pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+\setlength\emergencystretch{1.6em}
+\newcommand{\heading}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\lab}[1]{\par\smallskip\key{#1}\enspace}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dgt}[1]{\texttt{#1}}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{https://doi.org/#1}}}
+\linespread{1.105}
+\begin{document}
+\pdfbookmark[1]{Overview}{abstract}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.1\par}
+{\sffamily\bfseries\color{ink}\fontsize{24}{27}\selectfont\raggedright Persistent Global Ambiguity\\under Local Observation\par}
+\vspace{3pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}
+{\par\small\sffamily DOI\enspace\href{https://doi.org/10.5281/zenodo.25053238}{10.5281/zenodo.25053238}\par}
+
+\lab{Abstract.} A complete present graph can determine its future while an indefinitely long local observation history leaves several global futures possible. We study the degree-preserving rewiring model of v3.0, with separated moving patterns on a fixed ring. A radius-31 observer initially sees the same history as a single arrival. We classify every continuation of this experiment, including histories in which a second arrival becomes visible.
+
+From the bare rooted ball we recover 41 readable columns up to reflection and a common lane permutation. For the specified family, the entire infinite local history records only the first gap and whether the first two arrivals use the same lane. All later arrivals remain invisible. Counting lane words with this fixed prefix and the unfinished part of their schedule gives the exact number of global graphs at every later update.
+
+\panel{\key{A 120-column example.} The 187 candidates compatible through update 30 split at update 31 into groups of sizes 150, 15 and 22. The latter two groups never split under further observation. Their global states nevertheless merge:
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lrrrr}\toprule
+Update & 31 & 77 & 78 & 88\\\midrule
+Same first two lanes & 15 & 15 & 13 & 3\\
+Different first two lanes & 22 & 22 & 19 & 4\\\bottomrule
+\end{tabular}
+\end{center}
+The final counts persist at each later update, even with continued observation.}
+
+\lab{What is counted.} Observation histories, initial alternatives and global graphs at a fixed update are different objects. In this example the histories reach 47 classes at update 75. At update 98 the full set of 187 inputs has merged into eight global graphs. Different past observations can therefore accompany the same present graph.
+
+\lab{Scope and evidence.} The ring support, synchronous rule, prepared input family and observer are supplied. Theorems do not concern arbitrary initial graphs or physical prediction. Finite checks support the implementation; the infinite-time claims use the proofs. All checks are author-side. Independent verification remains open.
+
+{\small\sffamily\color{sea}Keywords\quad graph rewiring, local observation, observability, exact counting, rooted graph isomorphism, transient dynamics, cellular automata}
+
+\heading{Model and the initial observation class}
+Use the graph and rule of v3.0 \hyperlink{ref:okino}{[1]}. Each of $N$ ring columns has a hub $s$ with three neighbours $f$, one per lane. Each $f$ meets a rail vertex $r$ and centre $z$. Join consecutive rails in each lane. Centre $z$ meets two ports $P_0,P_1$. For $b=0,1$, place a length-12 path with eleven private interior vertices from $P_b$ to $P_{b\oplus x}$, where $x$ is the local bit. Thus bit zero gives a cycle at each port; bit one connects the ports.
+
+At path positions 1, 4, 7 and 10 attach a 13-vertex tree. With a leaf $U$, $V=(U,U)$ and $Y=(V,V)$, this tree is $(U,(V,Y))$, parentheses denoting a new parent. Attach a leaf at each other interior position. A bit flip switches the two final edges to the ports. The simple connected graph has $436N$ vertices and $444N$ edges, with every degree preserved by updates.
+
+Name the lanes $1,2,4$ and let $w_i$ be their active sum. A centre flips its bit $q$ exactly when the old graph gives
+\[
+ 2\le c_{i,q}=\wt(w_i)-[w_i:q]+\sum_{a\in\{-2,-1,1,2\}}[w_{i+a}:q]\le4.
+\]
+All flips are simultaneous. Graph isomorphisms correspond to dihedral changes of columns and one common lane permutation \hyperlink{ref:okino}{[1]}. Global bit complementation commutes with the rule but is not an additional allowed isomorphism.
+
+\lab{Separated inputs and reused facts.} Put $C=\dgt{7007007}$ at columns $0,\ldots,6$. For lane word $q_1,\ldots,q_n$ and even gaps $D_i\ge32$, put $\dgt{707}q_j$ at left end $-7-\sum_{i<j}D_i$ and zero elsewhere. Let $S=\sum_{i=1}^{n-1}D_i$ be the total of all inter-packet gaps, with $S=0$ for $n=1$. Assume $N\ge26+S$.
+
+The encounter table in \hyperlink{ref:okino}{[1]} gives motion by one column per update. Encounter $j$ starts at $s_j=\sum_{i<j}(D_i-10)$ and lasts 20 updates. It appends
+\[
+ U(q)=\dgt{7007}(7-q)\dgt{00770},\qquad W_m=U(q_m)\cdots U(q_1)C
+\]
+to the left of the record. Each $W_m$ alternates in place and is protected from legal exterior changes. Extra encounter digits lie strictly left of the old record, at most eleven columns from its edge. Successive starts are at least 22 updates apart. A full unlabelled snapshot recovers the ordered lane word and unfinished schedule, but not the completed gaps \hyperlink{ref:okino}{[1]}. These model-specific facts are premises reused here; the corresponding two source programs are included unchanged.
+
+\lab{The candidate family.} Fix $N\ge76$. Observe the induced radius-31 ball rooted at $s_3$, retaining only its rooted isomorphism class at each update. Put
+\[
+ U_N=2\left\lfloor\frac{N-31}{2}\right\rfloor.
+\]
+This range ensures $U_N\ge44$, so at least one first gap can be detected. The same inequality holds at $N=75$; we use $N\ge76$ as a sufficient bound throughout. Let $\mathcal A_N$ consist of the one-packet input and all inputs with $D_1\ge44$ and $S\le U_N$. By Theorem 2 of \hyperlink{ref:okino}{[1]}, these are exactly the inputs agreeing with the one-packet trace at updates $0,\ldots,30$. The earlier separation condition follows since $U_N\le N-31$.
+
+\heading{A complete decoder for the rooted view}
+\key{Theorem 1.} For fixed $N\ge76$, the radius-31 rooted ball determines the 41 digits in columns $-17,\ldots,23$ up to reflection about the root column and a common lane permutation. Canonicalizing these digits under the twelve transformations is a complete invariant of the rooted ball. This holds for arbitrary bit assignments in the graph construction.
+
+\lab{Proof: read the structure.} A centre at positive cyclic column distance $\delta$ from the root is $\delta+4$ edges away: two edges to a rail, $\delta$ along it, and two to the centre. Same-column centres are two edges away. A path midpoint is six edges from its port and seven from its centre. Therefore all bits with $\delta\le20$ are readable, whereas at $\delta\ge21$ the remaining radius at the centre is at most six.
+
+The original distances from $z,f,r,s$ to a leaf are respectively $3,4,5,5$. The root's three neighbours are the three $f$ vertices. For each, among the two other neighbours, a leaf within three edges distinguishes $z$ from $r$. At a rail vertex, the neighbour with a leaf within four edges is $f$; the other neighbours continue the rail. At $f$, excluding the rail, a leaf within three edges distinguishes the centre from the hub. Follow the rails twenty columns in both directions and align the three lanes through the hubs they share.
+
+The tested candidates are at depth at most 24 from the root, and the leaf tests use at most four further edges. Artificial leaves at the boundary of the radius-31 ball cannot affect them. At every readable centre, remove the centre and test whether its two ports remain connected. The path cores are visible, so this recovers the bit even when some attached trees are truncated.
+
+The only initial choices are an ordering of the root's three neighbours and a direction along the first rail. These give exactly a common lane permutation and reflection. A rooted isomorphism must therefore preserve the recovered window up to these choices.
+
+\lab{Proof: extend the correspondence.} If aligned readable windows agree, consider any unreadable switch. Its midpoint, at path position 6, is outside the ball. Fix the port-side fragments at positions 1--5. Where the bit differs, exchange the two fragments at positions 7--11 adjacent to the final ports. Identical positions carry identical decorations, including their truncated parts. This matches either switch value while fixing the ports. Since the only exit from the switch is its centre, the maps extend independently. Reflection and a common lane permutation extend over the support and fix the root. Thus canonical window equality also suffices.\finish
+
+\panel{\key{What enters the decoder.} The function \texttt{decode\_ball} receives only the induced ball's adjacency sets and its marked root. It receives no full graph, column labels, lane names, elapsed time or initial gaps. Test inputs are renumbered before decoding.}
+
+The active count alone is not a complete invariant. At the first sighting of packet 2, equal and different first-two-lane cases have the same visible number of ones. Their relation along the recovered rails distinguishes them.
+
+\heading{Which histories remain identical forever?}
+\key{Theorem 2.} Two inputs in $\mathcal A_N$ have the same rooted observation at every update if and only if either both have one packet, or both have at least two packets, the same first gap $D=D_1$, and the same truth value of $q_1=q_2$. Every later packet, its lane and its gap are invisible to this observer. The second packet is first distinguishable at
+\[
+ E=D-13.
+\]
+The history through $E$ already determines the entire infinite-history class of that input.
+
+\lab{Proof: the hidden part stays outside.} A common lane permutation makes the first two lanes coincide when their equality type agrees. Their motion depends only on $D$. For packet $j\ge3$, the tip of its free pattern is at most $-4-10(j-1)\le-24$, attained at its encounter start. Extra digits during its encounter lie at most at $-10(j-1)-1\le-21$. Its completed block is also at columns at most $-21$. Protection of the first two records prevents any change on their interior. Hence later arrivals never reach the readable left boundary $-17$.
+
+There is no entry from the other side. With at least two packets all activity lies in $[-7-S,6]$. Free packets never move left of their initial positions. For $j\ge2$, the encounter's leftmost possible position $-10(j-1)-11$ is at least $-7-S$ since $S\ge32(j-1)$. The first encounter stays at or to the right of $-11$. Each completed record begins at $-10m\ge-10n\ge-7-S$, since $S\ge32(n-1)$ and $n\ge2$. Finally $N-7-S\ge24$, beyond the readable right boundary 23. Thus the readable windows agree for every update. Theorem 1 gives the corresponding rooted isomorphisms.
+
+\lab{Proof: detect the visible prefix.} The tip of packet 2 is $-4-D+t$. It first reaches column $-17$ at $E=D-13\ge31$, after packet 1 has finished. Until then the view agrees with one arrival. At $E$ one extra active bit enters. The first departure time identifies $D$ and distinguishes this case from one packet.
+
+Because $D$ is even, $E$ is odd. At this phase the first record has the singleton bit $q_1$ at column $-6$, and the incoming tip has $q_2$ at $-17$. The left boundary is nonzero and the right boundary is zero, so reflection cannot match two such views. A common lane permutation preserves whether these two singleton bits occupy the same lane. By Theorem 1, different equality types give different rooted balls.\finish
+
+\lab{Finite-time history counts.} Set $K=(U_N-44)/2+1$. The number of distinct histories through update $h\ge30$ is
+\[
+ P_N(h)=1+2\min\left\{K,\max\left(0,\left\lfloor\frac{h-31}{2}\right\rfloor+1\right)\right\}.
+\]
+Each detected even gap $D\le h+13$ contributes two types. The unobserved gaps and the one-packet input share the remaining class. All $U_N-41$ infinite-history classes are distinguished by update $U_N-13$.
+
+\heading{How many global alternatives share one history?}
+Fix a detected first gap $D$ and its equality type $\sigma\in\{=,\ne\}$. Let $p=n-2$ count hidden packets. For $p\ge1$ with $32p\le U_N-D$, define
+\[
+ B_p=\frac{U_N-D-32p}{2},\qquad
+ c_p^{=} = \frac{3^p+1}{2},\qquad c_p^{\ne}=3^p.
+\]
+
+\key{Theorem 3.} At the first detection update $E=D-13$, the number of global isomorphism classes consistent with this history is
+\[
+ I_{N,D}^{\sigma}=1+\sum_{\substack{p\ge1\\B_p\ge0}}
+ c_p^{\sigma}\binom{B_p+p}{p}.
+\]
+This is also the number of initial alternatives in the infinite-history class.
+
+\lab{Proof.} Subtract 32 from each of the $p$ hidden gaps and divide by two. The result is a nonnegative integer vector with sum at most $B_p$, giving $\binom{B_p+p}{p}$ possibilities. At $E$, packet 2 and all later packets are still free. The full-state decoder of \hyperlink{ref:okino}{[1]} recovers their schedule, so these timing choices have not yet merged.
+
+For equal first lanes, fix the prefix to $(1,1)$. The remaining two lane names may be exchanged. This acts on the $p$ hidden letters; the exchange fixes only the all-1 word. The number of orbits is $(3^p+1)/2$. For different first lanes, fix the prefix to $(1,2)$. No lane-name freedom remains, so there are $3^p$ words. The full-state decoder distinguishes packet counts, word orbits and unfinished schedules. The separate term 1 is the two-packet reference itself.\finish
+
+\panel{\key{The first branch on a 120-column ring.} Here $U_N=88$. Detecting packet 2 at update 31 means $D=44$. A hidden third packet can have gap $32,34,\ldots,44$, seven choices. A fourth would require $44+32+32>88$.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lrrr}\toprule
+Prefix & Two packets & Three-packet choices & Total\\\midrule
+Equal lanes & 1 & $7\cdot2$ & 15\\
+Different lanes & 1 & $7\cdot3$ & 22\\\bottomrule
+\end{tabular}
+\end{center}}
+
+The total number of compatible inputs is not a probability. No measure on input words or timings is assumed. Nor is this initial count automatically the count at a later update: completed timings can be lost by the dynamics.
+
+\lab{Growing rings.} Keep $D=44$ and add a third packet at any large even gap $D_2$, taking $N\ge D_2+75$. Its entire local trace agrees with the two-packet reference, while its remaining global transient at update 31 is $D_2+13$. Thus the infinite local trace supplies no finite uniform bound as $N$ grows. A known fixed $N$ retains the finite bounds derived here.
+
+\heading{Exact future counts after the visible prefix}
+Write the cumulative hidden gaps as
+\[
+ \sum_{i=2}^{r+1}D_i=32r+2b_r,\qquad
+ 0\le b_1\le\cdots\le b_p\le B_p.
+\]
+Hidden packet $r$ completes at $A_r+2b_r$, where
+\[
+ A_r=D+10+22r,\qquad
+ v_r(t)=\max\left\{0,1+\left\lfloor\frac{t-A_r}{2}\right\rfloor\right\}.
+\]
+
+\key{Theorem 4.} At any absolute update $t\ge E$, the number of distinct global graphs in the chosen history class is
+\[
+ \boxed{F_{N,D}^{\sigma}(t)=1+\sum_{\substack{p\ge1\\B_p\ge0}}c_p^{\sigma}H_p(t)}
+\]
+with
+\[
+ H_p(t)=[t\ge A_p]+\sum_{\substack{1\le r\le p,\ v_r(t)\le B_p\\r=1\ {\rm or}\ t\ge A_{r-1}}}
+ \binom{B_p-v_r(t)+p-r+1}{p-r+1}.
+\]
+The same count applies whether observation stops at $E$ or agreement is required through every later observation.
+
+\lab{Proof.} Completed hidden encounters lose their timing information. The first unfinished encounter and all subsequent ones retain the suffix $(b_r,\ldots,b_p)$, recoverable from their positions or encounter ages. Its first entry must satisfy $A_r+2b_r>t$, equivalently $b_r\ge v_r(t)$. Later entries are then unfinished as well. Weakly increasing suffixes of length $p-r+1$ using $B_p-v_r+1$ values give the displayed binomial coefficient.
+
+A completed prefix can be supplied exactly when $r=1$ or $t\ge A_{r-1}$: choosing its entries zero suffices, and nonnegativity makes the condition necessary. The empty suffix is possible exactly at $t\ge A_p$. With the word fixed and the absolute update fixed, the phase is fixed too. The full-state decoder distinguishes the remaining suffixes, word orbits and packet counts. Theorem 2 shows that additional observations remove none of these initial candidates.\finish
+
+\lab{Persistent ambiguity.} Put $P=\lfloor(U_N-D)/32\rfloor$. Eventually every $H_p$ equals one, giving
+\[
+ F_{N,D}^{=}(\infty)=\frac{3^{P+1}+2P+1}{4},\qquad
+ F_{N,D}^{\ne}(\infty)=\frac{3^{P+1}-1}{2}.
+\]
+These are counts at each sufficiently late fixed update, not stationary graphs; the graphs alternate in phase. If $U_N-D\ge34$, the last merger occurs at update $U_N$. For $P=0$ both counts are one.
+
+At update $h\ge E$ the set of possible remaining transient times is
+\[
+ \{\max(0,D+10-h)\}\ \cup\!
+ \bigcup_{\substack{p\ge1\\B_p\ge0}}\{\max(0,A_p+2b-h):0\le b\le B_p\}.
+\]
+This is a set; multiplicities of initial inputs and current graphs need not agree.
+
+\heading{The 187-input example and its later futures}
+For $N=120$, the initial class has 187 inputs. At update 31, observing no second packet retains 150; detecting a same-lane second packet retains 15; detecting a different-lane second packet retains 22. The latter classes are already their final observation classes.
+
+For these detected classes $D=44$, hidden completion times are $76,78,\ldots,88$. At 76 the first schedule completes, but no two schedules have merged yet. The first merger is at 78.
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{lrrrrrrr}\toprule
+Update & 31 & 76 & 78 & 80 & 84 & 86 & 88\\\midrule
+Equal first lanes & 15 & 15 & 13 & 11 & 7 & 5 & 3\\
+Different first lanes & 22 & 22 & 19 & 16 & 10 & 7 & 4\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[x=.181cm,y=.19cm,font=\sffamily\small]
+\foreach \v in {0,5,10,15,20,25}{\draw[ink!14] (31,\v)--(103,\v);\node[left,ink] at (31,\v){\v};}
+\foreach \v in {40,50,60,70,80,90,100}{\node[below,ink] at (\v,-.3){\v};}
+\draw[ink!55] (31,25)--(31,0)--(103,0);
+\input{curves.tex}
+\node[anchor=west,rust,font=\sffamily\bfseries\small] at (37,23.3){Different first lanes};
+\node[anchor=west,sea,font=\sffamily\bfseries\small] at (37,16.5){Equal first lanes};
+\node[right,rust] at (100,4){4};\node[right,sea] at (100,2.5){3};
+\node[below,ink] at (67,-2.2){Absolute update};
+\end{tikzpicture}
+\end{center}
+{\small\key{Figure 1.} Global isomorphism classes within each detected history. Continuing observation and stopping at update 31 give the same two curves. Each step takes its new value at its left integer endpoint.}
+
+At update 31 both types permit remaining times
+\[
+ \{23,45,47,49,51,53,55,57\}.
+\]
+Every candidate is still transient, but the completion time is not determined even by the entire future local trace.
+
+\lab{All infinite histories.} For gaps $D=44,46,\ldots,56$, the equal-prefix class sizes are $15,13,11,9,7,5,3$, and the different-prefix sizes are $22,19,16,13,10,7,4$. The sixteen larger gaps $58,\ldots,88$ give 32 singleton classes. One packet adds one more. Thus there are $14+33=47$ histories and $63+91+32+1=187$ inputs. The last history distinction appears at update 75.
+
+By update 98 all encounters have finished \hyperlink{ref:okino}{[1]}. The surviving records are classified by their lane words up to a common permutation. One packet gives one orbit; two packets give two (equal or different). For three packets the five orbits are all equal, exactly one equal pair (three choices of positions), and all different. Thus $1+2+5=8$ global graphs occur at update 98. The 47 past histories still distinguish first gaps that the completed records have lost. Within the two histories at $D=44$, three and four current graphs, respectively, remain possible.
+
+\heading{Checks, context and limitations}
+The package contains the new count formulas and a rooted-ball decoder, two unchanged model programs from v3.0, numerical checks and stored results. Run \texttt{python -B check.py} with NumPy installed and assertions enabled. The main runtime modules otherwise use Python's standard library.
+
+\lab{Computed populations.}
+\begin{itemize}\setlength\itemsep{2pt}
+\item All 187 inputs at $N=120$ are updated literally through time 106: 20,009 frames. The rule is evaluated on all 32,768 five-digit words to form the update table. At each frame the canonical 41-column window agrees with its one- or two-packet reference. The window histories give the predicted partition at all 107 times. Theorem 1 transfers this equality to rooted balls.
+\item All 20,009 global arrays are canonicalized over rotations, reflection and six common lane permutations. The resulting counts agree with Theorem 4 in 2,484 class/time comparisons. Remaining-time sets agree as well.
+\item Ten further $(N,D)$ settings give 2,404 schedule-count comparisons. These use one constant lane word per packet count and compare aligned arrays. Separately, all lane words with $p=0,\ldots,6$ hidden letters are enumerated to check both prefix factors. The extra runs do not enumerate every product of word and gap choices.
+\item Separately, the decoder reconstructs windows from the adjacency sets of 725 renumbered balls: 710 trajectory samples, 12 random-array samples and three boundary controls (13,205,150 vertices with multiplicity). The decoder uses only each ball and root. Also check 141 proposed root-preserving maps on all adjacencies.
+\item Controls distinguish equal-mass views with different lane relations, the readable boundary at column distance 20 from distance 21, and a far-side violation of $S\le88$ at update zero.
+\end{itemize}
+
+These are author-side checks, not an independent implementation. Finite tests do not establish the arbitrary-$N$ or infinite-time claims; the spatial bounds and counting proofs do. The package relies on the encounter and full-state reconstruction results of v3.0. The rooted-ball decoder is a promise decoder, not a validator for arbitrary input graphs.
+
+\lab{Context.} Blocking words in cellular automata protect an interior from exterior initial data \hyperlink{ref:bt}{[2]}. Persistent local indistinguishability is therefore not proposed as a new general phenomenon. The results here identify the exact observation classes and their future cardinalities for this graph construction and separated family. No probability distribution, physical observation mechanism, asynchronous dynamics or space-generating law is supplied.
+
+\par\smallskip\key{References}\par
+{\small\raggedright
+\hypertarget{ref:okino}{[1]} Okino, K. (2026). Generative Structural Theory v3.0 --- Predicting Global States from Local Observations in a Rewiring Graph. SD Lab LLC. \href{https://doi.org/10.5281/zenodo.25053174}{DOI 10.5281/zenodo.25053174}\par
+\hypertarget{ref:bt}{[2]} Blanchard, F., and Tisseur, P. (2000). Some properties of cellular automata with equicontinuity points. \emph{Ann. Inst. H. Poincar\'e Probab. Statist.} 36(5), 569--582. \doi{10.1016/S0246-0203(00)00141-2}\par}
+\end{document}
