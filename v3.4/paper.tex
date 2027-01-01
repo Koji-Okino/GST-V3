@@ -1,0 +1,174 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}
+\definecolor{rust}{HTML}{AB461C}\definecolor{fog}{HTML}{EFF5F5}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.4 — Optimal Compression of a Late Global Checkpoint},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25053332},pdfkeywords={Graph rewiring, Checkpoint compression, Zero-error coding, Decoder side information, Initial-state ambiguity}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.4}
+\rhead{\sffamily\small\color{ink}RESEARCH DRAFT\enspace 01}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 12 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5.3pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}\setlength\emergencystretch{1.5em}
+\linespread{1.085}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\pdfbookmark[1]{Overview}{overview}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.4\par}
+{\sffamily\bfseries\color{ink}\fontsize{25}{28}\selectfont Optimal Compression of a Late\\Global Checkpoint\par}
+\vspace{4pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}
+{\par\small\sffamily DOI\enspace\bref{10.5281/zenodo.25053332}{10.5281/zenodo.25053332}\par}
+
+\key{Abstract.} After two initial graphs have merged, storing an entire checkpoint can still distinguish other inputs. How small a record preserves every distinction that the complete checkpoint would give? For the separated GST family we determine the exact number of symbols for every ring size $N\ge76$ and every pair of public integer times $30\le s\le t$. The encoder reads the checkpoint graph at $s$. Given its symbol, the graph at $t$ and the local observation history through $t$, the decoder recovers the checkpoint graph up to isomorphism and hence the exact set of compatible initial classes.
+
+The code ranks a suffix of arrival times that is visible at $s$ and disappears by $t$. A single final graph and history realize each candidate lower bound. We also give the first checkpoint time at which a constant message suffices.
+
+\panel{\key{120 columns, decoding at update 98.} At update 78, six symbols preserve all the information in the full checkpoint. Of 187 initial classes, 177 are then identified individually and ten remain in five pairs. By update 88, one symbol suffices: the decoder already has every distinction the checkpoint could supply.}
+
+\begin{center}
+\begin{tikzpicture}[x=.206cm,y=.034cm,font=\sffamily\footnotesize]
+\foreach \y in {0,20,40,60,80}{\draw[ink!14] (0,\y)--(56,\y);\node[anchor=east] at (-1,\y){\y};}
+\draw[ink!50] (0,0)--(56,0);
+\foreach \x/\v in {0/76,8/84,16/92,24/100,32/108,40/116,48/124,56/132}{\draw[ink!55] (\x,0)--(\x,-2);\node[anchor=north] at (\x,-3){\v};}
+\node[anchor=west,font=\sffamily\scriptsize] at (0,90){Distinct checkpoint graphs within a final cell};
+\node[anchor=north,font=\sffamily\scriptsize] at (28,-12){Checkpoint update $s$};
+\input{curve.tex}
+\draw[sea,thick] (20,71)--(24,71);\node[anchor=west] at (25,71){Three completed gaps};
+\draw[rust,thick,dashed] (20,60)--(24,60);\node[anchor=west] at (25,60){Two completed gaps};
+\end{tikzpicture}
+\end{center}
+{\small\key{Figure 1.} Numbers of distinguishable checkpoint graphs within two final cells on the 161-column ring at $t=140$, plotted against checkpoint update $s$. The larger count determines the alphabet. The two-gap cell takes over at $s=92$.}
+
+\sect{What must the decoder recover?}
+The ring has $N$ columns with three binary lanes per column. At each synchronous update a lane flips if two to four of its six neighbours are active (the other lanes in its column and its own lane at offsets $-2,-1,1,2$). Write $G_u$ for the unrooted graph class at update $u$. Its cyclic array is defined up to rotation, reflection and common lane permutation [1]. The observer's history $H_u$ records the rooted radius-31 ball about the hub in column 3 from update 0 through $u$ [2].
+
+We use the separated inputs of [3,4]. The initial record is $7007007$ at columns $0,\ldots,6$. Packet $j$ is $707q_j$ at $-7-\sum_{i<j}D_i$ with $q_j\in\{1,2,4\}$; all remaining digits are zero. An initial class is an ordered word $q$ up to common lane renaming, with $m=|q|-1$ even gaps. For $m\ge1$, $D_1\ge44$, $D_i\ge32$ for $i\ge2$, and the sum is at most $U=2\lfloor(N-31)/2\rfloor$. Write
+\[
+ D_1=44+2y_1,\quad D_i=32+2(y_i-y_{i-1}),\quad
+ 0\le y_1\le\cdots\le y_m\le B_m=\tfrac{U-44-32(m-1)}2 .
+\]
+The one-packet case $m=0$ has no timing coordinates. Coordinate $i$ completes at $T_i=a_i+2y_i$, where $a_i=32+22i$. These times strictly increase. Equality counts as completion.
+
+\subhead{Information inherited from the preceding versions}
+At any public $u\ge30$, $G_u$ is specified in both directions by the canonical word and the suffix of coordinates with $T_i>u$. The graph reader gives the relative start of each unfinished encounter and thus its timing coordinate [1,3]. If $j\ge1$ coordinates have completed at $t$, $H_t$ already supplies $d=y_1$ since its first-gap label is detected at $D_1-13<T_1$. The final graph gives $j$, the remaining suffix, and the cap
+\[
+ C=\min\bigl(z,\lfloor(t-a_j)/2\rfloor\bigr),\qquad
+ z=\begin{cases}y_{j+1},&j<m,\\ B_m,&j=m.\end{cases}
+\]
+With $G_t,H_t$ fixed, the missing coordinates are precisely all weakly increasing $d\le y_2\le\cdots\le y_j\le C$ [3,4]. For $j=0$ the final graph specifies the entire input.
+
+\subhead{Preserving the full checkpoint}
+Let $A_N(s,t)$ be the least alphabet size of a deterministic message $e(G_s)$ such that $(e(G_s),G_t,H_t)$ determines $G_s$ on every allowed input. Thus it induces exactly the same partition of initial classes as $(G_s,G_t,H_t)$. A symbol can be reused for different final observations. This is a one-shot zero-error problem with side information at the decoder [5]. Version 3.3 asks when every cell of the latter partition is a singleton [4]. Here the target includes its non-singleton cells.
+
+\sect{Counting the distinguishable checkpoint graphs}
+Fix one final cell $(G_t,H_t)$ with $j\ge2$ completed coordinates. The decoder knows the word, $d$, and every coordinate after $j$. It also knows whether $y_1=d$ was visible at $s$. Among $y_2,\ldots,y_j$, the visible coordinates at $s$ form a suffix. Call its increasing-index list $v$; values in that list may repeat. Its length determines which indices it represents. Distinct such lists give distinct $G_s$ in this cell, and equal lists give the same $G_s$, by the graph descriptor on page 2.
+
+\subhead{Lemma 1. Number of suffixes when the first coordinate is zero}
+Let $P_j(C,s)$ be the number of different visible suffixes of an arbitrary weakly increasing tuple $0\le y_2\le\cdots\le y_j\le C$. Set
+\[
+ L_k=\max\{0,\lfloor(s-a_k)/2\rfloor+1\},\qquad r_k=j-k+1 .
+\]
+Then
+\[
+ P_j(C,s)=\ind_{a_j\le s}+
+ \sum_{\substack{2\le k\le j,\ L_k\le C\\ k=2\ {\rm or}\ a_{k-1}\le s}}
+              \binom{C-L_k+r_k}{r_k}.
+\]
+\emph{Proof.} The empty suffix occurs exactly when all zero coordinates can have completed. For a nonempty suffix starting at $k$, at least its first value must reach $L_k$ to be unfinished. Every later coordinate is then unfinished because completion times strictly increase. All preceding coordinates among indices $2,\ldots,k-1$, when present, can be hidden only if $a_{k-1}\le s$; when this holds, setting the whole prefix to zero realizes it. The suffix is an arbitrary weakly increasing $r_k$-tuple in $[L_k,C]$. Stars and bars gives the summand. The length separates all these blocks.\finish
+
+\subhead{Theorem 1. Sharp checkpoint alphabet}
+For each $j\ge2$ with $B_j\ge0$ and $a_j\le t$, let
+$c_j=\min\{B_j,\lfloor(t-a_j)/2\rfloor\}$. Over all admissible $N,s,t$,
+\[
+ \boxed{\ A_N(s,t)=\max\bigl(\{1\}\cup
+ \{P_j(c_j,s):j\ge2,\ B_j\ge0,\ a_j\le t\}\bigr).\ }
+\]
+The fixed-length binary cost is $\lceil\log_2 A_N(s,t)\rceil$. In particular, a singleton alphabet requires zero transmitted bits.
+
+\emph{Lower bound.} Fix such a $j$ and one word with $m=j$. Set $d=0$ and let all $0\le y_2\le\cdots\le y_j\le c_j$ vary. These are legal inputs that have all completed by $t$. They give one final graph and the same detected history. Each of their $P_j(c_j,s)$ distinct checkpoint graphs needs a different symbol. Maximizing gives the bound. A matching encoder follows on page 4.
+
+\sect{An encoder that only reads the checkpoint}
+From $G_s$ the encoder obtains the word, the number of coordinates already completed, and every unfinished $y_i$. All previously completed indices remain complete at $t$. Testing $a_i+2y_i\le t$ on the others gives the final count $j$ and the final suffix. The encoder can therefore compute $C$ whenever $j\ge1$. It does not need the local history, the first gap, or an actual observation at $t$.
+
+For $j\le1$ send zero. For $j\ge2$, rank the visible suffix within the codebook for $d=0$ at cap $C$. Put the empty block first when present, then the nonempty blocks in increasing order of $k$. For a suffix $(v_1,\ldots,v_r)$ in block $k$, subtract $L_k$ from every entry. Add the sizes of all preceding blocks to its within-block rank
+\[
+ R=\sum_{i=1}^r\binom{v_i-L_k+i-1}{i}.
+\]
+The shifted entries plus $i-1$ form a strictly increasing $r$-subset of $\{0,\ldots,C-L_k+r-1\}$. Ordering subsets by their largest entry and proceeding recursively gives this zero-based rank [4]. Use the convention $\binom{n}{i}=0$ for $0\le n<i$.
+
+\emph{Upper bound and decoding.} A tuple allowed for its actual $d$ is also admitted by the $d=0$ codebook; this assertion concerns indices $2,\ldots,j$. Increasing $C$ can only enlarge that codebook. Since $m\ge j$ gives $C\le B_m\le B_j$ and $C\le\lfloor(t-a_j)/2\rfloor$, every symbol is below $P_j(c_j,s)$. The decoder reads $j,C$ from $G_t$ for $j\ge2$, locates the block by its offset, and inverts the rank. This recovers precisely the indices in $2,\ldots,j$ visible at $s$ and their values. It appends the final suffix, all of which was also visible at $s$. When $j\ge1$, $H_t$ supplies $d$, so index 1 is retained exactly when $a_1+2d>s$. For $j=0$ every coordinate is visible at both times. These steps recover the canonical descriptor of $G_s$ in all cases, including the empty word of timing coordinates. Together with the lower bound this proves Theorem 1.\finish
+
+\subhead{Corollary 1. When is a constant enough?}
+For a fixed $N,t$, the first admissible checkpoint with $A_N(s,t)=1$ is
+\[
+ S_N(t)=\max\bigl(\{30\}\cup\{a_j+2c_j:j\text{ as in Theorem 1},\ c_j\ge1\}\bigr).
+\]
+Every $s\ge S_N(t)$ through $t$ has the same property. Indeed, when $c_j=0$ there is only one schedule in the extremal cell. Otherwise all its suffixes are empty from $a_j+2c_j$ onwards. Before that update, schedules with last coordinate $0$ and $c_j$ and all earlier coordinates zero have distinct suffixes: the larger last value is still visible. Taking the maximum proves the criterion.\finish
+
+\subhead{Recovering the initial candidate list}
+If the recovered checkpoint has no completed coordinates, its suffix already gives the complete input. Otherwise let $\ell$ be its completed count. Read its cap $C_s$ by the rule on page 2 with $t,j$ replaced by $s,\ell$. Prepend $(d,y_2,\ldots,y_\ell)$ to the recovered unfinished suffix for every weak $(\ell-1)$-tuple in $[d,C_s]$. All such candidates have the same checkpoint and the same detected history label. Their future graph follows from $G_s$, and their later histories agree by [4, Lemma 1]. This produces exactly the original joint cell.
+
+\sect{Two numerical examples}
+\subhead{120 columns. A six-symbol code after the first collision}
+Here $t=98$, $U=88$, and only $j=2$ contributes, with $c_2=6$. At $s=78$, $y_2=0$ and $1$ have both completed. Use symbol zero for the empty suffix and symbols $1,\ldots,5$ for $y_2=2,\ldots,6$ respectively. Use zero also when $j<2$. One three-packet word with $d=0$ exhibits all six symbols at fixed final data. For that word, zero leaves the two gap vectors $(44,32)$ and $(44,34)$ possible. The other five symbols identify their inputs. Across the five three-packet word types, the ten ambiguous inputs form five pairs.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$s$ & Symbols & Bits & Joint cells & Unique inputs & Largest list\\
+\midrule
+77 & 7 & 3 & 187 & 187 & 1\\
+78 & 6 & 3 & 182 & 177 & 2\\
+80 & 5 & 3 & 172 & 162 & 3\\
+82 & 4 & 2 & 157 & 142 & 4\\
+84 & 3 & 2 & 137 & 117 & 5\\
+86 & 2 & 1 & 112 & 87 & 6\\
+88 & 1 & 0 & 82 & 52 & 7\\
+98 & 1 & 0 & 82 & 52 & 7\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\key{Table 1.} The population is 187 initial classes. Each joint cell is one exact candidate list given the full checkpoint and the final data. The code preserves every list.}
+
+\subhead{161 columns. The final cell requiring the most symbols changes}
+At $t=140$ the extremal two-gap cell has $c_2=27$; the three-gap cell has $c_3=11$. At $s=77$ they require 28 and 78 symbols. At $s=90$ they require 21 and 22. At $s=92$ they require 20 and 18. Thus the two-gap cell sets the worst case from $s=92$ until both cells require only one symbol at $s=130$. In particular the three-gap cell has already dropped to one at $s=120$, when six symbols are still needed across the ring.
+
+For example, at $s=92$, an unfinished $y_2$ must be at least 9. For $j=3$, both retained values can then be chosen in $[9,11]$ in six ways. If $y_2$ has completed, the retained $y_3$ can take any of twelve values in $[0,11]$, since $a_3=98$. This gives $6+12=18$. In the two-gap cell the empty suffix and $y_2=9,\ldots,27$ give $1+19=20$. Figure 1 gives both complete curves on the interval of transition.
+
+\sect{Reproducibility and references}
+\subhead{What the finite checks compare}
+All allowed initial word orbits and gap vectors are enumerated on six rings with $N=76,108,109,120,141,147$. The checker evolves cyclic arrays from update zero by the synchronous lane rule. It canonicalizes both orientations, every rotation and all six lane renamings, and compares the observed window-history partition with the finite history labels. These representations use the earlier GST graph and observation theorems [1--3].
+
+For every sampled $s\le t$, the checker groups inputs by their final graph and observed history, counts the distinct actual checkpoint arrays within each group, and compares the largest count with Theorem 1. It calls the encoder on the canonical array at $s$ alone and compares every decoded descriptor with the one read from the true checkpoint. For all $30\le s\le98$ on the 120-column ring with $t=98$, it additionally compares every decoded list of initial classes as a set with the list from direct grouping.
+
+\input{coverage.tex}
+At $N=161$ a separate control evolves all 106 inputs of the two extremal final cells in Figure 1, at every checkpoint $30,\ldots,140$. Fifteen full 52,320-vertex adjacency graphs are separately built, relabelled and read at $N=120$. Weak tuples with $2\le j\le8$ and $0\le C\le5$ also test the block formula against direct projection at every tested completion boundary.
+
+\texttt{python -B check.py} regenerates one JSON and two timeline CSVs and requires byte-for-byte agreement. The packaged checks exercise finite populations. The arbitrary-$N$ proofs use the prior structural and observation classifications. Independent verification remains open.
+
+\subhead{References}
+{\small\setlength\parskip{4pt}
+[1] Okino, K. (2026). Generative Structural Theory v3.0 --- Predicting Global States from Local Observations in a Rewiring Graph. SD Lab LLC. \bref{10.5281/zenodo.25053174}{DOI 10.5281/zenodo.25053174}
+
+[2] Okino, K. (2026). Generative Structural Theory v3.1 --- Persistent Global Ambiguity under Local Observation. SD Lab LLC. \bref{10.5281/zenodo.25053238}{DOI 10.5281/zenodo.25053238}
+
+[3] Okino, K. (2026). Generative Structural Theory v3.2 --- Recovering Local Observation Histories from a Global Snapshot. SD Lab LLC. \bref{10.5281/zenodo.25053272}{DOI 10.5281/zenodo.25053272}
+
+[4] Okino, K. (2026). Generative Structural Theory v3.3 --- One Global Checkpoint for Recovering the Initial Graph. SD Lab LLC. \bref{10.5281/zenodo.25053307}{DOI 10.5281/zenodo.25053307}
+
+[5] Witsenhausen, H. (1976). The zero-error side information problem and chromatic numbers (Corresp.). \emph{IEEE Transactions on Information Theory}, 22(5), 592--593.\\ \bref{10.1109/TIT.1976.1055607}{\nolinkurl{https://doi.org/10.1109/TIT.1976.1055607}}
+}
+\end{document}
