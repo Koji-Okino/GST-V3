@@ -134,7 +134,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
-          python-version: ${{ contains(fromJSON('["v3.11","v3.12","v3.13","v3.14","v3.15","v3.16","v3.17","v3.18","v3.19","v3.20","v3.21","v3.22","v3.23","v3.24","v3.25","v3.26","v3.27","v3.28","v3.29","v3.30","v3.31","v3.32","v3.33","v3.34","v3.35","v3.36","v3.37","v3.38","v3.39","v3.40","v3.41","v3.42","v3.43","v3.44","v3.45","v3.46","v3.47","v3.48","v3.49","v3.50","v3.51","v3.52","v3.53","v3.54","v3.55","v3.56","v3.57","v3.58","v3.59","v3.60","v3.61","v3.62","v3.63","v3.64","v3.65","v3.66","v3.67","v3.68","v3.69","v3.70","v3.71","v3.72","v3.73","v3.74","v3.75","v3.76","v3.77","v3.78","v3.79","v3.80","v3.81","v3.82","v3.83","v3.84","v3.85","v3.86","v3.87","v3.88","v3.89","v3.90"]'), matrix.version) && '3.12.16' || '3.12' }}
+          python-version: ${{ contains(fromJSON('["v3.0","v3.1","v3.2","v3.3","v3.4","v3.5","v3.6","v3.7","v3.8","v3.9","v3.10","v3.11","v3.12","v3.13","v3.14","v3.15","v3.16","v3.17","v3.18","v3.19","v3.20","v3.21","v3.22","v3.23","v3.24","v3.25","v3.26","v3.27","v3.28","v3.29","v3.30","v3.31","v3.32","v3.33","v3.34","v3.35","v3.36","v3.37","v3.38","v3.39","v3.40","v3.41","v3.42","v3.43","v3.44","v3.45","v3.46","v3.47","v3.48","v3.49","v3.50","v3.51","v3.52","v3.53","v3.54","v3.55","v3.56","v3.57","v3.58","v3.59","v3.60","v3.61","v3.62","v3.63","v3.64","v3.65","v3.66","v3.67","v3.68","v3.69","v3.70","v3.71","v3.72","v3.73","v3.74","v3.75","v3.76","v3.77","v3.78","v3.79","v3.80","v3.81","v3.82","v3.83","v3.84","v3.85","v3.86","v3.87","v3.88","v3.89","v3.90"]'), matrix.version) && '3.12.16' || '3.12' }}
 
       - name: Install dependencies
         run: |
@@ -185,6 +185,182 @@ jobs:
         run: |
           set -euo pipefail
           case "$GST_VERSION" in
+            v3.0)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              unset PYTHONOPTIMIZE
+              export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+              python -B forecast.py
+              python -B forecast.py 120 20 30 55 56 75 98
+              python -B check.py
+              python -B seeds.py
+              cp -a . "$out/copy"
+              (cd "$out/copy" && python -B plot.py && sha256sum -c SHA256SUMS.txt)
+              echo "PASS plot.py and original digest comparison"
+              ;;
+            v3.1)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              unset PYTHONOPTIMIZE
+              export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+              python -B check.py
+              python -B forecast.py 120 44
+              python -B forecast.py 120 44 --different --times 31 76 78 88 98
+              cp -a . "$out/copy"
+              (cd "$out/copy" && python -B plot.py && sha256sum -c SHA256SUMS.txt)
+              echo "PASS plot.py and original digest comparison"
+              ;;
+            v3.2)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              unset PYTHONOPTIMIZE
+              export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+              python -B inverse.py --time 98
+              python -B check.py
+              cp -a . "$out/copy"
+              (cd "$out/copy" && python -B matrix_figure.py && sha256sum -c SHA256SUMS.txt)
+              echo "PASS matrix_figure.py and original digest comparison"
+              ;;
+            v3.3)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              unset PYTHONOPTIMIZE
+              export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+              python -B checkpoint.py
+              python -B check.py
+              cp -a . "$out/copy"
+              (cd "$out/copy" && python -B make_figure.py && sha256sum -c SHA256SUMS.txt)
+              echo "PASS make_figure.py and original digest comparison"
+              ;;
+            v3.4)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              unset PYTHONOPTIMIZE
+              export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+              python -B check.py
+              cp -a . "$out/copy"
+              (cd "$out/copy" && python -B make_figure.py && sha256sum -c SHA256SUMS.txt)
+              echo "PASS make_figure.py and original digest comparison"
+              ;;
+            v3.5)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              unset PYTHONOPTIMIZE
+              export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+              python -B check.py
+              cp -a . "$out/copy"
+              (cd "$out/copy" && python -B make_figure.py && sha256sum -c SHA256SUMS.txt)
+              echo "PASS make_figure.py and original digest comparison"
+              ;;
+            v3.6)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              unset PYTHONOPTIMIZE
+              export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+              python -B check.py
+              python -B check_scope.py
+              cp -a . "$out/copy"
+              (cd "$out/copy" && python -B make_figure.py && sha256sum -c SHA256SUMS.txt)
+              echo "PASS make_figure.py and original digest comparison"
+              ;;
+            v3.7)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              unset PYTHONOPTIMIZE
+              export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+              python -B build_evidence.py > "$out/check.log"
+              cmp reproduction/build_evidence.py.log "$out/check.log"
+              echo "PASS build_evidence.py"
+              python -B verify_certificate.py > "$out/check.log"
+              cmp reproduction/verify_certificate.py.log "$out/check.log"
+              echo "PASS verify_certificate.py"
+              python -B check.py > "$out/check.log"
+              cmp reproduction/check.py.log "$out/check.log"
+              echo "PASS check.py"
+              python -B make_tables.py > "$out/check.log"
+              cmp reproduction/make_tables.py.log "$out/check.log"
+              echo "PASS make_tables.py"
+              ;;
+            v3.8)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              unset PYTHONOPTIMIZE
+              export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+              python -B build_evidence.py > "$out/check.log"
+              cmp reproduction/build_evidence.py.log "$out/check.log"
+              echo "PASS build_evidence.py"
+              python -B verify.py > "$out/check.log"
+              cmp reproduction/verify.py.log "$out/check.log"
+              echo "PASS verify.py"
+              python -B check.py > "$out/check.log"
+              cmp reproduction/check.py.log "$out/check.log"
+              echo "PASS check.py"
+              python -B make_tables.py > "$out/check.log"
+              cmp reproduction/make_tables.py.log "$out/check.log"
+              echo "PASS make_tables.py"
+              cp -a . "$out/copy"
+              (cd "$out/copy" && python -B reproduction/table_controls.py)
+              cmp reproduction/table_controls.json "$out/copy/reproduction/table_controls.json"
+              echo "PASS table_controls"
+              ;;
+            v3.9)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              unset PYTHONOPTIMIZE
+              export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+              python -B build_evidence.py > "$out/check.log"
+              cmp reproduction/build_evidence.py.log "$out/check.log"
+              echo "PASS build_evidence.py"
+              python -B verify.py > "$out/check.log"
+              cmp reproduction/verify.py.log "$out/check.log"
+              echo "PASS verify.py"
+              python -B check.py > "$out/check.log"
+              cmp reproduction/check.py.log "$out/check.log"
+              echo "PASS check.py"
+              python -B make_tables.py > "$out/check.log"
+              cmp reproduction/make_tables.py.log "$out/check.log"
+              echo "PASS make_tables.py"
+              cp -a . "$out/copy"
+              (cd "$out/copy" && python -B reproduction/run_release_checks.py)
+              for f in build_evidence.py verify.py make_tables.py; do
+                cmp "reproduction/release_$f.log" "$out/copy/reproduction/release_$f.log"
+              done
+              python -B - "$out/copy/reproduction/release_check_summary.json" <<'PY_RELEASE'
+          import json, sys
+          from pathlib import Path
+          def stable(path):
+              obj = json.loads(Path(path).read_text())
+              for row in obj["runs"]:
+                  row.pop("elapsed_seconds")
+                  row.pop("peak_rss_bytes")
+              return obj
+          assert stable(sys.argv[1]) == stable("reproduction/release_check_summary.json")
+          print("PASS additional release checks")
+          PY_RELEASE
+              ;;
+            v3.10)
+              out=$(mktemp -d)
+              trap 'rm -rf "$out"' EXIT
+              unset PYTHONOPTIMIZE
+              export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+              python -B build_evidence.py > "$out/check.log"
+              cmp reproduction/build_evidence.py.log "$out/check.log"
+              echo "PASS build_evidence.py"
+              python -B verify.py > "$out/check.log"
+              cmp reproduction/verify.py.log "$out/check.log"
+              echo "PASS verify.py"
+              python -B check.py > "$out/check.log"
+              cmp reproduction/check.py.log "$out/check.log"
+              echo "PASS check.py"
+              python -B make_tables.py > "$out/check.log"
+              cmp reproduction/make_tables.py.log "$out/check.log"
+              echo "PASS make_tables.py"
+              cp -a . "$out/copy"
+              (cd "$out/copy" && python -B reproduction/proof_details.py) > "$out/check.log"
+              cmp reproduction/proof_details.py.log "$out/check.log"
+              cmp reproduction/proof_details.json "$out/copy/reproduction/proof_details.json"
+              echo "PASS proof_details"
+              ;;
             v3.11)
               out=$(mktemp -d)
               trap 'rm -rf "$out"' EXIT
@@ -1084,11 +1260,36 @@ jobs:
           n = int(os.environ["GST_VERSION"][3:])
           path = Path("GST_v3.%d_EN.pdf" % n)
           pages, digest = expected[n]
+          # v3.11 has two archived final layouts. Allow the earlier release
+          # only with its exact, previously verified SHA-256 manifest.
+          if n == 11 and hashlib.sha256(Path("SHA256SUMS.txt").read_bytes()).hexdigest() == "51b081b7e11e7f952273da804a869b0366787681ffdc1d8ffe584396061e918b":
+              digest = "c7a1b683644a1353a460bff8b131ae75fb0374d0a4094897a31826210be8705d"
           assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
           with fitz.open(path) as doc:
               assert len(doc) == pages
           print("Archived PDF SHA-256 and page count matched (%d pages)" % pages)
           PY_PDF
+              ;;
+          esac
+
+          case "$GST_VERSION" in
+            v3.0|v3.1|v3.2|v3.3|v3.4|v3.5|v3.6|v3.7|v3.8|v3.9|v3.10)
+              python -B - <<'PY_PDF'
+          import os, hashlib
+          from pathlib import Path
+          import fitz
+          n = int(os.environ["GST_VERSION"][3:])
+          expected = {0: 8, 1: 8, 2: 7, 3: 6, 4: 6, 5: 7, 6: 8, 7: 8, 8: 7, 9: 7, 10: 6}
+          paths = list(Path('.').glob('GST_v3.%d_EN.pdf' % n)) + list(Path('.').glob('GST_v3.%d_research_draft_*_EN.pdf' % n))
+          assert len(paths) == 1, paths
+          pdf = paths[0]
+          manifest = dict((line.split(maxsplit=1)[1].lstrip('*'), line.split(maxsplit=1)[0]) for line in Path('SHA256SUMS.txt').read_text().splitlines() if line.strip())
+          assert hashlib.sha256(pdf.read_bytes()).hexdigest() == manifest[pdf.name]
+          with fitz.open(pdf) as doc:
+              assert len(doc) == expected[n]
+          print("Archived PDF SHA-256 and page count matched (%d pages)" % expected[n])
+          PY_PDF
+              sha256sum -c SHA256SUMS.txt
               ;;
           esac
 
