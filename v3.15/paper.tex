@@ -1,0 +1,349 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}
+\definecolor{fog}{HTML}{EDF5F4}\definecolor{clay}{HTML}{964326}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.15 — 2,288,053,248 Reduced Minimum Witness Covers for Optimal Prefix Reads},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25107704},pdfkeywords={Checkpoint compression, Prefix codes, Set cover, Hitting set, Exact enumeration, Proof certificate}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.15}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 13 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.07}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\F}{\mathcal F}\newcommand{\A}{\mathcal A}\newcommand{\B}{\mathcal B}
+\newcommand{\I}{\mathcal I}\newcommand{\K}{\mathcal K}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\R}{\mathcal R}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\cut}[1]{\mathcal D(#1)}
+\newcommand{\rowname}[1]{\mathsf{#1}}
+\begin{document}
+\pdfbookmark[1]{Overview}{overview}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.15\par}
+{\sffamily\bfseries\color{ink}\fontsize{22}{25}\selectfont
+2,288,053,248 Reduced Minimum\\Witness Covers for Optimal Prefix Reads\par}
+\vspace{6pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}
+{\par\small\sffamily \bref{10.5281/zenodo.25107704}\par}
+
+\subhead{Abstract}
+How much freedom remains once a collection of checkpoint records has minimum size? We study the 140 distinct nonsingleton decoder cells on the 45-state layer of the separated GST family. The two query bounds are 38 cells at arbitrary finite record length and 37 cells at six bits.
+
+A record is described by the cells where it fails to attain the optimal prefix length. We call a cover reduced if no record can be replaced by one with a strictly smaller violation set under inclusion. We count unordered families of these sets. Different label assignments with the same sets count once.
+
+\panel{\key{Exact results on the specified layer}\par\smallskip
+\centering
+\begin{tabular}{@{}lrr@{}}\toprule
+Quantity & Any finite length & Six bits\\\midrule
+Minimum records [4] & 66 & 65\\
+Reduced minimum profiles & \textbf{2,288,053,248} & \textbf{2,288,053,248}\\
+Violation sets in every reduced minimum profile & 49 & 48\\
+Least total violations at minimum size & \textbf{216} & \textbf{215}\\
+Profiles attaining that total & 49,152 & 49,152\\
+Maximum records retained from v3.13 & 65 & 64\\\bottomrule
+\end{tabular}\par\smallskip
+\raggedright The first numerical column also holds at every fixed length of at least seven bits. The total-violation and retention optima allow arbitrary records.}
+
+A local classification gives 36 groups of choices. Their product has more than a trillion candidates. Among compatible queries, 49 maximal failure sets suffice to describe every exclusion. Exactly 23 tests are necessary and sufficient to decide coverage on this product. Two dynamic programs and an inclusion--exclusion calculation agree.
+
+The minimum-size cover can retain all but seven of the original 72 records. The retained subset is unique. One new record suffices. Three independent binary choices give the eight possible violation sets of minimum size for this record.
+
+\subhead{Scope}
+The archive supplies labels, indexing software and two new clausal refutations. The analysis uses the earlier GST structural classification. The computations are author-side checks. Independent scientific verification remains open.
+
+\sect{Records, profiles and the inherited minimum}
+For rings of 155 or 156 columns at storage times 62 or 63, the separated construction of [1--4] gives the following finite problem in each fixed canonical word. Let
+\[
+ X=\{(\bot,a,b):0\le a\le b\le8\},\qquad |X|=45.
+\]
+Order these integer pairs lexicographically. Take the distinct nonsingleton rows and triangles
+\[
+ R_{b,c,d}=\{(\bot,a,b):d\le a\le c\},\qquad
+ T_{c,d}=\{(\bot,a,b):d\le a\le b\le c\}
+\]
+with $0\le d\le\min(c,4)$ and $c\le8$, and $c\le b\le8$ for rows. The 110 rows and 30 triangles form $\F$. Sort by size, then by increasing state lists in lexicographic order. All IDs start at zero. Cell 139 is $X$.
+
+\subhead{The object being counted}
+An $L$-bit record is an injection $f:X\to\{0,\ldots,2^L-1\}$. Read low bits first. For each cell $C$ put $\beta_C=\lceil\log_2 |C|\rceil$. A record solves a query $S\subseteq\F$ if $S\cap V(f)=\varnothing$, where
+\[
+ V(f)=\{C\in\F: f\bmod 2^{\beta_C}\text{ is not injective on } C\}.
+\]
+A query is compatible if some record in the regime solves it. A fixed collection must supply one member solving the entire query for every compatible $S$ within the bound. The choice may depend on $S$. We charge one unit per record.
+
+A profile is the unordered family of violation sets. In a minimum cover no two of them are comparable, even by equality, since one record could be discarded. A record is \emph{reduced} if no attainable violation set is a proper subset of its own. Replacing a record by a stronger one preserves coverage. Repeating this operation terminates and preserves the number of records in any minimum cover. Distinct records cannot collapse during the process.
+
+\subhead{Theorem 1. Classification up to reduction}
+There are exactly $2{,}288{,}053{,}248$ reduced minimum profiles in each regime. Sections 2--6 give a finite parametrization and a test for membership. Every minimum cover reduces to at least one of these profiles. No uniqueness of reduction is assumed.
+
+\subhead{Transfer between the two lengths}
+Removing $X$ from a smallest 38-cell obstruction gives a compatible query whose witnesses must violate $X$ [3]. Conversely, adjoining $X$ to a compatible six-bit query of size at most 37 gives a compatible query of size at most 38. Any witness for it is injective in the first six bits. Thus at least 65 of the 66 records must satisfy $X$ [4]. The remaining record violates only $X$ by Section 2.
+
+Deleting $\{X\}$ gives a six-bit profile. To reverse the map, add record 20 [2--4], which solves every query omitting $X$. Any strengthening of a record satisfying $X$ still satisfies $X$ and truncates to six bits. Hence reduction is preserved in both directions. Padding with high zeros realizes each fixed length $L\ge7$.
+
+\sect{What equality in the lower bound forces}
+Let $\A$ consist of the 204 smallest arbitrary-length obstructions in [3]. They all have size 38. At size at most 38 every other query is compatible. Write $M=\bigcap\A$ and $U=\bigcup\A$, with sizes 30 and 49. Put
+\[
+\begin{aligned}
+I&=\{1,8,9,30,45,51,56,75,95,100,104,107,125,126,127,128,129,134,135,136,139\},\\
+J&=\{11,12,13,61,62,79,96\},\quad B=I\cup J,\quad Z=U\setminus B.
+\end{aligned}
+\]
+Thus $M=B\cup\{38,66\}$, $|B|=28$ and $|Z|=21$. We recall the equality conditions of [4]. The earlier tests and certificates are included in \texttt{previous/}.
+
+\subhead{Records violating a cell of the base}
+Classify records by $V(f)\cap B$. For $k\in B$ and $A\in\A$, every solution of $A\setminus\{k\}$ lies in class $\{k\}$, since otherwise it would solve $A$. Every one-cell extension still omitting $k$ is compatible. A unique solution in the cover must therefore solve $\F\setminus\{k\}$.
+
+For $i\in I$ one record is necessary. For $k\in J$, $\F\setminus\{k\}$ is incompatible, so at least two records must solve \emph{each} deletion $A\setminus\{k\}$. For $k=61,62$ put $x=k-28$. The family
+\[
+ (U\setminus\{k\})\cup\{x\}
+\]
+is incompatible [4]. If there were only two records in the class, both would solve $U\setminus\{k\}$ and violate $x$, leaving a compatible extension uncovered. Thus each of these classes needs three.
+
+\subhead{Records satisfying the base}
+The 29 queries $Q_0,\ldots,Q_{28}$ in [4] all contain $B$. The file \texttt{probes.json} lists the cells added to $B$. The first 23 form separate groups. The last six form triples $(23,24,25)$ and $(26,27,28)$. Different groups cannot share a record. Neither triple has a joint solution. For $i=4,10$ there are compatible extensions by every cell outside
+\[
+ H_4=\{113,116\},\qquad H_{10}=\{2,15,101,110\},
+\]
+but no solution of their union $\F\setminus H_i$. Each of these two groups needs two records solving its original query. Thus the empty class needs $23+2+2+2=29$ records.
+
+\panel{\key{Equality.} The lower bounds sum to $21+10+6+29=66$. Every class and every group attains its own bound. In particular the 21 singleton violations $\{i\}$ for $i\in I$ are forced. No record violates two cells of $B$.}
+
+For $k\in J\setminus\{61,62\}$ both records solve every $A\setminus\{k\}$, so both solve $U\setminus\{k\}$. Their violation sets meet only in $k$, by the one-cell extensions. Similarly the two records for $Q_i$, $i=4,10$, have intersection of violations contained in $H_i$.
+
+\sect{Separating the two classes of size three}
+Fix $k=61$ or 62 and write $x=k-28$. Of the three records in class $\{k\}$, at least two must satisfy $x$. Otherwise a single record would solve every $(A\setminus\{k\})\cup\{x\}$ and hence their incompatible union. For two such records let $P$ and $R$ be the intersections of their violation sets with $Z$. Both are nonempty. If either were empty, the corresponding record would solve the incompatible family $(U\setminus\{k\})\cup\{x\}$ of Section 2. No $A\in\A$ meets both, since at least two of the three records must solve $A\setminus\{k\}$.
+
+\subhead{An intersection calculation on 21 cells}
+For $S\subseteq Z$, define $S^\perp$ to be the cells of $Z$ that never occur together with any member of $S$ in an $A\in\A$. The relation is symmetric. Thus $R\subseteq P^\perp$ and $P\subseteq P^{\perp\perp}$. Every possible pair is contained in a pair $(D,D^\perp)$ with $D=D^{\perp\perp}$. Indeed take $D=P^{\perp\perp}$, using $P^{\perp\perp\perp}=P^\perp$.
+
+Intersecting the 21 single-cell neighbourhoods in every possible combination, including the empty intersection $Z$, gives 32 distinct closed sides. A record confined to side $D$ and satisfying $x$ must solve
+\[
+ (U\setminus(\{k\}\cup D))\cup\{x\}.
+\]
+The local certificate in Section 8 rules this out for nine listed sides when $k=61$ and fourteen when $k=62$, as well as every subset of each such side. After deleting a pair if either side is excluded, the following possibilities remain up to reversal. The excluded sides are in \texttt{data/excluded.json}.
+
+\begin{center}\small
+\begin{tabular}{cll}\toprule
+$k$ & First side & Second side\\\midrule
+61 & $\{3\}$ & $\{16,64,78,109\}$\\
+61 & $\{3,64\}$ & $\{16,78\}$\\
+61 & $\{3,78\}$ & $\{16,64\}$\\
+61 & $\{3,64,78,109\}$ & $\{16\}$\\\midrule
+62 & $\{3,16,18,101,110\}$ & $\{64,78,109\}$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{Three separate roles}
+For each $k$, enlarge each column to the union of its sides, denoted $D_a,D_b$. A record in role $r=a,b$ must solve $(U\setminus(\{k\}\cup D_r))\cup\{x\}$. The complete lists in Section 4 force violations of 3 and 16 respectively at $k=61$, and of 18 and both 64 and 78 respectively at $k=62$.
+
+Whenever $A$ contains a forced violation of either record other than $k$, the third record must solve $A\setminus\{k\}$. The union of these requirements is $U\setminus\{61,64,78,109\}$ at 61 and $U\setminus\{62\}$ at 62. These define role $c$. Its list forces a violation of $x$. Hence exactly two records satisfy $x$ and their roles are unambiguous.
+
+\sect{From local lists to a finite product}
+For a requirement $S$, let $L(S)$ contain every inclusion-minimal attainable violation set disjoint from $S$. Any strengthening of a record solving $S$ also solves $S$. Consequently local minimality here is precisely minimality among all records. Each entry has an explicit injective labeling. Section 8 certifies that every record solving $S$ contains a listed violation set.
+
+\subhead{The 40 lists}
+Five requirements are $U\setminus\{k\}$ for the two-record classes of Section 2. Six are the three roles for each $k$ in Section 3. The remaining 29 are the queries $Q_i$. There are 213 entries and 201 distinct sets. Their labels follow the 21 forced singletons in \texttt{data/records.json}. The indices in \texttt{data/lists.json} refer to this dictionary of 222 records.
+
+\begin{center}\small
+\begin{tabular}{ll}\toprule
+Role & Complete list, with alternatives stated explicitly\\\midrule
+$61a,\ 61b,\ 61c$ & $\{3,61\},\ \{16,61\},\ \{33,61\}$ respectively\\
+$62a$ & $\{6,18,19,41,62,67\}\cup\{p,q,r\}$\\
+ & $p\in\{5,63\},\ q\in\{27,72\},\ r\in\{28,73\}$\\
+$62b$ & $\{41,43,62,64,67,69,78\}$\\
+$62c$ & $\{34,62\}$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{Combining entries}
+For a two-record class $k$ keep each unordered pair with intersection $\{k\}$. For $Q_4,Q_{10}$ keep pairs with intersection contained in $H_4,H_{10}$ respectively. For each triple take the union of its three lists without duplicates and keep each unordered pair covering the triple. All other roles or queries use one list entry. Call the triple groups $T_0,T_1$ in order.
+
+The 36 groups have 329 options involving 193 distinct sets. No set occurs in two different groups. Thus different tuples give different profiles, including in groups choosing an unordered pair. The 21 one-option groups and the singleton violations fix 47 records. The remaining 15 groups choose 19 records.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+Group & $T_0$ & $Q_{22}$ & $T_1$ & $Q_4$ & $Q_{21}$ & $Q_{11}$ & $Q_{13}$ & $Q_{14}$\\
+Options & 6&5&56&185&5&2&10&2\\
+Used in solutions &5&5&56&16&5&2&2&2\\\midrule
+Group & $Q_{16}$ & $Q_{19}$ & $J_{79}$ & $J_{62a}$ & $Q_7$ & $Q_{18}$ & $Q_{20}$ &\\
+Options &2&4&2&8&2&13&6&\\
+Used in solutions &2&4&2&8&2&13&6&\\\bottomrule
+\end{tabular}
+\end{center}
+The option counts multiply to $1{,}241{,}210{,}880{,}000$. Every reduced minimum cover belongs to this product. The next step determines which tuples actually cover all compatible queries.
+
+\sect{A sharp test of coverage on the product}
+For each group $g$ let $\Omega_g$ be its options. An option $t$ is a set of one or two violation sets. For a query $S$ put
+\[
+ D_g(S)=\{t\in\Omega_g:\ V\cap S\ne\varnothing\text{ for all } V\in t\}.
+\]
+The candidates that fail $S$ form the product $\cut S=\prod_g D_g(S)$ if $I\subseteq S$, and the empty set otherwise. Indeed any missing $i\in I$ gives a singleton witness. We need only consider $S=I\cup Y$ with $|Y|\le17$, $Y\cap I=\varnothing$ and $S\notin\A$. This is a hitting-set formulation [5].
+
+\subhead{Theorem 2. Forty-nine maximal failure sets and 23 tests}
+There are 49 distinct inclusion-maximal nonempty failure sets of compatible queries on the product. The smallest fixed set of compatible queries that recognizes all covers in the product has size 23. This bound applies after the local restrictions of Section 4.
+
+\subhead{Completeness}
+The 49 queries $P_j$ of \texttt{data/tests.json} each have 38 cells and are outside $\A$. All their failure sets are nonempty and pairwise incomparable. For nonempty products, inclusion is equivalent to inclusion in each coordinate. The global certificate in Section 8 excludes the existence of a compatible $S$ with nonempty failure set and
+\[
+   \text{for every }j,\quad
+   \text{some }g\text{ has }D_g(S)\setminus D_g(P_j)\ne\varnothing.
+\]
+Thus every nonempty failure set is contained in a listed one. Incomparability proves maximality and completeness.
+
+\subhead{Necessity}
+For each candidate let its mask be the set of listed queries it fails. Starting with all 49 indices, intersect with the failures of each successive option. Retaining multiplicities gives 175,926 distinct final masks, including the empty one. Exactly 23 singleton masks occur. Their indices are
+\[
+\begin{gathered}
+ 0,1,3,8,10,12,16,17,18,19,20,22,23,\\
+ 29,31,32,36,37,38,39,40,45,48.
+\end{gathered}
+\]
+Every nonempty mask meets this set, so these 23 tests suffice. For each singleton mask choose one candidate realizing it. Any compatible query rejecting that candidate has its failure set contained in the unique listed failure set containing the candidate. It therefore cannot reject a candidate chosen for another singleton. Even tests outside the list require at least 23 queries.\finish
+
+At six bits remove $X$ from each test and its exceptional record from each profile. A six-bit query pulls back to its union with $\{X\}$. Consequently the nonempty failure sets are the same in both regimes.
+
+\sect{Counting profiles and minimizing total violations}
+Let $L(t)$ denote the mask of listed tests failed by an option $t$. After the first $i$ groups the remaining failures are the intersection of these masks. Each step replaces a state $D$ by $D\cap L(t)$ for each option, adding the multiplicity of the state. Only the empty mask after the last group gives a cover. The resulting count is $2{,}288{,}053{,}248$.
+
+\subhead{A second calculation}
+For an option let $w(t)$ be the sum of its violation set sizes and $r(t)$ the number of its sets in the old collection of [3]. The old sets are distinct. Give a profile weight $z^w u^r$, including the 21 forced singletons. For the 15 variable groups in the order of Section 4, compute suffix polynomials
+\[
+ P_i(D)=\sum_{t\in\Omega_i}z^{w(t)}u^{r(t)}P_{i+1}(D\cap L(t)).
+\]
+At the end use zero for nonempty $D$ and the monomial of the 47 fixed records for empty $D$. All 47 fail all 49 tests. A state has value zero as soon as one remaining failure cannot be repaired by any option of any later group. Evaluation at $(1,1)$ agrees with the forward count. The two computations use the same test data.
+
+A further check uses inclusion--exclusion on the 23 essential tests. For a subset of tests, intersect their failing options within each group, then multiply the resulting group polynomials. Merging identical intersections leaves 8,676 terms with nonzero signed multiplicity. Their sum gives the same 408 nonzero coefficients.
+
+Exactly 139 violation sets occur in some reduced minimum profile. Of these, 49 occur in every such profile. The five groups $J_{79},J_{62a},Q_7,Q_{18},Q_{20}$ leave the failure mask unchanged for every option. They contribute a factor $2\cdot8\cdot2\cdot13\cdot6=2{,}496$ to the count. The remaining factor is 916,688. This completes Theorem 1.\finish
+
+\subhead{Theorem 3. A secondary minimum over all covers of minimum size}
+Let $W=\sum_f |V(f)|$. Each cell contributes once per record violating it. The range below refers to reduced profiles.
+
+\begin{center}
+\begin{tabular}{lrr}\toprule
+Statistic & Any finite length & Six bits\\\midrule
+Range of $W$ after reduction & 216--251 & 215--250\\
+Profiles with the least $W$ & 49,152 & 49,152\\
+Largest old overlap at that minimum & 52 & 51\\
+Profiles attaining both & 512 & 512\\\bottomrule
+\end{tabular}
+\end{center}
+
+The least exponent of $z$ is 216 and its coefficients sum to 49,152. Every strict reduction lowers $W$, so this minimum and the count of profiles attaining it apply even when reduction is not required. Removing $\{X\}$ lowers both exponents by one. All exponents and coefficients are in \texttt{data/profiles.json}.\finish
+
+The v3.14 example has $W=237$. Its zero-based index here is 580,748,061. To recover a profile, visit options in dictionary order and subtract whole branch counts until the requested index lies in the next branch. The same rule applies to a fixed total by extracting the required coefficient.
+
+\sect{Retaining the original records}
+\subhead{Theorem 4. One new record is sufficient and necessary}
+A cover of size 66 can retain 65 of the 72 records of [3]. The retained set is unique. At six bits the maximum is 64 of the 71 eligible records. With maximum retention, the smallest possible $W$ is 434 or 433 respectively. Exactly eight profiles attain that secondary bound in either regime.
+
+\subhead{Which records can survive?}
+Every record in an arbitrary minimum cover can be strengthened as part of a reduction of the whole cover. Its violation set must therefore contain at least one of the 139 sets occurring in a reduced minimum profile. Testing containment excludes exactly the following old indices.
+\[
+ \boxed{23,\ 42,\ 43,\ 50,\ 52,\ 58,\ 67}
+\]
+Each remaining record contains exactly one eligible set, and the 65 images are distinct. The seven exclusions prove the upper bound on retention and force the retained subset at equality.
+
+\subhead{The missing queries}
+Take those 65 original records. A query fails them all exactly when it hits their 65 violation sets. The 21 singleton edges force $I$. Branch on a vertex of a shortest remaining edge, either taking it and deleting all hit edges, or excluding it from every edge. Remove duplicates and supersets. These branches are disjoint. The minimum residual size is 17 with 240 minimizers. Adding $I$ gives the 204 members of $\A$ and precisely 36 compatible queries. There are no smaller failures.
+
+The union of these 36 queries is the 44-cell requirement
+\[
+ S_*=(U\setminus\{62,3,16,18,101,110\})\cup\{34\}.
+\]
+Thus an arbitrary new record works \emph{if and only if} it solves $S_*$. This is the requirement for role $62a$. Its 44 cells combine the demands on one record. Each query still has at most 38 cells. The new record may itself be reducible.
+
+\panel{\key{Eight best replacements.} Each of the following sets occurs, and every solution of $S_*$ contains at least one of them.
+\[
+ \{6,18,19,41,62,67\}\cup\{p,q,r\},\qquad
+ p\in\{5,63\},\quad q\in\{27,72\},\quad r\in\{28,73\}.
+\]
+They are the vertices of a three-dimensional cube under single substitutions of violation cells.}
+
+The retained records contribute 425 violations. Nine more are necessary and sufficient. At six bits $X$ is automatically satisfied, so deleting record 20 gives the stated correspondence.\finish
+
+\subhead{If every retained record must already be reduced}
+Exactly 57 old sets occur among the 139. All 57 can be retained together. There are 1,872 reduced profiles with this overlap. Their minimum total is 231, attained by 192 profiles. Each shared set can use its original labels. At longer fixed lengths we count retention after padding with high zeros. The corresponding six-bit overlap is 56.
+
+\sect{Two certificates of completeness}
+\subhead{Local lists and exclusions}
+The local formula asks for a counterexample to at least one of 63 assertions. Each of the 23 excluded sides in Section 3 asks for a solution of its forbidden requirement. Each of the 40 list tests asks for a solution of $S$ whose violation set contains no member of $L(S)$. All requirements contain $I$, hence $X$. It suffices to use six bits.
+
+For a pair of states let $E^h_{uv}$ denote agreement in its first $h$ bits. The structural clauses of [4] enforce equivalence and refinement. At depth zero all agree. At and after the earliest separation required by $I$, equality is false. For $u<v<w$ at depth $h$ impose
+\[
+ E^{h-1}_{uv}\land E^{h-1}_{uw}
+ \Longrightarrow E^h_{uv}\lor E^h_{uw}\lor E^h_{vw}.
+\]
+This permits at most two children per parent class. Assigning distinct child bits realizes the relations. The last split uses 617 clauses and all states separate at depth six. A gate $z_c$ for $c\notin I$ implies all separations needed by cell $c$.
+
+Require at least one test selector. For a selected test enforce $z_c$ for $c\in S\setminus I$. For each entry $V$ of a selected list also enforce $\bigvee_{c\in V}z_c$. This requires the proposed witness to satisfy some cell of $V$, so its violation set cannot contain $V$. Conversely any counterexample supplies the gates for its satisfied cells. Incompatibility of the formula, together with the exhibited antichains, proves the lists exact.
+
+\subhead{Global test}
+Boolean variables choose $Y\subseteq\F\setminus I$. A forward sequential counter bounds $|Y|$ by 17. Forbid containing $A\setminus I$ for each $A\in\A$. A record flag implies a chosen cell of its violation set. An option flag implies all its record flags. Require a flag in every group. For each $P_j$ require some flagged option outside its failure coordinate.
+
+These one-way implications suffice. Each flagged option fails the proposed query, and a query violating the containment assertion of Section 5 can flag all its failing options. There is no requirement of a single option per group in this counterexample formula.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+Formula & Variables & Clauses & RUP lemmas & Clause hints\\\midrule
+Local & 3,992 & 206,712 & 94,385 & 6,160,379\\
+Global & 2,685 & 5,217 & 37,508 & 1,769,375\\\bottomrule
+\end{tabular}
+\end{center}
+Both traces end with the empty clause. To check reverse unit propagation (RUP), the verifier negates each proposed lemma and uses only earlier clauses to propagate units to conflict [6]. A second implementation reconstructs both formulas and replays both traces. It shares the encodings and proof data.
+
+\sect{Reproduction, interpretation and limits}
+\begingroup\small
+\subhead{Reproduction}
+Use Linux or WSL, Python 3.10 or later with assertions enabled, and NumPy for the graph check. From the extracted directory run these six checks in order. Each sets an address-space limit of 27,500,000,000 bytes. The checks use no SAT solver.
+\begin{center}
+\begin{tabular}{ll}\toprule
+Command & Checks\\\midrule
+\texttt{python -B verify\_previous.py} & Inherited tests, witnesses and refutation\\
+\texttt{python -B verify\_lists.py} & Labels, closed sides, local options and groups\\
+\texttt{python -B verify\_proofs.py} & Both new formulas and hinted refutations\\
+\texttt{python -B verify\_profiles.py} & Failure masks, spectra, indices and test minimum\\
+\texttt{python -B verify\_reuse.py} & Retained subset, 36 missing queries and repairs\\
+\texttt{python -B verify\_graphs.py} & Cyclic evolution, histories and prefix decoding\\\bottomrule
+\end{tabular}
+\end{center}
+Discovery and optional regeneration use PySAT [7] with CaDiCaL. The archive includes the inputs, both new certificates, search records and the earlier finite certificate.
+
+\subhead{Graph interpretation}
+We use the cyclic representation of [1--4]. Each of the two rings has 4,018 initial classes. The checks cover storage times 62 and 63 and each integer horizon from storage through 115, plus 135. All 140 cells occur in each of 14 canonical words per setting. On 442,540 saved-state cases, the 139 active representatives and eight additional retained records give 65,053,380 recoveries. The program checks 6,886,768 optimal reads on nonviolated nonsingleton occurrences. Violated cells may need longer prefixes.
+
+\subhead{Limits}
+The count identifies records by their violation sets. It leaves open the count of all unreduced profiles and of label assignments, as well as coverage beyond the size bounds. Total violations give equal weight to distinct cells, irrespective of occurrence frequency. Independent scientific verification remains open.
+\endgroup
+\subhead{References}
+\begingroup\fontsize{9.4}{11.1}\selectfont\setlength\parskip{4pt}
+[1] Okino, K. (2026). Generative Structural Theory v3.9 --- A Sharp Ring Threshold and the Cost of Optimal Short Reads. SD Lab LLC. \bref{10.5281/zenodo.25073559}
+
+[2] Okino, K. (2026). Generative Structural Theory v3.11 --- All Single-Exception Locations: Twenty at Six Bits, One More at Seven. SD Lab LLC. \bref{10.5281/zenodo.25093159}
+
+[3] Okino, K. (2026). Generative Structural Theory v3.13 --- All 204 Smallest Prefix Obstructions and Their Exchange Distances. SD Lab LLC. \bref{10.5281/zenodo.25093216}
+
+[4] Okino, K. (2026). Generative Structural Theory v3.14 --- Minimum Witness Covers for Optimal Prefix Reads. SD Lab LLC. \bref{10.5281/zenodo.25093453}
+
+[5] Bailey, J., and Stuckey, P. J. (2005). Discovery of Minimal Unsatisfiable Subsets of Constraints Using Hitting Set Dualization. \emph{Practical Aspects of Declarative Languages}, LNCS 3350, 174--186.\newline\url{https://doi.org/10.1007/978-3-540-30557-6_14}
+
+[6] Wetzler, N., Heule, M. J. H., and Hunt, W. A., Jr. (2014). DRAT-trim: Efficient Checking and Trimming Using Expressive Clausal Proofs. \emph{Theory and Applications of Satisfiability Testing -- SAT 2014}, LNCS 8561, 422--429.\newline\url{https://doi.org/10.1007/978-3-319-09284-3_31}
+
+[7] Ignatiev, A., Morgado, A., and Marques-Silva, J. (2018). PySAT: A Python Toolkit for Prototyping with SAT Oracles. \emph{Theory and Applications of Satisfiability Testing -- SAT 2018}, LNCS 10929, 428--437.\newline\url{https://doi.org/10.1007/978-3-319-94144-8_26}
+\endgroup
+\end{document}
