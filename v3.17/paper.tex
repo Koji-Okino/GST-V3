@@ -1,0 +1,403 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}
+\definecolor{fog}{HTML}{EDF5F4}\definecolor{clay}{HTML}{964326}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.17 — One Minimum Witness Cover Can Reach 819,200 Reduced Profiles},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25107725},pdfkeywords={Checkpoint compression; Prefix codes; Witness covers; Exact enumeration; Set systems; Satisfiability certificates}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.17}
+\rhead{\sffamily\small\color{ink}FINAL VERSION}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 13 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.07}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\F}{\mathcal F}\newcommand{\A}{\mathcal A}\newcommand{\B}{\mathcal B}
+\newcommand{\I}{\mathcal I}\newcommand{\K}{\mathcal K}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\R}{\mathcal R}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\cut}[1]{\mathcal D(#1)}
+\newcommand{\rowname}[1]{\mathsf{#1}}
+\begin{document}
+\pdfbookmark[1]{Overview}{overview}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.17\par}
+{\sffamily\bfseries\color{ink}\fontsize{22}{26}\selectfont
+One Minimum Witness Cover Can Reach\\819,200 Reduced Profiles\par}
+\vspace{6pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}
+{\par\small\sffamily \bref{10.5281/zenodo.25107725}\par}
+
+\subhead{Abstract}
+A minimum witness cover supplies a choice of binary records for optimal checkpoint reads. Replacing a record by one that fails on fewer cells, with no new failures, preserves coverage. Repeating this operation can lead to different reduced profiles. How many can a single cover reach?
+
+For the separated GST family on rings of 155 and 156 columns at storage times 62 and 63, the sharp maximum is \textbf{819,200}. The bound holds at every fixed width of at least six bits, with the corresponding query bound. In the repair problem of GST v3.16, only one record could vary and the maximum was eight. Here all records may vary.
+
+\panel{\key{What one starting cover can produce}\par\smallskip
+\centering
+\begin{tabular}{@{}lr@{}}\toprule
+Quantity & Exact result\\\midrule
+Largest number of records with a choice of endpoints & 12\\
+Possible multisets of nontrivial choice counts & 1,225\\
+Possible numbers of reduced profiles & 158\\
+Largest number of reduced profiles & 819,200\\
+Distinct families of profiles attaining that maximum & 128\\
+Distinct profiles in the union of those families & 78,643,200\\\bottomrule
+\end{tabular}\par}
+
+In one extremal cover, six records each have two choices, three have four, two have five and one has eight. The other records have unique outcomes. The choices for different records form a Cartesian product, giving
+\[
+                   2^6\cdot4^3\cdot5^2\cdot8=819{,}200 .
+\]
+We bound the possible factors by testing the active options of GST v3.15 against necessary local conditions and a certificate excluding 37 binary assignment problems. Three explicit covers and their reductions realize every possible multiset of factors. Three is the smallest number of starting covers with this property.
+
+\subhead{Why the overlaps matter}
+The 128 largest families have 104,857,600 incidences with reduced profiles. Some profiles belong to three families. We determine all intersections and the exact share of labelled reduced covers represented in their union. Counting all starting covers with their labels remains open.
+
+\subhead{Supporting material}
+The archive includes the finite inputs, a proof trace, explicit labels, two enumerations of the upper bound and an indexed construction of witnesses.
+
+\sect{The finite checkpoint problem}
+Fix one canonical word in the separated family [1--5]. The inherited finite model for the two ring sizes and two storage times has the 45 named states
+\[
+ X=\{(\bot,a,b):0\le a\le b\le8\},
+\]
+ordered by $(a,b)$. Its 140 cells are the distinct nonsingleton sets of the forms
+\[
+ R_{b,c,d}=\{(\bot,a,b):d\le a\le c\},\qquad
+ T_{c,d}=\{(\bot,a,b):d\le a\le b\le c\},
+\]
+where $0\le d\le\min(c,4)$, $c\le8$ and, for rows, $c\le b\le8$. There are 110 rows and 30 triangles. Sort cells by size and then by increasing lists of state indices. All indices start at zero. Cell 139 is $X$.
+
+A record is an injection $f:X\to\{0,\ldots,2^L-1\}$. Read low bits first. With $\beta_C=\lceil\log_2|C|\rceil$, its violation set is
+\[
+ V(f)=\{C:f\bmod 2^{\beta_C}\text{ is not injective on }C\}.
+\]
+One record must solve the entire query $S$, a set of cells. It does so if $V(f)\cap S=\varnothing$. A query is compatible if some record solves it. A cover is an unordered collection solving every compatible query within the size bound. A minimum cover uses the fewest records.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Fixed width & Query bound & Minimum records & Reduced profiles\\\midrule
+$L=6$ & 37 & 65 & 2,288,053,248\\
+$L\ge7$ & 38 & 66 & 2,288,053,248\\\bottomrule
+\end{tabular}
+\end{center}
+These are inputs from [2--4]. A profile records just the unordered violation sets. A strict reduction replaces one record by another at the same width with a proper subset of its violations. A record is reduced if no such replacement exists. A profile is reduced if every record is reduced.
+
+\subhead{Why the widths have the same outcomes}
+As in [5], adjoining $X$ to each compatible six-bit query forces at least 65 records whose six-bit prefixes are injective. Remove $X$ from a smallest 38-cell obstruction. The remaining 37 cells require a record failing on $X$. Adding any proper cell leaves a compatible query, since all 204 smallest obstructions contain $X$ [2]. The sole remaining record must therefore solve every proper cell.
+
+Conversely, append arbitrary high bits to a six-bit cover and add a record failing only on $X$. It solves all queries omitting $X$. A query containing $X$ reduces to a six-bit query. Successful separation on $X$ persists under reduction, and the exceptional record is reduced. We may therefore use the wide problem throughout, adding a virtual exceptional singleton at six bits.
+
+\sect{Why endpoint choices multiply}
+Write $V_j$ for the reduced violation set with dictionary ID $j$ in [4]. An ID is active if it occurs in at least one reduced minimum profile. Of 222 dictionary entries, 139 are active, including $V_{20}=\{139\}$. For a minimum starting cover $H$ define the side of record $f$ by
+\[
+ E_f=\{j\text{ active}:V_j\subseteq V(f)\}.
+\]
+We count a final profile once, regardless of the path taken or the labels realizing it. Zero steps are allowed. Write $\R(H)$ for the family of reachable reduced profiles.
+
+\subhead{Lemma 1. The product and its recovery}
+Every side is nonempty, the sides are pairwise disjoint, and
+\[
+ \R(H)=\big\{\{j_f:f\in H\}:j_f\in E_f\text{ for all }f\big\},\qquad
+ D(H):=|\R(H)|=\prod_{f\in H}|E_f|.
+\]
+Moreover, $\R(H)$ determines the sides up to reordering.
+
+\textit{Proof.} No two records in a minimum cover have comparable violation sets, even by equality. Otherwise deleting one would preserve coverage. Reductions preserve coverage, and the sum of violation counts strictly decreases. Every record can therefore be reduced to completion. Any attainable minimal subset can be chosen first and the other records completed afterwards, so that subset must be active.
+
+If two records shared a choice, using it for both would yield a redundant record. Each tuple of choices thus gives a different unordered profile. Conversely every final profile arises this way. Among the IDs occurring in the family, two distinct IDs lie in the same side exactly when no member contains both. This recovers the partition.\finish
+
+\panel{\key{Shape and degree.} The shape $s(H)$ is the sorted multiset of the side sizes greater than one. Its length $r$ counts records with more than one possible reduced violation set. Its product is the degree $D(H)$, with empty product one. A singleton side alone does not imply that the record is reduced.}
+
+\subhead{The positions available to a side}
+The 47 fixed IDs of [4] comprise 21 singleton violations and 26 IDs from 21 groups with one option. Each fixed ID has its own singleton side, since it occurs in every endpoint. The other 92 active IDs belong to 15 disjoint group supports with 19 positions altogether. Each group has a fixed quota of one or two IDs. Varying one choice while holding all others fixed shows that no side can cross supports. For a two-position group every cross pair of its two sides must be an active option of that group.
+
+\subhead{A distinction used in the proof}
+The fixed IDs describe positions after reduction. The original records at those positions may have extra violations. We allow that possibility throughout the upper bound. For the lower bound we are free to choose the reduced records themselves at all fixed positions.
+
+\sect{The complete classification}
+\subhead{Theorem 1. A product description of every shape}
+At each width in Section 1, choose one number independently from each of the following nine lists, counting repetitions as separate lists.
+\begin{center}
+\begin{tabular}{@{}lrl@{}}\toprule
+Lists & Copies & Contribution\\\midrule
+$\{1,2\}$ & 3 & three choices of factors\\
+$\{1,2,4\}$ & 3 & three choices of factors\\
+$\{1,2,4,8\}$ & 1 & one factor\\
+$\{1,2,3,5\}$ & 1 & one factor\\
+$\{1,2,3,4,5\}$ & 1 & one factor\\\bottomrule
+\end{tabular}
+\end{center}
+Choose exactly one row of the next table and take one factor from each list in that row. Delete all ones and sort the remaining factors. The resulting multisets are precisely the possible shapes.
+\begin{center}
+\begin{tabular}{@{}clrr@{}}\toprule
+Row & Additional lists & Shapes in row & Largest product\\\midrule
+I & $\{1,2\},\{1,2\},\{1,2\}$ & 554 & 819,200\\
+II & $\{1,2\},\{1,2,3,4\}$ & 739 & 819,200\\
+III & $\{1,2,5,6\}$ & 980 & 614,400\\\bottomrule
+\end{tabular}
+\end{center}
+The three rows overlap. Their union contains 1,225 shapes and 621 distinct pairs $(r,D)$. Sections 4--5 bound all sources. Section 6 constructs all shapes and proves equality.
+
+\subhead{Corollary 1. The 158 possible degrees}
+The possible values of $D$ are exactly $m2^e$, with $m$ odd and $0\le e\le E(m)$ as follows.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}\toprule
+$m$ & 1 & 3 & 5 & 9 & 15 & 25 & 27 & 45 & 75 & 125\\
+$E(m)$ & 18 & 17 & 17 & 15 & 15 & 15 & 13 & 13 & 13 & 12\\\bottomrule
+\end{tabular}
+\end{center}
+To check this table, start each row with the set $\{1\}$ and replace it at each list $B$ by $\{db:d\text{ in the current set},\, b\in B\}$. Take the union and divide out powers of two. Every exponent from zero through the displayed bound occurs. In particular $25\cdot2^{15}=819{,}200$ is sharp. A degree of seven is impossible.
+
+\panel{\key{Equal degrees can hide different choices.} One record with eight alternatives, two with two and four, and three with two each all give degree eight. All three shapes occur. The shape carries information about which choices can be made separately.}
+
+\sect{An upper bound from local requirements}
+Use the active options in [4], with group names as printed below. For one position take any nonempty subset of its support. For two positions take every unordered pair of nonempty sides forming a complete bipartite subgraph of the option graph. To enumerate these, choose a smaller side of size at most the square root of the edge count, take nonempty subsets of its common neighborhood of at least that size, and remove duplicates.
+
+For a side $a$ put $U(a)=\bigcup_{j\in a}V_j$. Every source record for $a$ fails on at least $U(a)$. Hence it is necessary that
+\[
+                  a=\{j\text{ active}:V_j\subseteq U(a)\}.
+\]
+We call this the closure test. No assumption that $U(a)$ itself is attainable is needed.
+
+\subhead{Queries whose witnesses are confined to a group}
+A query is private to a collection of groups if its active answers form a nonempty subset of their supports. An active answer certifies compatibility. A record solving the query retains that success in every reduction, so only the specified groups can solve it. A side can supply a witness only when $U(a)$ misses the query.
+
+Let $I$ consist of the 21 cells with singleton violations. Every variable record must solve $I$, since otherwise it could reduce to a fixed singleton. Start its requirements at $I$. For each selected private query of its group, add the query to the requirements if no other side in that group can solve it. Reject direct conflicts with $U(a)$ and apply Section 5. Counts below are sums of local choices, before combining groups.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Group & Positions & Active options & Raw & Closed & Retained\\\midrule
+T0 &2&5&31&24&18\\
+Q22 &1&5&31&16&10\\
+T1 &2&56&15,384&1,437&147\\
+Q4 &2&16&648&116&34\\
+Q21 &1&5&31&16&16\\
+Q11 &1&2&3&3&2\\
+Q13 &1&2&3&3&3\\
+Q14 &1&2&3&3&2\\
+Q16 &1&2&3&3&3\\
+Q19 &1&4&15&9&8\\
+J79 &2&2&3&3&3\\
+J62a &1&8&255&27&27\\
+Q7 &1&2&3&3&3\\
+Q18 &1&13&8,191&92&25\\
+Q20 &1&6&63&25&8\\\midrule
+Total &19& &24,667&1,780&309\\\bottomrule
+\end{tabular}\end{center}
+
+\sect{Certified exclusions and the global bound}
+\subhead{Local tests and the 37 exclusions}
+For group Q$k$ use probe $P_k$ from [3]. For T0 and T1 use probes 23--25 and 26--28 respectively. For Q4 use $P_4$ with each extra cell outside $\{113,116\}$, the private tests among the 49 in [4], and the following two queries. Each is $I$ together with one row of cell IDs:
+\[
+\begin{gathered}
+\{2,4,10,11,12,13,16,18,38,60,61,62,66,71,79,96,98\},\\
+\{11,12,13,16,17,18,21,38,60,61,62,66,71,79,96,101,102\}.
+\end{gathered}
+\]
+The J groups use only $I$. The checker verifies privacy and the bound of 38 for each local query.
+
+Each stored pair $(W,R)$ asserts that no six-bit injection can fail on all of $W$ and succeed on all of $R$. Reject a side when $W\subseteq U(a)$ and all of $R$ is required. For Q19 one additional inference matters. If both 27 and 72 fail while $P_{19}$ succeeds, then 63 must fail. Check closure again within Q19 using $U(a)\cup\{63\}$. In particular the putative side $\{83,84\}$ acquires further choices and is impossible as stated.
+
+\subhead{Certificate}
+For each state pair and depth $h=1,\ldots,6$, a variable represents equality of the low $h$ bits. Force it false from the earliest deadline imposed by $I$ and omit such variables. Enforce refinement, transitivity and at most two children per parent by requiring any three states in a parent to have some pair together at the next depth. At depth zero there is one parent. Since $X\in I$, depth six is discrete. These conditions are sufficient as well as necessary. Assigning distinct bits to the children of each parent realizes the partitions.
+
+A cell gate outside $I$ is true exactly when all collisions at its deadline are false. The reverse implication makes a negative gate certify an actual failure. Require at least one of 37 selectors and let each imply its prescribed gates. The joint counterexample formula has 3,966 variables and 206,107 clauses. The checker verifies 39,924 additions by reverse unit propagation, using 2,005,242 hints and ending at the empty clause. This proves all exclusions.
+
+\subhead{Combining the groups}
+Split off $A=(\mathrm{T0,Q21,Q11,T1,Q19})$ and $B=(\mathrm{Q4,Q13,Q16})$. Keep the seven remaining groups separate. Among the 49 tests, those private to $A$ have indices $0,1,3,8,10,12,16,29,40,48$ and those private to $B$ have indices $17,18,19,31,32,37,38,39$. Ignore tests spanning blocks. This can only enlarge the candidate set.
+
+Accumulate the union of tests possibly solved and the sorted union of factors. Retain full test masks. Block $A$ leaves 18,208 tuples and 30 shapes, block $B$ leaves 168 tuples and 10 shapes. Their maximum products are 100 and 8. The remaining maxima multiply to $4\cdot1\cdot2\cdot8\cdot2\cdot4\cdot2=1{,}024$. Combining the shape sets leaves exactly the 1,225 candidates of Section 3. Direct enumeration of 677,760 block tuples gives the same set.
+
+\sect{Three starting covers suffice}
+\subhead{Theorem 2. Attainment and the minimum number of sources}
+Three starting covers and their successive reductions realize all shapes of Theorem 1. No two starting covers can do so. Intermediate covers are included here, so a sequence may stop before all records are reduced.
+
+\textit{Construction.} Use the 47 fixed dictionary witnesses, omitting ID 20 at six bits. The table gives the remaining 19 sides of source I. Brackets delimit one side, with entries denoting dictionary IDs. For a singleton take its dictionary record. For larger sides use the corresponding injection in \texttt{examples/records.json}. There are 33 additional injections across all constructions. Their actual failures and all contained active sets are checked from the labels.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{\qquad}ll@{}}\toprule
+Group & Sides & Group & Sides\\\midrule
+T0 & $[46]\,[68]$ & Q22 & $[53,54,59,60]$\\
+T1 & $[55,56,57,79,80]\,[88]$ & Q4 & $[70]\,[82,155]$\\
+Q21 & $[48,49,75,76,174]$ & Q11 & $[73]$\\
+Q13 & $[106,107]$ & Q14 & $[65]$\\
+Q16 & $[61,62]$ & Q19 & $[83,84,85,86]$\\
+J79 & $[50]\,[102,103]$ & Q7 & $[51,52]$\\
+Q18 & $[141,142,146,147]$ & Q20 & $[137,138]$\\
+J62a & \multicolumn{3}{l}{$[118,119,120,121,124,125,126,127]$}\\\bottomrule
+\end{tabular}\end{center}
+
+For II use $[82,128,151,155]$ as Q4's second side and $[61]$ for Q16. For III start again from I, using $[45]$ as T0's first side, $[74]$ for Q11, $[82,128,129,151,153,155]$ as Q4's second side, $[61]$ for Q16 and $[106]$ for Q13. These specifications agree with \texttt{examples/templates.json}.
+
+\subhead{Checking coverage from the actual records}
+A missed query must contain $I$ and meet the other 45 violation sets. For these sets the minimum hitting size is 17. In each construction the 204 minimum hitting sets are exactly $F\setminus I$ for the catalogued obstructions $F$ of [2]. Thus all misses within the bound are incompatible. The computation discards supersets of edges and branches on including or excluding a cell. Inclusion deletes all hit edges, exclusion deletes the cell. Retain all minimum branches, accepting an empty family and rejecting an empty edge.
+
+\subhead{Finishing the proof}
+At each position allow any supplied witness whose violations are contained in the current ones, including the original. The available nontrivial positions give exactly the lists in Section 3 for the corresponding source. Thus every upper candidate occurs. A reduction can only shrink each side. Sorting the sizes in decreasing order and padding with ones preserves this componentwise inequality. Taking every list maximum gives three pairwise incomparable shapes, one per row. Each shape in that row is dominated by its maximum. All three maximal shapes must therefore already occur among any set of sources generating the full list.\finish
+
+\sect{All families attaining the maximum}
+\subhead{Theorem 3. Exactly 128 different endpoint families}
+There are exactly 128 distinct sets $\R(H)$ of size 819,200. This counts families of reduced profiles. Several starting covers may generate the same family.
+
+The product bound of Section 5 is $100\cdot8\cdot1{,}024=819{,}200$. Equality requires each block to attain its own maximum. The same test-mask calculation, now counting tuples by product and retaining all maximizers, gives the following complete list. Use source I of Section 6 for entries left unchanged.
+
+\subhead{Four choices for block A}
+Choose the T0 sides and Q11 side together, either $[45]\,[68]$ with $[74]$, or $[46]\,[68]$ with $[73]$. Independently choose $[88]$ or $[90]$ as the second T1 side. The first T1 side, Q21 and Q19 remain fixed.
+
+\subhead{Four choices for block B}
+\begin{center}
+\begin{tabular}{@{}cllll@{}}\toprule
+Choice & Q4 first & Q4 second & Q13 & Q16\\\midrule
+1 & $[66]$ & $[82,155]$ & $[106,107]$ & $[61,62]$\\
+2 & $[70]$ & $[82,128,151,155]$ & $[106,107]$ & $[61]$\\
+3 & $[70]$ & $[82,129,153,155]$ & $[106]$ & $[61,62]$\\
+4 & $[70]$ & $[82,155]$ & $[106,107]$ & $[61,62]$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{Eight choices for the other seven groups}
+Call this block $C$. Choose independently between $[65]$ and $[67]$ in Q14, between $[141,142,146,147]$ and $[143,144,148,149]$ in Q18, and between $[130,139]$ and $[137,138]$ in Q20. Keep Q22, J79, J62a and Q7 fixed.
+
+\subhead{Why every combination works}
+The upper calculation discarded constraints between blocks. To establish attainment, group the $4\cdot4\cdot8=128$ constructions by T0 and Q4. Each of the eight resulting groups has 16 members. Align records by position and replace each violation set by the union over its 16 versions. These enlarged sets need not be realizable. Any query missed by a member is also missed by the enlarged sets.
+
+The hitting calculation of Section 6 again gives minimum 17 and the same 204 residual obstructions in all eight cases. A separate run checks each of the 128 constructions separately. The sides distinguish their endpoint families by Lemma 1. Choices 1 and 4 in block $B$ give 12 nontrivial factors, choices 2 and 3 give 11. Each maximizing shape occurs 64 times.\finish
+
+\sect{How the 128 families intersect}
+\subhead{Theorem 4. The union and the intersection graph}
+The union of the largest families consists of 78,643,200 reduced profiles. The graph joining two distinct families when they intersect consists of 32 isolated vertices and 32 disjoint triangles. Consequently at most 64 of the largest families can be pairwise disjoint, and 64 can be chosen.
+
+\textit{Proof.} Distinct choices for $A$ differ in a forced singleton position. Distinct choices for $C$ have disjoint alternatives in at least one group. Thus intersections are confined to the 32 fixed pairs of choices for $(A,C)$. In each such pair, count partial profiles of block $B$ using the four rows of Section 7. The intersection matrix is
+\[
+ \begin{pmatrix}
+ 8&0&0&0\\
+ 0&8&2&4\\
+ 0&2&8&4\\
+ 0&4&4&8
+ \end{pmatrix}.
+\]
+The two partial profiles common to rows 2 and 3 also belong to row 4. They use Q4 with $70$ and either $82$ or $155$, Q13 with $106$, and Q16 with $61$. Hence 18 partial profiles occur once, four twice and two three times. Every partial profile has $100\cdot1{,}024$ extensions for that pair of block choices.
+
+\begin{center}
+\begin{tabular}{@{}rrr@{}}\toprule
+Families containing a profile & Distinct profiles & Incidences\\\midrule
+1 & 58,982,400 & 58,982,400\\
+2 & 13,107,200 & 26,214,400\\
+3 & 6,553,600 & 19,660,800\\\midrule
+Total & 78,643,200 & 104,857,600\\\bottomrule
+\end{tabular}
+\end{center}
+
+Each group of four gives an isolated vertex and a triangle. Taking the isolated vertex and one triangle vertex is optimal in each group.\finish
+
+\panel{\key{A direct check on pairs.} Of the 8,128 unordered pairs, 8,032 are disjoint, 32 intersect in 204,800 profiles and 64 intersect in 409,600. Every triangle has a triple intersection of size 204,800. Every family contains at least one profile unique to it, so removing any family shrinks the union.}
+
+This union occupies exactly $25{,}600/744{,}809$, or about $3.43712\%$, of the 2,288,053,248 reduced minimum profiles. It concerns only the families with the largest possible degree.
+
+\sect{What changes when labels are counted}
+Let $w_j$ be the number of six-bit injections realizing the ordinary reduced set $V_j$, as computed in [5]. For a set $P$ of reduced IDs put
+\[
+                         w(P)=\prod_{j\in P\setminus\{20\}}w_j .
+\]
+Each factor refers to a distinct violation set, so reordering the records introduces no factorial. Let $K$ be the fixed IDs and let $\mathcal U_A,\mathcal U_B,\mathcal U_C$ be the respective unions of partial profiles across the maximizing choices. All combinations of the three blocks occur. Their supports are disjoint. The total six-bit weight of the union is therefore
+\[
+ w(K)\prod_{Y\in\{A,B,C\}}\left(\sum_{p\in\mathcal U_Y}w(p)\right).
+\]
+In forming each sum we count every partial profile once. Retaining multiplicities gives the same incidence weight as summing over the 128 products of side sums. A separate calculation uses inclusion--exclusion on the 32 triangles and confirms the weight of each of the three membership classes.
+
+\panel{\key{Two probabilities for the same event}\par
+Choose a reduced minimum cover and ask whether its profile belongs to at least one largest endpoint family. Under uniform sampling of profiles the probability is about $3.43712\%$. Under uniform sampling of labelled reduced covers it is
+\[
+ \frac{15816031703530703818348032}{1300336926983961849227803955}
+                     \ \simeq\ 1.21630259\%.
+\]
+The numerator and denominator here are in lowest terms. The six-bit union weight is approximately $2.4763083814\times10^{1484}$.}
+
+Every ordinary record permits the same number of high-bit extensions at a given width. All wider profiles have the same extra factor for the one exceptional record. These common factors cancel, so the fractions apply at every fixed width considered here.
+
+\subhead{The remaining enumeration problem}
+Let $\mathcal H_L$ be all labelled minimum covers at width $L$, allowing unreduced records. If $\PP_L$ is the set of reduced profiles, finite double counting gives
+\[
+ |\mathcal H_L|=\sum_{P\in\PP_L}\ 
+       \sum_{\substack{H\in\mathcal H_L\\P\in\R(H)}}\frac{1}{D(H)} .
+\]
+Every $H$ contributes exactly $D(H)$ equal terms. Theorem 1 determines every possible denominator. The number of labelled starting covers contributing to each inner sum remains unknown. The labelled weight above counts all realizations of the reduced profiles in the union.
+
+\sect{The number of ambiguous records}
+A record is ambiguous here if it has at least two reduced violation sets available. Grouping the shapes of Theorem 1 by their length $r$ gives the following complete bounds. The degree column counts distinct products for the indicated $r$. Values may recur in different rows.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$r$ & Shapes & Distinct degrees & Minimum $D$ & Maximum $D$\\\midrule
+0 &1&1&1&1\\
+1 &6&6&2&8\\
+2 &19&16&4&48\\
+3 &44&32&8&240\\
+4 &76&46&16&1,200\\
+5 &108&56&32&4,800\\
+6 &140&66&64&19,200\\
+7 &168&74&128&76,800\\
+8 &168&74&256&153,600\\
+9 &168&74&512&307,200\\
+10 &168&74&1,024&614,400\\
+11 &99&63&2,048&819,200\\
+12 &60&39&4,096&819,200\\\midrule
+Total &1,225&621&&\\\bottomrule
+\end{tabular}
+\end{center}
+
+The smallest product at fixed $r$ is $2^r$. The largest product for any $r$ follows by multiplying the $r$ largest list maxima in each eligible row and taking the largest result. For instance, two ambiguous records give at most $8\cdot6=48$ outcomes. Ten give at most 614,400. The full maximum first appears at eleven.
+
+\subhead{Selecting an endpoint}
+For the 19 variable sides in the order of Section 4, take successive remainders of a zero-based index upon division by the side sizes, passing the quotient to the next position. Each remainder selects a dictionary ID in increasing order. The fixed records give no digits. Disjoint sides ensure that different indices select different profiles.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+Width & $D$ & Index & Initial violations & Final violations & Profile ID [4]\\\midrule
+6 &819,200&409,600&308&224&1,551,513,633\\
+7 &125&62&258&232&787,018,784\\
+8 &1&0&225&225&1,551,513,632\\\bottomrule
+\end{tabular}\end{center}
+The supplied examples use the degree selector and give both sets of labels. The endpoint labels are dictionary representatives. The selector constructs one witness for each requested shape or degree, and offers all 128 maximum families separately.
+
+\sect{Reproduction and scope}
+\subhead{What the archive checks}
+Run \texttt{bash run.sh} from the extracted directory with Python assertions enabled. The default run verifies the inherited file hashes and the hinted proof, then regenerates the upper bounds, constructions, product lists, intersection counts and weighted sums. It compares computed files to the archived results. A second enumeration builds closed sides from unions and scans block products directly. The selector tests include all 1,225 shapes and both ends of the index range for each largest family.
+
+The extended command \texttt{bash run.sh full} also checks each of the 128 families separately and runs the inherited computation from [5]. The archive includes 91 unchanged files from [5], including 55 carried through from [4]. Optional certificate generation and label search use PySAT [6]. Proof checking and verification of the explicit witnesses require no SAT solver.
+
+\subhead{Scope}
+This is a finite classification for a single canonical word, the specified cell family, fixed widths and the query bounds of Section 1. The number of shapes is independent of the labels realizing the same violation sets. The number of endpoint families below the maximum degree and the unrestricted six-bit labelled count remain open.
+
+The computations and alternative implementations share finite inputs and were checked during preparation of this version. Independent scientific verification remains open.
+
+\subhead{References}
+\begingroup\fontsize{10}{12.5}\selectfont\setlength\parskip{6pt}
+[1] Okino, K. (2026). Generative Structural Theory v3.9 --- A Sharp Ring Threshold and the Cost of Optimal Short Reads. SD Lab LLC. \bref{10.5281/zenodo.25073559}
+
+[2] Okino, K. (2026). Generative Structural Theory v3.13 --- All 204 Smallest Prefix Obstructions and Their Exchange Distances. SD Lab LLC. \bref{10.5281/zenodo.25093216}
+
+[3] Okino, K. (2026). Generative Structural Theory v3.14 --- Minimum Witness Covers for Optimal Prefix Reads. SD Lab LLC. \bref{10.5281/zenodo.25093453}
+
+[4] Okino, K. (2026). Generative Structural Theory v3.15 --- 2,288,053,248 Reduced Minimum Witness Covers for Optimal Prefix Reads. SD Lab LLC. \bref{10.5281/zenodo.25107704}
+
+[5] Okino, K. (2026). Generative Structural Theory v3.16 --- Exact Label Counts for Reduced Minimum Witness Covers and a Length Transfer Law. SD Lab LLC. \bref{10.5281/zenodo.25107710}
+
+[6] Ignatiev, A., Morgado, A., and Marques-Silva, J. (2018). PySAT: A Python Toolkit for Prototyping with SAT Oracles. \emph{Theory and Applications of Satisfiability Testing -- SAT 2018}, LNCS 10929, 428--437.\newline\url{https://doi.org/10.1007/978-3-319-94144-8_26}
+\endgroup
+\end{document}
