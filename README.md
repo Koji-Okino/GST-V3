@@ -22,15 +22,15 @@ Generative Structural Theory (GST) is a long-term mathematical research program 
 
 ## Latest Published Paper
 
-GST v3.202
+GST v3.203
 
-Higher Divisibility Conditions and Differentiation at Mixed Semigroup Gaps
+Penultimate Differentiation at Mixed Gaps and a Determinant for Stable Sets
 
 Published: 2027-01-01
 
-https://doi.org/10.5281/zenodo.25816289
+https://doi.org/10.5281/zenodo.25820714
 
-[Research materials and reproducibility resources](./v3.202/)
+[Research materials and reproducibility resources](./v3.203/)
 
 ## Research Materials
 
