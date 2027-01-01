@@ -1,0 +1,295 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}
+\definecolor{fog}{HTML}{EDF5F4}\definecolor{clay}{HTML}{964326}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.14 — Minimum Witness Covers for Optimal Prefix Reads},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25093453},pdfkeywords={Checkpoint compression, Prefix codes, Set cover, Hitting set, Incompatibility, Proof certificate}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.14}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 12 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.07}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\F}{\mathcal F}\newcommand{\A}{\mathcal A}\newcommand{\B}{\mathcal B}
+\newcommand{\I}{\mathcal I}\newcommand{\K}{\mathcal K}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\R}{\mathcal R}
+\newcommand{\PP}{\mathcal P}
+\begin{document}
+\pdfbookmark[1]{Overview}{overview}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.14\par}
+{\sffamily\bfseries\color{ink}\fontsize{23}{26}\selectfont Minimum Witness Covers\\for Optimal Prefix Reads\par}
+\vspace{6pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}
+{\par\small\sffamily \bref{10.5281/zenodo.25093453}\par}
+
+\subhead{Abstract}
+A query specifies decoder cells in which a binary checkpoint record must attain the shortest possible prefix read. A collection of records covers the query if one member works in every requested cell. How small can a collection be while covering all compatible queries up to the first obstruction size?
+
+We answer this question for 140 distinct nonsingleton cells on a fixed layer of 45 saved states. These cells arise in the separated GST family on rings of 155 and 156 columns at storage times 62 and 63. The preceding catalogue has 204 smallest obstructions in each of two record-length regimes.
+
+\panel{\key{Minimum cover sizes}\par\smallskip
+\centering
+\begin{tabular}{@{}lrr@{}}\toprule
+Queries covered & Any finite length & Six bits\\\midrule
+All compatible queries up to the bound & \textbf{66} & \textbf{65}\\
+Same task using only the earlier records & 67 & 66\\
+All single deletions from the catalogue & 40 & 39\\\bottomrule
+\end{tabular}\par\smallskip
+\raggedright The bounds are 38 cells at arbitrary finite length and 37 at six bits. The first column also applies at every fixed length of at least seven bits.}
+
+For the unrestricted lower bound, fix a set of 28 cells. At least 37 records must violate exactly one of these cells, and at least 29 must satisfy all 28. Among 29 queries containing all 28 cells, at most 25 are pairwise incompatible, yet their cover number is 27. Two triples account for the gap. Each pair in a triple has a witness, but no record solves all three queries. Two one-cell extension arguments raise the bound to 29. The smaller deletion task has a packing of 40 mutually incompatible queries. Each of the two supplied collections has exactly 128 minimum deletion covers in each regime.
+
+The archive supplies the labels, the finite lower-bound tests and a reverse-unit-propagation proof. A second checker replays the proof for each fixed test. Neither checker requires a SAT solver.
+
+\subhead{Scope}
+The unit of cost is one record, regardless of its length. We count distinct cells in one fixed-word layer. The graph interpretation uses prior structural results. All checks are author-side work. Independent scientific verification remains open.
+
+\sect{What a record must witness}
+A checkpoint encoder assigns labels to saved states. The decoder knows the cell from its side information and reads the shortest prescribed prefix for that cell. A single label assignment must work for every cell in a query. The collection is fixed in advance. Its role is to supply a mathematical witness once a query is specified. It does not give a single encoder that solves the whole family.
+
+\subhead{The finite problem}
+For the layer of [1--3] let $X=\{(\bot,a,b):0\le a\le b\le8\}$ with integer coordinates. Number its 45 states from zero in lexicographic order of $(a,b)$. Take the distinct nonsingleton sets
+\[
+\begin{aligned}
+ R_{b,c,d}&=\{(\bot,a,b):d\le a\le c\},&&0\le d\le\min(c,4),\quad c\le b\le8,\\
+ T_{c,d}&=\{(\bot,a,b):d\le a\le b\le c\},&&0\le d\le\min(c,4),\quad c\le8.
+\end{aligned}
+\]
+The 110 rows and 30 triangles form $\F$. Number them from zero by cardinality, breaking ties lexicographically on their increasing state lists. We identify each cell with its ID. The whole layer $X$ has ID 139.
+
+An $L$-bit record is an injection $f:X\to\{0,\ldots,2^L-1\}$. The least significant bit is read first. With $\beta_C=\lceil\log_2 |C|\rceil$, define
+\[
+ V(f)=\{C\in\F: f\bmod 2^{\beta_C}\text{ fails to be injective on }C\}.
+\]
+A record solves $S\subseteq\F$ if $S\cap V(f)=\emptyset$. A compatible query has such a record in the given regime. A witness cover is a set of records that solves every compatible query in the specified domain, with one record chosen per query.
+
+\subhead{Theorem 1. Exact cover sizes}
+At arbitrary finite length the minimum for $|S|\le38$ is 66. At six bits the minimum for $|S|\le37$ is 65. Among the 72 records supplied in [3] the corresponding minima are 67 and 66. In that restricted problem each optimum is unique.
+
+\subhead{Why the two costs differ by exactly one}
+Record 20 has seven bits and solves every query omitting $X$ [2]. For a compatible query of at most 38 cells containing $X$, the first six bits of any solution distinguish all 45 states. Truncation preserves every cell requirement. Removing $X$ leaves at most 37 cells, so a six-bit cover solves the reduced query and automatically satisfies $X$. Adding record 20 therefore suffices. Padding with high zeros works at every fixed $L\ge7$.
+
+Conversely, if $S$ is compatible at six bits and $|S|\le37$, then $S\cup\{X\}$ is compatible and has size at most 38, even if $X\in S$. In any arbitrary-length cover, truncating the records that satisfy $X$ thus gives a six-bit cover. For any smallest 38-cell obstruction $A$ in [3], record 20 solves $A\setminus\{X\}$. Every solution of that query must violate $X$, or it would solve $A$. This forces one additional record.
+
+\sect{The upper bound and the earlier collection}
+Let $\A$ be the 204 arbitrary-length obstructions of size 38 from [3]. Section 6 certifies their incompatibility again. Their intersection $M$ and union $U$ have sizes 30 and 49. Write $M=I\cup K$ with
+\[
+\begin{aligned}
+ I&=\{1,8,9,30,45,51,56,75,95,100,104,107,125,126,127,128,129,134,135,136,139\},\\
+ K&=\{11,12,13,38,61,62,66,79,96\}.
+\end{aligned}
+\]
+Records 0 through 20 of each collection have singleton violation sets, one for each cell of $I$ in increasing order. The seven-bit record is the last of these. Every other record uses six bits and has a nonempty violation set disjoint from $I$.
+
+\subhead{A finite completeness test}
+A query left unsolved must hit every violation set [4]. Thus it contains $I$ and has room for at most 17 further cells. We recompute the violation sets directly from labels. On the remaining edges the following recurrence finds the minimum hitting size and every minimizer.
+
+Choose a vertex $v$ of a shortest edge. In the include branch delete every edge containing $v$ and add one to the residual cost. In the exclude branch remove $v$ from every edge. An empty edge is infeasible. An empty edge family has the unique empty optimum. Discard duplicate edges and supersets of other edges. These reductions preserve every hitting set. The two branches partition all choices, so retaining both on ties gives every minimizer exactly once.
+
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+Collection & Records & Remaining edges & Minimum & Minimizers\\\midrule
+New &66&45&17&204\\
+Earlier, after five removals &67&46&17&204\\\bottomrule
+\end{tabular}
+\end{center}
+In both runs adding $I$ gives exactly $\A$ by set equality. Thus every other query of size at most 38 has a witness. Each listed obstruction misses none of the violation sets. This calculation and Section 6 also re-establish the cardinality boundary without assuming completeness of the earlier list.
+
+\subhead{Theorem 2. A unique minimum inside the earlier collection}
+Using the original zero-based numbering of [3], discard exactly
+\[
+ \{42,43,50,52,58\}.
+\]
+For each of the other 67 indices the file \texttt{evidence/private72.json} gives a query solved by just that index among all 72. The verifier checks every entry against every table. Thus all 67 are forced and precisely $2^5=32$ subcollections suffice, counting supersets. Every private query except that for record 20 contains $X$. Removing $X$ leaves each such query solvable by just one of the six-bit records. Thus the other 66 indices remain forced. The new 66-record collection retains 57 records exactly and supplies nine others. Its IDs are local to the new collection.\finish
+
+\sect{A lower bound for unrestricted records}
+No restriction to the supplied labels is imposed here. Set
+\[
+ J=K\setminus\{38,66\},\qquad B=I\cup J,\qquad |B|=28.
+\]
+Classify a record by $V(f)\cap B$. We will charge records only to the empty intersection and to individual singleton intersections. These classes are disjoint. A record violating at least two cells of $B$ cannot serve any of the tests used below.
+
+\subhead{First charge. Twenty-one singleton classes}
+Fix $A\in\A$. For $i\in I$, the query $A\setminus\{i\}$ is compatible. Any record solving it must violate $i$, since $A$ itself is impossible. Its intersection with $B$ is exactly $\{i\}$. This costs at least 21 records.
+
+\subhead{Second charge. Five classes need two records each}
+For $k\in J$ and any $A\in\A$, put $D=A\setminus\{k\}$. Each extension $D\cup\{x\}$ with $x\ne k$ is compatible. Indeed it has size at most 38 and omits a cell common to all members of $\A$. A solution must violate $k$ and satisfy every other cell of $B$.
+
+If only one record in the cover solves $D$, it has to solve every such extension, hence all of $\F\setminus\{k\}$. For $k\in\{11,12,13,79,96\}$ the latter family is incompatible, as certified in Section 6. This costs another ten records.
+
+\subhead{Third charge. Two classes need three records each}
+For $(k,x)=(61,33)$ and $(62,34)$ we have $x\notin U$ and the family $(U\setminus\{k\})\cup\{x\}$ is incompatible. This also excludes a solution of $\F\setminus\{k\}$. Thus for each $A$ at least two records must solve $A\setminus\{k\}$ by the preceding argument.
+
+If there were only two records in the class $\{k\}$, both would solve $A\setminus\{k\}$ for every $A$, hence both would solve $U\setminus\{k\}$. Both must then violate $x$. This leaves the compatible query $(A\setminus\{k\})\cup\{x\}$ uncovered. These two classes therefore cost at least six records.
+
+\panel{\key{Subtotal.} At least $21+10+6=37$ records violate exactly one cell of $B$. Section 4 forces a further 29 records satisfying all of $B$. Adding these disjoint requirements gives 66.}
+
+\subhead{An equality condition}
+Once the bound is attained, every charge above is exact. In particular no record in a minimum cover violates two or more cells of $B$. For $i\in I$ the sole record in class $\{i\}$ must solve every one-cell extension of $A\setminus\{i\}$ that omits $i$, since the singleton witness for $i$ makes each extension compatible. Its complete violation set is therefore exactly $\{i\}$. This forces 21 violation sets, without asserting uniqueness of the labels.
+
+\subhead{Which finite tests require a proof?}
+The positive extensions are checked against explicit labels. The five large complements and the two enlarged unions all contain $X$. Their incompatibility is therefore a six-bit question even when records may have arbitrary finite length.
+
+\sect{Twenty-nine queries containing the base}
+Write $Q_i=B\cup D_i$. Every $Q_i$ has a witness in the new collection. Treat indices 0 through 22 as separate groups. The final six form two triples, separated below by horizontal rules. Cell IDs are zero-based.
+\begin{center}
+\begingroup\small\renewcommand{\arraystretch}{1.015}
+\begin{tabular}{rrl}\toprule
+$i$ & $|Q_i|$ & $D_i$\\\midrule
+0 & 37 & $2,\,4,\,38,\,60,\,64,\,66,\,71,\,109,\,116$ \\
+1 & 37 & $3,\,4,\,10,\,15,\,18,\,38,\,66,\,71,\,116$ \\
+2 & 37 & $2,\,3,\,4,\,10,\,18,\,38,\,66,\,71,\,116$ \\
+3 & 37 & $2,\,3,\,4,\,10,\,18,\,38,\,60,\,66,\,116$ \\
+4 & 37 & $2,\,4,\,10,\,38,\,60,\,66,\,71,\,78,\,109$ \\
+5 & 37 & $2,\,10,\,38,\,60,\,64,\,66,\,71,\,109,\,116$ \\
+6 & 38 & $3,\,4,\,10,\,18,\,26,\,38,\,60,\,66,\,101,\,116$ \\
+7 & 38 & $2,\,4,\,10,\,26,\,38,\,60,\,64,\,66,\,109,\,116$ \\
+8 & 37 & $2,\,3,\,10,\,18,\,26,\,38,\,60,\,66,\,116$ \\
+9 & 38 & $2,\,4,\,10,\,18,\,38,\,60,\,64,\,66,\,71,\,116$ \\
+10 & 37 & $3,\,4,\,10,\,18,\,38,\,60,\,66,\,71,\,116$ \\
+11 & 38 & $2,\,4,\,10,\,38,\,60,\,63,\,66,\,71,\,109,\,116$ \\
+12 & 38 & $2,\,4,\,18,\,21,\,38,\,60,\,66,\,71,\,109,\,116$ \\
+13 & 38 & $2,\,4,\,10,\,60,\,64,\,66,\,71,\,101,\,109,\,116$ \\
+14 & 38 & $2,\,4,\,19,\,21,\,60,\,64,\,66,\,71,\,109,\,116$ \\
+15 & 38 & $3,\,4,\,18,\,19,\,21,\,60,\,66,\,71,\,101,\,116$ \\
+16 & 38 & $3,\,4,\,6,\,18,\,21,\,60,\,66,\,71,\,101,\,116$ \\
+17 & 38 & $2,\,3,\,4,\,10,\,18,\,38,\,46,\,60,\,71,\,116$ \\
+18 & 38 & $2,\,4,\,10,\,15,\,38,\,64,\,66,\,71,\,109,\,116$ \\
+19 & 38 & $4,\,21,\,38,\,60,\,64,\,66,\,71,\,101,\,109,\,116$ \\
+20 & 38 & $4,\,18,\,21,\,38,\,60,\,66,\,71,\,101,\,109,\,116$ \\
+21 & 38 & $2,\,3,\,4,\,5,\,10,\,38,\,60,\,66,\,71,\,116$ \\
+22 & 38 & $2,\,4,\,10,\,38,\,60,\,64,\,66,\,71,\,109,\,113$ \\
+\midrule
+23 & 38 & $2,\,3,\,4,\,10,\,15,\,18,\,21,\,38,\,71,\,116$ \\
+24 & 38 & $3,\,4,\,6,\,21,\,60,\,64,\,71,\,101,\,109,\,116$ \\
+25 & 38 & $3,\,4,\,6,\,21,\,60,\,63,\,64,\,71,\,101,\,116$ \\
+\midrule
+26 & 38 & $2,\,4,\,21,\,38,\,60,\,63,\,64,\,71,\,109,\,116$ \\
+27 & 38 & $2,\,4,\,6,\,21,\,38,\,60,\,63,\,71,\,109,\,116$ \\
+28 & 38 & $2,\,4,\,5,\,21,\,38,\,60,\,63,\,71,\,109,\,116$ \\
+\bottomrule\end{tabular}
+\endgroup
+\end{center}
+\begingroup\small
+For each of the 400 pairs from different groups, the union is incompatible. Within either triple each pair has a common record, supplied in \texttt{evidence/pair\_witnesses.json}, but the union of the three is incompatible. Thus the 29 queries alone require exactly $23+2+2=27$ records. At most 25 queries can be chosen pairwise incompatible, one per group, and this bound is attained.
+
+Two singleton groups require a second record once extensions are included. Set $H_4=\{113,116\}$ and $H_{10}=\{2,15,101,110\}$. For each $i=4,10$, $Q_i$ has size 37 and avoids $H_i$. Every $Q_i\cup\{x\}$ for $x\notin H_i$ has an explicit witness. Their union $\F\setminus H_i$ is incompatible. A unique record solving $Q_i$ would have to solve that union. Each extension contains its original query, so the two extra records cannot serve other groups. At least 29 records must therefore satisfy $B$. This completes Theorem 1.\finish
+\endgroup
+\sect{Covering only one-cell deletions}
+\subhead{Theorem 3. The exact minima are 40 and 39}
+Consider just the queries $A\setminus\{c\}$ for $A\in\A$ and $c\in A$. Repeated queries count once. The minimum is 40 records when any finite length is allowed. At six bits the obstructions are $A\setminus\{X\}$ for $A\in\A$ [3]. Their single deletions require 39 records. The two supplied collections, of sizes 72 and 66, each contain exactly 128 optimal subcollections for each regime.
+
+\subhead{A packing of 40 queries}
+Use the zero-based catalogue IDs of [3]. For each $c\in M$, take $A_0\setminus\{c\}$. Two different queries of this form have union $A_0$. Add the following ten queries $A_i\setminus\{c\}$ with $c\notin M$.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lrrrrrrrrrr}\toprule
+Catalogue ID $i$&189&203&91&187&203&203&189&203&195&195\\
+Deleted cell $c$&60&21&60&71&116&26&71&110&109&78\\\bottomrule
+\end{tabular}
+\end{center}
+Each additional query contains $M$, so together with any of the first 30 it contains $A_0$. For each of the 45 pairs among the ten, the union contains at least one catalogue member. The verifier tests all 780 pairwise containments directly. All 40 queries are compatible, but a record cannot solve two of them. This proves the lower bound for every possible choice of records.
+
+\subhead{An explicit matching cover}
+In the 66-record collection, take records 0 through 20 together with the 19 IDs below.
+\[
+ 21,23,24,26,28,30,33,34,35,36,37,39,40,42,47,52,55,56,64.
+\]
+For every catalogue member, the index file gives one of these witnesses for each deletion. For each of the two collections, form an edge for every distinct deletion query consisting of all record IDs that solve it. A smallest hitting set of these edges is precisely a minimum deletion cover. The recurrence of Section 2 gives 128 minimizers of size 40 in each run. The archive lists all of them. These counts are relative to the specified collections.
+
+\subhead{Removing the whole-layer condition}
+Every record solving $A\setminus\{X\}$ must violate $X$, since $A$ is incompatible. In either supplied collection only record 20 does so. All other deletion queries contain $X$. Dropping that cell and truncating their witnesses to six bits gives a cover of size at most 39 from the displayed 40.
+
+Conversely, adding record 20 to \emph{any} six-bit deletion cover handles all deletions of $X$. The six-bit records already satisfy $X$ and cover every other deletion. The packing bound of 40 thus forces at least 39 six-bit records. Within either collection, removing and restoring record 20 gives a bijection between the two sets of optimal covers.\finish
+
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Regime & Indexed deletions & Distinct queries & Minimum\\\midrule
+Any finite length &7,752&7,072&40\\
+Six bits &7,548&6,868&39\\\bottomrule
+\end{tabular}
+\end{center}
+
+\sect{One certificate for the negative tests}
+The following tests all contain $X$. A finite-length solution of any of them would give a six-bit solution. We encode the existence of a solution for \emph{at least one} test.
+\begin{center}
+\begin{tabular}{lr}\toprule
+Test family & Rows\\\midrule
+Catalogue members &204\\
+Complements of single cells and enlarged unions in Section 3 &7\\
+Complements of $H_4,H_{10}$ &2\\
+Unions of two queries from different groups &400\\
+Unions of whole triples &2\\\midrule
+Total, including repeated tests &615\\\bottomrule
+\end{tabular}
+\end{center}
+There are 521 distinct families. Keeping separate rows preserves the correspondence with the individual uses in the proof.
+
+\subhead{Encoding}
+For distinct states $u,v$, let $E^h_{uv}$ denote equality of their first $h$ bits. At depth zero all pairs agree. The intersection of the tests is $I$. For each pair put $d_{uv}=\min\{\beta_C:C\in I,\ u,v\in C\}$. Use a variable for $E^h_{uv}$ when $1\le h<d_{uv}$ and substitute false for $h\ge d_{uv}$. Use unordered pairs, implicit reflexivity, transitivity at each depth and refinement $E^h_{uv}\Rightarrow E^{h-1}_{uv}$. For every triple $u<v<w$ and $h=1,\ldots,6$ impose
+\[
+ E^{h-1}_{uv}\land E^{h-1}_{uw}\ \Longrightarrow\
+ E^h_{uv}\lor E^h_{uw}\lor E^h_{vw}.
+\]
+If a pair is already separated at the parent, the split rule is automatic. Two child equalities in that triple would contradict refinement and parent transitivity. The verifier omits those triples. At depth six it retains 617 split clauses. Each parent has at most two children, so assigning distinct bits to its children realizes the relations recursively. All states separate by depth six.
+
+Let $y_i$ select test $S_i$ and $z_C$ activate cell $C\notin I$. Require $\bigvee_i y_i$, $y_i\Rightarrow z_C$ for $C\in S_i\setminus I$ and $z_C\Rightarrow\neg E^{\beta_C}_{uv}$ for every distinct pair in $C$. A single solution extends to an assignment by selecting just its test. Any assignment yields a solution for each selected test.
+
+\subhead{Refutation}
+The formula has $3{,}810+119+615=4{,}544$ variables and 217,571 clauses. The structural part has 2,823 refinement clauses, 142,848 transitivity clauses and 58,755 split clauses. The rest comprises 706 cell guards, 12,438 choice guards and one disjunction.
+
+The checker negates each proposed lemma and follows earlier clauses by unit propagation until conflict [5]. All 86,659 lemmas pass with 6,574,536 hints, ending with the empty clause. A second checker fixes each of the 615 choices and its cell restrictions, replaying the same proof in parallel using only the 204,426 structural clauses and those fixed values.
+
+\sect{Reproduction, interpretation and limits}
+\begingroup\small
+\subhead{Verification}
+Run from the extracted directory under Linux or WSL, using Python 3.10 or later with assertions enabled and NumPy installed. Each entry point sets an address-space limit of 27,500,000,000 bytes.
+\begin{center}
+\begin{tabular}{ll}\toprule
+Command & Checks\\\midrule
+\texttt{python -B verify\_counts.py} & Covers, private queries, deletion pack and designs\\
+\texttt{python -B verify\_proof.py} & Formula reconstruction and every RUP step\\
+\texttt{python -B verify\_lower.py} & Positive extensions, pairs and group accounting\\
+\texttt{python -B check\_graphs.py} & Graph evolution, histories and prefix decoding\\\bottomrule
+\end{tabular}
+\end{center}
+These four commands need no solver. Discovery and optional proof regeneration use PySAT [6] with CaDiCaL. Additional checks branch on a shortest edge, enumerate six-bit deletion covers directly and replay the proof at fixed choices. An optional cross-check encodes the 270 label bits explicitly and uses Glucose 4.2 via PySAT on all 521 distinct tests. It shares the test list and uses no proof trace. Its solver results are supplementary to the checked certificate in Section 6.
+
+\subhead{Graph interpretation}
+We use the cyclic arrays and structural identifications of [1--3]. On each ring with 155 or 156 columns, we evolve 4,018 initial classes. For $s=62,63$ the horizons are all integers from $s$ through 115 and also 135. For each ring and storage time all 140 cells occur in each of 14 canonical words. Grouping by final graph and history gives 442,540 saved-state cases in the hidden layers. The 66 fixed records give 29,207,640 recoveries, including checks of 3,177,048 optimal reads on nonviolated nonsingleton occurrences. Recovery on violated cells may require a longer prefix.
+
+\subhead{Limits}
+The records supply witnesses for queries. We do not charge for selecting a record or transmitting its index. The results leave open the classification of all unrestricted minimum covers, coverage beyond the two size bounds and the larger inclusion-minimal obstructions. Independent scientific verification remains open.
+\endgroup
+
+\subhead{References}
+\begingroup\fontsize{9.5}{11.4}\selectfont\setlength\parskip{5pt}
+[1] Okino, K. (2026). Generative Structural Theory v3.9 --- A Sharp Ring Threshold and the Cost of Optimal Short Reads. SD Lab LLC. \bref{10.5281/zenodo.25073559}
+
+[2] Okino, K. (2026). Generative Structural Theory v3.11 --- All Single-Exception Locations: Twenty at Six Bits, One More at Seven. SD Lab LLC. \bref{10.5281/zenodo.25093159}
+
+[3] Okino, K. (2026). Generative Structural Theory v3.13 --- All 204 Smallest Prefix Obstructions and Their Exchange Distances. SD Lab LLC. \bref{10.5281/zenodo.25093216}
+
+[4] Bailey, J., and Stuckey, P. J. (2005). Discovery of Minimal Unsatisfiable Subsets of Constraints Using Hitting Set Dualization. \emph{Practical Aspects of Declarative Languages}, LNCS 3350, 174--186.\newline\url{https://doi.org/10.1007/978-3-540-30557-6_14}
+
+[5] Wetzler, N., Heule, M. J. H., and Hunt, W. A., Jr. (2014). DRAT-trim: Efficient Checking and Trimming Using Expressive Clausal Proofs. \emph{Theory and Applications of Satisfiability Testing -- SAT 2014}, LNCS 8561, 422--429.\newline\url{https://doi.org/10.1007/978-3-319-09284-3_31}
+
+[6] Ignatiev, A., Morgado, A., and Marques-Silva, J. (2018). PySAT: A Python Toolkit for Prototyping with SAT Oracles. \emph{Theory and Applications of Satisfiability Testing -- SAT 2018}, LNCS 10929, 428--437.\newline\url{https://doi.org/10.1007/978-3-319-94144-8_26}
+\endgroup
+\end{document}
