@@ -1,0 +1,279 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}
+\definecolor{rust}{HTML}{AB461C}\definecolor{fog}{HTML}{EFF5F5}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.6 — Decoder-Adaptive Reading of a Globally Optimal Checkpoint Record},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25073511},pdfkeywords={Checkpoint compression, Decoder side information, Adaptive reading, Zero-error coding, Colexicographic rank, Graph rewiring}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.6}
+\rhead{\sffamily\small\color{ink}FINAL\enspace v3.6}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 12 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5.3pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}\setlength\emergencystretch{1.5em}
+\linespread{1.085}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\bits}{\operatorname{bits}}
+\begin{document}
+\pdfbookmark[1]{Overview}{overview}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.6\par}
+{\sffamily\bfseries\color{ink}\fontsize{24}{27}\selectfont Decoder-Adaptive Reading of a\\Globally Optimal Checkpoint Record\par}
+\vspace{5pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}
+{\par\small\sffamily DOI\enspace\bref{10.5281/zenodo.25073511}{10.5281/zenodo.25073511}\par}
+
+\key{Abstract.} A record that is optimal for the worst decoding condition can still require excessive prefix reads in an individual condition. For the separated GST family, we normalize checkpoint coordinates by the first timing coordinate whenever it is still visible at storage. The encoder uses only the checkpoint graph and public storage time, without the later decoding time or local history. The resulting fixed record retains the preceding version's minimum full length and its optimal common prefix length at every horizon.
+
+The decoder can also select a shorter prefix from its actual final graph and local history. We derive the exact number of compatible checkpoint classes and prove that this read reaches the corresponding fixed-length lower bound whenever the first coordinate is visible at storage or equals zero. Consequently every decoding condition is optimal for all public storage times $30\le s\le55$. A 149-column example at $s=56$ shows that this universal early-time guarantee is sharp for the construction. Separately, we construct a family of three-candidate cells in which the preceding rank requires arbitrarily many prefix bits, while the normalized rank always requires two.
+
+\panel{\key{155 columns, saved at update 30, decoded at update 114.} The actual final graph and history leave three checkpoints. Their old ranks are $35,43,44$: four prefix bits are necessary. Their new ranks are $0,1,2$: two bits suffice. Both schemes retain a six-bit record for unrestricted future decoding.}
+
+\begin{center}
+\begin{tikzpicture}[x=.75cm,y=.26cm,font=\sffamily\footnotesize]
+\foreach \y in {2,4,6,8,10}{\draw[ink!13] (1,\y)--(10,\y);\node[anchor=east] at (.8,\y){\y};}
+\foreach \x in {1,3,5,7,9}{\node[anchor=north] at (\x,.2){\x};}
+\input{gap_curve.tex}
+\node[anchor=west,text=rust] at (6.5,11.7){Old rank: $k+1$};
+\node[anchor=west,text=sea] at (6.2,3.1){New rank: 2};
+\node[anchor=north] at (5.5,-.8){Family parameter $k$};
+\node[anchor=west] at (1,13.2){Shortest prefix distinguishing the three candidates};
+\end{tikzpicture}
+\end{center}
+{\small\key{Figure 1.} The family in Theorem 3. The comparison concerns reads in one decoding condition. The total stored length remains globally optimal in both constructions.}
+
+\sect{Model, decoder cells and their exact sizes}
+We use the separated GST family and the structural and observation classifications of [1--6]. Graph classes on $N\ge76$ columns correspond to cyclic three-lane array orbits. Public times satisfy $30\le s\le t$. The initial canonical lane word $q$ has length $m+1$. Set
+\[
+ U=2\lfloor(N-31)/2\rfloor,\qquad
+ B_m=\frac{U-44-32(m-1)}2,\qquad a_i=32+22i.
+\]
+The even gap vector is represented by
+\[
+ D_1=44+2y_1,\quad D_i=32+2(y_i-y_{i-1}),\qquad
+ 0\le y_1\le\cdots\le y_m\le B_m.
+\]
+For $m=0$ there are no coordinates. Coordinate $i$ completes at $T_i=a_i+2y_i$; equality counts as completion. At public time $u\ge30$, $G_u$ determines $q$ and all coordinates with completed entries replaced by $\bot$. If the first coordinate is complete at $t$, the history $H_t$ gives $d=y_1$.
+
+A \emph{decoder cell} fixes $G_t,H_t$. Let $j$ be the completed count at $t$. For $j\ge2$, define
+\[
+ C=\min\{z,\lfloor(t-a_j)/2\rfloor\},\qquad
+ z=y_{j+1}\ (j<m),\quad z=B_m\ (j=m).
+\]
+The cell's hidden coordinates are precisely $d\le y_2\le\cdots\le y_j\le C$. We count distinct saved graph classes, not initial classes.
+
+\subhead{The counting function, including translated thresholds}
+Let $P_j(C,u)$ count masked signatures of $0\le z_2\le\cdots\le z_j\le C$, masking coordinate $i$ when $a_i+2z_i\le u$. The auxiliary threshold $u$ may be \emph{any integer}. Negative values after translation are not physical negative times. Set $P_j(C,u)=0$ for $C<0$, and $P_j(C,u)=1$ for $C\ge0,j\le1$. Otherwise,
+\[
+ P_j(C,u)=\ind_{a_j\le u}+
+ \sum_{\substack{2\le k\le j,\ L_k\le C\\ k=2\ {\rm or}\ a_{k-1}\le u}}
+ \binom{C-L_k+j-k+1}{j-k+1},\qquad
+ L_k=\max\{0,\lfloor(u-a_k)/2\rfloor+1\}.
+\]
+The colex rank lemma of [6] remains valid for every integer $u$: compare from the last coordinate backwards with $\bot<0<1<\cdots$.
+
+\subhead{Lemma 1. Exact cell cardinality}
+The number $Q$ of compatible saved graph classes is
+\[
+ \boxed{\ Q=1\quad(j\le1),\qquad Q=P_j(C-d,s-2d)\quad(j\ge2).\ }
+\]
+\emph{Proof.} For $j\le1$ the final suffix and history determine the checkpoint. Otherwise translate $z_i=y_i-d$. The admissible weak tuples have cap $C-d$, and their visibility threshold is $s-2d$. The first coordinate and final suffix are fixed throughout the cell.\finish
+
+Any prefix length fixed within this cell must be at least $\beta=\lceil\log_2Q\rceil$. Attaining this lower bound in all cells simultaneously is a separate question.
+
+\sect{Normalization and preservation of the global optimum}
+The checkpoint itself determines
+\[
+ \delta=\begin{cases}y_1,&\text{if coordinate 1 is visible at }s,\\0,&\text{otherwise.}\end{cases}
+\]
+No history is used to choose $\delta$. Translate each visible coordinate by $\delta$ and put $u=s-2\delta$. Store the normalized colex rank
+\[
+ \boxed{\ R=\sum_{\substack{i\ge2\\y_i\text{ visible at }s}}P_i(y_i-\delta-1,s-2\delta).\ }
+\]
+For $m\le1$, put $R=0$. The full record is the least-significant-first binary representation of $R$, padded to the same length as in [6]:
+\[
+ A_N^\infty(s)=\max\bigl(\{1\}\cup\{P_m(B_m,s):m\ge2,B_m\ge0\}\bigr),
+ \qquad B_N(s)=\lceil\log_2 A_N^\infty(s)\rceil.
+\]
+Translation bijects normalized signatures with a subset of the original signatures. Hence
+\[
+ 0\le R<P_m(B_m-\delta,s-2\delta)\le P_m(B_m,s)\le A_N^\infty(s).
+\]
+Thus the rank fits without enlarging storage.
+
+\subhead{Theorem 1. A globally optimal record with adaptive prefix reads}
+This one record supports the optimal common prefix length $b_N(s,t)$ of [5,6] at every horizon. Its full length is also minimum. In addition, it can be decoded from a cell-dependent prefix of length $\ell=\lceil\log_2W\rceil\le b_N(s,t)$, where
+\[
+ W=1\ (j\le1),\qquad W=P_j(C-\delta,s-2\delta)\ (j\ge2).
+\]
+\emph{Proof and decoder.} If $j\ge1$, $H_t$ gives $d$, so the decoder obtains the same shift as the encoder by testing $a_1+2d>s$. The shift is constant across the entire cell. The final suffix gives
+\[
+ O=\sum_{\substack{i>j\\i\ge2}}P_i(y_i-\delta-1,s-2\delta).
+\]
+By the colex interval lemma [6], the actual ranks lie in $[O,O+W-1]$. The enlarged family allowing all translated hidden coordinates down to zero fills that interval. It equals the actual cell when $\delta=d$.
+
+The embedding into unshifted signatures gives $W\le P_j(C,s)\le A_N(s,t)$, where $A_N$ is the sharp common alphabet of [5]. For either $b=\ell$ or $b=b_N(s,t)$, put $M=2^b$. Reading the first $b$ bits gives $r=R\bmod M$, and
+\[
+ R^*=O+((r-O)\bmod M)
+\]
+is the unique compatible rank because $W\le M$. Unrank $R^*-O$ at cap $C-\delta$ and threshold $s-2\delta$, add $\delta$ to visible entries, and append the known suffix. Coordinate 1 is $d$ if $a_1+2d>s$, and $\bot$ otherwise. For $j=0$, use the unchanged complete coordinate descriptor from $G_t$.
+
+The extremal-cell lower bounds of [5,6] still apply to any encoder. This construction meets the same common-horizon and unrestricted-horizon bounds, proving both global optimalities.\finish
+
+\sect{Optimal reads in each cell and the early-time boundary}
+\subhead{Theorem 2. Cellwise optimality}
+If $j\le1$ or $\delta=d$, the adaptive length satisfies $\ell=\beta$. In particular, for every $N\ge76$ and every integer $30\le s\le55$, the same record attains the cellwise fixed-length lower bound for \emph{every} $t\ge s$ and every genuine decoder cell.
+
+\emph{Proof.} Singleton cells need no bits. When $\delta=d$, Lemma 1 gives $W=Q$, so the interval decoder uses exactly $\lceil\log_2Q\rceil$ bits. For $s\le55$ and $d\ge1$, the first completion time is $54+2d\ge56>s$, so $d$ is visible at storage. If $d=0$, the shift is zero whether this coordinate is visible or hidden. Thus $\delta=d$ whenever it is needed.\finish
+
+\subhead{Why this construction's universal early guarantee ends at 55}
+Take $N=149$, $q=(1,2,4,1)$, $s=56$, $t=108$ and $d=1$. Here $B_3=5$, and the final cell consists of
+\[
+ y_1=1,\qquad 1\le y_2\le y_3\le5.
+\]
+All 15 tail pairs remain distinct at storage, so $Q=15$ and $\beta=4$. But the first coordinate completes exactly at $s=56$, forcing the encoder's shift to zero. Its actual rank set is
+\[
+ \{2,4,5,7,8,9,11,12,13,14,16,17,18,19,20\}.
+\]
+Ranks 2 and 18, from $(1,1,1)$ and $(1,3,5)$, have the same four low bits. Five bits suffice and are necessary for this record. Its enclosing width is $P_3(5,56)=21$.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Storage $s$ & Shift $\delta$ & Candidates $Q$ & Cell lower bound & Read bits\\
+\midrule
+55 & 1 & 15 & 4 & 4\\
+56 & 0 & 15 & 4 & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $s=55$, normalized ranks are $0,\ldots,14$, so four bits suffice. Both checkpoints use a five-bit full record.
+
+\panel{\key{Scope of the boundary.} This is a sharp boundary for the construction's guarantee over all rings and cells. It does not prove that another encoder cannot attain all cellwise bounds at $s=56$ or later. That broader existence question remains open.}
+
+\subhead{The minimum prefix for a specified finite rank set}
+For diagnostics, a nonempty finite set $S$ of distinct ranks needs zero bits if $|S|=1$. Otherwise its exact shortest injective prefix is
+\[
+ 1+\max_{x\ne y\in S}\nu_2(|x-y|),
+\]
+where $\nu_2$ is the exponent of 2 dividing a positive integer. Indeed two ranks agree modulo $2^b$ exactly when their difference is divisible by $2^b$. The supplied diagnostic computes this minimum by increasing $b$ from the cardinality lower bound. It enumerates $S$; the arithmetic interval decoder does not.
+
+\sect{An unbounded local penalty for the preceding rank}
+\subhead{Theorem 3. Three candidates, arbitrarily long old prefixes}
+For any integer $k\ge1$, put
+\[
+ d=2^k-1,\quad N=141+2d=139+2^{k+1},\quad
+ s=30,\quad t=100+2d=98+2^{k+1}.
+\]
+Fix $q=(1,2,4,1)$. There is a decoder cell with exactly three saved graphs. The shortest distinguishing prefix of the v3.5 record has $k+1$ bits; the normalized record uses two, meeting the cell lower bound.
+
+\emph{Proof.} Since $B_3=d+1$ and all three coordinates have completed at $t$, the cell with first coordinate $d$ has exactly the schedules
+\[
+ (d,d,d),\qquad(d,d,d+1),\qquad(d,d+1,d+1).
+\]
+At $s=30$ all timing coordinates are visible, so these are three distinct checkpoints. For two unmasked tail coordinates, the old colex rank is
+\[
+ R_{\rm old}(y_2,y_3)=y_2+\binom{y_3+1}{2}.
+\]
+Writing $A=d(d+3)/2$, the three ranks are $A,A+2^k,A+2^k+1$. The first pair agrees modulo $2^k$, while all three residues modulo $2^{k+1}$ are distinct. Thus $k+1$ bits are necessary and sufficient.
+
+The first coordinate is visible at storage, so normalization subtracts $d$. The tail pairs become $(0,0),(0,1),(1,1)$ with ranks $0,1,2$. Two bits suffice and one cannot distinguish three candidates.\finish
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$k$ & $N$ & $d$ & Decoding $t$ & Old minimum & New minimum\\
+\midrule
+1 & 143 & 1 & 102 & 2 & 2\\
+2 & 147 & 3 & 106 & 3 & 2\\
+3 & 155 & 7 & 114 & 4 & 2\\
+4 & 171 & 15 & 130 & 5 & 2\\
+5 & 203 & 31 & 162 & 6 & 2\\
+6 & 267 & 63 & 226 & 7 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+The additive penalty $k-1$ is unbounded. The argument is symbolic for arbitrary $k$; finite arithmetic checks are supporting evidence.
+
+\subhead{The 155-column example in actual gaps}
+For $k=3$, the three gap vectors are $(58,32,32)$, $(58,32,34)$ and $(58,34,32)$. Their old ranks are $35,43,44$ and their new ranks are $0,1,2$. In least-significant-first order, the new six-bit records are \texttt{000000}, \texttt{100000} and \texttt{010000}; their two-bit prefixes are \texttt{00}, \texttt{10} and \texttt{01}.
+
+This does not contradict the earlier global optimum. A fixed common length must serve other decoder cells too. Here we compare the exact read requirement inside one specified cell, while keeping enough stored bits for every future horizon.
+
+\sect{Access model, implementation and interpretation}
+\subhead{What the decoder may choose}
+The read length is computed from $G_t,H_t,N,s,t$ before the record bits are inspected. It is fixed for all candidates in that cell. Consequently the cardinality lower bound applies directly. The model is access to the prefix of an already stored record. A remote implementation may request a prefix length, but request and transport overhead are not counted here. The theorem is not a self-delimiting one-way communication protocol.
+
+\subhead{What remains stored}
+Retain all $B_N(s)$ bits if arbitrary later horizons must be supported after discarding $G_s$. An economical read in one cell does not permit deletion of the unread suffix. The common public-horizon prefix length remains optimal, even when a particular cell needs fewer bits.
+
+\subhead{No history is supplied to the encoder}
+The normalization shift is a function of the checkpoint descriptor. If the first coordinate is gone, the encoder uses zero even if some external observer could supply its old value. At decoding, completed coordinate 1 is available from the established history label. This distinction explains both the early guarantee and the late counterexample.
+
+\subhead{API and reproducibility}
+\texttt{adaptive.py} supplies \texttt{encode}, \texttt{cell\_info} and \texttt{recover}. Encoding uses the checkpoint array and $s$. The information and recovery functions use the final array, history and public times. Default recovery uses the arithmetic adaptive length; \texttt{mode='global'} uses the unchanged public-horizon length. The information function reports the actual cardinality $Q$ and enclosing width $W$.
+
+The first coordinate may give a negative translated threshold $s-2\delta$. The combinatorial count and inverse rank accept that threshold; it is not passed to a graph evolution routine. Genuine-input conventions are inherited from earlier versions. This API is not a general graph validator or a security interface.
+
+\subhead{Preserving the initial-candidate set}
+The recovered descriptor is the exact class of $G_s$. Applying the inherited candidate iterator with $H_t$ therefore returns exactly the initial classes compatible with the complete checkpoint. The method does not restore distinctions lost before $s$. Candidate enumeration may be much more expensive than reading the compressed record.
+
+\subhead{Position relative to source coding}
+Zero-error coding with decoder side information is the setting introduced in [7]. Variable-length and instantaneous coding with decoder side information are studied in [8]. Our cost is a fixed prefix read within each actual decoder cell, chosen from the decoder's side information. The contribution is the GST-specific normalization, its preservation of the global optimum, the early cellwise guarantee and the explicit unbounded penalty of the old rank. We make no exhaustive priority claim across the coding literature.
+
+\sect{Executable checks and their limits}
+\begingroup\small
+The finite checker enumerates every allowed initial word orbit and gap vector on eight rings. Arrays evolve directly from update zero. Actual local windows are accumulated into histories; all rotations, reflections and six common lane permutations are included in canonicalization. Seven helper modules are inherited byte-for-byte from v3.5 and recorded in \texttt{SOURCES.csv}.
+\input{coverage.tex}
+Each ring uses all 190 ordered pairs from the same 19 public times, including storage times 53, 54, 55 and 56. The complete time list is in \texttt{results.json}. For every input/time pair, the checker verifies both the adaptive and the public-horizon reconstruction, reusing the same checkpoint record.
+
+\subhead{Checks at the level of decoder cells}
+The empirical number of distinct checkpoints is compared with $P_j(C-d,s-2d)$. Every actual rank lies in its predicted normalized interval. Whenever $j\le1$ or $\delta=d$, the actual rank set fills that interval, and the adaptive length equals the cell lower bound. Every positive guaranteed-optimal cell exhibits a collision after deleting one bit. The maximum adaptive length over all cells equals the optimal common-horizon length.
+
+At three selected time pairs, $(55,140)$, $(56,108)$ and $(90,140)$, initial-candidate lists are compared as exact sets. Counts and savings statistics are recorded in \texttt{CHECKS.txt} and the result JSON. These are finite coverage statistics, not population-average performance claims.
+
+\subhead{Additional controls}
+Directly enumerated weak tuples test the shifted cardinalities and ranks. The symbolic three-candidate family is arithmetically checked at $k=1,\ldots,128$, including negative translated thresholds, without constructing enormous rings. The $s=56$ counterexample is tested explicitly. Twenty-one relabelled full adjacency graphs and 57 adaptive decodings exercise the inherited graph reader; these graph samples use the inherited exact jump, while population tests use direct lane evolution.
+
+Negative controls detect an unnormalized encoder in the 155-column example, the invalid four-bit read in the late example, and an incorrect treatment of completion equality.
+
+\subhead{Reproduction and status}
+Run \texttt{python -B check.py}. It regenerates \texttt{results.json} and \texttt{three\_candidate\_gap.csv} in memory and requires exact byte agreement. Run \texttt{python -B make\_figure.py} to rebuild the figure and coverage table. The checker sets a 27,500,000,000-byte address-space limit and one numerical-library thread. Assertions must remain enabled.
+
+These are author-side reproducibility checks using inherited classifications and helpers. The arbitrary-parameter results follow from the proofs, conditional on those classifications. Independent verification remains open.
+
+\endgroup
+\sect{References}
+{\small\setlength\parskip{8pt}
+[1] Okino, K. (2026). Generative Structural Theory v3.0 --- Predicting Global States from Local Observations in a Rewiring Graph. SD Lab LLC. \bref{10.5281/zenodo.25053174}{DOI 10.5281/zenodo.25053174}
+
+[2] Okino, K. (2026). Generative Structural Theory v3.1 --- Persistent Global Ambiguity under Local Observation. SD Lab LLC. \bref{10.5281/zenodo.25053238}{DOI 10.5281/zenodo.25053238}
+
+[3] Okino, K. (2026). Generative Structural Theory v3.2 --- Recovering Local Observation Histories from a Global Snapshot. SD Lab LLC. \bref{10.5281/zenodo.25053272}{DOI 10.5281/zenodo.25053272}
+
+[4] Okino, K. (2026). Generative Structural Theory v3.3 --- One Global Checkpoint for Recovering the Initial Graph. SD Lab LLC. \bref{10.5281/zenodo.25053307}{DOI 10.5281/zenodo.25053307}
+
+[5] Okino, K. (2026). Generative Structural Theory v3.4 --- Optimal Compression of a Late Global Checkpoint. SD Lab LLC. \bref{10.5281/zenodo.25053332}{DOI 10.5281/zenodo.25053332}
+
+[6] Okino, K. (2026). Generative Structural Theory v3.5 --- A Checkpoint Bitstream Optimal at Every Decoding Time. SD Lab LLC. \bref{10.5281/zenodo.25073491}{DOI 10.5281/zenodo.25073491}
+
+[7] Witsenhausen, H. (1976). The zero-error side information problem and chromatic numbers (Corresp.). \emph{IEEE Transactions on Information Theory}, 22(5), 592--593.\\
+\bref{10.1109/TIT.1976.1055607}{\nolinkurl{https://doi.org/10.1109/TIT.1976.1055607}}
+
+[8] Koulgi, P., Tuncel, E., Regunathan, S. L., and Rose, K. (2003). On zero-error source coding with decoder side information. \emph{IEEE Transactions on Information Theory}, 49(1), 99--111.\\
+\bref{10.1109/TIT.2002.806154}{\nolinkurl{https://doi.org/10.1109/TIT.2002.806154}}
+}
+\vfill
+\panel{\key{Research status.} This paper gives conditional mathematical results and executable finite checks. General late-checkpoint cellwise optimality across all possible encoders is not resolved. Independent verification remains open.}
+\end{document}
