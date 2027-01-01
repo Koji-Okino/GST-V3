@@ -1,0 +1,234 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}
+\definecolor{rust}{HTML}{AB461C}\definecolor{fog}{HTML}{EFF5F5}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.5 - A Checkpoint Bitstream Optimal at Every Decoding Time},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25073491},pdfkeywords={Graph rewiring, Checkpoint compression, Progressive coding, Zero-error coding, Decoder side information, Colexicographic rank}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.5}
+\rhead{\sffamily\small\color{ink}RESEARCH DRAFT\enspace 01}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 12 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5.3pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}\setlength\emergencystretch{1.5em}
+\linespread{1.085}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\bits}{\operatorname{bits}}
+\begin{document}
+\pdfbookmark[1]{Overview}{overview}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.5\par}
+{\sffamily\bfseries\color{ink}\fontsize{25}{28}\selectfont A Checkpoint Bitstream Optimal\\at Every Decoding Time\par}
+\vspace{4pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}
+{\par\small\sffamily DOI\enspace\bref{10.5281/zenodo.25073491}{10.5281/zenodo.25073491}\par}
+
+\key{Abstract.} A checkpoint encoder may not know when its record will be decoded. For the separated GST family, we construct one finite binary stream from the checkpoint graph at a public time $s$, without using the final time or the local history. For every later public integer time $t$, the decoder reads a prefix whose length is exactly the minimum fixed-length binary cost for that particular $t$. It recovers the checkpoint up to isomorphism from this prefix, the final graph and the local history, preserving the full checkpoint's exact initial-candidate set.
+
+The construction orders masked timing coordinates colexicographically. Every final graph determines a consecutive interval of ranks containing all compatible checkpoint signatures. Low-order bits identify a unique rank in that interval. The result holds for all $N\ge76$ and $30\le s\le t$, conditional on the preceding GST structural classifications. We also give the minimum full record length for an unrestricted final time and a two-input example showing that truncating the preceding version's code can fail.
+
+\panel{\key{161 columns, checkpoint at update 90.} Freeze one five-bit stream. At decoding updates 90, 92, 94, 98, 106 and 118, the required prefix lengths become 0, 1, 2, 3, 4 and 5 bits. Each length is optimal at its own decoding time. The stream itself is never recoded.}
+
+\begin{center}
+\begin{tikzpicture}[x=.21cm,y=.43cm,font=\sffamily\footnotesize]
+\foreach \y in {0,1,2,3,4,5}{\draw[ink!14] (0,\y)--(50,\y);\node[anchor=east] at (-1,\y){\y};}
+\draw[rust,dashed] (0,5)--(50,5);
+\foreach \x/\v in {0/90,10/100,20/110,30/120,40/130,50/140}{\draw[ink!55] (\x,0)--(\x,-.12);\node[anchor=north] at (\x,-.15){\v};}
+\node[anchor=west,font=\sffamily\scriptsize] at (0,5.65){Prefix bits required};
+\node[anchor=north,font=\sffamily\scriptsize] at (25,-.72){Decoding update $t$};
+\input{curve.tex}
+\end{tikzpicture}
+\end{center}
+{\small\key{Figure 1.} Optimal prefix length for $N=161$, $s=90$. The full stored record has five bits. Reading fewer bits at an early horizon does not remove the need to retain the remaining bits if later horizons must also be supported.}
+
+\sect{The model and the fixed-horizon optimum}
+The cyclic graph representation has $N$ columns with three binary lanes. A lane flips synchronously if two to four of its six neighbours are active: the other two lanes in its column and its own lane at offsets $-2,-1,1,2$. Complete graph isomorphism classes correspond to array orbits under rotations, reflection and common lane permutation [1]. The observed history records rooted radius-31 balls at the fixed observation hub [2].
+
+We use the separated inputs of [3--5]. Initially the record $7007007$ occupies columns $0,\ldots,6$; packet $j$ is $707q_j$ at $-7-\sum_{i<j}D_i$, where $q_j\in\{1,2,4\}$; other entries are zero. The canonical word $q$ uses lane names in order of first appearance. Write $m=|q|-1$, and set
+\[
+ U=2\lfloor(N-31)/2\rfloor,\quad
+ B_m=\frac{U-44-32(m-1)}2,\quad a_i=32+22i.
+\]
+For $m\ge1$, the even gaps are represented by
+\[
+ D_1=44+2y_1,\quad D_i=32+2(y_i-y_{i-1}),\quad
+ 0\le y_1\le\cdots\le y_m\le B_m.
+\]
+There are no timing coordinates when $m=0$. Coordinate $i$ completes at $T_i=a_i+2y_i$; these times strictly increase. Completion includes equality.
+
+\subhead{Inherited observations}
+At every public $u\ge30$, the graph class $G_u$ and the canonical word together with the unfinished timing coordinates determine one another [1,3,4]. We write a completed coordinate as $\bot$. Completed coordinates form a prefix. If at least one coordinate has completed by $t$, the local history $H_t$ supplies $d=y_1$; its label is detected at $D_1-13<T_1$. If $j$ coordinates have completed, $G_t$ also gives the remaining suffix and, for $j\ge1$, the cap
+\[
+ C=\min\{z,\lfloor(t-a_j)/2\rfloor\},\qquad
+ z=y_{j+1}\ (j<m),\quad z=B_m\ (j=m).
+\]
+The hidden coordinates in a final cell are precisely $d\le y_2\le\cdots\le y_j\le C$ [3--5].
+
+\subhead{What version 3.4 already determines}
+Let $P_j(C,s)$ count distinct signatures of coordinates $2,\ldots,j$ visible at $s$ for all weak tuples in $[0,C]$. For $C\ge0$, set $P_j(C,s)=1$ if $j\le1$. For $j\ge2$, with $L_k=\max\{0,\lfloor(s-a_k)/2\rfloor+1\}$ and $r_k=j-k+1$,
+\[
+ P_j(C,s)=\ind_{a_j\le s}+
+ \sum_{\substack{2\le k\le j,\ L_k\le C\\ k=2\ {\rm or}\ a_{k-1}\le s}}
+ \binom{C-L_k+r_k}{r_k}.
+\]
+We extend this definition by $P_j(C,s)=0$ for $C<0$. Let $J(N,t)=\{j\ge2:B_j\ge0,\ a_j\le t\}$ and $c_j(t)=\min\{B_j,\lfloor(t-a_j)/2\rfloor\}$. The sharp checkpoint alphabet in [5] is
+\[
+ A_N(s,t)=\max\bigl(\{1\}\cup\{P_j(c_j(t),s):j\in J(N,t)\}\bigr).
+\]
+Thus the optimal fixed binary length at a specified horizon is $b_N(s,t)=\lceil\log_2 A_N(s,t)\rceil$. Our question is whether all these lengths can be prefixes of the same stream.
+
+\sect{An order in which every final cell fits an interval}
+For fixed $m,C,s$, mask completed entries in $(y_2,\ldots,y_m)$ and remove duplicate masked tuples. Denote the resulting set by $V_m(C,s)$. Order it by comparing entries from index $m$ backwards to index 2, with $\bot<0<1<\cdots$. This is colexicographic order on the masked tuples. It differs from the order by first retained index used in [5].
+
+\subhead{Lemma 1. A rank independent of the upper cap}
+The zero-based rank of a signature $v\in V_m(C,s)$ is
+\[
+ \boxed{\ R_s(v)=\sum_{\substack{2\le i\le m\\y_i\text{ visible at }s}}P_i(y_i-1,s).\ }
+\]
+The ranks are precisely $0,\ldots,P_m(C,s)-1$. For $m\le1$ put $R_s=0$.
+
+\emph{Proof.} If coordinate $m$ is hidden, all earlier coordinates are hidden. This single first tuple exists exactly when $a_m\le s$. Otherwise its visible value $z$ is at least $L_m(s)$, and all preceding signatures form $V_{m-1}(z,s)$. Consequently, for $m\ge2$ and $C\ge0$,
+\[
+ P_m(C,s)=\ind_{a_m\le s}+\sum_{z=L_m(s)}^C P_{m-1}(z,s).
+\]
+The block with last value $y_m$ starts at $P_m(y_m-1,s)$. Repeating within that block gives the displayed sum. The all-hidden prefix has rank zero. In particular the same signature has the same rank in every cap that admits it.\finish
+
+\subhead{Lemma 2. A consecutive enclosing interval}
+Let $j$ be the completed count at $t$, and define the known offset
+\[
+ O=\sum_{\substack{i>j\\i\ge2}}P_i(y_i-1,s).
+\]
+If $j\ge2$, set $W=P_j(C,s)$ with the cap from page 2; otherwise set $W=1$. Every compatible checkpoint signature has rank in
+\[
+ I(G_t;s,t)=\{O,O+1,\ldots,O+W-1\}.
+\]
+For $j\ge2$ the enlarged family with $d=0$ realizes every rank in this interval.
+
+\emph{Proof.} The final visible suffix was visible at $s$, so contributes the fixed offset $O$. The earlier coordinates give exactly $V_j(C,s)$ when $d=0$. Lemma 1 makes their ranks consecutive from zero. The actual constraint $d\le y_2$ only restricts this family, so every actual rank stays inside the interval. When $j\le1$, all coordinates of index at least 2 are fixed, giving a singleton.\finish
+
+The actual cell for positive $d$ need not itself be an interval. The decoder deliberately uses the enclosing $d=0$ interval. Since $C\le B_m\le B_j$ and $C\le\lfloor(t-a_j)/2\rfloor$, its width satisfies $W\le A_N(s,t)$, including the singleton cases.
+
+\sect{One stream with every optimal prefix length}
+Define the saturated alphabet and the full record length by
+\[
+ A_N^\infty(s)=\max\bigl(\{1\}\cup\{P_m(B_m,s):m\ge2,\ B_m\ge0\}\bigr),
+ \qquad B_N(s)=\lceil\log_2 A_N^\infty(s)\rceil.
+\]
+\subhead{Theorem 1. Simultaneous optimality for all decoding times}
+For every $N\ge76$ and integer $s\ge30$, there is one $B_N(s)$-bit stream computed from $G_s$ alone, without $t$ or local history, such that for every integer $t\ge s$ its first $b_N(s,t)$ bits together with $G_t,H_t$ recover $G_s$ up to isomorphism. Every prefix length is the minimum fixed binary length for its horizon. The full length is also minimum among fixed-length records supporting every horizon.
+
+\emph{Construction.} Read the checkpoint descriptor and compute $R=R_s(v)$ from coordinates 2 through $m$. Store its binary digits in \emph{least significant first} order, padded with high-order zeros to $B_N(s)$ digits. Lemma 1 gives $0\le R<P_m(B_m,s)\le A_N^\infty(s)$, so this fits. No final time is used.
+
+\emph{Decoding.} The first $b=b_N(s,t)$ bits specify $r=R\bmod M$, where $M=2^b$. Compute $O,W$ from $G_t$ as in Lemma 2. Since $W\le A_N(s,t)\le M$, distinct integers of this interval have distinct residues modulo $M$. The unique possible rank is
+\[
+ \boxed{\ R^*=O+((r-O)\bmod M).\ }
+\]
+On a genuine input $R^*<O+W$. For $j\ge2$, unrank $R^*-O$ in $V_j(C,s)$, then append the known final suffix. For $j\ge1$, recover $d$ from $H_t$ and retain coordinate 1 exactly when $a_1+2d>s$. If $j=0$, all coordinates were already supplied by $G_t$. This reconstructs the checkpoint descriptor in every case. In particular, $b=0$ means $M=1$ and $W=1$.
+
+\emph{Optimality and nesting.} For each $t$, an extremal cell from [5] contains $A_N(s,t)$ distinct checkpoints. Any fixed binary message for that horizon therefore needs at least $b_N(s,t)$ bits. Our common stream meets all these bounds. Each $c_j(t)$ increases to $B_j$, and new terms enter with value one, so $A_N(s,t)$ is nondecreasing in $t$. At $t\ge\max\{s,U+10\}$ every timing coordinate is complete and $A_N(s,t)=A_N^\infty(s)$. Applying the same lower bound there proves the minimum full length.\finish
+
+\subhead{An exact-symbol consequence}
+The same interval argument works for any public integer modulus $M\ge A_N(s,t)$. Thus $R\bmod A_N(s,t)$ attains the exact minimum alphabet at a chosen horizon. Powers of two additionally make the transmitted digits nested prefixes. The theorem concerns fixed, publicly determined lengths, not self-delimiting variable-length codes or input-dependent stopping rules.
+
+If the checkpoint graph is discarded and arbitrary later times must remain possible, all $B_N(s)$ record bits must be retained. The shorter prefixes describe read or transmission cost at a particular horizon. They do not regenerate discarded higher bits.
+
+\sect{Examples and a failed truncation of the preceding code}
+\subhead{161 columns, saved at update 90}
+Here $B_2=27$ and $B_3=11$. The saturated widths are $P_2(27,90)=21$ and $P_3(11,90)=22$, so a universal record has five bits. Figure 1 and the following table show the exact prefix lengths; the last range continues indefinitely.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Decoding update $t$ & First alphabet in range & Required prefix bits\\
+\midrule
+90--91 & 1 & 0\\
+92--93 & 2 & 1\\
+94--97 & 3 & 2\\
+98--105 & 5 & 3\\
+106--117 & 9 & 4\\
+118 onwards & 17 & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+The alphabet can grow within each row. In particular it reaches 22 at $t=120$, while the binary cost remains five.
+
+\subhead{A two-input counterexample to simply truncating the old symbols}
+Use the word $q=(1,2,4,1)$ and the schedules
+\[
+ y=(0,0,10),\quad \widetilde y=(0,9,10),\qquad
+ D=(44,32,52),\quad\widetilde D=(44,50,34).
+\]
+At $s=90$ their masked coordinates are $(\bot,\bot,10)$ and $(\bot,9,10)$. At $t=94$ they have the same final graph and history: both first two coordinates have completed, the last remains 10, and $d=0$. Their interval has $O=P_3(9,90)=13$, $C=9$ and $W=P_2(9,90)=3$.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+ & First input & Second input\\
+\midrule
+New rank & 13 & 15\\
+Full stream, transmission order & \texttt{10110} & \texttt{11110}\\
+First two bits & \texttt{10} & \texttt{11}\\
+Residue modulo 4 & 1 & 3\\
+v3.4 symbol designed for $t=140$ & 20 & 4\\
+Its two low-order bits & \texttt{00} & \texttt{00}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The new prefixes distinguish the checkpoints using the optimal two bits at $t=94$. The old symbols collide when cut to that length. This does not contradict [5], whose encoder is allowed to depend on $t$; it shows why a new order is needed for this construction.
+
+\subhead{120 columns, saved at update 78}
+The full stream has three bits. Required prefix lengths are 0 for $t=78$--79, 1 for 80--81, 2 for 82--85, and 3 from 86 onwards. The recovered checkpoint still gives the 177 singleton initial classes and five ambiguous pairs described in [5]. Progressive reading preserves those distinctions; it does not undo mergers that occurred before the checkpoint.
+
+\sect{Executable checks and reproduction}
+The checker enumerates every allowed initial word orbit and gap vector on seven rings. It evolves arrays directly from update zero by the lane rule, accumulates actual local-window histories, and canonicalizes all rotations, both orientations and the six common lane renamings. The inherited helpers and their exact upstream hashes are listed in \texttt{SOURCES.csv}.
+\input{coverage.tex}
+At $N=120$ every $30\le s\le t\le98$ is checked. The other five rings through 147 use the 16 times recorded in \texttt{results.json}. At $N=161$ all 7,215 initial classes are included for every $t=90,\ldots,140$ at $s=90$, and for eight additional checkpoint/final pairs. The final 161-column control is a full-population check.
+
+\subhead{What is compared}
+For each pair, a stream is made from the checkpoint alone and reused. The required prefix decodes to the exact descriptor of the actual checkpoint. The largest final-cell checkpoint count equals $A_N(s,t)$. In 1,483 pairs with positive bit cost, shortening by one bit produces an actual collision within a largest cell. Across the finite controls, 96,614 cells with first timing coordinate zero realize the complete consecutive interval predicted by Lemma 2.
+
+The decoder's initial-candidate lists are also compared as exact sets: 11,398 lists across all 69 checkpoints on $N=120,t=98$, and 4,331 lists on $N=161,s=90,t=140$. Thus 15,729 list comparisons are separate from the 1,257,410 input/time comparisons.
+
+\subhead{Additional controls}
+Direct enumeration of 2,996 weak tuples with $2\le m\le8$ and $0\le C\le5$ yields 1,386 codebooks. It checks 54,214 sorted-rank and inverse-rank pairs and 136,272 projected rank intervals. The test uses explicit colex sorting and projection to compare with the counting formula.
+
+Twenty-one full adjacency graphs are constructed and relabelled: fifteen 52,320-vertex graphs at $N=120$ and six 70,196-vertex graphs at $N=161$. Their graph reader recovers the correct array orbit, and 57 checkpoint/final prefix decodings agree. These samples use the inherited exact jump; the population tests use direct lane updates. The failed truncation on page 5 is checked explicitly.
+
+\subhead{Commands}
+Run \texttt{python -B check.py} from the extracted directory. It regenerates \texttt{results.json}, \texttt{horizons\_120.csv} and \texttt{horizons\_161.csv} in memory and requires byte-for-byte agreement. Then \texttt{python -B make\_figure.py} rebuilds the figure and coverage table. Compile \texttt{paper.tex} twice with pdfLaTeX. Assertions must remain enabled.
+
+\sect{Scope and references}
+The target is the complete checkpoint's information, even after distinct initial classes have merged. Once its descriptor is recovered, the list procedure of [5] returns exactly the compatible initial classes. The proof here covers every admissible $N,s,t$ through the two rank lemmas; the numerical checks are finite reproducibility evidence.
+
+Zero-error source coding with information at the decoder is the general setting of [6]. Progressive descriptions with decoder side information also occur in the asymptotic lossy setting of [7]. The present contribution is the explicit ordering of the GST checkpoint signatures, its consecutive enclosing intervals, and a single finite stream meeting every horizon's exact fixed-length bound.
+
+The graph/array correspondence, snapshot reader, and local-history classification are inherited from [1--5], rather than independently rederived here. The supplied tests reuse those model helpers. Independent verification remains open.
+
+\subhead{References}
+{\small\setlength\parskip{6pt}
+[1] Okino, K. (2026). Generative Structural Theory v3.0 --- Predicting Global States from Local Observations in a Rewiring Graph. SD Lab LLC. \bref{10.5281/zenodo.25053174}{DOI 10.5281/zenodo.25053174}
+
+[2] Okino, K. (2026). Generative Structural Theory v3.1 --- Persistent Global Ambiguity under Local Observation. SD Lab LLC. \bref{10.5281/zenodo.25053238}{DOI 10.5281/zenodo.25053238}
+
+[3] Okino, K. (2026). Generative Structural Theory v3.2 --- Recovering Local Observation Histories from a Global Snapshot. SD Lab LLC. \bref{10.5281/zenodo.25053272}{DOI 10.5281/zenodo.25053272}
+
+[4] Okino, K. (2026). Generative Structural Theory v3.3 --- One Global Checkpoint for Recovering the Initial Graph. SD Lab LLC. \bref{10.5281/zenodo.25053307}{DOI 10.5281/zenodo.25053307}
+
+[5] Okino, K. (2026). Generative Structural Theory v3.4 --- Optimal Compression of a Late Global Checkpoint. SD Lab LLC. \bref{10.5281/zenodo.25053332}{DOI 10.5281/zenodo.25053332}
+
+[6] Witsenhausen, H. (1976). The zero-error side information problem and chromatic numbers (Corresp.). \emph{IEEE Transactions on Information Theory}, 22(5), 592--593.\\
+\bref{10.1109/TIT.1976.1055607}{\nolinkurl{https://doi.org/10.1109/TIT.1976.1055607}}
+
+[7] Steinberg, Y., and Merhav, N. (2004). On successive refinement for the Wyner-Ziv problem. \emph{IEEE Transactions on Information Theory}, 50(8), 1636--1654.\\
+\bref{10.1109/TIT.2004.831781}{\nolinkurl{https://doi.org/10.1109/TIT.2004.831781}}
+}
+\end{document}
