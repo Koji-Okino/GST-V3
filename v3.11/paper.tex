@@ -1,0 +1,181 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}
+\definecolor{fog}{HTML}{EFF5F5}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.11 — All Single-Exception Locations: Twenty at Six Bits, One More at Seven},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25093159},pdfkeywords={Checkpoint compression, Prefix compatibility, Exception classification, Zero-error coding, Prefix obstruction, Finite certificate}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.11}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 12 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}\setlength\emergencystretch{1.5em}
+\linespread{1.07}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[2]{\href{https://doi.org/#1}{#2}}
+\input{metrics.tex}
+\begin{document}
+\pdfbookmark[1]{Overview}{overview}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.11\par}
+{\sffamily\bfseries\color{ink}\fontsize{22}{25}\selectfont All Single-Exception Locations:\\Twenty at Six Bits, One More at Seven\par}
+\vspace{6pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}
+{\par\small\sffamily DOI\enspace\bref{10.5281/zenodo.25093159}{10.5281/zenodo.25093159}\par}
+
+\key{Abstract.} For the separated GST family on rings $N=155,156$ at storage times $s=62,63$, the hidden three-coordinate layer has 45 states and 140 distinct nonsingleton decoder cells. The preceding work constructs records that miss the optimal read length on just one cell. We determine every possible location of that exception.
+
+Exactly twenty cells can be the unique exception of a six-bit record: four rows and sixteen triangles. For each location an explicit 45-label table attains every other cell optimum, and the exceptional read exceeds its lower bound by exactly one bit. Thus each table attains the minimum storage length and $M=A=D=1$, where $M$ counts exceptional cells, $A$ sums read excesses over the distinct cells, and $D$ is the largest excess.
+
+At arbitrary record length, exactly one further location is possible: the whole layer $X$, whose minimum storage length is seven bits. If the unique exception is not $X$, then $X$ must be optimal, so the first six bits already distinguish all 45 states. Truncation to those bits reduces the problem to the six-bit classification. The seven-bit witness for $X$ is inherited. Equivalently, exactly 21 of the 140 prefix constraints become compatible after deleting that constraint alone; the remaining 119 single deletions are still incompatible.
+
+Seventeen of the twenty six-bit locations admit a construction retaining every minimum public-horizon common read length. The three unavoidable common-length penalties occur at $R_{2,1,0}$ for $t=78,79$, at $T_{4,0}$ for $t=106,107$, and at $T_{6,0}$ for $t=110,111$. Each costs exactly one additional common bit in the displayed witnesses. The inherited $X$ exception costs one common bit from $t=114$ onward.
+
+The negative classification combines 61 same-budget containment implications, three immediate six-bit exclusions and 56 separately checked impossibility certificates. Those certificates contain 65,872 proof nodes and 2,145,563 component orientations in total. The complete 140-set family and all positive witnesses are reconstructed independently of the searcher. Direct graph checks test every selected table on both complete initial families, with actual local histories and frozen records.
+
+\panel{\key{Scope.} All graph conclusions are restricted to $N=155,156$, $s=62,63$, under the inherited GST structural classifications. The count is over distinct subsets of one fixed-word hidden layer. It is not a count of repeated occurrences or a classification of all labelings. Independent scientific verification remains open; $57\le E\le61$ is unchanged.}
+
+\sect{The finite family and the complete list}
+The encoder sees $G_s,N,s$ and fixes its record without knowing the future horizon or the realized decoder history. The decoder knows $G_t,H_t$ and selects its read length before inspecting any bits. Integer labels are transmitted least-significant first. We retain the graph family and canonical coordinates of [1--11].
+
+At $s=62,63$, one fixed-word hidden layer is
+\[
+ X=\{(\bot,a,b):0\le a\le b\le8\},\qquad |X|=45.
+\]
+Its 140 distinct nonsingleton cells are the deduplicated rows and triangles
+\[
+ R_{b,c,d}=\{(\bot,a,b):d\le a\le c\},\qquad
+ 0\le d\le\min(c,4),\quad c\le b\le8,
+\]
+\[
+ T_{c,d}=\{(\bot,a,b):d\le a\le b\le c\},\qquad
+ 0\le d\le\min(c,4),\quad c\le8.
+\]
+Call the family $\mathcal F$. A row is witnessed at time $76+2c$ and a triangle at $98+2c$. Different histories, words or later times yielding the same saved-state set are not counted again. Singleton cells need no bits.
+
+For an injective $L$-bit labeling $f$, write
+\[
+ \beta_C=\lceil\log_2|C|\rceil,\qquad
+ q_f(C)=\min\{k:f\bmod2^k\text{ is injective on }C\},\qquad
+ e_f(C)=q_f(C)-\beta_C.
+\]
+The unique-exception condition at $C$ means $e_f(C)>0$ and $e_f(D)=0$ for every $D\ne C$ in $\mathcal F$. As before, $M=|\{C:e_f(C)>0\}|$, $A=\sum_{C\in\mathcal F}e_f(C)$ and $D=\max_C e_f(C)$; the sum is unweighted.
+
+\subhead{Theorem 1. Exactly twenty six-bit exception locations}
+A cell can be the unique exception of a six-bit record if and only if it appears in the following table. For every listed cell there is a witness with the displayed read increase and $M=A=D=1$.
+\input{locations.tex}
+There are four row locations and sixteen triangle locations. In particular, the answer is not confined to the 15-state triangles used in the preceding construction. The archive supplies all twenty full label tables and their complete 140-cell shortest-read profiles.
+
+\sect{Exhaustive proof and the arbitrary-length classification}
+\subhead{Proof of Theorem 1}
+\emph{Positive cases.} For each listed location $C$, the supplied table has 45 distinct labels in $[0,63]$. Direct residue checks show that $q_f(D)=\beta_D$ on every other cell and $q_f(C)=\beta_C+1$. The verifier reconstructs the family both by row/triangle formulas and by every integer horizon through 115 at both storage times. Each table receives 1,760 occurrence checks, totaling 35,200 across the twenty witnesses.
+
+\emph{Exhaustion.} The other 120 locations have three disjoint justifications. First, the three cells with $\beta_C=6$ cannot be exceptional in any injective six-bit record. These are $T_{7,0}$, $T_{8,1}$ and $X$.
+
+Second, 61 cells have a strict superset $D\in\mathcal F$ with $\beta_D=\beta_C$. If $D$ is optimal, its prefix also separates $C$; $C$ cannot be the sole exception. The evidence supplies and verifies one such superset for each of these cells.
+
+Third, for each of the remaining 56 locations, the archive supplies a finite impossibility trace for the other 139 constraints. The set-based verifier reconstructs every next-bit conflict graph, checks its bipartition components, and checks every component orientation modulo swapping the two child labels. Each split is excluded either by a prefix-capacity bound or by a verified failing child. In total these traces check 65,872 nodes and 2,145,563 orientations, with 2,058,604 capacity exclusions and 86,959 failing-child links. No timeout or solver status is used as an impossibility proof.
+
+The cases total $20+3+61+56=140$. The inherited full-family obstruction [10] rules out zero excess, while $|X|=45$ forces at least six stored bits. Every positive witness therefore attains minimum storage and $M=A=D=1$.\finish
+
+\subhead{Theorem 2. Exactly twenty-one locations at arbitrary record length}
+If $C\ne X$ is the unique exception of an arbitrary-length record, then $X$ is optimal, so $q_f(X)=6$. Reducing every label modulo 64 gives an injective six-bit table. Every cell's shortest read is at most six and is unchanged by this reduction. Hence $C$ is one of the twenty locations in Theorem 1.
+
+Conversely, each of those twenty witnesses can be padded with fixed trailing bits to any length $L\ge6$. The whole layer $X$ is realizable as the sole exception by the seven-bit table of [11], which preserves all 137 short optima and makes both 36-state cells optimal. Six bits cannot leave $X$ exceptional, so its minimum storage is seven. Padding handles every $L\ge7$. There are no other locations.\finish
+
+\subhead{Equivalent single-deletion statement}
+The full 140-constraint system is incompatible at every record length. Removing a constraint makes it compatible exactly when its cell is one of these 21 locations: any feasible injective labeling of the other 139 must violate the removed condition. Thus 21 deletions restore compatibility and 119 do not. Every incompatible subfamily must contain all 21 individually indispensable constraints. We do not assert that these 21 alone are incompatible or classify all minimal incompatible subfamilies.
+
+\sect{Minimum common reads and a two-state exception}
+Let $p(t)$ denote the inherited minimum read length common to all decoder cells at public horizon $t$ on either ring and either storage. It follows from the prior checkpoint alphabet formula [5,6] that
+\[
+ p(t)=\left\lceil\log_2\max\left\{1,\ u_2(t)+1,\ \binom{u_3(t)+2}{2}\right\}\right\rceil,
+ \qquad u_j(t)=\min\left(B_j,\left\lfloor\frac{t-(32+22j)}2\right\rfloor\right),
+\]
+where $B_2=24$, $B_3=8$, and a term with $u_j<0$ is omitted. Equivalently, $p(t)$ is $0,1,2,3,4,5,6$ on the respective ranges $[s,77]$, $[78,79]$, $[80,83]$, $[84,91]$, $[92,107]$, $[108,111]$, and $[112,\infty)$.
+
+\subhead{Theorem 3. Exactly seventeen locations retain every common minimum}
+Among all 21 possible unique-exception locations, exactly seventeen admit a record whose maximum required read at every public horizon is $p(t)$. They are the twenty six-bit locations except $R_{2,1,0}$, $T_{4,0}$ and $T_{6,0}$.
+
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Sole exception & Unavoidable penalty horizons & $p(t)$ & Best common read\\\midrule
+$R_{2,1,0}$ & $78,79$ & 1 & 2\\
+$T_{4,0}$ & $106,107$ & 4 & 5\\
+$T_{6,0}$ & $110,111$ & 5 & 6\\
+$X$ & $t\ge114$ & 6 & 7\\\bottomrule
+\end{tabular}\end{center}
+At the listed horizons each exceptional cell is genuine and has $\beta_C=p(t)$. A unique exception must read at least $\beta_C+1$, so no record length avoids that common penalty. For every other listed location, its one-extra-bit witness satisfies $\beta_C+1\le p(t)$ at all its occurrences. All other cells are optimal. Exhausting the finite occurrence profiles proves attainability; after 114 the hidden layer adds no new sets. The other layers retain their inherited optimal codes.\finish
+
+For example, the following six-bit table has only the two-state row $R_{2,1,0}$ exceptional:
+\input{example_table.tex}
+Its two states $(\bot,0,2)$ and $(\bot,1,2)$ receive labels 5 and 11. Their first bits agree, but their first two bits differ. All 139 other cells are optimal. Thus minimizing the number and size of excesses need not minimize the common read at every horizon; the classification identifies exactly which locations permit both objectives.
+
+\sect{Executable evidence, full graph inputs and reproduction}
+\begingroup\small
+\texttt{classification.json} lists every cell, its justification and the twenty positive tables with exact shortest-read profiles. The 56 negative traces are in \texttt{certificates/}. The inherited full-family obstruction and the prior $X$ witness are retained byte for byte. Fourteen inherited source/data hashes are checked against the actual v3.10 archive.
+
+\texttt{build\_evidence.py} uses the inherited exact prefix-splitting search to regenerate the 76 nontrivial cases. Its default mode compares every generated byte. \texttt{verify.py} imports neither that builder, the searcher, the encoder nor \texttt{cells.py}; it reconstructs the family separately and checks every witness, containment implication and proof trace. The delivered commands need no SAT or SMT solver.
+
+\subhead{Extension and direct checks}
+\texttt{codec.encode(row\_s,s,target)} chooses one of the twenty six-bit tables or the seven-bit $X$ table and fixes its record without future time or actual history. The target is fixed for both encoder and decoder. Other words and layers reuse labels as in [11]: visible-first layers use normalized ranks, hidden two-coordinate layers use interval residues, and dimensions at most one need no bits. This is a conditional extension under the inherited structural classifications.
+
+\texttt{check.py} directly evolves all 4,018 initial classes on each ring, using actual local-window histories. It tests every integer horizon from 62 through 115 plus the terminal control 135, skipping horizons before storage. There are 109 storage/horizon pairs per ring. Every selected table is checked on every tested input, with its frozen record reused across horizons. Candidate sets are compared as sets of saved graph classes, and every read is checked for minimality.
+
+The run performs \InputChecks\ input/time comparisons and \CandidateChecks\ candidate-set comparisons. Each of the 21 selected tables completes \PerTargetRecoveries\ recoveries, for \TotalRecoveries\ recoveries in total. Common-read maxima are checked at every sampled horizon for every table. Two relabelled adjacency graphs produce \RelabelControls\ table-invariance checks. \NegativeControls\ negative controls reject one colliding table at each six-bit location, a missing proof branch, and invalid API requests.
+
+\subhead{Reproduce}
+Use Python 3.10+ with assertions enabled, NumPy for graph checks and POSIX \texttt{resource} (Linux/WSL):
+\begin{quote}\ttfamily
+python -B build\_evidence.py\\
+python -B verify.py\\
+python -B check.py\\
+python -B make\_tables.py
+\end{quote}
+Defaults compare evidence bytes; only \texttt{-{}-write-evidence} permits replacement. Every research entry command sets a 27,500,000,000-byte address-space limit. A Linux wrapper records per-child memory, time and logs. Initial generation and fresh default checks are distinguished.
+
+A preliminary expected-common-penalty condition omitted $T_{4,0}$. The first graph attempt stopped at $t=106$, with actual maximum 5 versus baseline 4. The corrected condition includes all three six-bit penalty locations. The tables and encoder were unchanged. The trace and source-snapshot limitation are documented in \texttt{CHECKS.txt} and \texttt{reproduction/initial\_attempt.md}. These checks are preparation-side work; independent scientific verification remains open.
+\endgroup
+
+\sect{Relation to prior work and limits}
+The graph model and checkpoint recovery objectives come from [1--5]. Common-horizon and decoder-adaptive reads are developed in [6,7]; prefix obstructions and the boundary-ring family are established in [8--10]. Version 3.10 [11] supplies one six-bit exception and the seven-bit $X$ witness. The new result is the complete classification of exception locations, its arbitrary-length reduction, the 21/119 single-deletion profile, and the exact seventeen-location common-read subclass.
+
+We do not enumerate all labelings, determine minimum incompatible subfamilies, minimize occurrence-weighted read cost, establish larger-ring sufficiency or resolve the universal endpoint $57\le E\le61$. The finite proofs do not independently establish the prior structural classifications. No broader priority claim is made.
+
+{\small\setlength\parskip{4pt}
+[1] Okino, K. (2026). Generative Structural Theory v3.0 --- Predicting Global States from Local Observations in a Rewiring Graph. SD Lab LLC. \bref{10.5281/zenodo.25053174}{DOI 10.5281/zenodo.25053174}
+
+[2] Okino, K. (2026). Generative Structural Theory v3.1 --- Persistent Global Ambiguity under Local Observation. SD Lab LLC. \bref{10.5281/zenodo.25053238}{DOI 10.5281/zenodo.25053238}
+
+[3] Okino, K. (2026). Generative Structural Theory v3.2 --- Recovering Local Observation Histories from a Global Snapshot. SD Lab LLC. \bref{10.5281/zenodo.25053272}{DOI 10.5281/zenodo.25053272}
+
+[4] Okino, K. (2026). Generative Structural Theory v3.3 --- One Global Checkpoint for Recovering the Initial Graph. SD Lab LLC. \bref{10.5281/zenodo.25053307}{DOI 10.5281/zenodo.25053307}
+
+[5] Okino, K. (2026). Generative Structural Theory v3.4 --- Optimal Compression of a Late Global Checkpoint. SD Lab LLC. \bref{10.5281/zenodo.25053332}{DOI 10.5281/zenodo.25053332}
+
+[6] Okino, K. (2026). Generative Structural Theory v3.5 --- A Checkpoint Bitstream Optimal at Every Decoding Time. SD Lab LLC. \bref{10.5281/zenodo.25073491}{DOI 10.5281/zenodo.25073491}
+
+[7] Okino, K. (2026). Generative Structural Theory v3.6 --- Decoder-Adaptive Reading of a Globally Optimal Checkpoint Record. SD Lab LLC. \bref{10.5281/zenodo.25073511}{DOI 10.5281/zenodo.25073511}
+
+[8] Okino, K. (2026). Generative Structural Theory v3.7 --- A Prefix Obstruction to Simultaneously Optimal Checkpoint Reads. SD Lab LLC. \bref{10.5281/zenodo.25073527}{DOI 10.5281/zenodo.25073527}
+
+[9] Okino, K. (2026). Generative Structural Theory v3.8 --- Two-History Compatibility for Optimal Checkpoint Reads. SD Lab LLC. \bref{10.5281/zenodo.25073539}{DOI 10.5281/zenodo.25073539}
+
+[10] Okino, K. (2026). Generative Structural Theory v3.9 --- A Sharp Ring Threshold and the Cost of Optimal Short Reads. SD Lab LLC. \bref{10.5281/zenodo.25073559}{DOI 10.5281/zenodo.25073559}
+
+
+[11] Okino, K. (2026). Generative Structural Theory v3.10 --- A Single Exceptional Cell at Six or Seven Bits. SD Lab LLC. \bref{10.5281/zenodo.25073586}{DOI 10.5281/zenodo.25073586}
+}
+\vfill
+\panel{\key{Research status.} Version v3.11. All supplied runs are preparation-side checks. Independent scientific verification remains open.}
+\end{document}
