@@ -22,15 +22,15 @@ Generative Structural Theory (GST) is a long-term mathematical research program 
 
 ## Latest Published Paper
 
-GST v3.200
+GST v3.201
 
-Rectangular Power Series and the Top Weight of a Differentiation Cokernel
+Simultaneous Polynomial Powers and Differentiation at Pure Semigroup Gaps
 
 Published: 2027-01-01
 
-https://doi.org/10.5281/zenodo.25788270
+https://doi.org/10.5281/zenodo.25816223
 
-[Research materials and reproducibility resources](./v3.200/)
+[Research materials and reproducibility resources](./v3.201/)
 
 ## Research Materials
 
