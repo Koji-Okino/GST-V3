@@ -1,0 +1,1 @@
+Historical records copied byte for byte from final GST v3.17. These runs were completed before v3.18 was developed in the same preparation session. Their durations and memory figures do not describe the v3.18 default replay.

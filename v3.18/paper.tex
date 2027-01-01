@@ -1,0 +1,398 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.18 — 822,085,189,632,000 Minimum-Cover Profiles Below Three Starting Covers},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25107737},pdfkeywords={Checkpoint compression; Minimum witness covers; Exact counting; Reduction ideals; Binary prefix partitions; Indexed reconstruction}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.18}
+\rhead{\sffamily\small\color{ink}FINAL VERSION}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 13 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.06}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\R}{\mathcal R}\newcommand{\Hh}{\mathcal H}\newcommand{\A}{\mathcal A}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.18\par}
+{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont
+822,085,189,632,000 Minimum-Cover Profiles\\Below Three Starting Covers\par}
+\vspace{6pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}
+{\par\small\sffamily \bref{10.5281/zenodo.25107737}\par}
+\subhead{Abstract}
+GST v3.17 classified the reduced outcomes of minimum witness covers. Here we count the covers before reduction, within the explicitly bounded region below its three starting covers. Every record may have any violation set contained in the corresponding source record's set. We count unordered violation profiles and all binary label realizations of those profiles separately.
+
+The union contains exactly \textbf{822,085,189,632,000 profiles}, including 1,843,200 reduced profiles. At six bits its labelled count is a 1494-digit integer, approximately $1.259143964162\times10^{1493}$. Exact integers and the counts for every shape and degree are supplied. The union realizes all 1,225 shapes and all 158 degrees of v3.17.
+
+A complete local census gives 563 entries across 14 caps, representing 538 distinct violation sets. Binary-prefix recurrences compute every label multiplicity. A second implementation, inherited scalar counts and explicit labels check the tables. A compact polynomial separates nine common positions from a five-position core and resolves the overlap between sources.
+
+\panel{\key{New distinctions}\par\smallskip
+\begin{tabular}{@{}lr@{}}
+Quantity within the three-source union & Exact value\\\midrule
+Profiles, with reductions not required & 822,085,189,632,000\\
+Profiles with exactly one reduced outcome & 40,585,176,987,264\\
+Profiles that are already reduced & 1,843,200\\
+Profiles attaining degree 819,200 & 2\\
+Shapes below source III, allowing all labels & 1,066
+\end{tabular}\par}
+
+The complete reduction ideal of source III has 1,066 shapes, whereas its finite supplied-witness menu in v3.17 generated 980. Explicit three- and four-choice records explain the 86 additional shapes; the global classification and maximum are unchanged. A common width factor transfers the labelled counts to every fixed width of at least seven bits. The same factor applies to unrestricted minimum covers, whose six-bit total remains unknown.
+
+\subhead{Scope}
+The region is determined by the three source violation profiles. Its count is a strict lower bound for the unrestricted population. Counts of labelled realizations do not count paths of reductions. Independent scientific verification remains open.
+
+\sect{The finite problem and the population counted}
+Fix one canonical word in the separated GST family on rings of 155 and 156 columns at storage times 62 and 63 [1--5]. The 45 states are
+\[
+ X=\{(\bot,a,b):0\le a\le b\le8\},
+\]
+ordered by $(a,b)$. The 140 cells are the distinct nonsingleton sets
+\[
+ R_{b,c,d}=\{(\bot,a,b):d\le a\le c\},\qquad
+ T_{c,d}=\{(\bot,a,b):d\le a\le b\le c\},
+\]
+where $0\le d\le\min(c,4)$, $c\le8$, and $c\le b\le8$ for rows. Sort cells by size, then by their increasing state-index lists. Cell 139 is $X$. All IDs start at zero.
+
+A width-$L$ record is an injection $f:X\to\{0,\ldots,2^L-1\}$. With $\beta_C=\lceil\log_2|C|\rceil$, let
+\[
+ V(f)=\{C:f\bmod 2^{\beta_C}\text{ is not injective on }C\}.
+\]
+A record solves a query $S$ when $V(f)\cap S=\varnothing$. A minimum witness cover supplies one record solving each compatible query of size at most 37 at width six, or 38 at a fixed larger width. Its size is respectively 65 or 66 [2].
+
+A profile is the unordered collection of its violation sets. The reduced dictionary has 222 entries; 139 are active in reduced minimum profiles [3,5]. Let $V_j$ denote entry $j$. For an ordinary record write
+\[
+ E(f)=\{j\text{ active}:V_j\subseteq V(f)\}.
+\]
+In a minimum cover these sets are nonempty and pairwise disjoint, and the number of distinct reduced outcomes is
+\[
+ D=\prod_f|E(f)|.
+\]
+The sorted factors greater than one form its \emph{shape} [5].
+
+\subhead{Three source ideals}
+Take sources I, II and III from Section 6 and the exact data of [5], including III's T0 first side $[45]$ and Q11 side $[74]$. Write $B_{s,i}$ for their 65 actual six-bit violation sets. Define $\A_s$ to be all unordered profiles admitting a matching $(W_i)$ with each $W_i$ realizable and
+\[
+                       W_i\subseteq B_{s,i}\quad(1\le i\le65).
+\]
+Equality is allowed. Such a profile can be obtained by strict reductions at the changed positions, keeping unchanged positions. Each remains a minimum cover. Put $\A=\A_{\rm I}\cup\A_{\rm II}\cup\A_{\rm III}$.
+
+For each profile we count all label realizations. If a record has the same violation set as the source record, its labels need not be the original labels. This is a count of realizations of profiles, not reachability of every labelling from one fixed labelled source.
+
+\sect{Why the products count unordered profiles exactly}
+\subhead{Lemma 1. Unique positions and a single nonempty overlap}
+Within any source ideal every record has a unique source position. Between I and II, common profiles match the same numbered positions. Source III is disjoint from both. The intersection of I and II is the ideal with coordinatewise intersected caps.
+
+\textit{Proof.} A record below a source cap has a nonempty set of active reduced choices, contained in the source's side. Distinct source sides are disjoint [5]. A record cannot therefore fit two positions of the same source. Assignments of records to positions are uniquely recoverable from an unordered profile. In particular, independent choices at the positions introduce no factorial or duplicate profiles.
+
+The I and II side lists agree except for nested changes at Q4's second position and Q16. Sides at different positions still have empty intersections across the two sources. A common record must consequently have the same position in both. Its violation set is contained in both caps, and conversely any record below their intersection works in both.
+
+Source III has the fixed singleton side $[45]$ at the first T0 position. No side of I or II contains ID 45. Every reduction of a profile below III retains ID 45; no reduction below I or II can contain it. A common profile is impossible.\finish
+
+\subhead{The only varying caps in the overlap}
+For I and II, Q4's smaller cap is contained in the larger one. Q16 in II is the reduced cap $V_{61}$, contained in I's Q16 cap. All other caps agree. Thus their intersection keeps I's Q4 cap and uses $V_{61}$ at Q16.
+
+Equivalently the union has three disjoint parts:
+\[
+ \A_{\rm I},\qquad \A_{\rm II}\setminus\A_{\rm I},\qquad \A_{\rm III}.
+\]
+In the middle part, Q4's second record must have a violation outside I's smaller cap. This positive decomposition is useful for both counting and indexed reconstruction.
+
+\subhead{Label multiplicities}
+Let $N(W)$ count six-bit injections with violation set exactly $W$. For a profile $P$ its number of label realizations is
+\[
+                          w(P)=\prod_{W\in P}N(W).
+\]
+Distinct positions cannot have the same violation set. Labellings are independent, and the unordered collection recovers each position. No division by $65!$ is appropriate. Both the unweighted and labelled counts therefore use the same products and the same overlap correction.
+
+\panel{The caps are the actual violation sets, not merely the unions of their reduced choices. Two records may have identical reduced choices and different caps. The local calculation keeps this distinction.}
+
+\sect{A complete census at each nontrivial cap}
+There are 14 different nontrivial caps across the three sources. Every other cap is already reduced, so its only possible violation set is that cap. For a cap $B_i$, let
+\[
+ h_i(\mathbf z)=\sum_{\substack{W\subseteq B_i\\W\text{ realizable}}}z_{|E(W)|},
+                  \qquad z_1:=1.
+\]
+The index $i$ in the table identifies a cap, not a cell or reduced-record ID. A monomial's factors retain multiplicity; for example $z_2^2z_4$ describes shape $(2,2,4)$ and degree 16.
+
+\begin{center}\small
+\begin{tabular}{@{}rlrl@{}}\toprule
+$i$ & Position & Sets $W$ & $h_i$\\\midrule
+0 & Q21 & 98 & $56+35z_{2}+2z_{3}+4z_{4}+z_{5}$\\
+1 & Q7 & 4 & $3+z_{2}$\\
+2 & Q22 & 12 & $9+2z_{2}+z_{4}$\\
+3 & T1 first & 20 & $17+z_{2}+z_{3}+z_{5}$\\
+4 & Q16 & 18 & $17+z_{2}$\\
+5 & Q4 III & 100 & $63+25z_{2}+7z_{3}+3z_{4}+z_{5}+z_{6}$\\
+6 & Q4 II & 27 & $20+5z_{2}+z_{3}+z_{4}$\\
+7 & Q4 I & 11 & $10+z_{2}$\\
+8 & Q19 & 12 & $9+2z_{2}+z_{4}$\\
+9 & J79 second & 4 & $3+z_{2}$\\
+10 & Q13 & 14 & $13+z_{2}$\\
+11 & J62a & 168 & $117+35z_{2}+15z_{4}+z_{8}$\\
+12 & Q20 & 5 & $4+z_{2}$\\
+13 & Q18 & 70 & $52+17z_{2}+z_{4}$\\
+\bottomrule\end{tabular}\end{center}
+
+The 563 table entries represent 538 distinct violation sets, since the three Q4 caps overlap. Every entry has a positive exact label count and a 45-label witness in \texttt{data/records.json}. Counts for a shared violation set agree across caps. The computation checks all 140 cells, not just membership in the reduced dictionary.
+
+\subhead{Completeness}
+For each cap, require success in its complement and mark every cell in the cap. The binary-prefix calculation of Section 9 enumerates every injection satisfying these requirements and records its exact failures. Thus every realizable subset occurs in the table and no other subset is counted. The same calculation also proves zero for omitted subsets.
+
+\subhead{Reduced subsets as a check}
+A reduced subset must be one of the cap's active choices. Its label count agrees with [4]. The table counts additional nonreduced subsets even when their choice count is one. Consequently the constant term of $h_i$ is usually much larger than the number of reduced choices in that cap.
+
+\sect{The exact profile count and its full shape distribution}
+\subhead{Theorem 1. The three-source profile polynomial}
+Put
+\[
+ C=h_2h_3h_0h_8h_9h_{11}h_1h_{13}h_{12}.
+\]
+Then the coefficient of each shape in the polynomial
+\[
+ \boxed{F(\mathbf z)=C\big[h_{10}\{h_4h_7+(h_6-h_7)\}+h_5\big]}
+\]
+is the exact number of profiles in $\A$ having that shape.
+
+\textit{Proof.} Nine positions are common nontrivial caps. Apart from 51 common reduced positions, the remaining five positions are T0 first, Q11, Q4 second, Q13 and Q16. The first two contribute one violation set each. Source I contributes $h_{10}h_4h_7$ in this core. Source II contributes $h_{10}h_6$, while the intersection contributes $h_{10}h_7$. Source III contributes $h_5$. Apply Lemma 1. The difference $h_6-h_7$ also has a direct interpretation: retain exactly those Q4 patterns of II outside I.\finish
+
+At $\mathbf z=\mathbf1$, the nine common factors multiply to 265,531,392,000 and the core equals
+\[
+                     14(18\cdot11+27-11)+100=3{,}096.
+\]
+Hence
+\[
+ \boxed{|\A|=265{,}531{,}392{,}000\cdot3{,}096
+              =822{,}085{,}189{,}632{,}000.}
+\]
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Population & Profiles & Shapes\\\midrule
+I &736,053,018,624,000&554\\
+II &100,370,866,176,000&739\\
+III &26,553,139,200,000&1,066\\
+I intersect II &40,891,834,368,000&494\\\midrule
+Union &822,085,189,632,000&1,225\\\bottomrule
+\end{tabular}\end{center}
+
+There are 158 distinct products of shape factors and 621 pairs consisting of shape length and product. The support equals the complete classification in [5]. Only two profiles in this union attain the global maximum degree 819,200: the original violation profiles of I and II. Multiple labellings of either still count as one profile.
+
+The archive gives every coefficient, both by the full shape and after collecting equal degrees. These are counts of starting profiles within $\A$, not just counts of different shapes or reduced outcomes.
+
+\sect{Exact labelled counts}
+For every ordinary reduced dictionary ID let $q_j=N(V_j)/2^{62}$. These are positive integers from [4]. The common normalization cannot be increased to $2^{63}$: IDs 13 and 15 have exact 2-adic valuation 62.
+
+For a nontrivial cap define
+\[
+ \ell_i(\mathbf z)=2^{-62}\sum_{W\subseteq B_i}N(W)z_{|E(W)|}
+                         =a_i b_i(\mathbf z),
+\]
+where the sum is over realizable subsets. The following integers specify these polynomials exactly.
+
+\begin{center}\fontsize{9}{11}\selectfont
+\begin{tabular}{@{}rrl@{}}\toprule
+$i$ & $a_i$ & $b_i$\\\midrule
+0 & 32 & $37326+49642z_{2}+4713z_{3}+6897z_{4}+2508z_{5}$\\
+1 & 32 & $167+21z_{2}$\\
+2 & 64 & $691+112z_{2}+56z_{4}$\\
+3 & 32 & $2375+42z_{2}+230z_{3}+230z_{5}$\\
+4 & 7,680 & $17+7z_{2}$\\
+5 & 12 & $26915+14196z_{2}+5944z_{3}+1760z_{4}+1200z_{5}+600z_{6}$\\
+6 & 24 & $4285+1464z_{2}+600z_{3}+300z_{4}$\\
+7 & 120 & $323+60z_{2}$\\
+8 & 24 & $9967+402z_{2}+219z_{4}$\\
+9 & 1,408 & $35+12z_{2}$\\
+10 & 184,320 & $5+z_{2}$\\
+11 & 448 & $1040+333z_{2}+100z_{4}+15z_{8}$\\
+12 & 4,988 & $2+z_{2}$\\
+13 & 32 & $1685+812z_{2}+95z_{4}$\\
+\bottomrule\end{tabular}\end{center}
+
+Let $K$ consist of the 46 ordinary fixed IDs of [3], together with $50,65,68,70,88$. Its 51 IDs are listed in \texttt{data/summary.json}. Define $Q_K=\prod_{j\in K}q_j$ and $C_\ell=\ell_2\ell_3\ell_0\ell_8\ell_9\ell_{11}\ell_1\ell_{13}\ell_{12}$. The labelled polynomial is
+\[
+\begin{aligned}
+ \mathcal W_6(\mathbf z)=2^{4030}Q_K C_\ell\big[&q_{46}q_{73}\ell_{10}
+     \{\ell_4\ell_7+q_{61}(\ell_6-\ell_7)\}\\
+                  &+q_{45}q_{74}q_{106}q_{61}\ell_5\big].
+\end{aligned}
+\]
+There are 65 ordinary records, so the common factor is $2^{62\cdot65}=2^{4030}$. The five-position core has five record factors in every summand. Lemma 1 gives the formula with no factorial.
+
+\panel{The exact integer $T_6=\mathcal W_6(\mathbf1)$ has 1494 digits and satisfies
+\[
+                  T_6\simeq1.259143964162\times10^{1493}.
+\]
+Its full decimal expansion and every shape coefficient are in the archive. The compact formula reproduces all 1,225 coefficients individually.}
+
+\sect{Source III has more reductions than its finite menu}
+\subhead{Theorem 2. The complete source-III support has 1,066 shapes}
+Allowing every record below the actual source-III caps gives 1,066 shapes, including all 980 shapes generated by its supplied-witness menu in [5]. The difference consists of exactly 86 shapes.
+
+\textit{Proof.} At Q4's second position the complete polynomial is $h_5$. Its possible choice counts are $1,2,3,4,5,6$. The finite witness menu in [5] supplied counts $1,2,5,6$ at that position. At all other positions the possible counts in that menu agree with the complete census. Expanding the respective products gives 980 and 1,066 distinct monomials, with the former a proper subset of the latter. All coefficients of the latter are realized by explicit labels.\finish
+
+\subhead{Two additional local possibilities}
+A three-choice record below III has reduced IDs $[82,128,129]$ and failures
+\[
+\begin{gathered}
+\{6,19,28,36,64,87,90,94,98,102,105,108,111,113,115,116,118\}.
+\end{gathered}
+\]
+A four-choice record has IDs $[82,128,151,155]$ and failures
+\[
+\begin{aligned}
+\{&6,19,28,87,90,92,93,94,98,102,105,106,108,111,\\
+  &113,114,115,116,117,118\}.
+\end{aligned}
+\]
+Both are contained in the actual III cap. Their labels appear in \texttt{data/refinement.json}. Sharing four reduced IDs with a previously supplied record does not mean sharing that record's full violation set.
+
+\subhead{Whole-cover examples outside the old menu support}
+Also choose three-choice records at T1's first position and Q21, keeping the other III positions. The two resulting shapes are
+\[
+\begin{aligned}
+ &(2,2,2,3,3,3,4,4,4,8),&&D=110{,}592,\\
+ &(2,2,2,3,3,4,4,4,4,8),&&D=147{,}456.
+\end{aligned}
+\]
+Both lie among the 86 added shapes. Direct hitting-set checks give minimum residual size 17 and exactly the same 204 smallest obstructions as for the source.
+
+\panel{This refines the per-source interpretation of the earlier menu. It adds no new global shape, degree or maximum to [5]: all 1,066 shapes were already in its 1,225-shape classification. The earlier three-source construction and the need for three sources remain valid.}
+
+\sect{One reduced outcome is different from being reduced}
+The constant coefficient of $F$ counts profiles of degree one. It is
+\[
+                             40{,}585{,}176{,}987{,}264.
+\]
+For a profile to be already reduced, each position must instead choose one of its minimal violation sets. The nine common positions then have 102,400 combinations, and the core has
+\[
+                         2\{2\cdot2+(4-2)\}+6=18.
+\]
+Thus precisely $102{,}400\cdot18=1{,}843{,}200$ profiles are reduced.
+
+\subhead{Theorem 3. A unique endpoint can coexist with twelve reductions}
+Within $\A$ there is a degree-one profile containing twelve nonreduced records. Twelve is the largest possible number of nonreduced records in this region.
+
+\textit{Proof.} Each of I's twelve nontrivial caps has a nonminimal realizable subset with exactly one reduced choice. Choose such a subset at every one of these positions. Keep its other records reduced. The degree is one and all twelve selected records can still be strictly reduced. The source caps of I, II and III have respectively 12, 11 and 10 nonminimal positions, so no profile below them can exceed twelve. Explicit labels and its global profile index are supplied.\finish
+
+\subhead{Uniform profiles and uniform labelled covers}
+The following probabilities refer to the same three-source union. They are probabilities, not percentages.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+Event & Uniform profiles & Uniform labelled covers\\\midrule
+$D=1$ & $0.04936858$ & $0.02298540$\\
+Already reduced & $2.2421034\times10^{-9}$ & $4.7127673\times10^{-11}$\\
+$D=819{,}200$ & $2.4328379\times10^{-15}$ & $7.2017157\times10^{-14}$\\\bottomrule
+\end{tabular}\end{center}
+
+The expected degree is approximately 19.75727744 for uniform profiles and 28.57460872 for uniform labelled covers. The archive gives the exact rational values. Under labelled sampling, nine nonreduced records is the most frequent count, with probability about 0.30614660. The distribution over zero through twelve is also supplied.
+
+To compute these counts, attach a variable $u$ to a local term exactly when $W$ is nonminimal and expand the same source products. The constant coefficient in $u$ counts reduced covers, while the constant coefficient in the shape variables merely counts degree-one covers.
+
+\sect{Width transfer, including unrestricted covers}
+\subhead{Theorem 4. A common factor for every reduction statistic}
+Let $q=2^{L-6}$ for $L\ge7$. Let $c_p$ be the six inherited counts of exceptional six-bit prefixes having $p$ doubletons and no larger class [4], and put
+\[
+ E_L=\sum_{p=1}^{6}c_p q^{45-p}(q-1)^p,\qquad
+ A_L=2^{2925(L-6)}E_L.
+\]
+Then $\mathcal W_L(\mathbf z)=A_L\mathcal W_6(\mathbf z)$, and the same multiplier applies after refining by the number of nonreduced records. Profile counts do not change with width. In particular
+\[
+                 T_L=A_LT_6,\qquad A_7=2^{3030}3^3 31^2.
+\]
+
+The multiplier also applies to the \emph{unrestricted} minimum-cover population: if $M_6(s)$ is its unknown labelled count at shape $s$, then $M_L(s)=A_LM_6(s)$.
+
+\textit{Proof.} A wide minimum cover has exactly 65 records injective in their six-bit prefixes and one record failing only on $X$ [5]. The 65 prefixes form a six-bit minimum cover. Conversely any such cover, arbitrary high bits at each of its 45 states per record, and any exceptional record give a wide minimum cover. The exceptional record is distinguished by its failure on $X$, so the decomposition is unique for unordered covers.
+
+Ordinary records have $q^{45}$ high-bit extensions apiece, giving $q^{2925}$. An exceptional prefix with $p$ doubletons has $45-2p$ singleton classes. It permits $q^{45-2p}\{q(q-1)\}^p$ injective extensions. Sum with coefficients $c_p$.
+
+All cell deadlines are at most six. These extensions preserve every ordinary violation set, while the extra record is reduced with violation set $\{X\}$. They preserve shapes and nonminimality. The argument does not assume that the ordinary records are reduced or below our three sources.\finish
+
+\begin{center}\small
+\begin{tabular}{@{}rrl@{}}\toprule
+Width & Digits in $T_L$ & Approximation\\\midrule
+6 & 1,494 & $1.259143964162\times10^{1493}$\\
+7 & 2,410 & $4.315681655883\times10^{2409}$\\
+8 & 3,305 & $1.202893467555\times10^{3304}$\\
+9 & 4,199 & $2.007853533428\times10^{4198}$\\
+\bottomrule\end{tabular}\end{center}
+All probabilities in Section 7 consequently hold at every fixed width considered here. The unrestricted six-bit counts $M_6(s)$ are still unknown.
+
+\sect{Why the local counting recurrence is exact}
+For a cap $B$, require success on all cells outside $B$ and mark every cell in $B$. At depth $d$ a set $S$ consists of states sharing their first $d-1$ low bits. Split $S=A\mathbin{\dot\cup}B'$ by the next bit.
+
+For a required cell $C$ with $\beta_C\ge d$, either child must contain at most $2^{\beta_C-d}$ of its states. This is necessary because that child has only that many remaining prefixes at the deadline. At the deadline the bound is one, which ensures the required separation. Later splits never merge states.
+
+A marked cell $C$ with $\beta_C=d$ fails exactly when one child contains at least two of its states. Let $J_d(A,B')$ be the set of newly detected failures. Coefficients are indexed by failure sets, and multiplication unions their indices; equivalently, the marking variables are idempotent.
+
+Write $P_d(S)$ for this coefficient table. Its empty-set value is one. For a singleton it is $2^{7-d}$ at the empty failure set. Otherwise
+\[
+ P_d(S)=2\sum_{(A,B')\in\mathcal S_d(S)}
+      t^{J_d(A,B')}P_{d+1}(A)P_{d+1}(B'),
+\]
+where $\mathcal S_d(S)$ contains one of each complementary pair of valid binary splits. The factor two restores the two bit orientations. Required success on $X$ ensures singleton classes after depth six. Every six-bit assignment determines exactly one branch at every depth, and every retained branch gives a valid assignment. Thus the coefficient of $W$ in $P_1(X)$ is exactly $N(W)$.
+
+\subhead{Two implementations}
+The primary program builds the forced-separation graph at each deadline, checks bipartiteness and orients its connected components. The second program assigns states to children individually with capacity pruning. Both retain the full failure-set coefficient table. Their 563 coefficients agree exactly. A separately inherited scalar implementation, with no marked failures, agrees with all fourteen coefficient sums.
+
+Memoization may replace states having identical memberships in all pending required and marked cells by canonical representatives. A permutation of those states is a bijection of continuations, preserving every mark. This optimization changes neither labels counted nor coefficients. Explicit witness construction always uses the original named states.
+
+\subhead{Positive witnesses and reduced counts}
+The archive verifies a 45-label witness for all 563 cap entries, checking the actual violations on all 140 cells. All reduced coefficients equal [4]. Twenty-eight last-index label selections check the opposite end of the local index ranges. These checks complement the completeness argument; positive witnesses alone would not prove an exact count.
+
+\sect{Indexed reconstruction and reproduction}
+\subhead{Profile indices}
+Use the disjoint order I, then II outside I, then III. Within each part, use the 19 variable positions in the inherited order, followed by the 46 fixed ordinary positions. A cap's patterns are ordered by their failure bitmask over its increasing list of cells. The first position varies slowest. For each chosen pattern use its stored representative labels.
+
+The rank is well defined for unordered profiles by Lemma 1. A mixed-radix calculation selects every profile from index zero through 822,085,189,631,999. To condition on a degree or shape, a suffix count retains the remaining product or the remaining multiset of factors and skips impossible branches.
+
+\begin{quote}\small
+\verb|python3 -B code/select_cover.py --index last --width 8|\\
+\verb|python3 -B code/select_cover.py --degree 819200 --index 1|\\
+\verb|python3 -B code/select_cover.py --shape 3 3 3 --index 0|
+\end{quote}
+
+The output gives the global index, source part, shape, degree, nonreduced-record count and all labels. The rank mode reads violation sets and ignores labels. It is a profile rank, not a rank of all labelled realizations. Ordinary example labels are extended with high zeros at larger widths; the inherited exceptional record is appended.
+
+\subhead{Checks run during preparation}
+The default command \texttt{bash run.sh} compiles the two new counters and the inherited scalar counter, regenerates all tables and compares them with the archive. It checks the compact formula, the 86-shape refinement, the width factors and indexed selection. The selector tests all 1,225 shape counts and a witness for each, all 158 degree counts and both ends of their index ranges, widths six through eight and ten invalid requests.
+
+The archive contains 127 unchanged scientific files from [5], including 91 inherited from [4] and their 55-file predecessor subset. Their hashes are checked. \texttt{bash run.sh full} additionally invokes the complete inherited v3.17 run. The full v3.17 replay recorded before the v3.18 draft is preserved separately. The v3.18 default checks were rerun for this final version; the finalization log is distinct from both earlier records.
+
+\subhead{Requirements}
+Use Linux or WSL, Python 3.10 or later with assertions enabled, a C++17 compiler, and GMP with its development headers. The main programs impose a 27,500,000,000-byte address-space limit. The default run needs no SAT solver or external download. The optional inherited full run also uses NumPy. Timing and measured memory are recorded in the archive.
+
+\sect{Scope, limitations and references}
+\subhead{What the count establishes}
+Theorem 1 is an exact count in three specified reduction ideals. It counts all realizable full violation sets below the actual source caps, and every label realization of each resulting profile. It neither assumes that a reduced-choice set determines a record nor identifies a nonminimal record with its eventual endpoint.
+
+The result is a strict lower bound for unrestricted minimum covers. Only 1,843,200 reduced profiles occur in our region, compared with the full reduced population of 2,288,053,248 in [3]. Hence reduced covers already exist outside the region. The finite region nevertheless realizes every shape and degree permitted by [5]. Covering every shape does not mean covering every starting profile.
+
+\subhead{What remains open}
+The number of unrestricted six-bit minimum-cover profiles and their labelled realizations, including their counts by shape or degree, remains unknown. The width law reduces their wider labelled counts to those six-bit quantities. Counting reduction paths or quotienting labels by tree automorphisms would be different problems.
+
+The two implementations, scalar checks and explicit witnesses share the archived finite inputs and were developed and checked during preparation. Review record 32 reported no mathematical discrepancy and four presentation issues, all addressed in this version. These checks and the preparation-side review are not an independent scientific validation, which remains open.
+
+\subhead{References}
+\begingroup\fontsize{10}{12.5}\selectfont\setlength\parskip{6pt}
+[1] Okino, K. (2026). Generative Structural Theory v3.9 --- A Sharp Ring Threshold and the Cost of Optimal Short Reads. SD Lab LLC. \bref{10.5281/zenodo.25073559}
+
+[2] Okino, K. (2026). Generative Structural Theory v3.14 --- Minimum Witness Covers for Optimal Prefix Reads. SD Lab LLC. \bref{10.5281/zenodo.25093453}
+
+[3] Okino, K. (2026). Generative Structural Theory v3.15 --- 2,288,053,248 Reduced Minimum Witness Covers for Optimal Prefix Reads. SD Lab LLC. \bref{10.5281/zenodo.25107704}
+
+[4] Okino, K. (2026). Generative Structural Theory v3.16 --- Exact Label Counts for Reduced Minimum Witness Covers and a Length Transfer Law. SD Lab LLC. \bref{10.5281/zenodo.25107710}
+
+[5] Okino, K. (2026). Generative Structural Theory v3.17 --- One Minimum Witness Cover Can Reach 819,200 Reduced Profiles. SD Lab LLC. \bref{10.5281/zenodo.25107725}
+\endgroup
+\end{document}
