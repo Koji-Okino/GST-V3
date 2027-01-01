@@ -1,0 +1,216 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}
+\definecolor{fog}{HTML}{EFF5F5}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.9 — A Sharp Ring Threshold and the Cost of Optimal Short Reads},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25073559},pdfkeywords={Checkpoint compression, Prefix compatibility, Zero-error coding, Finite certificate, Storage-read tradeoff, Ring threshold}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.9}
+\rhead{\sffamily\small\color{ink}RESEARCH RELEASE}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 12 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}\setlength\emergencystretch{1.5em}
+\linespread{1.07}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[2]{\href{https://doi.org/#1}{#2}}
+\input{metrics.tex}
+\begin{document}
+\pdfbookmark[1]{Overview}{overview}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.9\par}
+{\sffamily\bfseries\color{ink}\fontsize{23}{26}\selectfont A Sharp Ring Threshold\\and the Cost of\\Optimal Short Reads\par}
+\vspace{5pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}
+{\par\small\sffamily DOI\enspace\bref{10.5281/zenodo.25073559}{10.5281/zenodo.25073559}\par}
+
+\key{Abstract.} In the separated GST family, one immutable checkpoint record must serve every future decoder cell without knowing the future horizon or the actual decoder history at encoding. Version 3.8 guarantees all cellwise-optimal prefix lengths through storage 57 and bounds the universal consecutive endpoint by 57 through 63. We lower its upper bound to 61 and identify a sharp ring threshold at storage 62 and 63.
+
+For either of these storage times, simultaneous cellwise optimality holds exactly when $76\le N\le154$. Eight finite codebooks cover the three-coordinate hidden layers below the threshold; one-coordinate tails use ordinary interval residues. These codes also work at all earlier storage times from 30 and retain the minimum full-record and public-horizon common read lengths. On the two boundary rings $N=155,156$, a further codebook gives all-cell optimality through storage 61, but storage 62 fails. Their consecutive endpoint is therefore exactly 61.
+
+The negative result uses 45 saved states and 140 genuine decoder cells. A finite trace has 1,137 nodes and 29,622 checked component orientations. Its constraints remain genuine on every $N\ge155$ throughout storage 62 through 77, while full-checkpoint-assisted initial recovery remains possible.
+
+At the boundary rings and storage 62 or 63, the 137 cells needing at most five bits are simultaneously optimal. However, every compatible five-bit prefix assignment has a class of at least three saved states. Keeping those short reads optimal while making the full record decodable therefore requires exactly seven stored bits, although unconstrained full-record recovery needs only six. An explicit seven-bit table meets every small-cell optimum and reads seven bits in the three larger cells, just one bit above their six-bit lower bound.
+
+\begin{center}\small
+\begin{tabular}{lll}\toprule
+Question & Range & Result\\\midrule
+All cells, storage 62 or 63 & $76\le N\le154$ & Feasible, all standard minima\\
+All cells, storage 62 through 77 & $N\ge155$ & Impossible at any record length\\
+Boundary-ring endpoint & $N=155,156$ & Exactly 61\\
+Universal endpoint & All $N\ge76$ & $57\le E\le61$; exact value open\\\bottomrule
+\end{tabular}\end{center}
+{\small The results use the prior GST structural classifications. Supplied witnesses and finite proof traces are checked separately from their construction. These are author-side reproducibility checks; independent scientific verification remains open.}
+
+\sect{Decoder cells and the finite coordinate reduction}
+We retain the separated initial family, isomorphism conventions, local observation model and read objective of [1--9]. The encoder sees $G_s,N,s$; it sees neither the eventual horizon $t\ge s$ nor the actual history $H_t$. A decoder cell fixes $G_t,H_t$ and consists of distinct saved graph classes $G_s$. Its optimal fixed prefix length is
+\[
+ \beta_C=\lceil\log_2|C|\rceil,
+\]
+including zero for a singleton. The read length is chosen from side information before any record bit is inspected. Bit integers below are transmitted least-significant first.
+
+For a canonical word $q$ of length $m+1$, set
+\[
+ U=2\lfloor(N-31)/2\rfloor,\quad B_m=(U-44-32(m-1))/2,\quad a_i=32+22i.
+\]
+Coordinates satisfy $0\le y_1\le\cdots\le y_m\le B_m$. Their gaps are $44+2y_1$ and $32+2(y_i-y_{i-1})$ for $i\ge2$. Coordinate $i$ disappears at $a_i+2y_i$, including equality. The graph determines the canonical word and the remaining coordinates; the history supplies $d=y_1$ when the first coordinate has disappeared.
+
+For $54\le s\le75$, only coordinate 1 can be hidden at storage. Its hidden layer is independent of $s$, but its possible histories satisfy $0\le d\le D_s=\lfloor(s-54)/2\rfloor$. At storage 62 or 63, $D_s=4$. Thus the new boundary case has five possible histories. The two-laminar construction of [9], based on classical balancing [10,11], does not by itself cover this case.
+
+\subhead{Rows and triangles for three coordinates}
+Write a hidden saved state as $(\bot,a,b)$, where $0\le a\le b\le B=B_3$. For $s=62$, all distinct nonsingleton future cells are represented by
+\[
+ R_{b,c,d}=\{(a,b):d\le a\le c\},\qquad
+ 0\le d\le\min(c,4),\quad c\le b\le B,
+\]
+\[
+ T_{c,d}=\{(a,b):d\le a\le b\le c\},\qquad
+ 0\le d\le\min(c,4),\quad c\le B.
+\]
+A row occurs at $t=76+2c$, with third coordinate $b$ visible. A triangle occurs at $t=98+2c$, after the third coordinate disappears. Before coordinate 2 disappears a cell is a singleton. These descriptions exhaust future cells, because coordinates disappear in order and the mask is constant between event times. The verifier also enumerates every integer time through the terminal mask, including odd times.
+
+\subhead{Scope of the finite reduction}
+$B_3=8$ first occurs at $N=155$; it is also the budget at $N=156$. Below 155, $B_3\le7$ and $m\le3$. The first feasible four-coordinate ring is $N=171$. This dimension bound is why eight finite three-coordinate tables can establish a theorem for every ring below the threshold.
+
+\sect{The 140-cell obstruction and its general embedding}
+At $B_3=8$ there are $\binom{10}{2}=45$ saved states. Deduplicate the rows and triangles and omit singletons. The resulting 140 cells have the following sizes:
+\begin{center}\small
+\begin{tabular}{rrrrrrrrrrrrrrr}\toprule
+Size &2&3&4&5&6&7&8&9&10&15&21&28&36&45\\\midrule
+Count&30&30&20&15&15&6&3&1&5&5&4&3&2&1\\\bottomrule
+\end{tabular}\end{center}
+Their deadlines are at most six bits. There are 137 cells with deadline at most five, and exactly three with deadline six.
+
+\subhead{Theorem 1. No all-cell optimal record for $N\ge155$, $62\le s\le77$}
+\emph{Finite proof.} At a prefix class $V$ of depth $h$, a necessary capacity condition is
+\[
+ |C\cap V|\le 2^{\max(\beta_C-h,0)}.
+\]
+If $\beta_C=h+1$, two surviving members of $C$ force opposite next bits. Form the graph of all such pairs. A nonbipartite graph is impossible. Otherwise enumerate every orientation of its bipartite components; fix the first component by the symmetry exchanging the two children. Each orientation must either violate a child capacity or have a previously certified impossible child. This is the exact recursive criterion of [8].
+
+The supplied trace has 1,137 nodes, with depth counts $1,80,508,542,6$. It checks 29,622 orientations: 28,148 capacity exclusions and 1,474 failing-child links. At the root all 16,384 orientations after symmetry fixing are present. The inherited set-based verifier reconstructs the rows and triangles, checks every orientation and child reference, and rejects unreachable proof nodes. It does not import the search implementation. This certifies incompatibility of the 140 genuine cells.\finish
+
+\emph{Embedding.} If $N\ge155$, then $B_3\ge8$. A row's visible third coordinate or a triangle's completion time bounds its candidates by $b\le8$ or $c\le8$. Increasing the ring budget adds no member to these cells. Their nonsingleton witnesses occur at $78\le t\le114$.
+
+For $62\le s\le75$, histories $d\le4$ are hidden and coordinates 2 and 3 remain visible, so the same signatures and cells apply. At $s=76,77$, replace $(\bot,0,b)$ by $(\bot,\bot,b)$; retain all states with $a\ge1$. This is a bijection, preserving every set and deadline, and all witnessing horizons still satisfy $t\ge s$. Longer records cannot repair these first-six-bit constraints.\finish
+
+Full-checkpoint-assisted initial recovery still holds: through 75 the history restores the only possibly hidden coordinate; at 76 and 77 a hidden second coordinate must equal zero, forcing the first to be zero too. Higher coordinates remain visible. This uses the inherited structural classification, not a claim that arbitrary graph families have this property.
+
+\sect{A sharp ring threshold and an exact boundary-ring endpoint}
+\subhead{Theorem 2. At storage 62 or 63, feasibility is equivalent to $N\le154$}
+Here and below the ring domain is $N\ge76$. The feasible side admits one code for every $30\le s\le63$, retaining the established minimum full-record length and every minimum public-horizon common read length.
+
+\emph{Proof of the positive side.} For $N\le154$, only $m\le3$ occurs. The cases $m\le1$ require no bits. Separate saved states by their canonical word and by the first-coordinate layer: either the first coordinate is hidden or it has a particular visible value $d$. The decoder knows the word and $d$ from $G_t,H_t$, and knows the storage layer from $s$. These layers can reuse codewords without transmitting a layer label.
+
+In visible-first layers, the normalized colex rank of [7] maps each cell to a consecutive integer interval. Its lowest $\beta_C$ bits distinguish the cell. In the hidden layer with $m=2$, use the remaining coordinate $y_2$ itself: each cell is an interval $[d,c]$, so the same residue argument applies for any budget.
+
+For $m=3$, $0\le B_3\le7$. The eight supplied tables have globally distinct labels in $\lceil\log_2\binom{B_3+2}{2}\rceil$ bits and attain every row and triangle deadline. They are generated by the exact search and separately verified by all integer horizons:
+\begin{center}\small
+\begin{tabular}{rrrrrrrrr}\toprule
+$B_3$&0&1&2&3&4&5&6&7\\\midrule
+States&1&3&6&10&15&21&28&36\\
+Cells&0&2&7&16&30&50&75&105\\
+Full bits&0&2&3&4&4&5&5&6\\\bottomrule
+\end{tabular}\end{center}
+The same hidden-layer tables work for every $54\le s\le63$: earlier storage only removes eligible histories, and the future masks depend on the saved tail and horizon. Before 54 there is no hidden-first layer.
+
+For each feasible dimension the largest layer has $\binom{B_m+m-1}{m-1}$ states, and a terminal $d=0$ cell supplies that many distinct saved tails. Taking the maximum over dimensions proves that the constructed full-record length equals the inherited minimum. Since each cell uses its minimum prefix, its established minimum common-horizon prefix also succeeds, with the old lower bound unchanged. The negative side is Theorem 1.\finish
+
+\subhead{Corollary. The consecutive endpoint on $N=155,156$ is exactly 61}
+The additional $B_3=8,s=60$ table has 45 labels in six bits and meets all 126 cells for histories $d\le3$. It works throughout $54\le s\le61$ by the same restriction argument; other layers use the preceding constructions. Together with earlier storage and Theorem 1, this proves the exact boundary-ring endpoint 61.
+
+\panel{\key{Universal endpoint.} The all-ring guarantee through 57 is inherited from [9]. Failure at storage 62 gives $57\le E\le61$. The universal claims for storage 58 through 61 remain open. The exact endpoint on two boundary rings does not determine the all-ring endpoint.}
+
+\sect{Optimal short reads force a seventh stored bit}
+Fix $N\in\{155,156\}$, $s\in\{62,63\}$ and the three-coordinate hidden layer. Let $\mathcal S$ be its 137 cells of size at most 32. The remaining three cells are $T_{7,0}$, $T_{8,1}$ and $T_{8,0}$, of sizes 36, 36 and 45. The last is the entire 45-state layer $X$.
+
+\subhead{Theorem 3. Exact cost of retaining all short-cell optima}
+Among fixed records that recover every cell and attain $\beta_C$ for every $C\in\mathcal S$, the minimum full-record length is seven bits. This is a constrained optimum; unconstrained full-record recovery needs six bits.
+
+\emph{Lower bound.} Suppose a five-bit prefix assignment satisfying all short-cell demands had at most two states per prefix. Add one bit distinguishing the two members of every nonsingleton prefix class. The resulting six-bit record is injective on $X$ and hence on both size-36 cells. It preserves every short-cell prefix and would satisfy all 140 cells, contradicting Theorem 1. Therefore every valid five-bit assignment has a class of at least three states. A sixth bit can split that class into at most two parts; at least seven stored bits are necessary for complete recovery. The argument also excludes arbitrary longer records from achieving \emph{all} cellwise optima, because $X$ itself must be read in six bits for that objective.
+
+\emph{Upper bound.} The supplied five-bit assignment satisfies all 137 short cells and has 21 singleton prefix classes, nine double classes and two triple classes. Number the occurrences within each class by $0,1,2$ in the canonical state order, and append that number in two bits. This gives the explicit globally distinct seven-bit labels below. Entries in row $b$ list labels for $a=0,\ldots,b$:
+\begin{center}\small
+\begin{tabular}{rlllllllll}\toprule
+$b$ &\multicolumn{9}{l}{Integer labels for $(\bot,a,b)$, least-significant bit first}\\\midrule
+0&0\\
+1&1&6\\
+2&5&12&23\\
+3&4&11&42&13\\
+4&2&9&24&19&30\\
+5&3&20&17&18&31&16\\
+6&7&8&21&22&27&28&25\\
+7&32&35&14&65&36&39&26&37\\
+8&10&33&52&15&38&29&40&67&34\\\bottomrule
+\end{tabular}\end{center}
+Read $\beta_C$ bits in every short cell and seven in each larger cell. All states are recovered, and each large-cell read exceeds its lower bound by only one bit. Other words and storage layers reuse these labels or use their usual interval/colex codes; padding them to seven bits gives one uniform record length on either boundary ring.\finish
+
+For this particular table, $T_{8,1}$ is already injective in its first six bits; only $T_{7,0}$ and $T_{8,0}$ actually require seven. The supplied API retains the uniform seven-bit policy for all three large cells. This does not change the optimal worst-cell excess or the constrained full-record length.
+
+This proves that the minimum possible maximum occupancy of a compatible five-bit prefix is exactly three. It also proves that the smallest worst-cell additive read excess, when record length may vary, is exactly one: zero is impossible and this construction attains one. We do not determine the best read excess under a separately imposed six-bit storage limit, or extend the seven-bit upper bound to arbitrary larger rings.
+
+\sect{Executable evidence, controls and limitations}
+\begingroup\small
+\texttt{build\_evidence.py} regenerates the eight threshold codebooks, the boundary-ring storage-60 codebook, the short-read witness and the complete storage-62 proof trace. It uses the inherited exact prefix search, with no SAT/SMT dependency. The evidence files are compared byte-for-byte by default.
+
+\texttt{verify.py} imports neither the constructor, the searcher, the encoder nor the finite-cell generator. It checks the eight codebooks on 285 cells and the onset table on 126 cells by enumerating every integer horizon. It separately checks all 137 short-cell prefixes, all 45 seven-bit labels and their prefix multiplicities. The inherited certificate checker reconstructs rows and triangles and checks the complete proof trace.
+
+\texttt{check.py} directly evolves every initial class on six rings, builds actual local-window histories and checks seven storage times $30,57,58,60,61,62,63$ against all sampled later horizons:
+\input{coverage.tex}
+In total, \AllInitial\ initial classes give \AllChecks\ input/time comparisons and \AllCells\ exact candidate-set comparisons. Each set is compared by its members. One unchanged encoded record is reused at future horizons. Exact-mode cases also check the established common-horizon lengths. There are \ShortCollisions\ one-bit-short collision checks at optimum-length reads, and \ExtraCells\ tested cells using one extra bit under the seven-bit construction.
+
+The negative family is embedded through the inherited exact array jump on rings $155,156,171,203,307$ at every storage time 62 through 77: 11,200 cell checks. Another 2,640 fixed-word coordinate cases check initial recovery through storage 77. Three relabelled full-adjacency controls check encoding invariance. Seven negative controls reject missing branches, invalid child references, altered cells, colliding codebooks, a missing seven-bit suffix and invalid API domains. All eleven inherited module hashes are checked.
+
+\subhead{Reproduce and interpret}
+Run Python 3.10+ with assertions enabled, NumPy for graph checks and POSIX \texttt{resource}:
+\begin{quote}\ttfamily
+python -B build\_evidence.py\\
+python -B verify.py\\
+python -B check.py\\
+python -B make\_tables.py
+\end{quote}
+The first, third and fourth compare regenerated bytes; the verifier checks supplied evidence contents. Only an explicit \texttt{-{}-write-evidence} flag enables writing on generation commands. All four set an address-space limit of 27,500,000,000 bytes. The encoder API is restricted to the proved small-ring ranges; it is not a general large-instance solver.
+
+Exploratory bounded searches at other parameters are not used as impossibility proofs. Candidate enumeration, table construction, computation, request and transport costs are outside the read-bit objective. The certificates establish finite incompatibility; their all-ring meaning depends on the displayed embedding and the prior GST structural classifications. These are author-side reproducibility checks. Independent scientific verification and the exact universal endpoint remain open.
+\endgroup
+
+\sect{Related work and references}
+The model, checkpoint objectives, optimal baseline lengths and prefix criterion are inherited from [1--8]. Version 3.8 [9] uses classical two-laminar balancing [10,11] to prove the all-ring guarantee through 57. The present contribution is the exact ring threshold at storage 62 and 63, the boundary-ring endpoint 61, and the forced triple-prefix collision establishing the exact seven-bit cost of preserving optimal short reads. No new general balancing theorem is claimed.
+
+{\small\setlength\parskip{5pt}
+[1] Okino, K. (2026). Generative Structural Theory v3.0 --- Predicting Global States from Local Observations in a Rewiring Graph. SD Lab LLC. \bref{10.5281/zenodo.25053174}{DOI 10.5281/zenodo.25053174}
+
+[2] Okino, K. (2026). Generative Structural Theory v3.1 --- Persistent Global Ambiguity under Local Observation. SD Lab LLC. \bref{10.5281/zenodo.25053238}{DOI 10.5281/zenodo.25053238}
+
+[3] Okino, K. (2026). Generative Structural Theory v3.2 --- Recovering Local Observation Histories from a Global Snapshot. SD Lab LLC. \bref{10.5281/zenodo.25053272}{DOI 10.5281/zenodo.25053272}
+
+[4] Okino, K. (2026). Generative Structural Theory v3.3 --- One Global Checkpoint for Recovering the Initial Graph. SD Lab LLC. \bref{10.5281/zenodo.25053307}{DOI 10.5281/zenodo.25053307}
+
+[5] Okino, K. (2026). Generative Structural Theory v3.4 --- Optimal Compression of a Late Global Checkpoint. SD Lab LLC. \bref{10.5281/zenodo.25053332}{DOI 10.5281/zenodo.25053332}
+
+[6] Okino, K. (2026). Generative Structural Theory v3.5 --- A Checkpoint Bitstream Optimal at Every Decoding Time. SD Lab LLC. \bref{10.5281/zenodo.25073491}{DOI 10.5281/zenodo.25073491}
+
+[7] Okino, K. (2026). Generative Structural Theory v3.6 --- Decoder-Adaptive Reading of a Globally Optimal Checkpoint Record. SD Lab LLC. \bref{10.5281/zenodo.25073511}{DOI 10.5281/zenodo.25073511}
+
+[8] Okino, K. (2026). Generative Structural Theory v3.7 --- A Prefix Obstruction to Simultaneously Optimal Checkpoint Reads. SD Lab LLC. \bref{10.5281/zenodo.25073527}{DOI 10.5281/zenodo.25073527}
+
+[9] Okino, K. (2026). Generative Structural Theory v3.8 --- Two-History Compatibility for Optimal Checkpoint Reads. SD Lab LLC. \bref{10.5281/zenodo.25073539}{DOI 10.5281/zenodo.25073539}
+
+[10] Nash-Williams, C. St. J. A. (1987). Amalgamations of almost regular edge-colourings of simple graphs. \emph{Journal of Combinatorial Theory, Series B}, 43(3), 322--342.\\
+\bref{10.1016/0095-8956(87)90008-6}{\nolinkurl{https://doi.org/10.1016/0095-8956(87)90008-6}}
+
+[11] Asano, T., Katoh, N., Obokata, K., and Tokuyama, T. (2003). Matrix Rounding under the $L_p$-Discrepancy Measure and Its Application to Digital Halftoning. \emph{SIAM Journal on Computing}, 32(6), 1423--1435.\\
+\bref{10.1137/S0097539702417511}{\nolinkurl{https://doi.org/10.1137/S0097539702417511}}
+}
+\vfill
+\panel{\key{Research status.} This is release v3.9. The exact universal endpoint lies within 57 through 61 and is not determined here. The seven-bit optimum is conditional on preserving all short-cell optima at the two boundary rings. Independent scientific verification remains open.}
+\end{document}

@@ -1,0 +1,132 @@
+GST v3.9 / release / 2026-12-12
+DOI 10.5281/zenodo.25073559
+
+Main scope:
+At s=62,63, all-cell optimality is feasible exactly for 76<=N<=154.
+The positive construction covers 30<=s<=63 on those rings.
+On N=155,156 the consecutive guarantee endpoint is exactly 61.
+All N>=155, all 62<=s<=77: no all-cell-optimal prefix record of any length.
+The universal endpoint remains open in 57..61.
+At N=155,156 and s=62,63, preserving all <=5-bit cell optima while recovering
+all cells requires exactly seven stored bits; unconstrained storage needs six.
+The seven-bit code meets every short-cell optimum and exceeds each large-cell
+lower bound by one. It does not attain all-cell optimality.
+
+Finite evidence:
+Eight threshold codebooks, B_3=0..7: 285 distinct nonsingleton cells.
+One boundary-ring onset table, B_3=8,s=60: 45 states and 126 cells.
+All integer horizons are checked independently of the event-time constructor.
+Earlier-storage restriction controls: 2,898 cell checks over s>=54,
+including odd storage partners.
+
+Negative certificate: 45 states and all 140 nonsingleton cells at s=62,B_3=8.
+Deadlines at most six bits; cell sizes are counted in the paper.
+1,137 proof nodes, depth counts 1,80,508,542,6.
+29,622 orientations: 28,148 capacity exclusions, 1,474 failing-child links.
+16,384 root orientations after first-component symmetry fixing.
+The trace is regenerated exactly and checked without importing the searcher.
+
+Short-read witness: all 137 cells with at most 32 candidates are optimum.
+All 32 five-bit prefixes occur. Their multiplicities are:
+21 classes of size one, 9 of size two, 2 of size three.
+Appending within-class ranks in two bits yields 45 distinct seven-bit labels.
+The paper's complete label table was compared against short_reads.json.
+The three larger cells have sizes 36,36,45. For this table their minimum
+read lengths are 7,6,7: T_{8,1} can be read in six bits. The supplied API
+retains the uniform seven-bit policy for all three. The six-bit truncation
+is not injective on the entire 45-state layer.
+The universal lower bound on maximum prefix occupancy follows from the full
+140-cell impossibility proof, not only from inspecting this particular table.
+
+Complete initial-family graph checks:
+{"N": 108, "cells": 3080, "checkpoint_decodings": 3080, "common_length_cells": 3080, "complete_family": true, "initial_cases": 40, "input_time_pairs": 3080, "time_pairs": 77}
+{"N": 139, "cells": 43757, "checkpoint_decodings": 65142, "common_length_cells": 43757, "complete_family": true, "initial_cases": 846, "input_time_pairs": 65142, "optimal_one_bit_short_collisions": 2660, "time_pairs": 77}
+{"N": 153, "cells": 170149, "checkpoint_decodings": 251097, "common_length_cells": 170149, "complete_family": true, "initial_cases": 3261, "input_time_pairs": 251097, "optimal_one_bit_short_collisions": 10332, "time_pairs": 77}
+{"N": 154, "cells": 170149, "checkpoint_decodings": 251097, "common_length_cells": 170149, "complete_family": true, "initial_cases": 3261, "input_time_pairs": 251097, "optimal_one_bit_short_collisions": 10332, "time_pairs": 77}
+{"N": 155, "cells": 208292, "checkpoint_decodings": 309386, "common_length_cells": 168870, "complete_family": true, "initial_cases": 4018, "input_time_pairs": 309386, "one_extra_bit_cells": 140, "optimal_one_bit_short_collisions": 12873, "time_pairs": 77}
+{"N": 156, "cells": 208292, "checkpoint_decodings": 309386, "common_length_cells": 168870, "complete_family": true, "initial_cases": 4018, "input_time_pairs": 309386, "one_extra_bit_cells": 140, "optimal_one_bit_short_collisions": 12873, "time_pairs": 77}
+Totals: {"cells": 803719, "checkpoint_decodings": 1189188, "common_length_cells": 724875, "initial_cases": 15444, "input_time_pairs": 1189188, "one_extra_bit_cells": 280, "optimal_one_bit_short_collisions": 49070}
+
+These checks use direct lane evolution and actual local-window histories.
+Each candidate set is compared by members, not only cardinality. A frozen
+record is reused across future horizons. Exact-mode records also satisfy
+minimum public-horizon common prefix lengths. Short mode uses seven bits
+only in cells whose optimum is six.
+
+Distinct inherited-jump controls:
+5 rings (155,156,171,203,307) x 16 storage times (62..77) x 140 cells:
+11,200 embedded-cell checks, including the bijective renaming at 76 and 77.
+2,640 fixed-word initial-coordinate recoveries through storage 77.
+3 relabelled full-adjacency encoding controls.
+7 negative controls reject missing branches, invalid children, changed cells,
+colliding codebooks, a missing suffix, and two out-of-domain API requests.
+11 inherited module hashes checked.
+
+Initial source-archive check retained from draft 01 (archive not resupplied):
+GST_v3.8.zip, 318,921 bytes,
+SHA-256 6952c559521bafc3b8713781e99364c6c7c38fb70742e9deb84abf705dc6c411.
+All eleven modules are byte-identical to this archive, and its SOURCES.csv is
+byte-identical to the supplied UPSTREAM_SOURCES.csv.
+
+Initial draft-01 default-mode reproduction, retained without a full rerun:
+Python 3.12.16; NumPy 2.3.5; Linux.
+Address-space soft/hard limit: 27,500,000,000 bytes on all four commands.
+Script                   Exit  Wall seconds  Peak resident bytes
+build_evidence.py          0         3.164           36,585,472
+verify.py                  0         0.756           24,465,408
+check.py                   0       319.416          112,455,680
+make_tables.py             0         0.023           24,465,408
+Measurement: per-child Linux wait4 ru_maxrss x 1,024.
+All four commands PASS. All seven evidence files remained unchanged:
+catalog.json, onset60.json, obstruction62.json, short_reads.json, results.json,
+coverage.tex and metrics.tex. The construction, graph-check and table commands
+compare regenerated bytes; verify.py checks supplied evidence contents.
+The optional --write-evidence flag is explicit generation, never default.
+The Linux/WSL runner, logs and environment metadata are included.
+No SAT/SMT dependency is required by these delivered commands.
+
+Fresh release checks, assertions enabled:
+Python 3.12.16; Linux.
+Address-space soft/hard limit: 27,500,000,000 bytes.
+Script                   Exit  Wall seconds  Peak resident bytes
+build_evidence.py           0         3.106           36,601,856
+verify.py                   0         0.721           18,616,320
+make_tables.py              0         0.033           12,996,608
+All three commands PASS. All seven evidence files remained unchanged.
+The table-specific large-cell minimum read lengths 7,6,7 are checked directly.
+All 17 original Python files, 7 evidence/table files and both source manifests
+are byte-identical to the supplied draft; the 11 inherited hashes also pass.
+The full graph check check.py was not rerun for these wording changes. Its
+initial successful log and the original four-command measurements are retained.
+Fresh checks: reproduction/run_release_checks.py and release_* outputs.
+
+PDF and package checks:
+The English PDF was built in two successful final passes with pdfTeX 1.40.26.
+The local format and font-map configuration were initialized for this build.
+Seven pages rendered at 1.3x and visually inspected; all 10 fonts embedded;
+13 external links, including all 12 DOI targets and the ORCID target.
+No final compile warnings, missing characters or overfull/underfull boxes.
+The saved delivery PDF was retrieved and compared to the compiled PDF:
+all rendered pages, extracted text, link targets and outlines agree.
+It contains delivery C2PA provenance with a generator/product name, separate
+from the manuscript. The manuscript and registration wording have no
+product-name attribution. The archived PDF is byte-identical to that saved
+standalone delivery PDF. Historical draft PDF checks are retained separately.
+PDF bytes: 181820
+PDF SHA-256: b7a60d29fa0f4c0dd6b20adb8de665480216c764f3488388b5134aa9e6da6c3c
+PDF MD5: 28f480ad9cc652e5f889307ac046091c
+
+The completed ZIP is reopened for CRC, every manifest entry and PDF equality.
+SHA256SUMS.txt covers every other member. PROOF_ja.md is the only Japanese
+document, and no Japanese PDF is included.
+
+Scope and review:
+This release corrects W1 and documents O1 from the user-supplied summary of
+review record 23. The original review report and its programs were not supplied
+and were not independently rerun. All runs above are preparation-side
+reproducibility work, not independent scientific verification.
+The general claims rely on inherited GST structural classifications.
+The exact universal endpoint, six-bit-storage read-excess optimum, and
+seven-bit sufficiency on arbitrary larger rings are not established here.
+Exploratory timeouts and interruptions at other parameters are not negative
+results and are not used in any proof. Publication to Zenodo is by Koji Okino.
