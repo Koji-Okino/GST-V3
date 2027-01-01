@@ -22,15 +22,15 @@ Generative Structural Theory (GST) is a long-term mathematical research program 
 
 ## Latest Published Paper
 
-GST v3.199
+GST v3.200
 
-Differentiating Multiplier Ideals and the Eleventh Laurent Coefficient
+Rectangular Power Series and the Top Weight of a Differentiation Cokernel
 
-Published: 2026-12-31
+Published: 2027-01-01
 
-https://doi.org/10.5281/zenodo.25788243
+https://doi.org/10.5281/zenodo.25788270
 
-[Research materials and reproducibility resources](./v3.199/)
+[Research materials and reproducibility resources](./v3.200/)
 
 ## Research Materials
 
