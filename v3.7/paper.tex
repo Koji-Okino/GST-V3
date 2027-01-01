@@ -1,0 +1,228 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}
+\definecolor{rust}{HTML}{AB461C}\definecolor{fog}{HTML}{EFF5F5}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.7 — A Prefix Obstruction to Simultaneously Optimal Checkpoint Reads},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25073527},pdfkeywords={Checkpoint compression, Decoder side information, Prefix compatibility, Zero-error coding, Finite certificate, Graph rewiring}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.7}
+\rhead{\sffamily\small\color{ink}FINAL RELEASE}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 12 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}\setlength\emergencystretch{1.5em}
+\linespread{1.07}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\botc}{\bot}
+\begin{document}
+\pdfbookmark[1]{Overview}{overview}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.7\par}
+{\sffamily\bfseries\color{ink}\fontsize{24}{27}\selectfont A Prefix Obstruction to\\Simultaneously Optimal\\Checkpoint Reads\par}
+\vspace{5pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}
+{\par\small\sffamily DOI\enspace\bref{10.5281/zenodo.25073527}{10.5281/zenodo.25073527}\par}
+
+\key{Abstract.} Version 3.6 constructs one globally optimal checkpoint record whose reads attain every decoder cell's fixed-length lower bound at storage times 30 through 55. Its later counterexample concerns that particular rank. We now distinguish a repairable rank failure from an obstruction applying to every immutable binary prefix record.
+
+For any finite family of decoder cells, we give an exact recursive compatibility criterion and a separately implemented certificate verifier. At storage 78 or 79, a 22-vertex certificate rules out simultaneous cellwise optimality on every ring with at least 151 columns, regardless of total stored length. Its 54 constraints require at most four prefix bits; separate colorings at each of the four lengths exist, but cannot be nested into one bitstream. The certificate has 25 nodes and checks 87 component orientations.
+
+We also classify all storage times on 76 through 152 columns: precisely 151 and 152 columns at storage 78 or 79 fail. All remaining cases admit records retaining the minimum full length and every optimal common-horizon prefix length. This repairs the 149-column storage-56 example with a five-bit record and a four-bit read. A second certificate gives an obstruction at storage 66 or 67 on every ring with at least 155 columns, while full-checkpoint-assisted initial recovery is still lossless. Conversely, if the decoding horizon is public at storage, a nested-cell construction attains every cell bound for arbitrary parameters.
+
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+Columns & Storage & One record, all cells and all future horizons\\
+\midrule
+76--150 & Every $s\ge30$ & Exists; minimum global lengths retained\\
+151--152 & $s=78,79$ & Impossible, even with longer storage\\
+151--152 & All other $s\ge30$ & Exists; minimum global lengths retained\\
+$N\ge155$ & $s=66,67$ & Impossible, even with longer storage\\
+\bottomrule
+\end{tabular}\end{center}
+{\small The classification of smaller rings combines analytic reductions and finite codebook witnesses. The arbitrary-ring obstructions embed fixed finite cells. All results use the preceding GST structural classifications; independent verification remains open.}
+
+\sect{Coordinates, decoder cells and finite reduction}
+We retain the separated GST family and promised-input conventions of [1--7]. Public integers satisfy $N\ge76$ and $30\le s\le t$. A fixed canonical lane word $q$ has length $m+1$. Write
+\[
+ U=2\lfloor(N-31)/2\rfloor,\qquad
+ B_m=\frac{U-44-32(m-1)}2,\qquad a_i=32+22i.
+\]
+Initial coordinates satisfy $0\le y_1\le\cdots\le y_m\le B_m$, with gaps
+\[
+ D_1=44+2y_1,\qquad D_i=32+2(y_i-y_{i-1})\quad(i\ge2).
+\]
+Coordinate $i$ completes at $a_i+2y_i$, including equality. Let $M_u(y)$ replace completed coordinates by $\bot$. The graph class $G_u$ determines $(q,M_u(y))$. Once coordinate 1 is complete, the local history supplies $d=y_1$; before completion it is already visible in the final graph.
+
+\subhead{What a cell and a read mean}
+A decoder cell $C$ fixes $G_t,H_t$. Its elements are distinct saved graph classes $G_s$, rather than initial classes. Set $Q_C=|C|$ and $\beta_C=\lceil\log_2Q_C\rceil$, with $\beta_C=0$ for a singleton. The read length is determined before inspecting record bits and is fixed within the cell. A code is one finite binary string computed from $G_s,N,s$, without $t$ or $H_t$. We ask whether its first $\beta_C$ bits distinguish every element of every cell.
+
+For $j$ completed coordinates at $t$, cells with $j\le1$ are singletons. Otherwise, writing $z=y_{j+1}$ if $j<m$ and $z=B_m$ if $j=m$,
+\[
+ C_*=\min\{z,\lfloor(t-a_j)/2\rfloor\},\qquad
+ Q_C=P_j(C_*-d,s-2d).
+\]
+Here $P_j$ is the masked-signature count of [7], including negative auxiliary thresholds. We retain $B_N(s)$ for the optimal unrestricted-horizon full length and $b_N(s,t)$ for the optimal common length at one public horizon [5,6].
+
+\subhead{Reduction to the difficult layer}
+The final graph determines $q$, so different words may reuse codewords. If coordinate 1 is visible at storage, the normalization of [7] is already cellwise optimal. Only saved signatures with coordinate 1 hidden require new assignments. They are generated by
+\[
+ y_1\le D_s:=\lfloor(s-54)/2\rfloor.
+\]
+For fixed $m,B_m,s$, enumerate these weak coordinate tuples and group them by $(d,M_t(y))$, retaining distinct $M_s(y)$ in each group. Equal non-singleton sets impose identical constraints and are deduplicated.
+
+\subhead{Why finitely many times suffice}
+Masks change only at the even events $a_i+2v$, $0\le v\le B_m$. Testing $s$ and all later such events covers every $t\ge s$, including the constant terminal mask. Storage times in the same event interval have the same abstract cell family. In particular, consecutive even/odd storage times share their classification. This reduction uses the inherited graph/history classification, not an empirical time cutoff.
+
+\sect{An exact compatibility criterion for binary prefixes}
+Let $X$ be a finite saved-state universe and let $\mathcal C$ be a finite family of nonempty subsets, with target lengths $\beta_C$. A map $f:X\to\{0,1\}^L$, $L\ge\max_C\beta_C$, is feasible when its length-$\beta_C$ prefix is injective on each $C$.
+
+\subhead{Theorem 1. Recursive prefix compatibility}
+At a prefix class $V\subseteq X$ of depth $h$, feasibility is characterized by the following recursion. If every $C\cap V$ has at most one element, the class is feasible. Otherwise it must obey
+\[
+ |C\cap V|\le 2^{\max(\beta_C-h,0)}\qquad(C\in\mathcal C). \tag{1}
+\]
+Form a graph on $V$ joining the two elements of $C\cap V$ whenever $\beta_C=h+1$ and $|C\cap V|=2$. It must be bipartite. Choose an orientation of each bipartite component to obtain children $V_0,V_1$. A feasible orientation is exactly one for which both children satisfy (1) at depth $h+1$ and are recursively feasible.
+
+\emph{Proof.} After $h$ common bits, a cell has only $\beta_C-h$ remaining bits before its deadline. This proves (1). A pair with one bit remaining must take opposite next bits, yielding the graph. Every permissible next-bit assignment is a choice of the two orientations of each component; an isolated vertex is a component as well. Subsequent assignments in different children are independent because their prefixes already differ. Induction proves necessity and sufficiency. Swapping both child labels at one node preserves feasibility, so the first component's orientation can be fixed.\finish
+
+\subhead{Finite certificates of nonexistence}
+The searcher memoizes $(V,h)$. An infeasible node records a capacity violation, a nonbipartite graph, or every component orientation and its failing child/capacity test. A verifier reconstructs the graphs and all orientations, checks their exhaustive coverage, and follows only the recorded failures. The distributed verifier uses its own set-based implementation and does not import the searcher or a SAT/SMT solver.
+
+This is a finite proof relative to the listed cell family: omitting an orientation invalidates it. The input cells are also checked separately by closed row/triangle formulas on page 4. Thus accepting a search status is not the proof procedure used here.
+
+\subhead{Why separate graph colorings do not suffice}
+For each $b$, let $G_b$ join states that coexist in a cell with $\beta_C\le b$. Necessarily $\chi(G_b)\le2^b$. But feasible colorings must refine one another: deleting the last bit of a level-$(b+1)$ color must give its level-$b$ color. Our first obstruction has explicit proper colorings of $G_b$ with at most $2^b$ colors for $b=1,2,3,4$, yet fails Theorem 1. Classical fixed-length zero-error side-information coding uses characteristic-graph coloring [8,9]; the extra requirement here is compatibility across prefix lengths of one stored record.
+
+\sect{A finite obstruction on 151 columns}
+Take $q=(1,2,4,1)$, $N=151$, $s=78$, and $B_3=6$. Coordinate 1 is hidden for all $0\le d\le6$; coordinate 2 is hidden exactly when $y_2\le1$. There are 22 saved signatures:
+\[
+ A_b=(\bot,\bot,b)\quad(0\le b\le6),\qquad
+ B_{a,b}=(\bot,a,b)\quad(2\le a\le b\le6).
+\]
+Write $\phi(a,b)=A_b$ for $a\le1$, and $\phi(a,b)=B_{a,b}$ otherwise. All non-singleton cells arise as rows or triangles:
+\[
+ R_{b,c,d}=\{\phi(a,b):d\le a\le c\},\quad
+ 0\le d\le c\le b\le6,\quad t=76+2c;
+\]
+\[
+ T_{c,d}=\{\phi(a,b):d\le a\le b\le c\},\quad
+ 0\le d\le c\le6,\quad t=98+2c.
+\]
+For non-singleton row sets one has $c\ge2$, hence $t\ge80>s$. Repeated sets are retained once. Keeping only sizes 2 through 16 gives exactly 54 genuine cells, all requiring at most four bits.
+
+\begin{center}\small
+\begin{tabular}{rrrrrrrrrrrr}
+\toprule
+Cell size & 2 & 3 & 4 & 5 & 6 & 7 & 10 & 11 & 15 & 16 & Total\\
+\midrule
+Number & 16 & 15 & 7 & 3 & 5 & 1 & 3 & 1 & 2 & 1 & 54\\
+\bottomrule
+\end{tabular}\end{center}
+
+\subhead{Theorem 2. No immutable record meets all these cell bounds}
+The 54-cell family fails Theorem 1. Its exact finite certificate has 25 nodes: one at depth 0, twelve at depth 1, and twelve at depth 2. It checks 87 component orientations; 53 fail the next-depth capacity test and 34 point to a certified failing child. The root checks all 32 orientations after fixing the first component's bit label. No unexamined orientation or solver assumption is used.
+
+\emph{Finite proof.} Construct the above sets, set $\beta_C=\lceil\log_2|C|\rceil$, and verify the finite recursion in \texttt{obstruction.json}. The standalone verifier reconstructs the 54 sets from the two displayed formulas and checks the certificate by Theorem 1. The exact data and verifier are distributed; their hashes are in the manifest.\finish
+
+\subhead{Embedding and scope}
+For any $N\ge151$, $B_3\ge6$. The displayed cells still have the same full candidate sets: a completed cap is fixed by $t$, while a visible third coordinate fixes a row. Increasing the ring budget adds no checkpoint to these cells. Their latest horizon is 110. Storage 79 has exactly the same saved masks. Therefore for every $N\ge151$ and $s\in\{78,79\}$, no horizon-independent prefix record attains all cellwise bounds.
+
+\panel{\key{Longer storage does not remove the obstruction.} Every supporting cell has a deadline of at most four bits. Extra stored bits cannot change those prefixes. The result does not restrict non-prefix access, interaction, or encoders that know the future decoding horizon.}
+
+\sect{Complete classification through 152 columns}
+\subhead{Theorem 3. The smallest obstructed rings and storage windows}
+For $76\le N\le152$ and every integer $s\ge30$, one record is cellwise optimal at every future horizon if and only if
+\[
+ \boxed{\ (N,s)\notin\{151,152\}\times\{78,79\}.\ }
+\]
+In every feasible case it can also retain the globally minimum full length $B_N(s)$ and all common-horizon prefix lengths $b_N(s,t)$.
+
+\emph{Proof.} For $N\le152$ at most three coordinates occur. The cases $m\le1$ are singletons. For $m=2$, the natural rank of the one masked coordinate $y_2$ maps each cell to a consecutive integer interval. Specifically, with $L=\max\{0,\lfloor(s-76)/2\rfloor+1\}$, a visible $y_2$ has rank $y_2-L+\mathbf1_{s\ge76}$ and $\bot$ has rank zero. The images of $d\le y_2\le C_*$ form an interval of size $Q_C$; its low $\beta_C$ bits are injective.
+
+For $m=3$, $B_3\le6$. Visible first coordinates use [7]. For the hidden-first layer, the supplied catalog covers all $B_3=0,\ldots,6$ and even storage events 54 through $98+2B_3$. Its 182 nonempty cases contain 181 feasible codebooks and exactly the infeasible case $(B_3,s)=(6,78)$. Seven additional empty-layer cases at $s=30$ are included as controls. Every positive label list is checked against every distinct cell. The event reduction covers odd and arbitrarily late times. Each codebook fits in $\lceil\log_2 P_3(B_3,s)\rceil$ bits, hence in $B_N(s)$. The other layers also fit that full length. Since every cell is decoded in $\beta_C\le b_N(s,t)$ bits, reading the common prefix suffices too; the established lower bounds remain sharp. Theorem 2 supplies the excluded cases.\finish
+
+\subhead{Repairing the storage-56 example of v3.6}
+At $N=149$ (also 150), $s=56$ (also 57), the hidden-first codebook below assigns labels to $(\bot,a,b)$. Transmit their five binary digits least-significant first. The choice depends only on the saved graph and public parameters.
+\input{repair_table.tex}
+The cell $d=1,t=108$ has 15 checkpoints. The old ranks 2 and 18 collide in four low bits; the new labels of those same checkpoints are 9 and 15. All 15 new residues modulo 16 differ. The read is four bits, while full storage remains five. The catalog validates all other cells and future horizons for this same record, not only this example.
+
+\sect{A known horizon changes the existence question}
+\subhead{Theorem 4. Every fixed horizon admits cellwise-optimal reads}
+For arbitrary separated-family parameters $N\ge76$, $30\le s\le t$, if $t$ is public at encoding, there is a record computed from $G_s,N,s,t$ without $H_t$ whose prefix reads attain $\beta_C$ in every decoder cell. Its common stored length can be $b_N(s,t)$.
+
+\emph{Proof.} The encoder can evolve $G_s$ to determine its final graph class. Fix that class and its word. Saved states whose first coordinate is visible split into disjoint layers indexed by its visible value $d$; each is exactly one decoder cell, which can be numbered $0,\ldots,Q_C-1$.
+
+For the hidden-first layer, let $C_d$ be the compatible saved states for history $d$. These sets are nested: $C_{d+1}\subseteq C_d$. Indeed, lowering the initial first coordinate keeps the same visible tail, the same masks at $s,t$, and preserves the ordering of coordinates; its first coordinate remains hidden. Every state in this layer belongs to $C_0$. Order states by decreasing largest admissible $d$, breaking ties canonically. Then every $C_d$ is an initial segment, so its assigned labels are exactly $0,\ldots,|C_d|-1$.
+
+Different visible-first layers, the hidden-first layer and different final graphs may reuse labels: the final graph and history identify the relevant cell. The encoder identifies its own layer from $G_s$ and does not use the actual history. Its label is below the largest cell cardinality, so $b_N(s,t)$ stored bits suffice. Low $\beta_C$ bits recover every member of its initial segment.\finish
+
+This construction deliberately uses $t$ at storage. Theorem 2 shows that these separately feasible horizon-specific assignments need not combine into one record. The result is an existence construction with finite enumeration, not an efficient arbitrary-$N$ codec.
+
+\subhead{An obstruction before loss of checkpoint-assisted recovery}
+A second certificate uses $m=3,B_3=8,s=66$. Now the saved signatures are $(\bot,a,b)$ with $0\le a\le b\le8$, giving 45 states; histories satisfy $0\le d\le6$. Use the same row/triangle sets, with $d\le\min(c,6)$, without merging any second-coordinate values. Keeping sizes 2 through 32 gives 151 distinct cells.
+
+The certificate \texttt{obstruction\_66.json} has 484 nodes and checks 4,020 orientations: 3,446 fail capacity and 574 point to failing children. The separate verifier reconstructs these cells and validates the recursion. They embed unchanged for all $N\ge155$, and the same masks apply at $s=67$. Thus no single prefix record attains every cell bound there, even though at these storage times the full checkpoint together with decoder history still recovers the initial class [4,5].
+
+\panel{\key{What remains open.} The universal early-storage guarantee of [7] reaches 55. The obstruction at 66 bounds any extension of that guarantee by 65. The endpoint within 55 through 65 is not determined here. The classification of all larger rings and storage times is also open.}
+
+\sect{Executable evidence, access costs and limitations}
+\begingroup\small
+\subhead{Three different verification layers}
+\texttt{build\_evidence.py} reconstructs the finite catalog, both certificates and the separate level colorings using exact integers and the Python standard library. Its default mode compares exact JSON bytes. \texttt{verify\_certificate.py} independently reconstructs the input sets by the displayed formulas and verifies the finite proof traces; it imports neither the searcher nor the GST evolution modules. This separation reduces implementation coupling; it is not independent scientific verification.
+
+\texttt{check.py} also enumerates complete initial families on eight rings, evolves the lanes directly from update zero, and groups actual local-window histories. It tests the supplied joint code wherever Theorem 3 permits it, and the horizon-specific code at every sampled storage time, including the impossible joint cases.
+\input{coverage.tex}
+All 190 pairs from the same 19 public times are checked on each ring, including 55, 56, 57, 77, 78, 79, 80 and 81. For each actual cell, the checkpoint candidate set is compared as a set, its cardinality is checked against [7], and its code is decoded through the API. The joint record is reused across all sampled horizons; both adaptive and common-length prefixes are checked. Shortening each positive joint-optimal read by one bit produces a collision. Counts are in \texttt{CHECKS.txt} and \texttt{results.json}.
+
+The 54 obstruction cells are also realized through the inherited array reader on four ring sizes. Six relabelled full-adjacency graphs test graph reading. These use the inherited exact jump; the complete-family tests instead use direct lane evolution. Negative controls reject an omitted proof branch, an invalid child reference and a colliding positive codebook. Eight inherited modules are byte-identical to the v3.6 archive specified in \texttt{SOURCES.csv}.
+
+\subhead{Reproduce}
+Run, without Python's \texttt{-O} option:
+\begin{quote}\ttfamily
+python -B build\_evidence.py\\
+python -B verify\_certificate.py\\
+python -B check.py
+\end{quote}
+The first two commands need only the standard library. The direct graph checker also needs NumPy and POSIX \texttt{resource} (Linux/WSL). Entry scripts set the address-space limit to 27,500,000,000 bytes; numerical-library threads are set to one. The finite reference codecs intentionally cover $76\le N\le152$ and enumerate candidate signatures. A \texttt{-{}-write-evidence} option is reserved for initial evidence generation; default checks do not overwrite it.
+
+\subhead{What is and is not charged}
+The cost is a decoder-selected prefix read from an immutable stored record. Full future-horizon support requires retaining the full record. Prefix requests, transport, lookup-table construction, enumeration and computational running time are outside the bit-count objective. The obstruction concerns one fixed read length per cell, chosen before inspecting bits. It is not a lower bound for arbitrary bit positions, adaptive queries, interactive protocols or horizon-aware encoders.
+
+\endgroup
+
+\sect{References}
+{\small\setlength\parskip{7pt}
+[1] Okino, K. (2026). Generative Structural Theory v3.0 --- Predicting Global States from Local Observations in a Rewiring Graph. SD Lab LLC. \bref{10.5281/zenodo.25053174}{DOI 10.5281/zenodo.25053174}
+
+[2] Okino, K. (2026). Generative Structural Theory v3.1 --- Persistent Global Ambiguity under Local Observation. SD Lab LLC. \bref{10.5281/zenodo.25053238}{DOI 10.5281/zenodo.25053238}
+
+[3] Okino, K. (2026). Generative Structural Theory v3.2 --- Recovering Local Observation Histories from a Global Snapshot. SD Lab LLC. \bref{10.5281/zenodo.25053272}{DOI 10.5281/zenodo.25053272}
+
+[4] Okino, K. (2026). Generative Structural Theory v3.3 --- One Global Checkpoint for Recovering the Initial Graph. SD Lab LLC. \bref{10.5281/zenodo.25053307}{DOI 10.5281/zenodo.25053307}
+
+[5] Okino, K. (2026). Generative Structural Theory v3.4 --- Optimal Compression of a Late Global Checkpoint. SD Lab LLC. \bref{10.5281/zenodo.25053332}{DOI 10.5281/zenodo.25053332}
+
+[6] Okino, K. (2026). Generative Structural Theory v3.5 --- A Checkpoint Bitstream Optimal at Every Decoding Time. SD Lab LLC. \bref{10.5281/zenodo.25073491}{DOI 10.5281/zenodo.25073491}
+
+[7] Okino, K. (2026). Generative Structural Theory v3.6 --- Decoder-Adaptive Reading of a Globally Optimal Checkpoint Record. SD Lab LLC. \bref{10.5281/zenodo.25073511}{DOI 10.5281/zenodo.25073511}
+
+[8] Witsenhausen, H. (1976). The zero-error side information problem and chromatic numbers (Corresp.). \emph{IEEE Transactions on Information Theory}, 22(5), 592--593.\\
+\bref{10.1109/TIT.1976.1055607}{\nolinkurl{https://doi.org/10.1109/TIT.1976.1055607}}
+
+[9] Koulgi, P., Tuncel, E., Regunathan, S. L., and Rose, K. (2003). On zero-error source coding with decoder side information. \emph{IEEE Transactions on Information Theory}, 49(1), 99--111.\\
+\bref{10.1109/TIT.2002.806154}{\nolinkurl{https://doi.org/10.1109/TIT.2002.806154}}
+}
+\vfill
+\panel{\key{Research status.} The 151-column obstruction is smallest in ring size within the stated domain. It is not claimed to occur at the earliest storage time across all ring sizes. Both obstructions apply to every immutable binary prefix code; their scope is broader than a failure of a particular rank. Independent verification remains open.}
+\end{document}

@@ -1,0 +1,84 @@
+GST v3.7 / 12 December 2026 / final release
+DOI 10.5281/zenodo.25073527
+
+Complete initial families; direct lane evolution and actual local windows:
+N       classes     time pairs     input/time comparisons
+76            3            190                        570
+108          40            190                      7,600
+120         187            190                     35,530
+139         846            190                    160,740
+149       2,126            190                    403,940
+150       2,126            190                    403,940
+151       2,635            190                    500,650
+152       2,635            190                    500,650
+
+Aggregate counts:
+classes: 10,598
+cells: 1,123,455
+exact_checkpoint_sets: 1,123,455
+joint_optimal_cells: 1,058,751
+horizon_decodings: 1,776,545
+joint_checkpoint_cell_decodings: 1,659,429
+time_pairs: 1,520
+input_time_pairs: 2,013,620
+
+Exact checkpoint sets are compared inside every sampled cell.
+Joint records are checked only at feasible parameters and are reused at every
+later sampled horizon. Both adaptive and public common-length modes are checked.
+Horizon-aware codes are checked at every sampled parameter, including the
+infeasible joint cases. Their use of the future horizon at storage is explicit.
+
+Codebook catalog: 189 parameter cases, including seven empty-layer controls.
+Nonempty hidden-layer cases: 182; feasible: 181; infeasible: one (B=6,s=78).
+Visible-first and m<=2 cases are handled by the stated analytic constructions.
+Event intervals cover odd storage times and arbitrarily late horizons.
+
+Primary obstruction: 22 states, 54 cells, prefix deadlines at most four bits.
+25 certificate nodes; 87 orientations; 53 capacity failures; 34 child links.
+Root: all 32 orientations after fixing the first component label.
+Separate proper colorings at lengths 1,2,3,4 are validated.
+
+Supplemental obstruction: 45 states, 151 cells, deadlines at most five bits.
+484 certificate nodes; 4,020 orientations; 3,446 capacity failures; 574 child links.
+
+Both certificates are also checked by a standalone set-based verifier that
+reconstructs their row/triangle cells without importing the searcher or graph
+evolution helpers. Missing proof branches and invalid child references are
+rejected. A positive-code collision is detected by the injectivity condition.
+
+Primary obstruction graph realizations: 54 cells on each of N=151,152,161,203
+(216 cell checks), using the inherited exact array jump and snapshot reader.
+Relabelled full-adjacency controls: six graphs.
+All eight inherited module hashes match SOURCES.csv.
+
+Explicit repair: N=149, s=56, t=108, d=1, Q=15.
+v3.6 arithmetic read: five bits; new exact cell read: four bits.
+Both full records have five bits. The new code works at all future horizons.
+
+Reproduction:
+python -B build_evidence.py -- default exact byte comparison: PASS
+python -B verify_certificate.py -- both input families and proof traces: PASS
+python -B check.py -- default results.json exact byte comparison: PASS
+python -B make_tables.py -- both table fragments regenerate byte-identically
+
+No SAT/SMT solver is needed by the distributed construction or verifier.
+Assertions must remain enabled. --write-evidence is initial generation only.
+First two check commands use the standard library; graph checks also use NumPy.
+Entry scripts use POSIX resource and require Linux/WSL.
+
+Original draft execution (historical measurement):
+Runtime: Python 3.12.16, NumPy 2.3.5, Linux.
+Default full-check elapsed wall time: 313.689 seconds.
+Observed peak resident memory: 183,504,896 bytes.
+Address-space limit: 27,500,000,000 bytes. Numerical-library threads: one.
+This measurement is not a resource guarantee for arbitrary parameters.
+
+Final-release reproduction and PDF checks are recorded in RELEASE_CHECKS.txt.
+SHA256SUMS.txt covers every other archive member.
+No Japanese PDF is included; the Japanese proof is PROOF_ja.md.
+
+The finite certificates establish the exact listed combinatorial obstructions.
+Their GST interpretation and arbitrary-ring embeddings depend on the inherited
+structural classifications. The positive codebook classification uses exact
+finite witnesses and analytic reductions. These are author-side reproducibility
+checks. Independent scientific verification remains open.
