@@ -1,0 +1,632 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=29mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{colortbl}
+\usepackage[protrusion=false]{microtype}
+\usepackage{amsthm,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.206 — Flatness for Arf Semigroups, Sharp Weight Bounds and Centered Fourth Powers},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25828103},pdfkeywords={Numerical semigroups, Arf semigroups, Flatness, Hilbert series, Fusion products, Centered power sums}}
+% Preserve large parentheses when the PDF is copied as text.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{ceilingleftbigg}{2308}
+\pdfglyphtounicode{ceilingrightbigg}{2309}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pdfglyphtounicode{vextendsingle}{23D0}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.206}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 1 January 2027\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{11pt}\setlength\emergencystretch{3em}\linespread{1.27}\raggedbottom\renewcommand{\arraystretch}{1.22}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{\mbox{DOI #1}}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Res}{\operatorname{res}}
+\hyphenation{dif-fer-en-tial real non-ic non-ics}
+\setcounter{MaxMatrixCols}{13}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\clubpenalty=10000\widowpenalty=10000
+\begin{document}
+\righthyphenmin=3\relax\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax
+% Keep the cases delimiters when copying text.
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{floorleftbigg}{230A}
+\pdfglyphtounicode{floorrightbigg}{230B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\disc}{\operatorname{disc}}
+\pdfglyphtounicode{angbracketleftbigg}{27E8}
+\pdfglyphtounicode{angbracketrightbigg}{27E9}
+\frenchspacing
+\setlength\abovedisplayskip{11pt}\setlength\belowdisplayskip{11pt}
+\setlength\abovedisplayshortskip{7pt}\setlength\belowdisplayshortskip{9pt}
+{\sffamily\bfseries\large\color{sea}Generative Structural Theory v3.206\par}
+\medskip
+{\sffamily\bfseries\fontsize{19}{23}\selectfont\color{ink}\raggedright Flatness for Arf Semigroups,\\Sharp Weight Bounds and\\Centered Fourth Powers\par}
+\medskip
+Koji Okino $\cdot$ SD Lab LLC\quad 1 January 2027\\
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\quad \bref{10.5281/zenodo.25828103}
+\begingroup\linespread{1.07}\selectfont
+\subhead{Abstract}
+For a numerical semigroup in characteristic zero, we construct a comparison algebra from the lengths of consecutive runs of gaps. The dimension and character formulas of Feigin and Feigin give upper bounds for the simultaneous polynomial power quotient. We prove that the length bound is attained exactly for Arf semigroups. For these semigroups we prove flatness of the polynomial deformation and compute the full Hilbert series. At every positive genus the ordinary semigroup attains the largest possible weight.
+
+For mixed indices (1,p) with p at least two, we prove that fourth-order divisibility of centered restrictions before truncation is sharp. The pure fourth power belongs to the restriction space exactly when M is at least twice p. At equality we characterize the additional parity condition.
+
+For the index pair (1,3) an exact symbolic rank computation proves that the highest weight is twice the genus and its component has dimension one. We propose a formula for the first differentiation cokernel and verify it in 26 cases. Flatness for this entire family remains open.
+\subhead{Keywords}
+Numerical semigroups, Arf semigroups, Flatness, Hilbert series, Fusion products, Centered power sums
+\endgroup
+
+\sect{Length, weights and successive gaps}
+
+Work over a characteristic-zero field $K$. List a numerical semigroup as $0=d_0<d_1<\cdots$. Set $m=d_1$ and let $g$ be the number of missing nonnegative integers. Take the monic expansion at infinity.
+
+\begin{equation}
+\begin{aligned} Z(T)&=T^m+\sum_{i=2}^m u_i T^{m-i},\quad W=Z^{1/m},\quad \deg u_i=i,\\ \mathcal C_\Gamma&=K[u_2,\ldots,u_m]/([T^{-a}]W^v:a>0,\ v\in\Gamma). \end{aligned}
+\end{equation}
+
+It suffices to impose the equations for generators. Write $C(x)$ for the weight series and $L_\Gamma$ for the number of sets $\Delta\subseteq\mathbb N_0$ with $0\in\Delta$ and $\Delta+\Gamma\subseteq\Delta$. This normalizes translation. In [1, Theorem 1] the polynomial deformation $\mathcal D$ with $P_m=Z$ uses monic $P_v$ of degrees $v$ for the other generators and imposes the coefficients of
+
+\begin{equation}
+\frac{Z(T)P_v(T-mt)-P_v(T)Z(T-vt)}{t}.
+\end{equation}
+
+Division takes place in the free ring. We use the lower bound and equality criterion of [1], including finiteness. Oblomkov and Yun [5, Conjecture 7.1.1] compare the length of a rigidified mapping space with the Euler characteristic of a compactified Jacobian. Section 1 of [1] explains the polynomial model and the stable-set count. We use (3) directly and do not assume the conjecture.
+
+\begin{equation}
+L_\Gamma\le\dim_K\mathcal C_\Gamma,\qquad L_\Gamma=\dim_K\mathcal C_\Gamma\iff\mathcal D\text{ is flat over }K[t].
+\end{equation}
+
+Sort the positive entries of $d_i-d_{i-1}-1$ in decreasing order, allowing ties. Call them $r_1,\ldots,r_s$ and append zeros. The conjugate partition has parts $\ell_a$. The first run is longest since adding $m$ preserves membership.
+
+\begin{equation}
+\ell_a=\#\{i:r_i\ge a\}\quad(1\le a\le m-1),\quad U=\prod_a(1+\ell_a),\quad \sum_i r_i=g.
+\end{equation}
+
+\cont{Two bounds and their equality cases}
+
+Call $\Gamma$ Arf if $a+b-c\in\Gamma$ whenever $a\ge b\ge c$ belong to $\Gamma$. Equivalently every translated tail $\Gamma_i=\{v-d_i:v\in\Gamma,\ v\ge d_i\}$ is a semigroup.
+
+\begin{theorem}
+
+For every numerical semigroup we have
+
+\begin{equation}
+\boxed{L_\Gamma\le\dim_K\mathcal C_\Gamma\le U\le 2^g.}
+\end{equation}
+
+\begin{equation}
+\boxed{L_\Gamma=U\iff\dim_K\mathcal C_\Gamma=U\iff\Gamma\text{ is Arf}.}
+\end{equation}
+
+In particular the deformation is flat for every Arf semigroup. For $g>0$ we have
+
+\begin{equation}
+\deg C\le \sum_{i=1}^s\left\lfloor\frac{(r_i+2)^2}{4}\right\rfloor\le\left\lfloor\frac{(g+2)^2}{4}\right\rfloor.
+\end{equation}
+
+The first degree bound is attained for every Arf semigroup. For $g\ge4$ the last bound is attained precisely by the ordinary semigroup with gaps $1,\ldots,g$.
+
+\end{theorem}
+
+When $g=0$ the ring is $K$. Theorem 1 distinguishes two different equalities. For instance the gaps $1,2,3,4,6,7,9,11$ give $r=(4,2,1,1)$, $U=60$, and the calculations in Section 7 give $L_\Gamma=\dim\mathcal C_\Gamma=57$. Thus flatness can hold even when both quantities are strictly below the upper bound.
+
+The proof combines two comparisons. Restrictions on powers give an upper bound from a known finite algebra. An extra differential relation detects the first failure of the Arf condition. Counting stable sets determines the opposite case.
+
+\sect{A comparison with a fusion algebra}
+
+Assume $m\ge2$. Set $z=T^{-1}$. The logarithmic coefficients $a_b$ below generate the positive-weight ideal $\mathfrak m$, by the triangular expansion of $Z/T^m$. Put
+
+\begin{equation}
+A(z)=\log(W/T)=\sum_{b\ge2}a_bz^b,\quad h_k=\sum_{i=1}^k r_i,\quad D_k=k+h_k\ge d_k .
+\end{equation}
+
+For $n>d_k$ the coefficient of $z^n$ in $\exp(vA)$ is zero for $v=d_0,\ldots,d_k$. Modulo $\mathfrak m^{k+1}$ the expansion stops after $k$ factors. Vandermonde inversion gives
+
+\begin{equation}
+[z^n]A^k\in\mathfrak m^{k+1}\qquad(n>d_k).
+\end{equation}
+
+Use the same letters for independent variables in the source. There is a surjection respecting polynomial degree and weight,
+
+\begin{equation}
+R=\frac{K[a_b:b\ge2]}{([z^n]A^k:k\ge1,\ n>D_k)}\longrightarrow\operatorname{gr}_{\mathfrak m}\mathcal C_\Gamma .
+\end{equation}
+
+Terms above $m$ vanish already at $k=1$. For $N=m-1$ reverse the variables as $e_j=a_{m-j}$ for $0\le j<N$. The relations on $E(z)=z^m A(1/z)$ are divisibility of each $E(z)^k$ by
+
+\begin{equation}
+z^{km-D_k}=z^{\sum_{a=1}^N\max(0,k-\ell_a)} .
+\end{equation}
+
+This is precisely the defining ideal $J^A$ of Feigin and Feigin [4, Section 2.1] with factor dimensions $\ell_a+1$. Their Proposition 2.1 gives $\dim R=U$. Their calculations over $\mathbb C$ apply over $K$ because the defining matrices in every bidegree are rational. The filtration preserves weight dimensions. Finally $1+\ell\le2^\ell$ proves the last length bound.
+
+\cont{The weight polynomial and its last coefficient}
+
+For $j_{s+1}=0$ sum over integers $0\le j_i\le b_i=r_i-r_{i+1}+j_{i+1}$ from right to left. With $u$ recording polynomial degree, the full comparison series is
+
+\begin{equation}
+\begin{aligned} R(u,x)&=\sum_{\boldsymbol j}\prod_{i=1}^s u^{j_i} x^{j_i(r_i+2-j_i)}\genfrac{[}{]}{0pt}{}{b_i}{j_i}_{x^{-1}},\\ \genfrac{[}{]}{0pt}{}{b}{j}_x&=\prod_{a=1}^j\frac{1-x^{b-j+a}}{1-x^a},\qquad C(x)\preceq R(1,x). \end{aligned}
+\end{equation}
+
+Here $\preceq$ is coefficientwise. In [4, Theorem 5.1] the shifted character gives $e_j$ the monomial $zq^{j+1}$. Substitute $q=x^{-1}$ and $z=ux^{N+2}$. The number of factors of dimension at most $i$ is $N-r_i$. This gives the displayed exponent and all summation bounds.
+
+Each $j_i\le r_i$. The largest contribution to the weight at position $i$ is $\lfloor(r_i+2)^2/4\rfloor$, attained at the nearest integers to $(r_i+2)/2$ in range. For $r_i=1$ only one is possible. Distinct successive sizes allow every pair of maximizing choices, since their difference is at most $r_i-r_{i+1}$. At equal sizes the choices must be weakly increasing. Each term has leading coefficient one. Thus the top of $R(1,x)$ is the middle expression of (7), with multiplicity
+
+\begin{equation}
+\prod_{\substack{a\ge3\\a\ {\rm odd}}}\big(1+\#\{i:r_i=a\}\big).
+\end{equation}
+
+For positive $a$ the summand in (7) is $2a+\lfloor(a-2)^2/4\rfloor$. Its increments from value zero are $2,2,2,3,3,4,4,\ldots$. Merging two positive sizes never decreases the sum and strictly increases it if their sum is at least four. This proves the genus bound.
+
+\sect{Counting stable sets for Arf semigroups}
+
+Let $\Gamma$ be Arf. The first positive element of $\Gamma_{i-1}$ is $\delta_i=d_i-d_{i-1}$. Its double is present, so $\delta_{i+1}\le\delta_i$. Hence $D_i=d_i$. The tail $\Lambda=\Gamma_1$ is Arf, contains $m$ and satisfies $\Gamma_+=m+\Lambda$ where the subscript denotes positive elements.
+
+For a normalized stable set write $\nu_\Gamma(\Delta)=\#(\Delta\setminus(\Delta+\Gamma_+))$. Count by the polynomial $P_\Gamma(y)=\sum_\Delta y^{\nu_\Gamma(\Delta)}$. For fixed $\Theta=\Delta+\Lambda$, write $B=\Theta\setminus(\Theta+\Lambda_+)$ and $D=\Theta\setminus(m+\Theta)$. Then
+
+\begin{equation}
+\Delta=(m+\Theta)\sqcup J,\qquad B\subseteq J\subseteq D,\qquad \nu_\Gamma(\Delta)=\#J .
+\end{equation}
+
+Indeed $B$ generates $\Theta$ by descent and must be present. Also $\Delta+\Gamma_+=m+\Theta$. Conversely each choice contains zero, generates $\Theta$ under $\Lambda$ and is stable. The set $D$ has one minimum in each residue class modulo $m$. This proves
+
+\begin{equation}
+P_\Gamma(y)=(1+y)^mP_\Lambda\left(\frac y{1+y}\right)=y\prod_{a=1}^{m-1}(1+\ell_a y).
+\end{equation}
+
+For the product, start with $P_{\mathbb N_0}=y$. The columns of $\Lambda$ are the positive $\ell_a-1$. Induction on genus now gives the formula. At $y=1$ both bounds agree. Thus (10) is an isomorphism, and (12) gives the full series.
+
+\cont{Ordinary semigroups and the dual test}
+
+For an ordinary semigroup of positive genus $r=(g)$ and $\ell=(1,\ldots,1)$. Its translated tails are semigroups. Gaussian reciprocity in (12) gives
+
+\begin{equation}
+C(x)=\sum_{j=0}^g x^{2j}\genfrac{[}{]}{0pt}{}{g}{j}_x,\qquad \deg C=\left\lfloor\frac{(g+2)^2}4\right\rfloor .
+\end{equation}
+
+The top has dimension two for odd $g\ge3$ and one otherwise. Together with the strict merging argument this gives the extremal assertion in Theorem 1. For gaps $1,2,3,5,7$ the Arf product is $4\cdot2\cdot2=16$, the top is ten and its multiplicity is two.
+
+\subhead{A test for strictness}
+
+In polynomial degree $k$ a functional $L$ on $R$ is represented by a symmetric polynomial
+
+\begin{equation}
+f(z_1,\ldots,z_k)=L\big(A(z_1)\cdots A(z_k)\big).
+\end{equation}
+
+Precisely the polynomials divisible by $\prod z_i^2$ with degree at most $D_t$ in the common variable on every $t$-fold diagonal occur. Indeed symmetry makes the coefficient assignment well defined on monomials, and each diagonal bound kills all monomial multiples of the corresponding relations. This is the reversed version of [4, Statement 2.2].
+
+If the original jumps are not weakly decreasing, some $k\le s$ has $d_k<D_k$. Symmetrize $\prod_{a=1}^k z_a^{1+r_a}$ by summing over permutations. Every diagonal satisfies its bound. The full diagonal detects $[z^{D_k}]A^k$, which maps to zero by (9). Hence the upper length bound is strict.
+
+\sect{Detecting a failure of the Arf condition}
+
+Suppose now that $\delta_i=d_i-d_{i-1}$ is weakly decreasing but some tail is not closed. Take the first such index $i\ge1$. Choose $a,b>d_i$ in $\Gamma$ with $y=a+b-d_i$ a gap. Define $j,k,n$ by
+
+\begin{equation}
+d_{j-1}<y<d_j,\qquad k=i+j,\qquad n=d_i+d_j-2i .
+\end{equation}
+
+Since $y>\max(a,b)$, we have $j\ge i+2$ and $\delta_j\ge2$. The key separation is
+
+\begin{equation}
+\delta_i-\delta_{j+1}\ge3,\qquad d_r+d_{k-r}-2r<n\quad(0\le r<i).
+\end{equation}
+
+Put $e=\delta_i$. Since $\Gamma_{i-1}$ is closed, every member at least $d_{i-1}$ can be increased by $e$. If all steps from $d_i$ through $d_{j-1}$ had size $e$, then $y$ would be $d_i$ plus a multiple of $e$, impossible. At the first smaller step $t$ we have $d_{t-1}+e\ge d_{t+1}$, so $\delta_t+\delta_{t+1}\le e$. Hence $\delta_{j+1}\le\delta_j\le\delta_{t+1}\le\lfloor e/2\rfloor$, proving the first claim for $e\ge5$. Values $e\le3$ contradict $\delta_j\ge2$.
+
+If $e=4$ and $\delta_{j+1}\ge2$, every step from $t$ through $j$ is two. All of $a,b,y$ have the parity of $d_i$. If neither summand reaches $d_t$ we again have a multiple of four. Otherwise $y$ lies inside the run of twos and cannot be a gap. This proves the first inequality. For the second, increasing $r$ by one increases the left side by $\delta_{r+1}-\delta_{k-r}-2\ge1$ until it reaches $n$.
+
+\cont{Two interpolations and an extra relation}
+
+Put $\partial_z^*=z\,d/dz$ and $B=\partial_z^* A$. If $v$ has at least $l+1$ ordered decompositions $v=u+(v-u)$ in $\Gamma$, then
+
+\begin{equation}
+\deg_z\big((1-B)^l\exp(vA)\big)\le v-l .
+\end{equation}
+
+Indeed $(d/dT)^l(W^u)\, W^{v-u}$ is polynomial of degree at most $v-l$. Dividing by $W^v$ gives a polynomial in $u$ of degree at most $l$ with leading coefficient $(W'/W)^l$, by induction. Interpolation extracts the leading coefficient before division, and $W'/W=T^{-1}(1-B)$ gives (20). This uses only invertible scalar differences.
+
+For $r\le i$ and $t\ge r$, $v=d_r+d_t$ has at least $2r+1$ such decompositions. For $h<r$, closure of $\Gamma_h$ gives $v-d_h\in\Gamma$. These summands and their partners lie strictly outside $[d_r,d_t]$. Add $d_r$ and, if $t>r$, also $d_t$. The same reasoning gives at least $2i+1$ choices for $a+b$.
+
+For each $0\le l\le2i$ use the following $k-l+1$ distinct values $v<n+l$ in (20). The bounds follow from (18)--(19). The last extra value is distinct because $y$ is a gap.
+
+\begin{equation}
+\begin{array}{c|l} l& v\\ \hline 2r<2i& d_r+d_t,\quad r\le t\le k-r\\ 2r+1<2i& d_r+d_t,\quad r+1\le t\le k-r\\ 2i& d_i+d_t,\quad i\le t<j,\quad\text{and }a+b \end{array}
+\end{equation}
+
+\cont{Detecting the relation on a symmetric polynomial}
+
+By induction on $l=0,\ldots,2i$ we obtain
+
+\begin{equation}
+[z^n]B^l A^h\in\mathfrak m^{k+1}\quad(0\le h\le k-l).
+\end{equation}
+
+Take the coefficient of $z^n$ in (20). Terms with more than $k$ factors vanish modulo $\mathfrak m^{k+1}$. Terms with fewer than $l$ factors $B$ vanish by induction. Thus at every value listed in (21),
+
+\begin{equation}
+\sum_{h=0}^{k-l}\frac{v^h}{h!}\,[z^n] B^l A^h=0\pmod{\mathfrak m^{k+1}} .
+\end{equation}
+
+Vandermonde inversion proves (22). In particular (10) kills $H=[z^n]B^{2i}A^{k-2i}$. To detect $H$ in $R$, symmetrize the following polynomial in $k=i+j$ variables by summing over permutations.
+
+\begin{equation}
+\prod_{a=1}^{i}(z_a-z_{j+a})^2(z_a z_{j+a})^{\delta_a-2}\ \prod_{a=i+1}^{j} z_a^{\delta_a}.
+\end{equation}
+
+The weight is $n$. Every variable occurs to order at least two since $\delta_i\ge4$ and $\delta_j\ge2$. A nonzero diagonal uses at most one member of each pair. Its degree for $t$ variables is bounded by the sum of the first $t$ steps, namely $d_t=D_t$. Thus the symmetrization defines a functional as in (17).
+
+Its value on $H$ is the derivative in $2i$ distinct variables at the all-ones point, by homogeneity. A term survives exactly when both members of every displayed pair are differentiated. Each survivor contributes $(-2)^i$ and there are $(2i)!(j-i)!$ survivors. Hence $H\ne0$ in $R$. This proves strictness and completes Theorem 1. \finish
+
+\sect{Centered power sums before truncation}
+
+Reset notation. For coprime positive degrees $M,H$ and $p\ge2$ take
+
+\begin{equation}
+q=(M-p-1)H-2M>\max(M,H),\quad m=M-p,\quad c=M/H,\quad s=m+1.
+\end{equation}
+
+Thus $m\ge3$ and $c$ is nonintegral. Subtract the weighted mean from every position to form centered power sums. We work throughout this section before either tail of [1, (19)].
+
+On the pure branch use unit masses
+at $u_1,\ldots,u_p$ and mass $m$ at zero. The mixed branch has $p-1$
+unit masses and two masses $c,s-c$. Let $J$ consist of the pure
+restrictions of polynomials in centered power sums which vanish identically
+on the mixed branch.
+Put
+\begin{equation}
+ A=K[u_1,\ldots,u_p]^{\mathfrak S_p},\qquad
+ b_p=(-1)^p\prod_{i=1}^p u_i,\qquad
+ \rho f(t)=f(t,\ldots,t).
+\end{equation}
+By [1, Proposition 2], $J\subseteq b_p^4 A$.
+
+\begin{theorem}
+We have $b_p^4\in J$ if and only if $M\ge2p$. In that range
+\begin{equation}
+ J=\begin{cases}
+ b_p^4 A,& M>2p,\\
+ b_p^4\{f\in A:\rho f(t)=\rho f(-t)\},& M=2p.
+ \end{cases}
+\end{equation}
+At equality the boundary removes $x^{4p+1}/(1-x^2)$
+from the series of $b_p^4 A$.
+\end{theorem}
+
+If $m<p$, take $m$ unit nodes at one and $p-m$ at two. Subtracting
+one from all positions and exchanging the two groups of mass $m$ gives
+$m$ unit nodes at minus one and $p-m$ at one. The two values of
+$b_p^4$ are $16^{p-m}$ and one, impossible for a centered expression.
+If $m=p$, the same exchange for $p$ unit nodes at $t$ gives the
+necessary parity condition. Restriction to this diagonal maps $A$ onto
+$K[t]$, proving the stated loss once sufficiency is shown.
+
+\cont{Exact fourth order for every index}
+
+Even for $m<p$, four is the largest universal power. To prove this, let $n=p+1$ and denote by $\langle f\rangle$ the sum over all independent assignments of each argument to a centered node, multiplying by the product of their masses. A monomial gives a product of centered moments, including the constant moment $M$. Set
+
+\begin{equation}
+\begin{aligned} V&=\prod_{1\le i<j\le n}(x_i-x_j),\quad V_0=\prod_{2\le i<j\le n}(x_i-x_j),\\ D&=\langle V^4\rangle,\quad E=\left\langle V^2V_0^2\prod_{j=2}^n(y-x_j)(z-x_j)\right\rangle . \end{aligned}
+\end{equation}
+
+With weights $w_i$ the first $n$ arguments must be a permutation and the last two must equal $x_1$ for a nonzero term. Thus $nE=(\sum w_i^2)D$ even when nodes collide, by polynomiality. Consequently $nE-(p-1+c^2+(s-c)^2)D$ vanishes on the mixed branch. Its pure value is
+
+\begin{equation}
+2(c-1)(m-c)n!\,m\,b_p^4\prod_{1\le i<j\le p}(u_i-u_j)^4 .
+\end{equation}
+
+The scalar is nonzero. After dividing by $b_p^4$ the product remains nonzero when one unit position is zero and the others are distinct and nonzero. Hence $J$ is never contained in $b_p^5A$.
+
+\subhead{Constructing the pure fourth power}
+
+For $m\ge p$ we next remove the entire extra Vandermonde factor. Work over $\mathbb Q(m,c)$ before specialization, keeping $m,c$ fixed as $p$ varies. With positions $x_i$, use the following coefficients and a sum over ordered nonnegative quadruples.
+
+\begin{equation}
+b(z)=\prod_i(1-x_i z)^{w_i}=\sum_{j\ge0} b_jz^j,\qquad \Phi_p=\sum_{|t|=4p}q_p(t)\prod_{\nu=1}^4 b_{t_\nu}.
+\end{equation}
+
+\cont{Constructing the symmetric array}
+
+Write $\mathbf1=(1,1,1,1)$ and let $e_a$ be the coordinate vectors. Start with $q_0(0)=1$. On positive tuples use $q_p(t)=q_{p-1}(t-\mathbf1)$. Use $Q=q_p$ in the equations
+
+\begin{equation}
+\begin{aligned} LQ(y)&=\sum_a(m+p-y_a)Q(y+e_a)=0,\\ RQ(y)&=\sum_a(m-p+y_a)Q(y-e_a)=0. \end{aligned}
+\end{equation}
+
+Use $L$ at nonnegative tuples of sum $4p-1$ and $R$ at positive tuples of sum $4p+1$. By the shift, $L$ holds on positive tuples and $R$ when all entries are at least two. To set an entry with one zero, raise the zero to one. In the resulting $R$ equation all terms lowering a one agree by symmetry, with total multiplier $(m-p+1)$ times the number of ones. All other terms are known.
+
+On positive $t$ of sum $4p$ direct expansion at fixed $p$ gives
+
+\begin{equation}
+(RL-LR)Q(t)=2\sum_a(t_a-p)Q(t)=0.
+\end{equation}
+
+Cross terms cancel. All $LR$ terms vanish. Raising the unique zero of an $L$ equation and using $RL$ now proves that equation with the same nonzero multiplier.
+
+It remains to find $X_i=Q(0,0,i,4p-i)$ for $0\le i\le2p$. Leave $X_0$ free. The $L$ equation with three zeros determines $X_1$ with coefficient $3(m+p)$. For $1\le i<2p$ the remaining equations are
+
+\begin{equation}
+(m+p-i)X_{i+1}+(m-3p+1+i)X_i+2(m+p)Q(0,1,i,4p-1-i)=0.
+\end{equation}
+
+For $m\ge p$ the pivot for one zero is a positive multiple of $m-p+1$, the pivot for three zeros is $3(m+p)$ and in (33) we have $m+p-i\ge m-p+1$. The shift gives $q_p(p,p,p,p)=1$.
+
+\cont{Reflection and the value at two positions}
+
+On the central cube the following symmetry is independent of the choice of $X_0$.
+
+\begin{equation}
+q_p(t)=q_p(2p\mathbf1-t)\qquad(0\le t_a\le2p,\ \sum t_a=4p).
+\end{equation}
+
+In the interior use induction and the shift. If both extremes occur, reflection permutes the entries. Otherwise, after reflection if needed, there is one zero and no entry equal to $2p$. Raise that zero to one to get $y$. Since $m+p-(2p-y_a)=m-p+y_a$, the $L$ equation at $2p\mathbf1-y$ gives $R$ for the reflected array at $y$. Its interior values agree with the original ones, so the same pivot proves the assertion.
+
+For total mass $M=m+p$, common velocity minus one sends $b_j$ to $(M-j+1)b_{j-1}$ and kills $b_0$. Summing over slots gives $L$, so $\Phi_p$ is translation invariant in characteristic zero. Evaluating at centered positions and taking the formal logarithm of $b(z)$ expresses it in centered power sums.
+
+Use masses $w,M-w$ at $-1,0$. Write $f_p$ for the value of $\Phi_p$, and prescribe $h_p$ by
+
+\begin{equation}
+\begin{aligned} f_p(w)&=\sum_{|t|=4p}q_p(t)\prod_a\binom w{t_a},\\ h_p(w)&=\prod_{j=0}^{p-1}\frac{(w-j)(M-w-j)(w-c-j)(M-w-c-j)}{(p-j)(m-j)(p-c-j)(m-c-j)}. \end{aligned}
+\end{equation}
+
+Both polynomials are invariant under $w\mapsto M-w$, for $f_p$ by translation and even weight. Both vanish at $0,\ldots,p-1$ for $p>0$. Set $X_0=-p h_p'(0)$. Only the four permutations of $(4p,0,0,0)$ contribute to $f_p'(0)=-X_0/p$.
+
+\cont{Interpolation with fixed masses}
+
+We prove $f_p=h_p$ by induction from $f_0=h_0=1$. For $0\le k<p$ only entries at most $p+k$ contribute at $w=p+k$. Reflect on the cube, then shift down $p-k$ times. This gives $q_k((p+k)\mathbf1-t)$. Complementing the binomial indices yields $f_p(p+k)=f_k(p+k)$, with the same $m,c$ throughout.
+
+Write $(a)_r$ here for the falling factorial and $n=p+k$. The next expression is symmetric in $p,k$, giving $h_p(n)=h_k(n)$.
+
+\begin{equation}
+h_p(n)=\binom np\frac{(m)_n}{(m)_p(m)_k}\frac{(n-c)_n}{(p-c)_p(k-c)_k}\frac{(m-c)_n}{(m-c)_p(m-c)_k}.
+\end{equation}
+
+This gives agreement at $0,\ldots,2p-1$ and, by symmetry at this step, at their reflections about $M/2$. These $4p$ points are distinct over $\mathbb Q(m,c)$. Agreement of the derivative at zero completes the proof since both degrees are at most $4p$. All denominators stay nonzero at integral $m\ge p$ and nonintegral $c$. Specialize only now, allowing the interpolation points to coincide.
+
+\subhead{Vanishing on the mixed branch}
+
+For $p=1$ the two exceptional positions give zero since $h_1(c)=0$, by translation and scaling. For larger $p$, each unit position $u$ has degree at most four. Its fourth coefficient is the corresponding evaluation of $\Phi_{p-1}$ by the shift, since the other masses retain $m,c$. It vanishes inductively, leaving degree at most three.
+
+\cont{Two double zeros}
+
+Let the exceptional positions be $A_0,B_0$ with masses $c,s-c$. Assign each unit node to either endpoint. If $j$ are at $A_0$, translation and scaling give a multiple of $h_p(c+j)=0$ since $0\le j\le p-1$. Now allow the unit nodes to vary freely one at a time.
+
+Suppose the value is zero with $r$ free nodes and any assignments of the rest. Free one more position $u$. Its endpoint values vanish. At $u=A_0$ differentiate the identity while moving all nodes assigned there together with $A_0$. For a power sum the partial derivatives at coincident positions are proportional to their masses, hence the same holds for every polynomial in the centered sums. The group derivative is $(c+j)$ times the derivative in $u$, now counting $u$ among the assigned nodes. The factor is nonzero. At $B_0$ use $s-c$ plus the corresponding count. Thus there are two double zeros for distinct endpoints, forcing a cubic or lower polynomial to vanish. Polynomiality includes collisions.
+
+On the pure branch only $(p,p,p,p)$ can contribute since $b(z)$ has degree at most $p$. Its coefficient is one. Thus $\Phi_p=b_p^4$ there. This proves the membership assertion of Theorem 2 for all $m\ge p$.
+
+\cont{Vector fields on centered expressions}
+Let $U=\sum u_i$, $a=-U/M$ and $P_j=\sum_i(u_i+a)^j+ma^j$,
+so $P_1=0$. Newton identities give $A=K[U,P_2,\ldots,P_p]$.
+Put $L=\{f\in A:b_p^4 f\in J\}$. It is closed under multiplication by
+all $P_j$. Move every centered position $z$ with velocity
+$z^{r+1}-P_{r+1}/M$, for $r\ge1$, using the corresponding masses
+on each branch. This sends $P_j$ to
+$j(P_{j+r}-P_{j-1}P_{r+1}/M)$, preserving mixed vanishing.
+On relative positions the induced derivation is
+$\delta_r u_i=(u_i+a)^{r+1}-a^{r+1}$. Thus
+$D_r f=b_p^{-4}\delta_r(b_p^4 f)$ preserves $L$, with
+\begin{equation}
+ \delta_r U=P_{r+1}-Ma^{r+1},\qquad
+ D_r 1=4\left(\sum_{\ell=0}^{r-2}a^\ell P_{r-\ell}+(p-rm)a^r\right).
+\end{equation}
+The second identity follows by dividing each velocity by $u_i$.
+In particular
+\begin{equation}
+ \begin{aligned}
+ D_1 U^k &= kU^{k-1}P_2+\frac{4(m-p)-k}{M}U^{k+1},\\
+ D_2 U^k &= 4U^kP_2+kU^{k-1}P_3+\frac{4(p-2m)+k}{M^2}U^{k+2}.
+ \end{aligned}
+\end{equation}
+Terms with zero prefactor are omitted. Start with $1\in L$. If $m>p$,
+the first formula produces successive powers except at $k=4(m-p)$.
+There the second formula at $k-1$ has last numerator $-4m-1$.
+This proves $L=A$.
+
+\cont{The boundary}
+For $m=p$, $D_1=\delta_1$ and $\delta_1 P_2=2P_3$. For even $k\ge0$,
+$(D_1^2-2D_2)U^k$ is
+\begin{equation}
+ \frac{k(k-1)+4M}{M^2}U^{k+2}
+ +k(k-1)U^{k-2}P_2^2-\left(\frac{2k^2}{M}+8\right)U^kP_2 .
+\end{equation}
+Hence every even power of $U$ belongs to $L$. Put
+$P_j^*=(\rho P_j)(U/p)$. We show $U^k(P_j-P_j^*)\in L$ for
+all $k\ge0$ by induction on $j\ge2$. For even $k$ this follows
+from the even powers and $P_j^*=0$ for odd $j$. For odd $k$ apply
+$D_{j-1}$ to $U^{k+1}$. All terms with $P_i$, $i<j$, may be
+replaced modulo $L$ by their diagonal values, by induction. What
+remains is $(k+1)U^k(P_j-P_j^*)$ plus a scalar times $U^{k+j}$.
+The latter lies in $L$ if the degree is even, and has zero scalar
+otherwise by the necessary diagonal parity. This proves the induction.
+In any monomial in $U,P_2,\ldots,P_p$, replace one centered factor
+at a time by its diagonal value. Each difference lies in $L$ since
+the untouched centered factors preserve $L$. Thus $f-(\rho f)(U/p)\in L$,
+which proves sufficiency. \finish
+
+\sect{The highest weight for the index pair (1,3)}
+
+Take coprime $M,H$ with $q=(M-4)H-2M>\max(M,H)$ and put $\Gamma=\langle M,H,q\rangle$, $F=(M-1)(H-1)$. Thus $M\ge6$ and $H\ge4$. Write $G$ for the image of $\mathcal A=\mathcal C_{\langle M,H\rangle}$ in the multiplier quotient $B_3$ of [1, (16)--(17)]. Explicitly, $B_3$ is the quotient of $\mathcal A[T]$ by the polynomials $P$ for which $P Z^{q/M}$ is polynomial, with $Z$ of degree $M$.
+
+\begin{theorem}
+The top weight of $\mathcal C_\Gamma$ is $2g_\Gamma$, with a one-dimensional component there. More precisely,
+\begin{equation}
+ x^F\mathcal C_\Gamma(x^{-1})=\mathcal A(x)-G(x)
+ \equiv x^b\pmod{x^{b+1}},\qquad
+ b=\begin{cases}24&M=6,\\20&M=7,\\16&M\ge8.\end{cases}
+\end{equation}
+\end{theorem}
+
+The equality is [1, (46)]. By the genus calculation at the end of [1, Section 6], $F-2g_\Gamma=4\sum_{j=0}^{M-1}\lfloor j/(M-4)\rfloor=b$. We prove the congruence by a finite symbolic rank certificate extending the method of [2, Section 3]. It requires no flatness assumption.
+
+\subhead{The weights to test}
+If $\max(M,H)\ge b$, then through weight $b$ the algebra $\mathcal A$ is polynomial in the centered coefficients of weights two through $\min(M,H)$. Indeed the tail for the larger degree starts later. We need only test weights $b-2,b-1,b$. Any earlier nonzero relation would multiply to a nonzero relation of weight $b-1$, since every integer at least two is generated by two and three. When both degrees are below $b$, we test all weights from zero through $b$.
+
+\cont{Matrices for the centered image}
+Use the node presentation [3, Theorem 3 and (31)--(33)] with three unit nodes $u_i$, a node $v$ of mass $c=M/H$ and a node at zero of mass $d=M-3-c$. Write
+\begin{equation}
+ U(t)=\prod_{i=1}^3(1-u_i t),\,
+ \sum b_jt^j=U(t)(1-vt)^c,\qquad
+ \sum R_jt^j=U(t)^{1/c}(1-vt).
+\end{equation}
+The raw ring generated by the $b_j$ has free basis $1,b_4,b_5,\ldots$ over $K[b_1,b_2,b_3]$. The first tail, $b_{j>M}$, amounts to discarding powers $v^h$ with $h>M-3$. Its quotient has basis ending at $b_M$. After imposing $R_{j>H}$ we obtain $B_3$.
+
+For fixed $6\le M\le15$, $H\ge b$, use $c$ as indeterminate. Form the centered coefficients $[t^j](1-b_1t/M)^M\sum_i b_i(t/(1-b_1t/M))^i$ for $2\le j\le M$. Take all products of the required weight and discard the indicated powers of $v$. The second tail is absent. Equivalently the coefficient is $\sum_{i=0}^j\binom{M-i}{j-i}(-b_1/M)^{j-i} b_i$.
+
+For fixed $4\le H\le15$, $M\ge16$, use $a=H/M$ as indeterminate. Use instead the centered power sums of orders two through $H$ for raw sums $T_j=a\sum_i u_i^j+v^j$, $T_0=H$. Newton identities and the common mean justify this choice. Append all $R_j$, $H<j\le k$, times the raw basis monomials of weight $k-j$. Subtract the dimension of this tail from the combined rank. It equals the first quotient dimension in weight $k$ minus $[x^k]B_3(x)$ by [1, (17)]. Here $M$ may be replaced by $41$ in dimension counts since $k\le16\le M$. At $k=M=16$ the $x^M$ term in [1, (17)] contributes one, exactly replacing the summand at index $16$ for larger $M$.
+
+\cont{Specialization and the two large degrees}
+For both degrees below $b$, use the same power sums through $\min(M,H)$ with both tails. The program \texttt{top206.py} takes integer ranks after clearing denominators and compares with $\mathcal A(x)$ of [1, (24)] in 1,164 weights for 64 pairs.
+
+In each symbolic matrix use the first nonzero column. Minimize pivot degree, breaking ties by row support size and then row index. Use lexicographically ordered partitions. In the first two ranges the columns are monomials in the three coefficients of $U$ and $v$, with exponents $(l,i,j,h)$, ordered by $(h,-j,-i)$ for fixed $M$ and $(-h,-j,-i)$ for fixed $H$. The weight determines $l$. For pivot $A$ and target entry $B$, replace the target row by $A/\gcd(A,B)$ times itself minus $B/\gcd(A,B)$ times the pivot row. Divide each nonzero resulting row by the gcd of its entries. All pivots and all normalizing divisors must stay nonzero. On the 22 one-variable ranges factor them over the rationals. No linear factor vanishes at an admissible ratio. This proves full rank for the centered image through $b-1$ and a loss of one at $b$.
+
+For $M,H\ge16$ there are no tails in the tested weights. Center all five nodes. Denote the last two positions by $v,w$ and take the sum of the three unit nodes to be $s=-cv-dw$. Their second and third elementary functions $z,y$ are free along with $v,w$, by reversing the common translation. Generate the unit power sums from $3,s,s^2-2z$ by the recurrence with characteristic polynomial $X^3-sX^2+zX-y$. Add $cv^j+dw^j$ in order $j$. Order monomials $z^i y^j v^r w^h$ by $(r+h,h,-j,-i)$. The same elimination over $\mathbb Z[c,d]$ gives ranks $34,41,54$ on $34,41,55$ rows at weights $14,15,16$.
+
+\cont{Excluding exceptional specializations}
+The linear factors of the pivots and divisors cannot vanish. Indeed $c,d,2c,2d,c-d$ are nonintegral, and factors involving $c+d$ have roots of absolute value at most twelve whereas $c+d=M-3\ge13$.
+
+There are seven distinct nonlinear factors up to scalar. Write $S=c+d$, $P=cd$. Four are symmetric. One is linear in $P$, namely
+\begin{equation}
+ 2SP-5S^2+15S-10.
+\end{equation}
+After multiplication by $H^2$ and reduction modulo $M$, a zero implies $M\mid100$ since $S=M-3$ and $\gcd(M,H)=1$. For its divisors $M\ge16$, factoring the polynomial in $H$ gives no admissible integer root.
+
+The other three symmetric factors are quadratic in $P$. Each discriminant has strictly negative coefficients in $S-21=M-24$. For $16\le M<24$ all three discriminants are either negative or positive nonsquares. This excludes every rational root.
+
+Finally, exchanging the last two nodes gives the same rank test with $c,d$ exchanged. If both tests fail, one of the three asymmetric factors must vanish in each orientation. For each ordered pair eliminate $d$ between the first factor and the exchange of the second. The nine resultants are nonzero and every rational root in $c$ has reduced denominator at most two, whereas $c$ has denominator $H\ge16$.
+
+The script constructs and factors the polynomials directly from the matrices, including the nine resultant tests. The ranks prove (40) on the entire admissible domain. This determines the highest component independently of the total dimension. \finish
+
+\sect{A conjecture for the entire cokernel}
+
+Keep the assumptions of Section 6. Work with $Z$ of degree $M$ as allowed in [1, Section 1]. In $R=\mathcal A[T]$ write $I(v)=\{P\in R:PZ^{v/M}\in R\}$. With $B_3=R/I(q)$, $J_1=I(q+M)\cap I(q+H)$ and $E_1=R/J_1$, the first cokernel $Q_1=J_1/(d/dT)I(q)$ satisfies [1, (24)]
+
+\begin{equation}
+xQ_1(x)=x^F C(x^{-1})-\mathcal A(x)+B_3(x)-xE_1(x).
+\end{equation}
+
+\subhead{Conjecture for the pair (1,3)}
+
+Put $X=x^H$ and let $\eta$ equal one for $M=6$ and zero otherwise. The proposed formula is
+
+\begin{equation}
+\begin{aligned} (1-x)(1-x^2)Q_1(x)&=A+XB+X^2D+\eta(1-x)V,\\ A&=x^8+x^{10}+x^{12}-x^{17}-x^{20}+x^{21},\\ B&=x^{15}-x^7-x^8-x^9-x^{10}-x^{11},\\ D&=x^7+x^9,\\ V&=x^{16}(1+x+2x^2+x^3+2x^4+x^5+x^6)\\ &\quad-Xx^{11}(1+x^2+2x^3+2x^4+x^5+2x^6). \end{aligned}
+\end{equation}
+
+Write $N(x)$ for the right side of (44). Then $N(1)=N'(1)=0$ and $N(-1)=6\eta(1+(-1)^H)$. For $M=6$, coprimality forces $H$ odd, so $N(-1)=0$ in all admissible cases. The value $N''(1)/4$ gives the right side of (45) without the error term. By [1, (36)--(40)] we have
+
+\begin{equation}
+\dim Q_1=H(H+1)+\eta\,3(3H-13)/2+\varepsilon_\Gamma,\quad \varepsilon_\Gamma=\dim\mathcal C_\Gamma-L_\Gamma.
+\end{equation}
+
+Thus the conjecture implies flatness in this family. The top weight alone does not supply the full rank calculation.
+
+\cont{Counting and computing the quotient}
+
+Order gaps by semigroup difference. Normalized stable sets correspond to upward closed subsets, hence to antichains. Remove or select the greatest remaining integer, retaining in the latter case only gaps incomparable with it. To enumerate semigroups append the largest gap $f$, testing that no sum of two positive members equals $f$. A genus $g$ semigroup has $f\le2g-1$ by pairing integers from zero through $f$ with their complements.
+
+Through genus fourteen this gives 4,107 semigroups, 244 with weakly decreasing jumps, of which 226 are Arf. Exactly these 226 have $L_\Gamma=U$. The two strictness tests apply to 3,863 and 18 cases. For two witnesses, adjoining the relation raises the comparison ranks from 36 to 37 and 76 to 77. The exponential ranks stay at 37 and 77.
+
+For the 18 non-Arf cases with nonincreasing jumps, a separate enumeration by partitions gives $\dim(\mathcal C_\Gamma)_n<\dim R_n$ at the weight in (18). Take rational ranks of all monomial multiples of the relations in (1) and (10) at that weight. To clear denominators in a Laurent relation of weight $w$, multiply by $h!m^h$ with $h=\lfloor w/2\rfloor$.
+
+For direct bounds follow [1, Section 7] modulo 65521. In each weight multiply earlier spanning monomials by one generator $u_i$. Identify identical products and equate reductions obtained by either order of two final variables. Append the equations $d Z'P_d-m ZP_d'=0$ for each other generator $d$, solving for coefficient $w$ when $1\le w\le d$ with pivot $mw$. The remaining rows impose relations. All these denominators are units. A block of $m$ zero dimensions forces all later weights to vanish by generation.
+
+These spaces span the modular quotient. Reduction can only lower the rank of the defining matrices, so we obtain upper bounds in characteristic zero. Their sum equals the antichain count in each test. By (3) every coefficient is then exact. This verifies 4,813 coefficients for all 274 semigroups through genus nine, with 22,366 stable classes in total. For the genus-eight example in Section 1, $R(1,x)-C(x)=x^{15}+x^{16}+x^{17}$.
+
+\cont{Finite evidence and open questions}
+
+The same argument gives exact series in all 21 admissible cases of Section 6 with $F\le60$ and five more pairs $(6,17),(6,19),(7,12),(7,13),(7,15)$. Use [1, (17), (18), (24)] to recover the cokernel. The 26 cases have 26,760 stable classes, 1,046 quotient coefficients and 646 cokernel coefficients. All agree with the conjecture. Some examples are
+
+\begin{equation}
+\begin{array}{rrr|rrr} M&H&q&L_\Gamma&\dim Q_1&2g_\Gamma\\ \hline 6&13&14&466&221&36\\ 7&13&25&2511&182&52\\ 6&19&26&3920&446&66 \end{array}
+\end{equation}
+
+For the middle row the least representatives modulo seven in residue order are $0,50,51,38,25,26,13$. Thus $g_\Gamma=203/7-3=26$ and the last entry is $52$.
+
+\subhead{Additional finite checks}
+
+For $p=2,3,4,5$ separate quartic expressions in the $b_j$ give 221 coefficient polynomials in $M,c(s-c)$. Direct substitution of $b(z)=(\sum_{i=0}^{p-1}v_i z^i)(1+z)^c$ tests mixed vanishing at exceptional positions $-1,0$. There are 186 translation identities, 125 mixed identities and four normalizations. The ordered recursion is also tested in eight formal parameter runs through $p=10$, and the Vandermonde construction in five examples. A separate solution of the joint kernel of (31) checks the shift, reflection and (35) in 31 stages through $p=11$, using 607 evaluations. Theorem 2 does not depend on these tests.
+
+An alternate computation uses $b_1,2b_2,6b_3,v/H$ and the equation $M b R'=H R b'$ for the two series in (41). It computes both the tail rank and the combined rank directly. It agrees in all 1,164 finite weights and in three weights for each of 29 further pairs. Only the symbolic argument in Section 6 covers the infinite ranges.
+
+The next problem is to determine how the two tails change the centered image. In particular the length equality for all pairs in Section 6, general flatness, the full restriction space for $M<2p$, and the balanced index pair $(2,2)$ remain open here.
+
+\cont{Reproduction and references}
+Use the pinned packages listed in \texttt{README.md}. From a clean extraction run
+
+\verb|python -B code/replay.py --full|
+
+The runner checks the manifest and reproduces eleven transcripts. The symbolic elimination in Section 6 is part of the proof. The small examples in Section 7 provide finite checks only. This preprint has not undergone independent peer review.
+
+\subhead{Series repository}
+\url{https://github.com/Koji-Okino/GST-V3}
+
+\subhead{References}
+\begingroup\small\linespread{1.12}\selectfont\raggedright
+[1] Okino, K. (2027). Generative Structural Theory v3.205 — Stable Sets, Polynomial Deformations and a Boundary Correction for First Differentiation. SD Lab LLC. \bref{10.5281/zenodo.25820738}\par\smallskip
+[2] Okino, K. (2027). Generative Structural Theory v3.204 — First Differentiation and Simultaneous Polynomial Powers at Mixed Gaps of Index Sum Three. SD Lab LLC. \bref{10.5281/zenodo.25820721}\par\smallskip
+[3] Okino, K. (2026). Generative Structural Theory v3.189 — The Fifth Laurent Coefficient, Mixed Multiplier Ideals and Quartic Interpolation. SD Lab LLC. \bref{10.5281/zenodo.25757894}\par\smallskip
+[4] Feigin, B., and Feigin, E. (2002). Q-characters of the tensor products. arXiv:math/0201111. \url{https://doi.org/10.48550/arXiv.math/0201111}\par\smallskip
+[5] Oblomkov, A., and Yun, Z. (2017). The cohomology ring of certain compactified Jacobians. arXiv:1710.05391. \url{https://doi.org/10.48550/arXiv.1710.05391}\par\smallskip
+\endgroup
+\end{document}
