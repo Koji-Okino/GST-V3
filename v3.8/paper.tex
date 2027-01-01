@@ -1,0 +1,225 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}
+\definecolor{fog}{HTML}{EFF5F5}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.8 — Two-History Compatibility for Optimal Checkpoint Reads},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25073539},pdfkeywords={Checkpoint compression, Decoder side information, Laminar families, Prefix compatibility, Zero-error coding, Finite certificate}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.8}
+\rhead{\sffamily\small\color{ink}FINAL RELEASE}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 12 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}\setlength\emergencystretch{1.5em}
+\linespread{1.07}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[2]{\href{https://doi.org/#1}{#2}}
+\input{metrics.tex}
+\begin{document}
+\pdfbookmark[1]{Overview}{overview}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.8\par}
+{\sffamily\bfseries\color{ink}\fontsize{24}{27}\selectfont Two-History Compatibility\\for Optimal\\Checkpoint Reads\par}
+\vspace{5pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}
+{\par\small\sffamily DOI\enspace\bref{10.5281/zenodo.25073539}{10.5281/zenodo.25073539}\par}
+
+\key{Abstract.} Version 3.7 establishes that one immutable checkpoint record need not attain every decoder cell's minimum prefix length when the future horizon is unknown. It leaves the endpoint of a universal consecutive early-storage guarantee between 55 and 65. This version narrows that interval to 57 through 63.
+
+The positive result uses a classical balancing property of two laminar set families. We give a deterministic binary construction using two matchings and iterate it within each prefix class. For every cell in either family, its first $\lceil\log_2|C|\rceil$ bits distinguish all members. The complete code is also globally injective in $\lceil\log_2|X|\rceil$ bits. The balancing ingredient is established mathematics, not a new discrepancy theorem.
+
+In the separated GST family, fixed-history future cells are laminar because evolution only merges their fibers. At storage 56 or 57, a hidden first coordinate can have only the two history values 0 and 1. Combining the two-family construction with the visible-first layers extends simultaneous cellwise-optimal reads to every ring $N\ge76$ and every storage time $30\le s\le57$. Minimum full-record and public-horizon common read lengths are retained; the encoder knows neither the future horizon nor the decoder history.
+
+A new finite certificate has 45 saved states and 146 cells with prefix deadlines at most five bits. Its 726 nodes examine 7,888 component orientations. It rules out simultaneous optimality for every $N\ge155$ and every $64\le s\le77$, independently of total stored length, while the full checkpoint and history still recover the initial class.
+
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+Scope & Storage & One record, all future decoder cells\\
+\midrule
+Every $N\ge76$ & $30\le s\le57$ & All minimum prefix lengths attained\\
+Every $N\ge155$ & $64\le s\le77$ & Impossible, even with longer storage\\
+Universal endpoint & $57\le E\le63$ & Exact value remains open\\
+\bottomrule
+\end{tabular}\end{center}
+{\small The GST conclusions use the inherited structural classifications. The archive supplies constructive code, exact witnesses, an exhaustive finite certificate and reproducibility checks. Independent scientific verification remains open.}
+
+\sect{Coordinates, history layers and laminar cells}
+We retain the separated GST family, graph-isomorphism conventions and observation model of [1--8]. Public integers satisfy $N\ge76$ and $30\le s\le t$. The encoder receives $G_s,N,s$; it does not receive $t$ or $H_t$. A decoder cell fixes $G_t,H_t$ and consists of distinct saved graph classes $G_s$.
+
+For a canonical lane word $q$ of length $m+1$, put
+\[
+ U=2\lfloor(N-31)/2\rfloor,\qquad
+ B_m=\frac{U-44-32(m-1)}2,\qquad a_i=32+22i.
+\]
+Initial coordinates obey $0\le y_1\le\cdots\le y_m\le B_m$. Their gaps are $D_1=44+2y_1$ and $D_i=32+2(y_i-y_{i-1})$ for $i\ge2$. Coordinate $i$ disappears at $a_i+2y_i$, including equality. Writing $M_u(y)$ for this mask, $G_u$ determines $(q,M_u(y))$. When coordinate 1 has disappeared, the local history supplies $d=y_1$; otherwise the final graph still supplies it.
+
+\subhead{Read objective}
+For a nonempty cell $C$, set $Q_C=|C|$ and $\beta_C=\lceil\log_2Q_C\rceil$, with $\beta_C=0$ for a singleton. The length is chosen from decoder side information before any record bits are inspected. The objective is one binary record whose first $\beta_C$ bits are injective on every cell at every future horizon. Lengths are fixed within cells. Request overhead and non-prefix protocols are outside this objective.
+
+\subhead{Fixed-history fibers cannot cross}
+A set family is \emph{laminar} if any two members are disjoint or one contains the other. Fix a storage layer and a history value $d$. For a saved state $x$ compatible with $d$, let $F_t(x)$ be its evolved graph class. Deterministic equivariant evolution gives
+\[
+ F_v(x)=E_{v-u}(F_u(x))\qquad(s\le u\le v).
+\]
+Thus a fiber of $F_u$ is contained in one fiber of $F_v$. Fibers at the same time are disjoint. Restricting the ground set to states compatible with $d$ preserves these relations. Consequently all future cells for this fixed history form a laminar family.
+
+Only finitely many different coordinate masks occur: changes are at the events $a_i+2v$, $0\le v\le B_m$. After the final event every fiber is constant. The family therefore includes all future horizons without an experimental time cutoff.
+
+\subhead{Why two history values suffice at 56 and 57}
+For $s<76$, every coordinate of index at least 2 remains visible at storage. The hidden-first layer is
+\[
+ X_m=\{(\bot,y_2,\ldots,y_m):0\le y_2\le\cdots\le y_m\le B_m\}.
+\]
+Its possible first-coordinate values satisfy $0\le d\le\lfloor(s-54)/2\rfloor$. At $s=54,55$ only $d=0$ occurs; at $s=56,57$ only $d=0,1$ occur. Each induces a laminar family on $X_m$. A state can be compatible with both histories: the encoder must assign it one common codeword.
+
+\sect{From two-family balancing to compatible prefixes}
+\subhead{Lemma 1. Classical two-laminar bisection}
+If $\mathcal A,\mathcal B$ are laminar families on a finite set $X$, there is a partition $X=X_0\sqcup X_1$ such that
+\[
+ \bigl||C\cap X_0|-|C\cap X_1|\bigr|\le1
+ \quad(C\in\mathcal A\cup\mathcal B\cup\{X\}). \tag{1}
+\]
+This is the binary case of the classical laminar balancing lemma of Nash-Williams [9]; two-laminar rounding also appears in [10]. We give the elementary matching proof used by the implementation.
+
+\emph{Proof.} Add $X$ to each family. In one family, process sets from smaller to larger. Within each set pair all currently unpaired elements, leaving at most one. Laminarity ensures earlier pairs meeting the set lie wholly inside it. Later processing can match at most its one remaining element to an outside element. Hence, in the resulting matching, all but at most one element of every family member belong to pairs lying inside that member.
+
+Do this separately for the two families. The union of two matchings consists of paths and even alternating cycles; shared edges cause no problem. Properly two-color this union. Internal pairs contribute one element of each color, and at most one element per set remains unbalanced. This proves (1), including $X$.\finish
+
+\subhead{Theorem 1. A single optimal prefix code for two laminar families}
+For $|X|=n\ge1$, there is a globally injective map $f:X\to\{0,1\}^L$, $L=\lceil\log_2n\rceil$, such that for every $C\in\mathcal A\cup\mathcal B$, its prefix of length $\beta_C$ is injective on $C$.
+
+\emph{Proof.} At a prefix class $V$, restrict both families to $V$, deleting empty sets and duplicates. They remain laminar. Apply Lemma 1, using the colors as the next bit, and recurse separately on the two children. For any original cell $C$ and any length-$h$ prefix class $V$, induction gives
+\[
+ |C\cap V|\le \left\lceil\frac{|C|}{2^h}\right\rceil. \tag{2}
+\]
+Indeed, each next split rounds the current count up by at most one half, and $\lceil\lceil a/2^h\rceil/2\rceil=\lceil a/2^{h+1}\rceil$. At $h=\beta_C$ the bound is at most one. Including $X$ in the balancing makes every class a singleton by depth $L$. Append zeros to shorter paths to obtain a common length. Globally distinguishing $n$ elements requires at least $L$ bits, and each cell requires at least $\beta_C$.\finish
+
+The theorem is a prefix-code consequence of classical balancing. It does not assert that $L$ is the minimum storage length if global injectivity is dropped and $X$ is not itself a decoder cell. Its GST use below has the required terminal-cell lower bound.
+
+\subhead{Constructive choices and bit order}
+\texttt{balanced.py} sorts cells by size and then by their vertex lists, pairs remaining vertices in increasing order, and starts each graph component with color zero at its least vertex. No assignment search is used. The first chosen bit is the least-significant bit of the stored integer label. All choices are functions of the public cell families and the saved state, not the actual future horizon or history.
+
+\sect{The universal early-storage guarantee reaches 57}
+\subhead{Theorem 2. Cellwise-optimal reads for all rings and $30\le s\le57$}
+For every separated-family $N\ge76$ and every $30\le s\le57$, one record computed from $G_s,N,s$ attains $\beta_C$ in every future decoder cell. It can retain the minimum full length $B_N(s)$ and every minimum common-horizon length $b_N(s,t)$ from [5,6].
+
+\emph{Proof.} Fix the word $q$. The cases $m\le1$ require no bits. For $m\ge2$, split storage states into the hidden-first layer and layers having a particular visible first coordinate $d$. The encoder identifies its own layer. At decoding, $G_t,H_t$ determines $d$, and the public $s$ determines which storage layer applies. Different layers and words can therefore reuse codewords.
+
+The hidden-first layer is absent when $s<54$. At $54\le s\le57$ its cells are the union of at most two laminar families by Section 1. Theorem 1 assigns one compatible code to all of them. The number of saved states in this layer is
+\[
+ n_m=\binom{B_m+m-1}{m-1}. \tag{3}
+\]
+In a visible-first layer, the shifted colex rank
+\[
+ R_d(y_2,\ldots,y_m)=\sum_{i=2}^m\binom{y_i-d+i-2}{i-1}
+\]
+maps each decoder cell to a consecutive integer interval. A fixed visible suffix contributes a fixed offset; its varying completed prefix is the initial colex segment of weak tuples between $d$ and its completed cap. An interval of $Q_C$ consecutive integers has distinct residues modulo $2^{\beta_C}$. This is the early-storage specialization of the normalization in [7]. Its full layer has at most $n_m$ states.
+
+Let $A_N=\max_{m\ge1:B_m\ge0}n_m$. All layers fit in $\lceil\log_2A_N\rceil$ bits. Conversely, for a maximizing word length, the late $d=0$ cell contains all $n_m$ different saved tails, so this full length is necessary. It equals $B_N(s)$ in the stated early range. Each cell needs $\beta_C\le b_N(s,t)$ bits; reading the established common prefix consequently also succeeds, while its existing lower bound remains sharp.\finish
+
+\subhead{What this extends}
+The v3.6 construction guarantees all cells through storage 55, and v3.7 repairs storage 56 on its classified small rings using finite codebooks. Here the two-family construction covers storage 56 and 57 on \emph{every} ring and in every coordinate dimension. It uses neither a separate record for each horizon nor the actual history at encoding. For the familiar $N=149,s=56,t=108,d=1$ cell, its 15 candidates again need four read bits while the full record has five.
+
+\subhead{Why this argument stops at two families}
+Three laminar families need not admit the conclusion. On $X=\{a,b,c\}$ take the single-set families $\{\{a,b\}\}$, $\{\{b,c\}\}$ and $\{\{a,c\}\}$. Each pair requires one bit, which would properly two-color a triangle. No such bit exists. This abstract example is not a GST counterexample at storage 58: it only explains why counting three possible histories does not itself extend Theorem 2. The GST cases 58 through 63 remain open as universal claims.
+
+\sect{A finite obstruction throughout storage 64 through 77}
+Take $m=3$, $B_3=8$, $q=(1,2,4,1)$ and initially $s=64$. There are 45 saved signatures $(\bot,a,b)$ with $0\le a\le b\le8$. Restrict to histories $0\le d\le5$ and form
+\[
+ R_{b,c,d}=\{(a,b):d\le a\le c\},\quad
+ 0\le d\le\min(c,5),\quad c\le b\le8,\quad t=76+2c;
+\]
+\[
+ T_{c,d}=\{(a,b):d\le a\le b\le c\},\quad
+ 0\le d\le\min(c,5),\quad c\le8,\quad t=98+2c.
+\]
+Identify equal sets and retain sizes 2 through 32. This gives 146 genuine cells; the largest retained size is 28, and all deadlines are at most five bits.
+\begin{center}\small
+\begin{tabular}{rrrrrrrrrrrrr}
+\toprule
+Size &2&3&4&5&6&7&8&9&10&15&21&28\\
+\midrule
+Count&33&33&21&15&16&6&3&1&6&5&4&3\\
+\bottomrule
+\end{tabular}\end{center}
+
+\subhead{Theorem 3. No record is cellwise optimal for $N\ge155$, $64\le s\le77$}
+\emph{Finite proof at 64.} Apply the exact prefix criterion of [8]. A node $(V,h)$ must satisfy $|C\cap V|\le2^{\max(\beta_C-h,0)}$. Pairs with deadline $h+1$ force opposite next bits. The proof trace enumerates every orientation of every forced bipartite component, fixing the first component by the child-swap symmetry.
+
+The supplied certificate has 726 nodes, with depth counts $1,80,371,274$. Its 7,888 orientations consist of 7,023 capacity exclusions and 865 certified failing-child references. The root examines all 2,048 orientations after symmetry fixing. A set-based verifier, inherited unchanged from [8], reconstructs the displayed row/triangle cells and checks every branch without importing the searcher. This proves incompatibility of the 146 cells.\finish
+
+\emph{Embedding in larger rings and later storage.} For $N\ge155$, $B_3\ge8$. A row's visible third coordinate or a triangle's completion time bounds all candidates by the same $b$ or $c$; increasing the ring budget introduces no extra saved state in these cells. Every retained cell occurs at $78\le t\le114$.
+
+For $64\le s\le75$, all selected histories are hidden and coordinates 2 and 3 remain visible. Thus the same 45 signatures and cells apply. At $s=76,77$, only the value $a=0$ of coordinate 2 disappears. Replace the state $(\bot,0,b)$ by $(\bot,\bot,b)$; keep all $a\ge1$ states unchanged. This is a bijection, so the cell family and deadlines are identical after renaming. All its horizons still satisfy $t\ge s$. Additional stored bits cannot repair these first-five-bit constraints.\finish
+
+\subhead{This precedes loss of full-checkpoint recovery}
+At $s\le75$, every coordinate after the first remains visible; the history recovers a hidden first coordinate. At $s=76,77$, a hidden second coordinate is necessarily zero, and order forces the first coordinate to be zero as well. Coordinates of index at least 3 remain visible. Hence the full checkpoint and history still recover the initial coordinates throughout this obstruction interval, under the inherited classifications.
+
+\panel{\key{Endpoint bound.} If $E$ is the largest universal consecutive guarantee endpoint starting at storage 30, Theorem 2 gives $E\ge57$ and Theorem 3 gives $E\le63$. The exact value is not determined here. No claim of the smallest possible obstruction ring or certificate is made.}
+
+\sect{Executable evidence and the limits of the checks}
+\begingroup\small
+\texttt{build\_evidence.py} regenerates 112 codebooks and the complete storage-64 proof trace. \texttt{verify.py} enumerates every integer horizon for those codebooks, independently of the construction's event-time generator, and checks 8,587 distinct cells. It imports neither the balancing construction nor the searcher. The certificate verifier reconstructs its input sets by the row/triangle formulas.
+
+The generic construction is checked on all 694 ordered pairs of laminar families on up to four vertices, modulo the irrelevant inclusion of singleton and whole-universe sets, and on 1,000 seeded random family pairs of up to 40 vertices. The three-pair obstruction rejects all eight one-bit assignments.
+
+\texttt{check.py} directly evolves all initial classes on six rings and builds actual local-window histories. It checks 45 public $(s,t)$ pairs per ring, with $s\in\{30,54,55,56,57\}$:
+\input{coverage.tex}
+There are \FullCells\ exact decoder-cell comparisons in these complete families. Five higher-dimensional checks use one fixed canonical word and \emph{all} weak coordinate tuples with $B_m=3$, for dimensions $m=4,\ldots,8$. They are not complete initial families over all words:
+At $N=177,209,241,273,305$ these fixed-word families contain respectively 35, 56, 84, 120 and 165 initial tuples. Each uses 55 time pairs: 25,300 input/time checks and \HigherCells\ exact cell comparisons in total. Their separate table is included in the archive.
+Across both groups there are \AllChecks\ input/time checks, \AllCells\ exact candidate-set comparisons and \ShortCollisions\ one-bit-short collision checks. One unchanged encoded record is reused across all tested future horizons. Both the cellwise and the common-horizon read lengths are checked.
+
+The obstruction is realized using the inherited exact array jump on five rings $155,156,165,203,307$ at all 14 storage times 64 through 77: 10,220 cell checks. Another 2,310 fixed-word coordinate checks recover the initial tuple from the full checkpoint and history in that interval. Two relabelled full-adjacency controls check encoding invariance. Five negative controls reject missing branches, invalid references, altered cells, colliding labels and nonlaminar input. All eleven inherited module hashes are checked.
+
+\subhead{Reproduce and interpret}
+Run with assertions enabled:
+\begin{quote}\ttfamily
+python -B build\_evidence.py\\
+python -B verify.py\\
+python -B check.py\\
+python -B make\_tables.py
+\end{quote}
+The construction, graph-check and table commands compare regenerated bytes; \texttt{verify.py} checks the supplied labels and complete proof trace. The optional \texttt{-{}-write-evidence} flag on the other three commands enables explicit regeneration. Python 3.10+, NumPy for graph checks, and POSIX \texttt{resource} are required. Entry scripts cap address space at 27,500,000,000 bytes. No SAT/SMT solver is needed by the distributed construction or verification.
+
+The reference encoder limits a hidden layer to 4,096 saved states; the existence theorem has no such bound. Candidate enumeration, codebook construction, computation, request and transport costs are excluded from read bits. Finite checks do not independently validate all inherited GST classifications. These are author-side reproducibility checks; independent scientific verification remains open.
+\endgroup
+
+\sect{Related work and references}
+Two-laminar balancing is classical [9], and its connection with integral rounding and flow formulations is developed in [10]. The matching argument here supplies a transparent binary implementation. The prefix construction is an iterative consequence of that balancing fact. The GST contribution is the two-history reduction at storage 56 and 57, preservation of all established bit-length optima, and the earlier finite obstruction throughout 64 through 77. The horizon-known construction and the small-ring classification of [8] remain separate results.
+
+{\small\setlength\parskip{6pt}
+[1] Okino, K. (2026). Generative Structural Theory v3.0 --- Predicting Global States from Local Observations in a Rewiring Graph. SD Lab LLC. \bref{10.5281/zenodo.25053174}{DOI 10.5281/zenodo.25053174}
+
+[2] Okino, K. (2026). Generative Structural Theory v3.1 --- Persistent Global Ambiguity under Local Observation. SD Lab LLC. \bref{10.5281/zenodo.25053238}{DOI 10.5281/zenodo.25053238}
+
+[3] Okino, K. (2026). Generative Structural Theory v3.2 --- Recovering Local Observation Histories from a Global Snapshot. SD Lab LLC. \bref{10.5281/zenodo.25053272}{DOI 10.5281/zenodo.25053272}
+
+[4] Okino, K. (2026). Generative Structural Theory v3.3 --- One Global Checkpoint for Recovering the Initial Graph. SD Lab LLC. \bref{10.5281/zenodo.25053307}{DOI 10.5281/zenodo.25053307}
+
+[5] Okino, K. (2026). Generative Structural Theory v3.4 --- Optimal Compression of a Late Global Checkpoint. SD Lab LLC. \bref{10.5281/zenodo.25053332}{DOI 10.5281/zenodo.25053332}
+
+[6] Okino, K. (2026). Generative Structural Theory v3.5 --- A Checkpoint Bitstream Optimal at Every Decoding Time. SD Lab LLC. \bref{10.5281/zenodo.25073491}{DOI 10.5281/zenodo.25073491}
+
+[7] Okino, K. (2026). Generative Structural Theory v3.6 --- Decoder-Adaptive Reading of a Globally Optimal Checkpoint Record. SD Lab LLC. \bref{10.5281/zenodo.25073511}{DOI 10.5281/zenodo.25073511}
+
+[8] Okino, K. (2026). Generative Structural Theory v3.7 --- A Prefix Obstruction to Simultaneously Optimal Checkpoint Reads. SD Lab LLC. \bref{10.5281/zenodo.25073527}{DOI 10.5281/zenodo.25073527}
+
+[9] Nash-Williams, C. St. J. A. (1987). Amalgamations of almost regular edge-colourings of simple graphs. \emph{Journal of Combinatorial Theory, Series B}, 43(3), 322--342.\\
+\bref{10.1016/0095-8956(87)90008-6}{\nolinkurl{https://doi.org/10.1016/0095-8956(87)90008-6}}
+
+[10] Asano, T., Katoh, N., Obokata, K., and Tokuyama, T. (2003). Matrix Rounding under the $L_p$-Discrepancy Measure and Its Application to Digital Halftoning. \emph{SIAM Journal on Computing}, 32(6), 1423--1435.\\
+\bref{10.1137/S0097539702417511}{\nolinkurl{https://doi.org/10.1137/S0097539702417511}}
+}
+\vfill
+\panel{\key{Research status.} The exact universal endpoint within 57 through 63 remains open. Finite satisfiable examples cannot establish an arbitrary-ring guarantee. The abstract three-family counterexample does not settle storage 58 for GST. Independent scientific verification remains open.}
+\end{document}
