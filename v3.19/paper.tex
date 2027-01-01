@@ -1,0 +1,342 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.19 — Exact Reduction Histories: Twelve to Fifty-Eight Steps from One Minimum Cover},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25124126},pdfkeywords={Minimum witness covers; Reduction histories; Finite partially ordered sets; Saturated chains; Exact counting; Indexed reconstruction}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.19}
+\rhead{\sffamily\small\color{ink}FINAL VERSION}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 13 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.06}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{DOI #1}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\A}{\mathcal A}\newcommand{\D}{\mathcal D}
+\begin{document}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.19\par}
+{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont
+Exact Reduction Histories:\\Twelve to Fifty-Eight Steps\\from One Minimum Cover\par}
+\vspace{6pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}
+{\par\small\sffamily\bref{10.5281/zenodo.25124126}\par}
+\subhead{Abstract}
+How many ways can a minimum witness cover be reduced, and how long can that process take? We study terminal histories of unordered violation profiles in the three reduction ideals counted in GST v3.18. One step replaces one record's violation set by a realizable proper subset. Histories distinguish intermediate profiles and their order, but not binary label realizations.
+
+From source I, every length from 12 through 58 is possible. Sources II and III give respectively 11 through 53 and 10 through 50. Exact integer polynomials count histories at every length. Across all 822,085,189,632,000 initial profiles in the union, there are approximately $3.652159177512\times10^{66}$ terminal histories, including a zero-step history for each already reduced profile.
+
+\panel{\key{Lengths and endpoints in the three ideals}\par\smallskip
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}
+Quantity & Result\\\midrule
+Strict-history lengths from source I & $12,13,\ldots,58$\\
+Saturated-history lengths from source I & $33,34,\ldots,58$\\
+Largest height among one-endpoint profiles & 39\\
+One-endpoint profiles attaining that height & 20
+\end{tabular*}\par}
+
+A saturated step admits no realizable intermediate set. Saturated histories still need not have equal lengths: an explicit interval has one three-step and nine four-step histories between the same two profiles. This proves that the reduction order is not graded, including when embedded in the unrestricted population.
+
+The proof uses complete local inclusion orders and the shuffle product of local path polynomials. Exhaustive local path enumeration, rational exponential-generating-function multiplication, a small explicit product graph, indexed reconstruction and direct cover checks support the calculation. The profile-history results transfer to every fixed width of at least seven bits. Unrestricted cover counts, unrestricted history totals and independent scientific verification remain open.
+
+\sect{Profiles, operations and terminal histories}
+We retain the finite instance of [1--4]: one canonical word of the separated GST family on rings of 155 and 156 columns at storage times 62 and 63. The state set is
+\[
+X=\{(\bot,a,b):0\le a\le b\le8\},\qquad |X|=45.
+\]
+The 140 distinct nonsingleton decoder cells are the rows
+$R_{b,c,d}=\{(\bot,a,b):d\le a\le c\}$ and triangles
+$T_{c,d}=\{(\bot,a,b):d\le a\le b\le c\}$, with
+$0\le d\le\min(c,4)$, $c\le8$, and $c\le b\le8$ for rows.
+State IDs start at zero in lexicographic order of $(a,b)$. Cell IDs also start at zero. We sort cells by size and then by their increasing state-index lists. Cell 139 is $X$.
+
+A six-bit record is an injection $f:X\to\{0,\ldots,63\}$. Its violation set is
+\[
+V(f)=\{C:f\bmod2^{\lceil\log_2|C|\rceil}\text{ is not injective on }C\}.
+\]
+A record $f$ answers a query $S$ if $S\cap V(f)=\varnothing$. A query is compatible if some record answers it. A minimum witness cover uses 65 records and supplies such a record for every compatible query of at most 37 cells [1]. Its profile is the unordered collection of its 65 violation sets. The inherited classification makes those sets distinct [2,3].
+
+\subhead{The bounded population}
+For source $s\in\{\mathrm I,\mathrm {II},\mathrm {III}\}$, let $B_{s,i}$ be its actual violation set at position $i$. Define
+\[
+\D(B)=\{W:W\subseteq B,\ W\text{ is realizable by a six-bit record}\}.
+\]
+The ideal $\A_s$ consists of all profiles obtained by choosing one member of each $\D(B_{s,i})$. Let $\A=\A_{\rm I}\cup\A_{\rm II}\cup\A_{\rm III}$. Version 3.18 proves $|\A|=822{,}085{,}189{,}632{,}000$, including 1,843,200 reduced profiles [4].
+
+\subhead{What one history counts}
+A \emph{strict step} replaces one $W$ by one realizable $U\subsetneq W$, leaving the other 64 records unchanged. It may remove several failed cells at once. A \emph{terminal history} is a finite sequence of such steps ending at a reduced profile. Length is the number of steps. The only terminal history starting at a reduced profile has length zero.
+
+A profile is reduced when no coordinate admits a strict step. A step is \emph{saturated} when no realizable $Z$ satisfies $U\subsetneq Z\subsetneq W$. A saturated history uses only saturated steps. Histories count sequences of profiles; different orderings of changes at different positions count separately. Changing labels without changing violations is not a step. The 45-label assignments in the archive are representatives, not extra multiplicities in the history counts.
+
+\sect{An unordered profile still has fixed reduction coordinates}
+An active entry is a reduced violation set occurring in a reduced minimum cover [2,3]. For an ordinary record with violation set $W$, let
+\[
+E(W)=\{j: j\text{ is active and }V_j\subseteq W\},
+\]
+where $V_j$ is a reduced dictionary entry. In a minimum cover these sets are nonempty and pairwise disjoint [3]. For $U\subseteq W$, $E(U)\subseteq E(W)$.
+
+\subhead{Lemma 1. Product orders and downward closure}
+The reduction order on $\A_s$ is the direct product of its 65 local inclusion orders. Both strict one-record steps and saturated steps are recovered uniquely from unordered profiles. Every reduction of a profile in $\A_s$ remains in $\A_s$.
+
+\textit{Proof.} Each record below $B_{s,i}$ has a nonempty reduced-choice set contained in $E(B_{s,i})$. The source sides are pairwise disjoint, so that record has exactly one possible position. This matching persists after every reduction. Thus a profile has a unique coordinate representation.
+
+Reducing violations preserves all previously successful cells, hence preserves the cover property. The record number remains 65, which is minimum. The reduced set stays below the same cap. Conversely any coordinatewise choice below the caps is realizable and remains a cover, as proved in [4].
+
+If two profiles differ only by $W\to U$ at one coordinate, any intermediate profile has that same fixed matching and can differ only there. An intermediate exists exactly when a realizable $Z$ lies strictly between $U$ and $W$. The local and global saturation tests therefore agree.\finish
+
+\subhead{The single overlap}
+The source templates in \texttt{parent/parent/examples/templates.json} list the 19 variable positions in order, starting at zero. The other 46 positions are fixed. The labels Q4, Q16, T0 and Q21 refer to the groups in [2,3].
+
+For I and II, distinct positions have disjoint reduced choices even across the two sources [4]. The only different caps are at position 6 (the second Q4 record), where I's cap is smaller, and at position 11 (Q16), where II's cap is smaller. Their intersection is the product of the coordinatewise intersections. At position 0 (the first T0 record), III requires the single choice $45$, absent from every position of I and II. Thus III is disjoint from both.
+
+The positive decomposition is I, II outside I, and III. For II outside I, only its initial Q4-second set is restricted: it must not lie below I's smaller cap. Subsequent steps may enter the intersection. We do not impose that initial restriction again after a step.
+
+\panel{These are ideals of the full realizable reduction order. A missing intermediate cannot be supplied from outside the counted region: any set between $U$ and $W$ is already below the same source cap. This fact will make the non-graded interval in Section 7 an unrestricted structural obstruction.}
+
+\sect{The complete local orders and their path polynomials}
+Version 3.18 supplies 563 entries across 14 nontrivial caps, representing 538 distinct violation sets. Together with fixed reduced records, 593 distinct sets occur somewhere in $\A$. Each has an explicit 45-label realization. Completeness of the cap tables is inherited from the exact marked prefix counters [4].
+
+For a realizable set $W$, let $p_W(k)$ count its strict terminal local histories of length $k$, and let $q_W(k)$ count its saturated terminal local histories. For a minimal $W$ both sequences equal $(1,0,\ldots)$. Otherwise
+\[
+\begin{aligned}
+p_W(k)&=\sum_{U\subsetneq W}p_U(k-1),\\
+q_W(k)&=\sum_{U\lessdot W}q_U(k-1),\qquad k\ge1,
+\end{aligned}
+\]
+and both constant coefficients vanish. Sums range over realizable sets; $U\lessdot W$ means no realizable intermediate.
+
+\subhead{Lemma 2. Exactness of the local recurrence}
+Each nonempty local history splits uniquely into a first step to $U$ and the remaining history from $U$. The first-step decomposition gives both recurrences. Inclusion decreases set size, so they terminate. The minimal elements are exactly the active reduced entries below the cap.\finish
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrl@{}}\toprule
+Cap & Sets & Height & One-endpoint height & Saturated lengths from cap\\\midrule
+0&98&7&4&$3,5,6,7$\\
+1&4&2&1&$1,2$\\
+2&12&4&2&$2,3,4$\\
+3&20&4&3&$2,3,4$\\
+4&18&6&5&$5,6$\\
+5&100&9&7&$4,5,7,8,9$\\
+6&27&7&5&$3,6,7$\\
+7&11&6&5&$2,6$\\
+8&12&4&2&$2,3,4$\\
+9&4&2&1&$1,2$\\
+10&14&5&4&$3,5$\\
+11&168&9&6&$5,6,7,8,9$\\
+12&5&2&1&$2$\\
+13&70&7&5&$5,7$\\\bottomrule
+\end{tabular}\end{center}
+Height means the largest terminal length. The fourth column maximizes height only among sets with $|E(W)|=1$. Cap numbering is unchanged from [4]. The 14 orders have 1,134 cover-edge incidences, with repetitions across overlapping caps retained. Saturated edges remove between one and six cells. A saturated step can therefore delete several cells at once.
+
+\subhead{Which caps enter each product?}
+The table gives the cap ID at each position that can change in at least one source. A dash and every omitted position contribute the constant polynomial $1$.
+\begin{center}\small
+\begin{tabular}{@{}l*{12}{r}@{}}\toprule
+Position & 2 & 3 & 6 & 7 & 9 & 11 & 12 & 14 & 15 & 16 & 17 & 18\\\midrule
+I & 2 & 3 & 7 & 0 & 10 & 4 & 8 & 9 & 11 & 1 & 13 & 12\\
+II & 2 & 3 & 6 & 0 & 10 & -- & 8 & 9 & 11 & 1 & 13 & 12\\
+III & 2 & 3 & 5 & 0 & -- & -- & 8 & 9 & 11 & 1 & 13 & 12\\\bottomrule
+\end{tabular}\end{center}
+
+\sect{Shuffling local histories: twelve through fifty-eight}
+For integer coefficient sequences define the shuffle product
+\[
+(a\star b)_n=\sum_{k=0}^n\binom nk a_kb_{n-k}.
+\]
+Equivalently, divide the $k$th coefficient by $k!$, multiply ordinary polynomials, and multiply the $n$th result by $n!$.
+
+\subhead{Theorem 1. The terminal-history polynomial}
+For a profile with coordinate sets $W_1,\ldots,W_{65}$, its strict-history coefficient sequence is
+\[
+H(W_1,\ldots,W_{65})=p_{W_1}\star\cdots\star p_{W_{65}}.
+\]
+Replacing $p$ by $q$ counts saturated histories.
+
+\textit{Proof.} Project a global history onto each fixed coordinate, obtaining a local history. For local lengths $k_1,\ldots,k_{65}$, the global order is a shuffle preserving all 65 local orders. There are $n!/\prod_i k_i!$ such shuffles, where $n=\sum_i k_i$. Conversely the local histories and their shuffle recover the global history. Unique coordinate recovery in Lemma 1 prevents any factorial division for unordered records. Saturation is coordinatewise by the same lemma.\finish
+
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}\toprule
+Source & Strict lengths & Saturated lengths & Strict histories, approximately\\\midrule
+I & $12$--$58$ & $33$--$58$ & $1.397451662327\times10^{66}$\\
+II & $11$--$53$ & $29$--$53$ & $2.872385368074\times10^{59}$\\
+III & $10$--$50$ & $27$--$50$ & $2.415773876973\times10^{55}$\\\bottomrule
+\end{tabular}\end{center}
+Every integer in each displayed range has a positive coefficient. Full integer coefficients appear in \texttt{data/histories.json}.
+
+The respective shortest-history counts are
+\[
+\begin{array}{rcl}
+12!\cdot819{,}200&=&392{,}398{,}110{,}720{,}000,\\
+11!\cdot819{,}200&=&32{,}699{,}842{,}560{,}000,\\
+10!\cdot614{,}400&=&2{,}229{,}534{,}720{,}000.
+\end{array}
+\]
+Every longest strict history is saturated, since an intermediate set would lengthen it. Source I has
+\begin{center}\small\texttt{34166590013445574841246772957328901679410998668725059584000000000}\end{center}
+histories of length 58. A saturated history can be shorter, as Section 7 illustrates.
+
+\sect{Histories from every profile in the three-ideal union}
+For a set $R$ of allowed initial local sets, define
+\[
+F_R=\sum_{W\in R}p_W.
+\]
+For a product region with coordinate root sets $R_1,\ldots,R_{65}$, its all-start history sequence is $F_{R_1}\star\cdots\star F_{R_{65}}$. A zero-step local history is included for each minimal root.
+
+\subhead{Theorem 2. Exact all-start history totals}
+Let $H_s$ be the all-start polynomial of $\A_s$, and let $H_\cap$ be that of $\A_{\rm I}\cap\A_{\rm II}$. Then
+\[
+H_{\A}=H_{\rm I}+H_{\rm II}-H_\cap+H_{\rm III}.
+\]
+The sum of its coefficients has 67 digits and is approximately $3.652159177512\times10^{66}$. Its exact value is
+\begin{center}\small\texttt{3652159177512100239541890450929813035422246036521366915272934024224}\end{center}
+The saturated-history sum has 66 digits and is approximately $1.489044180879\times10^{65}$. Its exact value is
+\begin{center}\small\texttt{148904418087899810699003143278279478432541146764905542534816387072}\end{center}
+Both sequences have positive coefficients at every length from 0 through 58. Both constant coefficients are 1,843,200.
+
+\textit{Proof.} Every trajectory remains in the ideal containing its initial profile. A trajectory belongs to both I and II exactly when its initial profile is in their intersection; all its subsequent profiles then remain in the intersection. III contributes disjoint trajectories. Inclusion--exclusion therefore applies coefficient by coefficient, without identifying trajectories that only meet later.
+
+The local recurrences and Theorem 1 give finite exact products. We also sum over three disjoint classes of initial profiles, namely I, II outside I, and III. In the second class we restrict the second Q4 record only at the start. Later steps may use the full local order. The two calculations agree at every length. Evaluating each polynomial at one gives its total.\finish
+
+\subhead{How to read the total}
+Histories with different initial profiles are distinct even if their final portions coincide. Histories with the same initial and final profiles can also be distinct. No uniform random reduction rule is assumed. These are counts, not probabilities under a process that chooses each next move equally likely.
+
+The initial population is exactly the bounded region in [4]. The total number of histories over all unrestricted minimum covers remains unknown.
+
+\sect{Distance, height and a unique endpoint at thirty-nine}
+Let $m(P)$ be the number of nonminimal records in a profile $P$, let $D(P)=\prod_W|E(W)|$ be its number of reduced outcomes, and let $h(W)$ be its local height. Put $h(P)=\sum_W h(W)$.
+
+\subhead{Theorem 3. Every strict length between the two extremes}
+For each profile in the region, its terminal strict lengths are exactly
+\[
+m(P),m(P)+1,\ldots,h(P).
+\]
+Its shortest-history count is $m(P)!D(P)$.
+
+\textit{Proof.} Each nonminimal coordinate must change at least once. It can change directly to any of its reduced choices, independently of the other coordinates. Thus $m(P)$ is the minimum, with $D(P)$ endpoint choices and $m(P)!$ coordinate orders.
+
+A longest local chain from a nonminimal $W$ has $h(W)$ edges. Deleting interior vertices produces a strict chain of every length from one through $h(W)$, ending at the same minimal set. Minimal coordinates contribute only zero. Sums of these integer intervals fill the interval from $m(P)$ through $h(P)$, and any local choices can be interleaved. No history can exceed the sum of local heights.\finish
+
+This shortest-length argument also applies to unrestricted minimum covers under the same one-record operation and inherited reduced-choice classification. The numerical height bounds below concern $\A$.
+
+\subhead{Theorem 4. Sharp height bounds in the region}
+The maximum height in $\A$ is 58, attained only by source I. Among profiles with $D(P)=1$, the maximum height is 39. Exactly twenty such profiles attain 39; each has twelve nonminimal records and permits every strict length from 12 through 39.
+
+\textit{Proof.} The source heights are 58, 53 and 50. If $U\subsetneq W$, then $h(U)\le h(W)-1$, since a longest chain from $U$ can be preceded by $W\to U$. Therefore every proper descendant of source I has smaller height, proving uniqueness at 58.
+
+For degree one, every coordinate must have $|E(W)|=1$. The local maxima in Section 3 give source-ideal maxima 39, 34 and 32. In I the twelve positive contributions are
+\[
+2,3,5,4,4,5,2,1,6,1,5,1.
+\]
+They sum to 39. The maximizing choices have multiplicities five at cap 0, two at cap 12, two at cap 13, and one elsewhere. Their product is twenty. All twelve heights are positive. Theorem 3 completes the proof.\finish
+
+The archive gives the complete joint distribution of $m(P)$ and $h(P)$: 407 nonzero pairs, with separate counts restricted to degree one. Explicit shortest and longest histories for one of the twenty profiles have the same unique terminal profile.
+
+\sect{The reduction order is not graded}
+An ordered interval is graded only if all saturated chains between its endpoints have the same length. The following interval disproves that property for the present reduction order.
+
+\subhead{Theorem 5. One three-step and nine four-step chains}
+Let
+\[
+\begin{aligned}
+B&=\{6,18,19,27,43,49,63,64,69,73,78,109\},\\
+T&=\{18,27,63,109\}=V_{48}.
+\end{aligned}
+\]
+Both lie below cap 0. There are exactly fourteen realizable sets $W$ with $T\subseteq W\subseteq B$. Their interval has one saturated chain of length three and nine of length four, and no other saturated lengths.
+
+Here are two of those chains, written as the cells in $W\setminus T$. Each downward move in a column is saturated.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}\toprule
+Three steps & Four steps\\\midrule
+$\{6,19,43,49,64,69,73,78\}$ & $\{6,19,43,49,64,69,73,78\}$\\
+$\{6,19,69,73\}$ & $\{6,43,49,64,69,73,78\}$\\
+$\{6,19,73\}$ & $\{6,43,64,69,78\}$\\
+$\varnothing$ & $\{6,64,78\}$\\
+ & $\varnothing$\\\bottomrule
+\end{tabular}\end{center}
+
+\textit{Proof.} Filter the complete cap-0 census by the two inclusions. Exactly fourteen sets remain. Test every comparable pair for an intermediate among those fourteen sets; this gives the complete interval cover relation. The file \texttt{data/non\_graded.json} lists all fourteen sets, their cover relations and a 45-label witness for each set.
+
+Group the chains by the cells removed on the first step from $B$. Removing $\{43,49,64,78\}$ leaves a single two-step continuation. Removing $\{19\}$ leaves three possible next steps with two continuations each. Removing $\{6\}$ leaves two possible next steps with one and two continuations. In the last two cases every path from the first successor to $T$ takes three steps. The length polynomial is therefore
+\[
+x\bigl(x^2+(2+2+2)x^3+(1+2)x^3\bigr)=x^3+9x^4.
+\]
+
+Place $B$ at source I's Q21 coordinate (position 7) and choose a minimal set at every other coordinate. This is a minimum cover by Lemma 1. Replacing $B$ by $T$ gives the same reduced profile at the end of either displayed chain. All other coordinates remain fixed and minimal. The local cover steps are global cover steps, so the two whole-profile histories are saturated. Their initial cover is additionally checked directly against the compatible-query obstruction catalogue.\finish
+
+\panel{The counterexample does not depend on restricting attention to the three ideals. Any realizable intermediate between its two profiles is already below the initial profile and therefore in the same ideal. The unrestricted reduction order also contains this non-graded interval.}
+
+Both histories use six-bit records throughout and have identical initial and final violation profiles.
+
+\sect{Indexed reconstruction of terminal histories}
+The supplied selector reconstructs a history by source class, step type, length and zero-based index. The source may be I, II, III, or all initial profiles in $\A$. The output contains every initial record's 45 labels and the replacement labels at each step.
+
+\begin{quote}\fontsize{8.5}{11}\selectfont
+\verb|python3 -B code/select_history.py --source I --length 58 --index last|\\
+\verb|python3 -B code/select_history.py --source all --saturated --length 4 --index 0|
+\end{quote}
+Each line is a complete command. The same examples appear in \texttt{README.md}.
+
+\subhead{The index order}
+For all starts, order the initial classes as I, II outside I, III. Use the inherited 19 variable positions followed by 46 ordinary fixed positions. Sort local sets by their integer failure mask over all 140 cell IDs. For each position, first choose its local length, then its local-history index, then the remaining-coordinate index, and finally the lexicographic shuffle subset. Smaller values come first, with the shuffle varying fastest.
+
+If a position has local length $k$ and the remaining coordinates have length $n-k$, its block size is
+\[
+F_i(k)\,R_{i+1}(n-k)\binom nk,
+\]
+where $F_i(k)$ counts local histories of length $k$ from the allowed roots at position $i$ and $R_{i+1}$ is the shuffle product for all later positions. Subtract blocks to find the requested one. Within it, integer quotient and remainder select the local history, suffix history and shuffle. Local histories use the first-step recurrence, choosing an initial root and then its successors in mask order.
+
+\subhead{The inverse map}
+Ranking first matches the unordered initial violation sets to their unique positions. Each step identifies the current set it replaces. Projection gives the local paths and the shuffle; the same block sizes recover the index. Labels are ignored by the ranking operation because the index is for profile histories. The checker separately validates every displayed label assignment against all 140 cells.
+
+For every supported length in both step modes and all four source selections, the checks reconstruct the first, middle and last index and rank them back, also after reversing the initial record order. This gives 972 round trips across 324 length classes. The first history in each class receives direct label checks. Ten invalid requests are rejected. Seven complete example files include the 12- and 58-step source-I histories, the unique-endpoint 12- and 39-step histories, and the equal-endpoint three- and four-step pair.
+
+\sect{Width transfer and the limits of the result}
+\subhead{Theorem 6. Profile-history invariance under record width}
+At any fixed width $L\ge7$, minimum covers have 66 records and answer compatible queries of at most 38 cells [1]. To transfer a six-bit profile, append the unique exceptional violation set $\{X\}$ to the 65 ordinary sets. This identifies the wider minimum-cover profile order with the six-bit order. Consequently all profile-history counts, step lengths, saturation tests and the non-graded interval in this paper are unchanged.
+
+\textit{Proof.} The inherited width theorem gives a unique decomposition of a wider minimum cover into 65 records injective in their six-bit prefixes and one exceptional record failing only on $X$ [3,4]. The ordinary prefixes form a six-bit minimum cover. Conversely any such profile has wider realizations, with the exceptional record appended.
+
+Every ordinary cell deadline is at most six, so extending an ordinary record changes none of its violations. The exceptional set $\{X\}$ is reduced and never changes under strict reduction. Ordinary violation sets contain no $X$, so they cannot reduce to the exceptional set. Removing or appending that distinguished coordinate preserves and reflects inclusion, one-coordinate changes, and the existence of intermediate realizable records. It is an order isomorphism and therefore a history bijection. The argument does not require the three-ideal restriction.\finish
+
+\subhead{What is not multiplied by a label factor}
+The path counts in this paper identify all records having the same violation set. They do not count the choice of a new binary label realization at every intermediate vertex. The starting-cover multiplier from [4] is not asserted as a formula for those different labelled trajectories.
+
+\subhead{Bounded numerical conclusions and unrestricted structural conclusions}
+The totals, the unique height-58 profile, and the twenty degree-one height-39 profiles concern $\A$. They give no upper bound on the height or total number of histories outside that region. Source III uses the complete v3.18 census, including its three- and four-choice Q4 records; it is not restricted to the earlier 980-shape witness menu.
+
+The shortest-history formula, width isomorphism and the existence of the non-graded interval have broader structural force as stated. None supplies the missing unrestricted six-bit cover count or unrestricted history total. No stochastic reduction model is fitted, and no claim is made that equally likely next steps give a uniform distribution on the counted histories.
+
+\sect{Reproduction, evidence and references}
+Run \texttt{bash run.sh} with Python 3.10 or later and assertions enabled. It first verifies 155 inherited files and repeats the default v3.18 checks, requiring Bash, a C++17 compiler and GMP development headers. It then reconstructs all local orders, counts the histories and executes the checks below. New history calculations use only the Python standard library. The main programs impose a 27,500,000,000-byte address-space limit.
+
+\begin{itemize}\setlength\itemsep{2pt}
+\item The inherited replay compares all 563 local coefficients, their labels, fourteen scalar totals and the v3.18 exact aggregate and selector data.
+\item The new direct enumeration visits 540,396 local path prefixes and reaches 266,892 terminal paths across both step modes and all 630 computational dictionary entries. The dictionary includes 37 reduced entries unused in $\A$; the region itself uses 593 distinct sets.
+\item Fourteen rational exponential-generating-function products agree with the integer shuffle calculation. A separate explicit 80-state product graph checks multi-record evolution in both step modes.
+\item There are 972 indexed round trips, 324 directly label-checked histories, ten rejected requests, and seven saved examples. The two new initial whole-cover examples each have residual hitting minimum 17 and exactly the inherited 204 smallest obstructions.
+\end{itemize}
+
+The optional \texttt{bash run.sh full} also repeats the older v3.17 full verification and requires NumPy. It is not part of the default replay. Logs record exactly which commands were run, their exit codes, time and measured child-process resident memory. The archive includes all exact polynomials, 407 distance--height pairs, the fourteen-set interval and reconstruction code. SHA-256 checks distinguish the inherited inputs from the new files.
+
+The computational checks and the review of the proofs share the same finite input and inherited completeness results. They form part of the preparation of this paper. Independent scientific verification remains open.
+
+\subhead{References}
+\begingroup\fontsize{10}{12.5}\selectfont\setlength\parskip{6pt}
+[1] Okino, K. (2026). Generative Structural Theory v3.14 --- Minimum Witness Covers for Optimal Prefix Reads. SD Lab LLC. \bref{10.5281/zenodo.25093453}
+
+[2] Okino, K. (2026). Generative Structural Theory v3.15 --- 2,288,053,248 Reduced Minimum Witness Covers for Optimal Prefix Reads. SD Lab LLC. \bref{10.5281/zenodo.25107704}
+
+[3] Okino, K. (2026). Generative Structural Theory v3.17 --- One Minimum Witness Cover Can Reach 819,200 Reduced Profiles. SD Lab LLC. \bref{10.5281/zenodo.25107725}
+
+[4] Okino, K. (2026). Generative Structural Theory v3.18 --- 822,085,189,632,000 Minimum-Cover Profiles Below Three Starting Covers. SD Lab LLC. \bref{10.5281/zenodo.25107737}
+\endgroup
+\end{document}
