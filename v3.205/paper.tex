@@ -1,0 +1,567 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=29mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{colortbl}
+\usepackage[protrusion=false]{microtype}
+\usepackage{amsthm,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.205 — Stable Sets, Polynomial Deformations and a Boundary Correction for First Differentiation},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25820738},pdfkeywords={Numerical semigroups, Stable sets, Hilbert series, Flatness, Laurent coefficients, Multiplier ideals}}
+% Preserve large parentheses when the PDF is copied as text.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{ceilingleftbigg}{2308}
+\pdfglyphtounicode{ceilingrightbigg}{2309}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pdfglyphtounicode{vextendsingle}{23D0}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.205}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 1 January 2027\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{11pt}\setlength\emergencystretch{3em}\linespread{1.27}\raggedbottom\renewcommand{\arraystretch}{1.22}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{\mbox{DOI #1}}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Res}{\operatorname{res}}
+\hyphenation{dif-fer-en-tial real non-ic non-ics}
+\setcounter{MaxMatrixCols}{13}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\clubpenalty=10000\widowpenalty=10000
+\begin{document}
+\righthyphenmin=3\relax\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax
+% Keep the cases delimiters when copying text.
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{floorleftbigg}{230A}
+\pdfglyphtounicode{floorrightbigg}{230B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\disc}{\operatorname{disc}}
+\pdfglyphtounicode{angbracketleftbigg}{27E8}
+\pdfglyphtounicode{angbracketrightbigg}{27E9}
+\frenchspacing
+\setlength\abovedisplayskip{11pt}\setlength\belowdisplayskip{11pt}
+\setlength\abovedisplayshortskip{7pt}\setlength\belowdisplayshortskip{9pt}
+{\sffamily\bfseries\large\color{sea}Generative Structural Theory v3.205\par}
+\medskip
+{\sffamily\bfseries\fontsize{19}{23}\selectfont\color{ink}\raggedright Stable Sets, Polynomial Deformations\\and a Boundary Correction for\\First Differentiation\par}
+\medskip
+Koji Okino $\cdot$ SD Lab LLC\quad 1 January 2027\\
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\quad \bref{10.5281/zenodo.25820738}
+\begingroup\linespread{1.07}\selectfont
+\subhead{Abstract}
+For any numerical semigroup we construct a finite family of polynomial equations in characteristic zero. The fiber at zero imposes simultaneous polynomial powers. Each nonzero fiber is reduced and its points correspond to translation classes of nonempty sets of integers bounded below and stable under the semigroup. This gives a graded lower bound and a flatness criterion for equality of lengths.
+
+Let $M,H$ be coprime positive integers, $p$ a positive integer and $q=MH-2M-(p+1)H$ greater than both generators. We compute the Hilbert series of every target in the multiplier ideal chain. The dimension of the first differentiation cokernel is twice the binomial coefficient with upper index $H+p-2$ and lower index $p-1$, plus two nonnegative terms. The arithmetic term is positive exactly when $M\le 2p$. The other term measures failure of flatness.
+
+For $p=3$ and $H=13$ the dimension is $221$ at $M=6$ and $182$ at $M=7$. Exact calculations establish both values. General flatness remains open here.
+\subhead{Keywords}
+Numerical semigroups, Stable sets, Hilbert series, Flatness, Laurent coefficients, Multiplier ideals
+\endgroup
+\subhead{Reading guide}
+Sections 1--3 pass from sets to filtered polynomial functions. Sections 4--6 compute the target series and the arithmetic correction. Section 7 gives finite certificates and separates the remaining questions.
+\sect{A quotient attached to a numerical semigroup}
+Let $K$ be a field of characteristic zero. Choose positive generators of a numerical semigroup $\Gamma$ and distinguish one of them, $M$. Their collective greatest common divisor is one. We allow redundant generators and do not require a coprime pair. Put
+\begin{equation}
+\begin{aligned}
+ Z(T)&=T^M+\sum_{j=2}^M a_jT^{M-j},\qquad \deg a_j=j,\\
+ \mathcal C_\Gamma&=K[a_2,\ldots,a_M]/
+ \big([T^{-k}]Z^{d/M}: k\ge1,\ d\text{ a generator}\big).
+\end{aligned}
+\end{equation}
+Powers at infinity are monic, defined by the binomial expansion after removing the leading monomial. The coefficient ring retains nilpotents. Products give polynomiality for every $d\in\Gamma$. Changing the distinguished generator to $d$ amounts to replacing $Z$ by $Z^{d/M}$. These substitutions preserve centering and weights and are inverse since monic powers compose. Write $V(x)$ for the Hilbert series of a graded space $V$.
+
+Let $\Omega$ be the set of translation classes of nonempty subsets $\Delta$ of $\mathbb Z$ bounded below with $\Delta+\Gamma\subseteq\Delta$, and put $L_\Gamma=|\Omega|$. Normalize by $\min\Delta=0$. Then $\Gamma\subseteq\Delta\subseteq\mathbb Z_{\ge0}$, so $\Omega$ is finite.
+
+\begin{theorem}
+There is a finite graded $K[t]$-algebra $\mathcal D$, with $\deg t=1$, whose zero fiber is $\mathcal C_\Gamma$ and whose fiber at one is the algebra $K^\Omega$ of functions. Let $\mathcal T$ be its $t$-power torsion. With the coefficient filtration $F$ defined in Section 2 there is an exact sequence
+\begin{equation}
+ 0\longrightarrow\mathcal T/t\mathcal T\longrightarrow\mathcal C_\Gamma
+ \longrightarrow\operatorname{gr}_F K^\Omega\longrightarrow0 .
+\end{equation}
+In particular $\dim\mathcal C_\Gamma\ge L_\Gamma$, with equality precisely when $\mathcal D$ is flat over $K[t]$.
+\end{theorem}
+
+\panel{\key{Two sources of excess.} The error in the length comparison is the dimension of the left term in (2). In the mixed calculation of Section 6, a second contribution comes from counting the stable classes themselves. It persists even when this left term vanishes.}
+
+\cont{The equations and their special fiber}
+Use independent monic polynomials $P_d$ of degrees $d$ for the generators, with $P_M=Z$. Assign weight $j$ to the coefficient of $T^{d-j}$. For each $d\ne M$ impose the coefficients in $T$ of
+\begin{equation}
+ \frac{Z(T)P_d(T-Mt)-P_d(T)Z(T-dt)}{t}=0.
+\end{equation}
+Divide in the free polynomial ring. The numerator vanishes identically at $t=0$, so these are polynomial equations over $K[t]$. Their quotient defines $\mathcal D$. With $T$ of weight one each displayed relation has total weight $M+d-1$.
+
+At zero the equations read
+\begin{equation}
+ dZ'P_d-MZP_d'=0,\qquad P_d=Z^{d/M}.
+\end{equation}
+The first equation implies the second by differentiating the Laurent unit $P_d Z^{-d/M}$, whose constant term is one. This works over any commutative $K$-algebra, since all nonzero integers act invertibly. The converse follows by differentiation. Eliminating $P_d$ thus identifies the entire fiber with (1).
+
+At a geometric zero of (1), a root of $Z$ of multiplicity $b$ satisfies $M\mid db$ for every generator $d$, by $P_d^M=Z^d$. The collective gcd gives $M\mid b$. Centering forces $Z=T^M$. Hence (1) is Artinian. Lift a finite homogeneous basis to $\mathcal D$. Subtracting its span modulo $t$ leaves $t$ times an element of lower weight, so induction proves finiteness over $K[t]$.
+
+\panel{\key{Context.} Oblomkov and Yun [6, Sections 4.1 and 7.1] study shifted polynomial products for two generators and formulate a toric length conjecture. Their fixed points count stable sets of fixed relative size. Translating by one changes relative size by one, so this convention also counts $L_\Gamma$. For the corresponding polynomial model, a multiplicative choice of centered monic images of all semigroup monomials is equivalent to (1). Indeed each image $P_d$ has $P_d^M=Z^d$, so its unique monic Laurent value is $Z^{d/M}$. We make no assumption about the length conjecture.}
+
+\sect{The nonzero fibers and the filtration}
+For each positive $d\in\Gamma$, write $D_d=\Delta\setminus(\Delta+d)$. It consists of the least element in each residue class modulo $d$. Set
+\begin{equation}
+ \mu=\frac1M\sum_{b\in D_M}b,\qquad
+ P_d^\Delta(T)=\prod_{b\in D_d}(T-b+\mu).
+\end{equation}
+Translating $\Delta$ leaves the polynomials unchanged. The two ways of splitting $\Delta\setminus(\Delta+M+d)$ give the disjoint unions
+\begin{equation}
+ D_M\sqcup(M+D_d)=D_d\sqcup(d+D_M).
+\end{equation}
+Thus (5) gives a point at $t=1$. The roots of $P_M^\Delta$ recover $D_M$ up to translation and hence the class, since $\Delta=D_M+M\mathbb Z_{\ge0}$.
+
+\subhead{Exhausting all geometric points}
+Over an algebraic closure record the root multiset of $P_d$ as a finitely supported multiplicity function $A_d$. Write $S_b A(z)=A(z-b)$. Equation (3) at one gives
+\begin{equation}
+ (1-S_M)A_d=(1-S_d)A_M.
+\end{equation}
+In each coset of $\mathbb Z$ sum over the $M$ residue classes separately. The totals for $A_M$ are invariant under every $d$ modulo $M$. They are equal within each coset by the gcd condition. Since the degree is $M$, exactly one coset occurs, with one simple root in each class.
+
+The support of $A_M$ generates a set $D$ by adding nonnegative multiples of $M$. Its indicator $1_D$ satisfies $(1-S_M)1_D=A_M$. Hence $A_d=(1-S_d)1_D$ by (7), since the difference has finite support and is $M$-periodic. Nonnegativity gives $D+d\subseteq D$ and all roots of $P_d$ are simple. For the finite support claim, $D$ contains every sufficiently large integer in its coset and is bounded below there in the integer coordinate. Hence $1_D-S_d1_D$ has finite support even before stability by $d$ is known. After a common translation $D$ is an integer set with minimum zero. Centering gives exactly (5).
+
+\cont{Reducedness and the error in length}
+For a first-order deformation over the dual numbers, each simple root moves by a unique velocity. Record the velocities as functions $V_d$ supported on the roots. In each product of (3) the logarithmic first variation is the negative sum of velocities divided by $T$ minus the respective root. Partial fractions therefore give (7) for the $V_d$, even when roots from different factors coincide.
+
+Residue sums again force the $M$ velocities for $Z$ to be equal. Their sum vanishes by centering. Then all $V_d$ vanish by finite support. The geometric tangent spaces are zero, so each finite local ring has zero maximal ideal by Nakayama's lemma. The points (5) are rational over $K$. Scaling weight $j$ by $t^j$ now gives
+\begin{equation}
+ \mathcal D[t^{-1}]\simeq K^\Omega[t,t^{-1}].
+\end{equation}
+
+Filter $K^\Omega$ by spans $F_k$ of evaluations of monomials of weight at most $k$ in the $a_j$, with $F_{-1}=0$. These functions separate points, hence generate the function algebra by finite interpolation. The other coefficients add nothing to this filtration. Indeed the coefficient of $T^{M+d-j-1}$ in (3) has pivot $Mj$ on the $j$th coefficient of $P_d$ for $1\le j\le d$, the other terms involving $Z,t$ and earlier coefficients only. The pivot comes from (4), since higher shift orders lower the power of $T$ further.
+
+Consequently the image of $\mathcal D$ in (8) is precisely
+\begin{equation}
+ \mathcal D/\mathcal T\simeq\bigoplus_{k\ge0} F_k t^k .
+\end{equation}
+To see both inclusions in (9), each generator of weight $j$ evaluates to $t^j$ times its value at one. A monomial of smaller weight is raised to weight $k$ by multiplying by the missing power of $t$.
+
+The kernel is localization torsion. The image is finite and torsion-free over the PID $K[t]$, hence free. Reducing the short exact sequence modulo $t$ preserves injectivity on the left and gives (2). Equality of lengths is equivalent to $\mathcal T/t\mathcal T=0$, hence to $\mathcal T=0$ by grading, and to flatness. This proves Theorem 1. \finish
+\sect{Bases, reflection and the scope of top weights}
+Write $\varepsilon_\Gamma=\dim_K(\mathcal T/t\mathcal T)$. This counts the cyclic torsion summands over $K[t]$, irrespective of their lengths. More precisely, put $r_k=\dim F_k$. Then (2) gives
+\begin{equation}
+ [x^k]\mathcal C_\Gamma(x)=r_k-r_{k-1}+\dim(\mathcal T/t\mathcal T)_k.
+\end{equation}
+
+\subhead{A basis when equality holds}
+Order monomials in the $a_j$ by weight and break ties lexicographically on the nondecreasing lists of indices. Evaluate on (5), keeping columns that increase rank. At weight $k$ the new columns project to a basis of $F_k/F_{k-1}$. Their source monomials are independent in (1), and form a basis if $\varepsilon_\Gamma=0$. For a deterministic assignment to classes, order normalized sets by their increasing lists of missing nonnegative integers. Clear previous pivot rows in each new column and take the first nonzero row. This gives a bijection depending on the orders. An individual pivot monomial need not evaluate to a point indicator.
+
+\subhead{Reflection}
+Put $\Delta^*=\{n\in\mathbb Z:-n\notin\Delta\}$. This gives a stable set bounded below, reverses translations and defines an involution on $\Omega$. Its least representatives are $M-D_M$, since $-n$ must be missing and $M-n$ present. Hence centered roots change sign. The involution acts by $(-1)^k$ on $F_k/F_{k-1}$. Taking traces on the filtered function space gives
+\begin{equation}
+ \mathcal C_\Gamma(-1)=|\{\omega\in\Omega:\omega^*=\omega\}|
+       +(\mathcal T/t\mathcal T)(-1).
+\end{equation}
+Here $(-1)$ on a graded space denotes evaluation of its series. For $\langle6,7,9\rangle$, [1, Theorem 2] gives equality of lengths. The 55 basis labels in \texttt{apery205.csv} include 11 fixed classes. Even and odd weight dimensions sum to 33 and 22 respectively. The last pivot is $a_2^9$ in weight 18, assigned to the class missing only 5. The empty list of holes receives the constant monomial. The two labels illustrate the ordering convention.
+
+\cont{Why the number of generators matters}
+The highest weight and its multiplicity are separate questions. Write $g_\Gamma=|\mathbb Z_{\ge0}\setminus\Gamma|$. For the mixed triples of [3, (37)] the proposed answers are $2g_\Gamma$ and one. Even if lengths agree, these conclusions do not extend to arbitrary numerical semigroups.
+
+\begin{proposition}
+For the ordinary semigroup $\Gamma=\{0\}\cup\{n:n\ge M\}$, $M\ge2$, the top weight $b$ of $\mathcal C_\Gamma$ satisfies
+\begin{equation}
+ b\ \ge\ \frac{(\log 2)^2}{8}\,g_\Gamma^2 .
+\end{equation}
+\end{proposition}
+Indeed every subset of $\{1,\ldots,M-1\}$ can be the missing set of a normalized stable set. Thus Theorem 1 gives length at least $2^{M-1}=2^{g_\Gamma}$. Use generators $M,\ldots,2M-1$. For $s>0$ the number of coefficient monomials of weight at most $b$ is bounded above by
+\begin{equation}
+ e^{sb}\prod_{j\ge1}(1-e^{-sj})^{-1}
+ =\exp\left(sb+\sum_{r\ge1}\frac{1}{r(e^{sr}-1)}\right)
+ \le \exp(sb+2/s).
+\end{equation}
+Here $e^{sr}-1\ge sr$ and $\sum r^{-2}<2$ by integral comparison. Since $b>0$, take $s=\sqrt{2/b}$ and compare logarithms. This proves (12) and shows that $b/(2g_\Gamma)$ is unbounded. \finish
+
+\subhead{Small examples}
+The finite calculations of Section 7 give the following exact values. In the final row the top weight equals twice the genus but has multiplicity two.
+\begin{equation}
+\begin{array}{c|r|r|r|r}
+ \text{generators}&2g_\Gamma&\dim\mathcal C_\Gamma=L_\Gamma&b&
+ [x^b]\mathcal C_\Gamma(x)\\ \hline
+ 5,6,7,8,9&8&16&9&1\\
+ 6,8,9,11&16&60&16&2
+\end{array}
+\end{equation}
+
+\sect{All targets for one mixed index equal to one}
+Take $M,H,p$ positive, $\gcd(M,H)=1$, and set
+\begin{equation}
+\begin{aligned}
+ f&=MH-M-H,\qquad F=f+1,\qquad S=M+pH,\\
+ q&=f-S=(M-p-1)H-2M>\max(M,H).
+\end{aligned}
+\end{equation}
+Then $M\ge p+3$ and $H\ge4$. The integer $q$ is a gap of $\langle M,H\rangle$ since $f$ is its Frobenius number. Write $\mathcal A=\mathcal C_{\langle M,H\rangle}$, $R=\mathcal A[T]$, $\partial=d/dT$. For $v>0$ and $c\ge0$ put
+\begin{equation}
+\begin{aligned}
+ I(v)&=\{P\in R:P Z^{v/M}\in R\},\\
+ J_c&=\bigcap_{a+b=c} I(q+aM+bH),\quad E_c=R/J_c,\\
+ B_p&=E_0,\qquad Q_1=J_1/\partial I(q).
+\end{aligned}
+\end{equation}
+Use nonnegative indices. By [3, Section 6], $\partial J_{c-1}\subseteq J_c$ and differentiation maps $E_{c-1}$ onto $E_c$. For $0\le i\le p$ write $B_i=R/I(f-M-iH)$. By [4, Theorem 3] for $i>0$,
+\begin{equation}
+\begin{aligned}
+ G_{h,i}(x)&=\prod_{j=1}^i\frac{1-x^{h+j}}{1-x^j},\\
+ B_i(x)&=(1+x^M)G_{H,i}(x)+\sum_{j=i+1}^{M-1}x^jG_{H-1,i}(x).
+\end{aligned}
+\end{equation}
+The same expression gives $B_0(x)=1+\cdots+x^M$ by the pure branch in [3, proof of Theorem 5].
+
+\begin{theorem}
+For $1\le c\le p$, set $i=p-c+1$. Then
+\begin{equation}
+ \boxed{ E_c(x)=B_{i-1}(x)+x^{2i}G_{H-2,i}(x). }
+\end{equation}
+Also $E_{p+1}=K$ and $E_c=0$ for $c\ge p+2$.
+\end{theorem}
+
+\cont{The two branches of the first target}
+A term of (16) with $a\ge2$ or $b>p$ has exponent in $\langle M,H\rangle$ by [3, Section 6]. The remaining terms for $1\le c\le p$ are exactly the first target with $p$ replaced by $i$. The last assertions follow from [3, Theorem 5]. We therefore prove (18) for $c=1$. When $p=1$ it is [3, (29)], since $x^2G_{H-2,1}=x^2+\cdots+x^H$. Assume $p\ge2$.
+
+In the free polynomial ring in coefficients $b_n$ put $b(z)=1+\sum_{n\ge1}b_n z^n$, $\alpha=H/M$ and impose the common tails
+\begin{equation}
+ J=(b_n:n>M)+([z^n]b(z)^\alpha:n>H).
+\end{equation}
+This gives $R$ by translating a pair of monic polynomials to center one of them, with free translation parameter $T$. Explicitly $b(z)=z^M Z(T+z^{-1})$, so $b_1=MT$ and $b_M=Z(T)$. The other polynomial is its monic power in the same coordinate.
+
+By [4, (31)--(33)] the model for $B_i$, $i>0$, imposes before the tails the kernel $N_i$ of
+\begin{equation}
+ b(z)\longmapsto\prod_{j=1}^{i}(1-u_j z)(1-vz)^{M/H}.
+\end{equation}
+For $q+H$ this gives $B_{p-1}$. For $q+M$ the model is the pure branch, obtained from $B_p$ at $v=0$. To verify this last assertion, $I(q+M)=I(q):Z$. The kernel of multiplication by $b_M$ in $B_p$ is exactly the positive part of the $v$-order filtration. Indeed $b_M$ has order $M-p$, the last nonzero layer, and kills the positive part. On the order-zero quotient multiplication by $b_M$ identifies it, up to a nonzero scalar and shift, with that last layer by [4, proof of Theorem 3]. Thus the pure branch is the quotient by $J$ and $b_n$ for $n>p$.
+\cont{The square of the last coefficient}
+Before imposing $J$, restrict $N_{p-1}$ to $A=K[b_1,\ldots,b_p]$ by killing higher coefficients. We claim
+\begin{equation}
+ \operatorname{image}(N_{p-1}\longrightarrow A)=(b_p^2).
+\end{equation}
+Write the pure series as a product of $p$ linear factors. At the last root zero a relation vanishes by (20). Its first derivative in that root also vanishes, since the derivative in $v$ at zero differs by the nonzero factor $M/H$. By symmetry every root squared divides the restriction. Dividing by their product squared leaves a symmetric polynomial, hence a polynomial in the coefficients.
+
+Conversely, on (20) for $i=p-1$, $b_p^2$ has order at least two in $v$. By [4, (33)] it is a linear combination of $b_n$, $n\ge p+1$, over $K[b_1,\ldots,b_{p-1}]$. Homogeneity restricts $n$ to $n\le2p$. Subtract this combination in the free ring to obtain a relation restricting to $b_p^2$. This proves (21).
+
+\subhead{Imposing the tails}
+Write $F_n=[z^n](1+\sum_{j=1}^p b_j z^j)^\alpha$ and $A_h=A/(F_{h+1},\ldots,F_{h+p})$. Then
+\begin{equation}
+ n F_n=\sum_{j=1}^p((1+\alpha)j-n)b_j F_{n-j},
+ \qquad F_0=1,\quad F_l=0\ (l<0).
+\end{equation}
+This follows by logarithmic differentiation and kills the entire tail above $h$ in $A_h$. At a geometric zero the polynomial of degree at most $p$ has polynomial $\alpha$th power. Root multiplicities must be divisible by $M>p$. Thus the parameters form a regular sequence in the polynomial ring and $A_h(x)=G_{h,p}(x)$. The same proof works in $p-1$ variables with the exponent $\alpha$ fixed.
+
+\cont{Two injections and the simultaneous quotient}
+For $h=H,H-1$ take $n=h+p$ in (22). Since $\alpha p-h\ne0$, this gives $b_pF_h=0$ in $A_h$. Multiplication by $b_p$ maps $A_{h-1}$ onto $b_p A_h$ with a shift of $p$. Killing $b_p$ leaves the ring in $p-1$ variables, so the identity
+\begin{equation}
+ G_{h,p}(x)-G_{h,p-1}(x)=x^pG_{h-1,p}(x)
+\end{equation}
+proves injectivity. Applying the two injections successively identifies $b_p^2A_H$ with $A_{H-2}$ shifted by $2p$.
+
+The kernel of $E_1\to B_{p-1}$ is the image of $I(q+H)$ on $R/I(q+M)$ by the intersection in (16). Its image there is precisely $b_p^2A_H$ by (21), since the common tails already vanish. This proves (18) without commuting an intersection with a quotient. \finish
+
+\subhead{What remains after the targets are known}
+Now $\Gamma=\langle M,H,q\rangle$. From [3, (33)--(34)] and perfect pairings on $\mathcal A$ and $B_p$ we have
+\begin{equation}
+\begin{aligned}
+ \mathcal A(x)&=\prod_{j=1}^{M-1}\frac{1-x^{H+j}}{1-x^{j+1}},\\
+ x^F\mathcal C_\Gamma(x^{-1})
+ &=\mathcal A(x)-B_p(x)+xE_1(x)+xQ_1(x).
+\end{aligned}
+\end{equation}
+Indeed the pairing weights are $F,S$ respectively and $q+1+S=F$. At one this gives
+\begin{equation}
+ \dim Q_1=\dim B_p-\dim E_1-\frac{\binom{M+H}{M}}{M+H}
+            +L_\Gamma+\varepsilon_\Gamma .
+\end{equation}
+At the level of series, rewriting [3, (33)] at $x^{-1}$ uses $x^S B_p(x^{-1})=B_p(x)$ and $x^F\mathcal A(x^{-1})=\mathcal A(x)$. This explains the single power of $x$ multiplying both $E_1$ and $Q_1$.
+
+We next extract the count in (25) from a one-variable series. First we record how (21) changes for centered expressions.
+
+\cont{A fourth power before the two tails}
+Consider any polynomial in centered power sums of the nodes in (20). Include a node at zero with mass chosen to give total mass $M$. Centering subtracts the weighted mean from each position and so is invariant under common translation. On the pure branch use $p$ nodes of mass one and mass $M-p$ at zero.
+
+\begin{proposition}
+For $p\ge2$, if the same centered expression vanishes identically on the mixed branch with $i=p-1$, its pure restriction before imposing (19) is divisible by $b_p^4$.
+\end{proposition}
+
+Fix arbitrary positions for the first $p-1$ unit masses. The two remaining nodes have total mass $s=M-p+1$. Take the last pair of masses $\lambda,s-\lambda$ at positions $(1-\lambda/s)v,-(\lambda/s)v$. The exceptional value is $\lambda=M/H$ and the pure value is $\lambda=1$. Translation puts the last position at zero and preserves the distance $v$. The first moment of the pair vanishes. Its second and third moments are
+\begin{equation}
+ A_\lambda v^2=\frac{\lambda(s-\lambda)}s v^2,\qquad
+ B_\lambda v^3=\frac{\lambda(s-\lambda)(s-2\lambda)}{s^2}v^3 .
+\end{equation}
+Both scalars are nonzero in both cases, since $s\ge4$ and $M/H,2M/H$ are nonintegral. The overall mean is independent of the pair separation. Binomial expansion therefore puts every centered expression in the form
+\begin{equation}
+ C_0+A_\lambda C_2 v^2+B_\lambda C_3 v^3\pmod {v^4},
+\end{equation}
+with the $C_j$ independent of $\lambda$. Products of two positive orders begin at order four. Mixed vanishing forces all three coefficients to vanish. Translating back only shifts the freely varying first nodes. Thus the pure restriction is divisible by $v^4$, and symmetry gives the assertion as in (21). \finish
+
+This is a necessary order of vanishing. We do not infer sharpness, sufficiency or preservation after the two tails from this argument.
+
+\sect{A positive correction from the cycle determinant}
+Under (15) put $m=M-p$, $D=mH-M=M+H+q$, and set
+\begin{equation}
+\begin{aligned}
+ U&=(m,1),\quad P=(M,H),\quad P_l=P-lU,\quad k_0=\lfloor M/m\rfloor,\\
+ c(a,b)&=\frac1{a+b}\binom{a+b}{a},\quad c_l=c(P_l).
+\end{aligned}
+\end{equation}
+Here $c$ is used on nonzero nonnegative pairs. Since $D>M+H$ we have $k_0<H$. In [2, (40)--(43)] let $C_1,C_2$ denote the shifts by $H,-M$ modulo $D$ and put $W=\det(I-XC_1-YC_2)$. Write $[A]$ for extraction at the exponent pair $A$. Then
+\begin{equation}
+ L_\Gamma=-[P]W/D,\quad
+ \log W=-D\!\!\sum_{(a,b)\in\Lambda_+} c(a,b)X^aY^b,
+\end{equation}
+where $\Lambda_+$ consists of the nonzero nonnegative vectors in $\mathbb Z U+\mathbb Z P$.
+
+For $(a,b)\in\mathbb Z U+\mathbb Z P$ in the rectangle from zero to $P$, the integer $(mb-a)/D$ lies strictly between $-1$ and $2$. Its value is zero on $jU$, one on $P_l$, and these exhaust the lattice in that rectangle. Thus a contribution to $P_l$ uses exactly one height-one term in the exponential expansion. Put
+\begin{equation}
+\begin{aligned}
+ d(z)&=\exp\left(-D\sum_{j\ge1}c(jU)z^j\right)=\sum_{j\ge0}d_jz^j,\\
+ L_l&=-[P_l]W/D=\sum_{j=0}^{k_0-l}d_j c_{l+j}\qquad(0\le l\le k_0).
+\end{aligned}
+\end{equation}
+In particular $L_0=L_\Gamma$ and $L_{k_0}=c_{k_0}>0$. These auxiliary numbers can be rational. Their signs will be essential.
+
+\cont{Signs and one-variable inversion}
+In fact $L_l\ge0$ for every $l$. In the determinant each nontrivial cycle has sign minus and a nonnegative displacement in $\Lambda_+$. Disjoint cycles must have parallel displacements by the path argument of [2, proof of (41)]. To recall it, extend the lifted paths periodically in both directions. On each line $x+y=n$ compare first coordinates. For different slopes the difference changes sign between the two ends and changes by at most one per step, so a common vertex is unavoidable.
+
+Parallel nonzero displacements summing to $P_l$ all have positive height, and heights are integers summing to one. There is therefore only one cycle even if $P_l$ is not primitive in $\mathbb Z^2$. The coefficient is nonpositive, as claimed.
+
+\subhead{The two power series}
+Let $w=z(1+w)^{m+1}$ have zero constant term and put $y=1+w$. For any formal series $\phi$ and $j\ge1$,
+\begin{equation}
+ [z^j]\phi(w)=\frac1j[u^{j-1}]\phi'(u)(1+u)^{(m+1)j}.
+\end{equation}
+Differentiate on the left, then change variable $z=u/(1+u)^{m+1}$ in the residue of $z^{-j}\,d\phi(w)$. Formal residues are invariant since exact differentials have zero residue and $dz/z$ retains residue one. Taking $\phi=\log(1+u)$ gives $[z^j]\log y=c(jU)$. Hence $d=y^{-D}$ and $d^{-1}=y^D$. Applying (31) again gives
+\begin{equation}
+\begin{aligned}
+ d_0&=u_0=1,\qquad u_j=[z^j]d^{-1},\\
+ d_j&=(-1)^j\frac Dj\binom{D-mj-1}{j-1},\\
+ u_j&=\frac D{D+(m+1)j}\binom{D+(m+1)j}{j}
+ \qquad(1\le j\le k_0).
+\end{aligned}
+\end{equation}
+All binomials here have nonnegative upper indices as $D>M+H$.
+
+\cont{Strict positivity throughout the boundary region}
+Inverting (30) gives $c_l=\sum_{j=0}^{k_0-l}u_jL_{l+j}$. Since $u_1=D$, we obtain the two expressions
+\begin{equation}
+\begin{aligned}
+ R_p&=L_\Gamma-c_0+Dc_1=\sum_{j=2}^{k_0}d_j c_j\\
+    &=\sum_{j=2}^{k_0}(D u_{j-1}-u_j)L_j.
+\end{aligned}
+\end{equation}
+If $k_0=1$ both sums vanish. If $k_0\ge2$, then $D>2M\ge4m$. To see why the second sum is strictly positive, differentiate the series with the indicated coefficients. From the equation for $w$ one gets
+\begin{equation}
+ \frac{d}{dz}\big(1-(1-Dz)y^D\big)
+ = D y^D\frac{1+(D-m)w-(1+w)^{m+1}}{1-mw}.
+\end{equation}
+The fraction has zero constant term. For $n\ge1$ its coefficient of $w^n$ is
+\begin{equation}
+ m^n\left(\frac Dm-
+ \sum_{r=0}^{\min(n,m+1)}\binom{m+1}{r}m^{-r}\right)>0 .
+\end{equation}
+Indeed $(1+1/m)^{m+1}<3(1+1/m)\le4$ for $m\ge3$, using $\exp(1)<3$. The series $w$ has nonnegative coefficients and starts with $z$. Thus (34) has strictly positive coefficients at every positive degree. Consequently $D u_{j-1}>u_j$ for all $j\ge2$. Now $L_j\ge0$ and the last term in (33) is strictly positive.
+
+\panel{The arithmetic correction $R_p$ is positive exactly when $k_0\ge2$, equivalently $M\le2p$. This conclusion depends only on the cycle count.}
+\sect{The dimension of first differentiation}
+Define $\beta_p=\binom{H+p-2}{p}$ and $\gamma_p=\binom{H+p-2}{p-1}$.
+\begin{theorem}
+Under (15), the arithmetic correction $R_p$ of (33) and the torsion contribution of (10) give
+\begin{equation}
+\boxed{\begin{aligned}
+ L_\Gamma&=\frac{\binom{M+H}{M}}{M+H}-M \beta_p+H \gamma_p+R_p,\\
+ \dim Q_1&=2\gamma_p+R_p+\varepsilon_\Gamma .
+\end{aligned}}
+\end{equation}
+Both correction terms are nonnegative integers. In particular
+\begin{equation}
+ \dim Q_1=2\gamma_p\quad\Longleftrightarrow\quad
+ M>2p\ \text{and}\ \mathcal D\ \text{is flat over }K[t].
+\end{equation}
+\end{theorem}
+
+Indeed $c_1=\binom{H+p-1}p/(H+p-1)$ and $D=(M-p)H-M$. Hence $Dc_1=M \beta_p-H \gamma_p$. This proves the first equality by (33), including integrality. From (17) and (18) at one,
+\begin{equation}
+\begin{aligned}
+ \dim B_i&=2\binom{H+i}{i}+(M-i-1)\binom{H+i-1}{i},\\
+ \dim E_1&=\dim B_{p-1}+\beta_p,\\
+ \dim B_p-\dim E_1&=M \beta_p-(H-2)\gamma_p .
+\end{aligned}
+\end{equation}
+For the last line use Pascal's identity and $p\beta_p=(H-1)\gamma_p$. Substitution into (25) proves (36). The sign argument of Section 5 and Theorem 1 prove (37). \finish
+
+For $p=1,2$ one has $M>2p$. Equality of lengths in [3, Section 8] and [1, Theorem 2] gives respectively $2$ and $2H$ for the dimension. The first possible boundary is $p=3$.
+
+\cont{The first boundary and the next region}
+For $M=2p$ we have $k_0=2$, $D=p(H-2)$ and $P_2=(0,H-2)$. Thus
+\begin{equation}
+ R_p=\frac{D(D-2p-1)}{2(H-2)}
+     =\frac{p\big(p(H-4)-1\big)}2 .
+\end{equation}
+For each $p\ge3$, choosing $H=2pt+1$ with $t$ a sufficiently large positive integer meets (15). The uncorrected extrapolation $2\gamma_p$ fails on every one of these infinite families, independently of any flatness assertion.
+
+For $p=3$ the two possible lower bounds are
+\begin{equation}
+ \dim Q_1\ge H(H+1)+
+ \begin{cases}
+ 3(3H-13)/2&M=6,\\
+ 0&M\ge7.
+ \end{cases}
+\end{equation}
+They are attained at the first two points below. In this table all lengths are certified by Section 7, so $\varepsilon_\Gamma=0$ in each row.
+\begin{equation}
+\begin{array}{rrr|r|rr|rr|r}
+ M&H&p&q&2\gamma_p&R_p&\dim Q_1&L_\Gamma&2g_\Gamma\\ \hline
+ 6&13&3&14&182&39&221&466&36\\
+ 7&13&3&25&182&0&182&2511&52\\
+ 6&17&3&22&306&57&363&2151&56\\
+ 8&9&4&11&330&38&368&313&28\\
+ 10&9&4&25&330&0&330&3047&52
+\end{array}
+\end{equation}
+The first two $Q_1$ series agree through weight 15 and differ in weight 16, with dimensions 13 and 12. Thus dependence on $M$ occurs already at index sum four. This does not alter the theorem at index sum three.
+
+By [3, (38)--(40)], $2g_\Gamma=F-4\sum_{a=0}^{M-1}\lfloor a/(m-1)\rfloor$. Indeed $H>3M/(m-1)$ implies $H\ge2\lceil M/(m-1)\rceil$: for ceiling two use $H\ge4$, and for ceiling $n\ge3$ use $3(n-1)\ge2n$.
+\sect{Finite certificates and outstanding questions}
+Theorems 1--3 use no extrapolation from ranks. The following finite assertions use exact arithmetic. The logs include the full vectors, always starting in weight zero.
+
+\subhead{An upper bound from the defining equations}
+Take the smallest generator $e$ as the distinguished degree in (1). For $d\ne e$ let $U_n$ be the coefficient of $z^n$ in $(1+\sum_{j=2}^e a_jz^j)^{d/e}$. Starting at $U_0=1$ compute
+\begin{equation}
+ en U_n=\sum_{j=2}^{\min(n,e)}((d+e)j-en)a_j U_{n-j}.
+\end{equation}
+Impose $U_n=0$ for $n>d$. Already $d<n<d+e$ suffices, because at $n=d+e$ the $j=e$ factor vanishes and the rest follows inductively.
+
+The program \texttt{laurent205.py} works modulo the prime 1000003. In weight $n>0$ form the sum of spaces $a_j V_{n-j}$ as a formal direct sum from earlier quotients $V$. Identify $a_i(a_j v)$ and $a_j(a_i v)$ for a basis of each $V_{n-i-j}$. Impose the new relations from (42). This computes the homogeneous quotient by induction. Indeed after imposing multiples of earlier relations, two choices of the last variable of a monomial differ by exactly such an interchange. Projecting each summand gives the next multiplication matrices.
+
+All divisors $en$ are units in the tested range. The rank of the original relation matrix over the rationals is at least its modular rank, so the resulting dimensions are upper bounds. After $e$ consecutive zeroes every later monomial vanishes by factoring off one variable. The program \texttt{dense205.py} separately expands the binomial coefficients in the monomial basis and takes ranks of all multiples of the first $e-1$ tail equations per power. It shares the prime and gap counter. For a partition of $n$ into $b$ indices of multiplicities $m_i$, the scaled entry before multiplication is
+\begin{equation}
+ e^{h-b}\frac{h!}{\prod_i m_i!}\prod_{l=0}^{b-1}(d-el),\qquad h=\lfloor n/2\rfloor .
+\end{equation}
+The common factor $e^h h!$ is a unit modulo the test prime.
+
+\cont{Closing the bounds and labeling the points}
+A normalized set is obtained by adding an upward closed subset of gaps to $\Gamma$, ordered by $a\preceq b$ when $b-a\in\Gamma$. Branch on a gap, either including its entire upper set or excluding its lower set. In all 17 tests of (42) the sum of the modular bounds equals this count. Theorem 1 forces equality in each weight. The dense calculation agrees in its 13 tests. These arguments certify (14), the two fixed-$H$ comparisons in (41), and the following three cases strictly below the boundary. The latter use (24) to recover the entire series of $Q_1$.
+\begin{equation}
+\begin{array}{rrr|r|rr|rr|r}
+ M&H&p&q&2\gamma_p&R_p&\dim Q_1&L_\Gamma&2g_\Gamma\\ \hline
+ 7&15&4&16&1360&589&1949&1881&48\\
+ 9&10&5&12&1430&341&1771&770&36\\
+ 11&9&6&14&2574&391&2965&1496&40
+\end{array}
+\end{equation}
+The two balanced triples $(M,H,q)=(7,8,11),(7,9,15)$ have $f-q=2M+2H$. Their lengths are 156 and 343, their top weights 24 and 30, both with last coefficient one. These examples use Theorem 1 alone among the three theorems.
+
+\subhead{Computing the filtration}
+For ten lists, \texttt{apery205.py} doubles the centered roots in (5) and computes ranks over $\mathbb Q$. Summing least representatives gives the mean $(M-1)/2$ plus the number of holes. The rank increments agree with the Laurent quotient using all negative coefficients. Pivot monomials complete the relation rows in each weight. The 826 points include 130 fixed classes. Of 222 Laurent weights, 171 run from zero through the respective tops and 51 certify termination. The triple $\langle6,10,15\rangle$ has no coprime pair. Its 259 classes include 41 fixed classes.
+
+\cont{An exact calculation from the residue pairing}
+We give the method of \texttt{pair205.py} for (15). Write $m_i$ for the normalized power sums of the roots of the degree $e=\min(M,H)$ polynomial shifted by $-T$, with $m_0=1$, $X=m_1=-T$. Write $y_i$ for the centered power means. For $h=0,M,H$ let $r=S-h$ and use the functional $L$ of [5, (5)--(9)] for $q+h$, normalized by $L(X^r)=r!$. Its multiplication radical is $I(q+h)$.
+
+For a list $\lambda$ of indices write $m_\lambda$ for their product and $|\lambda|$ for their sum. Put $\ell(\lambda)=L(X^{r-|\lambda|}m_\lambda)$, omitting unit indices. Applying [5, (6)] to $X^{r-|\lambda|+1}m_\nu$ for $\lambda=(j+1,\nu)$, $j\ge1$, gives
+\begin{equation}
+\begin{aligned}
+ (r-|\lambda|+1)\ell(\lambda)
+ &=(MH+r-j(M+H))\ell(j,\nu)\\
+ &\quad+MH\sum_{u=1}^{j-1}\ell(u,j-u,\nu)\\
+ &\quad-\sum_{i\in\nu} i\ell(i+j,\nu\setminus i).
+\end{aligned}
+\end{equation}
+Each occurrence in the last sum counts separately. Removing the unit indices decreases the sum of the remaining parts at each recursive step. The integer divisors along any path are strictly increasing and at most $r$, so their product divides $r!$. The initial value is $\ell(\varnothing)=r!$. Expand the centered means by $y_i=\sum_{a=0}^i\binom ia(-X)^{i-a}m_a$ to evaluate their products.
+
+Newton identities give spanning labels with parts from two through $e$, padded with $X$ to any specified weight. For $k\le S/2$ take earlier basis labels padded by one more $X$ and add the centered monomials of weight $k$. Pair with the same labels padded to $S-k$. A principal minor of size $[x^k]B_p(x)$ from (17) is checked nonzero modulo 1000003. This certifies rational bases $U_k,U_{S-k}$ in these examples.
+
+\cont{Recovering the cokernel}
+Let $G$ be the image of $\mathcal A$ in $B_p$. Pair the centered monomials of weight $k$ with $U_{S-k}$ for $\dim G_k$. To compute $\dim(E_1)_k$, use columns $U_k$ and stack the $q+h$ pairings with rows $U_{S-h-k}$ for $h=M,H$, omitting negative row weights. Both arguments factor through $B_p$ since $I(q)\subseteq I(q+h)$. The common radical on columns is $J_1/I(q)$ in that weight. Both ranks are taken over the rationals using integer matrices.
+
+Since integration gives surjectivity and a lift whose derivative belongs to $\partial I(q)$ differs from a multiplier by a constant in $\mathcal A$,
+\begin{equation}
+ xQ_1(x)=B_p(x)-G(x)-xE_1(x),\qquad
+ x^F\mathcal C_\Gamma(x^{-1})=\mathcal A(x)-G(x).
+\end{equation}
+The second equality follows from (24). The 43 admissible triples with $p\ge3$, $S\le37$ and seven extras give 50 tests, all with $M\ge2p$. They verify (18) for $c=1$, equality of lengths and the proposed top and multiplicity. They include all of (41). Across nine common triples, 313 coefficients agree with (42).
+
+\subhead{Counting without polynomial quotient ranks}
+The program \texttt{stable205.py} fixes the first of $H$ cyclic entries and uses a transfer recurrence by last value and sum. Adjacent sums must be at most $m-1$ by [3, (35)--(36)]. Division by $H$ removes rotations since $\gcd(M,H)=1$. This checks (30), (33), (38) and the genus calculation for all 7012 admissible triples with $F\le360$ and four more. Among these 7016 cases, 1117 have $R_p>0$. They include values of $k_0$ up to 15. These are arithmetic tests only.
+
+\panel{\key{Beyond the double term.} At $(M,H,p)=(9,19,6)$ we have $k_0=3$, $L_\Gamma=32868$ and $R_p=55385$. Thus $\dim Q_1\ge122683$. No equality claim for this triple follows from the counting program.}
+
+\cont{What would settle the remaining length question?}
+By (2) the missing implication is that $t$ acts injectively on the original quotient by (3). Passing first to the image (9) removes exactly the torsion one must control. A proof for $p=3$ would turn (40) into an equality for every admissible pair. Recovering the full graded series would additionally require the ranks of the filtration, or equivalent information about the centered image. The order-four test (27) precedes both truncations. It does not determine these ranks. The balanced index pair $(2,2)$ also remains open in general.
+
+\subhead{Reproduction}
+Additional checks use Newton sums and two further primes. See \texttt{README.md} for their scope.
+
+Use the pinned packages in \texttt{README.md}. From a clean extraction run
+
+\verb|python -B code/replay.py --full|
+
+The finite checks are internal. Neither a hosted workflow run nor independent peer review is claimed. The series repository is
+
+\url{https://github.com/Koji-Okino/GST-V3}
+
+\subhead{References}
+\begingroup\small\linespread{1.03}\selectfont\raggedright
+[1] Okino, K. (2027). Generative Structural Theory v3.204 — First Differentiation and Simultaneous Polynomial Powers at Mixed Gaps of Index Sum Three. SD Lab LLC. \bref{10.5281/zenodo.25820721}\par\smallskip
+[2] Okino, K. (2027). Generative Structural Theory v3.203 — Penultimate Differentiation at Mixed Gaps and a Determinant for Stable Sets. SD Lab LLC. \bref{10.5281/zenodo.25820714}\par\smallskip
+[3] Okino, K. (2027). Generative Structural Theory v3.202 — Higher Divisibility Conditions and Differentiation at Mixed Semigroup Gaps. SD Lab LLC. \bref{10.5281/zenodo.25816289}\par\smallskip
+[4] Okino, K. (2026). Generative Structural Theory v3.189 — The Fifth Laurent Coefficient, Mixed Multiplier Ideals and Quartic Interpolation. SD Lab LLC. \bref{10.5281/zenodo.25757894}\par\smallskip
+[5] Okino, K. (2026). Generative Structural Theory v3.184 — Exact Minimum Degrees of Monic Recurrences at Semigroup Gaps and Recovery of Five Binary Forms. SD Lab LLC. \bref{10.5281/zenodo.25741540}\par\smallskip
+[6] Oblomkov, A., and Yun, Z. (2017). The cohomology ring of certain compactified Jacobians. arXiv:1710.05391. \url{https://doi.org/10.48550/arXiv.1710.05391}\par\smallskip
+\endgroup
+\end{document}
