@@ -1,0 +1,629 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=29mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{colortbl}
+\usepackage[protrusion=false]{microtype}
+\usepackage{amsthm,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.207 — Exact Loss for Non-Arf Semigroups and a Finite Test for First Differentiation},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25830674},pdfkeywords={Numerical semigroups, Flatness, Hilbert series, Arf semigroups, Fusion products, Differentiation cokernels}}
+% Preserve large parentheses when the PDF is copied as text.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{ceilingleftbigg}{2308}
+\pdfglyphtounicode{ceilingrightbigg}{2309}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pdfglyphtounicode{vextendsingle}{23D0}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.207}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 1 January 2027\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{11pt}\setlength\emergencystretch{3em}\linespread{1.36}\raggedbottom\renewcommand{\arraystretch}{1.22}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{\mbox{DOI #1}}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Res}{\operatorname{res}}
+\hyphenation{dif-fer-en-tial real non-ic non-ics}
+\setcounter{MaxMatrixCols}{13}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\clubpenalty=10000\widowpenalty=10000
+\begin{document}
+\righthyphenmin=3\relax\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax
+% Keep the cases delimiters when copying text.
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{floorleftbigg}{230A}
+\pdfglyphtounicode{floorrightbigg}{230B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\disc}{\operatorname{disc}}
+\pdfglyphtounicode{angbracketleftbigg}{27E8}
+\pdfglyphtounicode{angbracketrightbigg}{27E9}
+\frenchspacing
+\setlength\abovedisplayskip{11pt}\setlength\belowdisplayskip{11pt}
+\setlength\abovedisplayshortskip{7pt}\setlength\belowdisplayshortskip{9pt}
+{\sffamily\bfseries\large\color{sea}Generative Structural Theory v3.207\par}
+\medskip
+{\sffamily\bfseries\fontsize{19}{23}\selectfont\color{ink}\raggedright Exact Loss for Non-Arf Semigroups\\and a Finite Test for First Differentiation\par}
+\medskip
+Koji Okino $\cdot$ SD Lab LLC\quad 1 January 2027\\
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\quad \bref{10.5281/zenodo.25830674}
+\begingroup\linespread{1.07}\selectfont
+\subhead{Abstract}
+For a family of non-Arf numerical semigroups constructed from an arbitrary nonordinary Arf semigroup, we determine the kernel of the comparison map for simultaneous polynomial powers in characteristic zero. Removing two equal columns of the gap diagram identifies the ideal generated by differential relations. A count of stable sets proves flatness and gives the full Hilbert series.
+
+For mixed indices (1,p) with p at least two, we reduce a proposed first differentiation series at fixed H and sufficiently large M to finitely many weights. Multiplication by the centered second power sum propagates equality after imposing one of the two coefficient tails. For (1,3) we prove the proposed series and flatness for every admissible M when H is 4, 5 or 6. The proof includes exact symbolic rank calculations. We give a positive formula for the conjectured series and propose an extension to higher indices. We also bound the highest cokernel weight independently of M. The general series remains open.
+\subhead{Keywords}
+Numerical semigroups, Flatness, Hilbert series, Arf semigroups, Fusion products, Differentiation cokernels
+\endgroup
+\sect{Two comparisons of graded spaces}
+
+Let $K$ have characteristic zero. A numerical semigroup $\Gamma$ is a cofinite additive submonoid of $\mathbb N_0$. Write $0=d_0<d_1<\cdots$ for its elements, $m=d_1$, $\delta_i=d_i-d_{i-1}$ and $\Gamma_i=\{v-d_i:v\in\Gamma,\ v\ge d_i\}$. The Arf condition is closure of every $\Gamma_i$ under addition. The ordinary semigroup of multiplicity $m$ contains every integer from $m$ on.
+
+Take the monic root at infinity in the following definition. Imposing the equations for any generating set suffices.
+\begin{equation}
+\begin{aligned}
+ Z(T)&=T^m+\sum_{j=2}^m u_jT^{m-j},\quad W=Z^{1/m},\quad \deg u_j=j,\\
+ \mathcal C_\Gamma&=K[u_2,\ldots,u_m]/([T^{-a}]W^v:a>0,\ v\in\Gamma).
+\end{aligned}
+\end{equation}
+Write $C_\Gamma(x)$ for its weight series. A normalized stable set contains zero, lies in $\mathbb N_0$ and satisfies $\Delta+\Gamma\subseteq\Delta$. Put $\Gamma_+=\Gamma\setminus\{0\}$. The minimal generators of $\Delta$ are zero and an antichain of gaps, ordered by semigroup difference. Conversely adding $\Gamma$ to such generators gives the corresponding set. Define
+\begin{equation}
+ P_\Gamma(y)=\sum_{\Delta}y^{|\Delta\setminus(\Delta+\Gamma_+)|},\qquad L_\Gamma=P_\Gamma(1).
+\end{equation}
+For each generator $v$ introduce a monic polynomial $P_v$ of degree $v$ with $P_m=Z$. Impose all coefficients of
+\begin{equation}
+\big(Z(T)P_v(T-mt)-P_v(T)Z(T-vt)\big)/t .
+\end{equation}
+By [2, Theorem 1] this gives a finite deformation with special fiber (1). We use $L_\Gamma\le\dim\mathcal C_\Gamma$, with equality exactly for flatness over $K[t]$.
+
+\cont{The comparison algebra}
+
+For any partition $r$ with trailing zeros set $D_t=t+\sum_{h=1}^t r_h$, $\ell_a=\#\{h:r_h\ge a\}$ and $U(r)=\prod_{a=1}^{r_1}(1+\ell_a)$. With $a_b$ of bidegree $(1,b)$ define
+\begin{equation}
+\begin{aligned}
+ A&=\sum_{b\ge2}a_b z^b,\qquad B=z\,dA/dz,\\
+ R(r)&=K[a_b:b\ge2]/([z^n]A^t:t\ge1,\ n>D_t).
+\end{aligned}
+\end{equation}
+For a semigroup take $r$ to be the positive $\delta_i-1$ sorted in descending order with ties allowed. Then $D_t\ge d_t$. Sending $a_b$ to the class in filtration degree one of $[z^b]\log(W/T)$, $z=T^{-1}$, gives the surjection of [1, (9)--(10)] for the positive-weight ideal $\mathfrak m$,
+\begin{equation}
+ R(r)\longrightarrow\operatorname{gr}_{\mathfrak m}\mathcal C_\Gamma .
+\end{equation}
+Indeed, interpolate $[z^n]\exp(vA)$ at $d_0,\ldots,d_t$ modulo $\mathfrak m^{t+1}$ when $n>d_t$. The logarithmic coordinates are triangular in the coefficients of $Z$.
+
+For arbitrary $r$, [1, (11)--(12)] applies unchanged. Reverse the $r_1$ variables as $e_j=a_{r_1+1-j}$ for $0\le j<r_1$. The required divisibility exponent for power $t$ is $t(r_1+1)-D_t=\sum_{a=1}^{r_1}\max(0,t-\ell_a)$. Thus Feigin and Feigin [5, Proposition 2.1 and Theorem 5.1] give dimension $U(r)$ and the following character. The matrices have rational entries, so dimensions transfer to $K$.
+
+\cont{Reading the character and the loss}
+
+Let $s$ be the number of positive rows. Put $j_{s+1}=0$ and sum from right to left over $0\le j_h\le b_h=r_h-r_{h+1}+j_{h+1}$. Write $u$ for polynomial degree and $x$ for weight.
+\begin{equation}
+\begin{aligned}
+ R(r;u,x)&=\sum_{\boldsymbol j}\prod_{h=1}^s
+ u^{j_h}x^{j_h(r_h+2-j_h)}\genfrac{[}{]}{0pt}{}{b_h}{j_h}_{x^{-1}},\\
+ \genfrac{[}{]}{0pt}{}{b}{j}_x&=\prod_{a=1}^j\frac{1-x^{b-j+a}}{1-x^a}.
+\end{aligned}
+\end{equation}
+The empty partition gives the field. The filtration preserves weight dimensions. By [1, Theorem 1], (5) is an isomorphism exactly in the Arf case. Our first question asks which elements of its kernel account for the difference $U(r)-L_\Gamma$ outside that case.
+
+\panel{For $\langle5,8,12,14\rangle$ the comparison has length 60. The three dimensions lost in weights $15,16,17$ belong to one ideal of differential relations. Sections 2 and 3 explain the example and compute the entire kernel for an infinite family.}
+
+Our second question concerns a triple of generators. Section 4 rewrites the proposal of [1, (44)] as a positive sum. Section 5 shows how multiplication in a quotient with one tail imposed bounds the weights needed to prove a proposed formula. Section 6 settles three infinite ranges using this reduction. The two arguments use the same length criterion. Each produces a graded upper bound whose total already equals the stable count.
+
+Section 7 gives a separate bound on the weights of first differentiation. It uses the centered image of a smaller cluster of nodes and homogeneous lifts from a finite complete intersection. No conjectural series enters the argument.
+\sect{Removing two columns of equal height}
+
+The comparison algebra bounds the length by its dimension. A nonzero relation in the comparison kernel improves this bound by at least one. To measure the full contribution of its multiples, we first identify a principal ideal in the comparison algebra of an arbitrary partition.
+
+\begin{lemma}
+Suppose $i\ge1$ and $r_i-r_{i+1}\ge2$. Form $r^-$ by subtracting two from the first $i$ parts of $r$. Put $Z_i=[z^{D_i}]A^i$. Multiplication by $Z_i$ induces an isomorphism of modules over the polynomial ring in the $a_b$,
+\begin{equation}
+R(r^-)\longrightarrow Z_i R(r),\qquad P\longmapsto Z_i P,
+\end{equation}
+raising polynomial degree by $i$ and weight by $D_i$.
+\end{lemma}
+
+For the proof, fix $t\ge1$, $S=i+t$ and $h=\min(i,t)$. Represent a functional $L$ in degree $S$ and weight $N$ by the homogeneous symmetric polynomial $f=L(\prod_{\nu=1}^S A(z_\nu))$ as in [1, (17)]. Let $G_e(X,Y)$ be its restriction to $e$ entries $X$ and $S-e$ entries $Y$. The separate degree bounds are $D_e,D_{S-e}$, with $D_0=0$.
+
+The coefficient of $v^p$ in $G_e(1+v,1)$ is polynomial in $e$ of degree at most $p$. Indeed the Taylor terms using $a$ distinct variables contribute a scalar times $\binom ea$ with $a\le p$. To see this, first choose the variables. Every subset of the same size gives equal contributions by symmetry.
+
+Let $e\le h$ be the first index with $G_e\ne0$, if any. The coefficient polynomials vanish at $0,\ldots,e-1$ and at $S-e+1,\ldots,S$ by symmetry. For $p<2e$ these are more roots than the degree. Thus $(X-Y)^{2e}$ divides $G_e$ by homogeneity. Factoring lowers each degree bound by $2e$. Hence
+\begin{equation}
+N\le D_e+D_{S-e}-2e\le D_i+D_t-2h .
+\end{equation}
+For the second inequality, the increment from $a$ to $a+1$ for $a<h$ is $r_{a+1}-r_{S-a}$. It is at least $r_i-r_{i+1}\ge2$, since $a+1\le i<S-a$.
+
+\cont{The module and a differential identity}
+
+Above this weight bound all $G_e$ with $e\le h$ vanish. So does $G_i$, using $G_i(X,Y)=G_t(Y,X)$ if $i>t$. Extracting $X^{D_i}Y^w$ shows that $Z_i[z^w]A^t=0$ for $w>D_t-2\min(i,t)$. These are the bounds for $r^-$, giving the surjection since the functionals separate each homogeneous component.
+
+Quotienting by $Z_i$ decreases only $D_i$ by one. The rows $r_i,r_{i+1}$ become $r_i-1,r_{i+1}+1$. Two columns of height $i$ become columns of heights $i-1,i+1$, discarding height zero. Removing both original columns instead gives $r^-$. The dimension formula gives
+\begin{equation}
+\dim Z_iR(r)=U(r)\left(1-\frac{i(i+2)}{(i+1)^2}\right)=U(r^-).
+\end{equation}
+This proves the lemma. \finish
+
+For $t\ge i$ with $r_i-r_{t+1}\ge3$ put $N=D_i+D_t-2i$. We claim
+\begin{equation}
+\begin{aligned}
+ H_{i,t}&=[z^N]B^{2i}A^{t-i}\\
+ &=\frac{(-1)^i(2i)!(t-i)!}{i!\,t!}\, Z_i[z^{D_t-2i}]A^t .
+\end{aligned}
+\end{equation}
+
+The preceding increments up to $h=i$ are now at least three, since $S-a\ge t+1$ for $a<i$. The first nonzero restriction cannot occur before $i$. Thus $G_i=c(X-Y)^{2i}X^{D_i-2i}Y^{D_t-2i}$, allowing $c=0$. The coefficient of $X^{D_i}Y^{D_t-2i}$ gives $c=L(Z_i[z^{D_t-2i}]A^t)$.
+
+As a polynomial in $e$, $[v^{2i}]G_e(1+v,1)$ has coefficient $L(H_{i,t})/(2i)!$ at $e^{2i}$, from differentiating $2i$ distinct variables. Each such subset contributes $L(H_{i,t})$ because a derivative at one multiplies each monomial by its exponent. All other terms have degree below $2i$ in $e$. The polynomial has roots $0,\ldots,i-1,t+1,\ldots,t+i$. At $e=i$ these linear factors have product $(-1)^i i!\,t!/(t-i)!$. Since $[v^{2i}]G_i(1+v,1)=c$, this proves the claim even if the polynomial is zero.
+
+\cont{A bound from the first failure of closure}
+
+Assume that the jumps are nonincreasing, so $D_t=d_t$. Let $\Gamma_i$ be the first translated tail failing closure. Choose $a,b>d_i$ in $\Gamma$ with $d_{j-1}<a+b-d_i<d_j$. Suppose also that $r_i-r_{i+1}\ge2$ and $r_j>r_{j+1}$. We have $j\ge i+2$ and $r_i-r_{j+1}\ge3$ by [1, (18)--(19)].
+
+For every $t\ge j$, set $k=i+t$ and $N=d_i+d_t-2i$. The interpolation in [1, (20)--(23)] gives $H_{i,t}=0$ in the associated graded quotient. Indeed, for level $l=2p$ or $2p+1$ below $2i$, take $d_p+d_v$ with $l-p\le v\le k-p$. The quantity $d_p+d_{k-p}-2p$ increases strictly up to $p=i$ since $\delta_{p+1}-\delta_{k-p}\ge3$. For $l=2i$ take $d_i+d_v$ for $i\le v<t$ and add $a+b$. This gives $k-l+1$ distinct points below $N+l$ at every level. For the sums $d_p+d_v$, each $h<p$ supplies two ordered decompositions by closure of $\Gamma_h$, using $d_h$ and $d_p+d_v-d_h$ as first summands. Add the decomposition starting with $d_p$ and, if $v>p$, its reverse. The same argument works for $a+b$ with all $h<i$. Thus at least $l+1$ decompositions are available.
+
+Here we lift $A$ to $\log(W/T)$ and $B$ to its Euler derivative before passing to the associated graded ring. By [1, (20)] the coefficient of $z^N$ in $(1-B)^l\exp(wA)$ vanishes at every chosen point $w$. Working modulo the $(k+1)$st power of the positive-weight ideal, successively discard the terms with fewer than $l$ factors $B$ by induction. Interpolation in $w$ through degree $k-l$ gives the required vanishing at $l=2i$.
+
+Write $r^*=r^- -\mathbf e_j$, shortening row $j$ by one. Under the lemma the ideal generated by these $H_{i,t}$ corresponds to the kernel of $R(r^-)\to R(r^*)$, since the bounds drop by one exactly from $j$ on. Its series is
+\begin{equation}
+u^i x^{d_i}\big(R(r^-;u,x)-R(r^*;u,x)\big).
+\end{equation}
+Shortening a column of height $j$ removes the fraction $1/(j+1)$ of the dimension of $R(r^-)$. Hence
+\begin{equation}
+L_\Gamma\le\dim\mathcal C_\Gamma\le U(r)\left(1-\frac1{(i+1)^2(j+1)}\right).
+\end{equation}
+If the endpoints agree, this ideal is the entire comparison kernel.
+
+\sect{A non-Arf family with exact loss}
+
+Let $T$ be a nonordinary Arf numerical semigroup with largest gap $b$, and let $s$ be its number of positive gap runs. For any positive $q\in T$ set $m=b+q$ and start with
+\begin{equation}
+\Sigma=\{0,m\}\cup(m+b+T).
+\end{equation}
+Obtain $\Gamma$ by $i-1\ge0$ successive steps $\Lambda\mapsto\{0\}\cup(n+\Lambda)$, choosing $n$ from the positive elements of the current semigroup at each step. Put $j=i+1+s$ and $F_h(y)=1+hy$.
+
+\begin{theorem}
+For every such $\Gamma$ the deformation is flat. With $r^-,r^*$ as above,
+\begin{equation}
+P_\Gamma(y)=y\prod_h F_{\ell_h}(y)
+\left(1-\frac{y^3}{F_i(y)^2 F_j(y)}\right),
+\end{equation}
+\begin{equation}
+C_\Gamma(x)=R(r;1,x)-x^{d_i}\big(R(r^-;1,x)-R(r^*;1,x)\big).
+\end{equation}
+\end{theorem}
+
+Indeed $\Sigma$ is closed since $2m=m+b+q$ lies in the displayed translate. All sums involving that translate and a positive member have offsets at least $m>b$, hence in $T$. Its rows are $m-1,b-1$ followed by the rows of $T$, in nonincreasing order since the multiplicity of $T$ is below $b$. Each step preserves closure, adds a largest row $n-1$ and has the previous semigroup as its first translated tail.
+
+The first failure occurs at $\Gamma_i$. We have $d_{i+1}=d_i+b$, and $2d_{i+1}-d_i=d_i+2b$ is a gap. The next element is $d_j=d_i+2b+1$ because the conductor of $T$ is its $s$th positive member. Indeed the jumps of $T$ are nonincreasing by the Arf condition, so a unit jump can only be followed by unit jumps. We have $r_i-r_{i+1}=q\ge2$ and $r_j>r_{j+1}=0$. The proposed count at $y=1$ attains the preceding bound. The ideal then gives the full kernel and [1, (3)] gives flatness, so it remains to prove the counting formula.
+
+
+\cont{Selecting the largest gap}
+
+Order gaps by semigroup difference. The included gaps of a normalized stable set form an upper set. Its minimal gaps together with zero are the minimal generators, since a smaller included integer can generate a larger one exactly when the difference belongs to the semigroup. Write $I_T(z)=P_T(z)/z$ for the antichain polynomial, and $J_T(z)$ for its part counting antichains containing $b$. We first show for every Arf semigroup of positive genus that
+\begin{equation}
+\frac{J_T(z)}{I_T(z)}=\frac z{1+sz}.
+\end{equation}
+
+For an ordinary semigroup all gaps are incomparable and $s=1$. Otherwise put $c=\min T_+$ and $V=T_1$, with largest gap $b-c$. For a normalized stable set $\Delta$ of $T$, put $\Theta=\Delta+V$. In [1, (14)] the generators of $\Delta$ include the generators of $\Theta$ over $V$, and any subset of the other elements of $\Theta\setminus(c+\Theta)$ may be added.
+
+The gap $b$ always belongs to $\Theta$ and is never a required generator since $b\in V_+$. It is optional exactly when $b-c\notin\Theta$. In that event selecting it contributes the fraction $w=z/(1+z)$ of the weight over this $\Theta$. By [1, (15)] the weights of the different $\Theta$ are proportional to $w^{\nu_V(\Theta)}$, with $\nu_V$ counting minimal generators.
+
+The antichain for $\Theta$ omits the entire lower set of $b-c$ exactly when $b-c\notin\Theta$. Adjoining $b-c$ then gives a bijection to antichains containing that largest gap. Hence the desired ratio equals
+\begin{equation}
+w\,\frac{J_V(w)}{w I_V(w)}=\frac{w}{1+(s-1)w}=\frac z{1+sz},
+\end{equation}
+by induction, since $V$ is Arf with one fewer positive run.
+
+\cont{Counting the gaps of the initial semigroup}
+
+Suppress the argument $y$ of $F_h$. The gaps of $\Sigma$ are the low gaps $1,\ldots,m-1$, middle gaps $m+p$ for $1\le p<b$, and high gaps $m+b+g$ for gaps $g$ of $T$. Fix the indices $K$ of the selected high gaps, which are mutually incomparable. Let $D$ be the union of their principal lower sets in the gap order of $T$ and $e$ the indicator of $b\in K$.
+
+Subtracting positive members of $\Sigma$ from a high gap leaves precisely $b+g$ and the positive $g-t$ for $t\in T$, ignoring nonpositive differences. The latter form the principal lower set of $g$ in $T$, since $g-t\in T$ would imply $g\in T$. Among the other gaps the only pairs are $p,m+p$ for $p<b$. Their usual factor $F_2$ becomes $F_1$ for $p\in D$. If $g>q$, the forbidden $b+g$ is the middle gap $m+(g-q)$ whose partner is already forbidden because $q\in T$. If $g<q$, it is an unpaired low gap above $b$. These exhaust the cases since $q\in T$. Thus each selected high gap removes one further factor $F_1$. The unpaired $b$ is forbidden exactly when $e=1$.
+
+Starting with $F_1^q F_2^{b-1}$, multiply by
+\begin{equation}
+(y/F_1)^{|K|}(F_1/F_2)^{|D|}(F_2/F_1^2)^e .
+\end{equation}
+Here $e=1$ replaces the factor $F_1/F_2$ assigned to $b$ by $1/F_1$. For fixed $D$, let $E$ be its maximal elements. Exactly the choices $E\subseteq K\subseteq D$ occur, and $b\in K$ exactly when $b\in E$. As $1+y/F_1=F_2/F_1$, summing the first two factors gives $z^{|E|}$ for $z=y/F_2$. Now $F_2/F_1^2=1-y^2/F_1^2$. Summing over antichains $E$ gives
+\begin{equation}
+P_\Sigma(y)/y=F_1^q F_2^{b-1}\big(I_T(z)-y^2 J_T(z)/F_1^2\big).
+\end{equation}
+The factor $F_1^q F_2^{b-1}I_T(z)$ is the column product since every column of $T$ gains two cells. The ratio just proved gives $J_T(z)/I_T(z)=y/F_{s+2}$, proving the formula for $i=1$. Each step sends $P(y)$ to $F_1^n P(y/F_1)$ by [1, (14)--(15)], whose counting argument requires only closure of $\Lambda$ and $n\in\Lambda$. This adds the new row and increments both correction indices since $F_1 F_h(y/F_1)=F_{h+1}$. \finish
+\cont{An intrinsic description}
+
+Among semigroups with nonincreasing jumps the family of Theorem 1 consists precisely of those with one nonclosed translated tail, whose sum with itself adds just its largest missing integer.
+
+Indeed the exceptional tail of the construction is $\{0\}\cup(b+T)$. Any new sum is $2b+t$ with $t\in T$. If $t>0$ then $b+t\in T$, and the only missing sum is $2b$. Later tails are closed because $T$ is Arf.
+
+Conversely let the exceptional tail be $\Gamma_i=\{0\}\cup(b+T)$ with $b=\delta_{i+1}$ and $T=\Gamma_{i+1}$. Then $T$ is Arf and $b\notin T$, since $b\in T$ would give closure. The missing sum $2b$ is the largest gap of $\Gamma_i$, so $b$ is the largest gap of $T$. By jump ordering $b$ is at least the multiplicity of $T$, ruling out an ordinary core. Closure of $\Gamma_{i-1}$ forces $m=\delta_i\in\Gamma_i$ and $m+\Gamma_i\subseteq\Gamma_i$. Thus $m\ne b$, whence $m=b+q$ for some positive $q\in T$. Each earlier closed tail is recovered by an allowed step.
+
+\subhead{Examples}
+Take $T=\langle2,5\rangle$, $b=3$, $q=2$. Use $n=5$ at each further step. The following losses are for $u=1$.
+\begin{equation}
+\begin{array}{c|rr|l}
+ i&U&L_\Gamma&R(r;1,x)-C_\Gamma(x)\\ \hline
+ 1&60&57&x^{15}(1+x+x^2)\\
+ 2&216&212&x^{23}(1+x+x^2+x^3)\\
+ 3&560&555&x^{31}(1+x+x^2+x^3+x^4)
+\end{array}
+\end{equation}
+
+At $i=1$ the semigroup is $\langle5,8,12,14\rangle$. Here $r=(4,2,1,1)$ and the two smaller partitions are $(2,2,1,1)$ and $(2,2,1)$. Evaluating (6) on these partitions gives the first line of (20).
+\sect{A positive series at mixed gaps}
+
+Reset notation. Fix coprime positive $M,H$ and an integer $p\ge2$ with
+\begin{equation}
+ q=(M-p-1)H-2M>\max(M,H),\qquad F=(M-1)(H-1).
+\end{equation}
+Thus $M\ge p+3$ and $H\ge4$. Put $\Gamma=\langle M,H,q\rangle$, $\mathcal A=\mathcal C_{\langle M,H\rangle}$, using degree $M$ in (1) as allowed by [2, Theorem 1]. In $\mathcal A[T]$ use $\partial=d/dT$ and define
+\begin{equation}
+\begin{aligned}
+ I(v)&=\{P:PZ^{v/M}\in\mathcal A[T]\},\quad
+ J=I(q+H)\cap I(q+M),\\
+ B_r&=\mathcal A[T]/I(F-1-M-rH)\quad(1\le r\le p),\\
+ E&=\mathcal A[T]/J,\qquad Q_1=J/\partial I(q).
+\end{aligned}
+\end{equation}
+Here $B_p$ uses $I(q)$. Write $G$ for the image of $\mathcal A$ in $B_p$ and $W$ for the kernel of the surjective differentiation $B_p\to E$. Use $G_{h,r}=\genfrac{[}{]}{0pt}{}{h+r}{r}_x$ for a rectangle. By [2, (17), (18), (24), (46)],
+\begin{equation}
+\begin{aligned}
+ B_r(x)&=(1+x^M)G_{H,r}+\sum_{\ell=r+1}^{M-1}x^\ell G_{H-1,r},\\
+ E(x)&=B_{p-1}(x)+x^{2p}G_{H-2,p},\\
+ xQ_1(x)&=W(x)-G(x)=B_p(x)-xE(x)-G(x),\\
+ x^F C_\Gamma(x^{-1})&=\mathcal A(x)-G(x),\qquad
+ \mathcal A(x)=\prod_{j=1}^{M-1}\frac{1-x^{H+j}}{1-x^{j+1}} .
+\end{aligned}
+\end{equation}
+When $M>2p$, [2, Theorem 3] gives
+\begin{equation}
+ \dim Q_1=2\binom{H+p-2}{p-1}+\dim\mathcal C_\Gamma-L_\Gamma.
+\end{equation}
+
+\cont{Rectangles and the boundary term}
+
+For $p=3$ and $M\ge7$ the proposed series in [1, (44)] equals
+\begin{equation}
+ D_3=(x^8+x^{10})\big(G_{H-2,2}+x^4G_{H-2,1}+x^8\big).
+\end{equation}
+To see this put $X=x^H$ and multiply the parenthesis by $(1-x)(1-x^2)$. The result is
+\begin{equation}
+ (1-X/x)(1-X)+x^4(1-X/x)(1-x^2)+x^8(1-x)(1-x^2).
+\end{equation}
+Multiplication by $x^8+x^{10}$ gives exactly the three coefficients of $1,X,X^2$ in the numerator there.
+
+At $M=6$, (21) implies $H\ge13$ and $H$ is odd. The proposed correction to $D_3$ has the following positive form. Pair entries in order.
+\begin{equation}
+\begin{aligned}
+ \alpha&=(16,18,18,20,20,22,17,19,21),\\
+ \beta&=(11,13,15,15,17,17,14,14,16),\\
+ D_{\rm bd}&=\sum_{j=1}^9 x^{\alpha_j}
+ \sum_{r=0}^{(H+\beta_j-\alpha_j)/2-1} x^{2r}.
+\end{aligned}
+\end{equation}
+Indeed $(1-x^2)D_{\rm bd}=\sum_j(x^{\alpha_j}-Xx^{\beta_j})$ is $V$ of [1, (44)]. Each length is a positive integer. Their sum is $3(3H-13)/2$. The oddness hypothesis ensures the matching parities. The correction arises here by rewriting the proposed expression. Its equality to the actual discrepancy for the entire boundary remains conjectural.
+
+\cont{A proposal for larger indices}
+
+For $p\ge2$ and $M>2p$ we propose $Q_1(x)=D_p$, where
+\begin{equation}
+ D_p=(x^{2p+2}+x^{2p+4})\sum_{r=0}^{p-1}x^{4r}G_{H-2,p-1-r}.
+\end{equation}
+This gives [4, Theorem 1] at $p=2$ and (25) at $p=3$. Pascal summation gives the value at one. The largest exponent in term $r$ is $(p-1)H+6+r(6-H)$ and its coefficient is one. Thus
+\begin{equation}
+\begin{aligned}
+ D_p(1)&=2\binom{H+p-2}{p-1},\\
+ \deg D_p&=\max\{6p,(p-1)H+6\},\\
+ [x^{\deg D_p}]D_p&=\begin{cases}p&H=6,\\1&H\ne6.\end{cases}
+\end{aligned}
+\end{equation}
+
+Consequently the coefficientwise inequality $Q_1(x)\preceq D_p$ would suffice for equality. By (24) even one strict inequality would force $\dim\mathcal C_\Gamma<L_\Gamma$. This observation converts lower bounds for centered ranks into exact graded statements.
+
+\panel{There are two separate steps. One must obtain sufficiently many independent centered classes at low weights. One must then rule out the return of a cokernel at larger weights. The next section gives a propagation argument for the second step.}
+
+\sect{A finite test by multiplication}
+
+Use $a=H/M$, $c=M/H$, $n=H-1$ and $K_r=r(H+1)$. We first give the result for a general candidate polynomial $D$.
+\begin{theorem}
+Suppose (21) holds, $M>2p$, $M\ge K_p+2$, and $D$ has nonnegative integer coefficients and value $2\binom{H+p-2}{p-1}$ at one. Put $J_0=\max(K_p+1,\deg D+3)$. If $J_0\le M$, the following finite test suffices for $Q_1(x)=D(x)$ and flatness:
+\begin{equation}
+ \dim G_k\ge [x^k]\big(B_p(x)-xE(x)-xD(x)\big)
+ \quad(0\le k\le J_0).
+\end{equation}
+\end{theorem}
+For fixed $p,H,D$ these ranks involve only bounded weights as $M$ grows. They can be tested over the rational function field in $a$ and at the finitely many admissible zeros of the nonzero minors used. In this range the right side is independent of $M$, including $k=M$ where the endpoint contributes the same constant as an interior term.
+
+\subhead{Raw coefficients}
+For $r=p,p-1$ use independent nodes $u_1,\ldots,u_r,v$ of weight one. Write
+\begin{equation}
+\begin{aligned}
+ U_r(z)&=\prod_{\nu=1}^r(1-u_\nu z),\qquad
+ b(z)=U_r(z)(1-vz)^c=\sum b_jz^j,\\
+ R(z)&=b(z)^a=U_r(z)^a(1-vz)=\sum R_jz^j.
+\end{aligned}
+\end{equation}
+Let $\mathcal P_r$ be generated by all $b_j$, equivalently all $R_j$. By the node presentation in the proof of [3, Theorem 3] the quotient by $R_{j>H}$ and $b_{j>M}$ is $B_r$. Write $\overline B_r$ when only $R_{j>H}$ is imposed.
+
+\cont{Evaluation at the exceptional node}
+
+For the fixed exponent $a$ put
+\begin{equation}
+ F_j=[z^j]U_r(z)^a,\qquad
+ A_{h,r}=K[u_1,\ldots,u_r]^{\mathfrak S_r}/(F_j:j>h).
+\end{equation}
+Its series is $G_{h,r}$. Logarithmic differentiation shows that the first $r$ relations imply all the rest. They are parameters since at a common zero every root multiplicity of $U_r$ would be divisible by $M>r$. This also proves that the highest weight is $hr$.
+
+\subhead{A homogeneous evaluation map}
+For each $k$, evaluating $v=1$ maps $(\overline B_r)_k$ to $A_{n,r}$ because $R_j=F_j-vF_{j-1}$. This linear map is onto for $k\ge K_r$. Indeed let $\Delta=\prod_\nu(v-u_\nu)$. The ambient symmetric ring is $K[b_1,\ldots,b_r,v]$ by triangular inversion. Holding $b_1,\ldots,b_r$ fixed gives [3, (32)]
+\begin{equation}
+ \partial_v b(z)=-c\Delta z^{r+1}(1-vz)^{c-1}.
+\end{equation}
+Since $c$ is nonintegral, integration identifies $\mathcal P_r$ with all polynomials whose $v$ derivative is divisible by $\Delta$. In particular it contains $\Delta^2$ times the ambient ring.
+
+\subhead{Surjectivity in large weights}
+After evaluation, $\Delta^2$ has constant term one and is a unit. Every basis monomial of the rectangle has weight at most $rn$. Multiply it by $\Delta^2$ and enough powers of $v$ to reach $k$. Every image can be spanned in this fashion since $rn+2r=K_r$.
+
+\cont{Stabilization with one tail imposed}
+
+We prove that evaluation is bijective for $k\ge K_r$ if $M\ge K_r+2$. Filter by the images of elements of $v$-order at least $\ell$. By (33) the positive layers before imposing the $H$ tail are free over $K[b_1,\ldots,b_r]$, with generator the leading term of $b_{r+\ell}$, proportional to $b_r v^\ell$. Indeed the free basis is $1,b_{r+1},b_{r+2},\ldots$ by integration and these orders are distinct.
+
+The zero layer has series $G_{H,r}$. In positive order the tail imposes at least the relations of $A_{H,r}$ on the generator. In the recurrence
+\begin{equation}
+ j R_j=\sum_{h=1}^j ((1+a)h-j)b_h R_{j-h}
+\end{equation}
+take $j=H+r+\ell$. Terms before $h=r+\ell$ contain the tail, and later terms have higher order. Thus $(a(r+\ell)-H)b_{r+\ell}R_H$ vanishes in the layer. Except at $\ell=M-r$ this adds the relation $F_H$. As the filtration is finite in each weight, we obtain
+\begin{equation}
+ \overline B_r(x)\preceq G_{H,r}+\frac{x^{r+1}}{1-x}G_{n,r}
+                  +x^{M+H}G_{H,r-1}.
+\end{equation}
+Here $G_{H,r}-G_{n,r}=x^H G_{H,r-1}$. For $K_r\le k<M+H$, the first and last terms contribute zero. The middle term contributes the whole dimension of $A_{n,r}$ since $k-r-1\ge rn$. Thus evaluation is bijective in this interval.
+
+The centered second power sum $P_2$ with masses $a$ at each $u_\nu$, one at $v$ and $H-1-ra$ at zero evaluates to a unit with constant $n/H$. It induces isomorphisms for $H$ successive input weights starting at $K_r$, since $K_r+H+1<M+H$.
+
+\cont{Differentiating before the final cut}
+
+The algebra $\overline B_r$ is generated by $R_1,\ldots,R_H$. Thus after $H$ consecutive zero components of $\overline B_r/(P_2)$ all later components vanish. Surjectivity of multiplication persists. Evaluation supplies the lower dimension bound in both parities, proving bijectivity at every $k\ge K_r$.
+
+\subhead{Translation and primitives}
+On the free moment ring write $T_0=H$, $T_j=a\sum u_\nu^j+v^j$ under substitution for $j>0$, and $R(z)=\exp(-\sum_{j\ge1}T_j z^j/j)$. The derivative $\delta T_j=jT_{j-1}$ differs at most by a sign from translation differentiation in (22). The centered moments $P_j$ are
+\begin{equation}
+ P_j=\sum_{l=0}^j\binom jl(-T_1/H)^{j-l}T_l.
+\end{equation}
+They are fixed by translation. The free ring is polynomial in the mean and $P_j$, $j\ge2$. For a series $S=R$ or $b$ of total mass $d=H$ or $M$, translation by $w$ acts as $(1-wz)^dS(z/(1-wz))$. Hence the ideal of coefficients above $d$ is generated equally by its centered tail, by triangular inversion. It is stable under $\delta$ and admits primitives in itself by integration in the mean.
+
+\subhead{The joint target}
+Let $\overline E$ be the joint image on the branches $u_p=0$ and $v=0$ with the $H$ tail imposed separately on each. These give $\overline B_{p-1}$ and $A_{H,p}$. By [2, Section 4, (19)--(21)] imposing both tails on each branch gives the joint image $E$. The projection $\overline E\to\overline B_{p-1}$ is an isomorphism in weights above $pH$ because its kernel embeds in $A_{H,p}$.
+
+\cont{Lifting the kernel and proving the test}
+
+The derivative gives a surjection $\overline B_p\to\overline E$ of degree $-1$. On $u_p=0$ give the other nodes velocity one and $u_p$ velocity $M-p+1-c$. On $v=0$ give the $u_\nu$ velocity one and $v$ velocity $a(M-p)$. These choices realize $\delta$ on all $T_j$, including $T_1$. Thus raw identities differentiate to zero on both branches. Tail stability and free integration give the assertion.
+
+Put $\overline W=\ker\delta$ for this map, and let $\overline G$ be the image of the centered polynomials. There is a surjection
+\begin{equation}
+ \overline W/\overline G\longrightarrow W/G .
+\end{equation}
+Indeed the kernel of $\overline E\to E$ is generated by the $b_j$ for $j>M$. On the pure branch $b(z)=U_p(z)$ has degree at most $p<M$, so all these coefficients vanish. On the mixed branch they generate the new ideal. As the joint image projects onto that branch, every multiplier there lifts, and multiplying its lift by $b_j$ leaves the pure component zero. Thus a lift of any element of $W$ has derivative represented by a free $M$-tail element. Subtract a primitive in the same ideal to obtain a lift in $\overline W$. Centering commutes with this map. Through weight $M$ the two quotients agree because the new tail starts later.
+
+For $k\ge K_p+2$, multiplication by $P_2$ carries $\overline W_{k-2}$ onto $\overline W_k$. Divide in $\overline B_p$ using bijectivity. The derivative of the preimage is zero by injectivity on $\overline E_{k-3}$ since $k-3>pH$ for $p\ge2$. This multiplication preserves the centered image. By (30) the last two tested components of $\overline W/\overline G$ vanish, hence so do all subsequent ones. From (37) we obtain $Q_1\preceq D$. Equation (24) proves Theorem 2. \finish
+\sect{Three infinite ranges at index pair (1,3)}
+
+\begin{theorem}
+Under (21), if $p=3$ and $H\in\{4,5,6\}$, then
+\begin{equation}
+\boxed{\begin{aligned}
+ Q_1(x)&=(x^8+x^{10})(G_{H-2,2}+x^4G_{H-2,1}+x^8),\\
+ x^F C_\Gamma(x^{-1})&=\mathcal A(x)-B_3(x)+xE(x)+xQ_1(x).
+\end{aligned}}
+\end{equation}
+The deformation is flat and $\dim Q_1=H(H+1)$. Its highest weight is 18, with multiplicity one for $H=4,5$ and three for $H=6$.
+\end{theorem}
+
+Here $M>6$ throughout. We give a computer-assisted proof. For the symbolic part take $M\ge4H+4$. Then $J_0=21,21,22$ respectively. For $H=4$ the first allowed $M$ in this range is 21. Thus all hypotheses concerning the weights in Theorem 2 hold. The slightly larger threshold leaves a separate finite check overlapping the reach of that theorem.
+
+\subhead{Lower bounds for the ranks}
+Apply evaluation at $v=1$ in $A_{n,3}$ at every weight, even before the stable range. This is a test on a single homogeneous component. The $M$ tail has no effect there since $k\le M$. Evaluation can only decrease rank. We need no injectivity assertion at low weights.
+
+Write $U_3(z)=1+e_1z+e_2z^2+e_3z^3$. Use all monomials in the $e_j$ of weight at most $3n$, the top of the rectangle. Entries above it may be discarded by homogeneity. Append the relations $F_H,F_{H+1},F_{H+2}$ times all monomials staying within that bound. The dimension of their span is the number of columns minus $\binom{H+2}3$ by (32).
+
+A second implementation uses the coefficients of the translated polynomial of degree $H$. Newton identities give the same graded span as the centered moments. It computes the $F_j$ by multinomial expansion. In each inner weight it constructs polynomial linear forms and checks that they annihilate every relation row identically in $a$. Applying these forms gives a matrix whose rank is a lower bound after every admissible specialization.
+
+\cont{The symbolic certificate}
+
+Use $a$ as an indeterminate. Generate $j!F_j$ by (34) with $b_h=e_h$ for $h\le3$, zero later, and $R_j=F_j$. For $j>0$ put $T_j=1+a\sum u_\nu^j$, with ordinary power sums from Newton's identities. Use the rows given by all products of $H^jP_j$ from (36), indexed by nondecreasing partitions of $k$ with parts from 2 to $H$. The constant row occurs at zero. Subtract the relation rank from the joint rank.
+
+The program \texttt{strip207.py} uses integer polynomials. Order columns by $(l+2i+3j,-j,-i)$ for $e_1^l e_2^i e_3^j$. In the first nonempty column take a pivot $A$ of smallest degree, breaking ties by row support size then position. With target entry $B$ use the row operation
+\begin{equation}
+ h\longmapsto (A/g)h-(B/g)h_{\rm piv},\qquad g=\gcd(A,B).
+\end{equation}
+Divide each nonzero resulting row by the gcd of its entries. For every nonconstant pivot and normalizing divisor $f$, take the integer roots of $M^{\deg f}f(H/M)$. None is admissible in the symbolic range. This also protects $A/g$, which divides $A$. The order and integer content do not require a choice of signs for the roots.
+
+Here are the projected ranks starting at weight 16. The program checks (30) from weight zero. The sums of the numbers of distinct nonconstant polynomials recorded per matrix are 637, 1338 and 2893 respectively.
+\begin{equation}
+\begin{array}{c|rrrrrrr}
+ H\backslash k&16&17&18&19&20&21&22\\ \hline
+ 4&9&8&10&9&10&10&\text{--}\\
+ 5&16&17&19&19&20&20&\text{--}\\
+ 6&25&26&32&31&35&35&35
+\end{array}
+\end{equation}
+
+As a separate check, \texttt{minors207.py} selects a minor $V(a)$ of the required order in the matrix of linear forms applied to the centered products. It interpolates the determinant over the integers using the sum of column degree maxima as a degree bound. Set $M=4H+4+s$. In each of 64 cases all coefficients of $M^{\deg V}V(H/M)$ in $s$ have the same strict sign. Thus the minor never vanishes for $s\ge0$. The three remaining bounds are zero at $k=1$.
+
+\cont{The finite part of the proof}
+
+All 67 ranks in the preceding computation equal the required lower bounds. Theorem 2 now applies. The following are all admissible $M<4H+4$. The final two columns count coefficients of $C_\Gamma$ starting at zero and stable sets, summed over the row.
+\begin{equation}
+\begin{array}{c|l|rr}
+ H&M&\#&\sum L_\Gamma\\ \hline
+ 4&17,19&72&390\\
+ 5&11,12,13,14,16,17,18,19,21,22,23&535&13260\\
+ 6&11,13,17,19,23,25&420&50736
+\end{array}
+\end{equation}
+
+The program \texttt{finite207.py} computes coefficientwise upper bounds directly from (1) with $m=\min(M,H)$. For each other generator $d$ require a monic $P_d$ of degree $d$ satisfying $d Z'P_d-m ZP'_d=0$. Coefficients through weight $d$ determine $P_d$ by division by $mw$ up to sign at weight $w$. The remaining coefficients are relations. In characteristic zero these equations are equivalent to (1) by uniqueness of the monic expansion.
+
+In each weight multiply previous spanning monomials by the generators $u_j$, identify literal coincidences and impose commutation of the last two multiplications on prior spanning sets. Also impose the new coefficient equations. All imposed rows are valid relations, so retaining nonpivot columns suffices for an upper bound. A block of $m$ zero components ends the calculation. The pivots $mw$ are units modulo 65521. Reduction cannot increase the rank of the full defining matrices. Thus the modular bounds are valid in characteristic zero. Their sum equals $L_\Gamma$ from (23)--(24) in every case, and their reversals give (38). This proves the finite part and completes Theorem 3. \finish
+\sect{A weight bound independent of M}
+
+\begin{theorem}
+For all parameters in (21), without assuming flatness,
+\begin{equation}
+ (Q_1)_s=0\qquad\text{if}\qquad
+ s>K_*:=2\left\lfloor\frac{3p(H-1)}2\right\rfloor .
+\end{equation}
+\end{theorem}
+
+We construct independent centered elements at large weights. In $A_{n,p}$ give the $u_i$ mass $a$ and the origin mass $n-ap$. Put $Y=a\sum u_i/n$ and denote the corresponding centered moments by $I_j$ locally. The subalgebra $D$ they generate has
+\begin{equation}
+ D(x)=G_{n,p}-xG_{n,p-1},\qquad
+ \dim D=\binom{H+p-2}{p}.
+\end{equation}
+It suffices to use $I_2,\ldots,I_n$ since $U_p^a$ has degree at most $n$ in this quotient. Centering it preserves the degree bound, and Newton identities eliminate the remaining moments.
+
+To prove (43), first omit the tail. Set $d=n/a-p=M-c-p$, positive by (21) and nonintegral. Take nodes $x_i$ of mass one and $\xi$ of mass $d$. Apply (33) with $c$ replaced by $d$. For a symmetric polynomial $f$ in $u_i=x_i-\xi$, membership in the resulting raw ring is equivalent to
+\begin{equation}
+ \mathcal L f=\left.\left(\sum_{i<p}\partial_{u_i}+
+ (1+d)\partial_{u_p}\right)f\right|_{u_p=0}=0 .
+\end{equation}
+On $x_p=\xi$ give $\xi$ velocity one and $x_p$ velocity $-d$, keeping other nodes fixed. The coefficients are stationary, so this realizes the derivative in (33), giving $-\mathcal L f$ there. Symmetry covers every collision hyperplane and divisibility by their product follows.
+
+\cont{The inner centered image}
+
+A translation-invariant element of that raw ring can be expressed by evaluating its representing polynomial at centered positions. Newton identities then express it in the $I_j$, since rescaling all masses by $a$ leaves the mean fixed. Conversely these moments satisfy (44). This identifies the kernel before imposing the tail.
+
+More explicitly, $\mathcal L$ realizes the free derivative with total mass $n$ on moments $T_j=a\sum u_i^j$, followed by setting $u_p=0$. This is checked on each moment, including $a(p+d)=n$ for the first. The raw moments generate every symmetric polynomial and free integration gives surjectivity. The derivative respects the degree-$n$ tail by the argument after (36). If a lift has derivative zero in $A_{n,p-1}$, its uncut derivative is in the target tail ideal. Lift that derivative to the free tail ideal and take a primitive there. Subtract its source image. The new representative is in the uncut kernel. This proves (43).
+
+\subhead{Restoring the node of mass one}
+In the rectangle put $t=1-Y$, a unit. After adjoining $v=1$ the centered moments of total mass $H$ are
+\begin{equation}
+\begin{aligned}
+ P_l&=A_l t^l+\sum_{i=2}^l\binom li(-t/H)^{l-i}I_i,\\
+ A_l&=(n^l+n(-1)^l)/H^l .
+\end{aligned}
+\end{equation}
+The extra node has centered position $nt/H$ and the inner cluster shifts by $-t/H$. In particular $P_2,P_3$ are units here. We distinguish weight in the original homogeneous polynomials from inner degree in the $u_i$ after evaluation.
+
+\cont{Lifting initial terms at controlled weight}
+
+We claim that for $2\le j\le n$ a homogeneous polynomial in $P_2,\ldots,P_{j+1}$ of weight $d_j=2\lfloor3j/2\rfloor$ evaluates to $I_j$ modulo inner degrees above $j$.
+
+Treat $t$ and $\zeta_i=I_i/t^i$ as independent symbols, giving $\zeta_i$ weight $i$. In (45) write $P_l=t^l B_l(\zeta)$. At $t=1,\zeta=0$ the binomial identity
+\begin{equation}
+ \partial_t P_l=\frac nH\sum_{i=2}^l i\,\partial_{\zeta_i} P_l
+\end{equation}
+follows from $l((1-1/H)^{l-1}-(-1/H)^{l-1})$ for the sum. The Jacobian of $P_2,\ldots,P_{j+1}$ in $\zeta_2,\ldots,\zeta_{j+1}$ is unit lower triangular. Replacing the last column by the $t$ derivative gives determinant $(j+1)n/H$.
+
+For $3\le l\le j+1$ form the ratios
+\begin{equation}
+ Z_l=\begin{cases}
+ P_l/P_2^{l/2}& l\text{ even},\\
+ P_lP_3/P_2^{(l+3)/2}& l\text{ odd}.
+ \end{cases}
+\end{equation}
+The change to $P_2,Z_3,\ldots,Z_{j+1}$ has triangular invertible derivative since $P_2,P_3$ are units and the characteristic is zero. Each $Z_l$ is independent of $t$, and $\partial_tP_2\ne0$ there. Hence the Jacobian of the ratios in $\zeta_2,\ldots,\zeta_j$ is invertible.
+
+\cont{Clearing denominators and filling both parities}
+
+Choose a linear combination of the ratios minus their constant terms with linear part $\zeta_j$ modulo $\zeta_{j+1}$. Remaining terms of weight at most $j$ are nonlinear in lower indices. Cancel these in increasing weight by products of ratios already constructed for smaller indices, each agreeing with $\zeta_i$ through weight $i$. Only finitely many terms enter. For a monomial with multiplicities $m_i$ this numerator weight is $\sum m_i d_i\le3\sum i m_i\le3j$. It is even, hence at most $d_j$. The original ratios have numerator weight at most $j+4\le d_j$. Thus $P_2^{d_j/2}$ clears all denominators with homogeneous numerator of weight $d_j$. After substitution its degree-$j$ term is $A_2^{d_j/2}I_j$ with lower terms zero. Rescaling proves the claim.
+
+Choose a homogeneous basis of $D$ consisting of monomials in the $I_j$, each of inner weight at most $pn$. Multiply the lifts. Their weights are even and at most $K_*$. Multiplication by $P_2$ or $P_3$ preserves each initial term up to nonzero scalar. Thus in every even weight $k\ge K_*$ and odd weight $k\ge K_*+3$ there are at least $\dim D$ independent centered classes, by taking the lowest inner degree in a putative dependence.
+
+If $M\ge K_p+2$, then for $k\ge K_p+1$ the evaluation and derivative results of Section 5 give
+\begin{equation}
+ \dim\overline W_k=\binom{H+p-1}{p}-\binom{H+p-2}{p-1}=\dim D.
+\end{equation}
+As $K_*\ge K_p+1$, the lifted classes fill these weights in the indicated parities. Equations (37) and (23) give (42). Otherwise the top of $B_p$ gives $\deg Q_1\le M+pH-1\le2pH+p$. This is at most $K_*$ except possibly for $H=4$ and odd $p$. There $M$ is odd so $M\le5p$, giving $9p-1=K_*$ as bound. \finish
+
+The shift $xQ_1$ in (23) explains why the possibly unfilled odd weight $K_*+1$ does not affect (42). The numerical bound here is uniform in $M$. Even for $p=3$ it can be far from sharp. For example at $H=6$ it gives 44 whereas Theorem 3 gives 18.
+\sect{Additional checks and scope}
+
+Theorem 1 has a counting proof. The program \texttt{family207.py} also tests (16) for the 64 Arf cores of genus one through nine. From 55 nonordinary cores it constructs 376 examples including prefixes through $i=5$. Direct counts of antichains agree in 7,583 coefficients of $P_\Gamma(y)/y$. In 17 examples with $L_\Gamma<5000$ it checks 608 weight coefficients by the modular method of Section 6.
+
+The program \texttt{ideal207.py} instead forms the defining relations of (4) and the extra relations of Section 2 explicitly. For each bidegree with a relevant multiple it computes the rational ranks before and after adjoining those multiples. The five profiles in the log give losses $3,4,5,27,12$. These include all entries of (20).
+
+The program \texttt{positive207.py} checks the identities with $X$ independent and the parity restriction in (27). For $4\le p,H\le8$ choose the smallest admissible $M>2p$ for each pair, keeping $L_\Gamma\le1600$. The program \texttt{rectangles207.py} checks 18 triples with 13,366 stable classes, 786 coefficients of the simultaneous quotient and 644 coefficients of $Q_1$. All agree with (28).
+
+The program \texttt{cross207.py} counts stable sets by their least representatives modulo $H$. It recovers 64,386 classes in (41) and 13,366 in the higher-index tests. Among the 18 non-Arf semigroups with nonincreasing jumps through genus 14, exactly ten meet the intrinsic criterion in Section 3.
+
+For $2\le p\le4$ and $4\le H\le6$, take the first admissible $M\ge K_p+2$. Using translated coefficients modulo 65521, \texttt{inner207.py} checks 117 coefficients of (43) and the centered ranks at $K_*$ and $K_*+3$ in all nine rectangles.
+
+\panel{The general formula (28) for $p\ge3$ remains open beyond the cases proved here. The bound (42) limits the weights but does not compute their dimensions. General flatness, the full correction at $M=6$ for $p=3$, and the balanced indices $(2,2)$ remain open here.}
+
+\cont{Reproduction and references}
+
+Use the pinned packages in \texttt{README.md}. Run from a clean extraction with assertions enabled.
+
+\verb|python -B code/replay.py --full|
+
+Of the eleven checks, the computations in \texttt{strip207.py} and \texttt{finite207.py} are part of the proof of Theorem 3. The other calculations are supplementary. The arguments use prior results as cited. Independent peer review and a comprehensive priority search are pending.
+
+\subhead{Series repository}
+\url{https://github.com/Koji-Okino/GST-V3}
+
+\subhead{References}
+\begingroup\small\linespread{1.12}\selectfont\raggedright
+[1] Okino, K. (2027). Generative Structural Theory v3.206 — Flatness for Arf Semigroups, Sharp Weight Bounds and Centered Fourth Powers. SD Lab LLC. \bref{10.5281/zenodo.25828103}\par\smallskip
+[2] Okino, K. (2027). Generative Structural Theory v3.205 — Stable Sets, Polynomial Deformations and a Boundary Correction for First Differentiation. SD Lab LLC. \bref{10.5281/zenodo.25820738}\par\smallskip
+[3] Okino, K. (2026). Generative Structural Theory v3.189 — The Fifth Laurent Coefficient, Mixed Multiplier Ideals and Quartic Interpolation. SD Lab LLC. \bref{10.5281/zenodo.25757894}\par\smallskip
+[4] Okino, K. (2027). Generative Structural Theory v3.204 — First Differentiation and Simultaneous Polynomial Powers at Mixed Gaps of Index Sum Three. SD Lab LLC. \bref{10.5281/zenodo.25820721}\par\smallskip
+[5] Feigin, B., and Feigin, E. (2002). Q-characters of the tensor products. arXiv:math/0201111. \url{https://doi.org/10.48550/arXiv.math/0201111}\par\smallskip
+\endgroup
+\end{document}
