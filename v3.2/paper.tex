@@ -1,0 +1,212 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,graphicx}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}
+\definecolor{rust}{HTML}{AB461C}\definecolor{fog}{HTML}{EFF5F5}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.2 — Recovering Local Observation Histories from a Global Snapshot},pdfauthor={Koji Okino},pdfkeywords={Graph rewiring, local observation, inverse problems, exact counting, zero-error coding, side information},pdfsubject={DOI 10.5281/zenodo.25053272; research draft 01}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.2}
+\rhead{\sffamily\small\color{ink}RESEARCH DRAFT\enspace 01}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 11 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5.2pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+\setlength\emergencystretch{1.6em}
+\newcommand{\heading}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\lab}[1]{\par\smallskip\key{#1}\enspace}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dgt}[1]{\texttt{#1}}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{https://doi.org/#1}}}
+\linespread{1.105}
+\newcommand{\one}{\star}
+\newcommand{\srca}{\hyperlink{ref30}{[1]}}
+\newcommand{\srcb}{\hyperlink{ref31}{[2]}}
+\newcommand{\srcc}{\hyperlink{refwit}{[3]}}
+\begin{document}
+\pdfbookmark[1]{Overview}{overview}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.2\par}
+{\sffamily\bfseries\color{ink}\fontsize{24}{27}\selectfont\raggedright Recovering Local Observation Histories\\from a Global Snapshot\par}
+\vspace{4pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}
+{\par\small\sffamily DOI\enspace\href{https://doi.org/10.5281/zenodo.25053272}{10.5281/zenodo.25053272}\par}
+
+\lab{Abstract.} Suppose the state of an entire rewiring graph is available at a known update. Which local histories could have preceded it, and how many initial graphs realize each history? We answer both questions for the separated inputs and radius-31 observer of GST v3.1. An unfinished encounter retains its timing. Completed timings form a weakly increasing prefix whose feasible values can be counted for each first gap. This gives every nonzero entry in the table relating histories to snapshots at any update $t\ge30$.
+
+On the 120-column ring, 187 initial graph classes produce 47 histories and eight global graph classes at update 98. Only 82 of the $47\cdot8=376$ pairs occur. The same two-packet snapshot can accompany 23 different histories. A three-packet snapshot can accompany seven, with initial-class multiplicities $7,6,5,4,3,2,1$.
+
+\panel{\key{What must an observer keep?} An encoder sees only the local history and saves one symbol. A decoder gets that symbol, the ring size, the update and the whole unlabelled graph. At update 98, 23 symbols suffice to recover the history for every one of the 187 inputs, and 22 cannot suffice. The corresponding fixed-length binary cost is five bits.}
+
+\begin{center}
+\begin{tikzpicture}[x=.267cm,y=.30cm,font=\sffamily\scriptsize,text=ink]
+\definecolor{weight1}{HTML}{BCDFD8}\definecolor{weight2}{HTML}{94D0C3}
+\definecolor{weight3}{HTML}{6CBAAD}\definecolor{weight4}{HTML}{47A495}
+\definecolor{weight5}{HTML}{298F81}\definecolor{weight6}{HTML}{11776C}\definecolor{weight7}{HTML}{005D56}
+\input{incidence_figure.tex}
+\draw[step=1,ink!20,line width=.13pt] (0,0) grid (47,8);
+\foreach \x in {1,24}{\draw[ink!65,line width=.4pt] (\x,0)--(\x,8);}
+\node[anchor=east] at (-.4,9){Lane word};
+\node at (.5,9){$\star$};
+\node at (12.5,9){Equal first lanes};
+\node at (35.5,9){Different first lanes};
+\foreach \x/\lab in {1.5/44,7.5/56,23.5/88,24.5/44,30.5/56,46.5/88}{
+  \draw[ink!60] (\x,0)--(\x,-.3);}
+\foreach \x/\lab in {1.5/44,7.5/56,30.5/56,46.5/88}{\node at (\x,-.95){\lab};}
+\node[anchor=east,inner sep=0pt] at (23.8,-.95){88};
+\node[anchor=west,inner sep=0pt] at (24.2,-.95){44};
+\node[anchor=east] at (-.4,-.95){First gap};
+\node[anchor=west] at (-.2,-2.5){Initial classes per pair};
+\foreach \w in {0,...,7}{\pgfmathsetmacro{\xx}{16+3.4*\w}
+  \ifnum\w>0\fill[weight\w] (\xx,-2.9) rectangle ++(1,.8);\fi
+  \draw[ink!45,line width=.25pt] (\xx,-2.9) rectangle ++(1,.8);
+  \node[anchor=west,inner sep=1pt] at (\xx+1.1,-2.5){\w};}
+\end{tikzpicture}
+\end{center}
+{\small\key{Figure 1.} The eight snapshots at update 98 against all 47 infinite histories. A coloured cell represents a possible pair. Its shade counts the initial graph classes in that cell. Lane names are canonical, and $\star$ marks one arrival.}
+
+We derive the minimum alphabet at every update and give an encoder that uses only the observed history. All claims concern the fixed model and its specified input family. Finite checks use the author-side implementation. Independent verification remains open.
+
+{\small\sffamily\color{sea}Keywords\quad graph rewiring, local observation, inverse problems, exact counting, zero-error coding, side information}
+
+\heading{The experiment and the two observations}
+The graph of GST v3.0 \srca{} is encoded by a cyclic array of $N\ge76$ octal digits. Each column has three lanes named $1,2,4$, and the digit is the sum of its active lanes. Each lane has a switch whose bit is encoded by two decorated paths between ports. The graph has $436N$ vertices. Its whole-graph isomorphisms act on arrays by rotations, reversal and a common permutation of the lanes. At each update a lane flips when two, three or four of six old bits are active. The six bits occupy the other lanes in that column and the same lane at offsets $-2,-1,1,2$. The rule acts synchronously.
+
+A record $7007007$ occupies columns $0,\ldots,6$. Packet $j$ of lane $q_j$ has pattern $707q_j$ at left end $-7-\sum_{i<j}D_i$. The other columns start at zero. Write $n$ for the packet count and $m=n-1$ for the number of gaps. We include the one-packet input. Otherwise the gaps are even, $D_1\ge44$, $D_i\ge32$ for $i\ge2$, and $\sum_{i=1}^mD_i\le U$, where
+\[
+ U=2\left\lfloor(N-31)/2\right\rfloor .
+\]
+This is the candidate family agreeing with one arrival through update 30 \srca{}\srcb{}. Each permitted gap vector and lane-word orbit gives one initial graph class.
+
+\lab{Local history.} At each update the observer gets the unlabelled induced radius-31 ball rooted at the hub in column 3. Denote the sequence through update $t$ by $H_t$ and the entire sequence by $H_\infty$. By v3.1 \srcb{}, each ball is classified by columns $-17,\ldots,23$ up to reversal and common lane permutation. One packet has label $\one$. Otherwise $H_\infty$ is labelled by $(D_1,\sigma)$ with $\sigma$ the truth value of $q_1=q_2$. Packet 2 is first detected at $D_1-13$. Through time $t$, all as-yet-undetected labels share the one-arrival trace.
+
+\lab{Global snapshot.} $G_t$ is the isomorphism class of the entire unrooted graph at the known absolute update $t\ge30$. The reconstruction theorem of v3.0 \srca{} recovers the ordered word up to lane renaming, together with the relative start of each unfinished encounter. The first packet is already complete. Completed encounters retain their word and common phase at time $t$. Conversely the word, phase and unfinished timings reconstruct the graph.
+
+\lab{The quantity to recover.} For an infinite-history label $h$ and a snapshot $g$, define
+\[
+ M_t(h,g)=\#\{\,x:H_\infty(x)=h,\ G_t(x)=g\,\}.
+\]
+Each column lists every compatible history and the number of initial classes realizing it. An entry counts each initial class once. We use no probability measure.
+
+\heading{The weighted inverse at a finite update}
+For $m\ge1$ introduce cumulative excesses and a budget by
+\[
+ \begin{gathered}D_1=44+2y_1,\qquad D_i=32+2(y_i-y_{i-1})\quad(i\ge2),\\
+ 0\le y_1\le\cdots\le y_m\le B_m,\quad B_m=\frac{U-44-32(m-1)}2.\end{gathered}
+\]
+Only $B_m\ge0$ are feasible. The encounter for packet $i+1$ starts at $\sum_{j=1}^i(D_j-10)$ and lasts 20 updates \srca{}. Its completion update is
+\[
+ T_i=a_i+2y_i,\qquad a_i=32+22i,\quad 1\le i\le m.
+\]
+Completion times increase by at least 22. At $t=T_i$ the encounter is complete.
+
+\lab{Theorem 1.} For a promised $g=G_t$, its recovered word fixes $m$ and, if $m\ge1$, $\sigma$. Let $\ell$ count completed encounters among packets $2,\ldots,n$. The graph gives the suffix $(y_{\ell+1},\ldots,y_m)$. One packet has the sole entry $M_t(\one,g)=1$. For $m\ge1$ and $\ell=0$ the sole entry has $D_1=44+2y_1$ and weight one. For $\ell\ge1$ put
+\[
+ z=\begin{cases}y_{\ell+1}&\ell<m,\\ B_m&\ell=m,\end{cases}
+ \qquad C=\min\bigl(z,\lfloor(t-a_\ell)/2\rfloor\bigr).
+\]
+The positive entries in this column are exactly
+\[
+ \boxed{\quad M_t\big((44+2d,\sigma),g\big)=
+ \binom{C-d+\ell-1}{\ell-1},\qquad 0\le d\le C.\quad}
+\]
+Thus $C+1$ histories accompany this graph and their total weight is $\binom{C+\ell}{\ell}$.
+
+\lab{Proof.} A relative start $s$ for an unfinished encounter gives absolute completion $t+s+20$ and hence its $y_i$. The missing coordinates must satisfy $0\le y_1\le\cdots\le y_\ell\le C$. The bound by $z$ joins the prefix to the suffix. The time bound is exactly $T_\ell\le t$, and increasing completion times take care of all earlier encounters. Every such prefix produces the given graph by reconstruction. Distinct prefixes give distinct initial gap vectors. Fix $y_1=d$. Choosing $\ell-1$ weakly increasing integers in $[d,C]$ gives the displayed coefficient. Counting the entire prefix directly yields the total. The known word is a single orbit.\finish
+
+\lab{Finite observations.} The column weights also apply to $H_t$ after replacing each infinite label by its observed prefix. For $\ell=0$ or one packet there is only one label in the column. For $\ell\ge1$ every compatible first gap satisfies $D_1+10=T_1\le t$. Its detection at $D_1-13$ has already occurred. All labels in the column remain distinct under truncation, although undetected labels from different columns can share a row.
+\heading{The incidence table after all encounters}
+The largest last completion for $m\ge1$ is $a_m+2B_m=U+20-10m$. The two-packet schedule $D_1=U$ attains $U+10$. At every fixed $t\ge U+10$ a snapshot is classified by its lane-word orbit. The record can alternate between phases on successive updates.
+
+\lab{Theorem 2.} At these updates the one-packet row and column meet in a single unit entry. Each other column has a word of length $m+1$ and first-pair type $\sigma$. Its entry in row $(44+2d,\tau)$ is
+\[
+ \begin{cases}
+ \displaystyle\binom{B_m-d+m-1}{m-1},&\tau=\sigma,\quad 0\le d\le B_m,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+The positive-row sets for words of a fixed type are nested as word length increases.
+
+\lab{Proof.} Take $\ell=m$ in Theorem 1. Since every feasible final encounter has completed, $C=B_m$. Increasing $m$ by one reduces $B_m$ by 16. Thus the admissible first gaps form successively shorter initial intervals. Each excess $d$ in its interval is realized by choosing all later cumulative coordinates equal to $d$.\finish
+
+\lab{Totals.} Let $W_n=(3^n+3)/6$ for $n\ge1$. This is the number of lane-word orbits. The identity fixes $3^n$ words, each of three transpositions fixes one, and neither three-cycle fixes any. Averaging these fixed-point counts gives $W_n$. Summing over $m\ge1$ with $B_m\ge0$ gives
+\[
+ \begin{aligned}
+ \#\text{snapshots}&=1+\sum_m W_{m+1},\\
+ \#\text{occupied pairs}&=1+\sum_m W_{m+1}(B_m+1),\\
+ \#\text{initial classes}&=1+\sum_m W_{m+1}\binom{B_m+m}{m}.
+ \end{aligned}
+\]
+There are $1+2(B_1+1)$ infinite histories. Both first-pair types occur at each admissible first gap with two packets. The separate term one represents the one-packet input.
+
+\lab{Example of one column.} At $N=120$ the word $(1,2,4)$ has $m=2$ and $B_2=6$. At $t=98$, a history reporting $D_1=48$ fixes $d=2$ and allows $y_2=2,\ldots,6$. The five possible second gaps are $32,34,36,38,40$. All five initial graphs produce the same observed history and the same present graph. For $D_1=56$ this column has only one initial graph.
+
+\heading{Minimum memory when the decoder has the graph}
+At a known $(N,t)$ an encoder observes only $H_t$ and sends one symbol. A decoder sees this symbol and $G_t$. It must recover the observed past $H_t$ for every input, with zero error. For this family the same data also determine the label of $H_\infty$. Ring size and update are public.
+
+\lab{Theorem 3.} The smallest alphabet has size
+\[
+ \boxed{\quad L_N(t)=1+\min\{B_1,\max(0,\lfloor(t-54)/2\rfloor)\},\qquad t\ge30.\quad}
+\]
+A fixed-length binary field requires $\lceil\log_2 L_N(t)\rceil$ bits. For $L_N(t)=1$, no field is needed.
+
+\lab{Lower bound.} At $t\ge54$, a completed two-packet word of either type has $\ell=m=1$ and $C=\min(B_1,\lfloor(t-54)/2\rfloor)$. Its $C+1$ histories have all been detected, so the encoder must distinguish them despite the common snapshot. Before 54, the elementary lower bound is one.
+
+\lab{Construction.} Write $L=L_N(t)$. Save zero if the second packet has not been detected. Otherwise save $d\bmod L$ for $d=(D_1-44)/2$. From the snapshot the decoder computes the column in Theorem 1. If there is one candidate, it knows the infinite label and its observed prefix. If there are several, they have the snapshot's common type and $0\le d\le C$. Here $B_m\le B_1$ and $a_\ell\ge54$, so $C\le L-1$. Detection has already occurred for all candidates in that column. The symbol identifies $d$ exactly. This proves both recovery claims and attains the lower bound.\finish
+
+\lab{Why 23 symbols can encode 47 histories.} At $N=120$, $B_1=22$. At update 98 the graph distinguishes the first-pair types and identifies the one-packet input. The encoder can reuse all 23 symbols for each type. The completed two-packet graph within either type realizes all 23 possible gaps, giving the matching lower bound.
+
+\lab{Relation to zero-error coding.} Witsenhausen \srcc{} relates one-shot coding with decoder side information to graph colouring. Here two distinct histories conflict if they can occur with the same snapshot. For $t\ge54$ this happens exactly when they have the same type and both excesses lie in $[0,L-1]$. The two completed two-packet words realize these two cliques. All other labels are isolated. Before 54 every snapshot has a single compatible label. For $k$ freely chosen repetitions at the same $(N,t)$, the exact alphabet is $L^k$. Componentwise symbols attain it, and choosing a snapshot with $L$ possible histories in each coordinate requires all $L^k$ symbols.
+
+\heading{The 120-column ring through time}
+The table follows all 187 initial classes. A pair is occupied if some input realizes it. The largest weight counts the initial classes in the heaviest cell. Histories are truncated at the update shown.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{rrrrrr}\toprule
+Update & Histories & Snapshots & Occupied pairs & Alphabet & Largest weight\\\midrule
+30 & 1 & 187 & 187 & 1 & 1\\
+31 & 3 & 187 & 187 & 1 & 1\\
+54 & 25 & 187 & 187 & 1 & 1\\
+56 & 27 & 155 & 187 & 2 & 1\\
+75 & 47 & 62 & 187 & 11 & 1\\
+76 & 47 & 60 & 187 & 12 & 1\\
+78 & 47 & 53 & 182 & 13 & 2\\
+88 & 47 & 18 & 82 & 18 & 7\\
+98 & 47 & 8 & 82 & 23 & 7\\
+\bottomrule\end{tabular}\end{center}
+
+At 56, gaps 44 and 46 have both completed for a two-packet word of fixed type. The same snapshot now has two different pasts. At 75 all 47 histories are distinguishable. At 76 the earliest third encounter finishes. A second schedule of the same first gap and word finishes at 78, making the first cell of weight two. By 88 all three-packet schedules have finished, and only the two-packet schedules can still merge across first-gap labels. At 98 the last two-packet schedule finishes.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lrrrr}\toprule
+Word type at 98 & Columns & Histories per column & Inputs per column & Pairs\\\midrule
+One packet       & 1 & 1  & 1  & 1\\
+Two packets      & 2 & 23 & 23 & 46\\
+Three packets    & 5 & 7  & 28 & 35\\\midrule
+Total            & 8 &    &    & 82\\\bottomrule
+\end{tabular}\end{center}
+
+Of the 82 occupied pairs, 52 have weight one. The other 30 come from the five three-packet columns, each with one cell of every weight from two to seven. Given both the past and the present graph, exactly 52 of the 187 initial classes can therefore be identified uniquely. The other 135 belong to cells of weight at least two. The full $47\times8$ table is included as a CSV with all zero entries displayed.
+
+\heading{Reproduction, scope and references}
+\lab{Literal-update check.} The program enumerates legal gap vectors and one representative of every lane-word orbit. It evaluates the six-bit rule on every five-column neighbourhood to build an update table. At each sampled time it groups the iterated arrays under every rotation, reversal and common lane permutation. Canonical 41-column windows accumulate into observed histories. Counts of initial classes grouped by whole-graph class and history label are compared to the columns recovered from the canonical arrays by Theorem 1. The code also checks the observed-history partition, the maximal column degree and uniqueness of the symbol within each column.
+
+\lab{Coverage.} The main run covers all 187 inputs at $N=120$ at every update from 30 through 106, inclusive. Local histories start at zero. Four other rings ($N=76,78,110,146$) are checked at selected boundary times. Twelve full adjacency graphs from the main run are constructed, renumbered and decoded. Further enumerations through seven gaps exercise long missing prefixes in 22,575 suffix columns. The CSV files give the 77-update main timeline and the complete late incidence matrix.
+
+\lab{Reproduce.} From the expanded package run \texttt{python -B check.py} with NumPy and assertions enabled. Run \texttt{python -B inverse.py} for the column of a three-packet example at update 98. Given a promised snapshot as cyclic octal digits and its update, use \texttt{--snapshot} and \texttt{--time}. The inverse program uses Python's standard library.
+
+\lab{Scope.} The proofs use the encounter dynamics and whole-graph reconstruction of v3.0 and the rooted-history classification of v3.1. The arbitrary-$N$ and infinite-history claims rest on these premises and the proofs above. The 12 adjacency checks sample the whole-graph decoding path. The trajectory checks use the established array representation. The analysis assumes a known absolute time, the specified separated family and a fixed observer. Verification at draft 01 is author-side.
+
+\par\smallskip\key{References}\par
+{\small\raggedright
+\hypertarget{ref30}{[1]} Okino, K. (2026). Generative Structural Theory v3.0 --- Predicting Global States from Local Observations in a Rewiring Graph. SD Lab LLC. \href{https://doi.org/10.5281/zenodo.25053174}{DOI 10.5281/zenodo.25053174}\par
+\hypertarget{ref31}{[2]} Okino, K. (2026). Generative Structural Theory v3.1 --- Persistent Global Ambiguity under Local Observation. SD Lab LLC. \href{https://doi.org/10.5281/zenodo.25053238}{DOI 10.5281/zenodo.25053238}\par
+\hypertarget{refwit}{[3]} Witsenhausen, H. (1976). The zero-error side information problem and chromatic numbers (Corresp.). \emph{IEEE Transactions on Information Theory}, 22(5), 592--593. \doi{10.1109/TIT.1976.1055607}\par}
+\end{document}

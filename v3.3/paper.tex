@@ -1,0 +1,176 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,graphicx}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}
+\definecolor{rust}{HTML}{AB461C}\definecolor{fog}{HTML}{EFF5F5}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.3 — One Global Checkpoint for Recovering the Initial Graph},pdfauthor={Koji Okino},pdfkeywords={Graph rewiring, Initial-state reconstruction, Local observation, Checkpointing, Zero-error coding, Side information},pdfsubject={DOI 10.5281/zenodo.25053307; research draft 01}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.3}
+\rhead{\sffamily\small\color{ink}RESEARCH DRAFT\enspace 01}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 11 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5.2pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+\setlength\emergencystretch{1.6em}
+\newcommand{\heading}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\lab}[1]{\par\smallskip\key{#1}\enspace}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{https://doi.org/#1}}}
+\linespread{1.105}
+\newcommand{\srca}{\hyperlink{ref30}{[1]}}
+\newcommand{\srcb}{\hyperlink{ref31}{[2]}}
+
+\newcommand{\srcd}{\hyperlink{ref32}{[3]}}
+\newcommand{\coding}{\hyperlink{refwit}{[4]}}
+\newcommand{\subhead}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\pagename}[1]{\heading{#1}}
+\begin{document}
+\pdfbookmark[1]{Overview}{overview}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.3\par}
+{\sffamily\bfseries\color{ink}\fontsize{24}{27}\selectfont\raggedright One Global Checkpoint for Recovering\\the Initial Graph\par}
+\vspace{4pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}
+{\par\small\sffamily DOI\enspace\href{https://doi.org/10.5281/zenodo.25053307}{10.5281/zenodo.25053307}\par}
+
+\lab{Abstract.} An observer has the complete local history and the current unlabelled graph. We ask how late one earlier global measurement can be made while still identifying every initial graph class. We also determine how far that measurement can be compressed by an encoder with access only to the earlier graph. We work with the separated input family, radius-31 observer and known times of GST v3.2.
+
+For rings with at least 109 columns, update 77 is the last universally lossless checkpoint for a decoding time of at least 77. On smaller admissible rings, the current observations already suffice. We give the first ambiguous checkpoint of every initial class, including classes that remain identifiable indefinitely. At each feasible checkpoint, a rank of the missing timing coordinates attains the largest multiplicity in the final history--graph table. This gives the exact one-shot alphabet for every ring size and decoding time in the stated domain.
+
+\panel{\key{The 120-column ring at update 98.} The current observations identify 52 of 187 initial classes uniquely. One of seven symbols recorded at update 77 recovers every class. Starting at update 78, even storing the entire checkpoint graph leaves some classes ambiguous.}
+
+\begin{center}
+\begin{tikzpicture}[x=.49cm,y=.020cm,font=\sffamily\footnotesize]
+\foreach \v in {50,100,150} {\draw[ink!16] (0,\v)--(24.3,\v);\node[anchor=east] at (-.2,\v){\v};}
+\draw[ink!55] (0,32)--(0,197) (0,32)--(24.3,32);
+\foreach \s in {74,78,82,86,90,94,98} {\pgfmathsetmacro{\xx}{\s-74}\draw[ink!55] (\xx,32)--(\xx,28);\node[anchor=north] at (\xx,27){\s};}
+\input{curve.tex}
+\node[anchor=south west,text=sea] at (.2,187){187};
+\node[anchor=south east,text=sea] at (24,53){52};
+\node[anchor=west,font=\sffamily\scriptsize] at (0,225){Uniquely identifiable initial classes};
+\end{tikzpicture}
+\end{center}
+{\small\key{Figure 1.} Checkpoint update $s$ on the horizontal axis, with decoding at $t=98$. All 187 classes remain identifiable for $30\le s\le77$. Each drop gives the first ambiguous checkpoint of a new group. The count stays at 52 from update 88 through 98.}
+
+\pagename{The observation available at each time}
+A state is a cyclic array of $N\ge76$ octal digits, each recording three lane bits. A lane flips when two to four of its six neighbours are active: the two other lanes of the same column and its own lane at offsets $-2,-1,1,2$. All lanes update synchronously. The unrooted graph represented by the array has $436N$ vertices. Its isomorphism class $G_u$ is the array modulo rotation, reversal and common lane permutation \srca. Thus $G_s$ determines $G_t$ whenever $t\ge s$.
+
+The initial record is $7007007$ at columns $0,\ldots,6$. Packet $j$ has pattern $707q_j$ at left endpoint $-7-\sum_{i<j}D_i$, with $q_j\in\{1,2,4\}$. Other digits start at zero. The ordered word $q$ up to common renaming and the vector of even gaps identify an initial class. Write $m=|q|-1$. For $m\ge1$ we require $D_1\ge44$, $D_i\ge32$ for $i\ge2$ and $\sum D_i\le U=2\lfloor(N-31)/2\rfloor$. One packet ($m=0$) is allowed.
+
+At each update the observer sees the rooted radius-31 ball centred on the hub in column 3. $H_u$ is the sequence from update 0 through $u$. For $m\ge1$, the infinite label is $(D_1,q_1=q_2)$, detectable at $D_1-13$. Before detection every such history shares the one-packet trace \srcb. Define the cumulative excesses by
+\[
+ \begin{gathered}D_1=44+2y_1,\qquad D_i=32+2(y_i-y_{i-1})\quad(i\ge2),\\
+ 0\le y_1\le\cdots\le y_m\le B_m=\frac{U-44-32(m-1)}2 .\end{gathered}
+\]
+Packet $i+1$ completes at $T_i=a_i+2y_i$, where $a_i=32+22i$. Completion includes equality. From $G_u$ one obtains $q$ and the unfinished suffix. If $\ell\ge1$ encounters indexed by $i=1,\ldots,m$ have completed, the unknown prefix is exactly $0\le y_1\le\cdots\le y_\ell\le C$, with $C=\min(z,\lfloor(u-a_\ell)/2\rfloor)$ and $z=y_{\ell+1}$, or $z=B_m$ when $\ell=m$ \srcd. Each relative start $r$ in the suffix gives $T_i=u+r+20$.
+
+\subhead{Lemma 1. A later readout gives the same partition}
+For $30\le s\le t$, the partition of initial classes by $(G_s,G_t,H_t)$ equals that by $(G_s,H_s)$. The result holds also with $H_\infty$ in place of $H_t$ on the left.
+
+\emph{Proof.} Fix $G_s$. If $m=0$ or $\ell=0$, this graph identifies the input. Otherwise every candidate has $T_1=D_1+10\le s$, so its infinite history label is already distinguished by $H_s$. Equal finite labels within the column thus have equal infinite histories. Conversely $H_t$ contains $H_s$, and the later graph follows from $G_s$. This proves both inclusions.\finish
+
+For $\ell\ge1$, a candidate with $d=y_1$ therefore has multiplicity
+$\binom{C-d+\ell-1}{\ell-1}$ in the checkpoint column after its history is supplied. The remaining coordinates are weakly increasing in $[d,C]$. This is the v3.2 inverse count applied at the checkpoint.
+
+\pagename{When does an initial class first become ambiguous?}
+Fix an input $x$. Write $F(x)$ for the first checkpoint $s\ge30$ such that $(G_s,H_s)$ agrees with another initial class. Set $F(x)=\infty$ if this never occurs. Lemma 1 allows the same test with a later final history and graph. In particular, once two inputs agree on both the checkpoint and their infinite histories, every later checkpoint keeps them together.
+
+\subhead{Theorem 1. Class-specific first loss}
+If $m\le1$, or if $m\ge2$ and $d=y_1=B_m$, then $F(x)=\infty$. Otherwise $m\ge2$ and $d<B_m$. Let $k$ be the number of leading coordinates equal to $d$. Then
+\[
+ \boxed{\quad F(x)=
+ \begin{cases}
+ a_2+2y_2, & k=1,\\
+ a_k+2d+2, & k\ge2 .
+ \end{cases}\quad}
+\]
+
+\emph{Proof.} A history fixes the first coordinate whenever any encounter indexed here has completed. For $\ell=0$ the graph specifies the whole schedule, and for $\ell=1$ the history supplies the sole missing coordinate. For $\ell\ge2$, the binomial count exceeds one exactly when $C>d$. If $d=B_m$, this is impossible.
+
+For $k=1$, $y_2>d$. At $T_2$, the suffix bound (or budget) is at least $y_2$, and the time bound equals $y_2$. Thus $C>d$ for the first time. For $k\ge2$, while $\ell<k$ the next uncompleted coordinate is $d$ and the column cannot branch at fixed $d$. At $T_k$ and $T_k+1$, the time bound still equals $d$. At $T_k+2$ it equals $d+1$; the suffix bound is greater than $d$, including when the suffix is empty since $B_m>d$. The next completion, if present, is at least 22 updates after $T_k$. The first loss is therefore attained at the claimed update.\finish
+
+\subhead{Corollary 1. Latest universally lossless checkpoint}
+For $76\le N\le108$ every checkpoint is lossless when the final history is supplied. For $N\ge109$, all inputs are recoverable exactly for $30\le s\le\min(t,77)$.
+
+\emph{Proof.} Ambiguity requires $m\ge2$ and $B_m\ge1$, hence $B_2\ge1$, equivalent to $N\ge109$. Every finite $F$ above is at least 78. As soon as $B_2\ge1$, the two schedules $(y_1,y_2)=(0,0),(0,1)$ for the same three-packet word have first loss 78. They share $D_1=44$ and the same first-pair type. By update 78 both are complete, so their graphs and all their local histories agree at and after that update.\finish
+
+For comparison, on such rings the graph alone can already merge inputs at update 56. A completed two-packet word then admits first gaps 44 and 46; before 56 at most the minimal first gap can have completed. The observed history extends the last lossless checkpoint from 55 to 77.
+
+\pagename{How many checkpoint symbols suffice?}
+The encoder receives $G_s$ alone and sends one symbol. The decoder receives the symbol, $H_t$ and $G_t$ and must return the initial class for every input. Both know $N,s,t$. This is a one-shot zero-error problem with decoder side information \coding. The encoder has neither the final history nor the initial class as an additional input.
+
+\subhead{Theorem 2. Optimal alphabet at every feasible checkpoint}
+For $j\ge2$ with $B_j\ge0$ and $a_j\le t$, set $c_j=\min(B_j,\lfloor(t-a_j)/2\rfloor)$. At a lossless checkpoint the exact alphabet and fixed-length binary cost are
+\[
+ \boxed{\quad K_N(t)=\max\left(\{1\}\cup
+  \left\{\binom{c_j+j-1}{j-1}:j\ge2,\ B_j\ge0,\ a_j\le t\right\}\right),\qquad
+  \lceil\log_2 K_N(t)\rceil .\quad}
+\]
+At any other checkpoint, complete recovery is impossible even with unbounded storage of that graph.
+
+\emph{Lower bound.} In any final cell with $\ell=j\ge2$, its upper bound $C$ is at most $c_j$ since $m\ge j$ and $B_m\le B_j$. Its multiplicity is largest at $d=0$. Conversely take $m=j$, a fixed word, no unfinished suffix and $d=0$. The all-zero schedule has completed by $t$, and the resulting cell has exactly $\binom{c_j+j-1}{j-1}$ inputs. The largest cell therefore has size $K_N(t)$. Its common decoder data require distinct symbols.
+
+\emph{Achievability.} When $N\le108$ all final cells are singletons. Otherwise $s\le77$. From $G_s$, the encoder reads all $y_i$ for $i\ge2$: an unfinished coordinate is explicit, and a completed one can only be $y_2=0$ since $a_2=76$ and $a_3=98$. It keeps precisely the coordinates with $i\ge2$ and $a_i+2y_i\le t$. Call the resulting tuple $v=(y_2,\ldots,y_j)$ of length $r=j-1$ when at least two encounters have completed. With fewer, the tuple is empty. Send
+\[
+ R(v)=\sum_{i=1}^{r}\binom{v_i+i-1}{i},\qquad R(())=0 .
+\]
+The numbers $v_i+i-1$ strictly increase in $[0,C+r-1]$. Among $r$-subsets sorted by largest entry, recursively breaking ties the same way, the block below a largest entry $b$ has size $\binom{b}{r}$. Induction gives the displayed zero-based rank and its bijection onto $0,\ldots,\binom{C+r}{r}-1$. In particular the rank is computable without knowing $d$ or $C$.
+
+The decoder gets the word, $j$ (the completed count) and the suffix from $G_t$. For $j=0$ it already has the whole schedule. For $j\ge1$, detection has occurred, so $H_t$ supplies $d$. It unranks the remaining $j-1$ coordinates with bound $C$ and appends the suffix. In the one-packet case the word alone specifies the class. For any transmitted tuple the rank is smaller than $K_N(t)$, by the preceding column bound (the empty tuple needs one symbol). This attains the lower bound. Corollary 1 supplies the impossibility case.\finish
+\pagename{The 120-column experiment}
+Set $N=120$ and $t=98$. Then $U=88$, $B_1=22$ and $B_2=6$. There are 187 initial classes. Their final data $(H_{98},G_{98})$ occupy 82 cells: one one-packet cell, 46 two-packet cells and 35 three-packet cells \srcd. Only 52 cells have weight one. The table shows what an additional whole graph reveals for the same 187 inputs.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{rrrrr}\toprule
+Checkpoint $s$ & Distinct $G_s$ & Joint cells$^{*}$ & Unique inputs & Newly ambiguous$^{\dagger}$\\\midrule
+77 & 60 & 187 & 187 & 0\\
+78 & 53 & 182 & 177 & 10\\
+80 & 46 & 172 & 162 & 15\\
+82 & 39 & 157 & 142 & 20\\
+84 & 32 & 137 & 117 & 25\\
+86 & 25 & 112 & 87 & 30\\
+88 & 18 & 82 & 52 & 35\\
+98 & 8 & 82 & 52 & 0\\\bottomrule
+\end{tabular}\end{center}
+{\small $^{*}$Distinct triples $(G_s,H_{98},G_{98})$. \quad
+$^{\dagger}$Number of inputs with $F(x)=s$.}
+
+\subhead{A seven-symbol archive at update 77}
+All three-packet inputs have completed at 98. A packet word is supplied by $G_{98}$, and the local history gives $d=y_1$. Store $y_2\in\{0,\ldots,6\}$ for a three-packet graph at 77, and zero otherwise. If the third packet has already completed at 77, its excess must be zero. The decoder computes $D_2=32+2(y_2-d)$. For the word $(1,2,4)$ and $D_1=48$, the token 4 gives $d=2$ and $D_2=36$; at the same $D_1$, allowed tokens run from 2 through 6. At $D_1=44$, all seven tokens occur for that one word and the same final history. Thus six symbols fail, seven suffice, and the fixed-length field costs three bits.
+
+For three packets put $b=y_2$. When $b=d<6$ the first loss occurs at $78+2d$; when $b>d$ it occurs at $76+2b$. Across five word orbits the numbers of newly ambiguous inputs at updates $78,80,82,84,86,88$ are $10,15,20,25,30,35$. The case $b=d=6$ stays unique. Together with the one- and two-packet inputs this leaves $1+46+5=52$ permanently unique classes.
+
+\subhead{A case that needs two timing coordinates}
+At $N=161$, $t=140$, one has $B_2=27$ and $B_3=11$. The optimum is $\max(28,\binom{13}{2})=78$. With the fixed word $(1,2,4,1)$ and $d=0$, all $0\le y_2\le y_3\le11$ reach the same final graph and local history. The checkpoint at 77 resolves these 78 inputs with $y_2+\binom{y_3+1}{2}$, taking every value from 0 through 77.
+
+\pagename{Finite checks, scope and references}
+The checker enumerates all gap vectors and lane-word orbits in each of eight rings. It starts at update zero and directly applies the six-neighbour rule. For every sampled array it compares cyclic shifts, both orientations and all six common lane permutations. It accumulates canonical 41-column local windows from update zero and verifies that their sequence partition equals the finite-history label partition. These identifications use the isomorphism results of GST v3.0 and v3.1.
+
+For every sampled pair $s\le t$ it compares the partitions by $(G_s,H_s)$ and $(G_s,G_t,H_t)$ on the same inputs. It checks individual first-loss predictions and maximum cell size at each sampled checkpoint. At every feasible pair the encoder receives only the canonical earlier array and the public times. The decoder takes the canonical final array, its finite history label and the symbol. Its output must equal the enumerated initial word orbit and gaps.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{lrrr}\toprule
+Coverage & Time pairs & Input/time-pair tests & Recovery tests\\\midrule
+$N=120$, all times 30--106 & 3,003 & 561,561 & 480,216\\
+Seven other rings, selected times & 873 & 386,035 & 285,923\\\midrule
+Total & 3,876 & 947,596 & 766,139\\\bottomrule
+\end{tabular}\end{center}
+
+The additional ring sizes are $76,77,108,109,110,141,147$. Nine full adjacency graphs at $N=120$ (three inputs at updates 77, 78 and 98) are built, relabelled and decoded. A separate 161-column control runs the 78 schedules on the preceding page. Algebraic checks cover 1,266 schedules with two to seven gaps and budgets zero through four, including plateaux longer than two. These are finite author-side checks. The general results are conditional on the cited model and observation theorems. Independent verification remains open.
+
+\lab{Reproduction.} Use Python 3.10 or later. In the expanded archive run \texttt{python -B check.py} with NumPy and assertions enabled. The saved results and timeline must match byte for byte. For an example of the encoder and decoder, run \texttt{python -B checkpoint.py}. This example needs only the standard library.
+
+\par\smallskip\key{References}\par
+{\small\raggedright
+\hypertarget{ref30}{[1]} Okino, K. (2026). Generative Structural Theory v3.0 --- Predicting Global States from Local Observations in a Rewiring Graph. SD Lab LLC. \href{https://doi.org/10.5281/zenodo.25053174}{DOI 10.5281/zenodo.25053174}\par
+\hypertarget{ref31}{[2]} Okino, K. (2026). Generative Structural Theory v3.1 --- Persistent Global Ambiguity under Local Observation. SD Lab LLC. \href{https://doi.org/10.5281/zenodo.25053238}{DOI 10.5281/zenodo.25053238}\par
+\hypertarget{ref32}{[3]} Okino, K. (2026). Generative Structural Theory v3.2 --- Recovering Local Observation Histories from a Global Snapshot. SD Lab LLC. \href{https://doi.org/10.5281/zenodo.25053272}{DOI 10.5281/zenodo.25053272}\par
+\hypertarget{refwit}{[4]} Witsenhausen, H. (1976). The zero-error side information problem and chromatic numbers (Corresp.). \emph{IEEE Transactions on Information Theory}, 22(5), 592--593. \doi{10.1109/TIT.1976.1055607}\par}
+\end{document}
