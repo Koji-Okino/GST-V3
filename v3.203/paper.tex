@@ -1,0 +1,643 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=29mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{colortbl}
+\usepackage[protrusion=false]{microtype}
+\usepackage{amsthm,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.203 — Penultimate Differentiation at Mixed Gaps and a Determinant for Stable Sets},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25820714},pdfkeywords={Numerical semigroups, Hilbert series, Laurent coefficients, Multiplier ideals, Lattice paths, Cyclic determinants}}
+% Preserve large parentheses when the PDF is copied as text.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{ceilingleftbigg}{2308}
+\pdfglyphtounicode{ceilingrightbigg}{2309}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pdfglyphtounicode{vextendsingle}{23D0}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.203}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 1 January 2027\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{10pt}\setlength\emergencystretch{3em}\linespread{1.20}\raggedbottom\renewcommand{\arraystretch}{1.14}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{\mbox{DOI #1}}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Res}{\operatorname{res}}
+\hyphenation{dif-fer-en-tial real non-ic non-ics}
+\setcounter{MaxMatrixCols}{13}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\clubpenalty=10000\widowpenalty=10000
+\begin{document}
+\righthyphenmin=3\relax\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax
+% Keep the cases delimiters when copying text.
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{floorleftbigg}{230A}
+\pdfglyphtounicode{floorrightbigg}{230B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\disc}{\operatorname{disc}}
+\pdfglyphtounicode{angbracketleftbigg}{27E8}
+\pdfglyphtounicode{angbracketrightbigg}{27E9}
+\frenchspacing
+{\sffamily\bfseries\large\color{sea}Generative Structural Theory v3.203\par}
+\medskip
+{\sffamily\bfseries\fontsize{19}{23}\selectfont\color{ink}\raggedright Penultimate Differentiation at Mixed Gaps\\and a Determinant for Stable Sets\par}
+\medskip
+Koji Okino $\cdot$ SD Lab LLC\quad 1 January 2027\\
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\quad \bref{10.5281/zenodo.25820714}
+\begingroup\linespread{1.07}\selectfont
+\subhead{Abstract}
+Let $e<m$ be coprime positive integers and let $q>m$ be a gap with $em-e-m-q=ie+jm$, where $i,j$ are positive and $i+j\ge3$. We compute the Hilbert series of the penultimate differentiation cokernel in the chain of multiplier ideals. Let $S$ consist of the generators whose indices exceed one. The dimension is $2d-1$ if $S=\{d\}$ and $2(e+m)-3$ if $S=\{e,m\}$. The top component has dimension two if $S=\{4\}$ and one otherwise.
+
+We compare raw and centered moments on two or three branches. Centering raises the order of vanishing from two to four. We determine which relations survive truncation and which are shared by two branches in low weights.
+
+We also count translation classes of nonempty subsets of the integers that are bounded below and stable under addition of $e,m,q$. A determinant of order $e+m+q$ gives the count. For $M>2j$ and $H>2i$, where $(M,H)=(e,m)$, we give a nonnegative correction to a binomial product for the excluded classes. It vanishes exactly when $M>3j$ or $H>3i$. Whether the stable set count equals the length of the simultaneous polynomial quotient remains open in general.
+\subhead{Keywords}
+Numerical semigroups, Hilbert series, Laurent coefficients, Multiplier ideals, Lattice paths, Cyclic determinants
+\subhead{Reading guide}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}
+The penultimate derivative & \pageref{s1}\\
+Pure quotients and raw moments & \pageref{s2}\\
+Centering and the five determinants & \pageref{s3}\\
+Truncation and the cokernel & \pageref{s4}\\
+Counting stable sets & \pageref{s5}\\
+Exact checks and open questions & \pageref{s6}
+\end{tabular*}
+\endgroup
+
+\sect{The penultimate derivative}\label{s1}
+
+Work over a field $K$ of characteristic zero. Take coprime integers $2\le e<m$ and a gap $q>m$ of $\langle e,m\rangle$. Unless stated otherwise assume
+
+\begin{equation}
+f=em-e-m,\qquad f-q=ie+jm,\qquad i,j\ge1,\qquad r=i+j\ge3 .
+\end{equation}
+
+The representation is unique since $0<f-q<em$. Write $W=T^e+\sum_{k=2}^e x_kT^{e-k}$, with $\operatorname{wt}x_k=k$, $\operatorname{wt}T=1$. In the polynomial ring on the $x_k$ set all negative coefficients of the monic Laurent power $W^{m/e}$ equal to zero. Call the resulting ring $\mathcal A$. Put
+
+\begin{equation}
+R=\mathcal A[T],\quad I(v)=\{P\in R:PW^{v/e}\in R\},\quad \partial=d/dT.
+\end{equation}
+
+For $c\ge0$ use the ideals and graded quotients of [1, (25)]. The operator $\partial$ fixes the coefficients in the sense that their derivatives are zero.
+
+\begin{equation}
+J_c=\bigcap_{h=0}^c I(q+he+(c-h)m),\qquad E_c=R/J_c.
+\end{equation}
+
+By [1, Section 6], $\partial J_{c-1}\subseteq J_c$. Polynomial integration gives a surjection $E_{c-1}\to E_c$ of weight $-1$. The last step with nonzero target, $E_{r-1}\to E_r=K$, has ideal cokernel of series $x+x^2$ [1, Theorem 5]. We compute the preceding step.
+
+\begin{equation}
+E=E_{r-2},\qquad L=E_{r-1},\qquad \mathcal D=J_{r-1}/\partial J_{r-2}.
+\end{equation}
+
+For a graded space $U$ write $U(x)$ for its Hilbert series. Let $G$ be the image of $\mathcal A$ in $E$. Differentiating lifts identifies the kernel of $E\to L$ modulo $G$ with $\mathcal D$ shifted up by one. Indeed a lift whose derivative lies in $\partial J_{r-2}$ differs from a member of $J_{r-2}$ by a constant in $T$. Conversely integrate any element of $J_{r-1}$. Thus
+
+\begin{equation}
+x\mathcal D(x)=E(x)-xL(x)-G(x).
+\end{equation}
+
+This is a single derivative. The iterated quotient $J_{r-1}/\partial^{r-1}I(q)$ maps onto $\mathcal D$ and can be larger.
+
+\cont{Which indices affect the answer?}
+
+Let $S$ contain $e$ if $i\ge2$ and $m$ if $j\ge2$, with no other elements. Put $\eta=|S|-1$. Use $[k]_x=1+\cdots+x^{k-1}$ and define
+
+\begin{equation}
+\begin{aligned} B(x)&=\frac{(1+x^{e+m})(1-x+x^2)-x^{e+1}-x^{m+1}}{(1-x)^2},\\ A_d(x)&=\frac{(1-x^{d+1})(1-x^{d+2})}{(1-x)(1-x^2)},\\ U_{d,h}(x)&=\sum_{\nu=0}^{\min(h,d+1)-1} x^{2\nu}[d+1-\nu]_x \quad(h\ge1). \end{aligned}
+\end{equation}
+
+\begin{theorem}
+The source and the ideal cokernel in (4) have series
+
+\begin{equation}
+\begin{aligned} E(x)&=B(x)+\sum_{d\in S}(A_d(x)-U_{d,2}(x))-\eta x^4,\\ \mathcal D(x)&=x^4+x^6+\sum_{d\in S}\big(x^3[d-1]_x+x^5[d-2]_x\big)\\ &\qquad+\eta(-x^3+x^7+x^8). \end{aligned}
+\end{equation}
+
+In particular, the highest weight of $\mathcal D$ is $\max S+2$, with dimension two there for $S=\{4\}$ and one otherwise. Also
+
+\begin{equation}
+\boxed{\dim\mathcal D=\begin{cases}2d-1&S=\{d\},\\2(e+m)-3&S=\{e,m\}.\end{cases}}
+\end{equation}
+
+\end{theorem}
+
+In (3) at $c=r-2$, the residual indices sum to two. A negative residual index puts the exponent in the semigroup [1, proof of Theorem 5]. Thus
+
+\begin{equation}
+J_{r-2}=I(f-e-m)\cap\bigcap_{d\in S}I(f-2d).
+\end{equation}
+
+These exponents are gaps above $m$ since adding the removed degrees gives $f$, and each exponent is at least $q$. We call the first quotient the mixed branch and the others the pure branches. Also $L(x)=[e+1]_x+[m+1]_x-1-x$ by [1, (29)]. The proof of Theorem 1 occupies Sections 2--4.
+
+\sect{Pure quotients and raw moments}\label{s2}
+
+Fix $d\in S$. Write $h$ for the other generator. The truncation exponent called $h$ in (6) will be denoted by $l$. Write $c=d/h$. Since $q\le dh-3d-2h$ and $q>\max(d,h)$, we have $d\ge4$ and $h\ge5$. The pure quotient $R/I(f-2d)$ has the following presentation by [2, (45)--(46) and p.~18], using the Taylor polynomial of degree $h$.
+
+\begin{equation}
+\begin{aligned} A_d&=K[z,y]/(R_{d+1},R_{d+2}),\quad \operatorname{wt}(z,y)=(1,2),\\ R_k&=[t^k](1-zt+yt^2)^c,\quad z=u+v,\quad y=uv .\end{aligned}
+\end{equation}
+
+The letters $u,v$ describe the two shifted roots. The remaining shifted roots have value zero. The complete intersection has series $A_d(x)$ in (6). The next result applies also to coprime $d,h\ge4$ outside (1).
+
+\begin{theorem}
+For any positive integer $l$, the quotient $A_d/(y^l)$ has basis and series
+
+\begin{equation}
+\{z^a y^b:a,b\ge0,\ a+b\le d,\ b<l\},\qquad U_{d,l}(x).
+\end{equation}
+
+\end{theorem}
+
+Normalize $r_k=R_k/((-1)^k\binom ck)$. Logarithmic differentiation in (10) gives, for $k\ge1$,
+
+\begin{equation}
+r_{k+1}=zr_k+\frac{k(2c-k+1)}{(c-k)(c-k+1)}\,yr_{k-1}.
+\end{equation}
+
+The fraction is nonzero since neither $c$ nor $2c$ is integral. Set $n=d+1$. Starting with $r_n,r_{n+1}$, descend using (12) to obtain $y^b r_{n-b}=0$ for $0\le b\le n$. At each step multiply the preceding relation by $y$ if needed. The leading term in lexicographic order $z>y$ is $z^{n-b}y^b$. Thus the monomials with $a+b<n$ span. This proves finiteness, so the two relations form a regular sequence even outside (1). The number of spanning monomials is $A_d(1)$, so they form a basis. Reduction never decreases the exponent of $y$. Hence precisely the basis vectors with $b\ge l$ span $(y^l)$, proving (11). \finish
+
+\cont{One mixed branch and up to two pure branches}
+
+Choose an order $M,H$ of the generators with $M\in S$. Set $a=1/H$, $b=1/M$. In $R$ let $m_j$ be the normalized sum of the $j$th powers of the roots shifted by $-T$. Either degree gives the same means by logarithmic differentiation. Newton identities give generators $m_j$ for $j\ge1$, since $m_1=-T$. Before imposing finite truncations their branch formulas are
+
+\begin{equation}
+m_j\longmapsto \alpha u^j+\beta v^j,\qquad (\alpha,\beta)=(a,b),\ (a,a),\ (b,b).
+\end{equation}
+
+Use a separate copy of $K[u,v]$ for each pair. The second pair corresponds to $d=M$, the third to $d=H$ when present. The mixed presentation from [3, Section 4, proof of Theorem 3] and [1, (45)--(46)] is
+
+\begin{equation}
+\begin{aligned} P&=\{g\in K[u,v]:(b\partial_u-a\partial_v)g|_{u=v}=0\},\\ P_u&=P\cap u^M K[u,v],\quad P_v=P\cap v^H K[u,v],\\ B&=R/I(f-e-m)=P/(P_u+P_v).\end{aligned}
+\end{equation}
+
+Interchanging the generators simply exchanges the nodes. The series $B(x)$ is [3, (32)]. The algebra $P$ is a polynomial coordinate times a cusp, generated by $au+bv,(u-v)^2,(u-v)^3$. In weight $k>0$ its dimension is $k$.
+
+\subhead{The first two coefficients along an axis}
+
+A polynomial in the formal $m_j$ that vanishes on the untruncated mixed branch restricts on $(a,a)$ to a multiple of $y^2$. Indeed its value at $v=0$ is common, and the first $v$ derivative comes only from $m_1$, changing by a nonzero factor. Thus $v^2$ divides the restriction. Symmetry gives $u^2$ as well. Exchange $a,b$ for the other branch. We next show that this bound is sharp.
+
+\cont{Relations separating the pure branches}
+
+For this calculation rescale the moments to $p_j=m_j/a$ for $j>0$. Write $t=b/a$, $s=1+t$, $X=p_1$, $Y=p_2$. Temporarily put $p_0=s$ on every branch and define
+
+\begin{equation}
+\begin{aligned} c_j&=\sum_{\nu=0}^j\binom j\nu(-X/s)^{j-\nu}p_\nu,\\ H_4&=c_4-\frac{t^2-t+1}{ts}c_2^2,\qquad H_5=c_5-\frac{t^2+1}{ts}c_2c_3,\\ H_6&=c_3^2-\frac{(t-1)^2}{ts}c_2^3 .\end{aligned}
+\end{equation}
+
+On the mixed branch the two translated nodes are $t(u-v)/s$ and $-(u-v)/s$ with masses $1,t$. Thus all three relations vanish. On the pure branch with rescaled mass $\delta=1$ or $t$, put $y_\delta=((X/\delta)^2-Y/\delta)/2$. Its untruncated ring is $K[X,Y]$. Substitution gives
+
+\begin{equation}
+H_4|_\delta=h_\delta y_\delta^2,\quad h_1=\frac{-2(t-2)(t-1)}{ts},\quad h_t=\frac{-2t(t-1)(2t-1)}s .
+\end{equation}
+
+Both constants are nonzero by coprimality. Divide each pure restriction by $h_\delta y_\delta^2$ and subtract the second result from the first. For $H_5,H_6$ respectively the differences are
+
+\begin{equation}
+\frac{t-1}{2t}X,\qquad \frac{2(t-1)s}{(t-2)(2t-1)}Y\pmod{X^2}.
+\end{equation}
+
+These identities follow by using $p_j=(X/\delta)p_{j-1}-y_\delta p_{j-2}$ for $j\ge3$. Multiples of $H_4$ give every diagonal pair after division. The differences generate $(X,Y)$, hence all positive degrees separate. At weight four there is just one relation since five monomials map onto $P_4$ of dimension four. Thus the pure images of the mixed kernel fill the two ideals $(y^2)$ except in weight four, where a single diagonal line remains after division. With one pure branch they fill its entire ideal.
+
+\cont{The source after finite truncation}
+
+The diagonal image of the formal moments on the finite branches is $E$ by (9). We determine its kernel over $B$. All the multiples just constructed survive as images of the corresponding ideals in $A_d$. The line shared in weight four is unchanged since the first pure relations have weight $d+1\ge5$ and $P_u,P_v$ have no elements in weight four.
+
+For the opposite inclusion choose $d=M$. Suppose a homogeneous moment polynomial of weight $k$ restricts to $P_u+P_v$ on the mixed branch. If $k\ge M+2$, Theorem 2 already gives $(A_M/(y^2))_k=0$. Otherwise the component in $P_u$ is zero through $M$, and in weight $M+1$ it is a multiple of
+
+\begin{equation}
+R_{M+1}^{\rm mix}=[t^{M+1}](1-ut)^{M/H}(1-vt).
+\end{equation}
+
+Indeed $u^M K[u,v]_1$ has just one diagonal condition, and (18) has nonzero $u^M v$ term. The coefficient comes from $\exp(-M\sum_{j\ge1} m_jt^j/j)$, the reversed degree $M$ polynomial in shifted roots. Hence it is zero on every finite branch. Subtract this multiple. The remainder on the mixed branch lies in $P_v$ and vanishes through first order on $v=0$. The axis argument on page~5 now gives membership in $(y^2)$ on $A_M$. The other orientation is identical.
+
+It follows that the projection to $B$ is onto with kernel of series
+
+\begin{equation}
+E(x)-B(x)=\sum_{d\in S}(A_d(x)-U_{d,2}(x))-\eta x^4 .
+\end{equation}
+
+This proves the first line of (7). We next repeat the comparison for the image of the centered coefficients. Its order of vanishing is different.
+
+\sect{Centering and the five determinants}\label{s3}
+
+Return to $m_0=1$ and $m_j$ of (13). The centered algebra is generated by the moments $p_j$ below. This notation replaces the rescaled moments used only in (15)--(17). By Newton identities their joint image after truncation is $G$.
+
+\begin{equation}
+\begin{aligned} X&=\alpha u+\beta v,\qquad j\ge2,\\ p_j&=\alpha(u-X)^j+\beta(v-X)^j+(1-\alpha-\beta)(-X)^j. \end{aligned}
+\end{equation}
+
+Consider a polynomial in these centered moments, evaluated first on $(a,b)$ and then on $(a,a)$. Suppose the mixed value is divisible by $v^4$. We claim that its pure value is divisible by $y^4$.
+
+\subhead{Holding the mean of a pair fixed}
+
+Write $\beta=w$, $s=1-a$, and $u=z+wv/s$. The first centered node is $sz$. The other two are $-az+(s-w)v/s$ and $-az-wv/s$. In each moment the coefficient of $v$ is zero. For $l=2,3$ the coefficient of $v^l$ is $\binom jl(-az)^{j-l}$ times the respective scalar below, interpreted as zero for $l>j$.
+
+\begin{equation}
+\sigma_2(w)=\frac{w(s-w)}s,\qquad \sigma_3(w)=\frac{w(s-w)(s-2w)}{s^2}.
+\end{equation}
+
+Constant terms are independent of $w$. Since no linear term occurs, the coefficients in orders two and three of every product are still the same universal expressions times $\sigma_l(w)$. At $w=b$ both scalars are nonzero because $a+2b<1$. The vanishing through order three therefore transfers to $w=a$. Undoing the substitution yields divisibility by $v^4$. Symmetry supplies $u^4$ as well. This argument also works with the two masses exchanged.
+
+\panel{\key{Why the argument stops here.} At order four a product can involve both $\sigma_4$ from a single factor and $\sigma_2^2$ from two factors. Their ratio can vary with the mass.}
+
+\cont{Five ranks before truncation}
+
+Write $G_B^\infty$ for the untruncated centered image on $(a,b)$. From [1, Section 8, pp.~27--29] its dimension is $k-2$ for $k\ge8$. Let $N_k$ be the space of restrictions to the available pure branches of centered polynomials of weight $k$ that vanish on the untruncated mixed branch. On each pure branch use $D=K[z,y]$, with the weights of (10). The preceding argument bounds $N_k$ by one copy of $y^4D_{k-8}$ per branch.
+
+We prove that each individual projection is onto this bound and that both projections together are onto from $k=10$. For $k=8,9$ the two projections share one line. Use all nondecreasing partitions of $k$ with parts at least two in increasing lexicographic order, numbered from zero. For row $\lambda$ evaluate $\prod_{j\in\lambda}p_j$ and take columns $[u^t v^{k-t}]$ in this order.
+
+\begin{equation}
+\begin{array}{c|c|c|c|c} k&\text{rows}&(a,b)&(a,a)&(b,b)\\ \hline 8&0\ldots6&0,2,3,4,5,8&4&-\\ 9&0\ldots7&0,2,3,4,5,6,9&4&-\\ 10&0\ldots11&0,2,\ldots,7,10&4,5&4,5\\ 11&0\ldots11,13&0,2,\ldots,8,11&4,5&4,5\\ 12&0\ldots15&0,2,\ldots,9,12&4,5,6&4,5,6\end{array}
+\end{equation}
+
+In the mixed columns the range starts at $2$ after $0$ and ends at $k-3$ before $k$. A nonzero determinant reaches the bound since the mixed image has dimension $k-2$. In weights eight and nine there are only $k-1$ rows in total. Exchange $u,v$ and the two masses when testing the second pure projection alone. In weight ten use both formal equal-mass branches even when only one is needed, then project.
+
+For clarity, a single entry for a part $j$ in column $t$ is
+
+\begin{equation}
+\binom jt\big(\alpha(1-\alpha)^t(-\beta)^{j-t}+\beta(-\alpha)^t(1-\beta)^{j-t}+(1-\alpha-\beta)(-\alpha)^t(-\beta)^{j-t}\big).
+\end{equation}
+
+\cont{Signed determinant identities}
+
+Here are reproducible certificates for the determinants of (22). Write $s=a+b$ and take the following ordered list $F$ of fifteen factors.
+
+\begin{equation}
+\begin{aligned} (&a,b,s-1,a-b,a-1,b-1,2a-1,2b-1,3a-1,3b-1,\\ &4a-1,4b-1,2a+b-1,a+2b-1,2s-1). \end{aligned}
+\end{equation}
+
+Use row $k$ of the following array for the exponent vector $v_k$, omitting the label. Let $Z_k=(2a-b)(3a+b-1)\prod_l F_l^{v_{kl}}$.
+
+\begingroup\small\setlength{\arraycolsep}{3pt}
+
+\begin{equation}
+\begin{array}{c|rrrrrrrrrrrrrrr} 8&7&5&5&3&1&1&1&0&1&0&0&0&3&2&0\\ 9&8&6&6&4&1&1&2&1&1&0&1&0&4&3&1\\ 10&11&11&7&9&1&1&2&2&2&2&0&0&5&5&1\\ 11&13&13&8&10&1&1&3&3&2&2&1&1&6&6&2\\ 12&20&20&11&13&3&3&4&4&2&2&0&0&7&7&2 \end{array}
+\end{equation}
+
+\endgroup
+
+Put $V=(a-2b)(a+3b-1)$. The signed determinants in the displayed order are
+
+\begin{equation}
+\begin{aligned} P&=14abs-4s^2-16ab+5s-1,\\ Q&=84a^2b^2-43abs+s^2+21ab-s,\\ d_8&=-4Z_8(a-3b),\qquad d_9=-Z_9(2a-7b),\\ d_{10}&=-32Z_{10}V(a-4b),\\ d_{11}&=2Z_{11}V(2a-9b)P,\\ d_{12}&=-256Z_{12}V(a-5b)sQ . \end{aligned}
+\end{equation}
+
+To verify (26), convolve (23) over each partition. For a pivot $p$ in the first remaining row and column, replace each trailing entry $z$ by $(pz-uv)/p_{\rm old}$, where $u,v$ are the entries in its row and column at the pivot indices. Start with denominator one. Move the first available nonzero pivot row into place by swapping, tracking the sign. The final signed pivot gives (26). The program verifies every division in $\mathbb Z[a,b]$. Section 6 gives a second finite verification.
+
+\cont{Nonvanishing and the exceptional minor}
+
+For $k=8,9,10$ the factors used in (26) are nonzero for $M\ge4,H\ge5$ coprime. Indeed $a\le1/5,b\le1/4$ and a factor $la-nb$ can vanish only if $H$ divides $l$ and $M$ divides $n$. In particular $4b-1$ has exponent zero at all three weights.
+
+We need $k=11,12$ only if both pure branches occur, so $e\ge5$ and $(e-4)m>3e$ by (1). The linear factors are again nonzero. To check $P$, multiply by $M^2H^2$, put $u=M-5,v=H-5$, and expand.
+
+\begin{equation}
+M^2H^2P=-u^2v^2-5uv(u+v)-4(u^2+v^2)-24uv-21(u+v)-35 .
+\end{equation}
+
+For $Q$ the corresponding polynomial is
+
+\begin{equation}
+e^2m^2Q=-(e-1)m^2+(-e^2+23e-43)m+e^2-43e+84 .
+\end{equation}
+
+For $m\ge9$ the derivative in $m$ is at most $-e^2+5e-25<0$. At $m=9$ the value is $-8e^2+83e-222<0$. For $m\le8$ the only allowed pair is $(7,8)$, where the selected minor vanishes. Replace row 15 by row 17 at weight twelve. To check rank over the rationals set $N=MH$ and scale every $p_j$ by $N^{j+1}$ before multiplying. For $(M,H)=(7,8),(8,7)$ the two replacement determinants modulo $1000003$ are respectively
+
+\begin{equation}
+677936,\qquad 172600 .
+\end{equation}
+
+Both residues are nonzero, proving rank sixteen. The exceptional zero belongs to the chosen minor and does not lower the rank.
+
+\cont{Propagation by two centered moments}
+
+On an equal-mass branch put $\alpha=\beta=w$, with $z=u+v$ and $y=uv$. Formula (20) gives
+
+\begin{equation}
+\begin{aligned} p_2&=w(1-w)z^2-2wy,\\ p_3&=w(1-w)(1-2w)z^3-3w(1-2w)zy .\end{aligned}
+\end{equation}
+
+Modulo $p_2$ the cubic is $-w(1-w)(1-2w)z^3/2$, nonzero as a polynomial in $z$. Therefore $D/(p_2,p_3)$ has no terms above weight two. In particular
+
+\begin{equation}
+D_l=p_2 D_{l-2}+p_3 D_{l-3}\qquad(l\ge3).
+\end{equation}
+
+For a single pure branch, (22)--(29) give equality $N_k=y^4D_{k-8}$ for $k=8,9,10$. In the last weight the full rank twelve implies surjectivity onto both formal pure summands of dimension two each, since the mixed projection has rank eight and the fourth-order bound holds on both. Multiplying polynomials vanishing on the mixed branch by $p_2,p_3$ proves all subsequent weights by (31).
+
+For two pure branches we can isolate each branch in weights ten through twelve. Propagate from thirteen on, since both input weights in (31) then correspond to weights at least ten before removing $y^4$. We have proved the following statement.
+
+\begin{theorem}
+Before truncation, the pure restrictions of the mixed kernel in centered moments fill the ideals $(y^4)$ on the available pure branches, except that when both occur they share one line in each of weights eight and nine. The common line projects nontrivially to both branches in each weight.
+
+\end{theorem}
+
+\sect{Truncation and the cokernel}\label{s4}
+
+Let $G_B$ denote the centered image in $B$. We must control the kernel of $G\to G_B$. A centered function can vanish in $B$ even when it has a nonzero value in $P$. By Theorem 2, the highest weight of $A_M/(y^4)$ is $M+3$. Only weights through this boundary require a lifting argument on the $M$ branch.
+
+\subhead{Removing the part divisible by the first pure power}
+
+A homogeneous mixed restriction of a centered polynomial lies in the space $W_k$ of [1, p.~27]. Besides the diagonal equation this means
+
+\begin{equation}
+\left.(\partial_u+(1-a)\partial_v/b)g\right|_{v=0}=0,\qquad \left.((1-b)\partial_u/a+\partial_v)g\right|_{u=0}=0 .
+\end{equation}
+
+This follows directly by differentiating (20). Since the two summands of $P_u+P_v$ affect opposite axes, if their sum lies in $W_k$ so does each homogeneous summand. In weight $k=M+l$ with $l\ge1$ the space $(P_u)_k$ has dimension $l$ by the one independent diagonal condition. For $k\le M$ it is zero.
+
+For $l\ge2$, the first test of (32) is nonzero on $u^{k-2}(u-v)^2\in P_u$ because the coefficient is $k-2M(1-1/H)\ne0$. The second test vanishes automatically. Hence for $l=1,2,3$ the dimensions of $W_k\cap P_u$ are at most $1,1,2$.
+
+Write $c=M/H$, $X=au+bv$, and set
+
+\begin{equation}
+\begin{aligned} R_j&=[t^j](1-ut)^c(1-vt),\\ R_j^0&=\sum_{\nu=0}^j\binom{M-\nu}{j-\nu}X^{j-\nu}R_\nu .\end{aligned}
+\end{equation}
+
+For $j>M$ these are centered lifts $R_j^0$ of relations, as we now verify.
+
+\cont{Lifts through weight M plus three}
+
+Indeed $R_j^0$ is the mixed value of $[t^j]\exp(-M\sum_{l\ge2} p_l t^l/l)$ by shifting the nodes. For $j>M$ this coefficient is zero in $\mathcal A$, hence on every finite branch. Its untruncated mixed value belongs to $P_u$ since only $\nu>M$ contributes to (33). For $l=1,2$ the lifts $R_{M+l}^0$ are nonzero by their $u^M v^l$ terms.
+
+For $l=3$ use $p_2 R_{M+1}^0$ and $R_{M+3}^0$. The former is nonzero. Set $u=1$ and $v=(M-c)/(M+1)$. Then $X=(c+1)/(M+1)$, $R_{M+1}=0$, and
+
+\begin{equation}
+\frac{R_{M+3}^0}{(-1)^M\binom cM}=\frac{2(c-M)(c+1)(2c+1-M)}{(M+1)^3(M+3)}\ne0.
+\end{equation}
+
+To obtain (34) put $w_0=1$, $w_l/w_{l-1}=(M+l-1-c)/(M+l)$. The normalized $R_{M+l}$ is $w_l-vw_{l-1}$. Substitute in $R_{M+3}-2XR_{M+2}+X^2R_{M+1}$. The two lifts are independent and the upper bounds on the preceding page are attained.
+
+Consequently, for $k\le M+3$ we can subtract centered relations which remove the entire $P_u$ component while leaving the value on $A_M$ unchanged. The residual mixed polynomial lies in $P_v$, so is divisible by $v^H$ and in particular by $v^4$. The argument of (21) gives a multiple of $y^4$ on the pure branch. Higher weights already lie in that ideal. Repeat this separately for each available branch.
+
+By Theorem 3 this upper bound is attained for each projection. When both pure branches occur, only the possible separation of the shared lines in weights eight and nine requires a further check.
+
+\cont{The two shared weights}
+
+Recall that $G_B$ is the image of $\mathcal A$ on the mixed branch alone. Theorem 6 of [1], applied at $f-e-m$, gives
+
+\begin{equation}
+G_B(x)=B(x)-xL(x)-x^5-x^7 .
+\end{equation}
+
+Indeed the first derivative there has the same target $L$ and the same integration argument as (5) applies. Suppose $\eta=1$. Then $(e-4)m>3e$, so $e\ge5$ and $m\ge8$. For $k=8,9$ let $p(t)$ count ordinary partitions, with $p(0)=1$ and $p(t)=0$ for $t<0$. We have
+
+\begin{equation}
+\begin{aligned} \dim\mathcal A_k &=k-1-\sum_{d=e,m}p(k-d-1),\\ \dim(G_B)_k&=k-\sum_{d=e,m}\big((k-d)_++{\bf1}_{d\ge k-1}\big) .\end{aligned}
+\end{equation}
+
+In the first line the product in [1, Theorem 6] starts from partitions without ones, numbering seven and eight. Removing factors at indices above $e$ and inserting numerator factors above $m$ subtracts the two partition counts. No two corrections can interact below weight twelve. The second line follows by expanding (35), with $t_+=\max(t,0)$.
+
+For each $d$ the two summands differ by one, since $k-d-1\le3$. The ambient difference is exactly one. A shared line survives by Theorems 2 and 3, since $y^4$ and $zy^4$ survive even for $e=5$. This proves
+
+\begin{equation}
+G(x)-G_B(x)=\sum_{d\in S}\big(A_d(x)-U_{d,4}(x)\big)-\eta(x^8+x^9).
+\end{equation}
+
+Substitution of (19), (35) and (37) in (5) proves (7). Evaluation at one and inspection of the highest powers finish Theorem 1.
+
+\cont{Examples and the iterated derivative}
+
+Each row lists the coefficients of $\mathcal D$ starting at weight three and ending with its last nonzero weight. The first row illustrates the overlap of the term $x^6$ with the end of $x^5[d-2]_x$.
+
+\begin{equation}
+\begin{array}{cc|cc|c|l|r} e&m&i&j&q&\text{coefficients}&\dim\\ \hline 4&13&2&1&14&1,2,2,2&7\\ 6&7&2&1&10&1,2,2,3,2,1&11\\ 6&7&1&2&9&1,2,2,3,2,2,1&13\\ 7&8&2&2&11&1,3,4,5,5,5,3,1&27 \end{array}
+\end{equation}
+
+Thus exchanging the two indices at the same ordered pair of generators can change the answer. Once both reach two, further increases have no effect as long as (1) continues to hold. The reason is the intersection (9), which retains only the residual indices.
+
+\subhead{Residue consequence}
+
+Put $B_q=R/I(q)$, $\mathfrak a=(W,W^{m/e})B_q$ and now use $N_c$ as in [1] for the space of classes $P$ in $B_q$ for which the first $c$ negative coefficients of $PW^{q/e}$ vanish. Use $\nabla P=W^{-q/e}\partial(PW^{q/e})$ on the domains of [1, (27)]. For $c=r-1$ duality [1, (28)] gives
+
+\begin{equation}
+\dim\big(N_c/\nabla^c\mathfrak a^c\big)_{f-q-c-w}\ \ge\ [x^w]\mathcal D(x).
+\end{equation}
+
+Indeed $\partial^{c-1}I(q)\subseteq J_{c-1}$. The resulting surjection onto $\mathcal D$ dualizes to an injection. This gives explicit lower bounds without determining the rest of the iterated quotient.
+
+\sect{Counting stable sets}\label{s5}
+
+This section also allows $i=j=1$. Take $(M,H)=(e,m)$ or swap both generators and indices. Either order is allowed. Here $D$ denotes the lattice index. Put $\Gamma=\langle M,H,q\rangle$. Let $L_\Gamma$ count translation classes of nonempty subsets of $\mathbb Z$ bounded below and stable under addition of $\Gamma$. Define
+
+\begin{equation}
+\begin{aligned} N&=M+H,\qquad D=MH-iM-jH=N+q,\\ U&=(M-j,i),\qquad V=(j,H-i),\qquad P=U+V,\\ \Lambda&=\mathbb Z U+\mathbb Z V=\ker\big((a,b)\mapsto Ha-Mb\bmod D\big).\end{aligned}
+\end{equation}
+
+Indeed both vectors are in the kernel, their determinant is $D$, and the map is onto. On the $D$ residue classes let $C_1,C_2$ be the permutation matrices with the unit entry of row $t$ in column $t+H,t-M$, respectively.
+
+\begin{theorem}
+The number of translation classes is
+
+\begin{equation}
+\boxed{L_\Gamma=-\frac1D[X^M Y^H]\det(I-XC_1-YC_2).}
+\end{equation}
+
+\end{theorem}
+
+By [1, (35)--(36)], the classes correspond to cyclic lists of $H$ nonnegative integers with sum $M$ in which each block of $i+1$ entries sums to at most $M-j-1$. Indeed $q=(M-j-1)H-(i+1)M$. Encode each entry by that many stars followed by one bar. This gives binary words modulo rotation.
+
+A violation occurs exactly when a window of $A=M-j+i$ letters contains at least $M-j$ stars. Indeed that many consecutive stars in star order then span at most $i$ bars. Conversely such a span can be extended to a window of length $A$.
+
+\cont{Simple cycles on the finite quotient}
+
+Repeat a word periodically, advancing by $(1,0)$ for a star and $(0,1)$ for a bar. Project the path to $\mathbb Z^2/\Lambda$. In a violating word the average star count over the $A$-windows is
+
+\begin{equation}
+\frac{AM}{N}=M-j-\frac DN<M-j .
+\end{equation}
+
+The count changes by at most one at a shift. Some window therefore realizes $U$ exactly, giving a repeated vertex strictly within a period. Conversely a repetition gives a displacement $lU+kP$ in fewer than $N$ positive steps. We have $l\ne0$, and taking the complementary interval if necessary gives $l>0$.
+
+Under the window bound the first coordinate gained over $lA$ steps is strictly below $l(M-j)$. Changing the time by $kN$ changes this gain by exactly $kM$, also for negative $k$. This contradicts the displacement. Thus the desired words correspond exactly to simple cycles with total displacement $P$.
+
+\subhead{The sign and the multiplicity}
+
+A determinant term consists of disjoint cycles and fixed points. Each nontrivial cycle contributes one minus sign. Two cycles of distinct slopes must meet. Lift both to periodic paths and at integer time $t$ read the first coordinate on $x+y=t$. Their difference changes by at most one and tends to opposite infinities at the two ends of time. At some integer time it vanishes.
+
+Parallel nonzero integral displacements summing to the primitive vector $P$ allow only one cycle. Each admissible word orbit gives $D$ cycles by choosing the starting vertex for a fixed word. Its rotations are distinct since $\gcd(M,H)=1$, so no cycle is counted twice. This proves (41). \finish
+
+\cont{When a single binomial product suffices}
+
+Write $c(a,b)=\binom{a+b}{a}/(a+b)$ for nonnegative coordinates of positive sum, and set $\Delta=c(M,H)-L_\Gamma$. The first term counts all word orbits. Taking the formal logarithm gives
+
+\begin{equation}
+\log\det(I-XC_1-YC_2)=-D\!\!\sum_{\substack{(a,b)\in\Lambda\cap\mathbb Z_{\ge0}^2\\a+b>0}}\!\! c(a,b)X^aY^b .
+\end{equation}
+
+Indeed the commuting shifts in the trace of $(XC_1+YC_2)^l$ have trace $D$ for a return and zero otherwise. Divide by $-l$ and sum.
+
+\begin{theorem}
+Assume $u=M-2j>0$ and $v=H-2i>0$. Then
+
+\begin{equation}
+\begin{aligned} K_0&=\min\{\lfloor j/u\rfloor,\lfloor i/v\rfloor\},\\ \Delta&=D\sum_{k=0}^{K_0} c(M-j+ku,i-kv)c(j-ku,H-i+kv).\end{aligned}
+\end{equation}
+
+The term at zero gives the entire answer exactly when $M>3j$ or $H>3i$. Its value is
+
+\begin{equation}
+\Delta_0=\frac{D}{ij}\binom{M+i-j-1}{i-1}\binom{H+j-i-1}{j-1}.
+\end{equation}
+
+\end{theorem}
+
+The functional $(a,b)\mapsto(va+ub)/D$ takes value one on $U,V$ and two on $P$. It is a positive integer on every nonzero point of $\Lambda$ in the closed first quadrant. Exponentiating (43) at $P$ uses the linear term and unordered pairs of height one.
+
+Each such point is $U+k(U-V)$ with integral $k$. Its partner has index $-1-k$, so take $k\ge0$ once per pair. Nonnegativity imposes precisely $k\le K_0$. Formula (41) gives (44). Every summand is positive, proving the criterion and (45). \finish
+
+\cont{The first cases and a correction of three}
+
+If $i=1$, $j=p$ and $M>2p$, then $H>3$ under the gap hypothesis. Equation (45) simplifies to
+
+\begin{equation}
+\Delta=M\binom{H+p-2}{p}-H\binom{H+p-2}{p-1}.
+\end{equation}
+
+For $p=1$ this recovers $MH-M-H$ from [1]. For $p=2$, $M\ge5$ follows from $q>H$, and $\Delta=M\binom H2-H^2$. At $(e,m)=(6,7)$ the two counts for $(i,j)=(2,1),(1,2)$ are respectively $132-69=63$ and $132-77=55$. At $(7,8,2,2)$ we obtain $429-273=156$.
+
+\subhead{Why the upper limit matters}
+
+For $(M,H,i,j)=(9,14,5,3)$ the gap is $16$ and $D=39$. Here $u=3$, $v=4$, and $K_0=1$. The extra pair is $(9,1),(0,13)$. Its second vector is on an axis. Thus
+
+\begin{equation}
+\begin{aligned} \Delta&=30030+39c(9,1)c(0,13)=30033,\\ L_{\langle9,14,16\rangle}&=35530-30033=5497 .\end{aligned}
+\end{equation}
+
+The count from the first product alone would be too large by three. Outside the positivity conditions of Theorem 5 the height argument need not apply. The determinant and the coefficient recurrence obtained from (43) still apply.
+
+These conclusions concern the orbit count. They do not assume its conjectural identification with a quotient length.
+
+\subhead{A test for the first derivative}
+
+Orient $r=3$ so that $(i,j)=(1,2)$ and $S=\{H\}$. In this paragraph $\mathcal C$ is the simultaneous quotient defined in Section 6. Then
+
+\begin{equation}
+\dim\mathcal C=L_\Gamma\ \Longleftrightarrow\ \dim(J_1/\partial I(q))=\dim B_q-2-(M-1)\binom{H+1}{2}.
+\end{equation}
+
+Indeed [1, (34)] gives the right side before simplification as $\dim B_q-\dim E-\Delta$ under the proposed equality, and conversely, since $\dim\mathcal A=c(M,H)$. By (7), $\dim E=MH+2+\binom H2$. Add (46) at $p=2$ to obtain (48).
+
+\sect{Exact checks and open questions}\label{s6}
+
+\subhead{Two verifications of the determinant identities}
+
+The program \texttt{minors203.py} implements the elimination following (26). A second program, \texttt{grid203.py}, computes centered moments from raw moments by reversing the binomial translation with moment zero equal to one. It uses integer determinants. The two programs share the row indices and factored targets.
+
+A weight $k$ entry has total parameter degree at most $k$, since the terms of degree $j+1$ cancel in (23). For a minor of size $n$ both the determinant and the stated product have degree at most $b_0=kn$. Equality at nonnegative integer points $a+b\le b_0$ suffices. Indeed the basis $\binom a\alpha\binom b\beta$ with $\alpha+\beta\le b_0$ has unit triangular evaluation in order of total degree.
+
+\begin{equation}
+\begin{array}{c|rrrrr}k&8&9&10&11&12\\ \hline n&7&8&12&13&16\\ b_0&56&72&120&143&192\\ \text{evaluations}&1653&2701&7381&10440&18721\end{array}
+\end{equation}
+
+The 40,896 evaluations certify five polynomial identities. The nonvanishing proof and the change of minor at $(7,8)$ are separate steps.
+
+\subhead{Pure branches}
+
+The program \texttt{jet203.py} checks the moment identities, (12) and (34) symbolically. For coprime $4\le d,h\le16$ it compares (11) with integer relation matrices for $1\le l\le d+1$. The 96 ordered pairs give 1,047 quotients and 26,421 weights.
+
+\cont{Laurent matrices and stable orbits}
+
+Put $F=(e-1)(m-1)$. The program \texttt{laurent203.py} treats all 34 cases of (1) with $F\le50$. It uses every exponent in (3) before any reduction to (9). A linear functional on $\mathcal A_F$ is obtained by solving the coefficient relations over the rationals. Pair the first residue with complementary monomials as in [1, Section 6]. The row ranks determine $E,L$ and restriction to columns without $T$ gives $G$.
+
+There are 12 generator pairs, 22 distinct choices of the pair with $S$, 633 source weights and 599 output weights including zeros. In the five cases with $F\le36$ the program also imposes all negative coefficients separately and differentiates the joint kernel, covering 71 output weights. The two constructions share the coefficient relations and the top weight bound. All agree with (7) and (37).
+
+\subhead{Counting stable sets by different methods}
+
+The program \texttt{torus203.py} takes the Euler derivative of (43) to compute the determinant coefficients in both orientations. Including $i=j=1$, the 9,197 cases with $F\le300$ split into 7,431 with $K_0=0$, 166 with $K_0>0$ and 1,600 outside Theorem 5. For $F\le54$ direct enumeration in 66 cases gives 21,017 stable orbits among 32,919.
+
+Nine examples also use the integer determinant in (41) with $X=2^{2D+2}$ and $Y=X^{D+1}$. Exponents occupy distinct base-$X$ positions. Each coefficient has magnitude at most $3^D$ by the three choices per row. Thus rounding and taking the centered digit gives the exact coefficient. All available counts agree.
+
+For $F\le128$ we also translate the minimum to zero. The set then contains $\Gamma$, and its remaining elements form an upper set of the gaps ordered by $a\preceq b$ if $b-a\in\Gamma$. Conversely every such upper set gives a stable set. Including a gap forces all successors, and excluding it removes all predecessors. This recursion agrees with (41) in all 921 cases.
+
+\cont{Scope and next questions}
+
+\subhead{One step earlier}
+
+When $i+j=3$, the remaining first differentiation cokernel is $J_1/\partial I(q)$. Its determination would require the centered image on $R/I(q)$ itself. Theorem~1 supplies the next source and its centered image. Equation (48) isolates the remaining dimension test.
+
+For the simultaneous quotient $\mathcal C$ of $\mathcal A$ by all negative coefficients of $W^{q/e}$ the general questions in [1, (37)] remain. With $g_\Gamma$ the number of nonnegative gaps, these are
+
+\begin{equation}
+\dim\mathcal C\stackrel{?}=L_\Gamma,\qquad \deg\mathcal C(x)\stackrel{?}=2g_\Gamma,\qquad \dim\mathcal C_{2g_\Gamma}\stackrel{?}=1 .
+\end{equation}
+
+These hold for $i=j=1$ by [1]. The determinant computes the proposed length independently of the quotient. The tests here do not resolve the general twelfth Laurent coefficient problem.
+
+\subhead{Reproduction}
+
+In a clean extraction, run the following command. The README gives the package versions and the PDF comparison procedure.
+
+\noindent\verb|python -B code/replay.py --full|
+
+Project repository \url{https://github.com/Koji-Okino/GST-V3}
+
+\subhead{References}
+\begingroup\small\raggedright
+
+[1] Okino, K. (2027). Generative Structural Theory v3.202 — Higher Divisibility Conditions and Differentiation at Mixed Semigroup Gaps. SD Lab LLC. \bref{10.5281/zenodo.25816289}\par\smallskip
+
+[2] Okino, K. (2027). Generative Structural Theory v3.201 — Simultaneous Polynomial Powers and Differentiation at Pure Semigroup Gaps. SD Lab LLC. \bref{10.5281/zenodo.25816223}\par\smallskip
+
+[3] Okino, K. (2026). Generative Structural Theory v3.187 — The Fourth Laurent Coefficient at Semigroup Gaps and Generators of Multiplier Ideals. SD Lab LLC. \bref{10.5281/zenodo.25757846}\par\smallskip
+
+\endgroup
+\end{document}
