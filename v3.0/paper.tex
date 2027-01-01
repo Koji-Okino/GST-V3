@@ -1,0 +1,236 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz,graphicx}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}
+\definecolor{rust}{HTML}{AB461C}\definecolor{fog}{HTML}{EFF5F5}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.0 -- Predicting Global States from Local Observations in a Rewiring Graph},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25053174; research draft 03}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.0}
+\rhead{\sffamily\small\color{ink}RESEARCH DRAFT\enspace 03}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 11 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5.2pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+\setlength\emergencystretch{1.6em}
+\newcommand{\heading}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\lab}[1]{\par\smallskip\key{#1}\enspace}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dgt}[1]{\texttt{#1}}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{https://doi.org/#1}}}
+\linespread{1.105}
+\begin{document}
+\pdfbookmark[1]{Overview}{abstract}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.0\par}
+{\sffamily\bfseries\color{ink}\fontsize{24}{27}\selectfont\raggedright Predicting Global States from Local\\Observations in a Rewiring Graph\par}
+\vspace{3pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}
+{\par\small\sffamily DOI\enspace\href{https://doi.org/10.5281/zenodo.25053174}{10.5281/zenodo.25053174}\par}
+
+\lab{Abstract.} How many global futures agree with a sequence of local observations? We study a family of simple graphs in which simultaneous two-edge switches preserve every vertex degree. A moving pattern writes a ten-column record on contact with a protected oscillator. We give a decoder that reconstructs any requested future state from one unlabelled graph without iterating through the intervening updates. The same snapshot can have different elapsed times.
+
+For a central observer we characterize exactly which unseen inputs reproduce the entire local trace of one arrival. Two inequalities account for entry through opposite sides of the ring. We count the resulting unlabelled global states at every forecast horizon by retaining only the unfinished part of an ordered schedule. The count can decrease even when the observer receives no further information.
+
+\panel{\key{A ring with 120 columns.} A rooted ball of radius 31 is observed from update 0 through update 30. All 31 observations agree with those of a single arrival. Freeze the evidence at that point. The number of possible global states at the requested update is
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lrrrrrr}
+\toprule
+Update & 30 & 55 & 56 & 76 & 88 & 98\\
+\midrule
+Global states & 187 & 187 & 155 & 60 & 18 & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+At every later fixed update the count stays at eight. Each surviving state continues to alternate between two phases.}
+
+\lab{Scope.} The model supplies a periodic support, a synchronous rule, a prepared family of inputs and, for the local question, a distinguished observation site. Time is counted in updates. Motion means displacement relative to the support. A local observation is a mathematical function on a rooted graph. No physical clock, spatial dimension, conscious observer or law of nature is derived here.
+
+\lab{Results and evidence.} Sections 1--3 develop the graph, the finite encounter calculation and the direct predictor. Sections 4--6 give the observation and counting theorems. Section 7 treats checks and context. All results concern the specified input family. Calculations are author-side checks. Independent verification remains open.
+
+{\small\sffamily\color{sea}Keywords\quad graph rewiring, cellular automata, local observation, exact prediction, graph isomorphism, counting, transient dynamics}
+
+\heading{Graph structure and synchronous updates}
+Take $N$ columns on a ring. The following construction specifies an unlabelled graph. Names are temporary coordinates. Each column has a hub $s$ with three neighbours $f$, one per lane. Each $f$ also meets a rail vertex $r$ and a centre $z$. Join consecutive $r$'s in the same lane. At $z$ attach two ports $P_0,P_1$. For $b=0,1$, run a length-12 path from $P_b$ to $P_{b\oplus x}$ with eleven private interior vertices. Bit $x$ belongs to this centre. For $x=0$ each path closes at its own port. For $x=1$ the two paths join the ports.
+
+Positions 1, 4, 7 and 10 on each path are sites. Attach a 13-vertex tree at each site. With $U$ a leaf and parentheses denoting a new parent, take $V=(U,U)$, $Y=(V,V)$ and the tree $(U,(V,Y))$. Attach a single leaf at each other interior vertex. A bit flip exchanges the two last edges to the ports. It preserves simplicity, connectedness and every degree. Each centre with its two paths, branches, ports, $f,r$ and $z$ uses $8(1+13)+16+14+3=145$ vertices. There are $436N$ vertices and $444N$ edges, since each column has $3(8\cdot7+14)=210$ leaves and all other degrees are three.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.74cm,thick,font=\small\sffamily]
+\foreach \shift/\bit in {0/0,7.3/1}{
+\begin{scope}[shift={(\shift,0)}]
+\node[ink,anchor=east] at (-.16,0){$z$};
+\fill[ink] (0,0) circle (2.4pt);
+\foreach \y/\j in {1/0,-1/1}{
+\draw[ink] (0,0)--(.95,\y)--(4.85,\y);
+\fill[ink] (.95,\y) circle (2.6pt);
+\node[anchor=east] at (.86,\y){$P_\j$};
+\foreach \x in {1.45,2.45,3.45,4.45}{\fill[sea] (\x,\y) circle (3.2pt);}
+\fill[white,draw=ink] (4.85,\y) circle (2.4pt);
+\node[anchor=west] at (4.9,\y){$L_\j$};
+\ifnum\bit=0
+\draw[rust] (4.85,\y) .. controls (4.3,.16*\y) and (1.5,.16*\y) .. (.95,\y);
+\else
+\draw[rust] (4.85,\y) -- (.95,-\y);
+\fi}
+\node[sea] at (2.8,-1.58){Bit \bit};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+{\small\key{Switch schematic.} Each row shows four sites. Intermediate ends and trees are suppressed. Only the two orange edges change. Their crossing is not a vertex.}
+
+\lab{Recovery from adjacency.} Repeated leaf removal leaves precisely the core of minimum degree two. All attached trees disappear and the rest already has minimum degree two. In the original graph the attachment sizes 13 and 1 distinguish sites and leaf-bearing ends. The other core neighbours of sites are ports. Vertices next to two ports are centres. Deleting a centre separates its two ports exactly for bit zero. The remaining neighbour of each centre is $f$. The vertices with three $f$ neighbours are hubs. The last neighbour of each $f$ is its rail vertex. The three rail cycles identify the lanes consistently around the ring. This reconstructs the array up to a dihedral change of columns and one common permutation of lanes. Conversely these changes lift to graph isomorphisms by matching identical local pieces.
+
+\lab{Dynamics.} Assign lane names $1,2,4$ and write their active sum as an octal digit $w_i$. Let $[w:q]$ test bit $q$. Each centre uses the old graph to compute
+\[
+ c_{i,q}=\wt(w_i)-[w_i:q]+\sum_{a\in\{-2,-1,1,2\}}[w_{i+a}:q].
+\]
+Here $\wt$ counts active bits. Flip precisely when $2\le c_{i,q}\le4$. The six neighbours are the two other centres of the column and the same lane one or two columns away. Indeed these are exactly the other centres within six edges. Rail motion costs one edge per column and changing lanes via a hub costs two additional edges on a trip between different columns. All constant-size decorations and these neighbours can be recognized within bounded distance. The rule commutes with reflections, common lane permutations and simultaneous complementation $w\mapsto7-w$.
+
+\heading{Motion, protection and the encounter table}
+Write $C=\dgt{7007007}$ at $0,\ldots,6$. For $n\ge1$, choose $q_i\in\{1,2,4\}$ and even $D_i\ge32$. Place $\dgt{707}q_i$ with left end $-7-\sum_{a<i}D_a$. Set all other digits to zero. Write $S=\sum D_i$ and require $N\ge26+S$. This fixes update zero. All placements below use the same orientation.
+
+\lab{Lemma 1.} A free $\dgt{707}q$ moves right one column per update. Each encounter starts seven columns to the left of the existing record. After 20 updates it extends the record on the left by
+\[
+ U(q)=\dgt{7007}(7-q)\dgt{00770},\qquad W_m=U(q_m)\cdots U(q_1)C.
+\]
+Each $W_m$ alternates with its bit complement in place.
+
+\textit{Proof.} The eight output positions around $\dgt{7071}$ with two zero columns on each side give $\dgt{00070710}$. The other lanes follow by permutation. In $\dgt{7007}$ each end bit sees 2--4 ones and each middle bit sees 2--3, for all outside digits. Complementation gives the other phase. These blocks cover $C$ and all of $U$ except positions 4 and 5 (indexing from zero). At position 4 the count is 1 or 2 within the column plus 1 from other columns. At 5 it is 2 or 3. Thus the whole record flips even under arbitrary legal reassignment of outside bits before each step.
+
+Here is the finite encounter calculation. Use $q=1$ and the old record's left end as zero. At age $u$ take the listed word immediately to its left, with the record in phase $u\bmod 2$. The row for 19 uses the \emph{extended} record, with one extra digit to its left. Age 20 leaves only the extended record, in phase zero.
+\begin{center}\small
+\begin{tabular}{rlrlrlrl}\toprule
+$u$ & word & $u$ & word & $u$ & word & $u$ & word\\\midrule
+0&\dgt{7071000}&5&\dgt{1067007}&10&\dgt{77710770}&15&\dgt{761167007}\\
+1&\dgt{707110}&6&\dgt{7710770}&11&\dgt{701167007}&16&\dgt{6006600770}\\
+2&\dgt{71661}&7&\dgt{70067007}&12&\dgt{16600770}&17&\dgt{7661167007}\\
+3&\dgt{107007}&8&\dgt{6710770}&13&\dgt{71167007}&18&\dgt{60107600770}\\
+4&\dgt{710770}&9&\dgt{61067007}&14&\dgt{106600770}&19&\dgt{7}\\\bottomrule
+\end{tabular}
+\end{center}
+Each row gives the next by the six-neighbour formula, including two exterior columns. Only the first two digits of the old record enter. Substitute $q,7-q$ for 1,6. Encounter $j$ starts at $s_j=\sum_{i<j}(D_i-10)$, even and at least 22 after the preceding start. Indeed the target advances ten columns left on each capture. If $l_u$ is the leftmost occupied position relative to the old edge, the following free pattern is separated by $D_j+3-u+l_u$ zeros. For $u<19$, $l_u$ is minus the word length. At 19 it is $-11$. The minimum is 5. At 20 the gap is $D_j-27$, then decreases to 4 before the next start. Four zeros prevent a five-column window from seeing both parts. This proves the schedule by induction. All activity stays in $[-7-S-4,6]$ by the table, leaving at least eight zeros between periodic copies.\finish
+
+\lab{Preparing the target by motion.} For all 187 inputs in Section 6 the preparation can itself be generated. Begin seven steps earlier on the same ring. Place \dgt{60103} at 0, \dgt{30205} at 10, and starting at $-9$ with successive gaps $D_i$ use \dgt{60103}, \dgt{50203} or \dgt{30405} for lanes 1, 2 or 4. Each seed changes five switches. No protected four-column word is present. Seven substitutions give $C$ at 4 and the first packet at $-3$. Translate by $-4$ to recover the stated start. The file \texttt{seeds.py} checks all 187 cases. These seven updates precede the observation interval.
+\heading{Reading the future from one graph}
+\key{Theorem 1 (direct prediction).} Given a full snapshot from this family and a nonnegative integer $b$, the graph $b$ updates later can be reconstructed up to isomorphism using one scan and the fixed encounter table. No initial gaps or elapsed time are required. The remaining time at the input snapshot until entry into a period-two orbit is
+\[
+ \tau=\begin{cases}
+ 13-x_n-10(n-1)&\text{if the last packet is still free},\\
+ 20-u &\text{during the last encounter at age }u,\\
+ 0&\text{after all encounters}.
+ \end{cases}
+\]
+Here $x_n$ is the present left end of the last free packet, with the ring cut just after $C$.
+
+\lab{Locate the origin.} Find all starts of $\dgt{7007}$ and $\dgt{0770}$ and let $H$ be their count. The pair at distance three is unique and its union is $C$ in one of its phases. Indeed $C$ contributes starts 0 and 3. Each complete ten-column block contributes offsets 0 and 6. Relative to the old left edge, the table adds $-4$ at age 3 and $-10$ at age 19. These lists follow by sliding a four-digit window over the rows with adjoining record and zeros. A free packet contributes none. There is no other start across a join. The next start four columns from the pair identifies the incoming side. Before such a start exists only the incoming side has a nonzero digit within four exterior columns. Thus the frame and phase $e$ are fixed.
+
+\lab{Read the schedule.} The number of ten-column blocks already present is $m=\lfloor(H-2)/2\rfloor$. Read the minority lane at position 4 in each block starting with the block nearest $C$. Read further left up to, and excluding, the first run of four zeros. Retain any zeros next to the record. This fragment is empty between encounters. Otherwise it gives the row $u$ and lane by the table. Rows 0--18 have distinct forms after replacing weight-one and weight-two digits by 1 and 6. Row 19 leaves a lone 7 and its lane is already in the newest block. Further packets are separated by zero runs and read directly.
+
+\lab{Evaluate.} Keep the ordered lane word and give each unfinished encounter its start relative to now. An active encounter has start $-u$. A free packet $i$ has start $r_i=-10(i-1)-7-x_i$. At offset $b$ put every packet with $b<r_i$ at $x_i+b$. Use row $b-r_i$ for an active encounter, including the new block at age 19. Place all completed blocks and the target in phase $(e+b)\bmod 2$. There is at most one active row. Lemma 1 proves the construction. It uses $O(N)$ operations on indices and input-sized integers, with no loop of length $b$. Reading a large integer still costs its bit length.
+
+The last completion gives the displayed formula. With $T=s_n+20$ the recovered value at update $t$ is $\max(0,T-t)$. A repeat before $T$ would assign different values to the same graph. After $T$ the two phases are distinguishable at the uniquely located target.\finish
+
+\panel{\key{A direct jump.} With two packets, word $(1,2)$ and gap 44, the second left end at update 30 is $-21$. Its encounter is four updates away. The snapshot gives $\tau=24$. At offset 23 the table gives the extra 7 beside the two blocks. At offset 24 only $W_2$ remains. At offset $10^{12}+1$ the result is its complement on the same interval. All three evaluations use the same decoded input.}
+\heading{When an entire local trace agrees}
+Fix $k\ge17$, $2k<N$, and an integer $h\ge0$. At each update $0,\ldots,h$ observe the induced ball of graph radius $d=k+11$ at hub $s_3$. Only the root is marked. Compare the sequence of rooted isomorphism classes with the sequence for $n=1$ on the same ring. The time origin and number of samples are given in this experiment. No vertex correspondence between samples is supplied.
+
+\lab{Lemma 2 (what the ball sees).} A centre in a column at cyclic distance $\delta>0$ from the root column has distance $\delta+4$ from the root, by two edges to a rail, $\delta$ rail edges and two edges to the centre. Same-column centres have distance two. The switch is readable seven edges from the centre. Its two ports are one edge away and both length-12 paths are visible from their ends up to their midpoints. Test connectivity of the ports after removing the centre. With residual radius six measured from the centre, the midpoint is outside the ball. Each half-path can then be matched at its own port including the truncated decorations. This gives an isomorphism fixing both ports for either bit value. It extends independently at each unreadable switch since the sole exit is the centre.
+
+To locate the centres, true distances to a leaf from $z,f,r,s$ are $3,4,5,5$. From each root neighbour $f$, distinguish $z$ from $r$ by testing for a leaf within three edges. Follow each rail in both directions. After excluding the incoming rail edge, a leaf within four distinguishes $f$ from the next rail vertex. From $f$ use distance three to distinguish $z$ from $s$. All candidate vertices tested through column distance $k$ are at depth at most $k+4$, so the tests miss the artificial boundary leaves. This reads the active count inside the column window. Equal aligned windows suffice for isomorphic balls by the half-path argument.\finish
+
+\panel{\key{Theorem 2 (exact compatibility).} The one-packet input always qualifies. For every $n\ge2$, the full observed sequence agrees exactly when
+\[
+ D_1\ge L=\max\{32,2\lceil(k+h-6)/2\rceil\},\qquad
+ S\le U=2\lfloor(N-k-11)/2\rfloor .
+\]
+There is no additional restriction on the lane word.}
+
+\textit{Proof.} Before the second encounter the nearest extra digit along the incoming side is the tip of packet 2 at distance $D_1+7-t$. The first extra digit around the other side is the left end of the last packet at distance $N-10-S+t$. The first distance decreases, the second increases. Requiring both to exceed $k$ through $h$ gives the stated even bounds. The first inequality implies $h\le D_1-11$, before the second encounter. The second implies the ring margin. Hence these bounds suffice. Conversely a violation on the far side is seen at zero. A violation on the incoming side is seen by $\max(0,D_1+7-k)\le D_1-10$, at latest at the start of encounter 2. The extra nonzero digit strictly raises the visible active count, since the one-packet configuration is unchanged elsewhere through that start. Lemma 2 precludes an isomorphism.\finish
+
+\lab{No finite uniform bound as the ring grows.} For fixed $k,h$, choose an arbitrarily large even $D_1\ge L$ and take $N\ge D_1+k+11$ with $2k<N$. The same one-packet trace is compatible with remaining time $D_1+10-h$. For $h\ge20$ it also permits zero. The ambiguity concerns global completion even when the entire finite sequence of local observations is retained.
+\heading{How many futures remain possible?}
+Freeze the observations at $h$. Compare states at a common absolute update $t\ge h$. Write $p=n-1$ and consider $p\ge1$ with $L+32(p-1)\le U$. Define
+\[
+ B=\frac{U-L-32(p-1)}2,\qquad a_r=L+10+22(r-1)\quad(1\le r\le p).
+\]
+The admissible cumulative gaps are exactly $\sum_{i=1}^rD_i=L+32(r-1)+2b_r$ with $0\le b_1\le\cdots\le b_p\le B$. Packet $r+1$ completes at $a_r+2b_r$. There are $M_n=(3^n+3)/6$ common-renaming classes of lane words for $n\ge1$. The three constant words form one class. Every other word has six distinct renamings.
+
+\lab{Theorem 3 (counts at the observation time).} In addition to the single one-packet state, the number of states for each such $p$ at $h$ is
+\[
+ M_{p+1}\binom{B+p}{p}.
+\]
+The possible remaining times for that $p$ are $a_p+2v-h$ for $0\le v\le B$, with multiplicities $M_{p+1}\binom{v+p-1}{p-1}$. Add multiplicities at coincident times. The one-packet case contributes once at $\max(0,20-h)$.
+
+\textit{Proof.} All extra packets are still free. Their positions recover the cumulative gaps. Theorem 1 recovers the word up to exactly one common permutation. Count the weakly increasing strings, then fix the last entry to $v$ and count the first $p-1$. The last completion gives the time.\finish
+
+\lab{Theorem 4 (every later update).} For each admissible $p$, set $v_r=\max\{0,1+\lfloor(t-a_r)/2\rfloor\}$. The number of possible unlabelled global graphs is
+\[
+ \boxed{F(t)=1+\sum_p M_{p+1}\left([t\ge a_p]+
+ \sum_{\substack{1\le r\le p,\ v_r\le B\\ r=1\ \mathrm{or}\ t\ge a_{r-1}}}
+ \binom{B-v_r+p-r+1}{p-r+1}\right).}
+\]
+\textit{Proof.} At fixed $t$ the first packet has the same status for all inputs. Each completed extra packet contributes its letter and discards its timing. The first unfinished extra packet $r$ and all subsequent completion times are recovered by Theorem 1. Conversely these data and the word determine the graph, because the common phase is fixed. Thus one counts distinct suffixes $(b_r,\ldots,b_p)$. The first entry must be at least $v_r$. A completed prefix can be supplied exactly when $r=1$ or $t\ge a_{r-1}$, by taking the preceding entries zero. Counting those suffixes gives the inner sum. An empty suffix exists exactly for $t\ge a_p$. Different lengths and word classes stay distinct.\finish
+
+The count is nonincreasing by determinism. It is eventually $1+\sum_p M_{p+1}$. For each $p$ with $B>0$ its final count begins exactly at $a_p+2B$, since the last entries 0 and $B$ still distinguish two schedules one update earlier. When $B=0$ there is only one schedule from the start.
+
+\heading{One trace, two different forecasts}
+Take $N=120$, $d=31$, $k=20$ and $h=30$. Theorem 2 gives $L=44$ and $U=88$. For $n=2$, the gap is any even integer from 44 to 88. For $n=3$, subtract 44 and 32 from the two gaps, halve the remainders and allow a total at most six. A fourth packet would require $S\ge108$. The 31 local observations therefore admit the following alternatives.
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{crrrl}
+\toprule
+Packets & Gap vectors & Word classes & States & Remaining updates at 30\\\midrule
+1 & 1 & 1 & 1 & 0\\
+2 & 23 & 2 & 46 & 24 to 68, even\\
+3 & 28 & 5 & 140 & 46 to 58, even\\\midrule
+Total & & & 187 & 24 distinct values\\\bottomrule
+\end{tabular}
+\end{center}
+There are seven states at remaining time 46 and 37 states at 58. The lower end of the positive range is 24. The local record therefore certifies a disjunction. Either the system is already periodic or it needs at least 24 more updates.
+
+\begin{center}
+\begin{tikzpicture}[x=.181cm,y=.024cm,font=\sffamily\small]
+\foreach \v in {0,50,100,150,187}{\draw[ink!14] (30,\v)--(103,\v);\node[left,ink] at (30,\v){\v};}
+\foreach \v in {30,40,50,60,70,80,90,100}{\node[below,ink] at (\v,-3){\v};}
+\draw[ink!55] (30,195)--(30,0)--(103,0);
+\input{curves.tex}
+\node[anchor=west,sea,font=\sffamily\bfseries\small] at (58,178){Observations stop at 30};
+\node[anchor=west,rust,font=\sffamily\bfseries\small] at (47,49){Continued agreement};
+\draw[dotted,ink] (75,1)--(75,62);
+\fill[sea] (75,62) circle (2pt) node[above right]{62};
+\fill[rust] (75,1) circle (2pt) node[above right]{1};
+\node[below,ink] at (66.5,-17){Absolute update};
+\end{tikzpicture}
+\end{center}
+{\small\key{Figure 1.} Counts of global isomorphism classes. The solid curve uses only the first 31 snapshots. The dashed curve conditions on agreement with the same reference through every new update. Each step takes its new value at the integer on its left.}
+
+\lab{When does continued observation decide?} If $U\ge32$, a hidden second packet exists exactly through $h=U+6-k$ when this is nonnegative. Indeed $D_1=U$ attains the bound. After that, continued agreement forces a single packet. Here update 74 still allows two lane classes at gap 88 in addition to the reference. Update 75 excludes both. The frozen forecast still allows 62 states at 75. At 98 its eight surviving graphs are the eight word classes in a common phase. No probabilities have been assigned.
+
+\heading{Reproduction, context and limitations}
+\key{Loss of history.} At $N=120$ use word $(1,2)$ with gaps 32 and 34. The states at updates 20 and 22 respectively coincide, with 22 updates still to go. With word $(1,2,1)$, the schedules $(32,34)$ and $(34,32)$ give different graphs at 43 and equal graphs at 44. In the former schedule the second encounter ended at 42. In the latter it is aged 19 at 43. The extra digit 7 disappears one step later. Deterministic prediction coexists with this failure of inversion.
+
+\lab{Reproducibility.} Run \texttt{python -B check.py} with NumPy installed. The forecast code itself requires only Python's standard library. Checks include the following.
+\begin{itemize}\setlength\itemsep{2pt}
+\item For all 745 admissible input classes at $N=120$, literal synchronous digit updates give 79,715 frames through update 106. They yield 315,135 forecast comparisons in total. The offset $10^{12}+1$ is checked against a phase-matched frame at 105 or 106 after completion by 104.
+\item At each update 30--106, canonicalize the 187 surviving inputs under rotations, reflection and the six lane permutations. This gives 14,399 canonicalizations. Compare the resulting distinct counts with Theorem 4. Also compare every continued trace through 106 with Theorem 3.
+\item Nine further parameter settings give 3,180 comparisons by packet count and time, using the constant lane word and aligned columns. These test schedule counts separately from the word factor.
+\item Decode 57 relabelled graphs from adjacency alone and compare six horizons per graph under isomorphism. Seven ball tests check specific proposed maps. Four preserve the root and every adjacency. Failure of a proposed map alone cannot prove nonisomorphism. The visible active count supplies the obstruction.
+\end{itemize}
+\lab{Context.} Gliders have been classified for Rule 54 [1]. Blocking words protect an interior against variations in initial data [2]. Our protected blocks admit fresh outside choices at each step. Algebraic approaches can accelerate prediction for other cellular automata [3]. Our shortcut depends on the separated schedule and the finite encounter table. We make no priority claim. The paper gives no algorithm for arbitrary initial data beyond ordinary iteration and no prediction of physical events.
+
+\lab{References}
+{\small\raggedright
+[1] G. J. Mart\'inez, A. Adamatzky and H. V. McIntosh (2008). On the Representation of Gliders in Rule 54 by De Bruijn and Cycle Diagrams. \emph{Cellular Automata}, LNCS 5191, 83--91. \doi{10.1007/978-3-540-79992-4_11}\par
+[2] F. Blanchard and P. Tisseur (2000). Some properties of cellular automata with equicontinuity points. \emph{Ann. Inst. H. Poincar\'e Probab. Statist.} 36, 569--582. \doi{10.1016/S0246-0203(00)00141-2}\par
+[3] C. Moore (1997). Quasilinear cellular automata. \emph{Physica D} 103, 100--132. \doi{10.1016/S0167-2789(96)00255-2}\par}
+
+\end{document}
