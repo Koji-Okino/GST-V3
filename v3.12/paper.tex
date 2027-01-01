@@ -1,0 +1,221 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EFF5F5}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.12 — Smallest Prefix Obstructions: Thirty-Seven at Six Bits, Thirty-Eight at Seven},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25093195},pdfkeywords={Checkpoint compression, Minimum unsatisfiable subset, Prefix obstruction, Hitting set, Proof certificate, Zero-error coding}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.12}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 12 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}\setlength\emergencystretch{1.5em}\linespread{1.07}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[2]{\href{https://doi.org/#1}{#2}}
+\input{metrics.tex}
+\begin{document}
+\pdfbookmark[1]{Overview}{overview}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.12\par}
+{\sffamily\bfseries\color{ink}\fontsize{22}{25}\selectfont Smallest Prefix Obstructions:\\Thirty-Seven at Six Bits,\\Thirty-Eight at Seven\par}
+\vspace{6pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}
+{\par\small\sffamily DOI\enspace\bref{10.5281/zenodo.25093195}{10.5281/zenodo.25093195}\par}
+
+\key{Abstract.} How many individually optimal decoder requirements are needed before no single immutable checkpoint record can satisfy them all? For the 140 distinct nonsingleton cells of the separated GST family on rings $N=155,156$ at storage times $s=62,63$, we prove that the smallest incompatible subfamily has exactly 38 cells. Every subfamily of at most 37 cells is compatible with an injective finite binary record, while an explicit 38-cell family is incompatible at every record length.
+
+At fixed storage, the smallest obstruction has 37 cells for six-bit records and 38 cells for every length at least seven. All finite-length compatibility questions already stabilize at seven bits. Adjoining the whole-layer condition $X$ gives a bijection from the inclusion-minimal six-bit obstructions to the inclusion-minimal arbitrary-length obstructions.
+
+The preceding single-deletion classification identifies 21 conditions that every obstruction to arbitrary finite storage must contain. We give a six-bit labeling of all 45 states that satisfies these 21 conditions simultaneously. The displayed smallest obstruction adds 17 specified conditions. Its cell counts by optimal prefix length $1,2,3,4,5,6$ are respectively $10,12,7,5,3,1$.
+
+The lower bound for arbitrary finite length uses 21 inherited single-exception tables and 42 further six-bit tables. Each of the latter gives a correction set that every such obstruction must hit. A finite branch-and-packing certificate with 575 nodes shows that hitting them needs at least 17 additional conditions. The argument covers all subfamilies, not only those reached by the search.
+
+For the upper bound, the whole-layer condition forces the first six bits to distinguish all 45 states. The specified 38 requirements therefore reduce to a six-bit CNF with 11,160 variables and 46,626 clauses. A separately checked reverse-unit-propagation certificate has 136,647 lemmas and 6,049,905 clause hints and derives the empty clause. Its verifier does not call a SAT solver. Explicit labelings also verify all 38 one-condition deletions from the displayed obstruction.
+
+Direct graph evolution checks both complete initial families and the actual observation histories. Thirty-nine selected tables, frozen before decoding, complete \GraphRecoveries\ recoveries in the hidden three-coordinate layers. The finite checks reconstruct the cells from both formulas and integer-horizon masks.
+
+\panel{\key{Scope.} The minimum is over distinct cells in one fixed-word, 45-state hidden layer, under the inherited GST graph classifications. We do not classify every smallest obstruction. Independent scientific verification remains open, and the universal early-storage endpoint remains $57\le E\le61$.}
+
+\sect{The finite question and a 38-cell obstruction}
+The graph model, checkpoint task and prefix-reading conventions are inherited from [1--12]. The encoder fixes a record from the saved graph, without knowing the later decoding horizon or actual history. Bits are read least-significant first; the decoder chooses its prefix length from its side information before reading.
+
+The hidden layer and the distinct nonsingleton cells are
+\[
+X=\{(\bot,a,b):0\le a\le b\le8\},\qquad |X|=45,
+\]
+\[
+R_{b,c,d}=\{(\bot,a,b):d\le a\le c\},\quad 0\le d\le\min(c,4),\ c\le b\le8,
+\]
+\[
+T_{c,d}=\{(\bot,a,b):d\le a\le b\le c\},\quad 0\le d\le\min(c,4),\ c\le8.
+\]
+Removing duplicates and singletons gives a family $\mathcal F$ of 140 cells, including $X=T_{8,0}$. Each cell $C$ requires $\beta_C=\lceil\log_2|C|\rceil$ bits for an optimal read.
+
+A family $\mathcal S\subseteq\mathcal F$ is \emph{compatible} if, for some finite $L$, an injection \mbox{$f:X\to\{0,\ldots,2^L-1\}$} satisfies
+\[
+ f\bmod2^{\beta_C}\text{ is injective on }C\qquad(C\in\mathcal S).
+\]
+We seek the fewest cell requirements that make a family incompatible. An inclusion-minimal obstruction may have more cells. Repeated occurrences, canonical words and times carry no extra weight.
+
+\subhead{Theorem 1. The smallest incompatible subfamily has size 38}
+Every $\mathcal S$ with $|\mathcal S|\le37$ is compatible. An incompatible family of size 38 is $\mathcal B=\mathcal I\cup\mathcal A$, where the indispensable 21-cell family $\mathcal I$ is:
+\input{mandatory_table.tex}
+The seventeen additional cells $\mathcal A$ are:
+\input{additional_table.tex}
+The two tables are disjoint. The six prefix-length counts in $\mathcal B$ are $10,12,7,5,3,1$. Sections 2 and 3 prove the lower and upper bounds. In particular, every one-condition deletion from $\mathcal B$ is compatible, and the archive supplies all 38 such witnesses.
+
+\sect{Why every 37-cell family is compatible}
+\subhead{A six-bit labeling that satisfies all 21 indispensable conditions}
+For each $C\in\mathcal I$, [12] supplies an injective table optimal on $\mathcal F\setminus\{C\}$: twenty tables use six bits and the $X$ table uses seven. These tables are checked again directly. If an incompatible $\mathcal S$ omitted $C$, that table would satisfy $\mathcal S$, a contradiction. Thus every incompatible subfamily contains all 21 cells of $\mathcal I$.
+
+The following six-bit table nevertheless satisfies all of $\mathcal I$ simultaneously. It is injective on $X$, and every $C\in\mathcal I$ is separated by its first $\beta_C$ bits.
+\input{compatible_table.tex}
+Thus the 21 indispensable conditions alone still admit a six-bit solution.
+
+\subhead{A finite hitting-set lower bound}
+For an injective finite labeling $g$ of $X$, let $V(g)=\{C\in\mathcal F:g\bmod2^{\beta_C}\text{ is not injective on }C\}$. Every incompatible subfamily must intersect $V(g)$, since $g$ satisfies all the other conditions. The archive supplies 42 injective six-bit tables $g_j$ with nonempty $V(g_j)\subseteq\mathcal F\setminus\mathcal I$. Seventeen have two-element violation sets; the other 25 came from the subsequent search. Their minimality as correction sets is not needed.
+
+A certificate proves that these 42 sets cannot all be hit by 16 cells. At a node, discard repeated edges and edges containing a smaller edge; this preserves hitting sets. A leaf lists pairwise disjoint residual edges, more than the remaining budget. An internal node chooses one residual edge and branches on \emph{every} one of its vertices. Selecting a vertex removes the edges containing it and reduces the budget by one. The supplied graph has 404 branch nodes and 171 packing leaves, 575 nodes in total; the checker verifies every edge, every branch and every packing, including complete root reachability.
+
+Therefore an incompatible $\mathcal S$ contains 21 cells of $\mathcal I$ and at least 17 cells outside it. Hence $|\mathcal S|\ge38$. This proves compatibility for \emph{every} subfamily of at most 37 cells, at some finite record length, without enumerating those subfamilies.\finish
+
+\sect{Why the displayed 38 conditions are incompatible}
+\subhead{Reduction to six bits}
+The condition for $X\in\mathcal B$ requires its first $\beta_X=6$ bits to distinguish all 45 states. Any arbitrary-length solution therefore truncates to an injective six-bit solution without changing any requirement in $\mathcal B$. Conversely, a six-bit solution is a finite-length solution. It suffices to refute six-bit compatibility.
+
+Number states by increasing $a$, then $b$. Let $x_{v,h}$ be bit $h\in\{0,\ldots,5\}$ of state $v$, and introduce $d_{uv,h}\leftrightarrow(x_{u,h}\mathbin{\mathrm{xor}}x_{v,h})$. For every $C\in\mathcal B$ and every distinct $u,v\in C$, impose
+\[
+ \bigvee_{0\le h<\beta_C}d_{uv,h}.
+\]
+These clauses express exactly the required prefix separations; the clauses for $X$ also ensure full injectivity.
+
+\subhead{Canonical labels preserve feasibility}
+Within each prefix class, the two children may be exchanged without changing the length of the first differing bit of any pair. From level zero upward, exchange children so that the least-numbered state in each prefix class has next bit zero. This produces a canonical labeling from every feasible labeling.
+
+The CNF sets $x_{0,0}=0$. For $h=1,\ldots,5$, define
+\[
+ e_{uv,h}\ \longleftrightarrow\ \bigwedge_{j<h}\neg d_{uv,j},\qquad
+ x_{v,h}\ \Longrightarrow\ \bigvee_{u<v}e_{uv,h}.
+\]
+An empty disjunction is false. Thus a next bit of one is permitted only if a lower-numbered state shares the preceding prefix. These restrictions are satisfiability-preserving by the child-exchange argument; they do not assume a numerical ordering of the complete labels.
+
+\subhead{An executable refutation}
+The four-clause XOR definition, pair-separation clauses, conjunction definitions and canonical-label clauses give 11,160 variables and 46,626 clauses. The verifier rebuilds them from the cell formulas and the 38 listed IDs, independently of the discovery encoder.
+
+Each proof lemma $D$ lists earlier clause IDs. To check it, assume every literal of $D$ false, then read those earlier clauses in the given order. Each must force one previously unassigned literal, until the last is completely false. Thus unit propagation contradicts $\neg D$, so the preceding formula entails $D$. The checker rejects forward references, satisfied or nonunit hints, missing contradictions and a missing final empty clause. Induction over all \UpperLemmas\ lemmas proves the final empty clause. All \UpperHints\ hints are checked.
+
+This is the reverse-unit-propagation principle [14], expressed with explicit hints; the delivered checker accepts only this restricted proof form. No solver return code or timeout is accepted as a negative proof. The refutation establishes that $\mathcal B$ is incompatible at six bits and hence at every finite length. Together with Section 2, its cardinality 38 is smallest.\finish
+
+\sect{Fixed storage and the one-condition correspondence}
+Let compatibility at length $L$ require an injective labeling of $X$ by $L$ bits. Since $|X|=45$, six bits is the smallest possible full storage length. For $L\ge6$, write $\mu_L$ for the smallest number of cell requirements incompatible at that length. Write $\mu_\infty$ for the arbitrary-finite-length minimum of Theorem 1.
+
+\subhead{Lemma. Seven bits settle every finite-length compatibility question}
+If $X\notin\mathcal S$, the inherited seven-bit $X$-exception table satisfies every cell in $\mathcal S$, even when $\mathcal S=\mathcal F\setminus\{X\}$. If $X\in\mathcal S$, every finite-length solution truncates to an injective six-bit solution. Thus arbitrary-length compatibility is equivalent to seven-bit compatibility, and therefore to $L$-bit compatibility for every $L\ge7$, by padding.
+
+For every $\mathcal S\subseteq\mathcal F\setminus\{X\}$ there is also the exact equivalence
+\[
+ \mathcal S\text{ is compatible at six bits}
+ \quad\Longleftrightarrow\quad
+ \mathcal S\cup\{X\}\text{ is compatible at arbitrary finite length}.
+\]
+The forward implication holds because the $X$ condition is automatic for an injective six-bit record; the reverse implication is truncation.\finish
+
+\subhead{Theorem 2. The sharp fixed-length threshold is 37 or 38}
+The minimum incompatible cardinalities are
+\[
+ \mu_6=37,\qquad \mu_L=38\ (L\ge7),\qquad \mu_\infty=38.
+\]
+Indeed, adding $X$ to a family of at most 36 cells gives at most 37 cells. Theorem 1 makes that augmented family compatible, and the lemma gives a six-bit solution. On the other hand, $\mathcal B\setminus\{X\}$ has 37 cells and cannot have a six-bit solution, since such a solution would also satisfy $X$ and hence all of $\mathcal B$. The same 37-cell family is compatible at seven bits, so its minimum storage length is exactly seven. The assertions for $L\ge7$ follow from the lemma and Theorem 1.\finish
+
+\subhead{Theorem 3. All inclusion-minimal obstructions correspond}
+An inclusion-minimal six-bit obstruction cannot contain $X$, because $X$ is automatic under global six-bit injectivity. An inclusion-minimal arbitrary-length obstruction must contain $X$, because all other 139 constraints have the seven-bit witness. The maps
+\[
+ \mathcal S\longmapsto\mathcal S\cup\{X\},\qquad
+ \mathcal T\longmapsto\mathcal T\setminus\{X\}
+\]
+are inverse bijections between these two classes of inclusion-minimal obstructions.
+
+To check minimality, delete a non-$X$ condition and apply the equivalence in the lemma; deleting $X$ itself always leaves a seven-bit-compatible family. This proves both directions, including for minimal obstructions larger than the displayed smallest ones. The bijection shifts every cardinality by one, but does not enumerate the members or determine how many exist.\finish
+
+\sect{Graph realization, evidence and reproducibility}
+\begingroup\small
+The set formulas describe one fixed-word hidden layer at $s=62,63$ on $N=155,156$. A row occurs at time $76+2c$ and a triangle at time $98+2c$. Their interpretation as genuine decoder cells uses the prior structural classifications [1--12]. The same finite problem occurs for every canonical word in this layer. The theorem counts distinct sets, not all word/history/time occurrences.
+
+\subhead{Direct graph checks}
+The new checker directly evolves all 4,018 initial classes on each ring and constructs actual local-window histories. It checks all integer horizons $62,\ldots,115$, plus 135, omitting $t<s$: 109 storage/horizon pairs per ring and \InputComparisons\ input/time comparisons. Saved and final graphs are grouped using their unlabelled cyclic-array representatives and histories.
+
+For every selected hidden-layer group, its actual saved graph classes agree with the finite-coordinate cell. Across both rings and storage times, there are \ProjectedOccurrences\ such cell occurrences, including singletons. All 140 nonsingleton cells appear for each of the fourteen canonical words at each ring/storage pair.
+
+The compatible-$\mathcal I$ table and the 38 one-deletion tables are frozen at storage and reused across horizons. Their actual shortest prefixes recover the saved hidden-layer state on every tested case, yielding \GraphRecoveries\ recoveries across 39 tables and \RequiredChecks\ checks of the required optimal reads. These are hidden-layer recovery checks; we do not claim a new full-family encoder theorem beyond the inherited layer extension.
+
+\subhead{Finite and proof checks}
+The finite verifier checks 102 table profiles: 21 inherited single-exception witnesses, one compatible-$\mathcal I$ witness, 42 lower-bound witnesses and 38 core-deletion witnesses. It checks 14,280 cell reads and 179,520 integer-horizon occurrences, reconstructing the cells by both formulas and masks. Nine negative controls reject malformed tables, lower-bound branches/packings and upper-bound proof records. Seven inherited source/data members match the actual v3.11 source archive identified in \texttt{SOURCES.csv}.
+
+Run with Python 3.10+, assertions enabled, NumPy and POSIX \texttt{resource} (Linux/WSL):
+\begin{quote}\ttfamily
+python -B verify\_finite.py\\
+python -B verify\_upper.py\\
+python -B check\_graphs.py\\
+python -B make\_tables.py
+\end{quote}
+Defaults compare evidence; \texttt{-{}-write-evidence} is explicit write mode. All four entry commands enforce a 27,500,000,000-byte address-space limit. The measurement wrapper records per-child memory and time. SAT and a C++ compiler are needed only for optional proof discovery/regeneration, not for these checks.
+
+Discovery used PySAT [15] and CaDiCaL. An attempt to load a preliminary untrimmed hinted trace ended with exit 137 before verification. The delivered trace retains only needed propagation reasons and dependencies and passes the separate checker. The table generator also had a preliminary syntax error, corrected before producing tables. \texttt{reproduction/}\allowbreak\texttt{initial\_attempts.md} records these attempts and their limits. All supplied runs are preparation-side work; independent scientific verification remains open.
+\endgroup
+
+\sect{Relation to prior work and limits}
+Versions 3.0--3.4 [1--5] establish the graph and checkpoint setting. Versions 3.5--3.10 [6--11] develop common and decoder-specific prefix reads, incompatibility and one-cell repairs. Version 3.11 [12] identifies all single-exception locations and hence the 21 constraints common to every arbitrary-length obstruction. It leaves the minimum size of an obstruction open.
+
+The present advance is the exact arbitrary-length minimum cardinality 38, the six-bit minimum 37, a specified attaining pair of subfamilies, and finite certificates for both inequalities. The general one-condition correspondence transfers all inclusion-minimal obstructions between the six-bit and arbitrary-length questions. The lower-bound method uses the standard relationship between incompatible subfamilies and correction sets; hitting-set dualization for constraint systems is established prior work [13]. The upper certificate uses established clausal-proof principles [14]. SAT-based discovery through PySAT [15] is also an existing method. The new numerical and structural conclusions concern this particular GST cell family; no novelty claim is made for those general methods.
+
+The 21 indispensable conditions are not a sufficient obstruction. The explicit compatible table makes that distinction concrete. Conversely, the additional seventeen cells in the displayed example are not individually indispensable in the full 140-cell system. A condition may be essential within one smallest obstruction while its deletion from the full family leaves another obstruction.
+
+\subhead{What remains open}
+We have not enumerated every 38-cell obstruction, counted them, classified all inclusion-minimal obstructions of larger sizes, or classified correction sets of arbitrary size. The seventeen pair-repair tables used here are positive witnesses; this paper does not use a complete pair-repair classification as a theorem. The certificates prove a minimum over distinct, unweighted cell constraints and do not optimize an occurrence-weighted reading cost.
+
+The result does not resolve the universal early-storage endpoint $57\le E\le61$, establish sufficiency on larger rings, or independently reprove the prior unlabelled-graph classifications. Direct runs test the specified rings and horizons; the all-finite-length quantifier in Theorem 1 comes from the logical argument, not from a finite sweep of record lengths.
+
+\panel{\key{Research status.} Version v3.12. Both finite certificates and the supplied graph runs have passed preparation-side checks. Independent scientific verification remains open.}
+
+\sect{References}
+\begingroup\fontsize{9.4}{11.8}\selectfont\setlength\parskip{6pt}
+[1] Okino, K. (2026). Generative Structural Theory v3.0 --- Predicting Global States from Local Observations in a Rewiring Graph. SD Lab LLC. \bref{10.5281/zenodo.25053174}{DOI 10.5281/zenodo.25053174}
+
+[2] Okino, K. (2026). Generative Structural Theory v3.1 --- Persistent Global Ambiguity under Local Observation. SD Lab LLC. \bref{10.5281/zenodo.25053238}{DOI 10.5281/zenodo.25053238}
+
+[3] Okino, K. (2026). Generative Structural Theory v3.2 --- Recovering Local Observation Histories from a Global Snapshot. SD Lab LLC. \bref{10.5281/zenodo.25053272}{DOI 10.5281/zenodo.25053272}
+
+[4] Okino, K. (2026). Generative Structural Theory v3.3 --- One Global Checkpoint for Recovering the Initial Graph. SD Lab LLC. \bref{10.5281/zenodo.25053307}{DOI 10.5281/zenodo.25053307}
+
+[5] Okino, K. (2026). Generative Structural Theory v3.4 --- Optimal Compression of a Late Global Checkpoint. SD Lab LLC. \bref{10.5281/zenodo.25053332}{DOI 10.5281/zenodo.25053332}
+
+[6] Okino, K. (2026). Generative Structural Theory v3.5 --- A Checkpoint Bitstream Optimal at Every Decoding Time. SD Lab LLC. \bref{10.5281/zenodo.25073491}{DOI 10.5281/zenodo.25073491}
+
+[7] Okino, K. (2026). Generative Structural Theory v3.6 --- Decoder-Adaptive Reading of a Globally Optimal Checkpoint Record. SD Lab LLC. \bref{10.5281/zenodo.25073511}{DOI 10.5281/zenodo.25073511}
+
+[8] Okino, K. (2026). Generative Structural Theory v3.7 --- A Prefix Obstruction to Simultaneously Optimal Checkpoint Reads. SD Lab LLC. \bref{10.5281/zenodo.25073527}{DOI 10.5281/zenodo.25073527}
+
+[9] Okino, K. (2026). Generative Structural Theory v3.8 --- Two-History Compatibility for Optimal Checkpoint Reads. SD Lab LLC. \bref{10.5281/zenodo.25073539}{DOI 10.5281/zenodo.25073539}
+
+[10] Okino, K. (2026). Generative Structural Theory v3.9 --- A Sharp Ring Threshold and the Cost of Optimal Short Reads. SD Lab LLC. \bref{10.5281/zenodo.25073559}{DOI 10.5281/zenodo.25073559}
+
+
+[11] Okino, K. (2026). Generative Structural Theory v3.10 --- A Single Exceptional Cell at Six or Seven Bits. SD Lab LLC. \bref{10.5281/zenodo.25073586}{DOI 10.5281/zenodo.25073586}
+
+
+[12] Okino, K. (2026). Generative Structural Theory v3.11 --- All Single-Exception Locations: Twenty at Six Bits, One More at Seven. SD Lab LLC. \bref{10.5281/zenodo.25093159}{DOI 10.5281/zenodo.25093159}
+
+[13] Bailey, J., and Stuckey, P. J. (2005). Discovery of Minimal Unsatisfiable Subsets of Constraints Using Hitting Set Dualization. In \emph{Practical Aspects of Declarative Languages}, LNCS 3350, pp. 174--186.\newline\url{https://doi.org/10.1007/978-3-540-30557-6_14}
+
+[14] Wetzler, N., Heule, M. J. H., and Hunt, W. A., Jr. (2014). DRAT-trim: Efficient Checking and Trimming Using Expressive Clausal Proofs. In \emph{Theory and Applications of Satisfiability Testing -- SAT 2014}, LNCS 8561, pp. 422--429.\newline\url{https://doi.org/10.1007/978-3-319-09284-3_31}
+
+[15] Ignatiev, A., Morgado, A., and Marques-Silva, J. (2018). PySAT: A Python Toolkit for Prototyping with SAT Oracles. In \emph{Theory and Applications of Satisfiability Testing -- SAT 2018}, LNCS 10929, pp. 428--437.\newline\url{https://doi.org/10.1007/978-3-319-94144-8_26}
+\endgroup
+\end{document}
