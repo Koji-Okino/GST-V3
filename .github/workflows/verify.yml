@@ -1260,10 +1260,6 @@ jobs:
           n = int(os.environ["GST_VERSION"][3:])
           path = Path("GST_v3.%d_EN.pdf" % n)
           pages, digest = expected[n]
-          # v3.11 has two archived final layouts. Allow the earlier release
-          # only with its exact, previously verified SHA-256 manifest.
-          if n == 11 and hashlib.sha256(Path("SHA256SUMS.txt").read_bytes()).hexdigest() == "51b081b7e11e7f952273da804a869b0366787681ffdc1d8ffe584396061e918b":
-              digest = "c7a1b683644a1353a460bff8b131ae75fb0374d0a4094897a31826210be8705d"
           assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
           with fitz.open(path) as doc:
               assert len(doc) == pages

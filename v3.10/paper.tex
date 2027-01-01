@@ -1,0 +1,165 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}
+\definecolor{fog}{HTML}{EFF5F5}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.10 — A Single Exceptional Cell at Six or Seven Bits},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25073586},pdfkeywords={Checkpoint compression, Prefix compatibility, Exceptional cell, Zero-error coding, Storage-read tradeoff, Finite certificate}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.10}
+\rhead{\sffamily\small\color{ink}FINAL\enspace v3.10}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 12 December 2026\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}\setlength\emergencystretch{1.5em}
+\linespread{1.07}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[2]{\href{https://doi.org/#1}{#2}}
+\input{metrics.tex}
+\begin{document}
+\pdfbookmark[1]{Overview}{overview}
+{\sffamily\bfseries\color{sea}\large Generative Structural Theory v3.10\par}
+{\sffamily\bfseries\color{ink}\fontsize{23}{26}\selectfont A Single Exceptional Cell\\at Six or Seven Bits\par}
+\vspace{6pt}
+{\large Koji Okino}\enspace $\cdot$\enspace SD Lab LLC\hfill
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}
+{\par\small\sffamily DOI\enspace\bref{10.5281/zenodo.25073586}{10.5281/zenodo.25073586}\par}
+
+\key{Abstract.} Version 3.9 proves that 140 genuine decoder cells on a 45-state hidden layer cannot all attain their optimal prefix lengths, regardless of total record length. On the boundary rings $N=155,156$ at storage $s=62,63$, six stored bits suffice for unrestricted recovery, while preserving all 137 short-cell optima requires seven. We determine the exact read relaxation at both storage lengths.
+
+A six-bit table attains the optimum in 139 of the 140 distinct nonsingleton cells. Its only exception is the 15-state triangle $T_{6,2}$, which reads five bits instead of four. The table therefore simultaneously achieves the minimum full-record length, the minimum number of exceptional cells, the minimum total excess over the distinct cells, and the minimum maximum excess. The last three quantities are all one. It also retains every established minimum public-horizon common read length.
+
+A second table uses seven stored bits, preserves every short-cell optimum, and makes both 36-state cells optimal in six read bits. Only the entire 45-state layer $X$ reads seven instead of six. This table is obtained from the preceding seven-bit table by swapping just two integer labels, 33 and 65. Its first five bits are unchanged. Under preservation of all short-cell optima, $X$ must be exceptional for every record length; the construction shows that no other exception is necessary.
+
+The count of 140 refers to distinct saved-state subsets within one fixed-word hidden layer. Repeated horizons and different words are not each counted as new members of this finite family. Both tables extend to the complete separated GST initial families on the two boundary rings. Encoding uses neither future time nor actual decoder history. A separate verifier reconstructs all integer-horizon cells and checks the inherited impossibility trace, while graph checks compare actual candidate sets and recoveries.
+
+\begin{center}\small
+\begin{tabular}{llll}\toprule
+Stored bits & Optimal finite cells & Sole exception & Extra read bits\\\midrule
+6 & $139/140$ & $T_{6,2}$: $4\to5$ & 1\\
+7; all short optima & $139/140$ & $X$: $6\to7$ & 1\\\bottomrule
+\end{tabular}\end{center}
+\panel{\key{Scope.} The positive graph claims are restricted to $N=155,156$, $s=62,63$. The universal early-storage endpoint remains unresolved in $57\le E\le61$. Supplied checks are author-side reproducibility work; independent scientific verification remains open.}
+
+\sect{The finite family and the optimization objectives}
+We retain the separated initial family, graph isomorphism conventions and local histories of [1--10]. The encoder sees $G_s,N,s$ and fixes one record. The decoder knows $G_t,H_t$ for $t\ge s$. A cell contains the distinct saved graph classes consistent with that side information; it is not a multiset of initial states. Read lengths are selected before inspecting record bits, and integer labels are transmitted least-significant first.
+
+For $N=155,156$, the maximum coordinate dimension is three and $B_3=8$. At $s=62,63$, the hidden three-coordinate layer is
+\[
+ X=\{(\bot,a,b):0\le a\le b\le8\},\qquad |X|=45.
+\]
+The history parameter is $d=y_1\in\{0,1,2,3,4\}$. Its distinct nonsingleton cells are the deduplicated rows and triangles
+\[
+ R_{b,c,d}=\{(\bot,a,b):d\le a\le c\},\quad
+ 0\le d\le\min(c,4),\quad c\le b\le8,
+\]
+\[
+ T_{c,d}=\{(\bot,a,b):d\le a\le b\le c\},\quad
+ 0\le d\le\min(c,4),\quad c\le8.
+\]
+Rows have witnessing time $76+2c$ and triangles $98+2c$. Call the resulting 140-set family $\mathcal F$. There are 137 short cells with $\beta_C=\lceil\log_2|C|\rceil\le5$. The remaining cells are $T_{7,0}$, $T_{8,1}$ and $T_{8,0}=X$, of sizes 36, 36 and 45. Singleton cells have zero read cost and are omitted from the count.
+
+For an injective $L$-bit labeling $f:X\to\{0,\ldots,2^L-1\}$, define
+\[
+ q_f(C)=\min\{k:f(x)\bmod2^k\text{ is injective on }C\},\qquad
+ e_f(C)=q_f(C)-\beta_C.
+\]
+We use three finite-family objectives:
+\[
+ M(f)=|\{C\in\mathcal F:e_f(C)>0\}|,\quad
+ A(f)=\sum_{C\in\mathcal F}e_f(C),\quad
+ D(f)=\max_{C\in\mathcal F}e_f(C).
+\]
+$A$ is an unweighted sum over the 140 distinct sets. It is not an expectation over histories, words or time, nor an infinite sum over repeated decoder occurrences.
+
+\subhead{Inherited lower bounds}
+The v3.9 obstruction [10] rules out $e_f(C)=0$ for all 140 cells at every record length. Its supplied trace has 1,137 nodes and checks 29,622 orientations, including every one of the 16,384 root orientations after child-label symmetry. It is rechecked here without the searcher. Hence every valid record satisfies $M,A,D\ge1$. Also $L\ge6$, since $X$ has 45 states. These are the only impossibility claims needed for the first construction.
+
+\sect{Six stored bits and one short-cell exception}
+\subhead{Theorem 1. Minimum storage attains $M=A=D=1$}
+On the finite family $\mathcal F$, an injective six-bit labeling is optimal on every cell except $T_{6,2}$. That cell has 15 states and reads five rather than four bits. Thus the minimum feasible storage is six bits, and at this storage length the minima of $M$, $A$ and $D$ are all one, attained by the same labeling. Padding the record preserves these values at any larger prescribed length.
+
+\emph{Construction.} Entries in row $b$ are the labels of $(\bot,a,b)$ for $a=0,\ldots,b$:
+\input{six_table.tex}
+Every label lies in $[0,63]$, and all 45 labels are distinct. For each of the 139 cells other than $T_{6,2}$, reduction modulo $2^{\beta_C}$ is injective. The supplied verifier checks this directly on all integer-horizon cells. In the exceptional cell, reduction modulo 16 has exactly one collision, between $(\bot,2,3)$ and $(\bot,6,6)$, whose labels are 14 and 30. Reduction modulo 32 separates all 15 states. Consequently $e_f(T_{6,2})=1$ and every other excess is zero. The inherited lower bounds prove optimality.\finish
+
+\subhead{Extension to complete graph inputs}
+Other canonical words and first-coordinate layers can reuse the same bit labels: the decoder determines the word and layer from $G_t,H_t,s$. Visible-first layers use the normalized colex ranks of [7]. A hidden two-coordinate layer uses its remaining coordinate, whose candidates form an integer interval. Dimensions at most one need no bits. At these rings every such layer fits in six bits. Hence the displayed code gives one six-bit record for every promised graph input, not just the 45-state layer.
+
+The exceptional decoder condition is precise: a three-coordinate word, completely hidden final coordinates, history $d=2$, and horizon $t=110$ or 111. Other cells at those horizons remain optimal. Different words instantiate the same exceptional saved-state pattern; they are not included in the finite count $M=1$ as separate sets.
+
+\subhead{Corollary. Every minimum public-horizon common length is retained}
+Outside horizons 110 and 111 every cell read is optimal. At those two horizons the exception needs five bits, but the genuine companion cell $T_{6,0}$ has 28 states and already forces five bits for a length common to all histories. Thus the maximum required read at each public horizon is unchanged. The six-bit construction attains both the established minimum full-record length and all minimum common-horizon lengths of [6], while losing only one local cell optimum.\finish
+
+\sect{Seven stored bits with the entire layer as the sole exception}
+\subhead{Theorem 2. Preserve every short optimum and make both 36-state cells optimal}
+Among records preserving the optimal prefixes of all 137 short cells, the minimum full-record length is seven bits. At that length one can attain $M=A=D=1$, with $X$ as the unique exceptional cell. Moreover, $X$ must be exceptional in every short-optimum-preserving record, at any total length.
+
+\emph{Necessity.} If a compatible five-bit prefix assignment had at most two states in every class, one further bit could distinguish each pair. The resulting six-bit record would be injective on all of $X$, hence on both 36-state cells, without changing any short optimum. This contradicts the inherited 140-cell obstruction. Therefore a class of at least three states remains after five bits. One sixth bit cannot distinguish that class. Full recovery needs at least seven bits, and $q_f(X)\ge7>\beta_X=6$ even if additional stored bits are allowed.
+
+\emph{Construction by a two-label swap.} Retain the five-bit prefixes of [10], whose class sizes are 21 singletons, nine pairs and two triples. In its displayed seven-bit table, swap labels 33 and 65 at $(\bot,1,8)$ and $(\bot,3,7)$. The resulting table is:
+\input{seven_table.tex}
+The swap preserves all first-five-bit prefixes and the set of 45 distinct full labels. The cell $T_{8,1}$ contains both swapped states, so its multiset of six-bit prefixes is unchanged and remains injective. The cell $T_{7,0}$ contains $(\bot,3,7)$ but not $(\bot,1,8)$. Its old sole six-bit collision, between labels 1 and 65, disappears when 65 is replaced by 33; that six-bit residue was absent from the cell. Both 36-state cells now read six bits. The entire layer still has only 43 distinct six-bit prefixes, but 45 distinct seven-bit labels, so its read length is exactly seven. Every other cell is optimal.\finish
+
+The same layer reuse extends the construction to all graph inputs on the two rings. The only exceptional condition is a three-coordinate word, completely hidden final coordinates, $d=0$ and $t\ge114$. Public-horizon common reads retain the old minima before 114; from 114 onward seven bits are necessary under preservation of all short optima. A single exception under that constraint must be $X$, because the lower bound already forces $X$ to be exceptional.
+
+\sect{Executable evidence and graph checks}
+\begingroup\small
+\texttt{one\_cell.json} contains both complete label tables and the exact shortest-read profile of all 140 distinct nonsingleton cells. \texttt{build\_evidence.py} obtains the six-bit table by the inherited exact prefix search with $T_{6,2}$ omitted. It then checks that the omitted cell needs only one additional bit. The seven-bit table is regenerated by enumerating the at-most-three-member five-bit classes and choosing sixth-bit splits that separate both 36-state cells, followed by within-part ranks. The output equals the two-label swap proved above. No SAT/SMT dependency is required by the delivered commands.
+
+\texttt{verify.py} imports neither the constructor, searcher, encoder nor finite-cell generator. It enumerates every integer horizon from storage through 115, for both storage 62 and 63, and checks all 140 sets and both exact read profiles. All three coordinates have disappeared by 114, so later horizons add no new sets on this layer. Each table undergoes 1,760 integer-horizon cell checks. The inherited negative trace is rechecked by its separate set-based verifier. Thirteen source hashes cover eleven inherited modules and two inherited data files.
+
+\texttt{check.py} evolves the complete initial families directly on both boundary rings and computes actual local-window histories. It samples 18 horizons from 62 through 135, including both exceptional transitions and late terminal controls. For every tested cell it compares the actual candidate members, verifies the shortest read, reuses the same frozen record at different horizons, and checks public-horizon common lengths.
+\input{coverage.tex}
+There are \AllInputChecks\ input/time comparisons and \AllCandidateChecks\ candidate-set comparisons. Each mode completes \SixRecoveries\ recoveries. Six-bit mode has \SixExceptions\ exceptional decoder occurrences in this sample; seven-bit mode has \SevenExceptions. These occurrence counts differ from $M=1$, which counts distinct sets within one fixed-word hidden layer.
+
+Separate inherited-jump controls enumerate every weakly increasing coordinate tuple for one fixed word in each dimension: $(1,2)$, $(1,2,4)$ and $(1,2,4,1)$ in dimensions one through three, respectively. They cover both rings, both storage times and every integer horizon through 135. They give \IntegerRecoveries\ recoveries across both modes. They are not counted as direct lane-evolution checks. Four relabelled full-adjacency controls test invariance. Ten negative controls reject colliding tables, a falsely shortened exceptional read, an incomplete obstruction trace and out-of-domain API requests.
+
+\subhead{Reproduce}
+Run Python 3.10+ with assertions enabled, NumPy for graph checks and POSIX \texttt{resource}:
+\begin{quote}\ttfamily
+python -B build\_evidence.py\\
+python -B verify.py\\
+python -B check.py\\
+python -B make\_tables.py
+\end{quote}
+Default construction/check/table commands compare regenerated bytes without replacing evidence. Only an explicit \texttt{-{}-write-evidence} flag enables writing. Every entry command sets the address-space limit to 27,500,000,000 bytes. Logs and measured memory are supplied. A preliminary checking-condition error is recorded with its correction; it is not a mathematical counterexample. Independent scientific verification remains open.
+\endgroup
+
+\sect{Relation to prior work and limits}
+The model and recovery objectives come from [1--5]. Minimum public-horizon prefix lengths and decoder-dependent reads were developed in [6,7]. Versions 3.7--3.9 [8--10] establish prefix incompatibility, early-storage compatibility and the 140-cell boundary obstruction. The present contribution is the exact single-exception repair at minimum storage and the improved short-optimum-preserving seven-bit table. The full impossibility theorem and forced-triple lower bound are inherited, not new claims here.
+
+The exceptional-cell count is not weighted by occurrence frequency. No optimum expected read cost is asserted. We do not classify every possible sole exception in six-bit codes, prove that the 140-cell family is inclusion-minimal, or claim these positive tables work on arbitrary larger rings. Exploratory feasible examples and time/conflict limits at storage 58 and 60 do not determine the universal endpoint, which remains in $57\le E\le61$. General graph conclusions rely on the prior structural classifications.
+
+{\small\setlength\parskip{4pt}
+[1] Okino, K. (2026). Generative Structural Theory v3.0 --- Predicting Global States from Local Observations in a Rewiring Graph. SD Lab LLC. \bref{10.5281/zenodo.25053174}{DOI 10.5281/zenodo.25053174}
+
+[2] Okino, K. (2026). Generative Structural Theory v3.1 --- Persistent Global Ambiguity under Local Observation. SD Lab LLC. \bref{10.5281/zenodo.25053238}{DOI 10.5281/zenodo.25053238}
+
+[3] Okino, K. (2026). Generative Structural Theory v3.2 --- Recovering Local Observation Histories from a Global Snapshot. SD Lab LLC. \bref{10.5281/zenodo.25053272}{DOI 10.5281/zenodo.25053272}
+
+[4] Okino, K. (2026). Generative Structural Theory v3.3 --- One Global Checkpoint for Recovering the Initial Graph. SD Lab LLC. \bref{10.5281/zenodo.25053307}{DOI 10.5281/zenodo.25053307}
+
+[5] Okino, K. (2026). Generative Structural Theory v3.4 --- Optimal Compression of a Late Global Checkpoint. SD Lab LLC. \bref{10.5281/zenodo.25053332}{DOI 10.5281/zenodo.25053332}
+
+[6] Okino, K. (2026). Generative Structural Theory v3.5 --- A Checkpoint Bitstream Optimal at Every Decoding Time. SD Lab LLC. \bref{10.5281/zenodo.25073491}{DOI 10.5281/zenodo.25073491}
+
+[7] Okino, K. (2026). Generative Structural Theory v3.6 --- Decoder-Adaptive Reading of a Globally Optimal Checkpoint Record. SD Lab LLC. \bref{10.5281/zenodo.25073511}{DOI 10.5281/zenodo.25073511}
+
+[8] Okino, K. (2026). Generative Structural Theory v3.7 --- A Prefix Obstruction to Simultaneously Optimal Checkpoint Reads. SD Lab LLC. \bref{10.5281/zenodo.25073527}{DOI 10.5281/zenodo.25073527}
+
+[9] Okino, K. (2026). Generative Structural Theory v3.8 --- Two-History Compatibility for Optimal Checkpoint Reads. SD Lab LLC. \bref{10.5281/zenodo.25073539}{DOI 10.5281/zenodo.25073539}
+
+[10] Okino, K. (2026). Generative Structural Theory v3.9 --- A Sharp Ring Threshold and the Cost of Optimal Short Reads. SD Lab LLC. \bref{10.5281/zenodo.25073559}{DOI 10.5281/zenodo.25073559}
+}
+\vfill
+\panel{\key{Research status.} Final v3.10. The constructions and checks are preparation-side work. Independent scientific verification remains open.}
+\end{document}
