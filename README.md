@@ -22,15 +22,15 @@ Generative Structural Theory (GST) is a long-term mathematical research program 
 
 ## Latest Published Paper
 
-GST v3.204
+GST v3.205
 
-First Differentiation and Simultaneous Polynomial Powers at Mixed Gaps of Index Sum Three
+Stable Sets, Polynomial Deformations and a Boundary Correction for First Differentiation
 
 Published: 2027-01-01
 
-https://doi.org/10.5281/zenodo.25820721
+https://doi.org/10.5281/zenodo.25820738
 
-[Research materials and reproducibility resources](./v3.204/)
+[Research materials and reproducibility resources](./v3.205/)
 
 ## Research Materials
 
