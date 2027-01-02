@@ -1,0 +1,731 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=29mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{colortbl}
+\usepackage[protrusion=false]{microtype}
+\usepackage{amsthm,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.212 — Critical Length Ranks and Recovery across Lengths at Mixed Gaps},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25859622},pdfkeywords={Numerical semigroups, Hilbert series, Polynomial interpolation, Finite differences, Flatness}}
+% Preserve large parentheses when the PDF is copied as text.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{ceilingleftbigg}{2308}
+\pdfglyphtounicode{ceilingrightbigg}{2309}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pdfglyphtounicode{vextendsingle}{23D0}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.212}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 2 January 2027\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{7pt}\setlength\emergencystretch{3em}\linespread{1.14}\raggedbottom\renewcommand{\arraystretch}{1.22}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{\mbox{DOI #1}}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Res}{\operatorname{res}}
+\hyphenation{dif-fer-en-tial real non-ic non-ics}
+\setcounter{MaxMatrixCols}{13}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\clubpenalty=10000\widowpenalty=10000
+\begin{document}
+\righthyphenmin=3\relax\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax
+% Keep the cases delimiters when copying text.
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{floorleftbigg}{230A}
+\pdfglyphtounicode{floorrightbigg}{230B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\disc}{\operatorname{disc}}
+\pdfglyphtounicode{angbracketleftbigg}{27E8}
+\pdfglyphtounicode{angbracketrightbigg}{27E9}
+\frenchspacing
+\setlength\abovedisplayskip{8pt}\setlength\belowdisplayskip{8pt}
+\setlength\abovedisplayshortskip{7pt}\setlength\belowdisplayshortskip{9pt}
+
+
+{\sffamily\bfseries\large\color{sea}Generative Structural Theory v3.212\par}
+\medskip
+{\sffamily\bfseries\fontsize{19}{23}\selectfont\color{ink}\raggedright Critical Length Ranks and Recovery\\across Lengths at Mixed Gaps\par}
+\medskip
+Koji Okino $\cdot$ SD Lab LLC\quad 2 January 2027\\
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\quad \bref{10.5281/zenodo.25859622}
+\begingroup\linespread{1.13}\selectfont
+\subhead{Abstract}
+Let $p\ge2$ and let $M,H$ be coprime positive integers with $(M-p-1)H-2M>\max(M,H)$. For $M=2p$ we prove coefficientwise nonnegativity of the correction to the predicted first differentiation cokernel series. Two reflected sets of zeros determine the rank at the critical multiplier length in every weight.
+
+For even $M>2p$ and $H\ge7$, separate ranks miss one dimension at row weight $2M+5$. We exhibit its representative. Finite differences with several poles give the predicted series through weight $2M+7+(M\bmod2)$ for $M>2p$. Writing $B=\max(H,6)$, the full series and flatness follow if
+\[
+M\ge\lfloor pB/2\rfloor-2-\mathbf1_{\{4\mid pB\}}.
+\]
+For $M\le2p$ we determine all coefficients through weight $4p+9$, including the first positive correction for $M=2p-2$. General equality above the boundary and the full boundary correction remain open.
+
+\subhead{Keywords}\raggedright
+Numerical semigroups, Hilbert series, Polynomial interpolation, Finite differences, Flatness
+\par\endgroup
+\panel{\key{Guide.} Sections 2 and 3 give the interpolation and quotient arguments. Sections 4--7 develop the joint rank test, identify the recovered class and give the computational proofs.}
+
+
+\sect{The correction at a mixed gap}
+
+Work over a field $K$ of characteristic zero. We call a triple of positive integers admissible when
+
+\begin{equation}
+\gcd(M,H)=1,\qquad p\ge2,\qquad q=(M-p-1)H-2M>\max(M,H).
+\end{equation}
+
+Then $H\ge4$, $M\ge p+3$. The integer $q$ is a gap of $\langle M,H\rangle$. Set $\Gamma=\langle M,H,q\rangle$. Expand monic powers at infinity, giving $T$ weight one and $z_i$ weight $i$. Use the notation of [1, (1)--(3)].
+
+\begin{equation}
+\begin{aligned}
+Z&=T^M+\sum_{j=2}^M z_jT^{M-j},\qquad
+\mathcal A=K[z_2,\ldots,z_M]/([T^{-i}]Z^{H/M}:i>0),\\
+\mathcal C_\Gamma&=\mathcal A/([T^{-i}]Z^{q/M}:i>0),\\
+I(a)&=\{f\in\mathcal A[T]:fZ^{a/M}\in\mathcal A[T]\},\\
+Q_1&=(I(q+M)\cap I(q+H))/\partial I(q),\quad\partial=d/dT.
+\end{aligned}
+\end{equation}
+
+Write $Q_1(x)$ for the Hilbert series and $\preceq$ for coefficientwise order. The prediction and its discrepancy are
+
+\begin{equation}
+\begin{aligned}
+G_{h,r}&=\prod_{j=1}^r\frac{1-x^{h+j}}{1-x^j},\qquad B=\max(H,6),\\
+D_p(x)&=(x^{2p+2}+x^{2p+4})\sum_{j=0}^{p-1}x^{4j}G_{H-2,p-1-j},\\
+\Delta_p(x)&=Q_1(x)-D_p(x),\qquad \eta=M\bmod 2.
+\end{aligned}
+\end{equation}
+
+For $M>2p$, vanishing of $\Delta_p$ is equivalent to flatness of the simultaneous polynomial deformation [1, (4)--(5)]. Equivalently $\dim_K\mathcal C_\Gamma=L_\Gamma$, where $L_\Gamma$ counts subsets of the nonnegative integers containing zero and stable under addition by $\Gamma$. We use this equivalence only for $M>2p$.
+
+\cont{Rows and main results}
+
+In $P=K[e_2,\ldots,e_H]$ give $e_i$ weight $i$. For row weight $k\ge0$ and nonnegative tuples $m$ put $g_j=0$ for $j<0$ and use [1, (8)--(9)].
+
+\begin{equation}
+\begin{aligned}
+c&=M/H,\qquad g_j=[z^j]\left(1+\sum_{i=2}^H e_i z^i\right)^c,\qquad T=k-M-1,\\
+\ell(m)&=\sum_i m_i,\quad w(m)=\sum_i i m_i,\quad v_m=e^m g_{k-w(m)},\\
+Y_s&=\operatorname{span}\{v_m:\ell(m)\le s\},\quad S=\operatorname{span}\{v_m:w(m)\le T\},\\
+A_s&=\operatorname{span}\{v_m:\ell(m)=s,\ w(m)\le T\},\quad Z_s=\sum_{j=0}^s A_j.
+\end{aligned}
+\end{equation}
+
+\begin{equation}
+\begin{aligned}
+N_s&=\#\{m:\ell(m)=s,\ w(m)\le T\},\\
+E_s&=\#\{m:\ell(m)=s-1,\ w(m)\le T-H+1\},\\
+r_s&=N_s-E_s,\qquad B_s^\circ=\sum_{j=0}^s r_j,\qquad
+\rho_s=\dim((Y_{s-1}+A_s)/Y_{s-1}).
+\end{aligned}
+\end{equation}
+
+Set $Y_{-1}=Z_{-1}=0$. High rows have coefficient index greater than $M$. For each $b$ counted by $E_s$, writing $l=k-w(b)$, the Euler relation is $l v_b=\sum_{i=2}^H((1+c)i-l)v_{b+\epsilon_i}$, where $\epsilon_i$ is a unit tuple [1, (11)]. The weight of the series is $w=k-1$.
+
+\begin{theorem}
+For coprime $M=2n,H$ with $n\ge3$, $H\ge5$, the Euler relations give the full kernel in length $n$ modulo shorter rows for every $k$. In particular $\rho_n=r_n$. For fixed $M,H$ with $M$ even or odd, admissible indices $2\le p\le r$ with $2r\le M$ satisfy
+
+\begin{equation}
+0\preceq\Delta_p\preceq\Delta_r,\qquad
+[x^{w+2}]\Delta_p\le[x^w]\Delta_p\quad(w\ge pB+1).
+\end{equation}
+
+\end{theorem}
+
+\begin{theorem}
+For every admissible triple with $M>2p$,
+
+\begin{equation}
+\begin{aligned}
+0\le w\le 2M+7+\eta&\ \Longrightarrow\ [x^w]\Delta_p=0,\\
+M\ge\lfloor pB/2\rfloor-2-\mathbf1_{\{4\mid pB\}}&
+\ \Longrightarrow\ \Delta_p=0,\quad \dim_K\mathcal C_\Gamma=L_\Gamma .
+\end{aligned}
+\end{equation}
+
+\end{theorem}
+
+\begin{theorem}
+For every admissible triple with $M\le2p$, $S+Y_p=P_k$ for $0\le k\le4p+10$. This determines the correction through weight $4p+9$. At $M=2p$ these coefficients agree with [3, (46)]. For $M=2p-2$ the first positive weight is $4p+6$ if $H=7,9$ and $4p+7$ otherwise.
+\end{theorem}
+
+\sect{Interpolation at the critical length}
+
+\subhead{The critical length}
+
+Let $M=2n$, $n\ge3$, $H\ge5$ and $\gcd(M,H)=1$. Write $c=M/H$. We prove the following statements in every row weight $k$, independently of $p$.
+
+\begin{equation}
+\rho_n=r_n,\qquad A_n\cap Y_{n-1}\subseteq Z_{n-1},
+\qquad\dim Z_n=B_n^\circ.
+\end{equation}
+
+Set $t=k-4n-1$, $u=k-4n=t+1$. For $t<0$ the layer is empty and the claim follows from [1, Theorem 3] for the shorter layers. Suppose $t\ge0$. Eliminate index $H-1$ by [1, (11)]. Its coefficient is nonzero since $(H-1)c$ is nonintegral. In a relation with coefficient index $l\ge M+H$, the only term that could leave the high list is the one at $H$ when $l=M+H$, and its coefficient is zero. Thus all remaining symbols in [1, (12)] still have exact cost $\sum_i(i-2)b_i\le t$.
+
+By the column scaling and finite differences of [1, (12)--(14)], a relation modulo $Y_{n-1}$ gives a combination $F$ of length-$n$ falling factorial symbols $(\mathbf d)_b$ whose continued sums all vanish. The continued points have length $c+n$ and weight $k$. We show that all coefficients vanish.
+
+For $H=5$ we keep the exact cost three for index five and omit index four. Otherwise $H$ is odd and at least seven. In this case use the height induction of [1, (15)--(17)]. At height $a$, omit index $a-1$ and allow cost $a-3$ at $a$, keeping cost $i-2$ at all smaller indices $i$. Consider the multiplicities of $a$ in increasing order.
+
+Once the coefficients at smaller multiplicities have vanished, test multiplicity $b_a>0$ by reserving $b_a$ blocks $a\to 2+(a-2)$ and using only lower parts elsewhere. The continued value of $d_a$ counts the reserved blocks left unsplit. Hence only the patterns retaining them all contribute, with a factor $b_a!$. The residual difference of budgets in [1, (17)] is $u'-t'=1+b_a\ge2$ at the first such step. The restricted induction of [1, Section 3] now applies, since it uses only this inequality and the nonintegrality of the pivots. It keeps the original $n$ blocks without renormalizing the weights.
+
+At zero multiplicity and $a>7$, use only lower parts, set $d_a=0$ and eliminate $a-2$ on the smaller slice by [1, (15)]. The new last index $a-1$ costs $a-4$, so the cost cannot increase. Independence with $a-1$ omitted recovers the original coefficients once the reduced combination vanishes. We therefore need only force vanishing at $d_7=0$ at height seven. At this stage no blocks have been reserved, and the full combination, including terms with a seven, is available for testing.
+
+If $t\ge2n+1$, continue the zero-multiplicity steps to height five. With cost two now allowed at five, every symbol costs at most $2n$. Use budget $2n+(u\bmod2)$, leaving a difference of at least two from $u$. The interpolation of [1, (18)--(23)] applies, also when $H=5$. It remains to treat $0\le t\le2n$.
+
+\cont{Two reflected sets of zeros}
+
+At height seven first set $d_7=0$. At height five take $Z=0$ throughout, omitting every construction with a six. In both cases put
+
+\begin{equation}
+\begin{aligned}
+h&=(t-n)_+,\quad d=(n-t)_+,\quad m=t-2h,\\
+n&=h+m+d,\qquad t=2h+m,\\
+X&=d_3,\qquad Y=d_5,\qquad Z=d_6,\qquad J=d_2-d.
+\end{aligned}
+\end{equation}
+
+For $b=X+Y$ the slice equations give
+
+\begin{equation}
+\begin{aligned}
+W&=(u-b-2Z)/2-1=2c-d-1-J-X,\\
+d_4&=n-c-u+3+3W+X+Z .
+\end{aligned}
+\end{equation}
+
+The free coordinates are $J,X,Z$ at height seven and $J,X$ at height five. Every surviving symbol contains at least $d$ twos by the cost bound. After division by $(d_2)_d$ the polynomial $R$ is a combination of the following terms, with $j=0$ required at height five.
+
+\begin{equation}
+\begin{gathered}
+(J)_{h+m-i-j-l}(X)_i(d_4)_j(Y)_l,\\
+i+2j+3l\le t,\qquad i+j+l\le h+m .
+\end{gathered}
+\end{equation}
+
+Thus $\deg R\le h+m$. Every pair of nonnegative integers $J,X$ with $2J+X<m$ gives an automatic zero for every available $Z$. Indeed a surviving term would require $2J+X\ge2(h+m)-i-2j-2l\ge m$.
+
+There are also ordinary zeros for nonnegative integers $W,X,Y,Z$ satisfying
+
+\begin{equation}
+X+Y=t-1-2W-2Z,\qquad Y+\lfloor X/2\rfloor+Z\le n .
+\end{equation}
+
+Use $Z$ blocks $6\to2+4$, $Y$ blocks $5\to2+3$ and $\lfloor X/2\rfloor$ blocks $3+3\to2+2+2$. Fill the remaining slots with ordinary blocks $4\to2+2$. Add $f=X\bmod2$ fixed threes and $1+W-f$ fixed twos. The excess over $4n$ is $2Z+X+Y+2+2W=u$.
+
+Splitting a six decreases $Z$, splitting a pair of threes decreases $b$, and splitting a five preserves $b$ and decreases $Y$. These operations preserve the inequalities and move to earlier points in lexicographic order of $(Z,b,Y)$. The unsplit exceptional pattern has nonzero weight by [1, (14)], and $(d_2)_d$ is nonzero since $d_2-2c$ is integral. Triangular elimination proves the claimed vanishing even if there are no ordinary blocks.
+
+\cont{Removing line factors}
+
+Expand $R=\sum_z(Z)_zR_z(W,X)$, with $\deg R_z\le h+m-z$. At height five use only $z=0$. We first show that $(W)_{h-z}$ divides $R_z$ for $z<h$. Proceed in increasing order at $Z=z$. On any line $0\le W<h-z$, all lower terms vanish by induction, and higher terms vanish since $(z)_{z+1}=0$. Thus $R_z$ vanishes at the ordinary points on that line.
+
+Here $h>0$, so $d=0$. For $b=t-1-2z-2W$, the slot bound gives $0\le Y\le\min(b,2n+1-2z-b)$. The counts as $W$ ranges from zero to $h-z-1$ are
+
+\begin{equation}
+\begin{aligned}
+&\{\min(t-2z-2W,m+3+2W):0\le W<h-z\}\\
+&\hspace{25mm}=\{m+2,\ldots,h+m-z+1\}.
+\end{aligned}
+\end{equation}
+
+Indeed, after subtracting $m$, the two progressions are the decreasing even numbers from $2(h-z)$ and the increasing odd numbers from three. Their minima take each value from two to $h-z+1$ once. Start with the largest count, which exceeds the degree bound by one. Remove a linear factor in $W$ on each successive line in decreasing order of counts. This proves divisibility and identical vanishing in $X$ for nonnegative integers $W,Z$ with $W+Z<h$.
+
+Let $v=(z-h)_+$, $e=(h-z)_+$. Dividing $R_z$ by $(W)_e$ leaves degree at most $m-v$. For nonnegative integers $W-e,X$ with $2(W-e)+X<m-2v$, we have an ordinary zero at $Z=z$. Indeed $W+z\ge h$ makes the slot bound automatic. All smaller nonnegative values of $Z$ at the same $W,X$ are ordinary points or covered by the identical vanishing just proved. Hence the coefficient $R_z$ vanishes there.
+
+The automatic zeros $2J+X<m$ hold coefficient by coefficient, and $W$ is nonintegral there. On each line $J=i$, in order from zero through $\min(v-1,m-v)$, they give $m-2i$ points, more than the remaining degree bound $m-v-i$. Thus for $2v>m$ the quotient is already zero. Otherwise we can remove $(J)_v$.
+
+\cont{Symmetry and the remaining coefficients}
+
+Put $r=m-2v$, $U=J-v$, $V=W-e$. The remaining polynomial has degree at most $r$ and vanishes on both grids
+
+\begin{equation}
+\begin{aligned}
+&2U+X<r,\quad U,X\in\mathbb Z_{\ge0},\\
+&2V+X<r,\quad V,X\in\mathbb Z_{\ge0},\\
+&U+V+X=2c-d-1-v-e\notin\mathbb Z.
+\end{aligned}
+\end{equation}
+
+Subtract its image under exchange of $U,V$ and divide by $U-V$. The result is symmetric, of degree at most $r-1$, and vanishes on the first grid. The symmetric polynomials of this degree are spanned by $(U)_i(V)_i(X)_j$ with $2i+j\le r-1$, since $U+V$ is affine in $X$ and the products of the first two factors are monic of degree $i$ in $UV$.
+
+In lexicographic order of $(U,X)$ the evaluation matrix is triangular, with nonzero diagonal since $V$ is nonintegral. Hence the difference is zero. The same evaluation on the symmetric polynomial itself leaves only terms with $2i+j=r$ since those already vanish on the first grid. For $r=0$ only a constant remains.
+
+Restore $(J)_v(W)_e(Z)_z$. Writing $l=i+v$ gives
+
+\begin{equation}
+\begin{aligned}
+R&=\sum_{0\le2l\le m}(J)_l(X)_{m-2l}D_l(W,Z),\\
+D_l(W,Z)&=\sum_{j=0}^{h+l} C_{lj}(Z)_{h+l-j}(W)_j .
+\end{aligned}
+\end{equation}
+
+At height five only $j=h+l$ occurs in $D_l$. Fix $l$ and put $L=h+l$. At $J=l$, $X=m-2l$, only this outer summand survives. An original surviving term with exponents $i,j,l'$ of $X,d_4,Y$ must satisfy $i\le m-2l$, $i+j+l'\ge h+m-l$ and $i+2j+3l'\le2h+m$. Combining the inequalities forces $i=m-2l$, $j=L$ and $l'=0$.
+
+Here $W=2c-n+L-1$ is nonintegral. At height five the absence of index four forces $D_l=0$ unless $h=l=0$, leaving at most $R=C_0(X)_m$. At height seven, $D_l$ at this fixed $W$ is a scalar multiple of $(d_4)_L$, with $d_4=5c-2n+L-1+Z$. Expanding in falling factorials of $Z$ gives
+
+\begin{equation}
+\begin{aligned}
+C_{lj}&=C_l\binom{L}{j}
+\frac{(5c-2n+L-1)_j}{(2c-n+L-1)_j},\\
+D_l(-1,L)&=C_l L!\frac{(n-3c)_L}{(2c-n+L-1)_L}.
+\end{aligned}
+\end{equation}
+
+\cont{Two tests for the last coefficients}
+
+The second identity uses the following formula, obtained by taking the coefficient of $z^L$ in $(1+z)^b(1-z/(1+z))^a$ and dividing by $\binom bL$.
+
+\begin{equation}
+\sum_{j=0}^L(-1)^j\binom Lj\frac{(a)_j}{(b)_j}
+=\frac{(b-a)_L}{(b)_L}.
+\end{equation}
+
+The multiplier of $C_l$ is nonzero since $2c$ and $3c$ are nonintegral. For the sole possible term at height five, $L=0$ and $D_0=C_0$.
+
+For $t<2n$ descend in $l$. Locally put $q=\lfloor(m+1)/2\rfloor-l$, $\eta=u\bmod2$. Use $L$ blocks $6\to2+4$, $q$ blocks $3+3\to2+2+2$ and $\eta$ blocks $5\to2+3$, filling the other slots with ordinary blocks. The excess is $2L+2q+\eta=u$ and the blocks fit since $L+q+\eta=h+\lceil(m+1)/2\rceil\le n$.
+
+Splitting any six or pair of threes raises $W$ from $-1$ to a nonnegative integer and gives an ordinary zero. Otherwise $Z=L$, $W=-1$ and $X\le m-2l+1$, so the terms with smaller outer indices vanish. If $\eta=0$ the only remaining point has $X=m-2l+1$, and $d_2=2c-X$ is nonintegral. The nonzero pattern weight now gives $C_l=0$.
+
+If $\eta=1$, then $m-2l=2q$ and the two points have $X=2q,2q+1$, respectively. The continued split count is $c-q$. By [1, (14)] the second weight divided by the first is $(c-q)/(n-c-L)$. The two values of $(d_2)_d(J)_l(X)_{m-2l}$ have ratio $(2q+1)(2c-n+L)/(2(c-q))$, since $(d_2)_d(J)_l=(d_2)_{d+l}$. Thus the combined multiplier relative to the first summand is
+
+\begin{equation}
+\frac{(n-L)/2+q(2c-n+L)}{n-c-L}.
+\end{equation}
+
+For $q=0$ this is nonzero since $n>L$. At height five, $L=0$ and $c=2n/5$, so the numerator is $n(1/2-q/5)$, nonzero for every integer $q$. This finishes the case $H=5$ since $h=l=0$ requires $t\le n$.
+
+At height seven with $\eta=1$ and $q>0$, replace one pair of threes and one ordinary block by two more fives, keeping the weight fixed. This requires $L+q+2\le n$, which holds unless $d=0,m=2$. In that exception $q=1$, $n-L=2$ and the preceding numerator is $2c-1\ne0$.
+
+Only patterns splitting two or three of the three fives can now contribute, because fewer splits give $X<2q$. These give the same two points. Two splits have three labelled choices, and three splits have one. With continued split count $c-q+1$, the ratio of the aggregate weights is $(c-q-1)/(3(n-c-L))$. It differs from the first ratio since $2c$ is nonintegral. Thus both point values vanish, proving $C_l=0$.
+
+\cont{The last budget at height seven}
+
+Let $t=2n$. Then $m=d=0$ and $h=n$. Put $A=2c-1$, $C=5c-n-1$. If the remaining scalar is nonzero, normalize it to one. On $d_7=0$ this gives
+
+\begin{equation}
+R(W,Z)=\sum_{j=0}^n\binom nj\frac{(C)_j}{(A)_j}
+ (W)_j(Z)_{n-j}.
+\end{equation}
+
+Use $W=A-d_2-X$ on both slices. At $d_7=1$ the original combination has the form $R(W,Z)+P(W,X,Z)$ with $\deg P\le n-1$. Indeed with $d_2,X,Z$ fixed, raising $d_7$ by one shifts $d_4,d_5$ by $2,-3$, respectively, preserving the top homogeneous part of every symbol without a seven. Symbols with a seven have degree at most $n-1$ after restriction.
+
+Use one block $7\to2+5$ and arrange $n-1$ other blocks with fixed parts of combined weight $6n-6$. Take either the ordinary constructions for $n'=n-1,t'=2n-3,u'=2n-2$ or the final test of $n-1$ sixes. Splitting the seven makes $X+Y$ odd and gives $X+Y+2Z\le2n-1$. Thus $W\ge0$, $W+Z\le n-1$, and every term of $R$ vanishes.
+
+With the seven unsplit, $W=(2n-2-X-Y-2Z)/2-1$. In the ordinary constructions $W\ge0$ and $W+Z\le n-2$, so again $R=0$. Using the original $n$ blocks without renormalizing the pattern weights, triangular elimination gives all ordinary zeros for $P$ with parameters $n',t',u'$.
+
+The line argument above with $h'=n-2$, $m'=1$ now gives identical vanishing in $X$ for nonnegative integers $W,Z$ with $W+Z<n-2$. On $W+Z=n-2$ the ordinary construction gives vanishing at $X=0$. Thus $P(W,0,Z)$ vanishes on the triangular grid $W+Z\le n-2$. By triangular evaluation in the falling factorial basis,
+
+\begin{equation}
+P(W,0,Z)=\sum_{j=0}^{n-1}a_j(W)_j(Z)_{n-1-j}.
+\end{equation}
+
+At $d_2=X=0$ only the symbol $(d_4)_n$ survives by the cost bound, even allowing a seven. Its coefficient is one since $R(A,Z)=(Z+C)_n$. Hence $P(A,0,Z)=(Z+C+2)_n-(Z+C)_n$. Writing this as a sum of two unit differences and expanding in $Z$ gives
+
+\begin{equation}
+a_j=n\binom{n-1}j\frac{(C+1)_j+(C)_j}{(A)_j}.
+\end{equation}
+
+\cont{The last test and the Euler kernel}
+
+Finally use the seven with $n-1$ blocks $6\to2+4$. With the seven unsplit, splitting at least one six gives $X=Y=0$, $W\ge0$ and $W+Z=n-2$. Only $W=-1,X=0,Z=n-1$ remains. The same binomial identity gives there
+
+\begin{equation}
+\begin{aligned}
+ \frac{R+P}{n!}
+ &=\frac{(n-3c)_{n-1}}{(2c-1)_{n-1}}
+ \left(-\frac C{2c-n}+\frac{1-3c}{n-3c}+1\right)\\
+ &=\frac{(n-3c)_{n-1}}{(2c-1)_{n-1}}
+ \frac{-c(1-3c)}{(2c-n)(n-3c)}\ne0 .
+\end{aligned}
+\end{equation}
+
+This contradicts the vanishing continued sum because the pattern with no exceptional splits has nonzero weight. Thus the scalar is zero. The restriction to $d_7=0$ vanishes in every case, and the surviving symbols there omit six and are independent by [1, (15)]. At height five independence holds with four omitted. The positive-multiplicity steps complete the induction.
+
+The only relations modulo $Y_{n-1}$ are therefore the $E_n$ Euler relations. Each reduces to a shorter high row, so $A_n\cap Y_{n-1}\subseteq Z_{n-1}$. This gives $\rho_n=r_n$ and $\dim Z_n=\dim Z_{n-1}+r_n=B_n^\circ$ by [1, Theorem 3] at length $n-1$.
+
+\subhead{A cancellation at the first test}
+
+For $n=65$, $H=7$ and $t=64$, the row weight is $325$. At $l=25$ we have $L=25$, $q=7$, $c=130/7$. The numerator of (18) becomes $20+7(260/7-40)=0$. The ratios of aggregate pattern weights are
+
+\begin{equation}
+\frac{c-q}{n-c-L}=\frac{27}{50},\qquad
+\frac{c-q-1}{3(n-c-L)}=\frac{37}{225}.
+\end{equation}
+
+The ratio of point factors is $-50/27$. The first normalized sum is therefore zero while the second is $1-(50/27)(37/225)=169/243$. Both constructions fit within 65 slots. This is a cancellation of one test, with no loss of rank in the theorem.
+
+\sect{When an intersection class disappears}
+
+Fix $k\ge1$. For $s\ge0$ let $D_s^*$ denote a vector space, distinct from the polynomial $D_p(x)$. Inclusions define maps $f_s$ for $s\ge1$ and, by composition, $f_{a,b}$ for $a\le b$, with $f_{a,a}$ the identity.
+
+\begin{equation}
+D_s^*=(S\cap Y_s)/Z_s,\qquad
+ f_s:D_{s-1}^*\longrightarrow D_s^*,\qquad K_s=\ker f_s .
+\end{equation}
+
+For $s\ge1$ we have $Z_s=Z_{s-1}+A_s$, so $K_s=(Z_s\cap Y_{s-1})/Z_{s-1}$. For $p<s$ use the recovery dimension from [1, (40)]. Then
+
+\begin{equation}
+\begin{aligned}
+K_s&\simeq (A_s\cap Y_{s-1})/(A_s\cap Z_{s-1}),\\
+\lambda_s(p)&=\dim\frac{A_s\cap Y_{s-1}}{A_s\cap(Y_p+Z_{s-1})}\\
+&=\dim K_s-\dim(K_s\cap\operatorname{im} f_{p,s-1}),\\
+\dim D_p^*&=\sum_{s>p}\dim(K_s\cap\operatorname{im} f_{p,s-1}).
+\end{aligned}
+\end{equation}
+
+Indeed a representative in $A_s\cap Y_{s-1}$ maps into $\operatorname{im} f_{p,s-1}$ precisely when it differs from a vector of $Y_p$ by an element of $Z_{s-1}$. That vector belongs to $S$ automatically. For the last identity telescope the dimensions of the images of $D_p^*$, which eventually vanish because $Z_s=S$ for large $s$.
+
+For fixed $s$, $\lambda_s(p)$ is nonincreasing in $p$ and $\lambda_s(s-1)=0$. Whenever $D_p^*=0$, every later $\lambda_s(p)$ equals $\dim K_s$. These identities require no rank hypothesis. They separate classes present at length $p$ from those first seen later.
+
+\subhead{The height-four case}
+
+For $H=4$ and admissible $r$, (1) gives $M>4(r+1)$. We verify the rank argument for $1\le s\le r$ directly. A nonempty layer has $u=k-4s\ge M+1-2s>2s+3$. Eliminate index three as in Section 2. On $\ell(d)=c+s$, $w(d)=k$, the remaining combination is a polynomial in $d_3$ of degree at most $s$.
+
+Put $a=u\bmod2$. For $i=0,\ldots,s$ use $i$ blocks $33\to222$, $s-i$ ordinary blocks, $a$ fixed threes and $(u-2i-3a)/2$ fixed twos. The column scaling and bit averages in [1, (12)--(14)] still apply since $c$ is nonintegral. Thus the continued sum vanishes. Its unsplit exceptional pattern has nonzero weight and gives $d_3=2i+a$. All other patterns give earlier points. These $s+1$ zeros force the polynomial to vanish.
+
+The symbols $(d_2)_{s-j}(d_4)_j$ are independent by triangular evaluation at $d_4=0,\ldots,s$, since $d_2-d_4=3(c+s)-k$ is nonintegral. Thus only the Euler relations occur. At $s=0$ a high row is nonzero by writing $k$ with twos and threes.
+
+\cont{The sign at equality}
+
+The identities of [1, (24)] and [3, Theorem 3] apply for every admissible triple. We will also use the last two counts with no index $p$. Write $b(d)=\lfloor d_3/2\rfloor+\sum_{i\ge4}d_i$.
+
+\begin{equation}
+\begin{aligned}
+{}[x^{k-1}]\Delta_p&=\dim(S\cap Y_p)-B_p^\circ,\\
+\dim Y_s&=\#\{d\ge0:w(d)=k,\ b(d)\le s\},\\
+\dim S&=[x^k]\frac{1-\prod_{i=1}^{H-1}(1-x^{M+i})}{\prod_{i=2}^H(1-x^i)}.
+\end{aligned}
+\end{equation}
+
+For $H\ge5$ use [1, Theorem 3] when $2s<M$ and Section 2 at $2s=M$. For $H=4$ use the preceding argument. Thus $\dim Z_s=B_s^\circ$ for $0\le s\le r$ and $K_s=0$ for $1\le s\le r$ under the hypotheses of (6). We obtain $[x^{k-1}]\Delta_p=\dim D_p^*$ and injections through length $r$. At $M=2p$ admissibility forces $p\ge3$ and odd $H\ge7$.
+
+For the parity assertion, [1, (24)] gives $\dim D_p^*=\dim Y_p-\dim\overline G_{p,k}$ for the centered image with one tail. The argument of [1, (26)--(27)] uses $k>pH$ for the injection, independently of the sign of $M-2p$. Evaluation at $v=1$ is injective there, and the centered quadratic is a unit after evaluation because its constant is $-(H-1)/(2H)$. Thus the image dimension does not decrease under $k\mapsto k+2$. For $k\ge pB+2$ the count for $Y_p$ is constant since each remainder has a unique expression as twos and at most one three. This proves Theorem 1.\finish
+
+\panel{\key{A distinction at the boundary.} At $M=2p$, [3, (7), (47)] gives $\Delta_p(1)=p(p(H-4)-1)/2+\epsilon_\Gamma$, where $\epsilon_\Gamma=\dim_K\mathcal C_\Gamma-L_\Gamma$. Thus even a flat deformation has a nonzero correction. Flatness here is equivalent to attaining the stated arithmetic lower bound.}
+
+\sect{Testing several lengths together}
+
+Let $N\ge1$, $H\ge5$, $\gcd(M,H)=1$. We seek the rank of $S$ modulo $Y_{N-1}$. Scale column $d$ of weight $k$ by $\prod_i d_i!/(c)_{\ell(d)-N+1}$. We use falling factorials, with $(c)_{-b}=1/\prod_{i=1}^b(c+i)$. Rows of length less than $N$ become polynomials of degree at most $N-1$ in $d$. A row of length $N+j$, $j\ge0$, becomes
+
+\begin{equation}
+\frac{(d)_m}{\prod_{r=0}^j(c+N-\ell(d)+r)},\qquad (d)_m=\prod_i(d_i)_{m_i}.
+\end{equation}
+
+For each $d$ with $b(d)\ge N$ choose $N$ disjoint blocks $33\to222$ or $i\to 2+(i-2)$ for $i\ge4$. Hold the remaining parts fixed. Sum the scaled columns over all splits with sign $(-1)^{\#\text{splits}}$. Every polynomial of degree less than $N$ misses a bit in each monomial and is killed. The tests are independent by increasing length, since only the empty split has the starting length. By the count of $\dim Y_{N-1}$ they form a basis of the annihilator. Any disjoint binary replacements preserving weight and adding one part give annihilating tests and satisfy the next formula.
+
+\begin{proposition}
+Suppose the initial length is $N+f$ and put $x=c-f$. Let $C(z)$ be any polynomial of degree at most $N+j$ interpolating the mean of $(d)_m$ at split counts $z=0,\ldots,N$. After division by $(-1)^NN!/(x)_{N+1}$ the test value is
+
+\begin{equation}
+\frac1{j!}\sum_{r=0}^j(-1)^r\binom jr
+ \frac{(x-N+r-1)_r}{(x+r)_r}\, C(x+r).
+\end{equation}
+
+\end{proposition}
+
+Multilinear reduction gives such a polynomial. The residues of $C(z)/(z)_{N+1}$ at $a=0,\ldots,N$ are $(-1)^{N-a}\binom Na C(a)/N!$. Its polynomial part has degree below $j$, so the order-$j$ alternating sum at $x,\ldots,x+j$ kills it. Changing the interpolant only changes this part. Expanding the inverse product in (27) into simple fractions gives (28) by $(x)_{N+1}/(x+r)_{N+1}=(x-N+r-1)_r/(x+r)_r$, also for $j>N$.
+
+\subhead{Computing recovery at arbitrary weights}
+
+Let $J_{N,h}$ be the rank using all basis tests above and all high rows of lengths $N$ through $h$, with rank zero for an empty list. This is the dimension of the image of $Z_h$ modulo $Y_{N-1}$. Taking two differences gives an algorithm with no restriction on the weight.
+
+\begin{equation}
+\lambda_s(p)=J_{p+1,s}-J_{p+1,s-1}-J_{s,s}\qquad(s>p).
+\end{equation}
+
+The first difference measures the gain modulo $Y_p+Z_{s-1}$ and $J_{s,s}=\rho_s$.
+
+\cont{Polynomial entries}
+\begingroup\linespread{1.08}\selectfont\setlength\parskip{6pt}
+
+Set $k=4N+u$, $t=T-2N$. A column represents a multiplier of length $N+j$. Record the multiset $a$ of parts in $[3,H]$ and fill with twos. Thus
+
+\begin{equation}
+|a|\le N+j,\qquad 2j+\sum_{i\in a}(i-2)\le t.
+\end{equation}
+
+Here $|a|$ counts parts. Let $L$ blocks be exceptional and take all others to be $4\to22$. For an exceptional pattern with $l$ splits let $b_i$ count its parts together with the fixed parts. Put $m_0=2(f+l)-b_2$ and $z=x+r$. Its continued coordinates and weight are
+
+\begin{equation}
+\begin{aligned}
+d_2&=2c+2r-m_0,\quad d_4=b_4+N-L-z+l,\quad d_i=b_i\ (i\ne2,4),\\
+\omega_l(z)&=(z)_l(N-z)_{L-l}/(N)_L.
+\end{aligned}
+\end{equation}
+
+At integral $0\le z\le N$ a feasible pattern requires $z-l$ ordinary splits. A specified exceptional pattern has probability $\binom{N-L}{z-l}/\binom Nz=\omega_l(z)$, with impossible choices counted as zero. Hence $d_2=b_2+2(z-l)$. Before averaging, coordinates are affine in $z$ and the exceptional bits. Each reduced term is $z^\alpha$ times $b$ distinct bits up to a scalar, with $\alpha+b\le N+j$. The mean of that monomial is $z^\alpha(z)_b/(N)_b$ after continuation. Indeed the sum of weights for patterns containing those $b$ splits has degree at most $L$ and agrees with $(z)_b/(N)_b$ at $N+1$ integers. This proves the degree bound for the sum even when $L=N$.
+
+Multiply each column by $j!$ and each row by the scale below, with $J\ge j$. The second line combines the twos with the last three scale factors.
+
+\begin{equation}
+\begin{aligned}
+& (N)_L(x+J)_J(2c-N+K)_K(2c)_u/(2c)_N,\\
+& (2c+2r-m_0)_{u+2r-m_0}(2c-N+K)_{K+m_0+j-|a|-2r}.
+\end{aligned}
+\end{equation}
+
+Put $A=2c$, $h=2r-m_0$ and $b=N+j-|a|$. Cancelling consecutive factors in $(A+h)_b(A)_u(A-N+K)_K/(A)_N$ leaves indices $u+h$ and $K+b-N-h$. The pole denominator leaves $(x+J)_{J-r}$. All scales are nonzero since $c,2c$ are nonintegral.
+
+Let $a_3,a_{>3}$ count threes and larger parts in $a$, respectively. Each exceptional block contributes at least two to $b_2+b_3+2\sum_{i\ge4}b_i$, so subtracting $2L$ gives $m_0-b_3\ge0$. Also $u-m_0=m_0-b_3+\sum_{i\ge5}(i-4)b_i$. For a contributing term $b_3\ge a_3$. The last index in (32) is $(K-j-a_{>3})+(m_0-a_3)+2(j-r)\ge0$ by (30) with $K=\lfloor t/2\rfloor$. Thus both indices are nonnegative and the entries are polynomials in $N,c$. In Sections 6 and 7 use $J=K$.
+
+For fixed $u,t$ the list sizes are bounded independently of $N,H$. Each exceptional block weighs at least five, fixed parts weigh at most $u$ in total, and (30) uses partitions through $t$.
+
+\par\endgroup
+\sect{The missing dimension for even M}
+
+Take $M=2N>2p$, $H\ge5$, $k=4N+5$ with the triple admissible. Write $Q$ for the following row, distinct from the cokernel $Q_1$.
+
+\begin{equation}
+Q=e_2^{N-1}e_3^2 g_{M+1}\in A_{N+1}.
+\end{equation}
+
+\begin{proposition}
+If $H\ge7$, $Q$ generates the one-dimensional $D_N^*$ and $\lambda_{N+1}(p)=1$. Every other recovery dimension is zero. If $H=5$ all are zero. In both cases $D_p^*=0$.
+\end{proposition}
+
+At length $N+1$ the budget above twos is two, and at $N+2$ it is zero. The single shifts in the numerator for $\dim S$ give $\sum_s r_s$, the pairs subtract three and there are no triples. The counts and ranks are
+
+\begin{equation}
+\begin{aligned}
+r_N&=\begin{cases}7&H=5,\\12-\mathbf1_{\{N=3\}}-\mathbf1_{\{H=7\}}&H\ge7,\end{cases}\\
+(r_{N+1},r_{N+2})&=(4-\mathbf1_{\{H=5\}},1),\qquad
+(\rho_{N+1},\rho_{N+2})=(1,0).
+\end{aligned}
+\end{equation}
+
+Indeed the excess partitions through four give twelve choices before length and height restrictions. For $H=5$ there are eleven choices, four pivots and $N\ge4$. For $H\ge7$ the four threes require $N\ge4$ and there is one pivot exactly at $H=7$. The only point with $b(d)\ge N+1$ is one five and $N$ fours. Its test splits the five into $2+3$, so it kills $Q$ and detects the all-two multiplier of length $N+1$ by [1, (33), (39)]. Thus $Q\in Y_N$ and $Y_{N+1}=P_k$.
+
+Section 2 gives $\dim Z_N=B_N^\circ$. As $S$ has rank one modulo $Y_N$, $\dim D_N^*=\dim S-1-B_N^\circ=\mathbf1_{\{H\ge7\}}$. It remains to prove that for $H\ge7$
+
+\begin{equation}
+Q\notin Y_{N-1}+Z_N.
+\end{equation}
+
+\cont{A joint minor}
+
+In a test word digits are fixed parts. Use the following exceptional blocks and fill to $N$ blocks by fours splitting into two twos. A column word specifies the parts other than twos at length $N$. A dash denotes the empty word. Use $J=1$, $K=2$ in the scaling of Section 4.
+
+\begin{equation}
+\begin{aligned}
+ D&:33\to222,\quad U:5\to23,\quad V:6\to33,\\
+ W&:6\to24,\qquad X:7\to25,\qquad Y:7\to34,\\
+\text{tests}\quad &5,\ 23,\ 2X,\ 3V,\ 3W,\ VX,\ VY,\ WX,\ WY,\\
+ &3UU,\ UUX,\ UUY,\ UVV,\\
+\text{columns}\quad &-,\ 3,\ 33,\ 4,\ 333,\ 34,\ 5,\ 3333,\ 334,\ 35,\ 44,\ 6,\ Q .
+\end{aligned}
+\end{equation}
+
+The polynomial determinant has degree 102 and constant multiplier $-19327352832$. The full factor list is given in \texttt{mixed212.log}. Among its linear factors in $N,c$, only $2N-7c$ can vanish, and it occurs once. Indeed a zero of $aN+bc+d$ requires $H\mid b$ and the factors independent of $c$ have no root $N\ge3$. For $H=7$ delete test $UUY$ and column $6$. At $N=7z,c=2z$ the resulting determinant has degree 92. Every factor is $az+b$ with $7\nmid a$, so cannot vanish at $z=N/7$. Both determinants are computed by exact division with factor products checked.
+
+For $N=3$, discard the formal column $3333$ from the specialized nonsingular matrix. The remaining columns are independent. Thus in all cases $r_N$ ordinary columns and $Q$ are independent modulo $Y_{N-1}$. The ordinary columns already span the image of $A_N$ by Section 2. This proves the exclusion.
+
+Since the image from $D_{N-1}^*$ cannot contain this generator, the injections through $N$ imply $D_p^*=0$. The class dies in $D_{N+1}^*$ as $Q\in A_{N+1}$. Adding $A_s$ to $Y_p+Z_{s-1}$ gives $\rho_s+\lambda_s(p)$ dimensions [1, (40)]. Their total is $\dim S-B_p^\circ$, so the displayed counts force exactly the asserted recovery. At $H=5$, $D_N^*=0$ already suffices.\finish
+
+For a redundant check at $H=5$ use tests $5,23,3D,2UD,3UU,UDD,2UUU$ and columns $-,3,33,333,5,3333,35$. The degree is 54 and the constant multiplier is $-294912$.
+
+\sect{Four further weights above the boundary}
+\begingroup\linespread{1.09}\selectfont\setlength\parskip{6pt}
+
+For $H=4$, (1) gives $M>4(p+1)>3p$, so [1, Theorem 2] gives full equality and flatness. Take $H\ge5$, $N=\lceil M/2\rceil$, $\eta=M\bmod 2$ and $k=2M+\delta$. By [1, Theorem 2] and Section 5 we need only
+
+\begin{equation}
+6\le\delta\le8+\eta,\qquad u=\delta-2\eta,\qquad t=\delta-\eta-1.
+\end{equation}
+
+We have $N\ge3$ and $p\le N-1$. Since $\dim Z_{N-1}=B_{N-1}^\circ$, the rank of $S$ modulo $Y_{N-1}$ is at most $R=\dim S-B_{N-1}^\circ$. Attainment gives $D_{N-1}^*=0$ and therefore $D_p^*=0$. No admissibility at $N-1$ is needed.
+
+Let $C(N,t)$ count the columns in Section 4 over all $j\ge0$, with the fixed height $H$. For $t<0$ it is zero. The Euler count starts at length $N-1$ with budget $t-H+3$. As $3M+6>k$ there are no triple shifts, so
+
+\begin{equation}
+R=C(N,t)-C(N-1,t-H+3)-\sum_{1\le i<j<H}\dim P_{\delta-i-j}.
+\end{equation}
+
+Use $D$ pairs of threes, a multiset $a'$ of exceptional parts at least five, $v$ fixed fours, $b$ fixed twos and $f_3\in\{0,1\}$ fixed threes. Split the exceptional single parts $i$ into $2+(i-2)$ and fill with ordinary blocks. Select the tests satisfying
+
+\begin{equation}
+2D+\sum_{i\in a'}(i-4)+4v+2b+3f_3=u,\qquad D+|a'|+v\le N.
+\end{equation}
+
+The blocks fit if $D+|a'|\le N$. The extra $v$ in (39) narrows our test list.
+
+For $N\ge u$ and $H\ge u+4$ all lists stabilize since $t\le u$. The Euler term vanishes, and all pair offsets and remaining parts fit.
+
+\begin{equation}
+\begin{array}{cc|rrr}
+\eta&\delta&C(N,t)&\text{tests}& R\\\hline
+0&6&28&40&24\\0&7&47&60&39\\0&8&73&102&62\\
+1&6&17&14&13\\1&7&28&21&20\\1&8&47&40&36\\1&9&73&60&54
+\end{array}
+\end{equation}
+
+\subhead{An exhaustive polynomial certificate}
+
+For each line take the stable ranges and each smaller $N=3,\ldots,u-1$ and $H=5,\ldots,u+3$ independently. Discard even heights for even $M$. At a fixed pair require coprimality and admissibility at $p=2$, necessary for any admissible $p$. At the 51 remaining fixed pairs counted with their lines, rank $R$ modulo the prime 10009 gives the lower bound over $K$. Only powers of the small height occur in the denominators.
+
+For the other 57 cases choose a minor of order $R$ by modular pivots at $N=53$ when free and $c=313$ for free height. For fixed $H$ substitute $c=(2N-\eta)/H$, clearing by the maximum power of $H$ required per entry. Modular selection only chooses indices. Compute the determinant in $\mathbb Z[N,c]$ or its univariate specialization.
+
+Extract row and column gcds with exact division. After permuting a nonzero pivot $a$ to the corner, a matrix of order $b$ satisfies
+
+\begin{equation}
+\det(aD-vw)=a^{b-2}\det\begin{pmatrix}a&w\\v&D\end{pmatrix}.
+\end{equation}
+
+We multiply the factors back, record the sign and cancel all denominators. All retained exponents are nonnegative and the scalar is a nonzero integer. The log gives row and column indices starting at zero, in the order used by \texttt{bands212.py}. It lists all factors.
+
+\subhead{Excluding zeros}
+
+For fixed $H$ check integer roots in $N$ and for fixed $N$ rational roots in $c$ giving an allowed integral $H=M/c$. For two free parameters let $F(N,c)$ be a factor of bidegree $(i,j)$. Check factors independent of $c$ in $N$. If the leading coefficient in $c$ is constant, it must be divisible by $H$ at a zero since $M/H$ is reduced. In each case left over use
+
+\begin{equation}
+F(N,M/H)=0\quad\Longrightarrow\quad M\mid 2^i F(\eta/2,0).
+\end{equation}
+
+Multiply by $2^iH^j$, use $2N=M+\eta$ and reduce modulo $M$. For the six remaining factors the right sides in log order are $4,-2304,-324,8,-20,-864$. The parity and lower bound on $M$ leave 26 divisor cases in total. Substitute $N=(M+\eta)/2$ and check rational roots. For each case one prime in $\{59,61,131\}$ leaves the leading coefficient nonzero and gives no root modulo that prime. A reduced rational root would have denominator prime to it and would give such a root. None of the 1297 factors counted once per minor has an admissible zero.
+
+Equality holds through row weight $2M+8+\eta$. For Theorem 1 it suffices to reach $k=pB+2,pB+3$, one index of each parity. Solving $2M+8+\eta\ge pB+3$ as in [1, (38)] gives (7). Flatness follows by [1, Theorem 1]. At $(p,H)=(4,11)$ the bound drops from 21 to 19. We do not claim minimality.\finish
+
+\par\endgroup
+\sect{At and below the boundary}
+
+For $M\le2p$ put $N=p+1\ge4$. We have $H\ge7$. By [2, Section 6] the conclusion $S+Y_p=P_k$ holds through $k=4N+3$. Take $k=4N+u$ for $u=4,5,6$. The available budget is $2N+u-M-1\ge u+1$, so use just the columns of budget $t=u+1$.
+
+The tests of Section 6 now account for every point with $b(d)\ge N$. More than $N$ counted parts other than fours would cost at least $5(N+1)>k$. Thus all such parts can be marked. If $v=b(d)-N>0$ fours remain fixed, then $D+|a'|+v\le u-3v\le3$. The grouping into pairs of threes leaves a unique unpaired count. Hence there is exactly one test per missing point.
+
+Take each height from seven through $u+3$ and the range $H\ge u+4$. Use $N=4,\ldots,u-1$ separately and $N\ge u$ together. In the last range an unrestricted list may include a formal column with $u+1$ threes at $N=u$. The selected columns are checked to fit already at $N=u$. The generic test counts, with the last entry for the stable heights, are
+
+\begin{equation}
+\begin{array}{c|rrrr}
+u&H=7&H=8&H=9&H\ge10\\\hline
+4&13&14&14&14\\5&19&20&21&21\\6&34&38&39&40
+\end{array}
+\end{equation}
+
+The same determinant computation gives 20 full row minors with 438 factors counted once per minor. For fixed $N$ check all rational roots against $N+2\le M\le2N-2$, coprimality and admissibility. Otherwise the factors in $N$ alone have no allowed root. The others have constant leading coefficient in $c$ of absolute value below the least height, except at fixed height for factors $2N-Hc+b$ with $b=-1,0,1$. These are positive since $M\le2N-2$. This proves surjectivity onto $P_k/Y_p$.
+
+\cont{Extracting the coefficients}
+
+For all $1\le k\le4p+10$ the count of Section 3 therefore gives the following formula, including any higher products present in $\dim S$.
+
+\begin{equation}
+[x^{k-1}]\Delta_p=\dim S-B_p^\circ-\#\{d\ge0:w(d)=k,\ b(d)>p\}.
+\end{equation}
+
+As in [2, Section 6], $P_k/(S+Y_p)$ has the dimension of the weight $(M-1)(H-1)-k$ part of $\mathcal C_\Gamma$. Thus the top degree of $\mathcal C_\Gamma$ is at most $(M-1)(H-1)-4p-11$.
+
+For $M=2p$ set $J_p=\{0,1,\ldots,p\}\setminus\{1\}$. Use $S^+=\sum_{i\le j}x^{i+j}$ and $S^-=\sum_{i<j}x^{i+j}$ over this set. We find
+
+\begin{equation}
+\Delta_p\equiv x^{4p+4}S^+\frac{1-x^{H-5}}{1-x^2}
+ +x^{4p+3}S^-\frac{1-x^{H-3}}{1-x^2}\pmod{x^{4p+10}}.
+\end{equation}
+
+The earlier zeros are known [3, Theorem 1]. For $1\le u\le6$ there are no triple shifts. Use the expression for $R$ in Section 6 with $\delta=u+4$ and the actual budget $t=u+1$, subtracting the test count. For $p\ge6$ the length caps already allow all excess partitions and tests. For odd $H\ge11$ the height restrictions no longer affect the counts. On the proposed side the largest sum of indices needed is six, and truncation of either geometric series is stable by $H=11$. The $4\cdot3\cdot6=72$ comparisons at $p=3,4,5,6$, $H=7,9,11$ in \texttt{bands212.py} suffice. The clipped parameters are counting devices and need not themselves be admissible.
+
+\subhead{The first positive term at deficit two}
+
+Now $M=2p-2$ forces $p\ge5$ and odd $H\ge7$. The vectors of [2, Section 6, p.\ 24] through $4p+6$ settle $H=7,9$ and end in zero without a positive term for $H\ge11$. The first positive term in all cases is
+
+\begin{equation}
+\begin{cases}
+2x^{4p+6}&H=7,\\
+x^{4p+6}&H=9,\\
+2x^{4p+7}&H\ge11,\ p=5,\\
+4x^{4p+7}&H=11,\ p\ge6,\\
+3x^{4p+7}&H\ge13,\ p\ge6 .
+\end{cases}
+\end{equation}
+
+Indeed at $k=4p+8$ we have $u=4$, $t=7$, $\delta=12$ and $3M+6>k$. For $p=5$ admissibility forces $H\ge17$. Otherwise length restrictions disappear for $N\ge7$, and the pair count stabilizes by $H=13$. The three counts at $(p,H)=(5,17),(6,11),(6,13)$ give $2,4,3$, respectively. This proves Theorem 3.\finish
+
+\sect{Evidence and remaining questions}
+
+The reflected interpolation is a proof in characteristic zero. As a separate check, \texttt{reflect212.py} tests the height-seven step modulo 1000003 for 506 profiles with $3\le n\le10$. The total of the ranks is 26655. Exact rational checks cover 36 last scalars. At $n=65$, $H=7$, $t=64$, $l=25$ the first normalized test vanishes and the replacement gives $169/243$. The second choice of blocks matters.
+
+For Section 5, \texttt{mixed212.py} also verifies the two unspecialized determinants on triangular grids of 2145 and 8001 nodes by integer characteristic polynomials. The degree bounds 64 and 125 follow by summing column degree bounds. The two calculations share the matrix. Direct signed sums in \texttt{direct212.py} check 2981 entries and 40 further values over the rationals. Using original coefficient matrices, \texttt{grid212.py} checks 160 length ranks and 207 increments on 21 grids. In 46 admissible comparisons all 31 with $H\ge7$ recover one dimension and all 15 with $H=5$ recover none.
+
+For Section 4, \texttt{poles212.py} compares (27) with (28), (31) and (32) by clearing denominators in $\mathbb Z[c]$. All 4524 entries in 168 settings agree. Of the 2355 nonzero entries, 77 have both $j>N$ and $L=N$. The original rows in \texttt{grid212.py} also verify 200 height-four layers and the three new values $2,4,3$ in (46).
+
+For Sections 6 and 7 the symbolic minors and the 51 fixed ranks are proof computations. The 154 determinant evaluations at integer pairs and the 18303 entries compared against direct rational subset sums are supplementary checks. Both paths use the same test lists. The checks on the first six boundary coefficients use the stabilization proved in Section 7.
+
+For $M>2p$ the general equality below our sufficient bound remains open apart from known cases. At $M=2p$ the dimension interpretation does not determine the whole series or imply flatness. A remaining problem is to describe the kernels of Section 3 at arbitrary weights without computing the joint minors. For $M<2p$ the first sign change beyond deficit two and the general top weight still require further work.
+
+\cont{References and reproduction}
+\begingroup\small\raggedright\linespread{1.16}\selectfont\setlength\parskip{7pt}
+
+{\hangindent=19pt\noindent\makebox[19pt][l]{\key{[1]}}Okino, K. (2027). Generative Structural Theory v3.211 — Length Ranks in Every Weight and Nonnegative Corrections at Mixed Gaps. SD Lab LLC. \bref{10.5281/zenodo.25859608}\par}
+
+{\hangindent=19pt\noindent\makebox[19pt][l]{\key{[2]}}Okino, K. (2027). Generative Structural Theory v3.210 — Length Filtrations and Sign Changes at Mixed Gaps. SD Lab LLC. \bref{10.5281/zenodo.25836879}\par}
+
+{\hangindent=19pt\noindent\makebox[19pt][l]{\key{[3]}}Okino, K. (2027). Generative Structural Theory v3.209 — An Explicit Bound for First Differentiation at Mixed Gaps. SD Lab LLC. \bref{10.5281/zenodo.25836858}\par}
+
+\endgroup
+\subhead{Reproduction}
+In a clean extraction with the Python 3.12 packages in README.md, run
+\begin{verbatim}
+sha256sum -c SHA256SUMS.txt
+python -B code/replay.py --full
+\end{verbatim}
+The runner checks the complete inventory and reproduces eight transcripts. See README.md for a byte comparison with the archive and a separate PDF rebuild check.
+
+\panel{\raggedright\key{Proof data.} The factors for the recovered class are in \texttt{results/mixed212.log}. The remaining minors, row and column choices and arithmetic checks are in \texttt{results/bands212.log}. Each list is regenerated from the integer parameters.}
+
+\subhead{Project repository}
+\href{https://github.com/Koji-Okino/GST-V3}{\texttt{https://github.com/Koji-Okino/GST-V3}}
+\end{document}
