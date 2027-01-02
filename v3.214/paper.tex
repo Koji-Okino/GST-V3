@@ -1,0 +1,1510 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=29mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{colortbl}
+\usepackage[protrusion=false]{microtype}
+\usepackage{amsthm,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.214 — Mass Derivatives and Rank Series at Mixed Gaps},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25860691},pdfkeywords={Numerical semigroups, Hilbert series, Weighted moments, Symmetric functions, Polynomial interpolation}}
+% Preserve large parentheses when the PDF is copied as text.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{ceilingleftbigg}{2308}
+\pdfglyphtounicode{ceilingrightbigg}{2309}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pdfglyphtounicode{vextendsingle}{23D0}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.214}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 2 January 2027\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{7pt}\setlength\emergencystretch{3em}\linespread{1.27}\raggedbottom\renewcommand{\arraystretch}{1.22}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{\mbox{DOI #1}}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Res}{\operatorname{res}}
+\hyphenation{dif-fer-en-tial real non-ic non-ics}
+\setcounter{MaxMatrixCols}{13}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\clubpenalty=10000\widowpenalty=10000
+\begin{document}
+\righthyphenmin=3\relax\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax
+% Keep the cases delimiters when copying text.
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{floorleftbigg}{230A}
+\pdfglyphtounicode{floorrightbigg}{230B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\disc}{\operatorname{disc}}
+\pdfglyphtounicode{angbracketleftbigg}{27E8}
+\pdfglyphtounicode{angbracketrightbigg}{27E9}
+\frenchspacing
+\setlength\abovedisplayskip{8pt}\setlength\belowdisplayskip{8pt}
+\setlength\abovedisplayshortskip{7pt}\setlength\belowdisplayshortskip{9pt}
+
+
+{\sffamily\bfseries\large\color{sea}Generative Structural Theory v3.214\par}
+\medskip
+{\sffamily\bfseries\fontsize{19}{23}\selectfont\color{ink}\raggedright Mass Derivatives and Rank Series\\at Mixed Gaps\par}
+\medskip
+Koji Okino $\cdot$ SD Lab LLC\quad 2 January 2027\\
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\quad \bref{10.5281/zenodo.25860691}
+\subhead{Abstract}
+Let $p\ge3$, $M=2p$ and $\gcd(M,H)=1$, with $(p-1)H-4p>\max(2p,H)$.
+We study the correction to the predicted Hilbert series of a first
+differentiation cokernel. For row weights $6p+6\le k\le H$ we prove
+\[
+ [x^{k-1}]\Delta_p(x)\ \ge\ \frac{p^2+(-1)^{k+1}p}{2}.
+\]
+The right side is the proposed coefficient. This gives an explicit
+starting weight with no exceptional heights.
+
+At $M=2p$ the first odd relation detected at the unsplit point by total
+mass differentiation over $\mathbb Q(c)$ has weight $4p+5$, where $c$ is the split mass. We let one
+mass grow while its position tends to zero. At the limit an integral
+of products of squared differences gives a relation whose derivative
+has a strict sign. We then determine the dimension of the restricted
+moment products in every weight. They first fill their two exchange
+eigenspaces in weights $2p+1$ and $2p+2$.
+
+For $3\le p\le20$ and $M\ge2p$ we determine the rank series over the
+rational function field of the split mass. It gives the untruncated
+prediction on the boundary and zero correction above it. At
+$M=2p$ the predicted lower bound then holds for every $1\le k\le H$.
+For every $p\ge3$ a single finite set of split masses controls all
+weights at fixed $M\ge2p$. Hence for $3\le p\le20$ we obtain equality
+simultaneously for $1\le k\le H$ at all sufficiently large admissible heights.
+The tail and equality at every height remain open.
+\subhead{Keywords}\begingroup\raggedright
+Numerical semigroups, Hilbert series, Weighted moments, Symmetric functions, Polynomial interpolation\par\endgroup
+\panel{\key{Weight convention.} A relation of weight $k$ contributes to
+series weight $k-1$. We distinguish an identity over a rational
+function field from its specializations at the admissible heights.}
+
+\sect{The correction and its moment model}
+
+Work over a field $K$ of characteristic zero. We call a triple of positive integers admissible when
+
+\begin{equation}
+\gcd(M,H)=1,\quad M\ge2p,\quad p\ge2,\quad q=(M-p-1)H-2M>\max(M,H).
+\end{equation}
+
+At $M=2p$ we have $p\ge3$ and odd $H\ge7$. The integer $q$ is a gap of $\langle M,H\rangle$. Set $\Gamma=\langle M,H,q\rangle$. Expand monic powers at infinity, giving $T$ weight one and $z_i$ weight $i$. Use the notation of [1, (1)--(3)].
+
+\begin{equation}
+\begin{aligned}
+Z&=T^M+\sum_{j=2}^M z_jT^{M-j},\qquad
+\mathcal A=K[z_2,\ldots,z_M]/([T^{-i}]Z^{H/M}:i>0),\\
+\mathcal C_\Gamma&=\mathcal A/([T^{-i}]Z^{q/M}:i>0),\\
+I(a)&=\{f\in\mathcal A[T]:fZ^{a/M}\in\mathcal A[T]\},\\
+Q_1&=(I(q+M)\cap I(q+H))/\partial I(q),\quad\partial=d/dT.
+\end{aligned}
+\end{equation}
+
+Write $Q_1(x)$ for the Hilbert series and $\preceq$ for coefficientwise order. The prediction and its discrepancy are
+
+\begin{equation}
+\begin{aligned}
+G_{h,r}&=\prod_{j=1}^r\frac{1-x^{h+j}}{1-x^j},\\
+D_p(x)&=(x^{2p+2}+x^{2p+4})\sum_{j=0}^{p-1}x^{4j}G_{H-2,p-1-j},\\
+\Delta_p(x)&=Q_1(x)-D_p(x).
+\end{aligned}
+\end{equation}
+
+At $M=2p$ take both indices in $J$ and put
+\begin{equation}
+\begin{aligned}
+ J&=\{0,2,3,\ldots,p\},\quad S^+=\sum_{i,j\in J,\ i\le j}x^{i+j},\quad
+ S^-=\sum_{i,j\in J,\ i<j}x^{i+j},\\
+ \Pi_{p,H}&=x^{4p+4}S^+\frac{1-x^{H-5}}{1-x^2}
+  +x^{4p+3}S^-\frac{1-x^{H-3}}{1-x^2}.
+\end{aligned}
+\end{equation}
+The conjecture recalled in [1, (8)] is $\Delta_p=\Pi_{p,H}$. The coefficient at $x^{4p+4}$ is one. Its value and the next seven coefficients are known [1, Theorem 4].
+
+\cont{An explicit interval without exceptional heights}
+
+Let $\Pi_{p,\infty}$ denote (4) with both numerators $1-x^{H-i}$
+replaced by $1$. Its coefficients agree with (4) through series
+weight $H-1$. In the following theorem set $e=4p+5$.
+
+\begin{theorem}
+For $M=2p$ and $e\le k\le H$, set $j=k-e$. Then
+\begin{equation}
+ [x^{k-1}]\Delta_p\ge B_j,\qquad
+ B_j=
+ \begin{cases}
+ 1 & j=0,\\
+ 0 & j=1,\\
+ 1+\binom{\lfloor j/2\rfloor}{2} & 2\le j\le 2p,\\
+ (p^2+(-1)^jp)/2 & j\ge 2p+1 .
+ \end{cases}
+\end{equation}
+In particular, for $6p+6\le k\le H$,
+\begin{equation}
+ [x^{k-1}]\Delta_p\ge [x^{k-1}]\Pi_{p,H}
+ =\frac{p^2+(-1)^{k+1}p}{2}.
+\end{equation}
+\end{theorem}
+
+Indeed for $j\ge 2p+1$ every distinct pair in (4) contributes
+once, from exactly one summand. Each diagonal pair contributes
+precisely for even $j$. This explains the right side of (6).
+The inequality is proved in Section 4. The result replaces the
+unspecified threshold in [1, Theorem 2]. It gives a sufficient
+starting weight and makes no claim of minimality for (6).
+
+\subhead{Example}
+For $p=3$, $H=31$ the bound gives at least three in row weight 24,
+six in row weight 25, and so on through row weight 31. The
+corresponding series weights start at 23. For $p=10$, $H=67$ the two
+bounds in row weights 66 and 67 are 45 and 55.
+
+\panel{\key{Scope.} The intermediate bound in (5) can be weaker than
+known individual coefficients. Its purpose is to measure exactly
+what multiplication of one detected relation gives after restriction.}
+
+\cont{The rank to be estimated}
+
+For independent parameters $\mu,c$ take $p$ unit masses and two
+further masses $c,\mu-p-c$. At positions $X_i$ with these masses
+$m_i$, use the raw and centered moments
+\begin{equation}
+ R_h=\sum_i m_i X_i^h,\qquad
+ P_h=\sum_i m_i(X_i-R_1/\mu)^h .
+\end{equation}
+Let $r_k(\mu,c)$ be the dimension of the span of products of the $P_h$
+with $h\ge2$ of weight $k$, giving $P_h$ weight $h$. Use the indicated
+coefficient field after each specialization. We may put the last
+position at zero since simultaneous translation has no effect.
+
+Let $d_k$ count partitions of $k$ into parts at least two. Define
+\begin{equation}
+ \Phi_k=\#\{(n_i)_{i\ge2}:\ \sum i n_i=k,\quad
+ \lfloor n_3/2\rfloor+\sum_{i\ge4} n_i\le p\},
+ \qquad n_i\in\mathbb Z_{\ge0}.
+\end{equation}
+The two inputs from [1, Section 2, (10)--(12) and the discussion
+following (12)] are
+\begin{equation}
+\begin{aligned}
+ {}[x^{k-1}]\Delta_p &=\Phi_k-r_k(M,M/H)
+                  &&(H\ge5,\ 1\le k\le H),\\
+ r_k(\mu,c)&\le\Phi_k &&\text{over }\mathbb Q(\mu,c).
+\end{aligned}
+\end{equation}
+The first uses the rank description before any tail above $H$
+can occur. The second follows there by vanishing of minors for
+infinitely many $H$ at each integer $M>2p$, then for infinitely many $M$.
+
+For a fixed integer $M$ put
+\begin{equation}
+ \delta_k(M)=\Phi_k-r_k(M,c)\quad\text{over }\mathbb Q(c).
+\end{equation}
+At fixed $M$ the matrix in the original positions has entries
+polynomial in $c$. Hence $\delta_k(M)\le [x^{k-1}]\Delta_p$ in the
+first range of (9). This direction of specialization will remove
+all exceptions from the lower bound.
+
+\subhead{Notation across sections}
+The parameters $p,M,H$, the moments $P_h$ and the rank convention
+in (7)--(10) persist throughout. Auxiliary letters are local.
+In Section 3, $X,Y,Z,A,B$ describe four positions and $T$ lowers
+degree. In Section 4, $A,B$ are cluster centers. In Section 6,
+$V$ is a variable, $T,W$ are sums of markers and $Y,Z$ describe
+positions relative to the mean. In Section 7, $A,B,T$ are rings
+and $C$ is a module. The index $h$ in $P_h$ is distinct from the
+polynomial $h$ in (19).
+
+
+\sect{Detection at the first odd weight}
+
+Write $M=2p$, $e=4p+5$, $N=p+1$. At the unsplit point the unit
+nodes are all at one and the other two are at zero. In a mass
+derivative we keep $c$ and the coefficients of the relation fixed.
+
+\begin{theorem}
+Over $\mathbb Q(c)$ the least odd weight of a relation among the
+centered moments at $\mu=M$ whose $\mu$-derivative is nonzero at
+the unsplit point is $e$. In weight $e$ the ranks before and after
+adjoining this one derivative coordinate are
+\begin{equation}
+ d_e-2,\qquad d_e-1 .
+\end{equation}
+\end{theorem}
+
+By (9) and [1, Theorem 4], for $1\le k\le e$ the rank over
+$\mathbb Q(c)$ at $\mu=M$ is $\Phi_k-\mathbf1_{\{k=e\}}$.
+Indeed these values hold for infinitely many $H\ge e$ coprime to
+$M$, and a polynomial matrix in one variable attains its generic
+rank outside a finite set. At weight $e$ precisely one partition
+fails (8), namely $p$ fours and a five. Each unit of the count in
+(8) costs at least four, and a pair of threes would cost six.
+
+For odd $k$ all special products vanish at the unsplit point by
+reflection. A relation with nonzero derivative would increase the
+rank by at least one upon varying $\mu$. To see this, retain a
+basis at $\mu=M$ and append the evaluated relation divided by
+$\mu-M$. These columns are regular there, and evaluation at the
+unsplit point separates the appended column. Independence at
+specialization implies independence over $\mathbb Q(\mu,c)$.
+By (9) this is impossible below $e$. At $e$ this bounds the
+augmented rank by $d_e-1$.
+
+\subhead{Letting a mass grow}
+Set $c=1/\varepsilon$ and put the last two positions at $\varepsilon v,0$.
+For unit positions $x_1,\ldots,x_p$, the raw moments are
+\begin{equation}
+ R_i=\sum_{h=1}^p x_h^i+\varepsilon^{i-1}v^i\quad(i\ge1),\qquad R_0=\mu .
+\end{equation}
+This is an invertible change over $\mathbb Q(\varepsilon)$. At $\varepsilon=0$
+only the first moment retains the extra variable.
+
+\cont{The kernel when the two positions meet}
+
+Use the abstract ring $\mathbb Q[L_1,L_2,\ldots]$ of power sums,
+with $L_0=\mu$ a scalar. Denote monomial symmetric functions by
+$m_\lambda$ and multiplicities by $n_j=n_j(\lambda)$. The
+$m_\lambda$ form a basis in each weight. In at least that many
+variables the products of power sums expand triangularly by merging
+parts, with nonzero diagonal. These expansions stabilize and define
+the same basis in the abstract ring.
+
+Translation has derivation $D_\mu L_i=iL_{i-1}$. Its kernel for
+$\mu\ne0$ is freely generated by
+\begin{equation}
+ C_i=\sum_{h=0}^i\binom ih(-L_1/\mu)^{i-h}L_h,\qquad i\ge2 .
+\end{equation}
+Indeed $D_\mu C_i=0$ and adjoining $L_1$ gives triangular coordinates
+with $D_\mu=\mu\partial_{L_1}$ in these coordinates. In the
+original coordinates, with $\ell=\ell(\lambda)$, one has
+\begin{equation}
+\begin{aligned}
+ D_\mu m_\lambda
+ &=\sum_{\substack{j\ge2\\n_j>0}}
+ j(n_{j-1}+1)m_{\lambda:j\to j-1}\\
+ &\quad+\mathbf1_{\{n_1>0\}}(\mu-\ell+1)m_{\lambda\setminus1}.
+\end{aligned}
+\end{equation}
+This counts preimages of a fixed monomial on differentiating in
+each variable for large integral $\mu$, then extends by polynomial
+identity. An absent term is omitted.
+
+Adding a single variable and reading its linear coefficient gives
+$\partial_{L_1}m_\lambda=m_{\lambda\setminus1}$ if $n_1>0$, zero
+otherwise. Consequently (12) at $\varepsilon=0$ sends $m_\lambda$ to
+\begin{equation}
+ \sum_{r=0}^{n_1}\frac{v^r}{r!}\,
+ m_{\lambda\setminus1^r}(x_1,\ldots,x_p).
+\end{equation}
+This vanishes precisely when at least $N$ parts are $\ge2$.
+At fixed $r$ distinct surviving terms have distinct partitions.
+Thus the raw kernel $\mathcal J$ is spanned by exactly the vanishing
+basis elements. For centered relations we need
+$\mathcal J\cap\ker D_M$. This description holds also for other
+positive integral $M$ with the same $p$.
+
+\cont{Lengths at most the total mass}
+
+By (14), lengths at most $M$ and lengths at least $M+1$ are separate
+in the kernel calculation, since the coefficient for dropping a
+part at length $M+1$ is zero. First we show that the shorter sector
+has dimension zero in weight $e$ for $M=2p$.
+
+Work in $M$ variables $X_i$. Use the nondegenerate pairing for
+which distinct monomials are orthogonal and the norm squared of
+$X^\alpha$ is $\prod\alpha_i!$. The translation derivative is
+adjoint to multiplication by $\sum X_i$. A vector in $\mathcal J$
+is orthogonal to monomial sums involving at most $p$ exponents
+$\ge2$. It suffices to show that these sums span the symmetric
+polynomials modulo $\sum X_i$ in our weight.
+
+Introduce free variables $z_i$ of weights $i\ge2$ and set
+\begin{equation}
+ G_j=[t^j]\exp\Big(\sum_{i\ge2}z_i t^i\Big),\qquad
+ z_i\longmapsto -\sum_{h=1}^M X_h^i/i\pmod{\sum X_h}.
+\end{equation}
+This local use of $G_j,z_i$ is separate from (2)--(3).
+The map is onto by the power sum expansion. It sends $G_j$ to
+the signed elementary polynomial, zero for $j>M$. Each
+$z^mG_{e-w(m)}$ for $|m|=\sum m_i\le p$, $w(m)=\sum i m_i\le e$,
+maps to the desired span since each power sum can increase only
+one exponent and elementary polynomials are multilinear.
+
+\subhead{One missing direction in the free ring}
+In the coefficient matrix of these rows multiply column $z^n$ by
+$\prod n_i!$. Its entries become $\prod(n_i)_{m_i}$, using falling
+factorials. On the points counted by (8), group by
+$u=(n_i)_{i\ge4}$ in order of increasing $|u|$. Use the rows
+\[
+ \prod_{i\ge4}(n_i)_{u_i}\,(n_3)_h,\qquad 0\le h\le p-|u|.
+\]
+In a group of size $t$, the values of $n_3$ have fixed parity and
+each determines $n_2$. Thus $t\le p-|u|+1$ and the largest $n_3$
+is at least $2(t-1)$. Use $h=0,\ldots,t-1$. Each row has
+$\sum_{i\ge4}i u_i+3h\le e$ and vanishes on earlier groups.
+Univariate interpolation gives rank at least $\Phi_e=d_e-1$.
+
+\cont{The last direction and the higher lengths}
+
+Start with the excluded partition and independently split each
+four into $2+2$ and the five into $2+3$, or leave that part intact.
+Sum with sign $(-1)^{\#\text{splits}}$, counting all $2^N$ choices.
+Every multiplicity is affine in these $N$ bits. The signed sum
+therefore kills polynomials of total degree at most $p$.
+On $(n_2)_N$ its value is $(-1)^N2^pN!$, by taking the term
+using every bit. The extra row $z_2^N G_{e-2N}$ gives this value
+and maps to zero since $e-2N=2p+3>M$. Thus the free ring is spanned
+after adding a row in the kernel, proving the short-sector claim.
+
+\subhead{The leading part at high length}
+Consider any weight $k$ and a largest length $\ell\ge M+1$.
+Realize the part of that length in exactly $\ell$ variables,
+and differentiate once in each. This is injective since all
+exponents are positive. The resulting symmetric polynomial $h$
+of degree $k-\ell$ is translation invariant. The sum of derivatives
+commutes with this operation, and the terms of smaller length
+are killed. Indeed the length-preserving part of (14) is independent
+of the number of variables. Every monomial of $h$ has at least $N$
+positive exponents, so $h$ vanishes when $\ell-p$ variables are zero,
+and hence whenever they coincide. This argument works for all
+$M\ge2p$.
+
+Take now $k=e$ and $M=2p$. Let $r$ be the largest number of
+variables we can set equal to $y$ without annihilating a nonzero
+$h$. Put $n=\ell-r\ge N$. Then
+\begin{equation}
+ h(y,\ldots,y,X_1,\ldots,X_n)
+ =\prod_{i=1}^n(X_i-y)^2\,U(X_1-y,\ldots,X_n-y)
+\end{equation}
+for a symmetric homogeneous $U$. Indeed adding one variable to
+the cluster gives zero. All derivatives in that enlarged cluster
+are equal at coincidence and their sum vanishes, giving the
+second zero. Thus $e-\ell\ge2n$ and $\ell\le2p+3$.
+
+\cont{Only two leading lengths are possible}
+
+At $\ell=2p+3$ the degree is $2N$, so $n=N$ and $U$ is constant.
+The restriction to $r=\ell-N$ is injective on possible leading
+parts, since any nonzero part must have exactly this maximal $r$.
+Thus this layer has dimension at most one.
+
+At $\ell=2p+2$ one has $r=n=N$ and $U$ is linear. Put all
+remaining variables equal to $z$. The result is a multiple of
+$(z-y)^{2N+1}$, yet it is symmetric in $z,y$. Consequently it
+vanishes, impossible for a nonzero symmetric linear $U$.
+
+At $\ell=2p+1$ we have $r=p-1$ or $p$. In the former case
+$n=p+2$ and $U$ is constant. Making these $n$ variables equal
+annihilates the left side by maximality of $r$, a contradiction.
+For $r=p$ the symmetric quadratic $U$ vanishes on the diagonal
+for the same reason. This leaves a space of dimension one, and
+again restriction is injective on the leading parts.
+
+Filtering by maximum length therefore gives dimension at most
+two in total. The kernel at $\varepsilon=0$ has dimension at least two
+by the original rank proved from [1] and specialization. Thus
+\begin{equation}
+ \dim(\mathcal J\cap\ker D_{2p})_e=2 .
+\end{equation}
+
+\subhead{One triple and the remaining pairs}
+Put $\ell=2p+1$. Sum over unordered partitions $\mathcal P$ of
+the $\ell$ indices into one triple and $p-1$ pairs. Use
+\begin{equation}
+\begin{aligned}
+ h(\xi)&=\sum_{\mathcal P}\prod_{A\in\mathcal P}
+                 \prod_{\substack{i<j\\ i,j\in A}}(\xi_i-\xi_j)^2,\\
+ F(X)&=\int_0^{X_1}\cdots\int_0^{X_\ell} h(\xi)\,
+                       \mathrm d\xi_\ell\cdots\mathrm d\xi_1 .
+\end{aligned}
+\end{equation}
+The integrals mean polynomial antiderivatives. The polynomial $h$
+is translation invariant of degree $2p+4$ and vanishes when
+$p+1$ positions coincide since two belong to the same block.
+
+\cont{Evaluating the mass derivative}
+
+Set $p+1$ variables to zero in $h$. Thus every monomial uses at
+least $p+1$ variables. After the integrations $F$ has weight $e$,
+length $\ell$, and at least $N$ exponents $\ge2$. Regard $F$ as an
+abstract symmetric function using the same monomial coefficients.
+Put $B=\partial_{X_\ell}F|_{X_\ell=0}$ in $\ell-1$ variables and
+lift it in the same way. Differentiating $\sum_i\partial_i F$
+once in every variable gives zero by translation invariance of $h$.
+Thus (14) has no length-$\ell$ part on $F$, and its remaining
+part gives
+\begin{equation}
+ D_\mu F=(\mu-2p)B.
+\end{equation}
+Indeed each monomial with a part one loses one such part in $B$
+with coefficient one because we fixed the last coordinate.
+At $\mu=M$ we obtain $F=g_0(C_2,C_3,\ldots)$ by (13).
+By (15) it is a relation for the limiting model.
+
+Evaluate $F,B$ on $p$ copies of $1-t$ and $\mu-p$ copies of $-t$,
+writing the results as $f(\mu,t),b(\mu,t)$. These are polynomials
+by evaluation on power sums. At $t=p/\mu$ the first power sum
+is zero. Thus $f(\mu,p/\mu)$ evaluates the fixed polynomial $g_0$
+on the centered moments at the unsplit point even as $\mu$ varies.
+The $C_i$ formed with the fixed denominator $M$ reduce to $L_i$
+on this slice. By length $f(\mu,0)=0$. By (20),
+$\partial_t f=-(\mu-2p)b$, so
+\begin{equation}
+ \left.\frac{\mathrm d}{\mathrm d\mu}f(\mu,p/\mu)\right|_{\mu=2p}
+ =-\int_0^{1/2} b(2p,t)\,\mathrm d t
+ =-\frac12\int_0^1 b(2p,t)\,\mathrm d t .
+\end{equation}
+The last equality uses the even degree of $B$ and interchange
+of the equal groups under $t\mapsto1-t$. In particular the moving
+endpoint has made no contribution.
+
+\cont{A closed value and passage to the generic split}
+
+In the last integral of (21) write $B$ using (19) with the last
+variable fixed at zero. Reverse the $p$ negative intervals and
+translate all positions by $t$. Now the last position is $t$,
+a specified $p$ of the others are above it and $p$ below.
+This region contains $(p!)^2$ of the $\ell!$ order simplices in the
+unit cube, up to their boundaries. Symmetry gives the same integral
+on every simplex. Hence (21) equals
+\begin{equation}
+ \frac{(-1)^{p+1}(p!)^2}{2\ell!}
+ \int_{[0,1]^\ell} h
+ =(-1)^{p+1}\frac{p\,p!}{360\cdot12^p}.
+\end{equation}
+Indeed the integral per pair is $1/6$ and the one for a triple is
+$3!\det(1/(i+j+1))_{0\le i,j\le2}=1/360$, by expanding the two
+determinants. There are $\ell!/(3!\,2^{p-1}(p-1)!)$ partitions.
+
+Since (18) gives rank $d_e-2$ at $\varepsilon=0$, the nonzero derivative
+gives augmented rank $d_e-1$ there. A corresponding minor is
+polynomial in $\varepsilon$ and nonzero at zero. It is therefore nonzero
+over $\mathbb Q(c)$. This proves Theorem 2.\finish
+
+\subhead{Choosing the relation}
+One can lift $g_0$ explicitly by choosing a rank $d_e-2$ pivot
+minor of the unaugmented matrix at zero. Keep the two free
+coefficients of $g_0$ fixed and solve the pivot equations over
+$\mathbb Q(\varepsilon)$. The remaining equations follow from the generic
+rank. The resulting $g$ is regular at zero, with value $g_0$ there.
+Its derivative at the unsplit point is a rational function of $c$
+with limit (22).
+
+\panel{\key{Distinction.} The number in (22) is attached to the
+normalization (19) at the limit. We do not assert this value at a
+finite split or that the chosen pivot stays invertible at all
+admissible heights.}
+
+\sect{Products on the two split clusters}
+
+Take $p\ge3$, $a=2/H$ with $H\ge7$, $b=1-a$, $w=ab$ and $g=b-a$.
+Only $0<a<1/3$ is needed. Work in characteristic zero with rational $a$.
+In this section $s,v$ are the two internal differences and $d$ is
+the distance between the centers. Give all three variables weight one.
+The two clusters have centers $d/2,-d/2$ and masses $pa,pb$ in each.
+Their four positions, doubled, are
+\[
+ d+2bs,\quad d-2as,\quad -d+2bv,\quad -d-2av.
+\]
+Write $f_k$ for the moment of these doubled positions divided by
+$2p$. Thus $f_1=0$ and $f_2=d^2+2w(s^2+v^2)$. Put
+$V=K[s^2,s^3]/(s^{p+1},s^{p+2})$, using $v$ in the second factor.
+Each moment belongs to $K[d,s^2,s^3,v^2,v^3]$ since its first
+derivative in either internal variable vanishes when that variable
+is zero.
+
+In $V\otimes V$ substitute $d=(1-2w(s^2+v^2))^{1/2}$ with constant
+term one, so $f_2=1$. Let $F_j$ be the span of products of the
+$f_k$, $k\ge2$, of weight $j$ after this substitution. Include the
+empty product. Reflection and interchange send $(s,v)$ to $(-v,-s)$,
+so $F_j$ lies in the $(-1)^j$ eigenspace for this involution.
+
+\begin{theorem}
+For every $j\ge0$ the dimension is
+\begin{equation}
+ \dim F_j=
+ \begin{cases}
+ 1&j=0,\\
+ 0&j=1,\\
+ 1+\binom{\lfloor j/2\rfloor}{2}&2\le j\le 2p,\\
+ (p^2+(-1)^jp)/2&j\ge 2p+1.
+ \end{cases}
+\end{equation}
+The first weights filling their entire eigenspaces are $2p+1$ for
+odd weights and $2p+2$ for even weights.
+\end{theorem}
+
+The normalization preserves rank at each fixed weight after truncation.
+Indeed one can first put $d=1$, which is injective on homogeneous
+classes since the exponent of $d$ is determined by the other two.
+Replacing $1$ by the indicated square root multiplies each internal
+monomial by a unit with constant term one. This change is triangular
+in total internal degree.
+
+\cont{The moment algebra before truncation}
+
+Set $Z=s+v$, $X=s-v$, $A=d+bX$, $B=d-aX$, $Y=-A-B=-2d-gX$.
+The two positions of mass $pa$ are $bZ\pm A$, and the other two are
+$-aZ\pm B$. Hence
+\begin{equation}
+ f_k=\sum_{2l\le k}\binom{k}{2l}
+ \left(a(bZ)^{k-2l}A^{2l}+b(-aZ)^{k-2l}B^{2l}\right)
+ \qquad(l\ge0).
+\end{equation}
+The ring $K[Z,A^2,B^2]$ consists of polynomials symmetric in $X,Y$
+and invariant under their simultaneous negation. Indeed $X=A-B$,
+and changing the sign of $A$ interchanges $X,Y$. Changing both
+signs negates both. Its component in degree $j$ has dimension
+$\binom{\lfloor j/2\rfloor+2}{2}$.
+
+\subhead{A derivative bound}
+
+For $j\ge2$ take $0\le l\le j-1$, $i=l\bmod 2$ and $r=j-i-l$.
+Apply $\partial_s$ at $s=0$ to $Z^r(X^iY^l+X^lY^i)$. This is
+$\partial_Z+\partial_X-g\partial_Y$ followed by $X=-Z$.
+There is no power of $Y$ above $l$, and the coefficient of $Y^l$ is
+\[
+ (1+\mathbf1_{\{i=l\}})(-1)^i(j-2i-l)Z^{j-1-l}.
+\]
+This gives $j$ independent outputs for even $j$ and $j-1$ for odd
+$j$, omitting $l=j-2$ in the odd case. Every moment product is in
+the kernel, so in either case its span has dimension at most
+$1+\binom{\lfloor j/2\rfloor}{2}$.
+
+\subhead{Matching the bound}
+
+We show that $f_2,f_3,f_4$ are algebraically independent and that
+$1,f_5,f_6,f_7,f_8,f_5^2$ are independent over their polynomial ring.
+Their span over this ring already attains the bound, since
+\begin{equation}
+ \frac{1+t^5+t^6+t^7+t^8+t^{10}}{(1-t^2)(1-t^3)(1-t^4)}
+ =(1+t)\left(\frac1{1-t^2}+\frac{t^4}{(1-t^2)^3}\right)-t .
+\end{equation}
+This will also identify the full moment algebra as the kernel of
+the indicated derivative within the invariant ring.
+
+\cont{A fiber of six simple points}
+
+Work over an algebraic closure, in coordinates $Z,A^2,B^2$.
+On $f_2=0$, $Z\ne0$ put $D=(A^2-B^2)/Z^2$. Then
+$A^2/Z^2=-w+bD$, $B^2/Z^2=-w-aD$. Write $q_k=f_k/Z^k$ on this
+locus. The binomial formula gives
+\begin{equation}
+ q_3=w(g+3D),\qquad q_4=wC(D),\qquad C(D)=D^2+6gD+1-8w .
+\end{equation}
+The discriminant of $C$ is $16(2-7w)>0$ and
+$9C(-g/3)=-4(2+w)$. Each of its two roots gives three distinct
+solutions of $Z^3=1/q_3$. These are simple points over
+$(f_2,f_3,f_4)=(0,1,0)$, since $f_2=Z^2w+aA^2+bB^2$ and on $f_2=0$
+the Jacobian in $Z,D$ at the solutions is $3wZ^6q_3 C'(D)\ne0$.
+
+For each root of $C$ separate the three residues of the degrees
+modulo three by evaluating at the three values of $Z$. Multiply by
+powers of $f_3=1$ to put the pairs $(1,f_6)$, $(f_5,f_8)$,
+$(f_7,f_5^2)$ in degrees $6,8,10$, respectively. Removing their
+common powers of $Z$ leaves the pairs
+$(q_3^2,q_6)$, $(q_3q_5,q_8)$, $(q_3q_7,q_5^2)$.
+For each pair use the coefficient rows in $1,D$ after reduction
+modulo $C$. Their determinants in order are
+\begin{equation}
+\begin{aligned}
+ &16L,\qquad -64LU,\qquad -128LUa(a-2)(a-1)(a+1),\\
+ &L=a^3(a-2)(a-1)^3(a+1)(2a-1)(7a^2-7a+2),\\
+ &U=(2a-1)^2(3a-2)(3a-1).
+\end{aligned}
+\end{equation}
+These polynomial identities follow by replacing $D^2$ by
+$-6gD-1+8w$, as checked in \texttt{fiber214.py}.
+All three are nonzero for $0<a<1/3$. Evaluation at the two roots
+is invertible on linear remainders. Thus the six columns of
+values are independent.
+
+Each point lifts to a formal solution over $(t_2,1+t_3,t_4)$ by
+solving with the invertible Jacobian successively in each degree.
+The evaluation matrix remains invertible over the power series ring.
+Consequently all polynomial coefficients of any relation vanish
+after this translation, hence identically. This proves both
+independence assertions.
+
+\cont{Two truncations in a common basis}
+
+Set $I_X=((Z+X)^{p+1},(Z-X)^{p+1})$ and define $I_Y$ by interchanging
+$X,Y$. Truncation on moment products has kernel given by membership
+in $I_X$ since $V$ embeds in $K[s]/(s^{p+1})$ with basis
+$1,s^2,\ldots,s^p$. Symmetry then forces membership in $I_Y$ as well.
+
+Write $s=(Z+X)/2$, $v=(Z-X)/2$. For $0\le i\le p$ put
+\begin{equation}
+ E_i(X,Z)=\sum_{r=0}^i(-1)^r\binom ir
+ \frac{(p-i+r)!\,(p-r)!}{(p-i)!\,p!}\,s^r v^{i-r}.
+\end{equation}
+This polynomial has parity $i$ in $X$ by interchanging $s,v$.
+Its $X^i$ coefficient is nonzero since at $Z=0$ all contributions
+have the same sign. Define $E_{p+1}=s^{p+1}+(-1)^{p+1}v^{p+1}$,
+and $E_i=X^{i-p-1}E_{p+1}$ for $i>p+1$. These have the same
+leading and parity properties and belong to $I_X$.
+
+\subhead{The lengths of the strings}
+
+In the binary quotient $K[s,v]/(s^{p+1},v^{p+1})$ define
+\[
+ T(s^r v^l)=r(p+1-r)s^{r-1}v^l+l(p+1-l)s^rv^{l-1},
+\]
+omitting terms with zero coefficient. Consecutive coefficients in
+the sum give $TE_i=0$ for $i\le p$. The commutator $[T,Z]$ acts in
+degree $m$ by $2p-2m$, including at the two truncation limits. Thus
+\begin{equation}
+ T(Z^h E_i)=h(2p-2i-h+1) Z^{h-1}E_i\qquad(h\ge1,\ i\le p).
+\end{equation}
+For $0\le h\le2p-2i$ the classes $Z^h E_i$ are independent.
+At a fixed degree apply the largest occurring power $T^h$ to
+isolate its coefficient, then descend. They number
+$\sum_{i=0}^p(2p+1-2i)=(p+1)^2$, so form a basis. In degrees above
+$p$ the operator $T$ is injective on this basis and its span, as its
+images are distinct basis elements up to nonzero scalars.
+Consequently $Z^{2p+1-2i}E_i=0$ there, since it is killed by $T$.
+
+\cont{The two weights at saturation}
+
+The products $Z^h E_i(X,Z)E_l(Y,Z)$, $h,i,l\ge0$, form a basis
+before truncation by their leading powers in $X,Y$.
+Set $m_i=\max(0,2p+1-2i)$. Modulo $I_X$ the basis elements
+with $h<m_i$ still form a basis, because the $E_l(Y,Z)$ are a
+triangular basis in the free variable $Y$. The other elements
+vanish. Interchanging the variables shows that the intersection
+$I_X\cap I_Y$ is spanned by precisely the products with
+$h\ge\max(m_i,m_l)$.
+
+Their weights are at least $2p+1+|i-l|$. Hence the restriction
+is injective through $2p$. In weights $j=2p+1,2p+2$, simultaneous
+negation of $X,Y$ requires $i+l$ even, so only $i=l$ remains.
+Candidates for the kernel are therefore combinations of
+\begin{equation}
+ Z^{j-2i}E_i(X,Z)E_i(Y,Z),
+ \qquad 0\le i\le\lfloor j/2\rfloor .
+\end{equation}
+
+For $i\le p$ the first factor $E_i(X,Z)$ at $s=0$ has value
+$v^i$ and derivative $-i(p-i+1)v^{i-1}/p$ in $s$, zero when $i=0$.
+The coefficient of $Y^i$ in $E_i(Y,Z)$ is a nonzero constant.
+Thus the coefficient of $Y^i$ after applying $\partial_s$ at
+$s=0$ to the displayed product is that constant times
+\[
+ \left(j-2i-\frac{i(p-i+1)}p\right)v^{j-i-1}.
+\]
+There is no higher power of $Y$. At $j=2p+1$ the parenthesis is
+$(p-i)(2p+1-i)/p$, zero only at $i=p$. At $j=2p+2$ it is positive
+for all $i\le p$, leaving only the additional index $p+1$.
+The kernel on moment products has dimension at most one in either
+weight.
+
+Before restriction the two dimensions are $1+p(p-1)/2$ and
+$1+p(p+1)/2$. The involution has trace $p$ on the $p^2$ basis
+monomials, from the diagonal terms. The bounds thus fill both
+eigenspaces exactly. Multiplication by $f_2$ preserves every value
+and advances the weight by two. The dimensions at $2p-1$ and $2p$
+are strictly smaller for $p\ge3$, proving minimality.\finish
+
+
+\sect{From derivatives to the correction}
+
+Let $M=2p$ and work over $\mathbb Q(c)$. At $\mu=M$ a relation is
+a polynomial in abstract centered moments which evaluates to zero
+on all configurations. A dot means the derivative of its evaluation
+in $\mu$ with all coefficients fixed. If the derivatives of $b$
+relations of weight $k$ are independent modulo the special image,
+then
+\begin{equation}
+ r_k(M,c)+b\le r_k(\mu,c)\le\Phi_k,\qquad
+ \delta_k(M)\ge b .
+\end{equation}
+Indeed append to a basis at $M$ the relations evaluated at $\mu$
+and divided by $\mu-M$, as in Section 2. At $M$ they specialize
+to the derivatives. We may use any linear test on the coefficient
+space annihilating the special image to certify this independence.
+
+\subhead{The two assignments}
+For clarity we give the restriction of [1, (10)--(13), (20)--(21)].
+Use unit positions $A+y_i$ with $\sum y_i=0$ and a split pair
+$B+(1-u)v,B-uv$ with
+\begin{equation}
+ A=(\mu-p)d/\mu,\qquad B=-pd/\mu,\qquad u=c/(\mu-p).
+\end{equation}
+These already have mean zero. A change of positions depending
+regularly on $\mu$ does not change the derivative of a relation at
+$M$ after the corresponding substitution, since the special
+polynomial is identically zero. At $M$ these are coordinates modulo common translation.
+From here on $b$ denotes the mass fraction $1-a$ with $a=c/p$.
+Set
+\[
+ \sum_{i\ge0}\beta_i z^i=(1-bz)^c(1+az)^{p-c}.
+\]
+Substitute in the elementary coefficients of the unit cluster
+and normalize the distance by
+\begin{equation}
+ [z^i]\prod_h(1-y_hz)=\beta_i s^i\quad(2\le i\le p),\qquad
+ d=(1-2ab(s^2+v^2))^{1/2}.
+\end{equation}
+Use the root with constant one, in $V\otimes V$ of Section 3.
+All products and derivatives have no term linear in $v$, since
+the split pair is internally centered for every $\mu$.
+
+\cont{The lower bound at every admissible height}
+
+Freeze (33) in taking the derivative. At $\mu=M$, comparing
+logarithms of the internal coefficient series shows that the
+unit cluster has the same internal moments as a pair of masses
+$c,p-c$ split by $s$. Terms of order $p+1$ and higher vanish
+in the truncated ring. Thus the restricted $P_h$ are exactly
+$2p\,2^{-h} f_h$ of Section 3. In particular $P_2=p/2$. By the
+exchange involution
+\begin{equation}
+ \tau(s^iv^l)=(-1)^{i+l}s^lv^i
+\end{equation}
+a special product of weight $k$ has eigenvalue $(-1)^k$.
+Theorem 3 applies over $\mathbb Q(c)$ as well, since the displayed
+determinants there are nonzero rational functions.
+
+Take the relation $g$ of Theorem 2. The invariant part
+$U=(\dot g+\tau\dot g)/2$ after restriction is a unit, since
+at $s=v=0$ it equals the nonzero unsplit derivative. For a product
+$h$ of weight $j$ the derivative of $gh$ is $\dot g$ times the
+special value of $h$. In weight $k=e+j$ project onto eigenvalue
+$(-1)^{k+1}=(-1)^j$. The special image disappears, and these
+derivatives give precisely $UF_j$. It follows from (31) that
+\begin{equation}
+ \delta_{e+j}(2p)\ge \dim F_j=B_j\qquad(j\ge0).
+\end{equation}
+
+Finally apply the rank inequality after (10) to the original matrix.
+This proves Theorem 1.\finish
+
+\panel{\key{Order of operations.} We first estimate a rank over
+$\mathbb Q(c)$ using the relation and the exchange test. We then
+specialize the original polynomial matrix at $c=M/H$. The rank
+cannot increase. Neither the inverse pivot nor the inverse of $U$
+has to be evaluated there.}
+
+\sect{An upper bound from coincident variables}
+
+Take $p\ge3$, $M\ge2p$ and $c$ indeterminate. There is no
+height cutoff. Use $\Phi=\sum_{k\ge0}\Phi_k x^k$ and $\delta_k(M)$ from (8) and (10).
+Write $W_j=(x)_j=\prod_{i=1}^j(1-x^i)$ with $W_0=1$. Put
+\begin{equation}
+\begin{aligned}
+ \Delta^*_{M,p}&=\sum_{k\ge1}\delta_k(M)x^{k-1},\\
+ \Phi&=\frac{1+x^3}{1-x^2}
+ \sum_{i+j\le p}\frac{x^{4i+6j}}{W_i},\qquad
+ U_p=\sum_{i=0}^p\frac{x^{2i}}{W_i}
+ =\frac{1-x+x^{p+1}}{W_p}.
+\end{aligned}
+\end{equation}
+Indeed $i$ counts parts at least four and $j$ counts pairs of
+threes. The last identity follows by subtraction at successive $p$.
+
+For a decreasing partition $\lambda$ let $m_i$ be its multiplicity
+of $i$, and write $v_+=\max(v,0)$. In this section only, $e=0,1$ indexes the two sums
+\begin{equation}
+\begin{aligned}
+ E_e(\lambda,L)&=2\sum_{i<j}
+ \left(\lambda_j+e(\lambda_i+\lambda_j-L)_+\right),\\
+ G_e(m,L)&=\sum_{\lambda\vdash m,\ \lambda_1\le L}
+ \frac{x^{E_e(\lambda,L)}}{\prod_{i\ge1} W_{m_i}} .
+\end{aligned}
+\end{equation}
+
+\begin{theorem}
+With $L=M-p-1$ and coefficientwise order,
+\begin{equation}
+ 0\preceq x\Delta^*_{M,p}\preceq
+ \Phi-\frac{1-x}{W_M}+(1-x)G_1(M,L)-\frac{x^{M+1}}{1-x}U_p .
+\end{equation}
+For $3\le p\le20$ this gives
+\begin{equation}
+ \Delta^*_{2p,p}\preceq
+ \frac{x^{4p+3}}{1-x^2}\left(x S^++S^-\right),\qquad
+ \Delta^*_{M,p}=0\quad(M>2p),
+\end{equation}
+where $S^+,S^-$ are from (4). Thus at $M=2p$ the generic
+coefficients agree with $\Pi_{p,\infty}$ for $k\ge6p+6$
+by the lower bound of Section 4.
+\end{theorem}
+For fixed $M,p,k$, a minor attaining the generic rank stays nonzero
+outside finitely many $c$. Thus the equalities hold for all sufficiently
+large admissible heights, by this argument. Section 7 makes the threshold uniform in $k$.
+
+\cont{Two orders of vanishing}
+
+Nonnegativity follows from (9) by specialization in $\mu$.
+As $c$ tends to infinity
+the limiting rank in Section 2 is at most the rank over $\Q(c)$.
+We bound the kernel of that limit. First consider a symmetric
+translation invariant polynomial in $m$ variables. For $e=0$
+require that it vanish whenever $L+1$ variables coincide.
+For $e=1$ strengthen this to vanishing when those variables
+are $z+y_i$ with $y_i^2=0$ and $z$ free. The other variables
+are arbitrary. For $e=1$ this is equivalent to requiring at least
+$m-L$ exponents of size two or more in every monomial. Indeed at
+$z=0$ this follows by choosing the $L+1$ variables, and translation
+gives the full condition.
+
+Evaluate on blocks of equal variables, one block per part of
+$\lambda\vdash m$, in decreasing lexicographic order of the
+partitions. At each step use the kernel of all preceding
+evaluations. The final evaluation on singleton blocks is injective.
+Only partitions with largest part at most $L$ contribute.
+
+\subhead{Fixing two blocks}
+
+Take two parts $a\ge b$, put $n=a+b$ and
+$t=e(n-L)_+$. Keep the other blocks fixed and let the $n$
+selected variables be $z+y_1,\ldots,z+y_n$. Expand by degree in
+$y$ as $\sum_d F_d(y;z)$. Then
+\begin{equation}
+ \sum_{i=1}^n\partial_{y_i} F_d=\partial_z F_{d-1},
+ \qquad F_{-1}=0 .
+\end{equation}
+Each monomial has $r\ge t$ exponents of size at least two by
+the square-zero condition when $t>0$. We claim that the number
+$h$ of exponents exactly two satisfies $h\le2(r-t)$.
+
+Induct first on $d$, then on $r$ in increasing order. In a
+violating term decrease one exponent from two to one. The resulting pattern
+has $r-1$ large exponents and at least $2(r-t)$ twos. It cannot
+occur on the right by induction on $d$. On the left any other source pattern must
+have $r-1$ large exponents and can gain at most one two. Such a
+source is absent if $r=t$ and otherwise has at most $2(r-1-t)$
+twos before differentiation. The original symmetric monomial is
+the unique remaining source with nonzero multiplier, a contradiction.
+
+\cont{The contribution of each partition}
+
+If a term in $F_d$ has $l$ positive exponents, then
+$d-l\ge 2r-h\ge2t$. Hence
+\[
+ F_d(1^j,0^{n-j};z)
+\]
+is polynomial in $j$ of degree at most $d-2t$, with the value
+zero if this bound is negative. Indeed each monomial symmetric
+function gives a constant times a falling factorial of length $l$.
+This polynomial vanishes at $j=0,\ldots,b-1$ and at
+$j=a+1,\ldots,a+b$. Each splitting there gives a strictly earlier
+partition after sorting the blocks and dropping any zero part.
+Its evaluation vanishes for every separation $u$ of the blocks,
+so each coefficient of $u^d$ vanishes. With these $2b$ roots,
+the polynomial also vanishes at $j=b$ when $d<2b+2t$.
+
+The evaluation at the current partition is thus divisible by
+the difference of the two block coordinates to power $2b+2t$.
+The simultaneous product of these factors over all pairs has
+degree $E_e(\lambda,L)$. It is translation invariant and symmetric
+in the coordinates of equal-sized blocks because the powers are
+even. The quotient retains both properties. The Hilbert series
+of all such quotients is
+\[
+ \frac{1-x}{\prod_i W_{m_i}} .
+\]
+Indeed invariants under permutations of equal blocks form the
+polynomial ring on the elementary coefficients of each group.
+Translation separates one variable of weight one, the overall
+mean of the block coordinates. Summing bounds on the successive
+images now gives $(1-x)G_e(m,L)$.
+
+\subhead{The two parts of the limiting kernel}
+
+The sector of lengths at most $M$ in Section 2 gives symmetric
+polynomials in $M$ variables killed by total differentiation,
+hence invariant under translation. Each monomial has at least
+$p+1=M-L$ exponents at least two. This is the case $e=1$.
+
+At each leading length $l>M$ the injection of Section 2 gives
+translation invariant polynomials in $l$ variables vanishing
+when $l-p$ coincide. The weight decreases by $l$. Thus the
+series of the remaining kernel is bounded by
+\begin{equation}
+ \sum_{l>M} x^l(1-x)G_0(l,l-p-1).
+\end{equation}
+
+\cont{Summing over the longer lengths}
+
+We give the unrestricted partition identity used to evaluate
+the last sum. For $n\ge0$ and $r\ge1$ take partitions of $n$
+with at most $r$ parts and pad them with zeros of multiplicity
+$m_0$. Then
+\begin{equation}
+ \sum_\lambda x^{2\sum_i(i-1)\lambda_i}
+ \frac{W_r}{\prod_{i\ge0}W_{m_i}}
+ =\genfrac{[}{]}{0pt}{}{n+r-1}{n}_x,
+ \qquad \genfrac{[}{]}{0pt}{}{u}{v}_x=\frac{W_u}{W_vW_{u-v}} .
+\end{equation}
+For $n=0$ this is immediate. For $n>0$ remove the first column
+of height $a$. It contributes $a(a-1)$ to the exponent. By
+induction the sum is
+\[
+ \sum_{a=1}^{\min(n,r)}
+ x^{a(a-1)}\genfrac{[}{]}{0pt}{}{r}{a}_x \genfrac{[}{]}{0pt}{}{n-1}{n-a}_x .
+\]
+This is the right side by extracting $z^n$ in
+$\prod_{j=0}^{n+r-2}(1+zx^j)$, split after the first $n-1$
+factors, and dividing by $x^{n(n-1)/2}$. The coefficient formula
+for each product follows by induction on its length.
+Letting $r$ tend to infinity coefficientwise gives $1/W_n$
+for the unrestricted sum with no zero parts.
+
+For $l>M\ge2p$ the excluded largest part $l-b\ge l-p$
+is unique, with $0\le b\le p$. Deleting it leaves an unrestricted
+partition of $b$ and removes $2b$ from the exponent. Therefore
+\begin{equation}
+ (1-x)G_0(l,l-p-1)=\frac{1-x}{W_l}-U_p .
+\end{equation}
+Use $x^l/W_l=1/W_l-1/W_{l-1}$ to sum over $l>M$.
+Subtracting both kernel bounds from the source series
+$\prod_{j\ge2}(1-x^j)^{-1}$ gives the lower bound
+\[
+ \frac{1-x}{W_M}-(1-x)G_1(M,L)+\frac{x^{M+1}}{1-x}U_p
+\]
+for the rank series. This proves the general inequality.
+
+\cont{Exact identities and the range above the boundary}
+
+For each $3\le p\le20$ the program \texttt{upper214.py}
+multiplies the upper bound by $(1-x)(1-x^2)W_M$.
+At $M=2p$ it checks polynomial equality with the same multiple
+of $x^{4p+4}(x S^++S^-)/(1-x^2)$. At $M=2p+1$ it checks
+that the resulting polynomial is zero. Each division has zero
+remainder over the integers. These 36 identities use 237926
+partitions. They cover all weights. As a separate check,
+\texttt{cross214.py} groups parts by size in increasing order
+and checks all 36 equalities at $x=2,-3,5$ by integer arithmetic.
+
+To extend the second result, let $C_M$ be the image in symmetric
+polynomials in $M$ variables modulo $\sum X_i$ of the span of
+monomial symmetric functions with at most $p$ exponents at least
+two. The finite sector of the limiting kernel has series
+$(1-x)/W_M-C_M(x)$. Indeed under the diagonal pairing
+$\langle X^u,X^v\rangle=\mathbf1_{u=v}\prod_i u_i!$ this
+monomial span has orthogonal complement consisting of the
+excluded patterns. Multiplication by $\sum X_i$ is adjoint to
+total differentiation. The pairing restricts nondegenerately
+to symmetric polynomials.
+
+Setting $X_M=0$ maps $C_M$ onto $C_{M-1}$. Its kernel includes
+$\prod_i X_i$ times products of at most $p$ power sums of
+indices at least two. These have the required pattern bound.
+For $M>2p$ the products before multiplication are independent
+modulo $\sum X_i$. In a relation with maximum length $r$ apply
+\[
+ \prod_{i=1}^r (\partial_{X_{2i-1}}-\partial_{X_{2i}}).
+\]
+The derivatives preserve the ideal. No two can act nontrivially
+on the same power sum. Only length $r$ remains,
+with one derivative per factor. Set the even coordinates in
+the pairs to zero and use a spare coordinate to make the total
+zero. Distinct lists of indices give distinct monomial symmetric
+functions in the odd coordinates, with nonzero factors. Descend
+in $r$. Multiplication by $\prod_i X_i$ remains injective on
+the hyperplane. Thus $C_M(x)\succeq C_{M-1}(x)+x^M U_p$.
+
+Using the actual finite sector, the rank lower bound is
+$C_M(x)+x^{M+1}U_p/(1-x)$. This series is nondecreasing in $M$
+and lies between the partition lower bound and $\Phi$. At
+$M=2p+1$ these bounds coincide for $3\le p\le20$. The rank series
+therefore equals $\Phi$ for every larger $M$ as well.\finish
+
+
+\sect{Position changes and the missing weights}
+
+The lower bound from products alone can be strict before saturation.
+Return to $e=4p+5$. We apply two changes of the positions to the same relation.
+They detect all missing coefficients in the range of the exact
+upper calculations.
+
+\begin{theorem}
+For $3\le p\le20$ and a variable split mass, in every weight,
+\begin{equation}
+ \Delta^*_{2p,p}=\Pi_{p,\infty}
+ =\frac{x^{4p+3}}{1-x^2}(xS^++S^-).
+\end{equation}
+Consequently for every admissible $M=2p$ in this range of $p$,
+\begin{equation}
+ [x^{k-1}]\Delta_p\ge [x^{k-1}]\Pi_{p,H}\qquad(1\le k\le H).
+\end{equation}
+For fixed $p,k$ equality holds for all sufficiently large admissible
+heights.
+\end{theorem}
+
+We prove the lower bound for (44) over $\mathbb Q(c)$. Only
+$k=e+j$ for $0\le j\le2p$ remain, by (35) and (39).
+Formula (45) then follows from (9)--(10) and the agreement of
+the two predictions below the height cutoff. The last assertion
+follows by the nonzero minor argument of Section 5.
+
+\subhead{Two groups, each with a small internal difference}
+Work modulo $S^{p+1},V^{p+1}$ in two new variables $S,V$. Use
+centers of expansion $y,z$ with $D=y-z$. Take the two lists
+\begin{equation}
+ \begin{array}{c|cc}
+ \text{mass}&1/\varepsilon&p-1/\varepsilon\\ \hline
+ \text{first list}&y+\varepsilon pS&y\\
+ \text{second list}&z+\varepsilon pV&z
+ \end{array}
+\end{equation}
+At $\mu=2p$ either list can be realized by the unit group in the
+truncated ring, in the sense of symmetric coordinates. For example
+take as its elementary coefficients the first $p$ coefficients of
+$(1-\varepsilon pS t)^{1/\varepsilon}$ relative to $y$, with alternating signs.
+The remaining coefficients vanish. The logarithm gives precisely
+the indicated power sums.
+
+\cont{The difference of two mass derivatives}
+
+In the first assignment change the mass at $y$ by $\lambda$,
+realizing the second list by unit nodes. In the second change the
+mass at $z$ instead, realizing the first list by unit nodes.
+Differentiate at $\lambda=0$ and subtract in that order.
+This is a test as in (31). We evaluate the same derivative of a
+relation on two configurations and subtract. All special moment
+products take identical values in the two assignments. The raw
+moment difference to first order has entries $y^i-z^i$ for $i\ge1$
+and total mass zero.
+
+Use the lift $g$ from Section 2. All expressions in (46) for raw
+moments and for the test are regular at $\varepsilon=0$. It suffices to
+obtain independent tested vectors at this limit, since any nonzero
+minor there persists over $\mathbb Q(c)$. At the limit each group
+acts on any polynomial $f$ by
+\begin{equation}
+ p\big(f(y)+S f'(y)\big),\qquad
+ p\big(f(z)+V f'(z)\big)
+\end{equation}
+respectively. We use jets only in this explicit sense. Testing $g$
+at the limit amounts to applying the direction $y^i-z^i$ to $F$
+of (19) on the power sums (47). Indeed the two total mass
+increments cancel, so (13) uses fixed $M$ in this difference,
+and $F=g_0(C_2,C_3,\ldots)$.
+
+The output is translation invariant in $y,z$ and homogeneous of
+weight $e$ with $D,S,V$ of weight one. It suffices to set $y=1,z=0$.
+Each surviving $S^i V^j$ stands for $D^{e-i-j} S^i V^j$.
+For an arbitrary output of weight $w$ below, restore the exponent
+as $w-i-j$.
+
+\subhead{The initial polynomial}
+Let $m=(m_1,\ldots,m_5)$ be the counts of exponents in a monomial
+of $F$ and $C_m$ its coefficient per distinct monomial. Write
+$T=\sum_{h=1}^5 T_h$, $W=\sum_{h=1}^5 hT_h$ using new markers.
+
+\cont{Extracting the coefficients by blocks}
+
+The generating function for evaluating the monomial symmetric
+functions at the limit, with mass direction $+1$ at one and $-1$
+at zero, is
+\begin{equation}
+ (1+T)^{p+\lambda}
+ \exp\left(\frac{pS W}{1+T}+pV T_1\right).
+\end{equation}
+Indeed the ordinary generating product has one factor
+$1+\sum T_h X^h$ per variable $X$. Taking its logarithm and
+applying (47) gives (48), with the extra $\lambda\log(1+T)$.
+Read the coefficient of $\prod T_h^{m_h}$ and differentiate in
+$\lambda$ at zero.
+
+Put $\ell=2p+1$. After extracting $S^iV^j$, the power
+$(1+T)^{p-i+\lambda}$ must supply degree $\ell-i-j$.
+The derivative of $(p-i+\lambda)_{\ell-i-j}$ is
+$(-1)^{p-j}(p-i)!(p-j)!$ at zero. Therefore, up to a common
+nonzero factor, the initial tested polynomial has entries
+\begin{equation}
+ A_{ij}=(-1)^j p^{i+j}(p-i)!(p-j)!\,[u^i v^j]\,R(u,v)
+ \quad(0\le i,j\le p),
+\end{equation}
+where the multinomial expansion gives
+\[
+ R(u,v)\ \propto\ \sum_m\frac{C_m}{\prod m_h!}
+       \prod_{h=1}^5(1+hu+\mathbf1_{\{h=1\}}v)^{m_h}.
+\]
+For example the $j$ markers for $V$ must all be chosen from $m_1$.
+The $i$ markers from $W$ use the remaining occurrences with
+weights $h$.
+
+By symmetry, multiplying the last sum by $\ell!$ amounts to summing
+over all labelled monomials. Integration in (19) changes the
+factor for an exponent $h-1$ of the integrand to
+$1/h+u+\mathbf1_{\{h=1\}}v$. Hence each block of size $a$ contributes
+$a!\det(1/(r+s+1)+u+\mathbf1_{\{r+s=0\}}v)_{0\le r,s<a}$ by the
+squared determinant expansion. Normalizing each determinant at
+zero gives
+\begin{equation}
+ R=(1+9u+9v+72uv)(1+4u+4v+12uv)^{p-1}.
+\end{equation}
+
+\cont{Two operators from motion of the positions}
+
+For $m=1,2$ move every position $X$ with velocity
+$(2X-2\bar X)^{m+1}$, where $\bar X$ is the weighted mean.
+Differentiate once in the motion parameter. On abstract centered
+moments, at total mass $M$, the resulting derivation is
+\begin{equation}
+ \mathcal L_m P_h=h\,2^{m+1}
+ \big(P_{h+m}-P_{h-1}P_{m+1}/M\big),\qquad h\ge2,\quad P_1=0.
+\end{equation}
+It takes relations to relations of weight higher by $m$.
+The same is true of multiplication by $4P_2/p$ with increase two.
+
+We justify the induced action on the test. One may use the actual
+mass $\mu$ in (51) before taking the difference. The derivative
+of the coefficient $1/\mu$ contributes the same special value in
+both assignments and cancels. For a motion $X\mapsto f(X)$ near
+the identity, the functional (47) changes by the chain rule to a
+jet at $f(y)$ with internal parameter $S f'(y)$, and likewise
+at $z$. The mass increment travels to $f(y)$ or $f(z)$. The
+velocities depend on the mean. Its first variation in the two
+assignments may differ, adding a variation of the motion applied
+to the common special configuration. This extra term is zero.
+The relation vanishes for every motion of the special positions.
+More explicitly, freeze the mean used in the velocity at an
+independent scalar. The relation after motion at $\mu=M$ is zero
+for every scalar, so its scalar derivative is zero. One may
+therefore substitute the common special mean after taking the test.
+All these operations commute with the limit since the moment
+expressions are regular there.
+
+Now put $D=1$, $Y=1-S-V$, $Z=-1-S-V$. These are the doubled
+positions relative to the mean in (47). On a weight-$w$ monomial
+$S^iV^j$ the induced operator multiplies it by
+\begin{equation}
+\begin{aligned}
+ &(w-i-j)(Y^{m+1}-Z^{m+1})\\
+ &\qquad +2(m+1)(iY^m+jZ^m).
+\end{aligned}
+\end{equation}
+The first term accounts for the suppressed power of $D$ and the
+others for the two internal velocities.
+
+\cont{A finite calculation giving all remaining weights}
+
+The multiplier $4P_2/p$ acts on the test simply by multiplication
+by the common special value
+\begin{equation}
+ Y^2+Z^2+4(SY+VZ).
+\end{equation}
+Indeed the relation factor vanishes at specialization.
+Use (49) as a single row at offset zero. At offset $j>0$ take
+the span of the following rows, skipping negative offsets.
+\begin{itemize}
+ \item apply (52) with $m=1$ to a basis at $j-1$,
+ \item apply (52) with $m=2$ and, separately, multiply by (53)
+ on a basis at $j-2$.
+\end{itemize}
+Use $w=e+j-m$ in (52). Reduce in the two truncated variables
+after each operation. The resulting spaces consist of tested
+derivatives of relations, up to the fixed normalization in (49).
+
+For $3\le p\le20$, $0\le j\le2p$, \texttt{fields214.py} obtains
+the following ranks modulo the prime 65521:
+\begin{equation}
+ \#\{i,l\in J:i<l,\ i+l\le j+1\}
+ +\mathbf1_{\{2\mid j\}}\#\{i\in J:2i\le j\}.
+\end{equation}
+The calculation uses 432 weight spaces with 23685 pivots. It
+starts with integral rows and integral operators. Reducing a
+basis at each step suffices by linearity over the field. The
+reduced rows span the reductions of all integral words. A nonzero
+minor on a selection of those words modulo 65521 is nonzero over
+$\mathbb Q$. Up to the common scaling in (49), this minor is the
+value at $\varepsilon=0$ of a minor regular there. It follows that
+the same lower bound holds over $\mathbb Q(c)$. A second implementation, \texttt{second214.py},
+reconstructs (50) from the integrated orbits and obtains the same
+ranks modulo 1009.
+
+The count (54) is exactly $[x^{e+j-1}]\Pi_{p,\infty}$. Distinct
+pairs occur in alternating summands, while a diagonal can occur
+only at even offset. Now (31) gives the missing lower bound and
+(39) supplies the upper bound. This proves Theorem 5.\finish
+
+
+\sect{One exceptional set for all weights}
+
+Specializing minors separately leaves open the possibility of a new
+exception at each weight. Finiteness of the algebra of positions as
+a module rules this out at fixed $M,p$.
+
+\begin{theorem}
+For every fixed $p\ge3$ and $M\ge2p$, there is a nonzero
+$E_{M,p}\in\mathbb Z[c]$ such that $E_{M,p}(c)\ne0$ guarantees
+the generic ranks $r_k(M,c)$ simultaneously for all $k$. In
+particular for all sufficiently large admissible $H$,
+\begin{equation}
+ \Delta_p(x)\equiv\Delta^*_{M,p}(x)\pmod{x^H}.
+\end{equation}
+For $3\le p\le20$ there exists a nonzero polynomial
+$Q_p\in\mathbb Z[t]$
+such that for every admissible $H\ge5$,
+\begin{equation}
+ H\nmid Q_p(M)\quad\Longrightarrow\quad
+ \Delta_p(x)\equiv
+ \begin{cases}
+ \Pi_{p,H}(x)&M=2p,\\
+ 0&M>2p
+ \end{cases}
+ \pmod{x^H}.
+\end{equation}
+\end{theorem}
+
+The construction below gives $Q_p(2p)=0$. Thus the premise of
+(56) never holds on the boundary. At any integer root $M\ge2p$
+we give a separate sufficient condition
+$H\nmid\operatorname{lc}_c E_{M,p}$, using the leading coefficient
+in $c$. In particular a single threshold works for all $k\le H$.
+
+For every fixed $p\ge3$ the proof gives constants $C_p>0$ and
+$d_p\ge0$ such that $H>C_p M^{d_p}$ suffices for (55).
+For $3\le p\le20$ this also gives the conclusion of (56).
+We do not compute these constants or the exceptional heights.
+Divisibility alone does not imply failure.
+
+\subhead{The position ring}
+Start over the parameter ring $\mathbb Q[c]$ at fixed $\mu=M$,
+or $\mathbb Q[\mu,c]$ with both parameters free. Invert all
+nonempty subset sums of the masses $1,\ldots,1,c,\mu-p-c$.
+These are nonzero polynomials in either case. Call the localized
+ring $R$. Put $n=p+2$ and use centered coordinates $X_1,\ldots,X_n$
+with $\sum m_i X_i=0$. Their coordinate ring $B$ over $R$ is a
+polynomial ring in $n-1$ variables since $m_1=1$.
+These coordinates give precisely the ranks in (7), because
+centering and setting the last point to zero are inverse choices
+of representatives modulo translation.
+
+\cont{Why all the moments can be controlled together}
+
+In $B$ let $I=(P_2,\ldots,P_n)$. For any prime ideal containing $I$, in the
+fraction field of its quotient, list the distinct
+nonzero positions as $z_1,\ldots,z_r$. Then
+\[
+ \sum_{j=1}^r b_j z_j^h=0\qquad(1\le h\le r),
+\]
+where $b_j$ is the total mass at $z_j$. The first equation comes
+from centering. If $r>0$ the determinant is a Vandermonde times
+$\prod z_j$, whereas all the $b_j$ are units. Hence $r=0$.
+Each coordinate thus has a power in $I$. Otherwise localizing
+$B/I$ at that coordinate gives a nonzero ring, with a maximal
+ideal yielding a contrary prime.
+
+It follows that $B/I$ is generated over $R$ by finitely many
+monomials. Their lifts generate $B$ over
+$T=R[t_2,\ldots,t_n]$ acting by $t_i=P_i$. Indeed subtract
+a representative modulo $I$ and induct on the degree since the
+coefficients of the $P_i$ have lower degree. Put
+\begin{equation}
+ A=R[P_2,P_3,\ldots]\subset B,\qquad C=B/A .
+\end{equation}
+Here $C$ is a quotient of modules. It is finite over $T$, because
+$B$ is finite and $A$ is a $T$-submodule.
+
+\subhead{A single localization}
+We recall the elementary argument that a further localization
+by one nonzero parameter polynomial makes $C$ free over the
+parameter ring, possibly of infinite rank. Present $C$ as a
+quotient of a finite free $T$-module. Over the fraction field
+of $R$ choose a monomial order on the module. In each component
+the leading monomials of the relations have finitely many minimal
+elements under divisibility. Indeed any infinite sequence of
+nonnegative integer vectors contains a coordinatewise increasing
+pair, by successively taking infinite nondecreasing subsequences
+in each coordinate.
+
+For each minimal monomial choose a relation realizing it.
+Clear denominators so it belongs to the original relation module
+and invert the finitely many leading coefficients. Division by
+these monic relations terminates and spans the quotient by the
+remaining monomials. They are independent already over the
+fraction field, by the definition of the leading monomials.
+This proves freeness over the localized parameter ring.
+
+\cont{Uniformity and a divisibility condition}
+
+The surjection $B\to C$ now splits over that ring by lifting a
+basis. Consequently $A\to B$ stays injective after every remaining
+specialization. Equivalently in each weight the dimension of the
+special image stays constant. In detail, the graded pieces of $C$
+are summands of a free module, so the weightwise sequence stays
+exact. Their ranks are constant since they are finite projective
+over a domain. A projection onto a finite summand is represented
+inside a finite free module by an idempotent matrix, whose trace
+equals its rank over every residue field and equals the generic
+integer trace. The image is generated by the specialized products.
+
+For one parameter, multiply together the inverted polynomials and
+clear rational denominators to obtain $E_{M,p}$. Only finitely
+many heights can give its roots, proving (55) by (9).
+
+With two parameters we obtain $P(\mu,c)\in\mathbb Z[\mu,c]$
+by the same procedure. For each $p\ge3$ take
+$Q_p(t)=\operatorname{lc}_c P(t,c)$. In fact $P(2p,c)$ is identically
+zero. Otherwise specialization to $\mu=2p$ over $\mathbb Q(c)$
+would preserve all ranks, contradicting the strict drop at
+$k=4p+5$ from Theorem 2 and (31). Hence $Q_p(2p)=0$.
+
+\subhead{A test that includes the boundary}
+Use the following integer-valued function on $M\ge2p$. Its values
+are nonzero. We do not require the function to be polynomial.
+\[
+ \widehat Q_p(M)=
+ \begin{cases}
+ Q_p(M) & Q_p(M)\ne0,\\
+ \operatorname{lc}_c E_{M,p} & Q_p(M)=0 .
+ \end{cases}
+\]
+Suppose $H\ge5$ is admissible and $H\nmid \widehat Q_p(M)$. Since $M/H$
+is reduced, the rational root test excludes a zero at $c=M/H$
+of $P(M,c)$ or $E_{M,p}(c)$, respectively. In the first case $P(M,c)$
+is nonzero over $\mathbb Q(c)$ as well. Thus the ranks both there
+and at $M/H$ equal the generic ranks in two parameters. In the
+second case $E_{M,p}$ gives the fixed-$M$ ranks directly.
+This proves (55) by (9) in both cases. For $3\le p\le20$,
+(39) and (44) now give the right side of (56) in both cases,
+proving (56) and the separate assertion at the roots of $Q_p$.
+
+Take $d_p=\deg Q_p$. Let $C_p$ be the maximum of four, the sum of
+absolute coefficients of $Q_p$ and the values $|\widehat Q_p(M)|$ at its
+finitely many integer roots $M\ge2p$. Then $H>C_p M^{d_p}$ implies
+$H>|\widehat Q_p(M)|>0$, as required.\finish
+
+\sect{Evidence and open questions}
+
+\subhead{What is proved}
+Theorems 1--3, the upper bound (38) and the uniform specialization
+argument for (55) in Section 7 hold throughout their stated ranges.
+The explicit right side of (56) also uses (39) and (44), proved for
+$3\le p\le20$. Polynomial reduction verifies the three determinants
+in (27).
+For $3\le p\le20$ the upper identities in Theorem 4 are polynomial
+computations with no weight cutoff. In Theorem 5 only the lower
+bound at offsets $0,\ldots,2p$ uses the finite rank calculation.
+The larger offsets follow from Theorem 3 and Section 4.
+
+\subhead{Additional checks}
+The code \texttt{augmented214.py} constructs centered products by
+Newton sums and verifies ranks on the entire coefficient matrix.
+For each $p$ below both $\varepsilon=0$ and $\varepsilon=(4p+7)/(2p)$ give
+the indicated results. Products are rows here.
+\begin{equation}
+\begin{array}{c|r|r|r|r|r}
+p&e&\text{products}&\text{columns}&\text{rank}&\text{augmented}\\\hline
+3&17&66&237&64&65\\
+4&21&165&837&163&164\\
+5&25&383&2602&381&382
+\end{array}
+\end{equation}
+A modular minor certifies the lower rank. Two rational relations
+are recovered, cleared of denominators and checked on every column.
+The derivative column detects at least one of them.
+
+Separately, \texttt{integral214.py} compares the face integral
+and differentiation of the binomial evaluation to (22) for
+$3\le p\le20$. The code \texttt{fiber214.py} verifies the polynomial
+identities of the six-point calculation. The code
+\texttt{products214.py} enumerates 20370 products for 40 choices
+of $(p,H)$, including formal parameters for Theorem 3.
+All 720 rational ranks agree with (23). These checks support the
+arguments and do not extend their domains.
+
+\cont{Reproduction and limits}
+
+Use Python 3.12 with the packages listed in \texttt{README.md}.
+Work at the root of the extracted archive.
+Run the two commands below. The second command reproduces
+eight mathematical checks plus document and integrity checks,
+comparing ten transcripts.
+\begin{verbatim}
+sha256sum -c SHA256SUMS.txt
+python -B code/replay.py --full
+\end{verbatim}
+The two finite-field calculations implement the same mathematical
+operators. They differ in the initial expansion, matrix construction
+and elimination. Agreement does not constitute independent peer
+review. The rank interpretation in (9) and the first coefficient
+data from [1, Theorem 4] are inputs.
+
+\subhead{What the specialization leaves open}
+For $3\le p\le20$ the results give equality through row weight $H$
+for all sufficiently large admissible $H$ at fixed $M\ge2p$.
+The same threshold works for all $k\le H$ by Theorem 6. At $M=2p$ possible extra rank loss can only increase
+the correction below the cutoff. The model in (9) does not
+compute the tail $k>H$. In particular we have not proved the
+full conjecture (4), boundary flatness, or equality of the full
+series for general $M>2p$.
+
+The next steps are to prove the partition identities in (39)
+uniformly in $p$, to determine the ranks generated by (52)--(53)
+without a finite parameter range, and to determine the actual exceptions
+at $c=M/H$ together with the tail.
+
+\subhead{Reference}
+\begingroup\raggedright
+[1] Okino, K. (2027). Generative Structural Theory v3.213 — Top
+Weights and Equal-Mass Intersections at Mixed Gaps. SD Lab LLC.
+\bref{10.5281/zenodo.25860683}\par\endgroup
+
+\subhead{Series repository}
+\url{https://github.com/Koji-Okino/GST-V3}
+\end{document}
