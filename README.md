@@ -22,15 +22,15 @@ Generative Structural Theory (GST) is a long-term mathematical research program 
 
 ## Latest Published Paper
 
-GST v3.211
+GST v3.212
 
-Length Ranks in Every Weight and Nonnegative Corrections at Mixed Gaps
+Critical Length Ranks and Recovery across Lengths at Mixed Gaps
 
 Published: 2027-01-02
 
-https://doi.org/10.5281/zenodo.25859608
+https://doi.org/10.5281/zenodo.25859622
 
-[Research materials and reproducibility resources](./v3.211/)
+[Research materials and reproducibility resources](./v3.212/)
 
 ## Research Materials
 
