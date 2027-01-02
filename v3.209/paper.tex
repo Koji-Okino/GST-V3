@@ -1,0 +1,661 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=29mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{colortbl}
+\usepackage[protrusion=false]{microtype}
+\usepackage{amsthm,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.209 — An Explicit Bound for First Differentiation at Mixed Gaps},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25836858},pdfkeywords={Numerical semigroups, Hilbert series, Dunkl operators, Symmetric polynomials, Flatness}}
+% Preserve large parentheses when the PDF is copied as text.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{ceilingleftbigg}{2308}
+\pdfglyphtounicode{ceilingrightbigg}{2309}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pdfglyphtounicode{vextendsingle}{23D0}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.209}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 2 January 2027\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{10pt}\setlength\emergencystretch{3em}\linespread{1.32}\raggedbottom\renewcommand{\arraystretch}{1.22}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{\mbox{DOI #1}}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Res}{\operatorname{res}}
+\hyphenation{dif-fer-en-tial real non-ic non-ics}
+\setcounter{MaxMatrixCols}{13}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\clubpenalty=10000\widowpenalty=10000
+\begin{document}
+\righthyphenmin=3\relax\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax
+% Keep the cases delimiters when copying text.
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{floorleftbigg}{230A}
+\pdfglyphtounicode{floorrightbigg}{230B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\disc}{\operatorname{disc}}
+\pdfglyphtounicode{angbracketleftbigg}{27E8}
+\pdfglyphtounicode{angbracketrightbigg}{27E9}
+\frenchspacing
+\setlength\abovedisplayskip{11pt}\setlength\belowdisplayskip{11pt}
+\setlength\abovedisplayshortskip{7pt}\setlength\belowdisplayshortskip{9pt}
+{\sffamily\bfseries\large\color{sea}Generative Structural Theory v3.209\par}
+\medskip
+{\sffamily\bfseries\fontsize{19}{23}\selectfont\color{ink}\raggedright An Explicit Bound for First Differentiation\\at Mixed Gaps\par}
+\medskip
+Koji Okino $\cdot$ SD Lab LLC\quad 2 January 2027\\
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\quad \bref{10.5281/zenodo.25836858}
+\begingroup\linespread{1.08}\selectfont
+\subhead{Abstract}
+Let $M$ and $H$ be coprime positive integers and let $p$ be an integer at least two. Suppose the gap $q=(M-p-1)H-2M$ exceeds both $M$ and $H$. For $M\ge2p$ we prove the predicted Hilbert series of the first differentiation cokernel through weight $M+2p+3$. At $M=2p$ the first discrepancy is one in weight $4p+4$. For $M\ge p(\max(H,6)-2)-1$ we prove the full series and flatness of the simultaneous polynomial deformation.
+
+We express the discrepancy in every weight as an intersection dimension minus an explicit coefficient. The proof uses the first derivative of a singular Dunkl pairing and polynomial interpolation on a weighted grid. The bound reduces the remaining case $M>2p$ to an explicit interval for fixed $p$ and $H$.
+
+Exact rank calculations settle twenty further pairs $(p,H)$ for every admissible $M>2p$. At $M=2p$ we propose a correction using symmetric and exterior squares and prove it in eight cases. Both general questions remain open.
+\subhead{Keywords}\raggedright
+Numerical semigroups, Hilbert series, Dunkl operators, Symmetric polynomials, Flatness
+\par\endgroup
+\panel{\key{Where to start.} Theorem 1 gives the bound. Theorem 3 computes the obstruction with either one or two tails. Only Theorems 4 and 5 require finite computations.}
+\sect{An explicit range at mixed gaps}
+
+Work over a field $K$ of characteristic zero. Call a triple $(p,H,M)$ of positive integers admissible if
+
+\begin{equation}
+\gcd(M,H)=1,\qquad p\ge2,\qquad q=(M-p-1)H-2M>\max(M,H).
+\end{equation}
+
+Thus $H\ge4$ and $M\ge p+3$. Write $F=(M-1)(H-1)$, so that $q=F-1-M-pH$ is a gap of $\langle M,H\rangle$. Put $\Gamma=\langle M,H,q\rangle$. In monic expansions at infinity, with $\deg z_j=j$, set
+
+\begin{equation}
+\begin{aligned} Z&=T^M+\sum_{j=2}^M z_jT^{M-j},\quad \mathcal A=K[z_2,\ldots,z_M]/([T^{-i}]Z^{H/M}:i>0),\\ \mathcal C_\Gamma&=\mathcal A/([T^{-i}]Z^{q/M}:i>0),\qquad \mathcal A(x)=\prod_{j=1}^{M-1}\frac{1-x^{H+j}}{1-x^{j+1}}. \end{aligned}
+\end{equation}
+
+Here $V(x)$ denotes a Hilbert series. Use $C_\Gamma(x)$ for the series of $\mathcal C_\Gamma$. In $\mathcal A[T]$ take $\deg T=1$ and $\partial=d/dT$. Define
+
+\begin{equation}
+\begin{aligned} I(s)&=\{f:fZ^{s/M}\in\mathcal A[T]\},\quad J=I(q+M)\cap I(q+H),\\ Q_1&=J/\partial I(q),\qquad E=\mathcal A[T]/J,\\ B_r&=\mathcal A[T]/I(F-1-M-rH)\quad(1\le r\le p). \end{aligned}
+\end{equation}
+
+The first differentiation problem asks for each weight of $Q_1$. Its solution also determines the simultaneous quotient series in (2). Use the rectangle polynomial $G_{h,r}=\prod_{i=1}^r(1-x^{h+i})/(1-x^i)$. The prediction for $M>2p$ is $Q_1(x)=D_p(x)$, with [1, (7)--(8)]
+
+\begin{equation}
+\begin{aligned}D_p(x)&=(x^{2p+2}+x^{2p+4})\sum_{j=0}^{p-1}x^{4j}G_{H-2,p-1-j},\\ \deg D_p&=\max\{6p,(p-1)H+6\}.\end{aligned}
+\end{equation}
+
+\cont{Two consequences of the length formula}
+
+Set $n=H-1$, $c=M/H$ and $a=1/c$. Write $G$ for the image of $\mathcal A$ in $B_p$ and $W$ for the kernel of differentiation $B_p\to E$. From [1, (5)--(6)] we use
+
+\begin{equation}
+\begin{aligned} B_r(x)&=(1+x^M)G_{H,r}+\sum_{i=r+1}^{M-1}x^iG_{n,r},\\ E(x)&=B_{p-1}(x)+x^{2p}G_{H-2,p},\qquad W(x)=B_p(x)-xE(x).\end{aligned}
+\end{equation}
+
+\begin{equation}
+xQ_1(x)=W(x)-G(x),\qquad x^FC_\Gamma(x^{-1})=\mathcal A(x)-G(x).
+\end{equation}
+
+Let $L_\Gamma$ count sets of nonnegative integers containing zero and stable under addition by $\Gamma$. By [4, Theorems 1 and 3], $\epsilon_\Gamma=\dim\mathcal C_\Gamma-L_\Gamma$ is nonnegative and vanishes exactly for flatness of the deformation there. The equations are the coefficients of $(Z(T)P_d(T-Ms)-P_d(T)Z(T-ds))/s$ for monic $P_d$ of degrees $d=H,q$, divided before setting $s=0$.
+
+\begin{equation}
+\begin{gathered}\beta=\binom{H+p-2}{p},\qquad\gamma=\binom{H+p-2}{p-1},\\ \dim Q_1=2\gamma+\mathfrak r+\epsilon_\Gamma,\qquad D_p(1)=2\gamma.\end{gathered}
+\end{equation}
+
+Here $\mathfrak r\ge0$ is the correction of [4, (33)], zero exactly for $M>2p$. Thus a coefficientwise upper bound $Q_1(x)\preceq D_p(x)$ gives equality and flatness. Equality determines $C_\Gamma(x)$ by (5)--(6).
+
+\begin{theorem}
+For every admissible triple with $M\ge2p$,
+
+\begin{equation}
+[x^w]Q_1(x)=[x^w]D_p(x)\qquad(0\le w\le M+2p+3).
+\end{equation}
+
+If $M\ge p(\max(H,6)-2)-1$, the equality holds in all weights and the deformation is flat. At $M=2p$ the first difference is one in weight $4p+4$.
+
+\end{theorem}
+
+\cont{Coordinates for a single tail}
+
+Use signed elementary coefficients throughout. In the symmetric ring on $p$ variables $u_i$, put $F_{-1}=0$. Adjoin a variable $v$ of weight one and define
+
+\begin{equation}
+\begin{aligned} U(z)&=\prod_{i=1}^p(1-u_i z),\qquad F_j=[z^j]U(z)^a,\\ R(z)&=U(z)^a(1-vz),\quad R_j=F_j-vF_{j-1},\quad b(z)=R(z)^c.\end{aligned}
+\end{equation}
+
+Let $\overline B_p$ be the algebra generated by all $R_j$ modulo the ideal generated there by the $R_j$ with $j>H$. Killing also $[z^j]b$ for $j>M$ gives $B_p$ [1, Section 3]. For $r=p-1$ use the analogous definitions on $r$ nodes. In the following formulas take $A_{h,p}$ to be the symmetric ring modulo $(F_j:j>h)$.
+
+By [1, Theorem 1], evaluation at $v=0$ and reduction on the branch with variable $v$ give a joint injection. Write $\overline G$ for the image of centered symmetric polynomials in $H$ roots with signed coefficients $R_1,\ldots,R_H$. Centering subtracts their mean. Its further image is $G$.
+
+\begin{equation}
+\begin{aligned} \overline B_p&\hookrightarrow A_{H,p}\oplus A_{n,p}[v],\qquad A_{h,p}(x)=G_{h,p},\\ \overline B_r(x)&=G_{H,r}+\frac{x^{r+1}}{1-x}G_{n,r},\\ \overline W(x)&=\overline B_p(x)-x\overline B_{p-1}(x)-x^{2p+1}G_{H-2,p},\\ xQ_1(x)&\preceq\overline W(x)-\overline G(x).\end{aligned}
+\end{equation}
+
+The last two lines come from [1, (20)--(23)], where $\overline W$ is the corresponding kernel before the second tail. Above weight $pH$ the map $v=1$ to $A_{n,p}$ is an isomorphism on each weight of $\overline B_p$.
+
+\cont{Where the obstruction can occur}
+
+Define $R^*_r=G_{H,r}-xG_{H,r-1}$ for $r\ge1$. This counts monomials of length at most $r$ in variables of weights $2,\ldots,H$, by excluding a part of size one. The following series isolate two different counts.
+
+\begin{equation}
+\begin{aligned}\Phi(x)&=\overline W(x)-xD_p(x)\\ &=\frac{1+x^3}{1-x^2}[y^p]\frac{1}{(1-y)(1-yx^6)\prod_{j=4}^H(1-yx^j)},\\ B^\circ(x)&=\overline W(x)-W(x)=\frac{x^{M+1}}{1-x}(R^*_p-x^{H-1}R^*_{p-1}).\end{aligned}
+\end{equation}
+
+The first identity is [1, (25)]. The second follows by subtracting (5) from (10), using $G_{n,r}=G_{H,r}-x^HG_{H,r-1}$. Coefficients of series will also be denoted by subscripts.
+
+Theorem 3 will express $\Phi_k-\dim G_k$ by an intersection in a polynomial ring. In small weights the whole ideal component belongs to one of the spaces in this intersection. Its dimension then follows from (2). Finite differences then settle two more weights. Together these give the threshold in Theorem 1 without searching for polynomial minors.
+
+The generic theorem of [1, Theorem 3] is used once, to identify a constant rank by taking arbitrarily large admissible $M$ at a fixed weight. Its finite exceptional set need never be computed. Theorems 4 and 5 use exact finite calculations. The boundary prediction in Section 7 remains conjectural beyond the proved cases.
+
+\sect{The first derivative of a singular pairing}
+
+Use $N$ roots $X_i$ and an indeterminate $t$. Write $T_X(z)=\prod_i(1-X_i z)$, $e_j=[z^j]T_X$ and $g_s(t)=[z^s]T_X^t$. With the transposition $\sigma_{ij}$ use the commuting Dunkl operators [6] and the symmetric form of [3, (14)--(16)].
+
+\begin{equation}
+D_i=\partial_{X_i}-t\sum_{j\ne i}\frac{1-\sigma_{ij}}{X_i-X_j},\qquad \langle P,f\rangle_t=(P(D)f)(0).
+\end{equation}
+
+Multiplication by $X_i$ is adjoint to $D_i$ on either side. Each operator lowers weight by one. It preserves every common upper bound on individual exponents, since in a divided difference both new exponents are strictly below the previous maximum of the pair.
+
+For homogeneous $f$ of degree $s>0$, with $\xi_i$ the $i$th unit vector,
+
+\begin{equation}
+\langle g_s(t),f\rangle_t=b_{N,s}(t)\sum_{i=1}^N f(\xi_i),\qquad b_{N,s}(t)=-t\prod_{h=1}^{s-1}(h-Nt).
+\end{equation}
+
+Indeed $D_iT_X^t=-tzT_X^t/(1-X_i z)$, annihilated by $D_j$ for $j\ne i$ by direct substitution. Thus only pure powers contribute, all with the same coefficient. For $f=(\sum X_i)^s$ the sum of the operators is ordinary total differentiation. Evaluating on the diagonal gives $(-1)^s(Nt)_{\underline s}=Nb_{N,s}$, with falling factorial notation.
+
+In particular for symmetric homogeneous $f,h$ of degrees $k,d$, $r=k-d\ge0$,
+
+\begin{equation}
+\langle h g_r(t), f\rangle_t=B_{N,r}(t)(h(D)f)(\xi_N),\qquad B_{N,r}=\begin{cases}Nb_{N,r}&r>0,\\1&r=0.\end{cases}
+\end{equation}
+
+\cont{A triangular matrix in two families}
+
+Use partitions of $k$ of length at most $N$, in decreasing lexicographic order. Write $m_\mu$ for the sum of distinct monomials with exponent partition $\mu$ and $g_\lambda=\prod_i g_{\lambda_i}$. Consider the square matrix
+
+\begin{equation}
+A_{\lambda\mu}=\langle g_\lambda,m_\mu\rangle_t,\quad A_{\lambda\mu}=0\ \ (\lambda>_{\rm lex}\mu),\quad A_{\lambda\lambda}=\prod_{i=1}^{\ell(\lambda)} B_{N+1-i,\lambda_i}(t).
+\end{equation}
+
+To prove (15), move all factors except the first to the right as operators. If $\lambda_1>\mu_1$, the exponent bound and (13) give zero. Suppose $\lambda_1=\mu_1=s>0$. Taking the coefficient of $X_1^s$ on the right commutes with each $D_j$ for $j>1$ provided the resulting operator uses only the remaining $N-1$ variables.
+
+Indeed the term involving the pair $1,j$ drops the exponent below $s$. Also $D_1$ has zero coefficient there. No later operation restores a lost coefficient, because the other exponents stay at most $s$. Thus in the remaining factors one sets the first operator to zero and restricts all the others.
+
+The coefficient in $m_\mu$ is precisely $m_{\widehat\mu}$, with one largest part removed even when repeated. The axis formula supplies $B_{N,s}$ and leaves the smaller pairing for $\widehat\lambda,\widehat\mu$. Induction, starting from the empty partition, proves both assertions.
+
+\cont{Simple vanishing and the centered ring}
+
+\begin{theorem}
+For $N=H$ at $t=c$ the radical on symmetric polynomials is the ideal $(g_s(c):s>M)$. In every weight the derivative of the form is nondegenerate on this radical. Both statements hold on the translation invariant subring, with the generators centered.
+
+\end{theorem}
+
+By coprimality only the first factor in the diagonal product in (15) can vanish at $c$, and then simply, exactly when $\lambda_1>M$. Let $L$ count those rows. Write $A=CB$ with $C$ the coefficients of the products in the monomial basis and $B$ the Gram matrix in that basis. The ideal lies in the radical by (14). If its dimension here is $s$, the $L$ rows of $C(c)$ in question span at most $s$ dimensions. With $\nu$ denoting order at $c$,
+
+\begin{equation}
+L=\nu\det C+\nu\det B\ \ge\ (L-s)+\dim\ker B(c)\ \ge\ L.
+\end{equation}
+
+Here vanishing order bounds nullity by constant row reduction. Equality gives the radical and $\nu\det B=s$. Split off an invertible block complementary to the radical in a constant adapted basis. Its Schur complement has linear term $(t-c)B'(c)$ restricted to the radical. Order $s$ makes this restriction nonsingular.
+
+Powers of $\sum X_i$ times centered polynomials split the ring orthogonally for every $t$. Indeed the adjoint is $\sum\partial_{X_i}$, giving norm factors $j!H^j$ for power $j$. Projection to power zero sets $e_1=0$ in coefficient coordinates and centers the other coefficients. Project the ideal and restrict the derivative along this orthogonal splitting.
+
+\sect{Evaluation on the marked axis}
+
+For $N=n,H$ define the rectangle in $N$ roots by imposing $g_j(c)=0$ for $j>p$. The first $N$ equations suffice by logarithmic differentiation. At a common zero over an algebraic closure, $T_X^c$ is polynomial. Every root multiplicity of $T_X$ must be divisible by $H$. Even for $N=H$ the only possible nonconstant case would give degree $M>p$ for the power. Hence the equations form a regular sequence, with series $G_{N,p}$ and socle in weight $Np$.
+
+This quotient is $A_{N,p}$ by exchanging $T_X$ and $U=T_X^c$. The two formal substitutions are inverse. The forms $\langle h,-\rangle_c$ with individual exponents of $h$ at most $p$ kill the tail ideal by adjunction, the exponent bound and (13).
+
+For separation, put $E_X=\prod_iX_i$. By [2, (10)], a block of $N$ distinct operators sends $T_X^b$ to $z^NT_X^{b-1}\prod_{i=0}^{N-1}(ic-b)$. This identity also holds for $N=H$. Iteration as in [2, (11)] gives a nonzero polynomial in $b$,
+
+\begin{equation}
+\left\langle E_X^p,[z^{Np}]T_X^b\right\rangle_c=\prod_{j=0}^{p-1}\prod_{i=0}^{N-1}(j+ic-b).
+\end{equation}
+
+Multiply any nonzero class to the top line by complete intersection duality, then move the multiplier across. Symmetrization preserves the bound. Such symmetric tests are spanned by products of at most $p$ elementary coefficients, since their leading partitions are conjugate to the lists of factor sizes and exhaust the partitions with first part at most $p$.
+
+\cont{Restriction of a block of operators}
+
+In $H$ roots write $X=(y_1,\ldots,y_n,v)$. Work at $t=c$. For symmetric $f$ of weight $k$ use the forms
+
+\begin{equation}
+\Lambda_h(f)=(h(D)f)(0,\ldots,0,1),\qquad h=\prod_{i=1}^H e_i^{m_i},\quad \sum m_i\le p,\quad d=\sum i m_i\le k.
+\end{equation}
+
+For $d=k$ these span the tests on $A_{H,p}$. For the other branch of (10) we must detect the class of $f(y,v)$ modulo the rectangle on $y$. Homogeneity fixes the power of $v$ in each inner degree. Thus we need the preceding tests in $n$ roots on each coefficient, evaluated at $v=1$.
+
+Write $D_i^{(n)}$ for the local operators in $y$. For a subset $I$ of the inner indices put $A_I=\prod_{i\in I}D_i f$, allowing also the marked index $H$ when indicated. For $I$ internal we have
+
+\begin{equation}
+\begin{aligned} A_I&=\prod_{i\in I}D_i^{(n)}f,\\ A_{I\cup\{H\}}&=\partial_v A_I-c\sum_{i\in I}\frac{A_I-A_{(I\setminus\{i\})\cup\{H\}}}{v-y_i}.\end{aligned}
+\end{equation}
+
+Indeed the unused indices are interchangeable at every step by permutation covariance. This removes the marked term when applying an unused internal operator, and gives the second identity when applying the marked one.
+
+Recursing in the second line reduces the size of the marked set. Over $K(v)$ all denominators are regular at $y=0$. Thus $e_j(D)$ acts on symmetric input by $e_j(D^{(n)})$ plus terms with fewer than $j$ distinct local operators, regular multipliers and $v$ derivatives.
+
+\cont{From local tests to the full dual}
+
+Each elementary block preserves symmetry in all $H$ variables, so (19) applies successively. Write $D_I^{(n)}=\prod_{i\in I}D_i^{(n)}$. A block of size $j$ has terms $R D_I^{(n)}\partial_v^a$, with $R\in K(v)[[y]]$ and $|I|<j$ except in the local principal part $e_j(D^{(n)})$.
+
+Move $\partial_v$ to the right by the product rule. It commutes with the local operators and differentiates either a regular multiplier or the known power $v^{k-r}$ in $f=\sum_r v^{k-r}f_r(y)$. Evaluation at $v=1$ is regular since the only denominators at $y=0$ are powers of $v$.
+
+Start with the local test $P=1$ for evaluation at $y=0$. For the part $R_b$ of $y$-degree $b$, adjunction moves one block across by
+\[
+ P\longmapsto\Big(\prod_{i\in I} y_i\Big) R_b(D^{(n)})P.
+\]
+Only $b\le\deg P$ can contribute. A nonzero term has degree $\deg P+|I|-b$. By the exponent bound after (12) and the distinct indices in $I$, the individual bound increases by at most one. Intermediate tests need not be symmetric. Symmetrize at the end.
+
+Thus the bound is at most $p$. Only principal parts reach degree $d$, giving $h(y,0)$. All lower tests on $f_r$ with $r<d$ are available by induction from $d=0$. Products in $e_1,\ldots,e_n$ therefore recover every required local test.
+
+Both branches are now detected, and each test factors through their joint image. By (10), the span of (18) is the full dual of $(\overline B_p)_k$ under pullback from $e_j\mapsto R_j$.
+
+\cont{Which tests survive the second tail}
+
+Write $r=k-d$. Call (18) low for $r\le M$ and high otherwise. The low forms kill the second tail by (14) and Theorem 2, because $B_{H,r}(c)\ne0$ and the coefficient of $b$ is represented by $g_j(c)$. We prove that they span the dual of $(B_p)_k$.
+
+Use uncentered coefficients. For $l\ge M+H$ multiply the following identity by a monomial $h$ of weight $k-l$ with at most $p-1$ factors.
+
+\begin{equation}
+l g_l(t)=\sum_{i=1}^H((1+t)i-l)e_i g_{l-i}(t).
+\end{equation}
+
+Pair with $f$ at $t$, divide by $t-c$, then specialize. By (14) every high term gives its axis form times the nonzero derivative of $B_{H,r}$ and the displayed scalar. The only low term possible has $l=M+H$, $i=H$. Its scalar contains $H(t-c)$, so its contribution stays low.
+
+The left coefficient is nonzero. Thus we eliminate each such index in favor of strictly smaller $r$. Modulo the low span the remaining count has generating series
+
+\begin{equation}
+\frac{x^{M+1}}{1-x}\left(G_{H,p}-x^{H-1}G_{H,p-1}\right)=\overline B_p(x)-B_p(x).
+\end{equation}
+
+Indeed monomials in $e_1,\ldots,e_H$ of length at most $p$ have series $G_{H,p}$. Subtract the eliminated indices and use (5), (10). Since all forms span the larger dual, the low span has at least the required dimension, proving equality.
+
+\sect{An intersection in coefficient space}
+
+From now on let $P=K[e_2,\ldots,e_H]$ be the centered ring. Use $g_r(t)$ in this ring, setting $e_1=0$ in its coefficient formula. For $m=(m_2,\ldots,m_H)$ nonnegative write $\ell(m)=\sum m_i$ and $w(m)=\sum i m_i$. In $P_k$ form rows
+
+\begin{equation}
+v_m(t)=e^m g_{k-w(m)}(t),\qquad w(m)\le k,\qquad e^m=\prod_{i=2}^H e_i^{m_i}.
+\end{equation}
+
+Use the following three spans at $t=c$, and denote the first with variable parameter by $Y_k(t)$. All spans are over the ground field of the chosen parameter.
+
+\begin{equation}
+\begin{aligned}Y_k&=\Span\{v_m(c):\ell(m)\le p\},\\ S_k&=\Span\{v_m(c):w(m)<k-M\},\\ Z_k&=\Span\{v_m(c):\ell(m)\le p,\ w(m)<k-M\},\\ i_k&=\dim(Y_k\cap S_k),\qquad z_k=\dim Z_k.\end{aligned}
+\end{equation}
+
+\begin{theorem}
+For all admissible triples, including $M\le2p$, the following identities hold.
+
+\begin{equation}
+\begin{aligned}\dim Y_k&=\Phi_k,\quad \dim G_k=\Phi_k-i_k,\quad \dim\overline G_k=\Phi_k-i_k+z_k,\\ [x^k]\,x(Q_1-D_p)&=i_k-B^\circ_k,\qquad z_k\le B^\circ_k,\\ [x^k](\overline W-\overline G-xD_p)&=i_k-z_k\ge0.\end{aligned}
+\end{equation}
+
+\end{theorem}
+
+The span of the common rows need not be assumed to equal the intersection. Their difference is the entire discrepancy before imposing the second tail.
+
+\cont{Interpolation on a weighted grid}
+
+Index columns by $d$ with $w(d)=k$. For $d\ge m$ componentwise the entry of (22) is $(t)_{\underline{\ell(d)-\ell(m)}}/(d-m)!$, with multi-index factorials. Otherwise it is zero. For nonintegral $t$, multiply column $d$ by $d!/(t)_{\underline{\ell(d)-p}}$, extending negative falling factorials by $(t)_{\underline{-b}}=1/\prod_{j=1}^b(t+j)$. For $\ell(m)\le p$ the entries become
+
+\begin{equation}
+\prod_{i=2}^H(d_i)_{\underline{m_i}}\prod_{j=\ell(m)+1}^p(t-\ell(d)+j).
+\end{equation}
+
+These polynomials for $\ell(m)\le p$ form a basis of all polynomials of ordinary degree at most $p$. Indeed evaluation at all tuples with $\ell(d)\le p$, temporarily ignoring weight, gives a triangular matrix by increasing length with nonzero diagonal. Rows with $w(m)>k$ vanish on the actual grid. Hence the rank of $Y_k(t)$ is independent of nonintegral $t$.
+
+Here is an explicit set of $\Phi_k$ interpolation points. Take the columns satisfying
+
+\begin{equation}
+\lfloor d_3/2\rfloor+\sum_{i=4}^H d_i\le p.
+\end{equation}
+
+The count is (11). Group by $u=(d_4,\ldots,d_H)$ in increasing length. Within each group $d_3$ has fixed parity and at most $p-\ell(u)+1$ values, and determines $d_2$. Use $\prod_{i\ge4}(d_i)_{\underline{u_i}}$ times successive powers of $d_3$ starting at zero, one per point in the group. These have degree at most $p$ and give a block triangular matrix with invertible Vandermonde blocks up to nonzero factors.
+
+\cont{Exact rank and the divided forms}
+
+For the upper bound choose an arbitrarily large admissible $M'>k,2p$ with $p,H$ fixed, outside the finite set of [1, Theorem 3]. Such integers exist in the progression $1$ modulo $H$. There are no high forms in weight $k$ for this choice. The centered Gram matrix is invertible there by Theorem 2. By (14) the rank on centered inputs is $\dim Y_k(M'/H)$, since projection simply drops products involving $e_1$.
+
+By Section 3 this is the dimension of the centered image. It equals $\Phi_k$ by (6), (11) and the generic formula, since $B^\circ_k=0$ for this choice. Constancy from (25) proves the first equality of (24), also over $K(t)$. This uses no bound on the exceptional integers.
+
+Return to $M$. By Theorem 2, $S_k$ is the radical. The low forms restricted to $P_k$ span the Gram image of $Y_k$, since the high rows have zero Gram image. Thus $\dim G_k=\Phi_k-i_k$. For a high row divide the pairing before specializing. By (14) its axis form on $P_k$, up to a nonzero scalar, is
+
+\begin{equation}
+f\longmapsto\left.\frac{\langle v_m(t),f\rangle_t}{t-c}\right|_{t=c}=\langle v'_m(c),f\rangle_c+\langle v_m(c),f\rangle'_c.
+\end{equation}
+
+The prime on the pairing differentiates the form alone. Terms involving $e_1$ vanish identically after projection. On $S_k$ only the second term remains. By Theorem 2 the rank there is exactly $z_k$.
+
+\cont{Why no further dimensions appear}
+
+Take any constant combination of the divided forms (27) vanishing on $S_k$, with corresponding combination $v(t)$ of high rows. Nondegeneracy on $S_k$ gives $v(c)=0$. Since the rank is constant, select a row basis of $Y_k(t)$ with a minor nonzero at $c$. Cramer's rule in those columns expresses $v(t)$ in this basis with coefficients regular at $c$ and zero there. Consequently
+
+\begin{equation}
+v'(c)\in Y_k,\qquad \left.\frac{\langle v(t),-\rangle_t}{t-c}\right|_{t=c}=\langle v'(c),-\rangle_c.
+\end{equation}
+
+This lies in the low span. All low forms already vanish on $S_k$. Therefore restriction to $S_k$ identifies the quotient of the full span by the low span with a space of dimension $z_k$. This proves the centered dimensions in (24). Substituting in (6) and (11) gives both discrepancies. The inequality $z_k\le B^\circ_k$ follows from (10).
+
+For instance at $(p,H,M,k)=(4,9,8,21)$ the respective dimensions of $Y_k,S_k,Z_k,Y_k\cap S_k$ are $109,65,63,64$. The cutoff $B^\circ_k$ is $63$. This gives one extra dimension at weight $20$ of $Q_1$. The ranks in \texttt{results/grid209.log} give $\dim(Y_k+S_k)=110$, so $109+65-110=64$.
+
+The exact test for $Q_1=D_p$ is $i_k=B^\circ_k$ for every $k$. It suffices to check through $1+2p(H-1)$ by [1, Theorem 4] and (4). No choice of a particular determinant enters this criterion.
+
+\sect{Proof of the explicit range}
+
+Assume $M\ge2p$. Up to $k=M+2p+2$ every multiplier in $S_k$ has weight at most $2p+1$. Each factor has weight at least two. Hence
+
+\begin{equation}
+S_k=Z_k\subseteq Y_k,\qquad i_k=z_k=\dim S_k.
+\end{equation}
+
+To compute this dimension, $P/(g_j(c):j>M)$ is $\mathcal A$. Indeed $1+\sum_{i=2}^He_i z^i$ and the reversed $Z$ are related by inverse powers $c$ and $a$, with both tails imposed. By (2), canceling the factors of the Gaussian polynomial equivalently gives
+
+\begin{equation}
+\sum_{k\ge0}\dim S_k\,x^k=\frac{1-\prod_{j=1}^{H-1}(1-x^{M+j})}{\prod_{j=2}^H(1-x^j)}.
+\end{equation}
+
+The first pair in the numerator occurs at $2M+3>M+2p+2$. Thus through our cutoff this is the series
+
+\begin{equation}
+\frac{x^{M+1}}{1-x}\cdot\frac{1-x^{H-1}}{\prod_{j=2}^H(1-x^j)}.
+\end{equation}
+
+After removing $x^{M+1}$ we need degrees only through $2p+1$. Replacing the first unrestricted product of inverse factors by $R^*_p$ first changes degree $2p+2$. For the term shifted by $H-1$, replacement by $R^*_{p-1}$ first changes degree $H-1+2p$. Both changes lie outside the range. This proves $i_k=z_k=B^\circ_k$ by (11), giving (8) through $M+2p+1$.
+
+\cont{The next two weights}
+
+The case $H=4$ is already settled by [1, Theorem 4]. Take $H\ge5$ and set $N=p+1$ in the rest of this section. Consider $k=M+2p+3$ and $M+2p+4$. The rows of $S_k$ outside the defining list of $Z_k$ have multipliers $e_2^N$ at the first weight and $e_2^N,e_2^{N-1}e_3$ at the second. Let their number be $b=1,2$, respectively.
+
+Write $u=k-4N$. Comparing (30) with (11) gives
+
+\begin{equation}
+\dim S_k-B^\circ_k=b-\mathbf1_{\{k\ge2M+3\}}.
+\end{equation}
+
+Indeed truncation of the first product in (31) omits the $b$ multipliers. The shifted truncation starts at relative degree $H-1+2p>2p+3$. Pairs in (30) can contribute only at $2M+3,2M+4$, one each since weight one is absent. There are no triple terms here.
+
+When the indicator is one, commuting two high coefficients gives a relation modulo $Z_k$. For $M=2p$ use $g_{M+1}g_{M+j}$ with $j=2,3$ respectively. The multiplier $g_{M+1}$ has length at most $p$, while $g_{M+j}$ has just one term of length $N$, with nonzero coefficient. For $M=2p+1$ only the second weight needs a relation. Use $g_{M+1}g_{M+2}$, whose two multipliers each have a different single term of length $N$. All coefficients mentioned are nonzero by $c\notin\mathbb Z$.
+
+Thus $\dim(S_k/Z_k)\le\dim S_k-B^\circ_k$. It suffices to attain this bound modulo $Y_k$, since then $i_k=z_k=B^\circ_k$.
+
+\cont{Finite differences on the grid}
+
+Apply the column scaling of (25). The two extra rows, when present, become $A/\delta,B/\delta$, where
+
+\begin{equation}
+A=(d_2)_{\underline N},\quad B=d_3(d_2)_{\underline{N-1}},\qquad \delta=c+N-\ell(d).
+\end{equation}
+
+For $u=-1$ the required rank is zero. For $u\ge0$ form $N$ independent binary choices of parts. Use $N-b'$ blocks choosing $(4)$ or $(2,2)$ and $b'$ choosing $(5)$ or $(2,3)$. Add $s$ fixed twos and $r$ fixed threes with $2s+3r+b'=u$. All points have weight $k$. Take the alternating sum over the choices, with sign $(-1)^j$ when $j$ blocks split. This kills every polynomial of degree below $N$, since the coordinates are affine in the bits.
+
+Put $x_0=c-s-r$. Given $j$ splits, let $l$ be the number of split fives. For either numerator $P=A,B$ take the mean $P_*(j)$ over all $j$-subsets. Then
+
+\begin{equation}
+d_2=s+2j-l,\quad d_3=r+l,\quad \delta=x_0-j,\quad \mathbb E[(l)_{\underline h}]=\frac{(b')_{\underline h}(j)_{\underline h}}{(N)_{\underline h}}\quad(0\le h\le N).
+\end{equation}
+
+The last identity counts ordered marked selections. Thus $P_*$ has degree at most $N$. Subtracting $P_*(x_0)$ in the numerator leaves a polynomial quotient of degree below $N$. Partial fractions give
+
+\begin{equation}
+\sum_{j=0}^N(-1)^j\binom Nj\frac{P_*(j)}{x_0-j}=\frac{(-1)^N N!\,P_*(x_0)}{\prod_{j=0}^N(x_0-j)}.
+\end{equation}
+
+The scalar is nonzero, so we use the vector $(A_*(x_0),B_*(x_0))$ as our test.
+
+\cont{Separating the remaining rows}
+
+For $u=0$ or $u\ge2$ use $b'=0$ and write $u=2s+3r$. Then $A_*=(s+2x_0)_{\underline N}\ne0$ at $x_0$ since $2c$ is nonintegral. For $u=1$ take $b'=1,s=r=0$. The mean at $c$ is $c(2c-1)_{\underline{N-1}}\ne0$. This suffices for the first weight and for the second when $u=0,1$.
+
+For the second weight with odd $u\ge3$, put $u=3+2s$. Use $(b',s_{\rm fixed},r)=(0,s,1),(1,s+1,0)$. Set $y=c-s-1$, $D=s+2y$. After removing $(D)_{\underline{N-1}}$ the vectors are
+
+\begin{equation}
+(D-N+1,1),\qquad (c,y/N).
+\end{equation}
+
+Indeed the second test uses mean $\mathbb E[l]=y/N$ and $D+1-y=c$. The determinant is $(y+c)(y-N)/N$, nonzero by nonintegrality of $2c$ and $c$.
+
+For even $u\ge2$, put $u=2+2s$. Use $(0,s+1,0)$ and $(2,s,0)$. The first test is nonzero on $A$ and vanishes on $B$. For the second set $y=c-s$, $D=s+2y$. Its value on $B$ is
+
+\begin{equation}
+\begin{aligned}B_*(y)&=\frac{2y}{N}(D-1)_{\underline{N-1}}-\frac{2y(y-1)}{N}(D-2)_{\underline{N-2}}\\ &=\frac{2yc}{N}(D-2)_{\underline{N-2}}\ne0.\end{aligned}
+\end{equation}
+
+To obtain (37), when $l=1,2$ write $(D-l)_{\underline{N-1}}$ as $(D-1)_{\underline{N-1}}-(l-1)(N-1)(D-2)_{\underline{N-2}}$. Multiply by $l$ and use the first two factorial moments in (34), first with variable $j$ and then at $y$. This proves the required rank in (32), hence (8).
+
+\cont{Closing the two parities}
+
+Put $K_0=p\max(H,6)+2$. Suppose
+
+\begin{equation}
+M\ge p(\max(H,6)-2)-1,\qquad\text{equivalently}\quad M+2p+4\ge K_0+1.
+\end{equation}
+
+For $k\ge K_0$ we have $\Phi_k=\beta$. Indeed the polynomial counted by the extraction in (11) has degree at most $K_0-2$ and counts $\beta$ monomials. Every remaining weight of at least two has exactly one expression $2b+3e$, $b\ge0$ and $e=0,1$. Also $[x^k]xD_p=0$ by (4).
+
+By (24) and the two preceding rank arguments, the centered image with one tail has dimension $\beta$ at $K_0,K_0+1$. Both exceed $pH$. Under evaluation at $v=1$ the centered quadratic coefficient has constant term $-(H-1)/(2H)$ and is a unit in the finite graded algebra $A_{n,p}$. Multiplication therefore preserves independence on raising weight by two. Since $\overline W_k$ already has dimension $\beta$ here, equality propagates in each parity.
+
+In smaller weights the same arguments give the one-tail equality in (24). Thus $xQ_1\preceq\overline W-\overline G=xD_p$ by (10). Now (7) proves Theorem 1. For fixed $p,H$, all remaining admissible integers in the conjectured range satisfy
+
+\begin{equation}
+2p<M\le p(\max(H,6)-2)-2.
+\end{equation}
+
+The interval is sufficient for a finite test. Its endpoints are not claimed optimal. In particular [1, Theorem 4] already settles $H=4$.
+
+\cont{The first boundary coefficient is forced}
+
+We can determine the first discrepancy for every admissible $M=2p$. Put $N=p+1$ and $k=4p+5=4N+1$. Then
+
+\begin{equation}
+[x^{4p+4}](Q_1-D_p)=1.
+\end{equation}
+
+Indeed the multipliers defining $S_k$ beyond the list of $Z_k$ are
+
+\begin{equation}
+e_2^N,\quad e_2^{N-1}e_3,\quad e_2^{N-2}e_3^2,\quad e_2^{N-1}e_4,\quad e_2^{N+1}.
+\end{equation}
+
+Thus the first truncation in (31) omits five terms. The shifted truncation contributes nothing since $H\ge7$. In (30) the pairs with offsets $(1,2),(1,4),(2,3)$ contribute one each, the first using a multiplier of weight two. The pair $(1,3)$ would require weight one. Hence $\dim S_k-B^\circ_k=5-3=2$.
+
+The last row in this list reduces to the others modulo $Z_k$ by expanding $g_{M+1}g_{M+4}$ in both orders. The coefficient of $e_2^{N+1}$ in $g_{M+4}$ is nonzero. After (25), multiplication by the nowhere zero $\delta$ in (33) puts all remaining rows in polynomial degree at most $N$, including the image of $Y_k$.
+
+By (25)--(26) and the constant rank argument with cutoff $N$, the dimension increases by just one from degree $p$ to $N$. Indeed $N$ counted factors at weight $4N+1$ require one five and $N-1$ fours. The test $u=1$ above detects the first extra row. Thus $\dim S_k-i_k=1$, and (24) proves the assertion. By (8) all earlier differences vanish.
+
+\sect{Twenty further pairs}
+
+\begin{theorem}
+For each pair in the following table the formula $Q_1(x)=D_p(x)$ and flatness hold for every admissible $M>2p$.
+
+\end{theorem}
+
+The columns $N$ and $T$ count admissible integers in (39) extended by two at the upper end, and ranks tested. Each range of heights is inclusive.
+
+\begin{equation}
+\begin{array}{c|c|rr}p&H&N&T\\ \hline 3&9,10,11,12,13,14&82&164\\4&7,8,9,10&42&84\\5&6,7,8&26&52\\6&5,6&9&18\\7&5,6&11&22\\8&5&8&16\\9&5&9&18\\10&5&10&20\end{array}
+\end{equation}
+
+Of the $197$ triples, $172$ remain after Theorem 1. We include the other $25$ as checks. For use in $A_{n,p}$ set $v=1$ in (9). Translate the reversed polynomial by the mean of the roots, obtaining
+
+\begin{equation}
+C_j=\sum_{i=0}^j\binom{H-i}{j-i}(-R_1/H)^{j-i}R_i,\qquad 2\le j\le H.
+\end{equation}
+
+Compute the rank of the products $\prod C_i^{d_i}$ satisfying (26) and $w(d)=k$ in each of $k=K_0,K_0+1$. All $394$ ranks equal $\beta$. By [1, Theorem 2] this suffices for the full series and flatness. That test uses the specified lists to guarantee independence also in smaller weights, including any beyond (8).
+
+\cont{Certification of the ranks}
+
+The program ranks209.py works modulo $65521$. It builds the rectangle by increasing weight. For $p\le n$ use the coefficients $u'_i$ of $U$ and compute the new relation at weight $w>n$ through $n+p$ by
+
+\begin{equation}
+wF_w=\sum_{i=1}^{\min(w,p)}((1+a)i-w)u'_i F_{w-i}.
+\end{equation}
+
+For $p>n$ use $U^a$ as the input polynomial of degree at most $n$, exchanging the two sizes and using $c$ in place of $a$. These substitutions are inverse in characteristic zero. The finite calculations require only degrees through $np\le40$ in the rectangle, with all denominators units modulo the prime.
+
+At weight $w$ start with one copy of each preceding basis of weight $w-i$ multiplied by its generator of weight $i$. Impose both orders of multiplication on every basis in weight $w-i-j$, and add the new relation. These rows suffice by induction. In the free ring two choices of last factor of a monomial differ by such a commutation. Any earlier relation times a positive weight multiplier already vanishes by removing a last factor from the multiplier.
+
+All reduced dimensions equal the coefficients of $G_{n,p}$. Thus the modular relation rank agrees with the rational rank in each full monomial presentation. Adjoining the product rows can only give a lower bound on rational rank after reduction, so full independence lifts. Arrays use signed 64-bit residues, with dot products bounded by $15\cdot4096\cdot65521^2<2^{63}$ in absolute value. The final elimination uses exact finite field arithmetic.
+
+\sect{A prediction on the boundary}
+
+For $M=2p$ admissibility implies $p\ge3$ and $H$ odd with $H\ge7$. The length correction in (7) is known [4, (36), (39)]. We propose its distribution by weight. Put
+
+\begin{equation}
+J_p=\{0,2,3,\ldots,p\},\qquad S^+=\sum_{\substack{i,j\in J_p\\i\le j}}x^{i+j},\qquad S^-=\sum_{\substack{i,j\in J_p\\i< j}}x^{i+j}.
+\end{equation}
+
+\panel{Conjecture. For every admissible triple with $M=2p$, $Q_1=D_p+\Delta_{p,H}$ with the following correction.}
+
+\begin{equation}
+\Delta_{p,H}=x^{4p+4}S^+\frac{1-x^{H-5}}{1-x^2}+x^{4p+3}S^-\frac{1-x^{H-3}}{1-x^2}.
+\end{equation}
+
+Let $V$ have one basis vector in each degree in $J_p$. Shift degrees up by $4p+3$ in $V\otimes V\otimes K[t]/(t^{H-4})$ with $\deg t=1$. Formula (46) counts the negative eigenspace of the ordinary swap on the two factors combined with $t\mapsto-t$. Odd powers select symmetric tensors and even powers select alternating tensors. We have no general map identifying this space with a correction in the quotient.
+
+\begin{equation}
+\begin{aligned}\Delta_{p,H}(1)&=\binom{p+1}2\frac{H-5}2+\binom p2\frac{H-3}2=\frac{p(p(H-4)-1)}2=\mathfrak r,\\ \min\deg\Delta_{p,H}&=4p+4,\qquad\deg\Delta_{p,H}=H+6p-3.\end{aligned}
+\end{equation}
+
+The end coefficients are one and two. The first term agrees with the general result of Section 5. By (7), the conjecture would imply flatness.
+
+\cont{Agreement with nine intervals and eight cases}
+
+For $p=3$ the numerator of (46) over $1-x^2$ is $\sum_i(x^{\alpha_i}-x^{H+\eta_i})$ with
+
+\begin{equation}
+\begin{aligned}\alpha&=(16,18,18,20,20,22,17,19,21),\\ \eta&=(11,13,15,15,17,17,14,14,16).\end{aligned}
+\end{equation}
+
+Indeed $S^+=1+x^2+x^3+x^4+x^5+x^6$ and $S^-=x^2+x^3+x^5$. Expansion gives the two multisets in (48) exactly. This recovers the prediction [5, (27)] for all admissible heights as a polynomial identity between proposals.
+
+\begin{theorem}
+For $M=2p$ in each row below, (46) gives the exact difference $Q_1-D_p$ and the deformation is flat.
+
+\end{theorem}
+
+The last column is the degree of $Q_1$, which can exceed the degree of the correction. The sum of the eight lengths is $17101$.
+
+\begin{equation}
+\begin{array}{rrrr|rrrr}p&H&M&q& L_\Gamma&\mathfrak r&\dim Q_1&\deg Q_1\\ \hline 3&13&6&14&466&39&221&32\\3&17&6&22&2151&57&363&40\\4&9&8&11&313&38&368&33\\4&11&8&17&1458&54&626&39\\4&13&8&23&4755&70&980&45\\5&9&10&16&1457&60&1050&42\\8&7&16&17&2171&92&3524&55\\9&7&18&20&4330&117&6123&62\end{array}
+\end{equation}
+
+For instance $p=3$, $H=13$ gives $q=14$ and correction length $39$. The highest corrected weight is $28$, while $D_3$ ends in weight $32$.
+
+\cont{Proof by a simultaneous quotient}
+
+The program boundary209.py computes (2) directly. Take the smaller of $M,H$ as base degree $m$ with centered monic polynomial $W_0$. This exchange uses inverse powers as in (30), and the power of degree $q$ is unchanged by composition. For each other degree $d$ impose on a monic polynomial $P_d$ of degree $d$ the identity
+
+\begin{equation}
+d W_0'P_d-m W_0 P_d'=0.
+\end{equation}
+
+In characteristic zero formal division shows the ratio $P_d/W_0^{d/m}$ has zero derivative and leading term one, hence equals one. At weight $w=1,\ldots,d$ the coefficient of the next unknown is $mw$, invertible also modulo $65521$. Substitution leaves the relations through weight $d+m-1$.
+
+Use multiplication by the coefficients of $W_0$ as in Section 6, merging identical monomials before imposing commutation. After $m$ consecutive zero components, all higher components vanish since generator weights are at most $m$. At each weight reduction modulo the prime gives an upper bound on the rational dimension, by reducing the rational presentation over the local integers at that prime.
+
+In all eight computations the sum of these upper bounds equals the lower bound from [4, (36)],
+
+\begin{equation}
+L_\Gamma=\frac{1}{M+H}\binom{M+H}{M}-M\beta+H\gamma+\mathfrak r.
+\end{equation}
+
+Equality forces every coefficient and flatness. Equations (5)--(6) recover $Q_1$ from the resulting series. The program subtracts (4) and checks (46) coefficient by coefficient. This proves Theorem 5.
+
+\sect{Checks and remaining questions}
+
+The proofs of Theorems 1--3 use no tables of computed ranks. Two further programs test parts of those proofs by methods distinct from the proof computations of Sections 6 and 7.
+
+The program gram209.py applies (12) on monomials for $H=3,4,5$ and $0\le k\le12$. It checks $454$ diagonal entries and $4851$ zeros in (15). For $2\le M\le12$ coprime to $H$, including cases outside (1), it tests $273$ specializations. For the Gram matrix $B$ the two nullities below agree with the dimension predicted by the uncentered tail ideal.
+
+\begin{equation}
+\dim\ker B(c)=\dim\ker\begin{pmatrix}B(c)&0\\ B'(c)&B(c)\end{pmatrix}.
+\end{equation}
+
+The program grid209.py clears the factorial and parameter denominators of (22) and computes rational ranks for $Y_k,S_k,Z_k$ and $Y_k+S_k$. In eight profiles it tests $184$ nonempty weights. In the boundary profiles $(4,9,8)$ and $(3,13,6)$ the sums of $i_k-B^\circ_k$ through $k=24$ and $20$ are eight and seven. The other six partial sums are zero. Only the listed weights are tested here.
+
+The same code evaluates the signed sums over the rationals for the two weights of (32) at $921$ admissible triples with $2\le p\le12$, $5\le H\le16$, $2p\le M\le2p+12$. Among $1842$ cases, $33$ require rank zero. All $515$ odd and $286$ even tests requiring two independent rows agree with (36)--(37). The first boundary test also succeeds for all $33$ boundary triples.
+
+The central question is whether $i_k=B^\circ_k$ throughout (39). One can study the image of $S_k$ modulo the polynomial evaluations of degree at most $p$ in (25). At the boundary the analogous target is $i_k=B^\circ_k+[x^{k-1}]\Delta_{p,H}$. Neither identity is established in general. A separate question is whether a natural map realizes the eigenspace of Section 7.
+
+\cont{References and reproduction}
+\begingroup\small\raggedright\linespread{1.16}\selectfont\setlength\parskip{7pt}
+{\hangindent=19pt\noindent\makebox[19pt][l]{\key{[1]}}Okino, K. (2027). Generative Structural Theory v3.208 — First Differentiation at Mixed Gaps: A Generic Formula and Two Rank Tests. SD Lab LLC. \bref{10.5281/zenodo.25836817}\par}
+{\hangindent=19pt\noindent\makebox[19pt][l]{\key{[2]}}Okino, K. (2027). Generative Structural Theory v3.200 — Rectangular Power Series and the Top Weight of a Differentiation Cokernel. SD Lab LLC. \bref{10.5281/zenodo.25788270}\par}
+{\hangindent=19pt\noindent\makebox[19pt][l]{\key{[3]}}Okino, K. (2026). Generative Structural Theory v3.184 — Exact Minimum Degrees of Monic Recurrences at Semigroup Gaps and Recovery of Five Binary Forms. SD Lab LLC. \bref{10.5281/zenodo.25741540}\par}
+{\hangindent=19pt\noindent\makebox[19pt][l]{\key{[4]}}Okino, K. (2027). Generative Structural Theory v3.205 — Stable Sets, Polynomial Deformations and a Boundary Correction for First Differentiation. SD Lab LLC. \bref{10.5281/zenodo.25820738}\par}
+{\hangindent=19pt\noindent\makebox[19pt][l]{\key{[5]}}Okino, K. (2027). Generative Structural Theory v3.207 — Exact Loss for Non-Arf Semigroups and a Finite Test for First Differentiation. SD Lab LLC. \bref{10.5281/zenodo.25830674}\par}
+{\hangindent=19pt\noindent\makebox[19pt][l]{\key{[6]}}Dunkl, C. F. (1989). Differential-difference operators associated to reflection groups. Transactions of the American Mathematical Society 311(1), 167–183.\\\href{https://doi.org/10.1090/S0002-9947-1989-0951883-8}{\texttt{https://doi.org/10.1090/S0002-9947-1989-0951883-8}}\par}
+\endgroup
+\subhead{Reproduction}
+Use Python 3.12 and the pinned packages in README.md. In a clean extraction run
+
+\begin{verbatim}
+sha256sum -c SHA256SUMS.txt
+python -B code/replay.py --full
+\end{verbatim}
+The runner checks eight transcripts and the file inventory. The proofs use ranks209.py and boundary209.py. Two further checks recompute all 394 ranks modulo $32003$ and compare (24) with (5)--(6) in selected weights, including three triples with $M<2p$.
+
+\href{https://github.com/Koji-Okino/GST-V3}{\texttt{https://github.com/Koji-Okino/GST-V3}}
+\end{document}
