@@ -1,0 +1,1491 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=29mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{colortbl}
+\usepackage[protrusion=false]{microtype}
+\usepackage{amsthm,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.216 — Rank Preservation in All Weights at Admissible Heights and Explicit Block Lifts},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25865578},pdfkeywords={Numerical semigroups, Hilbert series, Jack symmetric functions, Weighted moments, Symmetric polynomials, Polynomial interpolation}}
+% Preserve large parentheses when the PDF is copied as text.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{ceilingleftbigg}{2308}
+\pdfglyphtounicode{ceilingrightbigg}{2309}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pdfglyphtounicode{vextendsingle}{23D0}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.216}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 2 January 2027\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{7pt}\setlength\emergencystretch{3em}\linespread{1.26}\raggedbottom\renewcommand{\arraystretch}{1.22}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{\mbox{DOI #1}}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Res}{\operatorname{res}}
+\hyphenation{dif-fer-en-tial real non-ic non-ics}
+\setcounter{MaxMatrixCols}{13}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\clubpenalty=10000\widowpenalty=10000
+\begin{document}
+\righthyphenmin=3\relax\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax
+% Keep the cases delimiters when copying text.
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{floorleftbigg}{230A}
+\pdfglyphtounicode{floorrightbigg}{230B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\disc}{\operatorname{disc}}
+\pdfglyphtounicode{angbracketleftbigg}{27E8}
+\pdfglyphtounicode{angbracketrightbigg}{27E9}
+\frenchspacing
+\setlength\abovedisplayskip{8pt}\setlength\belowdisplayskip{8pt}
+\setlength\abovedisplayshortskip{7pt}\setlength\belowdisplayshortskip{9pt}
+
+
+
+\newcommand{\Hilb}{\operatorname{Hilb}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\La}{\Lambda}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\tI}{\mathcal I}
+\newcommand{\eJ}{\mathsf P}
+\newcommand{\dJ}{\mathsf Q}
+\newcommand{\prf}{\key{Proof.}\enspace}
+\newcommand{\inc}{\mathbf 1}
+\newcommand{\len}{\ell}
+{\sffamily\bfseries\large\color{sea}Generative Structural Theory v3.216\par}
+\medskip
+{\sffamily\bfseries\fontsize{19}{23}\selectfont\color{ink}\raggedright
+Rank Preservation in All Weights at\\
+Admissible Heights and Explicit Block Lifts\par}
+\medskip
+Koji Okino $\cdot$ SD Lab LLC\quad 2 January 2027\\
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\quad \bref{10.5281/zenodo.25865578}
+
+\subhead{Abstract}
+For mixed indices $(1,p)$ with $p\ge3$ and $M\ge2p$, we prove
+that fixing the split mass at $M/H$ preserves the generic rank of
+centered moment products in every weight at every admissible
+height. By v3.215 the ranks also agree with those in the
+infinite-mass limit. Through series weight $H-1$, the correction
+to the first differentiation cokernel equals the proposed boundary
+series for $M=2p$ and vanishes for $M>2p$.
+
+We first interpolate in the mass of a moving block. At longer
+partition lengths we remove one column of a Jack diagram and
+rescale the remaining coordinates to recover ordinary translation.
+This gives the initial ranks. Filtering by the distance between the
+special positions gives a second proof step. Two polynomial vector
+fields propagate the necessary leading terms by steps of two.
+The initial range covers the one failed step. An explicit rational
+split shows why the last degree of the ideal test is needed.
+
+We also solve the lifting problem for the successive block images
+of symmetric polynomials with a square-zero collision condition.
+A construction using reflected columns works for every block cutoff.
+A signed rational identity then gives a description by symmetrized
+products of fourth powers of Vandermonde determinants.
+
+\subhead{Keywords}
+\begingroup\raggedright Numerical semigroups, Hilbert series, Jack symmetric functions, Weighted moments, Symmetric polynomials, Polynomial interpolation\par\endgroup
+
+\panel{\key{Scope.} The all-weight theorem concerns moments.
+The general cokernel formula for rows above $H$ and flatness at
+the boundary remain open.}
+
+\sect{The specialization problem}
+
+Fix integers $p\ge3$ and $M\ge2p$. Put $D=M-p$. Work over a
+field of characteristic zero. For a parameter $c$ take the masses
+$1,\ldots,1,c,D-c$ at $p+2$ independent positions $X_i$.
+With $a_i$ denoting the masses define
+\begin{equation}
+ \bar X=M^{-1}\sum_i a_iX_i,\qquad P_h=\sum_i a_i(X_i-\bar X)^h .
+\end{equation}
+Write $r_k(c)$ for the dimension of the span of all products of
+the $P_h$, $h\ge2$, of total weight $k$, with $\deg P_h=h$.
+The empty product has weight zero. Let $r_k^*$ denote the rank
+over $\mathbb Q(c)$ for indeterminate $c$. Fixing $c$ can only
+decrease this rank by the minor criterion.
+
+Put $w=1-x$, $W_j=\prod_{i=1}^j(1-x^i)$ with $W_0=1$, and
+$J=\{0,2,3,\ldots,p\}$. Define
+\begin{equation}
+\begin{aligned}
+ U_p&=\sum_{i=0}^p\frac{x^{2i}}{W_i},&
+ \Phi&=\frac{1+x^3}{1-x^2}\sum_{\substack{i,j\ge0\\i+j\le p}}\frac{x^{4i+6j}}{W_i},\\
+ S^+&=\sum_{\substack{i,j\in J\\i\le j}}x^{i+j},&
+ S^-&=\sum_{\substack{i,j\in J\\i<j}}x^{i+j}.
+\end{aligned}
+\end{equation}
+The all-weight result of [1, Theorem 1] is
+\begin{equation}
+ R^*=\sum_{k\ge0}r_k^*x^k
+ =\Phi-\mathbf 1_{\{M=2p\}}x\Pi_{p,\infty},\qquad
+ \Pi_{p,\infty}=\frac{x^{4p+3}(xS^++S^-)}{1-x^2}.
+\end{equation}
+
+We call $(p,M,H)$ admissible when $H$ is a positive integer and
+\begin{equation}
+ \gcd(M,H)=1,\qquad q=(M-p-1)H-2M>\max(M,H).
+\end{equation}
+\begin{theorem}
+For every admissible triple and every $k\ge0$,
+\begin{equation}
+ r_k(M/H)=r_k^* .
+\end{equation}
+\end{theorem}
+
+\subhead{The limiting rank}
+In the notation of [1, Theorem 6 and (67)], take raw moments
+$R_0=M$ and $R_i=\sum_{j=1}^p X_j^i+\mathbf1_{\{i=1\}}v$ for $i\ge1$,
+with $v$ independent. Center by the mean $R_1/M$ and write
+$r_k^0$ for the product rank over $\mathbb Q$. These raw moments
+arise by putting $c=1/\varepsilon$ at position $\varepsilon v$
+and $D-c$ at zero, then taking $\varepsilon=0$. The cited theorem
+gives $r_k^*=r_k^0$. Thus (5) yields $r_k(M/H)=r_k^*=r_k^0$.
+
+\cont{An arithmetic criterion}
+
+\begin{theorem}
+Suppose $2c\notin\mathbb Z$. The following statements hold.
+
+\smallskip
+(i) If one of $c,D-c$ lies outside $\mathbb Q_{>0}$, then all
+ranks are generic. Otherwise write $c=A/h$, $D-c=B/h$ in lowest
+terms. For $k\ge0$ we have
+\begin{equation}
+ k<h+\max(A,B)\quad\Longrightarrow\quad r_k(c)=r_k^* .
+\end{equation}
+(ii) If $h+\max(A,B)>2M+3$, equality holds for every $k$. In particular only rational splits satisfying
+\begin{equation}
+ A,B>0,\qquad A+B=Dh,\qquad h+\max(A,B)\le2M+3
+\end{equation}
+can be exceptional under the stated hypothesis.
+\end{theorem}
+
+\key{Proof of Theorem 1 from Theorem 2.}
+Equation (4) implies $H>3M/(D-1)>3$. Thus $2M/H$ is not an
+integer. For $c=M/H$ take $A=M$, $B=DH-M=q+M+H>M$.
+Both fractions have reduced denominator $H$ by coprimality, and
+\begin{equation}
+ B+H=(D+1)H-M>2M+2H>2M+3 .
+\end{equation}
+Apply both parts of Theorem 2.\finish
+
+More generally (7) implies $h\le(4M+6)/(D+2)<8$.
+Thus all reduced denominators at least eight are safe.
+Condition (7) only lists candidates. We make no claim of
+optimality for the arithmetic thresholds.
+
+\panel{\key{Two kinds of rank loss.} Take $p=3,M=6$.
+At $c=3/2$ we have $2c\in\mathbb Z$ and $r_{11}(c)=13<14=r_{11}^*$.
+At $c=4/3$ or $5/3$ we have $2c\notin\mathbb Z$ but
+$h+\max(A,B)=8$. The first drop is $r_{15}(c)=40<41=r_{15}^*$.
+Thus the nonintegrality condition alone does not suffice.
+Neither example comes from an admissible height. Section 8
+gives exact certificates.}
+
+\cont{The correction at a mixed gap}
+
+For admissible parameters we recall [1, (6)--(7)].
+Over a characteristic zero field $K$ form
+\begin{equation}
+\begin{aligned}
+ Z&=T^M+\sum_{i=2}^M z_i T^{M-i},\qquad
+ \mathcal A=K[z_2,\ldots,z_M]/([T^{-i}]Z^{H/M}:i>0),\\
+ I(a)&=\{f\in\mathcal A[T]: fZ^{a/M}\in\mathcal A[T]\},\\
+ Q_1&=(I(q+M)\cap I(q+H))/\partial I(q),\qquad \partial=d/dT .
+\end{aligned}
+\end{equation}
+Powers are expanded at infinity, with weights $1,i$ on $T,z_i$.
+Write $Q_1(x)$ for the Hilbert series. Put
+\begin{equation}
+\begin{aligned}
+ \Delta_p&=Q_1(x)-(x^{2p+2}+x^{2p+4})
+ \sum_{j=0}^{p-1}x^{4j}\frac{W_{H-2+p-1-j}}{W_{H-2}W_{p-1-j}},\\
+ \Pi_{p,H}&=x^{4p+4}S^+\frac{1-x^{H-5}}{1-x^2}
+             +x^{4p+3}S^-\frac{1-x^{H-3}}{1-x^2}.
+\end{aligned}
+\end{equation}
+We use $\Pi_{p,H}$ only at $M=2p$, where $H$ is odd and at least seven.
+
+\begin{theorem}
+Every admissible triple satisfies
+\begin{equation}
+ \Delta_p\equiv
+ \begin{cases}
+ \Pi_{p,H}&M=2p,\\
+ 0&M>2p
+ \end{cases}
+ \pmod{x^H}.
+\end{equation}
+\end{theorem}
+For $H\ge5$, [1, (60)] gives
+\begin{equation}
+ [x^{k-1}]\Delta_p=[x^k]\Phi-r_k(M/H)
+ \qquad(1\le k\le H).
+\end{equation}
+Apply Theorem 1 and (3). At $M=2p$ the omitted terms of
+$\Pi_{p,\infty}$ have degree at least $H$. The only smaller height
+to treat separately is $H=4$, where $M>2p$ and [3, Theorem 4]
+gives the full equality.\finish
+
+In particular at the boundary the parity value
+$(p^2+(-1)^{k+1}p)/2$ is exact for $6p+4\le k\le H$ by the count following
+[1, (62)]. Nothing here extends (12) to $k>H$.
+
+\sect{Two bounds from block evaluations}
+
+Throughout Sections 2--5 assume $2c\notin\mathbb Z$.
+Write $\Lambda=K[L_1,L_2,\ldots]$ for the symmetric function ring,
+with power sums $L_i$ of weight $i$. Set $L_0=M$ for translation.
+Let $D_M$ be the derivation $D_M L_i=iL_{i-1}$ for $i\ge1$.
+Use superscript zero for its kernel on any stable subspace.
+Let $\mathcal I$ be the ideal of functions vanishing on $M$ ordinary
+variables. It is generated by the elementary functions $e_j$ for
+$j>M$, by algebraic independence of the first $M$ elementary
+functions. Translation preserves this ideal.
+
+Let $\rho_{\rm full}$ evaluate $L_i$ at the raw weighted sums
+$R_i=\sum_j a_j X_j^i$ of (1), writing $a=c,b=D-c$ for the
+two special masses. Define
+\begin{equation}
+ \mathcal K=\Lambda^0\cap\ker\rho_{\rm full},\qquad
+ S=(\mathcal K+\mathcal I)/\mathcal I,\qquad \mathcal J^0=\rho_{\rm full}(\mathcal I^0).
+\end{equation}
+Here $S$ is the image of centered relations in ordinary variables.
+The centered power sums of degrees $i\ge2$, together with $L_1$,
+give triangular coordinates. In these coordinates $D_M$ acts
+as $M\partial_{L_1}$. The same splitting holds after passing to
+ordinary variables, by subtracting their mean. Thus the image of
+$\Lambda^0$ there has series $w/W_M$. By taking the quotient first
+by $\mathcal K$ and then by the image of $\mathcal I^0$ we obtain
+\begin{equation}
+ \sum_{k\ge0}r_k(c)x^k=\frac{w}{W_M}-\operatorname{Hilb} S+\operatorname{Hilb}\mathcal J^0 .
+\end{equation}
+
+We will bound $S$ from above and $\mathcal J^0$ from below.
+For $\epsilon=0,1$ put
+\begin{equation}
+ G_\epsilon(m,L)=
+ \sum_{\substack{\lambda\vdash m\\\lambda_1\le L}}
+ \frac{x^{2\sum_{i<j}(\lambda_j+\epsilon(\lambda_i+\lambda_j-L)_+)}}
+ {\prod_i W_{m_i(\lambda)}} .
+\end{equation}
+Here $m_i(\lambda)$ is the multiplicity of $i$, the parts are in
+decreasing order, and $r_+=\max(r,0)$. All series inequalities
+are coefficientwise.
+
+\cont{Moving part of a block}
+
+Take $F\in\mathcal K$ and evaluate its ordinary image on equal-variable
+blocks of sizes $\lambda_i$, at positions $y_i$. Process partitions
+of $M$ in decreasing lexicographic order, imposing vanishing at
+each preceding partition. A block of size at least $D$ forces
+zero since we may place both special masses there.
+
+Suppose $\lambda_1\le L=D-1$, and take two blocks of sizes
+$u\ge v$, $n=u+v$. Leave the others fixed. Use in $F$ the
+following power sums with a variable block mass $j$:
+\begin{equation}
+ L_i\longmapsto
+ j(z+s)^i+(n-j)z^i+\sum_{\rm other\ blocks}\lambda_h y_h^i .
+\end{equation}
+The coefficient of $s^d$ has degree at most $d$ in $j$, since
+each factor of $j$ costs a positive power of $s$. Its roots include
+\begin{equation}
+\begin{aligned}
+ &0,\ldots,v-1,\quad u+1,\ldots,n,\\
+ &a+i,\quad n-a-i\qquad(0\le i\le n-D).
+\end{aligned}
+\end{equation}
+The first line gives earlier partitions after sorting. In the
+second line place $a$ with $i$ unit masses and $b$ with $n-D-i$
+unit masses, in either order. This uses exactly the full
+evaluation. The second line is empty for $n<D$.
+All listed roots are distinct since $2a\notin\mathbb Z$.
+
+Thus at $j=v$ all terms of degree below $2v+2(n-L)_+$ vanish.
+The different pair factors are relatively prime, so the result
+is divisible by
+\begin{equation}
+ B_\lambda=\prod_{i<j}(y_i-y_j)^{
+ 2\lambda_j+2(\lambda_i+\lambda_j-L)_+}.
+\end{equation}
+The quotient preserves translation and equal-size symmetries.
+After removing a common mean their invariant ring has series
+$w/\prod_i W_{m_i(\lambda)}$. The final singleton evaluation is
+injective. Summing the successive estimates gives
+\begin{equation}
+ \operatorname{Hilb} S\preceq wG_1(M,D-1).
+\end{equation}
+
+\cont{An ordinary collision and the target series}
+
+For any $s>2p$ let $\mathcal V_s$ be the space of symmetric
+translation-invariant polynomials in $s$ variables that vanish
+when $s-p$ variables coincide. The ordinary version of the
+previous argument gives
+\begin{equation}
+ \operatorname{Hilb}\mathcal V_s\preceq wG_0(s,s-p-1)=w/W_s-U_p .
+\end{equation}
+Indeed the coefficient test uses only the first line of (17).
+For ordinary symmetric polynomials the substitution (16) is
+made in any power-sum expression, using total mass $s$ in place
+of $M$. At the integral nodes the result is independent of the
+expression chosen.
+
+For the equality in (20), the unrestricted partition sum for
+$\epsilon=0$ is $1/W_s$ by [1, after (10)]. Every excluded
+partition has a unique largest part $s-i$ with $0\le i\le p$,
+strictly larger than $i$. Its deletion gives an unrestricted
+partition of $i$, removing a factor $x^{2i}/w$. This proves (20).
+
+\subhead{What is required from the longer partitions}
+By [1, (11), (13) and Theorem 1], the target series (3) is
+\begin{equation}
+ R^*=\frac{w}{W_M}-wG_1(M,D-1)+\frac{x^{M+1}}{w}U_p .
+\end{equation}
+The letter $D$ here denotes $M-p$, whereas the difference of
+partition sums in [1, (11)] is $1/W_M-G_1(M,D-1)$.
+
+By (14) and (19) it is enough to obtain the last term of (21)
+as a lower bound on $\operatorname{Hilb}\mathcal J^0$. We do this first in the
+range of Theorem 2(i). The argument will also force equality at
+each step of the short partition estimate in that range.
+
+\panel{\key{Two evaluations.} The map $\rho$ below fixes the
+position of mass $a$ at zero. On $\Lambda^0$ it has exactly the kernel
+of $\rho_{\rm full}$, since every configuration can be translated
+to one with that position zero.}
+
+\sect{Jack bases and the raw kernel}
+
+Write $a=c$, $b=D-c$. We may interchange $a,b$.
+We use $b$ at a free position and fix the position of mass $a$
+at zero by translation. We will take $\alpha=-b$, assuming
+$2c\notin\mathbb Z$ throughout the specialization argument.
+
+Work first over $\mathbb Q(\alpha)$ in the symmetric function ring
+$\Lambda$ with power sums $L_i$. Use the bilinear form
+\begin{equation}
+ \langle L_\lambda,L_\mu\rangle_\alpha
+ =\mathbf1_{\lambda=\mu}\,\alpha^{\ell(\lambda)}
+   \prod_{i\ge1}i^{m_i(\lambda)}m_i(\lambda)! ,
+ \qquad L_\lambda=\prod_j L_{\lambda_j}.
+\end{equation}
+Here $m_i$ counts parts of size $i$. Let $\mathsf P_\lambda$ be the
+orthogonal Jack basis with leading monomial symmetric function
+$m_\lambda$ and other indices strictly smaller in dominance.
+Write $\mathsf Q_\lambda$ for its dual basis.
+
+For a box $s=(i,j)$, with rows and columns starting at one, put
+$A=\lambda_i-j$, $V=\lambda'_j-i$ and
+\begin{equation}
+ h_\lambda^-(s)=\alpha A+V+1,\quad
+ h_\lambda^+(s)=\alpha(A+1)+V,\quad
+ u_\lambda(s)=h_\lambda^-(s)/h_\lambda^+(s).
+\end{equation}
+By [2, Theorems 1.1, 5.6 and 5.8], the integral form $J_\lambda$
+is $\mathsf P_\lambda\prod_s h_\lambda^-(s)$ and
+$\mathsf Q_\lambda=\mathsf P_\lambda\prod_s u_\lambda(s)$.
+
+\subhead{The vertical Pieri rule}
+For the elementary function $e_r$ we use
+\begin{equation}
+ e_r\mathsf P_\mu=\sum_\lambda \psi'_{\lambda/\mu}\mathsf P_\lambda,
+ \qquad
+ \psi'_{\lambda/\mu}=
+ \prod_{s\in\mu\cap(C\setminus R)}
+ \frac{u_\lambda(s)}{u_\mu(s)} .
+\end{equation}
+The sum adds $r$ boxes in distinct rows. The sets $C,R$ are the
+unions of the columns and rows meeting these boxes. This formula
+follows by transposing the horizontal rule of [2, Proposition 5.3
+and Theorem 6.1] using [2, Theorem 3.3]. We detail the normalization.
+
+\cont{Normalization and specialization}
+
+In the horizontal rule for $\mathsf Q_{(r)}\mathsf P_\mu$ the coefficient of
+$\mathsf P_\lambda$ is the product of $u_\lambda$ over $\lambda\cap C$
+divided by the product of $u_\mu$ over $\mu\cap C$. This follows by
+dividing the scalar product in [2, Theorem 6.1] by the lower hook
+product of $\mu$ and the upper hook products of $(r)$ and $\lambda$.
+The duality $L_i\mapsto(-1)^{i-1}\alpha L_i$ exchanges the two
+bases with transposed indices at $1/\alpha$. Each hook ratio
+inverts, columns become rows and $\mathsf P_{(1^r)}=e_r$. Converting
+the resulting rule for $e_r\mathsf Q_\mu$ to the monic basis cancels
+the row factors. Outside these rows only columns in $C$ can
+change, giving the stated rule.
+
+\begin{lemma}
+At $\alpha=-b$ both bases specialize with nonzero norms through
+weight $k$ if $b=B/h>0$ in lowest terms and $k<B+h$.
+For nonzero $b$ outside the positive rationals this holds in all
+weights. Every allowed Pieri coefficient within range is nonzero.
+\end{lemma}
+A zero hook requires $(A,V+1)$ or $(A+1,V)$ to be a positive
+integral multiple of $(h,B)$. The hook would contain at least
+$B+h$ boxes.
+
+To see regularity of the polynomials themselves, expand
+$e_{\lambda'_1}e_{\lambda'_2}\cdots$ by the vertical rule. After
+each addition of $r$ boxes the first $i$ rows gain at most
+$\min(i,r)$. Thus all final shapes are dominated by $\lambda$,
+with equality only by filling the first $r$ rows at every step.
+The diagonal coefficient is one, since each such step has no
+changed column outside the selected rows within the old diagram.
+Triangular inversion gives regular $\mathsf P_\lambda$, and the hook
+products then give regular $\mathsf Q_\lambda$ and nonzero norms.\finish
+
+\cont{The raw evaluation}
+
+Write $X=(X_1,\ldots,X_p)$ and denote by $\rho$ the map
+$L_i\mapsto\sum_{j=1}^p X_j^i+b y^i$. Use $\alpha=-b$ within
+the preceding range. In any $n$ variables, the specialized Jack
+functions of length at most $n$ form a basis and the others vanish.
+Indeed decreasing dominance cannot decrease length, so triangularity
+survives restriction.
+
+\begin{lemma}
+The kernel of $\rho$ in weight $k$ is the span of the
+$\mathsf Q_\lambda$ with $|\lambda|=k$ and $\lambda_{p+1}\ge2$.
+\end{lemma}
+Use a second alphabet $Z$. In the dual bases the reproducing kernel is
+\begin{equation}
+ \sum_\lambda \mathsf P_\lambda(Z)\mathsf Q_\lambda
+ =\exp\left(\sum_{i\ge1}\frac{L_i(Z)L_i}{\alpha i}\right),
+\end{equation}
+by expansion in the orthogonal power sums. Read this and the next
+calculation through weight $k$. Applying $\rho$ to the second
+factor gives the kernel for $Z,X$ times
+$\prod_j(1-y Z_j)=\sum_r(-y)^r e_r(Z)$, since $b/\alpha=-1$.
+Comparing coefficients by the vertical rule gives
+\begin{equation}
+ \rho(\mathsf Q_\lambda)=
+ \sum_{\substack{\ell(\mu)\le p\\
+             \lambda/\mu\ \mathrm{vertical}}}
+ (-y)^{|\lambda|-|\mu|}\psi'_{\lambda/\mu}\mathsf Q_\mu(X).
+\end{equation}
+
+If $\lambda_{p+1}\ge2$ the sum is empty. Otherwise the lowest
+power of $y$ is $r=(\ell(\lambda)-p)_+$, attained only by keeping
+the first $p$ rows, with missing rows treated as zero. Its coefficient
+is nonzero. The pair $(r,\mu)$ recovers $\lambda$ by appending
+$r$ ones. At the least exponent in a putative relation the
+corresponding $\mathsf Q_\mu(X)$ are therefore independent.\finish
+
+\sect{Translation and the longest partitions}
+
+We derive the lowering coefficients with our normalization.
+Write $\partial_i=\partial/\partial L_i$. Consider
+\begin{equation}
+\begin{aligned}
+ 2\mathcal C={}&\sum_{i,j\ge1}\big((i+j)L_i L_j\partial_{i+j}
+       +\alpha i j L_{i+j}\partial_i\partial_j\big)\\
+   &+(\alpha-1)\sum_{i\ge1}i(i-1)L_i\partial_i .
+\end{aligned}
+\end{equation}
+It is self-adjoint since $L_i^*=\alpha i\partial_i$.
+For clarity we verify its diagonal action, in the notation of
+[2, Theorem 3.1]. In $n\ge k$ variables $z_i$, with
+$\partial_{z_i}$ denoting ordinary differentiation, it is
+\begin{equation}
+ \mathcal C=\frac{\alpha}{2}\sum_i z_i^2\partial_{z_i}^2
+  +\sum_{i<j}\frac{z_i^2\partial_{z_i}-z_j^2\partial_{z_j}}{z_i-z_j}
+  -(n-1)\sum_i z_i\partial_{z_i}.
+\end{equation}
+Indeed on $L_r$ the middle sum gives
+$r\big((2n-r-1)L_r+\sum_{i=1}^{r-1}L_iL_{r-i}\big)/2$
+by the difference of powers. The second derivative gives the
+mixed terms by the chain rule.
+
+On a pair of exponents $u\ge v$ group the monomial with its
+interchange, counting an equal pair just once. The pair operator
+in the middle sum gives diagonal coefficient $u$ by polynomial
+division. Every remaining pair lies strictly between the extremes
+and has the same sum. Hence the operator is triangular for dominance.
+Its diagonal entry on $m_\lambda$ is
+\begin{equation}
+ \alpha\sum_i\binom{\lambda_i}{2}
+ -\sum_i(i-1)\lambda_i
+ =\sum_{(i,j)\in\lambda}\big(\alpha(j-1)-i+1\big).
+\end{equation}
+Triangularity in the orthogonal Jack basis and self-adjointness
+force diagonality, including when eigenvalues repeat.
+
+\cont{Deleting a box and a column}
+
+For a scalar $s$, put $D_s L_i=iL_{i-1}$ with $L_0=s$ and extend
+by the product rule. Computing the commutator with multiplication
+by $L_1$ gives
+\begin{equation}
+ D_s^*=\frac{s}{\alpha} L_1+\sum_{i\ge1} iL_{i+1}\partial_i
+       =\frac{s L_1+[\mathcal C,L_1]}{\alpha}.
+\end{equation}
+Since $L_1=e_1$, pairing with the monic basis and using the
+difference of the two diagonal entries gives
+\begin{equation}
+ D_s\mathsf Q_\lambda=\sum_{\lambda\setminus\mu=\{(i,j)\}}
+ \frac{s-i+1+\alpha(j-1)}{\alpha}
+ \psi'_{\lambda/\mu}\mathsf Q_\mu ,
+\end{equation}
+where the sum runs over removable boxes. In particular $D_M$
+cannot cross from length $M+1$ to length $M$.
+
+\subhead{Centered relations}
+Write $\mathcal K=\ker D_M\cap\ker\rho$. The abstract centered moments
+$\sum_{i=0}^r\binom ri (-L_1/M)^{r-i}L_i$, $r\ge2$, $L_0=M$,
+generate $\ker D_M$ freely. Indeed $D_M$ kills them and adjoining
+$L_1$ gives triangular coordinates with $D_M=M\partial_{L_1}$.
+Their evaluations give the centered moments after translation,
+so $\dim\mathcal K_k$ is the number of partitions of $k$ without ones
+minus $r_k(c)$.
+
+The ideal $\mathcal I$ of functions vanishing in $M$ variables has
+basis of lengths greater than $M$. Filter the weight $k$ part of
+$\mathcal K\cap\mathcal I$ by maximum length in the $\mathsf Q$ basis. At length
+$\ell>M$ keep only the terms of length $\ell$, an injection on
+the corresponding successive quotient. Delete the first column,
+writing $\lambda=\nu+(1^\ell)$ with $\nu$ padded by zeros.
+By the raw kernel lemma, $\ell(\nu)\ge p+1$.
+
+Write $n=k-\ell$. In $\ell$ variables, the resulting vector of
+degree $n$ is killed by the following operator on the dual basis:
+\begin{equation}
+ T\mathsf Q_\nu=\sum_{\nu\setminus\tau=\{(i,j)\}}
+  \frac{M-i+1+\alpha j}{\alpha}\psi'_{\nu/\tau}\mathsf Q_\tau .
+\end{equation}
+Indeed a length-preserving deletion in $\lambda$ has column $j+1$.
+Its Pieri factors are unchanged since the affected column has
+identical arms and legs after the shift. Shorter terms cannot
+contribute to length $\ell$.
+
+\cont{Changing the lowering coefficients}
+
+\begin{lemma}
+Suppose $b$ is positive rational with $k<B+h$, or $b$ is
+not rational. The length $\ell$ quotient just described embeds
+in the symmetric polynomials of degree $k-\ell$ in $\ell$ variables
+that are invariant under translation and vanish whenever $\ell-p$
+variables coincide.
+\end{lemma}
+Use a diagonal map on the dual basis through degree $n=k-\ell$.
+Here $S$ denotes an operator. The space in (13) will reappear
+when we sum over lengths.
+\begin{equation}
+ S\mathsf Q_\nu=R(\nu)\mathsf Q_\nu,\qquad
+ R(\nu)=\prod_{(i,j)\in\nu}
+       \frac{M-i+1+\alpha j}{\ell-i+1+\alpha(j-1)} .
+\end{equation}
+All factors are defined and nonzero. Indeed neither kind of zero
+is possible for irrational $b$. For $b=B/h$ the numerator could
+vanish only if $j\ge h$ and $M\ge B$, since $B,h$ are coprime.
+Then $k\ge\ell+j>B+h$. A zero denominator requires $j-1\ge h$
+and $\ell\ge B$, again impossible. Here $j=1$ gives a strictly
+positive denominator.
+
+Removing the factor at the deleted box proves
+\begin{equation}
+ D_\ell S=S T.
+\end{equation}
+In $\ell$ variables $D_\ell$ is the sum of the ordinary partial
+derivatives. Its kernel consists of translation invariants by
+Taylor expansion in the common shift. The map $S$ preserves
+the span of lengths at least $p+1$, so the image vanishes when
+all but $p$ variables are zero. Translating gives the asserted
+vanishing for any common value.\finish
+
+This argument gives an explicit map even when the two integer
+parameters $M,B$ occur in the opposite order. In particular, there
+is no need to exclude a height by testing a specialized minor.
+
+\cont{A separate argument for negative rational mass}
+
+When $b<0$ is rational, $\alpha>0$ and the numerator of $R$
+may vanish at large row indices. We give the same dimension
+bound in every degree. We use the ordinary coincidence estimate
+for $s>2p$ variables proved in (20), namely $(1-x)/W_s-U_p$ as an upper bound
+on the series of translation invariants vanishing when $s-p$
+variables coincide.
+
+On the full space in $\ell$ variables, $T$ is onto in each
+positive degree. Each target partition has a preimage pivot
+obtained by extending its first row. The coefficient is nonzero
+and every other deletion leaves a longer first row, giving a
+triangular minor. Thus $\ker T$ has series $(1-x)/W_\ell$.
+
+On lengths at most $d=M+1\le\ell$, replace $\ell$ by $d$ in
+the denominator of $R$. All factors are positive there, and
+$T$ preserves this length bound.
+This identifies that part of $\ker T$ with the translation kernel
+in $d$ variables, preserving ranks of restriction to $p$ variables
+since the discarded basis vectors are exactly those of length
+greater than $p$ and the rescaling is diagonal. By the coincidence estimate at
+$d$, this restriction has image series at least $U_p$. Hence
+the kernel of restriction inside $\ker T$ has series at most
+\begin{equation}
+ \frac{1-x}{W_\ell}-U_p .
+\end{equation}
+This suffices for the length estimate.
+
+In fact the ordinary coincidence space attains this value.
+Restrict symmetric polynomials in $\ell$ variables to $p$ free
+variables and $\ell-p$ copies of $y$. The outputs $F$ satisfy
+$\partial_yF=(\ell-p)\partial_{X_i}F$ at $X_i=y$.
+Thus any first nonzero coefficient of positive $y$-order is
+divisible by $\prod_i X_i$. The image series is at most
+$(1+x^{p+1}/(1-x))/W_p$. Splitting off the mean multiplies this
+bound by $1-x$ for translation invariants, giving
+$U_p=(1-x+x^{p+1})/W_p$ by subtraction at successive $p$.
+Consequently an injection also exists here by dimension.
+
+\cont{Summing over the longest length}
+
+\key{Proof of Theorem 2(i).}
+If either mass is outside the positive rationals take it as $b$.
+Otherwise take the one with the larger numerator as $b$.
+All comparisons on this page are in the range of part (i).
+The length quotients inject into the spaces in (20), or in the
+negative rational case obey the same dimension bound. Hence
+\begin{equation}
+ \operatorname{Hilb}(\mathcal K\cap\mathcal I)\preceq
+ \sum_{\ell>M} x^\ell\left(\frac{w}{W_\ell}-U_p\right).
+\end{equation}
+Each degree uses finitely many lengths. The series of $\mathcal I^0$
+is $w(1/W_\infty-1/W_M)$, where $W_\infty$ denotes the
+coefficientwise limit of $W_s$. This follows by splitting off
+$L_1$ both before and after evaluating in $M$ variables.
+Since $x^\ell/W_\ell=1/W_\ell-1/W_{\ell-1}$, subtraction gives
+\begin{equation}
+ \operatorname{Hilb}\mathcal J^0=\operatorname{Hilb}\mathcal I^0-\operatorname{Hilb}(\mathcal K\cap\mathcal I)
+ \succeq\frac{x^{M+1}}{w}U_p .
+\end{equation}
+Equations (14), (19) and (21) now give $r_k(c)\ge r_k^*$.
+Specialization gives the opposite inequality. Both the estimate
+on $S$ and the last displayed lower bound must therefore be
+equalities throughout the range.\finish
+
+\subhead{Why a second argument is needed}
+For rational positive $b=B/h$ the hook argument stops before
+$B+h$. A change of filtration will allow us to work past that
+degree. We will need the equality for the ideal image itself
+through degree $2M+3$. We do not assume that testing the total
+rank alone supplies that equality.
+
+\sect{The distance between the special positions}
+
+Return to the full evaluation and put $\mathcal J=\rho_{\rm full}(\mathcal I)$.
+Since $\mathcal I$ is translation stable, the coefficients of each of its
+elements in powers of $L_1$ in centered coordinates also belong to
+$\mathcal I$. This follows by successive differentiation and subtraction
+starting with the top power. The weighted mean is an independent
+coordinate after evaluation. Consequently
+\begin{equation}
+ \mathcal I=\mathcal I^0[L_1],\qquad \mathcal J=\mathcal J^0[R_1],
+ \qquad \operatorname{Hilb}\mathcal J^0=w\operatorname{Hilb}\mathcal J .
+\end{equation}
+Here brackets indicate polynomial extension of a vector space.
+Let $t+\delta,t$ be the positions of $a,b$ and $t+y_i$ the
+unit positions. Set $P=\prod_{i=1}^p y_i$, $\partial_i=\partial_{y_i}$.
+For the elementary functions one has
+\begin{equation}
+ \sum_{j\ge0}\rho_{\rm full}(e_j)z^j
+ =\prod_i(1+(t+y_i)z)(1+tz)^D
+ \left(1+\frac{\delta z}{1+tz}\right)^a .
+\end{equation}
+This follows from the power-sum exponential for elementary
+functions. Through order $D$ in $\delta$ each coefficient is a
+polynomial in $z$ of degree at most $M$. Hence every member of
+$\mathcal J$ is divisible by $\delta^{D+1}$.
+
+\subhead{Collision equations}
+For any full moment polynomial $F$ and each $i$ we have
+\begin{equation}
+\begin{aligned}
+ (\partial_\delta-a\partial_i)F&=0 &&(y_i=\delta),\\
+ (\partial_t-\partial_\delta-\textstyle\sum_j\partial_j
+       -b\partial_i)F&=0 &&(y_i=0).
+\end{aligned}
+\end{equation}
+These follow on the generators by differentiating with respect
+to the two original positions at a collision, and then by the
+product rule. The equations apply to every $F\in\mathcal J$.
+
+\cont{The upper bound on the ideal image}
+
+Write $F=\delta^K(A+\delta B+\cdots)$ with $K\ge D+1$ and
+$A\ne0$. In this section $K$ is an integer order. At $y_i=0$
+the coefficient of $\delta^{K-1}$ gives $A|_{y_i=0}=0$. Thus
+$P$ divides $A$. The next coefficient in each collision equation
+gives, on $y_i=0$,
+\begin{equation}
+ (K+1)B=-(1+b)\partial_i A=-(K-a)\partial_i A .
+\end{equation}
+For the first equality we use the vanishing of all tangential
+derivatives of $A$ there. For the second we expand the first
+collision equation at $y_i=\delta$ around $y_i=0$.
+If $K\ge D+2$, then $\partial_i A$ also vanishes on that
+hyperplane. Thus $P^2$ divides $A$.
+
+In each total degree filter by requiring increasing orders of
+vanishing in $\delta$. The leading coefficient injects each
+successive quotient into the corresponding multiples of $P$ or
+$P^2$, symmetric in the $y_i$ and polynomial in $t$. This gives
+\begin{equation}
+ \operatorname{Hilb}\mathcal J\preceq
+ \frac{x^{M+1}}{wW_p}+\frac{x^{M+p+2}}{w^2W_p}
+ =\frac{x^{M+1}}{w^2}U_p .
+\end{equation}
+Indeed $U_p=(w+x^{p+1})/W_p$. Every deficit at a given order and
+degree is nonnegative. Equality of the series through a given
+degree forces all the stated leading spaces through that degree.
+
+\begin{proposition}
+If $2a\notin\mathbb Z$ and the last bound is attained through
+degree $2M+3$, then it is attained in every degree.
+\end{proposition}
+
+In particular, the hypothesis supplies a polynomial $F_K$ of
+degree $K+2p$ with leading term $\delta^K P^2$ for every
+$D+2\le K\le2D+3$. It also supplies a leading term
+$\delta^{D+1}P$ of degree $M+1$.
+
+\cont{The first three coefficients}
+
+\key{Proof of Proposition 1.}
+Suppose $F_K$ as above is available for some $K\ge D+2$.
+The order bound shows uniqueness in degree $K+2p$, since order
+$K+1$ requires degree at least $K+1+2p$. Translation gives
+$\partial_tF_K\in\mathcal J$ at fixed $y,\delta$, hence zero
+by degree.
+
+The degree in each $y_i$ is at most two. Otherwise take the
+coefficient of the highest power $h>2$ in one variable. It obeys
+both collision equations for the remaining variables, since
+differentiation in the omitted variable lowers its degree.
+Its order is at least $K+1$ by the given leading term. The same
+divisibility argument in $p-1$ variables now requires degree at
+least $K+1+2(p-1)$, exceeding $K+2p-h$.
+
+Put $s_1=\sum_i 1/y_i$. Inside a Laurent ring write $F=F_K$ as
+\begin{equation}
+ \frac{F}{\delta^K P^2}
+ =1+u\delta s_1+\delta^2
+ \left(v\sum_i\frac1{y_i^2}+\gamma\sum_{i<j}\frac1{y_i y_j}\right)
+ +O(\delta^3).
+\end{equation}
+The shape follows from the individual degree bound and symmetry.
+Keep exponent two on every variable except $y_i$. The two
+collision equations at zero and at $\delta$, respectively, give
+\begin{equation}
+ (K+2)v=-(1+b)u,\qquad
+ K-2a+(K+1-a)u+(K+2)v=0.
+\end{equation}
+Now keep exponent one on $y_j$ for one $j\ne i$ and two on all
+others except $y_i$. With $\xi$ the normalized coefficient of
+$\delta^3/(y_i^2y_j)$ this gives
+\begin{equation}
+\begin{aligned}
+ (K+3)\xi+(1+b)\gamma+2v&=0,\\
+ (K+1-2a)u+(K+2-a)\gamma+(K+3)\xi&=0.
+\end{aligned}
+\end{equation}
+Consequently
+\begin{equation}
+ u=-\frac{K-2a}{K-D},\qquad
+ v=-\frac{(1+b)u}{K+2},\qquad
+ \gamma=\frac{2v-(K+1-2a)u}{K+1-D}.
+\end{equation}
+
+\cont{A position change that raises the order}
+
+For $i=1,2$ define operators on the full set of positions,
+using a polynomial as a multiplication operator when appropriate:
+\begin{equation}
+\begin{aligned}
+ V_i&=\sum_j X_j^{i+1}\partial_{X_j},&
+ \mathcal L_i&=V_i-2R_i,\\
+ r_i'&=\sum_j y_j^i+a\delta^i,&
+ N_i&=\sum_j y_j^{i+1}\partial_j+\delta^{i+1}\partial_\delta-2r_i'.
+\end{aligned}
+\end{equation}
+The second line sums over unit positions only. Each $V_i$ lifts
+to $L_j\mapsto jL_{j+i}$ by the product rule. This derivation
+preserves $\mathcal I$, as it also acts by the same position change on
+$M$ ordinary variables. Thus each $\mathcal L_i$ preserves
+$\mathcal J$, as does multiplication by each $R_i$.
+
+Write $n=K+2p$, $\lambda=2(n-M)>0$, $\mu=3n-4M$. Define
+\begin{equation}
+ \mathcal T F=
+ \mathcal L_2F-\frac2\lambda R_1\mathcal L_1F
+ -\frac{\mu}{\lambda(\lambda+1)}\mathcal L_1^2F
+ \ \in\mathcal J.
+\end{equation}
+Expanding in $t$, using homogeneity of $F$ and $N_1F$, gives
+\begin{equation}
+\begin{aligned}
+ \mathcal L_1F&=\lambda tF+N_1F,\\
+ \mathcal L_1^2F&=\lambda(\lambda+1)t^2 F
+                 +2(\lambda+1)tN_1F+N_1^2F,\\
+ \mathcal L_2F&=(3n-2M)t^2 F+t(3N_1+2r_1')F+N_2F .
+\end{aligned}
+\end{equation}
+For example $V_1$ acts on $t$ by $t^2$ and on $y_j$ by
+$2ty_j+y_j^2$, with the same formula on $\delta$.
+Since $R_1=Mt+r_1'$, the terms in $t,t^2$ cancel:
+\begin{equation}
+ \mathcal T F=N_2F-\frac2\lambda r_1'N_1F
+              -\frac{\mu}{\lambda(\lambda+1)}N_1^2F .
+\end{equation}
+The individual terms on this last right side need not have been
+shown to lie in $\mathcal J$.
+
+\cont{The coefficient of the new leading term}
+
+Write $Y=\sum_i y_i$ and $C=Ys_1-p$. Divide the following
+outputs by $\delta^K P^2$. Modulo $\delta^3$ they are
+\begin{equation}
+\begin{aligned}
+ \frac{N_1F}{\delta^K P^2}
+   &\equiv-\frac{\lambda}{2}(u\delta+\gamma s_1\delta^2),\\
+ \frac{N_1^2F}{\delta^K P^2}
+   &\equiv-\frac{\lambda}{2}\big((K+1-2a)u-p\gamma\big)\delta^2,\\
+ \frac{N_2F}{\delta^K P^2}
+   &\equiv-uY\delta+(K-2a-2pv-\gamma C)\delta^2 .
+\end{aligned}
+\end{equation}
+Indeed conjugating $N_i$ by the factor $\delta^K P^2$ replaces
+its multiplication term by $(K-2a)\delta^i$. In the first line
+the linear coefficient is $K-2a-pu$ and the quadratic coefficient
+is $((K+1-2a)u-2v-(p-1)\gamma)s_1$. Substitution of (46)
+gives the displayed form. In the third line each unordered
+pair contributes $-y_i/y_j-y_j/y_i$ to the coefficient of $\gamma$.
+
+In (50) the first-order terms cancel. The order $K+2$ coefficient
+of $\mathcal T F$ is $P^2$ times
+\begin{equation}
+ K-2a-2pv+p\gamma+au+
+ \frac{\mu}{2(\lambda+1)}\big((K+1-2a)u-p\gamma\big).
+\end{equation}
+Put $z=K-2D$. Substituting (46), $M=D+p$, $a+b=D$ and
+clearing denominators gives the factorization
+\begin{equation}
+ \frac{(2a+z)(z-1)(2b+z)(M+z+1)(2M+z+2)}
+ {2(D+z)(D+z+1)(2D+z+2)(2M+2z+1)} .
+\end{equation}
+The supplied symbolic check expands this rational identity in
+independent variables. For $K\ge D+2$, $z\ge2-D$. Thus every
+denominator and both factors involving $M$ in the numerator
+are positive. Neither $2a$ nor $2b$ is integral. The only zero is
+at $K=2D+1$.
+
+\cont{Completing all orders and all coefficients}
+
+Whenever the scalar in (53) is nonzero, division produces
+$F_{K+2}$ of degree $K+2+2p$. The failed step would end at
+$K+2=2D+3$, already available in degree $2M+3$ by hypothesis.
+Starting at $2D+2$ and $2D+3$ and iterating now gives every
+remaining order of both parities.
+
+\subhead{Restoring the free coefficients}
+For each order $K$ write $e=1$ at $D+1$ and $e=2$ thereafter.
+We have a leading term $\delta^K P^e$. If we have a leading term
+$\delta^K t^j P^e$, applying $V_1-eR_1$ gives at order $K$ the term
+\begin{equation}
+ \big(j+2K+e(p-D)\big)t^{j+1}P^e .
+\end{equation}
+Indeed $V_1$ on $t$ gives $t^2$, on $\delta$ it gives
+$2t\delta+\delta^2$ and on each $y_i$ it gives $2ty_i+y_i^2$.
+The sum of the extra $y_i$ terms cancels the corresponding
+multiplication term. The scalar is positive in both ranges.
+We thus obtain every power of $t$ in the leading space.
+
+Multiplication by $R_i$ induces multiplication there by
+$\sum_j(t+y_j)^i+Dt^i$. Together with $t$ these polynomials
+generate every polynomial in the $y_j$ and $t$ (symmetric in the $y_j$ only), by successive subtraction of
+lower powers and Newton's identities. Products of the $R_i$
+can be applied to each of the constructed powers of $t$.
+This attains every component of (42), proving Proposition 1.\finish
+
+\subhead{Conclusion of the specialization argument}
+Under Theorem 2(ii), (37) holds with equality through degree
+$2M+3$. Thus (38) gives the hypothesis of Proposition 1.
+Applying (38) again gives equality in (37) in all degrees.
+Equations (14), (19), (21) and the generic upper bound prove
+Theorem 2(ii), and hence Theorems 1 and 3.\finish
+
+\sect{Right inverses from reflected columns}
+
+Work over $\mathbb Q$. For any integers $m,L\ge1$, let
+$\mathcal A_L(m)$ consist of symmetric polynomials in $m$ variables
+that vanish when any $L+1$ variables are replaced by $y+\eta_i$
+with independent commuting $\eta_i$ satisfying $\eta_i^2=0$.
+All other variables and $y$ are free. The condition is empty for
+$L\ge m$. Write $\mathcal U_L(m)$ for the subspace invariant under
+common translation.
+
+For $\lambda\vdash m$ in decreasing order, let
+$\operatorname{ev}_\lambda$ evaluate on blocks of sizes $\lambda_i$
+at $y_i$. A subscript $\lambda$ on either space imposes zero
+evaluation at all lexicographically larger partitions.
+Let $\mathcal R_\lambda$ consist of polynomials in the $y_i$
+invariant under permutations of blocks of equal size, and let
+$\mathcal R_\lambda^0$ also impose translation invariance. Set
+\begin{equation}
+ B_\lambda=\prod_{i<j}(y_i-y_j)^{
+ 2\lambda_j+2(\lambda_i+\lambda_j-L)_+},
+ \qquad r_+=\max(r,0).
+\end{equation}
+
+\begin{theorem}
+For every $\lambda_1\le L$ both evaluations admit explicit
+degree-preserving linear right inverses onto the following images.
+\begin{equation}
+\begin{aligned}
+ \operatorname{ev}_\lambda(\mathcal A_L(m)_\lambda)
+     &= B_\lambda\mathcal R_\lambda,\\
+ \operatorname{ev}_\lambda(\mathcal U_L(m)_\lambda)
+     &= B_\lambda\mathcal R_\lambda^0 .
+\end{aligned}
+\end{equation}
+For $\lambda_1>L$ the evaluations vanish.
+\end{theorem}
+
+This extends the block image assertion of [1, Theorem 6] to
+arbitrary $m,L$ and gives the lifts directly. The parameters
+in that assertion were $m=M$ and $L=M-p-1$. Vanishing for
+$\lambda_1>L$ follows by setting the selected $\eta_i$ to zero.
+
+\subhead{Example}
+For $L=2$ and $\lambda=(2,1)$ the prescribed factor is
+$(y_1-y_2)^4$. A lift is $\sum_{i=1}^3\prod_{j\ne i}(X_i-X_j)^2$.
+At $(y_1,y_1,y_2)$ only the term $i=3$ survives. Inserting $X_i$
+in each summand lifts the same factor times $y_2$. Both lifts vanish at the earlier partition $(3)$.
+
+\cont{The vanishing order on a pair of blocks}
+
+Fix sizes $a\ge b$ and put $n=a+b$. Hold the other blocks fixed.
+Expand a symmetric polynomial in these $n$ variables about a common
+point, and let $Q_d$ be its homogeneous part of degree $d$ in the
+increments. If its largest monomial support has size $r$, then
+\begin{equation}
+ s\longmapsto Q_d(1^s,0^{n-s})\qquad(0\le s\le n)
+\end{equation}
+is polynomial of degree at most $r$, by counting choices for
+each support. More precisely, the sum over monomials of a fixed
+type with $u$ positive exponents gives a multiple of
+$\binom{s}{u}$. At our filtration step it vanishes for $s<b$ and
+$s>a$, since sorting the new sizes gives an earlier partition.
+Thus degree below $2b$ forces zero at $s=b$.
+
+As $r\le d$, this already gives divisibility by the $2b$-th
+power of the difference, without the square-zero condition.
+Consequently any nonzero symmetric polynomial in $r$ variables
+vanishing when $r-e+1$ coincide has degree at least $2e$ for
+$1\le e\le r$. Indeed its largest partition $\mu$ with nonzero
+evaluation has $\mu_1\le r-e$. Multiplying the pairwise coprime
+difference powers gives degree at least $2\sum_i(i-1)\mu_i\ge2e$.
+
+\subhead{The additional order}
+Let $e=n-L>0$. Every nonzero $Q_d$ retains the square-zero
+condition, by scaling all increments. Hence $r\ge e$ by setting
+$L+1$ increments to zero. By symmetry and maximal support,
+\begin{equation}
+ G=\partial_1\cdots\partial_r Q_d
+\end{equation}
+is nonzero, symmetric in the first $r$ variables and independent of
+the rest. When $r-e+1$ of these coincide, set the remaining
+$n-r$ undifferentiated variables to that value as well. This gives
+$L+1$ coincident inputs. The mixed derivative in the selected
+differentiated slots vanishes by the square-zero condition.
+Differentiating also in the other $e-1$ free slots still gives zero.
+Thus $d-r\ge2e$. The same root count gives order at least $2b+2e$,
+proving divisibility by $B_\lambda$. Indeed taking the common
+point to be the value on the larger block, the test at $s=b$
+reads off the coefficient of the $d$-th power of the difference.
+
+\cont{Pairing the columns of the diagram}
+
+Place a variable $X_{ia}$ in each box of row $i$, column
+$1\le a\le\lambda_i$. Let $h_a$ be the height of column $a$,
+including empty columns through $L$. With brackets for indicators set
+\begin{equation}
+ G_\lambda=\prod_{i<j}\ \prod_{a\le\lambda_i,\ b\le\lambda_j}
+ (X_{ia}-X_{jb})^{2([a=b]+[a+b=L+1])},
+\end{equation}
+where both column indices start at one. Group columns by reflection
+$a\mapsto L+1-a$. Among $L+1$ selected boxes some two-column
+group contains at least three, or a central column contains two.
+In the first case at least two squared differences share a box,
+since a row holds at most two boxes in the group. Their product
+vanishes by $(\eta_i-\eta_j)^2=-2\eta_i\eta_j$. In the second
+case a fourth power vanishes.
+
+\subhead{Surviving assignments to blocks}
+Within each block at most one box per column is possible.
+Hence the first $r$ blocks hold at most
+$\sum_a\min(r,h_a)=\sum_{i\le r}\lambda_i$ boxes, excluding every
+earlier partition. At $\lambda$ equality holds for every column
+and every $r$. Block $i$ therefore uses precisely columns
+$1,\ldots,\lambda_i$.
+
+For a pair $a<b$ with $a+b=L+1$, a block using both columns must
+take them from the same row. This uses all $h_b$ intact pairs.
+Thus every reflected pair across blocks comes from distinct rows.
+Between blocks $i<j$ there are $\lambda_j$ equal-column pairs
+and $(\lambda_i+\lambda_j-L)_+$ reflected pairs, counting the
+central pairs in both. Each surviving term gives $B_\lambda$.
+
+Permute intact pairs, the remaining single boxes in each group,
+any central column and the positions within blocks independently.
+The number of surviving permutations is
+\begin{equation}
+ N_\lambda=\prod_i\lambda_i!
+ \prod_{\substack{a<b\\a+b=L+1}}h_b!(h_a-h_b)!
+ \prod_{2a=L+1}h_a! .
+\end{equation}
+
+\cont{Lifting the coefficient of the block factor}
+
+Let $f\in\mathcal R_\lambda$ and let $m_a$ count rows of size $a$.
+Express $f$ in the power sums over each size class, using
+degrees $1,\ldots,m_a$. These freely generate by Newton's identities
+and the elementary symmetric generators. Form $\widetilde f$ by
+the substitution
+\begin{equation}
+ \sum_{\lambda_i=a} y_i^k\ \longmapsto\
+ \sum_{\lambda_i\ge a} X_{ia}^k
+ -\sum_{\lambda_i\ge a+1}X_{i,a+1}^k .
+\end{equation}
+On every surviving assignment, consecutive columns give precisely
+the required difference. Define
+\begin{equation}
+ \mathcal L_\lambda(B_\lambda f)=
+ \frac1{N_\lambda}\sum_{\sigma\in S_m}
+             \sigma(G_\lambda\widetilde f).
+\end{equation}
+This is symmetric and satisfies the square-zero condition term
+by term. Evaluation gives $B_\lambda f$ and all earlier evaluations
+are zero. For $f\in\mathcal R_\lambda^0$ subtract the mean of all
+$m$ inputs from each input in the lift. This centers all blocks by
+the same amount and preserves the target and earlier zeros.
+The square-zero identity allows the same shift of the common
+point and free inputs while keeping each $\eta_i$ unchanged.
+Both constructions are linear and preserve degree. Conversely the
+quotient after division by $B_\lambda$ inherits the required
+invariances, since the factor itself has them.\finish
+
+\subhead{Hilbert series}
+The last evaluation, on singletons, is injective. The successive
+images thus give, with $W_j=\prod_{i=1}^j(1-x^i)$ and $w=1-x$,
+\begin{equation}
+ \operatorname{Hilb}(\mathcal U_L(m))=
+ w\operatorname{Hilb}(\mathcal A_L(m))=
+ w\sum_{\substack{\lambda\vdash m\\\lambda_1\le L}}
+ \frac{x^{\deg B_\lambda}}{\prod_a W_{m_a}} .
+\end{equation}
+Indeed the block mean $m^{-1}\sum_i\lambda_i y_i$ supplies the
+free variable of degree one removed by centering. Successive
+subtraction of the lifts explicitly decomposes any input.
+
+\sect{Shuffle products and fourth powers}
+
+Set $\mathcal A_L(0)=\mathcal U_L(0)=\mathbb Q$ and regard the spaces for fixed
+$L$ as a sequence $\mathcal A_L$. For two such sequences the
+shuffle product $*$ in $m$ variables is the span of products on
+disjoint sets of $i,m-i$ variables, summed over all choices of the
+$i$ positions, for every $0\le i\le m$. Iterating simply sums over
+ordered decompositions of the positions.
+
+\begin{theorem}
+For all positive integers $u,v,L$,
+\begin{equation}
+ \mathcal A_{u+v}=\mathcal A_u*\mathcal A_v,\qquad
+ \mathcal A_L=\mathcal A_1^{*L},\qquad
+ \mathcal A_1(m)=\Delta(X)^4\,\mathbb Q[X]^{S_m},
+\end{equation}
+where $\Delta(X)=\prod_{i<j}(X_i-X_j)$.
+\end{theorem}
+
+The last identity follows from the singleton partition at $L=1$.
+The inclusion $\mathcal A_u*\mathcal A_v\subseteq\mathcal A_{u+v}$
+follows by counting selected variables in the two groups.
+
+\subhead{Reduction to two columns}
+Expand the uncentered lifts as sums of symmetrized products over
+the reflection groups of columns. Indeed the graph factors already
+separate by group, and each monomial of $\widetilde f$ separates as
+well. Symmetrizing inside each group first does not change the
+full average. Each two-column group then gives a member of
+$\mathcal A_2$, and the central column, when present, gives a
+member of $\mathcal A_1$. This follows from the same three-box
+and two-box tests. The lifts span by successive subtraction.
+Thus it suffices to prove $\mathcal A_2=\mathcal A_1*\mathcal A_1$.
+
+Let $V$ denote this last shuffle space in $m$ variables.
+For each division into two colours take the product
+$\Delta(X_+)^4\Delta(X_-)^4$. Multiply it by any polynomial
+and symmetrize over all positions. These results span $V$,
+as one sees by averaging within colours first. In particular $V$ is closed under
+multiplication by symmetric polynomials.
+
+\cont{A sign sum and auxiliary points}
+
+For even $N$ and variables $Z=(Z_1,\ldots,Z_N)$ define
+\begin{equation}
+ F_N(Z)=
+ \sum_{\substack{s_i=\pm1\\\sum_i s_i=0}}
+ \prod_{i<j}(Z_i-Z_j)^{2s_i s_j}
+ =2^{N/2}\sum_P\prod_{ij\in P}(Z_i-Z_j)^{-2},
+\end{equation}
+where $P$ runs over perfect matchings. To prove the equality,
+start with $F_0=1$. On $Z_i=Z_j$ only opposite signs give poles.
+Their two orders give double pole coefficient $2F_{N-2}$ in the
+remaining variables. The simple pole cancels by symmetry at fixed
+midpoint. By induction the matching sum has the same principal
+parts. The difference is a polynomial homogeneous of degree $-N$
+since $2\sum_{i<j}s_i s_j=(\sum_i s_i)^2-N=-N$. This proves the identity for $N>0$.
+
+\subhead{Forbidding auxiliary pairs}
+For $\lambda=(2^a,1^b)$, $m=2a+b$, add $b$ points $Y_j$ to $X$.
+Let $D$ range over partial matchings of the auxiliary labels and
+$Y_D$ list the points left unmatched by $D$. Form
+\begin{equation}
+ T=\Delta(X)^2\sum_D(-2)^{|D|}
+ \prod_{ij\in D}(Y_i-Y_j)^{-2}
+ F_{m+b-2|D|}(X,Y_D).
+\end{equation}
+Inclusion-exclusion cancels precisely the matchings containing
+an auxiliary pair. The surviving ones consist of $a$ disjoint
+pairs $P$ among the original positions and a bijection $\pi$
+from the auxiliary labels to the unpaired original positions.
+Writing $G_P=\prod_{i<j,\ ij\notin P}(X_i-X_j)^2$, we obtain
+\begin{equation}
+ T=2^{a+b}\sum_{P,\pi} G_P
+             \prod_{j=1}^b(X_{\pi(j)}-Y_j)^{-2}.
+\end{equation}
+Here and below $ij$ denotes the unordered pair of distinct
+labels $i,j$.
+
+\cont{Extracting the two-colour lifts}
+
+Set $Y_j=1/(zt_j)$ with independent $t_j$ and expand at $z=0$.
+In the sign formula for $T$ the original pairs contribute exactly
+$\Delta(X_+)^4\Delta(X_-)^4$. Each mixed difference contributes
+a scalar Laurent monomial in $z,t_j$ times
+$(1-zt_j X_i)^{\pm2}$. In fact, writing $S$ for the sign sum on
+$X$, the lowest power of $z$ before summation is
+\begin{equation}
+ 2|D|-(S^2-|Y_D|)+2S^2=b+S^2 ,
+\end{equation}
+since the signs on $Y_D$ sum to $-S$. Thus every coefficient is
+a sum of products $\Delta(X_+)^4\Delta(X_-)^4$ with polynomial
+multipliers in $X$ over $\mathbb Q(t)$. It is symmetric in $X$, so it belongs to
+$V$ after this field extension.
+
+For integers $k_j\ge0$, put $d=\sum_j k_j$. In the matching
+formula the coefficient of $z^{2b+d}$ is polynomial in $t$.
+Indeed each auxiliary edge contributes
+$z^2t_j^2\sum_{k\ge0}(k+1)(zt_jX_{\pi(j)})^k$.
+The coefficient of $\prod_j t_j^{2+k_j}$ is
+\begin{equation}
+ 2^{a+b}\prod_j(k_j+1)
+ \sum_{P,\pi}G_P\prod_j X_{\pi(j)}^{k_j}.
+\end{equation}
+Each such coefficient belongs to $V$ over $\mathbb Q$.
+Indeed the polynomial becomes zero modulo $V$ over $\mathbb Q(t)$,
+so every coefficient vanishes in the quotient.
+
+\subhead{Reading the block values}
+A triple or more than $a$ double blocks kills every $G_P$.
+At $\lambda$ only the matching of the double blocks survives
+and gives $B_\lambda$. The bijections supply all symmetrized
+monomials in singleton values. Power sums on double blocks are
+half the difference between the total power sums and the singleton
+sums. Since $V$ allows symmetric multipliers, its successive
+images therefore contain every $B_\lambda\mathcal R_\lambda$.
+Subtracting in decreasing lexicographic order gives
+$\mathcal A_2(m)=V$, including the empty case. This proves both
+shuffle identities.\finish
+
+\cont{Least degree and the dual algebra}
+
+For $m=qL+r$ with $0\le r<L$, the least nonzero degree of
+both $\mathcal A_L(m)$ and $\mathcal U_L(m)$ is
+\begin{equation}
+ 4\left(L\binom q2+qr\right).
+\end{equation}
+In each space that component has dimension one. In the shuffle
+formula the sum of the fourth-power degrees is minimized precisely
+when the colour sizes differ by at most one. The minimum requires
+constant multipliers, and all minimizing sizes differ only by a
+permutation. The resulting sum is translation invariant and
+strictly positive on distinct real inputs.
+
+\subhead{An injection from one series into several copies}
+In $P=\mathbb Q[u_0,u_1,\ldots]$ give $u_i$ length one and weight
+$i$. Put $f(z)=\sum_{i\ge0}u_i z^i$ and let
+\begin{equation}
+ I_L=\big([z^j]f^{L+1-s}(f')^s:
+                 0\le s\le L+1,\ j\ge0\big).
+\end{equation}
+Then there is an injective algebra map
+\begin{equation}
+ P/I_L\ \longrightarrow\ (P/I_1)^{\otimes L},
+ \qquad u_i\longmapsto\sum_{h=1}^L u_i^{(h)},
+\end{equation}
+where the superscript indicates the factor. The ideal $I_1$
+requires only the coefficients of $f^2$ and $(f')^2$, since
+$2ff'=(f^2)'$.
+
+Pair $u_{i_1}\cdots u_{i_m}$ with the coefficient of
+$X_1^{i_1}\cdots X_m^{i_m}$ in a symmetric polynomial. This is
+perfect in each length and weight by the monomial symmetric basis.
+As $f(y+\eta)=f(y)+\eta f'(y)$ for $\eta^2=0$, pairing the ideal
+generators times arbitrary monomials extracts precisely the
+coefficients in the square-zero tests. Thus the annihilator of
+$I_L$ at length $m$ is $\mathcal A_L(m)$.
+Expanding the substitution on a monomial assigns each position
+to one factor, so its transpose is the shuffle sum. The shuffle
+identity gives the entire annihilator as transpose image.
+Finite-dimensional duality in each bidegree now gives kernel
+exactly $I_L$ on $P$.
+
+\sect{Verification and limits}
+
+\subhead{From the collision equations to the leading term}
+In $\mathbb Q(p,D,a,K)$, \texttt{propagation216.py} uses (40)
+with exponent two outside two slots. It builds four equations
+and recovers (46). It then applies (47)--(48) directly through
+order $K+2$, retaining the common translation $t$. The terms
+through order $K+1$ cancel and the next coefficient is (53)
+times $P^2$. This route uses no intermediate formula from
+(49)--(52). A second calculation compares (52) with (53).
+The first calculation uses the symmetry, homogeneity, normalization
+and degree bounds on $F_K$ and its independence of $t$ proved in
+Section 5. It does not establish existence of $F_K$.
+
+The script also checks 33 full polynomial identities over $\mathbb Q$,
+including four zero steps, and nine ideal image memberships.
+
+\subhead{Finite checks}
+The script \texttt{jack216.py} constructs Jack functions by rational
+orthogonalization. For $(p,M,H)=(3,6,13),(3,7,8)$ through weight 13,
+it checks 1,780 Pieri products and 744 translation rows.
+The elementary expansion in \texttt{short216.py} gives 50 weights
+each for the raw and centered ideal images, including a negative
+mass. The controls on the next two pages are additional.
+
+The script \texttt{ranks216.py} matches 106 ranks with 8,522 pivots
+modulo 65521 at four admissible triples. Such ranks give lower
+bounds over $\mathbb Q$. For $p=3,M=6$ and the auxiliary split
+$4/5,11/5$, (6) ends at weight 15. The script \texttt{extension216.py}
+checks both ideal images over $\mathbb Q$ through degree 18 and
+finds moment ranks 54, 64, 83 modulo 65521 in degrees 16, 17, 18.
+
+The script \texttt{lift216.py} checks 207,462 block assignments
+and 23 polynomial lifts. The script \texttt{wick216.py} checks
+the sign sum through order ten and compares 402 expansion
+coefficients at rational auxiliary parameters.
+
+\panel{\key{Scope.} Theorems 1--5 and Proposition 1 use the
+proofs in Sections 1--7. The next example uses exact finite
+calculations to show a limitation of shortening the test.}
+
+\cont{A relation at two unequal rational masses}
+
+Take $p=3,M=6$ and $\{a,b\}=\{4/3,5/3\}$. First let $P_i$ be
+formal centered moments as in Section 4. A relation upon evaluation
+is obtained from the following Laurent series at infinity.
+\begin{equation}
+ W(T)=T^6\exp\left(\sum_{i\ge2}\frac{(-1)^{i-1}P_i}{iT^i}\right),
+ \qquad C=[T^{-1}]\,W(T)\big(W''(T)\big)^2 .
+\end{equation}
+The polynomial $C$ has weight 15. Its coefficient of $P_{15}$ is
+$(30^2+2\cdot30\cdot90)/15=420$, so it is nonzero. On six ordinary
+positions $W$ is a polynomial, hence $C\in\mathcal I^0$.
+
+At weighted positions $W=\prod_i(T+X_i-\bar X)^{a_i}$ by
+the logarithmic expansion and centering. Here $W^3$ is polynomial
+and $W''/W$ is rational by logarithmic differentiation.
+Hence $W(W'')^2=W^3(W''/W)^2$ is rational. It has no poles
+at the ordinary roots, where $W$ is locally regular.
+At either special root its order is at least $3a_i-4$, which is
+zero or one. Thus it is a polynomial and $C$ evaluates to zero.
+We may take distinct positions since the coefficient identity
+is polynomial. Newton's recurrence in \texttt{ranks216.py} recovers
+all 41 entries of the primitive integer relation, up to scale.
+
+\subhead{Certificates of rank}
+Fix the special positions at 1 and 0 by translation and homogeneity.
+At weight $k$ evaluate on nondecreasing triples of
+nonnegative integers of sum at most $k$. Grid evaluation is injective
+by symmetry and triangularity of the binomial basis on the full
+grid. Use columns indexed by partitions with parts at least two,
+scaling each $P_i$ by $h(6h)^i$ for $c=A/h$. Use the first $r$ columns in lexicographic
+order on nondecreasing parts. The determinants are modulo 65521.
+
+\begingroup\small\centering
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$k$ & Grid matrix & $r$ & $c=4/3$ & $c=5/3$ & $c=6/13$\\
+\midrule
+14 & $147\times34$ & 34 & 11217 & 23440 & ---\\
+15 & $174\times41$ & 40 & 13750 & 37029 & ---\\
+15 & $174\times41$ & 41 & --- & --- & 4860\\
+\bottomrule
+\end{tabular}\par\endgroup
+
+\smallskip
+Number the triples lexicographically from zero. Use the first
+$r$ indices of the list for that weight, with endpoints included.
+
+\begingroup\small
+$k=14$\quad 0--11, 15--22, 28--32, 39--42, 48, 64--67.\\
+$k=15$\quad 0--12, 16--24, 30--35, 42--46, 52--53, 72--76, 85.
+\par\endgroup
+
+\cont{Why the ideal test needs its last degree}
+
+At weight 15 the first 40 columns omit just $P_{15}$. The minors
+and (73) give rank 40 at the two unequal splits and generic rank
+41. In weights $1\le k\le13$ any nonzero formal relation would
+give a relation on the first 40 columns upon multiplication by
+$P_{15-k}$. The weight 14 minors complete the proof that this
+is the first loss. The script also computes all ranks through 15
+over $\mathbb Q$. At the equal split $c=3/2$, the same grid
+method gives rank 13 in weight 11, against 14 in (3).
+
+\subhead{The missing leading coefficient}
+For either unequal split, the kernel in weight 15 is spanned
+by $C\in\mathcal I^0$. In degrees 7 through 15 the dimensions
+of $\mathcal I^0$ are
+\[
+ 1,\ 1,\ 2,\ 3,\ 5,\ 7,\ 11,\ 15,\ 21 .
+\]
+Indeed the centered elementary generators have degrees $2,3,\ldots$,
+and the ones of degree greater than six generate $\mathcal I^0$
+in the centered ring. Count partitions with no ones and largest
+part greater than six. All earlier dimensions are zero. These
+numbers also equal the coefficients of $x^7 U_3/w$.
+
+The map $\mathcal I^0\to\mathcal J^0$ is injective
+through degree 14. Its kernel in degree 15 has dimension one.
+By (38) we have equality in (42) through degree 14. In degree
+15 the centered dimension is 20 in place of 21 and the raw
+dimension is 65 in place of 66. Independently of the moment grid,
+\texttt{short216.py} checks both dimensions using (39).
+
+The leading terms for orders $K=4,5,6,7,8$ are available in
+degrees $7,11,12,13,14$. By (54) and multiplication by $R_i$
+their spaces are full in degree 15 as well. Orders $K\ge10$
+require degree at least 16. The missing dimension is therefore
+exactly the leading term $\delta^9 P^2$, at the target of the
+zero step $K=7$ in (53).
+
+\panel{\key{Consequence.} For general splits with $2a\notin\mathbb Z$
+one cannot replace $2M+3$ by $2M+2$ uniformly in Proposition 1.
+Optimality of the arithmetic threshold in Theorem 2(ii)
+remains open. Both exceptional splits lie outside Theorem 1.}
+
+\cont{Reproduction and open questions}
+
+\subhead{What remains to determine}
+At $p=3$, $M=6$, $H=29$, the first nonzero correction is in row 17.
+Rows 22 through 29 alternate between 3 and 6. At $H=13$ the
+same moment ranks occur, but row 17 lies outside the interval
+of (12). The height-dependent relations for the actual cokernel
+above this interval remain to be determined in general.
+
+A next step is to compute how these relations change the successive
+images of Section 6. A proof of the finite boundary series would
+have to account for the two different truncations in (10).
+The general tail above the boundary and flatness at the boundary
+also remain open. The unequal splits in (73) settle one unordered
+pair among the candidates in (7). A full classification remains open.
+
+\subhead{Reproduction}
+Use Python 3.12 with the pinned packages in \texttt{README.md}.
+In the extracted directory reproduce the nine transcripts with
+\begin{verbatim}
+sha256sum -c SHA256SUMS.txt
+python -B code/replay.py --full
+\end{verbatim}
+The two additional checks compare documents and test whether
+deliberate changes are detected. No earlier archive is needed.
+
+\subhead{References}
+\begingroup\raggedright\small
+[1] Okino, K. (2027). Generative Structural Theory v3.215 — Generic Rank Series at Mixed Gaps for All Indices p $\ge$ 3. SD Lab LLC. \bref{10.5281/zenodo.25865550}\par
+[2] Stanley, R. P. (1989). Some Combinatorial Properties of Jack Symmetric Functions. Advances in Mathematics 77(1), 76–115. \url{https://doi.org/10.1016/0001-8708(89)90015-7}\par
+[3] Okino, K. (2027). Generative Structural Theory v3.208 — First Differentiation at Mixed Gaps: A Generic Formula and Two Rank Tests. SD Lab LLC. \bref{10.5281/zenodo.25836817}\par
+\endgroup
+\subhead{Series repository}
+\url{https://github.com/Koji-Okino/GST-V3}
+\end{document}
