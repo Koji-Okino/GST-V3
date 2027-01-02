@@ -22,15 +22,15 @@ Generative Structural Theory (GST) is a long-term mathematical research program 
 
 ## Latest Published Paper
 
-GST v3.213
+GST v3.214
 
-Top Weights and Equal-Mass Intersections at Mixed Gaps
+Mass Derivatives and Rank Series at Mixed Gaps
 
 Published: 2027-01-02
 
-https://doi.org/10.5281/zenodo.25860683
+https://doi.org/10.5281/zenodo.25860691
 
-[Research materials and reproducibility resources](./v3.213/)
+[Research materials and reproducibility resources](./v3.214/)
 
 ## Research Materials
 
