@@ -1,0 +1,939 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=29mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{colortbl}
+\usepackage[protrusion=false]{microtype}
+\usepackage{amsthm,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.213 — Top Weights and Equal-Mass Intersections at Mixed Gaps},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25860683},pdfkeywords={Numerical semigroups, Hilbert series, Weighted moments, Polynomial interpolation, Flatness}}
+% Preserve large parentheses when the PDF is copied as text.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{ceilingleftbigg}{2308}
+\pdfglyphtounicode{ceilingrightbigg}{2309}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pdfglyphtounicode{vextendsingle}{23D0}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.213}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 2 January 2027\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{7pt}\setlength\emergencystretch{3em}\linespread{1.14}\raggedbottom\renewcommand{\arraystretch}{1.22}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{\mbox{DOI #1}}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Res}{\operatorname{res}}
+\hyphenation{dif-fer-en-tial real non-ic non-ics}
+\setcounter{MaxMatrixCols}{13}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\clubpenalty=10000\widowpenalty=10000
+\begin{document}
+\righthyphenmin=3\relax\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax
+% Keep the cases delimiters when copying text.
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{floorleftbigg}{230A}
+\pdfglyphtounicode{floorrightbigg}{230B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\disc}{\operatorname{disc}}
+\pdfglyphtounicode{angbracketleftbigg}{27E8}
+\pdfglyphtounicode{angbracketrightbigg}{27E9}
+\frenchspacing
+\setlength\abovedisplayskip{8pt}\setlength\belowdisplayskip{8pt}
+\setlength\abovedisplayshortskip{7pt}\setlength\belowdisplayshortskip{9pt}
+
+
+{\sffamily\bfseries\large\color{sea}Generative Structural Theory v3.213\par}
+\medskip
+{\sffamily\bfseries\fontsize{19}{23}\selectfont\color{ink}\raggedright Top Weights and Equal-Mass\\Intersections at Mixed Gaps\par}
+\medskip
+Koji Okino $\cdot$ SD Lab LLC\quad 2 January 2027\\
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\quad \bref{10.5281/zenodo.25860683}
+\subhead{Abstract}
+Let $p\ge2$ and let $M,H$ be coprime positive integers with $(M-p-1)H-2M>\max(M,H)$. We determine the highest weight of the simultaneous polynomial quotient for $M\ge2p$. Its dimension there is one. The distance of this weight from $(M-1)(H-1)$ is
+\[
+4p+4+4\max(0,2p+2-M).
+\]
+At $M=2p$, a local intersection of two clusters gives the degrees $0,2,\ldots,p$ in each of two tensor factors. Differentiation in the total mass gives a parity-dependent lower bound for the correction to the first differentiation series on a growing interval. We also verify the first eight coefficients of the boundary prediction starting at weight $4p+4$.
+
+For $M>2p$ we extend the range of equality by one weight. For $M\le2p$ we compute through weight $4p+11$ and classify the first positive term at $M=2p-3$. At fixed height we bound its location for growing deficits. The full boundary formula and general equality above it remain open.
+
+\subhead{Keywords}\begingroup\raggedright
+Numerical semigroups, Hilbert series, Weighted moments, Polynomial interpolation, Flatness\par\endgroup
+\panel{\key{Guide.} Section 2 explains the two tensor factors. Sections 3--6 determine the top weight and the new coefficients. Section 7 treats growing deficits without computing ranks.}
+
+\sect{The correction at a mixed gap}
+
+Work over a field $K$ of characteristic zero. We call a triple of positive integers admissible when
+
+\begin{equation}
+\gcd(M,H)=1,\qquad p\ge2,\qquad q=(M-p-1)H-2M>\max(M,H).
+\end{equation}
+
+Then $H\ge4$, $M\ge p+3$. The integer $q$ is a gap of $\langle M,H\rangle$. Set $\Gamma=\langle M,H,q\rangle$. Expand monic powers at infinity, giving $T$ weight one and $z_i$ weight $i$. Use the notation of [1, (1)--(3)].
+
+\begin{equation}
+\begin{aligned}
+Z&=T^M+\sum_{j=2}^M z_jT^{M-j},\qquad
+\mathcal A=K[z_2,\ldots,z_M]/([T^{-i}]Z^{H/M}:i>0),\\
+\mathcal C_\Gamma&=\mathcal A/([T^{-i}]Z^{q/M}:i>0),\\
+I(a)&=\{f\in\mathcal A[T]:fZ^{a/M}\in\mathcal A[T]\},\\
+Q_1&=(I(q+M)\cap I(q+H))/\partial I(q),\quad\partial=d/dT.
+\end{aligned}
+\end{equation}
+
+Write $Q_1(x)$ for the Hilbert series and $\preceq$ for coefficientwise order. The prediction and its discrepancy are
+
+\begin{equation}
+\begin{aligned}
+G_{h,r}&=\prod_{j=1}^r\frac{1-x^{h+j}}{1-x^j},\qquad B=\max(H,6),\\
+D_p(x)&=(x^{2p+2}+x^{2p+4})\sum_{j=0}^{p-1}x^{4j}G_{H-2,p-1-j},\\
+\Delta_p(x)&=Q_1(x)-D_p(x),\qquad \eta=M\bmod 2.
+\end{aligned}
+\end{equation}
+
+For $M>2p$, vanishing of $\Delta_p$ is equivalent to flatness of the simultaneous polynomial deformation [1, Section 1]. Equivalently $\dim_K\mathcal C_\Gamma=L_\Gamma$, where $L_\Gamma$ counts subsets of the nonnegative integers containing zero and stable under addition by $\Gamma$. We use this equivalence only for $M>2p$.
+
+\cont{The reflected dimension}
+
+In $P=K[e_2,\ldots,e_H]$ give $e_i$ weight $i$. For row weight $k\ge0$ and nonnegative tuples $m$ put $g_j=0$ for $j<0$ and use [1, (4)--(5)].
+
+\begin{equation}
+\begin{aligned}
+c&=M/H,\qquad g_j=[z^j]\left(1+\sum_{i=2}^H e_i z^i\right)^c,\qquad T=k-M-1,\\
+\ell(m)&=\sum_i m_i,\quad w(m)=\sum_i i m_i,\quad v_m=e^m g_{k-w(m)},\\
+Y_s&=\operatorname{span}\{v_m:\ell(m)\le s\},\quad S=\operatorname{span}\{v_m:w(m)\le T\},\\
+A_s&=\operatorname{span}\{v_m:\ell(m)=s,\ w(m)\le T\},\quad Z_s=\sum_{j=0}^s A_j.
+\end{aligned}
+\end{equation}
+
+Let $P_j=0$ for negative $j$ in dimension formulas. Define
+
+\begin{equation}
+\begin{aligned}
+ F&=(M-1)(H-1),\quad b(d)=\lfloor d_3/2\rfloor+\sum_{i=4}^H d_i,\\
+ m_k&=\#\{d:w(d)=k,\ b(d)>p\},\qquad \Phi_k=\dim P_k-m_k,\\
+ B_p^\circ&=\#\{m:\ell(m)\le p,\ w(m)\le T\}\\
+ &\hspace{12pt}-\#\{m:\ell(m)<p,\ w(m)\le T-H+1\},\\
+ h_k&=\dim P_k/(S+Y_p),\qquad R_k=\dim S-B_p^\circ .
+\end{aligned}
+\end{equation}
+
+By [2, (7), (9)--(11)] and [3, (24)--(26), (30)], $\dim Y_p=\Phi_k$. The centered image after both tails has dimension $\Phi_k-\dim(S\cap Y_p)$ and codimension $[\smash{x^{F-k}}]\mathcal C_\Gamma(x)$ in the weight-$k$ part of $\mathcal A$. Thus, for $k\ge1$,
+
+\begin{equation}
+\begin{aligned}
+\dim S&=[x^k]\frac{1-\prod_{i=1}^{H-1}(1-x^{M+i})}{\prod_{i=2}^H(1-x^i)},\\
+h_k&=[x^{F-k}]\mathcal C_\Gamma(x),\\
+[x^{k-1}]\Delta_p&=\dim(S\cap Y_p)-B_p^\circ=R_k-m_k+h_k.
+\end{aligned}
+\end{equation}
+
+Indeed $\dim\mathcal A_k=\dim P_k-\dim S$. The reflection also holds at $k=0$, with $\mathcal A$ supported through $F$. Row weight $k$ corresponds to series weight $k-1$ throughout.
+
+\cont{Where the first class survives}
+
+\begin{theorem}
+For every admissible triple with $M\ge2p$ the highest weight of the simultaneous quotient and its multiplicity are
+\begin{equation}
+\begin{aligned}
+k_*&=4p+4+4\max(0,2p+2-M),\\
+\deg\mathcal C_\Gamma(x)&=F-k_*,\qquad \dim(\mathcal C_\Gamma)_{F-k_*}=1.
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+The first obstruction to $S+Y_p=P_k$ occurs at $k_*$. At the boundary it costs eight more units of weight than the first missing monomial. The four-unit step from $M=2p+1$ to $M=2p$ requires a polynomial dependence between the tests. Sections 3 and 4 give the argument. Section 6 treats the remaining row weight $k=4p+11$.
+
+\subhead{The proposed boundary series}
+
+At $M=2p$, (1) implies $p\ge3$ and odd $H\ge7$. Put
+\begin{equation}
+\begin{aligned}
+ J&=\{0,2,3,\ldots,p\},\quad S^+=\sum_{i,j\in J,\ i\le j}x^{i+j},\quad
+ S^-=\sum_{i,j\in J,\ i<j}x^{i+j},\\
+ \Pi_{p,H}&=x^{4p+4}S^+\frac{1-x^{H-5}}{1-x^2}
+  +x^{4p+3}S^-\frac{1-x^{H-3}}{1-x^2}.
+\end{aligned}
+\end{equation}
+The conjecture [3, (45)--(47)] is $\Delta_p=\Pi_{p,H}$. Its dimension at $x=1$ equals the arithmetic contribution $p(p(H-4)-1)/2$ to $\Delta_p(1)$. Any excess equals $\dim\mathcal C_\Gamma-L_\Gamma$.
+
+\panel{\key{Two different questions.} Formula (7) determines the last nonzero component of the quotient. Formula (8) predicts all coefficients of a different object, the correction. We prove a lower bound deep inside the predicted range and equality through weight $4p+11$.}
+\sect{The local intersection at equal masses}
+
+In the boundary conjecture of
+[3, (45)--(46)], the negative eigenspace for exchange of two
+copies of a graded vector space with degrees $J$, accompanied by
+$t\mapsto-t$, gives the proposed series with shift $4p+3$ and
+$t^{H-4}=0$. We obtain these two copies from an actual local
+intersection and prove a lower bound for a growing interval of weights.
+
+\begin{theorem}
+For every $p\ge3$ there is an integer $k_p$ such that, for every
+admissible $M=2p$ and $k_p\le k\le H$,
+\begin{equation}
+ [x^{k-1}]\Delta_p\ \ge\ \frac{p^2+(-1)^{k+1}p}{2}.
+\end{equation}
+The right side is the entire predicted coefficient in this interval.
+\end{theorem}
+
+\noindent
+We may enlarge $k_p$ to at least $6p+5$. Indeed the predicted
+contribution from a pair of indices $i,j\in J$ then requires the
+power $k-4p-4-i-j$ of $t$, between $0$ and $H-5$. Each unordered
+pair of distinct indices contributes once. Equal indices contribute
+exactly for odd $k$.
+
+\subhead{The raw centered moments}
+Here $P_j$ is a moment, $A,B$ are cluster centers and $\mu,c$ are independent parameters. Take $p$ unit masses and two
+nodes of masses $c,\mu-p-c$. Write their positions after centering as
+\begin{equation}
+ A+y_i\ (1\le i\le p),\qquad B+(1-u)v,\qquad B-uv,
+ \qquad \sum_i y_i=0,
+\end{equation}
+where
+\begin{equation}
+ A=\frac{\mu-p}{\mu}d,\qquad B=-\frac p\mu d,\qquad
+ u=\frac c{\mu-p}.
+\end{equation}
+Here $d$ is the difference of cluster centers. Use the signed
+coefficients $E_j$ of $\prod_i(1-y_i z)$ and write $P_j$ for the
+sum of the $j$th powers of the positions with these masses.
+Thus $P_0=\mu$, $P_1=0$, and $P_j$ is homogeneous of weight $j$
+in $d,v,E_2,\ldots,E_p$ with respective weights $1,1,2,\ldots,p$.
+Let $r_k(\mu,c)$ be the dimension of the span of weight-$k$
+products of the $P_j$, $j\ge2$.
+
+For admissible $M\ge2p$, $H\ge5$ and $1\le k\le H$ we have
+\begin{equation}
+ [x^{k-1}]\Delta_p=\Phi_k-r_k(M,M/H),
+\end{equation}
+\cont{Generic rank and the two clusters}
+Here $\Phi_k$ counts partitions of $k$ with parts at least two
+and $\lfloor d_3/2\rfloor+\sum_{i\ge4}d_i\le p$ for multiplicities
+$d_i$. Indeed in [4, (21)], multiply all masses by $c=M/H$
+and place the missing mass at zero before centering. Subtracting
+the last position recovers the original coordinates. The translation
+to the displayed variables is invertible on configurations modulo
+common translation and permutation of the unit nodes. No tail of
+index above $H$ can intervene in these weights. Thus the rank is
+$\dim\overline G_k$ of [3, (24)]. The $B^\circ_k$ of [3] is our $B_p^\circ$ in (5). It equals $z_k$ by the length ranks
+[1, Theorem 1 and (24)--(26)], giving the assertion.
+
+In particular the generic rank over $\mathbb Q(\mu,c)$ is at most
+$\Phi_k$ in each weight. For every fixed integer $M>2p$ the minors
+of order $\Phi_k+1$ vanish at infinitely many $c=M/H$ by
+nonnegativity, taking sufficiently large $H\equiv1\pmod M$.
+After clearing denominators they vanish identically, first in $c$
+and then in $\mu$. This upper bound also holds over $\mathbb Q(\mu)$
+after any rational specialization of $c$.
+
+\subhead{Two types of cluster}
+Use $K=\mathbb Q(c)$ and set $\mu=2p$, so $u=c/p$.
+The split pair has centered coefficient series
+\begin{equation}
+ \sum_{j\ge0}\beta_j z^j
+ =(1-(1-u)z)^c(1+uz)^{p-c}.
+\end{equation}
+Here $\beta_2=-pu(1-u)/2$ and
+$\beta_3=-pu(1-u)(1-2u)/3$. Expanding
+$(1+uz)^p(1-z/(1+uz))^c$ and logarithmically differentiating,
+respectively, give
+\begin{equation}
+ \beta_{p+1}=(-1)^{p+1}\binom{c}{p+1},\qquad
+ (p+2)\beta_{p+2}=(p+1)(1-2u)\beta_{p+1}.
+\end{equation}
+All four coefficients are nonzero. Set
+\begin{equation}
+ U=K[E_2,\ldots,E_p],\qquad C=K[s^2,s^3],\qquad
+ V=C/(s^{p+1},s^{p+2}).
+\end{equation}
+To obtain the common quotient in coefficient coordinates, identify $E_j$ with
+$\beta_j s^j$ through $p$, and kill $\beta_j s^j$ for $j>p$.
+The first two omitted powers generate all the rest. In particular
+$V$ has basis $s^j$ for $j\in J$.
+
+Form $T=U\times_V C$. It is generated by
+$e_j=(E_j,\beta_j s^j)$ for $2\le j\le p$ and
+$e_j=(0,\beta_j s^j)$ for $j=p+1,p+2$. Indeed the first set
+projects onto both factors as algebras and the second generates
+the kernel of projection to $U$ as an ideal, using the surjection
+to $C$. For $j>p+2$ put $e_j=(0,\beta_j s^j)$, a product up to a
+scalar of $e_{p+1}$ and a positive-weight lift of $s^{j-p-1}$.
+Thus the internal moments $L_j$ defined by Newton identities
+are $-j e_j$ modulo the square of the positive ideal and have
+zero linear part for $j>p+2$. Put $L_0=p$, $L_1=0$.
+
+\cont{Separation by finitely many moments}
+In $R=K[d]\otimes T\otimes T$ put clusters at $\pm d/2$ and use
+superscripts $+$ and $-$ for the two factors. For any polynomial $F$
+write
+\begin{equation}
+ P(F)=\sum_{\sigma=\pm1}\sum_{j\ge0}
+ \frac{F^{(j)}(\sigma d/2)}{j!}L_j^\sigma,\qquad P_j=P(X^j).
+\end{equation}
+At the point $d=1$ with both clusters unsplit write $\mathfrak n$
+for the maximal ideal and $a=1/2$. The linear part of $P(F)$ is
+\begin{equation}
+ \frac p2\big(F'(a)-F'(-a)\big)(d-1)
+ +\sum_{\sigma=\pm1}\sum_{j=2}^{p+2}
+ \frac{F^{(j)}(\sigma a)}{j!} L_j^\sigma .
+\end{equation}
+Hermite interpolation for $F'$ through order $p+1$ at the two
+distinct points needs degree at most $2p+3$. Hence the deviations
+of $P_2,\ldots,P_{2p+4}$ from their values span
+$\mathfrak n/\mathfrak n^2$. Their products of length $h$ then span
+$\mathfrak n^h/\mathfrak n^{h+1}$ for each $h$. This proves generation
+in the completion by successive approximation.
+
+Project $R$ to $K[d]\otimes U\otimes C$ and
+$K[d]\otimes C\otimes U$, with kernels $I_+$ and $I_-$. Modulo
+$I_++I_-$ both factors reduce to $V$. The exact sequence
+\begin{equation}
+ R\longrightarrow R/I_+\oplus R/I_-
+ \xrightarrow{\ \mathrm{difference}\ } K[d]\otimes V\otimes V
+ \longrightarrow0
+\end{equation}
+therefore describes exactly the obstruction to matching the two
+restrictions. It stays exact on completion, replacing $K[d]$ on
+the right by $K[[d-1]]$. Interchanging the two assignments reverses the difference.
+
+For the completion statement one may use the graded submodule argument on the next page. For a submodule $L$ of a finite module $W$ it gives $\mathfrak n^h W\cap L\subset\mathfrak n^{h-b} L$ with fixed $b$ for $h\ge b$. Thus the induced topology is the ideal topology. Lifts in a quotient can be chosen successively by lifting each difference of order $h$ in $\mathfrak n^h W$. Applying this to kernel and image preserves exactness.
+
+\panel{When $p=3$ the common ring has basis $1,s^2,s^3$. The two copies therefore give nine coordinates. Six have positive and three have negative eigenvalue under the signed swap below.}
+
+\cont{A relation detecting the mass change}
+Set $N=2p+5$. Let $\mathcal O=K[Y_2,\ldots,Y_N]$ map to
+$\mathcal B=K[d,v,E_2,\ldots,E_p]$ by the original moments at
+$\mu=2p$, with image $\mathcal A_0$ and kernel $I$. The two
+projections just used have these moment values with the unit
+cluster respectively at $d/2$ and $-d/2$, so the second reads
+the original coordinates with $d$ negated.
+
+The extension $\mathcal A_0\subset\mathcal B$ is finite. Indeed
+if all moments through $N$ of positive order vanish, the distinct
+nonzero positions have zero total mass individually by Vandermonde
+inversion on at most $p+2$ positions. No nonempty subset of masses
+has sum zero. Hence only the origin remains over the algebraic
+closure. The homogeneous quotient by the positive moments is
+finite dimensional, and homogeneous lifts of a basis generate
+$\mathcal B$ over $\mathcal A_0$ by induction on weight.
+
+Let $\mathfrak m$ denote the maximal ideal at the moment values
+of the two masses $p$ at $\pm a$, both in $\mathcal O$ and in its
+image. The underlying fiber consists of two points
+$\mathfrak b_\pm$ with $E_j=v=0$, $d=\pm1$. Indeed the two
+distributions have equal moments of orders zero through $N$,
+so Vandermonde inversion on at most $p+4$ positions gives equality
+of masses at each. The masses containing $c$ and $p-c$ must
+coincide since $c$ is transcendental. The unit masses must then
+all lie at the other position.
+
+\subhead{A uniform order of approximation}
+Consequently $(\mathfrak b_+\cap\mathfrak b_-)^b\subset
+\mathfrak m\mathcal B$ for some $b$, by nilpotence of the radical
+in the finite fiber. Also for large $\ell$,
+\begin{equation}
+ \mathcal A_0\cap\mathfrak m^\ell\mathcal B
+ \ \subset\ \mathfrak m^2\mathcal A_0.
+\end{equation}
+To see this, $\bigoplus_{h\ge0}\mathfrak m^h\mathcal B\,t^h$
+is finite over the Noetherian ring $\mathcal A_0[\mathfrak m t]$.
+Its graded submodule obtained by intersecting each coefficient
+space with $\mathcal A_0$ has generators in bounded degrees.
+Choose $\ell$ at least two above this bound.
+
+\cont{Lifting to a polynomial identity}
+Take $F(0)=0$ and $F'(X)=(X^2-a^2)^{p+2}$. It is odd after
+integration and has degree $N$. Write $Y_F=\sum_{j=2}^N[X^j]F\,Y_j$.
+Its value in $R$ is in $\mathfrak n^2$ by the displayed linear
+part, since the omitted linear monomial has zero moment.
+By successive approximation subtract an element of
+$\mathfrak m^2\subset\mathcal O$ to leave a value in
+$\mathfrak n^{b\ell}$. In $\mathcal B$ the residual thus lies in
+both $\mathfrak b_\pm^{b\ell}$, hence in $\mathfrak m^\ell\mathcal B$
+by comaximality. It belongs to $\mathcal A_0$, so subtracting
+one more element of $\mathfrak m^2$ produces
+$f\in I$ with $f\equiv Y_F\bmod\mathfrak m^2$.
+
+\subhead{An odd relation}
+
+Differentiate the evaluation of $f$ in $\mu$ at $2p$, keeping
+$c$ fixed and leaving the coefficients of $f$ unchanged.
+At the two points the subtractions in $\mathfrak m^2$ have zero
+derivative. Motions of the centers contribute zero since $F'$
+vanishes there. Only the changing mass contributes, giving
+$F(\mp a)$, opposite nonzero values by integration on $[0,a]$.
+Since $I$ is homogeneous, some odd-weight homogeneous component
+$g\in I$ of weight $e$ has nonzero derivative at the point $d=1$.
+One may clear its coefficient denominators. This fixed relation
+and the nonzero derivative persist at every rational $c$ outside
+a finite exceptional set.
+
+\panel{\key{Why the derivative is needed.} The two assignments of the clusters give the same special moments at the two points. Changing the residual mass singles out one cluster. The vanishing of $F'$ at both positions removes the effect of motion, so the remaining derivative records which cluster received the extra mass.}
+
+\cont{The parity spaces and the actual rank loss}
+Write $V\otimes V$ in variables $s,v$. Restrict the original
+moments and their first derivatives to this ring by
+\begin{equation}
+ E_j=\beta_j s^j,\qquad
+ d=D,\qquad D^2=1+\frac{4\beta_2}p(s^2+v^2),\qquad D(0,0)=1.
+\end{equation}
+This makes sense by the finite binomial expansion. The moment
+polynomials have no term linear in $v$ for any $\mu$, so the
+restriction is defined on all products and derivatives. Freeze
+this restriction while differentiating. At $\mu=2p$ we have
+$P_2=p/2$ and the two internal lists of moments have identical
+form. The involution
+\begin{equation}
+ \tau(s^i v^j)=(-1)^{i+j}s^j v^i
+\end{equation}
+therefore sends $P_h$ to $(-1)^hP_h$, by reflection of positions.
+
+The four deviations of $P_3,\ldots,P_6$ generate the maximal ideal
+of $V\otimes V$. Indeed, before fixing $P_2$, Hermite interpolation
+for $F'$ through order two at $\pm a$ proves that the five
+deviations of $P_2,\ldots,P_6$ span the cotangent space in
+$d-1,s^2,s^3,v^2,v^3$. The quadratic and cubic internal coefficients
+are nonzero, and every higher internal moment is in the square
+of the ideal. Fixing $P_2$ eliminates $d-1$, proving the claim.
+Products of at most $p$ deviations together with $1$ span the
+algebra, since each positive factor has internal degree at least
+two and the largest internal degree is $2p$. Upon expansion these
+products have moment weight at most $6p$. Projecting to parity
+$(-1)^j$ and multiplying each retained term by suitable powers of
+$P_2/(p/2)$ shows that the weight-$j$ products fill that entire
+eigenspace for $j\ge6p$.
+
+Denote $\mu$-differentiation at $2p$ by a dot. The even
+$\tau$-part of the restriction of $\dot g$ is a unit since its
+constant is nonzero. For $k\ge e+6p$ consider relations $gh$
+where $h$ runs over moment products of weight $k-e$. Since $g$
+vanishes at specialization, the derivatives of these relations
+project onto the whole $(-1)^{k+1}$ eigenspace: they give the
+even part of $\dot g$ times the restrictions of $h$, as $e$ is
+odd. Special weight-$k$ products have zero projection there.
+The dimension of this quotient detected by derivatives is at least
+\begin{equation}
+ \dim(V\otimes V)_{\tau=(-1)^{k+1}}
+ =\frac{p^2+(-1)^{k+1}p}{2},
+\end{equation}
+because $\tau$ has trace $p$.
+
+\cont{From first derivatives to dimensions}
+Suppose that the derivatives of $b$ relations are independent modulo the special image. The drop in rank is at least $b$.
+Keep columns giving a basis at specialization, append the evaluated
+relations divided by $\mu-2p$, and specialize. The resulting
+independence implies independence over the rational function field.
+The generic upper bound $\Phi_k$ now gives the claimed inequality
+for $c=2p/H$ outside finitely many exceptions, including any
+exceptional zeros of the four cluster coefficients. Enlarge $k_p$
+past these exceptional heights and take $k_p\ge\max(e+6p,6p+5)$.
+This completes the proof.
+
+To see why this gives a lower bound, write $r_0$ for the actual rank at the boundary and $r_*$ for the generic rank at fixed $c$. We proved $r_0+b\le r_*\le\Phi_k$. By (12) the correction is $\Phi_k-r_0$.
+
+The argument does not bound $e$ explicitly. It secures the
+predicted lower bound for the plateau before the tail and does
+not prove its equality or control the truncation at high weights.
+
+\subhead{What the derivative detects}
+
+At row weight $e=4p+5$ the boundary coefficient is one. Append the derivative at $d=1$, $E_j=v=0$ to each moment product. The original columns are monomial coefficients with $d$ set to one. Homogeneity recovers the omitted exponent.
+\begin{equation}
+\begin{array}{c|c|c|r|r|r|r}
+p&H&e&\text{products}&\Phi_e&r_e&\text{augmented}\\\hline
+3&37&17&66&65&64&65\\
+3&41&17&66&65&64&65\\
+4&47&21&165&164&163&164
+\end{array}
+\end{equation}
+The code \texttt{cluster213.py} scales $P_j$ by $(2H)^j$. Its derivative at this point becomes $(-H)^j+\mathbf1_{\{j\ {\rm odd}\}}jH^j$. The additional column increases the rank in each case.
+
+For $p=3,4$ this lets us choose $e=4p+5$ over $\mathbb Q(c)$. The original rank is $\Phi_e-1$ at infinitely many heights by [1, (45)] and the raw image formula above. It therefore has this generic value. The augmented rank is larger at the displayed points and hence generically. Exceptional heights still have to be accounted for when choosing $k_p$.
+
+\sect{The joint tests}
+
+Resume the notation of Section 1. The symbols $N,u,a,T,V$ from Section 2 were local to that argument. Here $N-1$ is the length cutoff and $H\ge5$. Set
+\begin{equation}
+ k=4N+u,\qquad t=k-M-1-2N.
+\end{equation}
+A high multiplier of length $N+j$ consists of a multiset $a$ from $3,\ldots,H$ and $N+j-|a|$ twos. Its column conditions are
+\begin{equation}
+ j\ge0,\qquad |a|\le N+j,\qquad 2j+\sum_{i\in a}(i-2)\le t.
+\end{equation}
+Write $C(N,t)$ for this count, zero for $t<0$. At $p=N-1$ the single shifts of $\dim S$ less the short multipliers give $C(N,t)-C(N-1,t-H+3)$. Thus for $k<3M+6$,
+\begin{equation}
+ R_k=C(N,t)-C(N-1,t-H+3)-\sum_{1\le i<j<H}\dim P_{k-2M-i-j}.
+\end{equation}
+This also works at a formal cutoff with $B_{N-1}^\circ$.
+
+Use the signed tests of [1, (27)--(32)]. Write $(x)_i$ for the falling factorial. After scaling grid coordinate $d$ by $\prod d_i!/(c)_{\ell(d)-N+1}$, using $(c)_{-j}=1/\prod_{i=1}^j(c+i)$, rows of length below $N$ are polynomials of degree below $N$. The multiplier $m$ above evaluates to
+\begin{equation}
+ \frac{\prod_i(d_i)_{m_i}}{\prod_{r=0}^j(c+N-\ell(d)+r)}.
+\end{equation}
+Choose $N$ disjoint blocks, each with a split increasing length by one. Sum over all splits with sign $(-1)^{\#\text{splits}}$. Each monomial of degree below $N$ misses at least one bit, so each test kills $Y_{N-1}$. With one test per starting point $b(d)\ge N$, independence follows by shortest length. Their number gives completeness by the dimension of $Y_{N-1}$.
+
+\cont{Rows of the polynomial matrix}
+
+Use $D$ blocks $33\to222$ and a multiset $a'$ of excesses $i-4>0$ for blocks $i\to 2+(i-2)$. Fill the other slots by $4\to22$. Hold $f_2$ twos, $f_3\in\{0,1\}$ threes and $v$ fours fixed. We need
+\begin{equation}
+ 2D+\sum_{z\in a'}z+2f_2+3f_3+4v=u,\qquad L=D+|a'|\le N.
+\end{equation}
+When $5(N+1)>k$, at most $N$ counted parts differ from four. Mark them all and then enough fours to reach $N$. This gives one test per missing point. In this case
+\begin{equation}
+ h_k=m_k-\rk A\quad(p=N-1),
+\end{equation}
+where $A$ uses all these tests and all high columns. Restricting either list still gives a lower bound on rank.
+
+Set $J_0=\lfloor t/2\rfloor$, $f=f_2+f_3+v+D$, $x=c-f$. For each pattern of $l$ exceptional splits let $b_i$ count its parts and the fixed parts. Put $m_0=2(f+l)-b_2$. For $0\le r\le j$ set $s=x+r$ and $d_i=b_i+\mathbf1_{i=4}(N-L-s+l)$ for $i\ge3$. Sum the following over the patterns and $r$, where $a_i$ counts $i$ in $a$.
+\begin{equation}
+\begin{aligned}
+ &(-1)^r\binom jr (x+J_0)_{J_0-r}(x-N+r-1)_r(s)_l(N-s)_{L-l}\\
+ &\quad{}\cdot(2c+2r-m_0)_{u+2r-m_0}
+ (2c-N+J_0)_{J_0+m_0+j-|a|-2r}\prod_{i\ge3}(d_i)_{a_i}.
+\end{aligned}
+\end{equation}
+This is [1, (28), (31)--(32)] after clearing nonzero scales. Indeed $c,2c$ are nonintegral, $L\le N$, and $m_0\ge b_3$. The code checks the factorial bounds and only uses patterns with nonzero multiset product for the last falling factorial. A smaller working budget uses its own $J_0$.
+
+For clarity, at split count $s$ the continued probability of one exceptional pattern is $(s)_l(N-s)_{L-l}/(N)_L$. The ordinary slots supply $N-L-s+l$ fours. For the twos the continued multiplicity is $2c+2r-m_0$. Multiplying by the row scale of [1, (32)] and by $j!$ gives (30). The check $j+|a|-a_3\le J_0$ implies $J_0+m_0+j-|a|-2r\ge m_0-a_3\ge0$ on every contributing pattern.
+
+\cont{How the certificates cover infinite families}
+
+The entries are integer polynomials in $N,c$. Upon fixing $N$, test rational roots in $c$. With $H$ fixed and $M=2N-\alpha$, substitute $c=(2N-\alpha)/H$ and multiply each entry by $H^D$ where $D$ bounds the degree in $c$. Test integral roots in $N$. When $M$ varies independently of $N$, retain $c$ and apply the reduced-denominator test below.
+
+\subhead{Minors and rank}
+
+A sample modulo the prime 10009 selects row and column positions. Each symbolic determinant is computed in characteristic zero. Remove row and column contents, recording them and the signs of pivot permutations. For a square block of size $b$ with top left entry $z$, column $v$ and row $w$ below and beside it, use
+\begin{equation}
+ \det(zD-vw)=z^{b-2}\det\begin{pmatrix}z&w\\v&D\end{pmatrix}.
+\end{equation}
+Cancel pivot powers after factoring, check every factorization by multiplication and require an integral nonzero scalar and nonnegative net exponents. Products are checked again at two integer points. At isolated numerical triples the rank lower bound modulo 10009 lifts since the parameter denominator is a power of $H$, prime to 10009 there.
+
+\subhead{Two arithmetic restrictions}
+
+For a factor $G(N,c)$ having integer coefficients and constant leading coefficient $a$ in $c$ of positive degree, a zero requires $H\mid a$ since $M/H$ is reduced. For bidegree $(i,j)$ and $M=2N-\alpha$ we also have
+\begin{equation}
+ G(N,M/H)=0\ \Longrightarrow\ M\mid 2^iG(\alpha/2,0).
+\end{equation}
+Clear by $2^i H^j$ and reduce modulo $M$. A zero right side gives no restriction. Section 4 uses the leading coefficient even in that case. The samples used to select symbolic minors supply no proof of nonvanishing on their own.
+
+\sect{The first surviving class}
+
+Take $N=p+1$. For $k<4N$ we have $m_k=0$. At $4N$ there is just one missing point, all fours. If $M\ge2p+2$, the budget $t<0$ there gives $S\subset Y_p$, so $h_{4N}=1$. This uses only (5)--(6) and includes $H=4$.
+
+If $M=2p+1$, admissibility implies $H\ge7$. For $0\le u\le4$ we have $t=u$ and $k=2M+2+u$. The correction vanishes by [1, Theorem 2], so $h_k=m_k-R_k$. Counting as in Section 3 gives
+\begin{equation}
+ (h_{4N},h_{4N+1},h_{4N+2},h_{4N+3},h_{4N+4})=(0,0,0,0,1).
+\end{equation}
+Indeed, $N\ge4$ removes all length caps on the excesses except for the Euler term, whose budget is at most zero. The pair offsets are at most six and all height bounds stabilize by $H=8$. The code \texttt{audit213.py} checks $p=2,3,4$ and $H=7,8,9$ by direct partition counts. Formal values suffice for these counting identities.
+
+\subhead{The boundary}
+
+Let $M=2p$, so $N\ge4$. By [1, Theorem 3] we have $h_k=0$ through $4N+6$. We prove $h_{4N+7}=0$ in Section 6 together with the case $M<2p$. We now prove
+\begin{equation}
+ \rk A=m_{4N+8}-1,\qquad h_{4N+8}=1.
+\end{equation}
+Here $u=8$, $t=9$ and $5(N+1)>k$. The full lists stabilize at $N\ge9$, $H\ge12$. They then have 102 rows and 170 columns. The last possible part of a multiplier is eleven. A formal list may thus be built at height twelve, keeping $N,c$ independent.
+
+\subhead{Why a lower rank bound alone no longer suffices}
+
+At the preceding weight the tests map the high rows onto the entire missing space. At this weight a full row minor cannot exist. To locate the first nonzero reflected component one needs both an identity annihilating the columns and a minor detecting all remaining dimensions. We use different column lists for the two purposes.
+
+\cont{One relation for every height}
+
+Write $a'$ in nondecreasing order. Sort the rows lexicographically by $(2D+\sum a',D,a',v)$, starting at zero. The certificate \texttt{relation213.json} gives a column vector $V$ of 102 integer polynomials in $N,c$ of total degree at most 16. Each term is stored as the two exponents followed by the coefficient. There are 90 nonzero coordinates, precisely the rows with all excesses at most four. The last row uses $D=4$. Its coefficient is
+\begin{equation}
+ V_{101}=\prod_{i=1}^4(c^2-i^2)
+          \prod_{j=3}^4\prod_{r=1}^2(N-jc-r).
+\end{equation}
+This row exists for every $N\ge4$. Its coefficient never vanishes, since $H$ divides none of $1,3,4$. The vector was found by eliminating variables in the transpose and removing contents. Verification needs only polynomial arithmetic.
+
+\subhead{Upper rank certificate}
+
+The code \texttt{top213.py} checks $V^{\mathsf T}A=0$ in $\mathbb Z[N,c]$ on all 170 columns. There are two restrictions to check.
+
+For $H\ge9$ every discarded row has coefficient zero. For $H=7$, substitution $7c=2N-2$ kills all coefficients of omitted rows as polynomial identities after clearing $7^{16}$. The rows of excess four cannot simply be discarded at a free value of $c$.
+
+For $N=n=4,5,6,7$, omit respectively $18,8,3,1$ rows with $L>n$. The check sums their contributions in each retained column and substitutes $N=n$. All such sums vanish identically in $c$. This permits both restrictions at once. For $N=8$ only a column needs removal. No factorial normalization is used at an infeasible row. The nonzero last coefficient proves the required upper bound on rank.
+
+\cont{Why the rank cannot fall further}
+
+Use a minor of size one less than the number of rows. For $N\ge8$ cap the chosen columns by $|a|\le8+j$, omitting the formal column of nine threes. This only restricts a lower bound. The numbers below count the rows and the columns available to the minor.
+\begin{equation}
+\begin{array}{c|r|r|r}
+ N\ge8 &\text{rows}&\text{columns}&\text{rank}\\\hline
+ H=7&76&152&75\\
+ H=9&96&166&95\\
+ H=11&101&169&100\\
+ H\ge13&102&169&101
+\end{array}
+\end{equation}
+At each fixed $H$ use $c=(2N-2)/H$ with scale $H^{16}$. For $H\ge13$ the only factor requiring particular heights has bidegree $(8,9)$ with absolute leading coefficient $70992$. The possible odd divisors at least thirteen are
+\[
+ 17,\ 29,\ 51,\ 87,\ 153,\ 261,\ 493,\ 1479,\ 4437 .
+\]
+After substitution no allowed integral root remains. All other factors either involve $N$ alone or have no eligible height by the leading coefficient test.
+
+For $N=4,5,6,7$ and $H\ge13$ use minors of sizes $83,93,98,100$ and test all rational roots in $c$. The admissible pairs at smaller heights are
+\[
+ (N,H)=(5,9),(5,11),(6,9),(6,11),(7,11).
+\]
+In that order the ranks modulo 10009 are $87,92,92,97,99$. There are eight symbolic minors with 281 factors counted once per minor. This proves the rank assertion. With the weight $4N+7$ treated in Section 6, (6) proves Theorem 1.\finish
+
+\panel{At $p=8$, $H=7$, $M=16$, the first class occurs at $k=44$. Thus the top of $\mathcal C_\Gamma$ has weight $90-44=46$.}
+
+\sect{One more weight above the boundary}
+\begin{theorem}
+If $M>2p$, then
+\begin{equation}
+ [x^w]\Delta_p=0\qquad(0\le w\le2M+8+\eta).
+\end{equation}
+Full equality $Q_1(x)=D_p(x)$ and flatness follow if
+\begin{equation}
+ M\ge\lfloor pB/2\rfloor-3+\mathbf1_{\{pB\equiv3\bmod4\}}.
+\end{equation}
+\end{theorem}
+At $H=4$ the result already holds by [1, Section 6]. Assume $H\ge5$. Only $k=2M+9+\eta$ remains after [1, Theorem 2]. Take $N=(M+\eta)/2\ge3$, so $p\le N-1$. As in [1, Section 6], $\dim Z_{N-1}=B^\circ_{N-1}$. Hence the rank modulo $Y_{N-1}$ is bounded above by $\dim S-B^\circ_{N-1}$. Attainment gives $S\cap Y_{N-1}=Z_{N-1}$. The injections of [1, Section 3] then give $S\cap Y_p=Z_p$, including when $N-1$ is only a formal cutoff.
+
+Here $u=9-\eta$, $t=8$ and $3M+6>k$. The target is the count from Section 3. For $N\ge u$, $H\ge u+4$ the lists stabilize, the Euler term is empty and the pair offsets all fit.
+\begin{equation}
+\begin{array}{cc|rrr}
+\eta&u&\text{columns}&\text{tests}&\text{target}\\\hline
+0&9&114&150&95\\
+1&8&114&102&88
+\end{array}
+\end{equation}
+
+We split off each $3\le N<u$ and $5\le H<u+4$ individually on the two axes. At a fixed numerical pair, existence of an admissible $p$ is equivalent to admissibility at $p=2$. For even $M$ the height must be odd.
+
+\cont{Fixed fours and propagation}
+
+In \texttt{strict213.py} start with the more restrictive $L+v\le N$ of [1, (39)]. Fixed fours use no slots. The two cases in which this distinction matters for the calculation are
+\begin{equation}
+\begin{array}{c|c|r|r|r|r}
+ N&H&\text{initial tests}&\text{added}&\text{initial rank}&\text{final rank}\\\hline
+ 3&7&44&5&44&46\\
+ 4&5&22&1&22&23
+\end{array}
+\end{equation}
+Both use even $M$. The ranks shown are modulo 10009. The added tests use $L\le N$. At $(4,5)$ the cutoff three need not be admissible.
+
+The even case has eleven symbolic minors and nineteen fixed tests of rank. The odd case has thirteen and twenty-four. Among 828 factors, those with constant leading coefficient in $c$ of positive degree in the two free parameters are excluded by the height bound, using only the odd part for even $M$. For the two factors left after the univariate checks, the divisibility test of Section 3 gives
+\begin{equation}
+ \begin{array}{c|r|r|r}
+  \eta& 2^i G(\eta/2,0)&\text{eligible divisors}&\text{no root modulo a prime}\\\hline
+  0&-940032&82&81\\
+  1&31104000&20&19
+ \end{array}
+\end{equation}
+The primes are at most 131 and do not divide the specialized leading coefficient. The two remaining cases, $M=18,15$, each have only the rational root $c=3$, impossible in lowest terms. This proves attainment in every case.
+
+By [1, Theorem 1], the coefficients are nonnegative and do not increase along either parity from $w\ge pB+1$. Thus it suffices to reach $k=pB+2,pB+3$. Solving $2M+9+\eta\ge pB+3$ in the four residues of $pB$ gives the claimed bound. It improves [1] by one for residues one and two, with no change for zero and three. No minimality is claimed.\finish
+
+\sect{Coefficients at and below the boundary}
+
+\begin{theorem}
+For $M\le2p$ and $1\le k\le4p+12$,
+\begin{equation}
+ [x^{k-1}]\Delta_p=R_k-m_k+\mathbf1_{\{M=2p,\ k=4p+12\}} .
+\end{equation}
+In particular at $M=2p$,
+\begin{equation}
+ \Delta_p\equiv\Pi_{p,H}\pmod{x^{4p+12}} .
+\end{equation}
+For $M<2p$ the simultaneous quotient has degree at most $F-4p-13$.
+\end{theorem}
+
+Take $N=p+1\ge4$ and $H\ge7$. By [1, Theorem 3] we need $u=7,8$ only. The boundary at eight was proved in Section 4. For the other cases we show full row rank. Since $5(N+1)>4N+u$ the tests are complete. For $v>0$ we have $L+v\le u-3v$, at most four for $u=7$ and five for $u=8$. At strict deficit $N\ge5$ as $M\ge N+2$. Thus even the restricted lists with $L+v\le N$ suffice.
+
+\subhead{Seven units above the first missing weight}
+
+Use budget eight, available since $t=u+2p-M+1$. The following are full row counts, with the last column applying to all $H\ge11$.
+\begin{equation}
+\begin{array}{c|rrrrr}
+ N\backslash H&7&8&9&10&\ge11\\\hline
+ 4&40&46&50&51&52\\
+ 5&45&51&55&56&57\\
+ 6&47&53&57&58&59\\
+ \ge7&48&54&58&59&60
+\end{array}
+\end{equation}
+The 20 main minors in \texttt{sign213.py} have 571 factors. Selected columns fit already at $N=7$ in the final row. At fixed $N$ test $N+2\le M\le2N-2$ against rational roots $c$, keeping only eligible $H=M/c$. The exceptions $(N,M,H)=(5,8,11),(6,10,11)$ have full rank modulo 10009.
+
+\cont{Handling the exceptional factors}
+
+For $N\ge7$ the factors in $N$ alone have no eligible root. After the leading coefficient test we may discard $2N-Hc+b$ with $b\ge-1$, since $M\le2N-2$. Three cases remain.
+
+At $H=8$ a quartic with leading coefficient of absolute value 16 and cubic coefficient divisible by four gives $8^4G(N,M/8)\equiv16\bmod32$, as $M$ is odd. At $H=14$ we have $c<N/7$ and
+\begin{equation}
+ 3N^2-12Nc-10N+14c^2+19c+7
+ >\frac{(N-7)(9N-7)}7\ge0 .
+\end{equation}
+Indeed $3N^2-12Nc>9N^2/7$. At $H=11$ the remaining linear factor $2N-11c-2$ vanishes only at $M=2N-2$. On this line use a new minor with the column cap at $N=7$. Its 31 factors have just one integer root $N\ge7$, namely 12, at which $M=22$ violates coprimality. This finishes $u=7$ and the proof of Theorem 1.
+
+\subhead{Eight units at strict deficit}
+
+At $M<2p$ use budget ten. Cap the columns at length $8+j$ when $N\ge8$. The test counts for $H=7,8,9,10,11,\ge12$ in that range are
+\begin{equation}
+ 76,\quad90,\quad96,\quad100,\quad101,\quad102.
+\end{equation}
+For $N=5,6,7$ and $H\ge12$ the respective counts are $94,99,101$. Rational roots are excluded as above with $M\le2N-3$. For smaller heights these three lengths give only five admissible triples, each of full rank modulo 10009:
+\begin{equation}
+\begin{array}{c|ccccc}
+ (N,H,M)&(6,10,9)&(6,11,9)&(7,9,11)&(7,10,11)&(7,11,10)\\\hline
+ \rk&97&98&95&99&100
+\end{array}
+\end{equation}
+
+\cont{Two minors with no common rank failure}
+
+Assume $N\ge8$. As before the factors in $N$ alone have no eligible root. At $H<12$, linear factors $2N-Hc+b$ with $b\ge-2$ are positive. The remaining possibilities after the height test occur at $H=8$. One is a sextic of leading coefficient of absolute value 336 and next coefficient divisible by eight. Scaling by $8^6$ gives 16 modulo 32. The other is $G_2$ below, with $8G_2(N,M/8)$ odd.
+\begin{equation}
+\begin{aligned}
+ G_1&=4N^2-20Nc-12N+24c^2+29c+8,\\
+ G_2&=N^2-8Nc-4N+16c^2+13c+3 .
+\end{aligned}
+\end{equation}
+
+For $H\ge12$ these quadratics also pose no problem. The first decreases through $N/6>c$, where its value is $4N^2/3-43N/6+8>0$. The second requires $H=16$ and decreases through $N/8>c$, with endpoint value $N^2/4-19N/8+3\ge0$.
+
+One factor remains in the chosen minor of order 102. For $|a|\le8+j$, sort the columns by $j$, then $\sum_{i\in a}(i-2)$, then lexicographically by the nondecreasing list $a$. Replace column 85 by 86 (zero-based), changing $(j,a)$ from $(0,(3,5,7))$ to $(0,(3,6,6))$. The same tests leave one factor in the new minor. For the two remaining polynomials $Q,R$ the exact computation gives
+\begin{equation}
+\begin{aligned}
+ \operatorname{bideg}(Q,R)&=((8,9),(6,8)),\\
+ \deg_N\Res_c(Q,R)&=65,\qquad
+ \{n\in\mathbb Z:\Res_c(Q,R)(n)=0\}=\{-2,1,3,4\}.
+\end{aligned}
+\end{equation}
+A common zero is impossible. These calculations use ten minors with 451 factors at $u=8$. This proves the full rank statements. Substitution in (6) yields the coefficient formula and the degree bound.
+
+\cont{Boundary coefficients and the first positive term}
+
+For (43), [1, (45)] covers $u\le6$. At $u=7,8$ clip $p$ at $u$ and $H$ at 13. Indeed at $N\ge u+1$ all column excesses, Euler excesses and tests fit. Pair shifts have total budget $u+4\le12$ and no triple occurs in the stable length range. Any triple at smaller $p$ has budget $u+4-2p$ before its indices. At $H\ge13$ the Euler term is empty and all other counts stabilize. In (8) the largest index sum needed is $u$. The full numerator in (6) is retained, including the triple at $p=3,u=8$. The $20+24$ comparisons in \texttt{sign213.py} and \texttt{audit213.py} prove the congruence.\finish
+
+\begin{theorem}
+Suppose $M=2p-3$. Write $a x^{4p+j}$ for the first positive term of $\Delta_p$. On admissible triples the following table is exhaustive. Lists in a cell follow the indicated heights in order. Write $\epsilon=\mathbf1_{\{p=9\}}$.
+\begin{equation}
+\begin{array}{c|c|c|l}
+p&H&j&a\\\hline
+6&\ge19&11&11\\
+7&12&9&3\\
+7&13,\ldots,16&10&10,7,6,5\\
+7&\ge17&10&4\\
+8&10,\ldots,14&9&11,7,5,2,1\\
+8&15,16&10&9,8\\
+8&\ge17&10&7\\
+\ge9&7&7&2\\
+\ge9&8,9&8&4,1\\
+\ge9&10,\ldots,15&9&12,8,6,3,2,1\\
+\ge9&16&10&11-\epsilon\\
+\ge9&\ge17&10&10-\epsilon
+\end{array}
+\end{equation}
+\end{theorem}
+Some cells include formal counts at excluded triples. For example $p=8,H=13$ gives $M=13$ and is not admissible.
+
+\cont{Proof of the classification}
+
+The assumptions force $p\ge6$. The first three values $p=6,7,8$ have minimum possible heights $19,12,10$ from $(p-4)H>\max(3M,2M+H)$. For $p\ge9$ we allow all $H\ge7$ in the counts. Always impose (1) when reading the result.
+
+The first nonzero coefficient is $-1$ at $k=2M+3$ by [2, Section 6]. In particular $u=-7$ there. It is enough to check through $u=7$ for $p\ge7$ and $u=8$ for $p=6$. In this range the terms in $R_k$ have the following budgets before charging for the indicated parts:
+\begin{equation}
+\begin{array}{c|r}
+\text{column excess}&u+4\\
+\text{Euler excess}&u+7-H\\
+\text{two shifts}&u+10\\
+\text{three shifts}&u+15-2N
+\end{array}
+\end{equation}
+Four distinct shifts cost at least $4M+10>k$. The pair contribution has negative sign and the triple contribution positive sign. At $N\ge12$ there is no triple and all length caps allow every needed term. Thus we may replace $p\ge11$ by 11. Similarly $H\ge19$ may be replaced by 19, since even the pair budget is at most 18 and the Euler excess is negative there.
+
+\subhead{Finite comparison}
+
+This leaves $1+8+10+3\cdot13=58$ clipped pairs and $58\cdot15+1=871$ coefficients. The code computes both the full product and the shift counts. It compares the first positive term to the table in every case. For example, with $p=6$, $H=19$, the last four values for $u=5,6,7,8$ are $-13,-6,-2,11$. This last case requires the entire new coefficient range.\finish
+
+\sect{Growing deficits at fixed height}
+
+Write $d=2p-M\ge0$, $N=p+1$ and $k=4N+u$. The next estimate bypasses the simultaneous rank.
+
+\begin{proposition}
+Suppose $k\ge1$, $N\ge u+d+1$ and $2N>u+3d$. With coefficients of negative index taken as zero, put
+\begin{equation}
+\begin{aligned}
+ A_H(x)&=\frac1{(1-x^2)\prod_{i=1}^{H-4}(1-x^i)},\\
+ L_H(d,u)&=[x^{u+d+1}]\frac{A_H}{(1-x)(1-x^{H-2})}\\
+ &\quad-[x^{u+2d+1}]\frac{A_H}{(1-x^{H-3})(1-x^H)}
+ -[x^u]\frac{A_H(1+x^3)}{(1-x^2)(1-x^4)}.
+\end{aligned}
+\end{equation}
+Then $[x^{k-1}]\Delta_p=L_H(d,u)+h_k\ge L_H(d,u)$.
+\end{proposition}
+
+There is no triple since $k<3M+6$. The column budget is $u+d+1$. With length caps inactive, its cumulative count has generating function
+\[
+ \frac{1}{(1-x)(1-x^2)\prod_{i=1}^{H-2}(1-x^i)} .
+\]
+Subtracting the Euler term multiplies this by $1-x^{H-3}$. For pairs, divide the following sum by $\prod_{i=2}^H(1-x^i)$ and extract at $k-2M=u+2d+4$:
+\begin{equation}
+ \sum_{1\le i<j<H}x^{i+j}
+ =\frac{x^3(1-x^{H-1})(1-x^{H-2})}{(1-x)(1-x^2)}.
+\end{equation}
+Finally the multiset of excesses and the pairs of threes give $A_H$. Fixed twos, an unpaired three and extra fours give $(1+x^3)/((1-x^2)(1-x^4))$. All exceptional blocks fit since $u<N$. Equation (6) proves the assertion.\finish
+
+\cont{A linear bound for the first positive weight}
+
+\begin{theorem}
+Fix $H\ge7$ and set
+\begin{equation}
+ n=H-2,\qquad z=\frac1n\log\frac{\sqrt{H(H-3)}}2,\qquad a=z^{-1}-1.
+\end{equation}
+For all sufficiently large deficits $d$ and every admissible triple with $p\ge d+\lfloor ad\rfloor$, the first positive coefficient of $\Delta_p$ occurs no later than weight $4p+3+\lfloor ad\rfloor$.
+\end{theorem}
+
+Here $0<z<1/2$, as $e^{n/2}>1+n/2=H/2$. Thus $a>1$, and $u=\lfloor ad\rfloor\ge d$ ensures the two conditions of the proposition.
+
+Each rational function in the three extractions has a unique pole of largest order $n+1$ at one. Every other root of unity loses at least the factor $1-x$. Partial fractions, with leading coefficient obtained by replacing $1-x^i$ by $i(1-x)$, give
+\begin{equation}
+\begin{aligned}
+ L_H(d,u)&=\frac{d^n}{2(H-4)!\,n!}\,W_H(a)+O_H(d^{n-1}),\\
+ W_H(a)&=\frac{(a+1)^n}{n}-\frac{(a+2)^n}{H(H-3)}-\frac{a^n}{4}.
+\end{aligned}
+\end{equation}
+The floor and fixed index shifts only affect the error. Divide by $(a+1)^n$. Since $(1\pm z)^n<\exp(\pm nz)$,
+\begin{equation}
+ \frac{(1+z)^n}{H(H-3)}+\frac{(1-z)^n}{4}
+ <\frac{1}{\sqrt{H(H-3)}}<\frac1n .
+\end{equation}
+The last inequality uses $H(H-3)-(H-2)^2=H-4>0$. This proves positivity at the stated weight.\finish
+
+This upper bound is uniform in $p$ in the specified range. It gives neither a sharp slope nor an explicit threshold in $d$.
+
+\cont{Five more families}
+
+In low weights the same lower bound becomes an equality. Here $a x^{4p+j}$ again denotes the first positive term, so $a$ is now an integer coefficient.
+\begin{equation}
+\begin{array}{cc|c|rr}
+ d&H&\text{range}&j&a\\\hline
+ 4&7&p\ge24&9&7\\
+ 4&9&p\ge12&10&3\\
+ 4&11&p\ge12&11&1\\
+ 5&7&p\ge28&11&21\\
+ 5&8&p\ge17&11&3
+\end{array}
+\end{equation}
+
+In each row enforce (1). The displayed lower bound on $p$ is automatic except in the third row. Indeed $(p-d-1)H>3(2p-d)$ gives the indicated minima in the other four.
+
+By [2, Section 6] the first nonzero term occurs at $u=-2d-1$. The proposition applies from there through $u=8$. Both inequalities are strongest at eight and hold at the smallest displayed $p$. Section 6 gives $h_k=0$ on this interval. Thus the count depends only on $d,H,u$ in these families.
+
+For the last row of (57), take $d=5$ and $H=8$. Write $C_1,C_2,C_3$ for the three coefficient extractions in (52), so $L_8(5,u)=C_1-C_2-C_3$. The last four values are $-57,-39,-30,3$.
+\[
+\begin{array}{r|rrr|r}
+u & C_1 & C_2 & C_3 & L_8(5,u)\\\hline
+5 & 284 & 321 & 20 & -57\\
+6 & 391 & 392 & 38 & -39\\
+7 & 518 & 494 & 54 & -30\\
+8 & 689 & 596 & 90 & 3
+\end{array}
+\]
+The first positive term is therefore $3x^{4p+11}$. The code \texttt{stable213.py} expands the geometric series and also compares 180 values with the full product for $R_k-m_k$. These comparisons use formal parameters and make no claim about $h_k$.
+
+\panel{\key{Why a sign bound is possible.} The unknown reflected dimension enters with a plus sign. A positive value of the explicit part forces a positive correction even without determining the dimension. A negative value alone would not force the opposite sign.}
+
+\sect{Evidence and open questions}
+
+\subhead{Scope of the calculations}
+
+The proofs in Sections 4--6 use 63 symbolic minors with 2162 factors counted once per minor, 55 fixed rank checks and a polynomial relation verified on every column. The 126 determinant evaluations at integer pairs are cross-checks. The logs record the selected indices, scalar factors and factorizations. In the code $y$ denotes $c$.
+
+The code \texttt{audit213.py} separately enumerates partitions and chooses the smallest counted parts first. It splits a singleton into two parts as equal as possible and evaluates the signed sums over the rationals before clearing denominators for integer ranks. Eighteen cases include four on the boundary, three at $M=2p+1$, five at deficit three and six tests at the cutoff of Section 5. At $(M,H)=(8,5)$ the latter uses a formal cutoff. These checks share the mathematical scaling of Section 3. A further 19107 rational comparisons in \texttt{strict213.py} share the symbolic test lists.
+
+The supplementary program \texttt{cross213.py} builds the signed sums in (27) by enumerating splits directly. It checks all 55 fixed ranks over the rationals, all 63 minors at one rational point each, both minors used in (49) at three further points and the relation in Section 4 at three boundary points. These finite checks share the proof formulas and do not establish the polynomial identities.
+
+\subhead{What remains open}
+
+The local calculation of Section 2 yields a lower bound on a growing interval. An upper bound there, an effective starting weight for general $p$, and an explanation of the shift and truncation after imposing the tails remain to be found. In particular the full boundary series and general boundary flatness do not follow from the top component.
+
+For $M>2p$ general equality outside the sufficient ranges remains open, subject to known special cases. It would be useful to replace individual minors by a general rank argument and determine the recovery dimensions of [1, (25), (29)] without forming the matrices. For larger deficits the first positive term is known here only in the stated subfamilies. The leading asymptotic polynomial in Section 7 provides a test for other slopes.
+
+\cont{References and reproduction}
+\begingroup\small\raggedright\linespread{1.13}\selectfont\setlength\parskip{7pt}
+{\hangindent=19pt\noindent\makebox[19pt][l]{\key{[1]}}Okino, K. (2027). Generative Structural Theory v3.212 — Critical Length Ranks and Recovery across Lengths at Mixed Gaps. SD Lab LLC. \bref{10.5281/zenodo.25859622}\par}
+
+{\hangindent=19pt\noindent\makebox[19pt][l]{\key{[2]}}Okino, K. (2027). Generative Structural Theory v3.210 — Length Filtrations and Sign Changes at Mixed Gaps. SD Lab LLC. \bref{10.5281/zenodo.25836879}\par}
+
+{\hangindent=19pt\noindent\makebox[19pt][l]{\key{[3]}}Okino, K. (2027). Generative Structural Theory v3.209 — An Explicit Bound for First Differentiation at Mixed Gaps. SD Lab LLC. \bref{10.5281/zenodo.25836858}\par}
+
+{\hangindent=19pt\noindent\makebox[19pt][l]{\key{[4]}}Okino, K. (2027). Generative Structural Theory v3.208 — First Differentiation at Mixed Gaps: A Generic Formula and Two Rank Tests. SD Lab LLC. \bref{10.5281/zenodo.25836817}\par}
+\subhead{Reproducing the results}
+From the extracted directory install the versions in \texttt{README.md}, check \texttt{SHA256SUMS.txt} and run
+\begin{verbatim}
+python -B code/replay.py --full
+\end{verbatim}
+The runner checks the inventory and nine transcripts. The research programs are \texttt{cluster213.py}, \texttt{top213.py}, \texttt{strict213.py}, \texttt{sign213.py}, \texttt{stable213.py}, \texttt{audit213.py} and \texttt{cross213.py}. The remaining tests cover document consistency and deliberately modified copies in memory.
+
+\subhead{Research materials}
+\url{https://github.com/Koji-Okino/GST-V3}
+
+The distribution contains the English source, the Japanese proof, the relation vector and all programs and logs used here.
+\par\endgroup
+\end{document}
