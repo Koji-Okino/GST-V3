@@ -1,0 +1,700 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=29mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{colortbl}
+\usepackage[protrusion=false]{microtype}
+\usepackage{amsthm,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.211 — Length Ranks in Every Weight and Nonnegative Corrections at Mixed Gaps},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25859608},pdfkeywords={Numerical semigroups, Hilbert series, Finite differences, Polynomial interpolation, Flatness}}
+% Preserve large parentheses when the PDF is copied as text.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{ceilingleftbigg}{2308}
+\pdfglyphtounicode{ceilingrightbigg}{2309}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pdfglyphtounicode{vextendsingle}{23D0}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.211}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 2 January 2027\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{10pt}\setlength\emergencystretch{3em}\linespread{1.315}\raggedbottom\renewcommand{\arraystretch}{1.22}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{\mbox{DOI #1}}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Res}{\operatorname{res}}
+\hyphenation{dif-fer-en-tial real non-ic non-ics}
+\setcounter{MaxMatrixCols}{13}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\clubpenalty=10000\widowpenalty=10000
+\begin{document}
+\righthyphenmin=3\relax\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax
+% Keep the cases delimiters when copying text.
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{floorleftbigg}{230A}
+\pdfglyphtounicode{floorrightbigg}{230B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\disc}{\operatorname{disc}}
+\pdfglyphtounicode{angbracketleftbigg}{27E8}
+\pdfglyphtounicode{angbracketrightbigg}{27E9}
+\frenchspacing
+\setlength\abovedisplayskip{11pt}\setlength\belowdisplayskip{11pt}
+\setlength\abovedisplayshortskip{7pt}\setlength\belowdisplayshortskip{9pt}
+
+
+{\sffamily\bfseries\large\color{sea}Generative Structural Theory v3.211\par}
+\medskip
+{\sffamily\bfseries\fontsize{19}{23}\selectfont\color{ink}\raggedright Length Ranks in Every Weight and\\Nonnegative Corrections at Mixed Gaps\par}
+\medskip
+Koji Okino $\cdot$ SD Lab LLC\quad 2 January 2027\\
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\quad \bref{10.5281/zenodo.25859608}
+\begingroup\linespread{1.13}\selectfont
+\subhead{Abstract}
+Let $p\ge2$ and let $M,H$ be coprime positive integers with $(M-p-1)H-2M>\max(M,H)$. For $M>2p$ every coefficient of the difference between the first differentiation cokernel series and its prediction is nonnegative. With $M,H$ fixed these differences increase weakly with $p$ throughout this range. Equality of series is equivalent to flatness of the simultaneous polynomial deformation.
+
+We prove a rank formula in every weight for multipliers of length $s$ with $2s<M$ and $H\ge5$. The Euler relations generate all relations among the high rows modulo shorter rows. To detect them we replace two threes by three twos in a finite difference. The resulting samples, together with zeros forced by falling factorials, determine a polynomial on an affine slice.
+
+For $M>2p$ we prove the prediction through weight $2M+3$ for even $M$ and $2M+4$ for odd $M$. With $B=\max(H,6)$ the full prediction and flatness follow for
+\[
+ M\ge\lfloor pB/2\rfloor-\mathbf 1_{\{4\mid pB\}}.
+\]
+An exact example exhibits a dimension missed by summing separate ranks. The general prediction for $M>2p$ remains open.
+\subhead{Keywords}\raggedright
+Numerical semigroups, Hilbert series, Finite differences, Polynomial interpolation, Flatness
+\par\endgroup
+\panel{\key{Guide.} Sections 2--4 give the rank and sign theorems without computation. Section 5 uses twelve polynomial minors. Section 6 isolates the first loss in the separate rank estimates.}
+
+\sect{The discrepancy at a mixed gap}
+
+Work over a field $K$ of characteristic zero. Call $(p,H,M)$ admissible for positive integers satisfying
+
+\begin{equation}
+\gcd(M,H)=1,\qquad p\ge2,\qquad q=(M-p-1)H-2M>\max(M,H).
+\end{equation}
+
+We have $H\ge4$, $M\ge p+3$. Then $q=MH-M-H-M-pH$ is a gap of $\langle M,H\rangle$. Put $\Gamma=\langle M,H,q\rangle$. Use expansions at infinity, $\deg T=1$, $\deg z_j=j$. Following [1, (2)--(4)] set
+
+\begin{equation}
+\begin{aligned}
+Z&=T^M+\sum_{j=2}^M z_jT^{M-j},\qquad
+\mathcal A=K[z_2,\ldots,z_M]/([T^{-i}]Z^{H/M}:i>0),\\
+\mathcal C_\Gamma&=\mathcal A/([T^{-i}]Z^{q/M}:i>0),\\
+I(a)&=\{f\in\mathcal A[T]:fZ^{a/M}\in\mathcal A[T]\},\\
+Q_1&=(I(q+M)\cap I(q+H))/\partial I(q),\quad\partial=d/dT.
+\end{aligned}
+\end{equation}
+
+Write $Q_1(x)$ for its Hilbert series. We display the dependence on $p$ in the discrepancy $\Delta_p$ and use $\preceq$ for coefficientwise order.
+
+\begin{equation}
+\begin{aligned}
+G_{h,r}&=\prod_{j=1}^r\frac{1-x^{h+j}}{1-x^j},\qquad B=\max(H,6),\\
+D_p(x)&=(x^{2p+2}+x^{2p+4})\sum_{j=0}^{p-1}x^{4j}G_{H-2,p-1-j},\\
+\Delta_p(x)&=Q_1(x)-D_p(x),\qquad \eta=M\bmod 2.
+\end{aligned}
+\end{equation}
+
+Let $L_\Gamma$ count subsets of the nonnegative integers containing zero and stable under addition by $\Gamma$. For $M>2p$, [3, Theorems 1 and 3] and [1, (8)] give
+
+\begin{equation}
+\Delta_p(1)=\epsilon_\Gamma=\dim_K\mathcal C_\Gamma-L_\Gamma\ge0.
+\end{equation}
+
+Vanishing of $\epsilon_\Gamma$ is equivalent to flatness in [3]. The equations use the coefficients of $(Z(T)P_d(T-Mb)-P_d(T)Z(T-db))/b$ for monic $P_d$ of degrees $d=H,q$, dividing before specialization at $b=0$.
+
+\cont{What the sign determines}
+
+\begin{theorem}
+
+Fix $M,H$. For admissible indices $2\le p\le r$ with $2r<M$,
+
+\begin{equation}
+0\preceq\Delta_p\preceq\Delta_r,\qquad \Delta_p=0\ \Longleftrightarrow\ \epsilon_\Gamma=0.
+\end{equation}
+
+Here $\Gamma$ is formed at $p$. Also $[x^{w+2}]\Delta_p\le[x^w]\Delta_p$ for $w\ge pB+1$.
+
+\end{theorem}
+
+Flatness thus descends to smaller admissible indices. A failure at one weight persists at that weight on increasing the index within the range. In contrast, for $M<2p$ the first discrepancy is $-1$ at $2M+2$ and a later one is positive [1, Theorem 2]. For $M=2p$ the known initial correction starts with $+1$ at $4p+4$ [1, (6)].
+
+\begin{theorem}
+
+For every admissible triple with $M>2p$,
+
+\begin{equation}
+\begin{aligned}
+0\le w\le 2M+3+\eta&\ \Longrightarrow\ [x^w]\Delta_p=0,\\
+M\ge \lfloor pB/2\rfloor-\mathbf1_{\{4\mid pB\}}&\ \Longrightarrow\ \Delta_p=0,\quad\epsilon_\Gamma=0.
+\end{aligned}
+\end{equation}
+
+\end{theorem}
+
+The previous sufficient bound was $\min\{p(B-2)-3,\lceil11pB/17\rceil+2\}$ [1, Theorem 1]. The table counts admissible integers in the interval from the new bound up to but excluding the old one. Other special results can overlap this interval.
+
+\begin{equation}
+\begin{array}{rr|rr|r}
+p&H&\text{v3.210}&\text{v3.211}&\text{count}\\\hline
+3&15&32&22&6\\4&11&31&21&9\\5&9&32&22&7\\
+10&12&80&59&8\\100&10&650&499&61\\1000&100&64708&49999&5884
+\end{array}
+\end{equation}
+
+No minimality is asserted. For $H=4$ the inequality $M>4(p+1)$ gives full equality by [1, Theorem 1]. We assume $H\ge5$ from here on.
+
+\sect{The rank of one length}
+
+For the rank argument take any coprime positive $M,H$ with $H\ge5$. In $P=K[e_2,\ldots,e_H]$, $\deg e_i=i$, fix a nonnegative row weight $k$. For a nonnegative tuple $m$ use
+
+\begin{equation}
+\begin{aligned}
+c&=M/H,\qquad g_j=[z^j]\left(1+\sum_{i=2}^H e_i z^i\right)^c,\qquad T=k-M-1,\\
+\ell(m)&=\sum_i m_i,\quad w(m)=\sum_i i m_i,\quad v_m=e^m g_{k-w(m)},\\
+Y_s&=\operatorname{span}\{v_m:\ell(m)\le s\},\quad S=\operatorname{span}\{v_m:w(m)\le T\},\\
+A_s&=\operatorname{span}\{v_m:\ell(m)=s,\ w(m)\le T\},\quad Z_s=\sum_{j=0}^s A_j.
+\end{aligned}
+\end{equation}
+
+Here $T$ is a cutoff, $g_j=0$ for $j<0$, and $Y_{-1}=Z_{-1}=0$. We call the rows defining $S$ high since the coefficient index exceeds $M$. For $s\ge0$ write
+
+\begin{equation}
+\begin{aligned}
+N_s&=\#\{m:\ell(m)=s,\ w(m)\le T\},\\
+E_s&=\#\{m:\ell(m)=s-1,\ w(m)\le T-H+1\},\\
+r_s&=N_s-E_s,\qquad B_s^\circ=\sum_{j=0}^s r_j,\qquad
+\rho_s=\dim((Y_{s-1}+A_s)/Y_{s-1}).
+\end{aligned}
+\end{equation}
+
+\begin{theorem}
+
+For every $k$ and every $s\ge0$ with $2s<M$,
+
+\begin{equation}
+\rho_s=r_s,\quad A_s\cap Y_{s-1}\subseteq Z_{s-1},\quad \dim Z_s=B_s^\circ.
+\end{equation}
+
+The $E_s$ Euler relations form a basis of the formal relations on the $N_s$ rows modulo $Y_{s-1}$.
+
+\end{theorem}
+
+In [1, Sections 2--3] an estimate of this kind was used for $s>p$ under $11k+1\le17M$. Here the weight is unrestricted. For $s=0$ the sole possible row has $k\ge M+1\ge2$ and is nonzero by writing $k$ with twos and threes.
+
+\cont{The Euler relations and the column scale}
+
+Let $s\ge1$ and $t=T-2s\ge0$, since otherwise this layer is empty. For each tuple $b$ counted by $E_s$ put $l=k-w(b)\ge M+H$. Logarithmic differentiation as in [1, (14)] gives
+
+\begin{equation}
+l v_b=\sum_{i=2}^H\big((1+c)i-l\big)v_{b+\epsilon_i}.
+\end{equation}
+
+Here $\epsilon_i$ is a unit tuple. Only $i=H$ at $l=M+H$ can leave the high list, and then its coefficient vanishes. The coefficient at $H-1$ is nonzero since $(H-1)c$ is nonintegral. Each row containing this index has exactly one such predecessor. Eliminating by decreasing multiplicity gives $E_s$ distinct pivots. The right side represents a shorter high row.
+
+Write $(a)_j$ for falling factorials, $(a)_{-j}=1/\prod_{b=1}^j(a+b)$ for $j>0$, and $(d)_m=\prod_i(d_i)_{m_i}$. At each integer column $d\ge0$ of weight $k$, put $L=\ell(d)$. The coefficient of $e^d$ in $v_m$ is $(c)_{L-\ell(m)}(d)_m/\prod d_i!$. Multiply the column by $\prod d_i!/(c)_{L-s+1}$. A dependence modulo $Y_{s-1}$ after pivot elimination gives
+
+\begin{equation}
+\frac{F(d)}{c+s-L}=P_0(d),\qquad F=\sum_{\substack{\ell(m)=s,\ w(m)\le T\\m_{H-1}=0}} f_m(d)_m,\qquad\deg P_0<s.
+\end{equation}
+
+Indeed for length $j<s$ the ratio of the two falling factorials has degree $s-1-j$ in $L$. It remains to show all $f_m=0$. This will also give the inclusion in (10), since every pivot reduction stays high. Then $\dim Z_s-\dim Z_{s-1}=\rho_s$ proves the dimension formula by induction.
+
+\cont{Continued finite differences}
+
+Use $s$ labelled binary blocks plus fixed parts. In each block splitting preserves weight and adds one part. Let the unsplit total length be $L_0$ and the total weight $k$. Put $x_0=c+s-L_0$. At $j$ splits let $C(j)$ be the mean of $F$ over the $\binom{s}{j}$ choices. It extends to a polynomial of degree at most $s$. Indeed counts are affine in the bits and a monomial in $b$ distinct bits has mean $(j)_b/(s)_b$ after multilinear reduction.
+
+The alternating sum kills $P_0$ since each monomial misses a bit. Partial fractions at the integers $0,\ldots,s$ give
+
+\begin{equation}
+0=\sum_{j=0}^s(-1)^j\binom{s}{j}\frac{C(j)}{x_0-j}=\frac{(-1)^s s!}{(x_0)_{s+1}}C(x_0).
+\end{equation}
+
+Use ordinary blocks $4\leftrightarrow 2+2$ except for $b$ specified blocks. In a specified pattern with $l$ splits, insert $j-l$ ordinary splits and $s-b-j+l$ unsplit fours. The pattern has weight
+
+\begin{equation}
+\omega_l(j)=\frac{(j)_l(s-j)_{b-l}}{(s)_b}.
+\end{equation}
+
+Sum the resulting evaluations against (14) at $j=x_0$. This gives $C(x_0)=0$ even for $b=s$. To see this, expand first in the specified bits with coefficients polynomial in $j$. For a product of $a$ bits the pattern sum of that product alone has degree at most $b$ and equals $(j)_a/(s)_a$ at $s+1$ integers, hence identically. Its coefficient has degree at most $s-a$. This proves the continuation without assuming a degree bound on an individual weighted summand.
+
+Every continued point has $L=c+s$, $w(d)=k$. Every pattern weight there is nonzero because $x_0$ is nonintegral.
+
+\sect{Interpolation with two threes}
+
+At height $5\le h\le H$ use variables $d_2,\ldots,d_h$ on the affine slice $\ell(d)=c+n$, $w(d)=k^\prime$. For length $n$ the symbols $(d)_m$ omitting any one index $i$ with $ic$ nonintegral are independent. We recall the proof of [1, (20)--(21)]. For $\ell(b)<n$ the first identity below recovers shorter symbols. For $\ell(b)=n-1$ the second is a relation.
+
+\begin{equation}
+\begin{aligned}
+\sum_{i=2}^h(d)_{b+\epsilon_i}&=(c+n-\ell(b))(d)_b,\\
+\sum_{i=2}^h((1+c)i-k^\prime+w(b))(d)_{b+\epsilon_i}&=0.
+\end{aligned}
+\end{equation}
+
+Both follow by the slice equations. Thus the symbols span all polynomials of degree at most $n$ in $h-3$ free variables. Eliminating the indicated index by multiplicity leaves $\binom{n+h-3}{h-3}$ symbols, exactly the dimension. This includes $n=0$.
+
+Charge index $i$ the cost $i-2$, except that $h$ costs $h-3$. This enlarges the list in (12) at $h=H$. Initially $n=s$, $k^\prime=k$ and the budget is $t$. Define $u=k-4s$. The entire numerical hypothesis is
+
+\begin{equation}
+u-t=M+1-2s\ge2.
+\end{equation}
+
+At each height $i>h$ already passed, reserve $a_i$ blocks $i\leftrightarrow2+(i-2)$. Restrict the pattern sum to those blocks staying unsplit. The remaining data are
+
+\begin{equation}
+\begin{aligned}
+n&=s-\sum_{i>h}a_i,\qquad k^\prime=k-\sum_{i>h}i a_i,\\
+t^\prime&=t-\sum_{i>h}(i-3)a_i,\quad u^\prime=k^\prime-4n,\quad
+u^\prime-t^\prime=u-t+\sum_{i>h}a_i.
+\end{aligned}
+\end{equation}
+
+\cont{Why the restricted sums suffice}
+
+\key{Induction statement.} For any history (17) with $n,t^\prime\ge0$, consider a combination of length $n$ symbols omitting $h-1$ and of cost at most $t^\prime$. Test with the reserved blocks and any $n$ further blocks and fixed parts using indices $2,\ldots,h$ of combined weight $k^\prime$. If all continued sums restricted to the reserved blocks being unsplit vanish, all coefficients are zero.
+
+All exceptional blocks are specified in (14), including the reserved ones. We sum their original weights without renormalization. In particular the total number $s$ of blocks stays fixed even when $n=0$. At height $H$ the restriction is empty and (13) gives the required hypothesis for (12).
+
+Assume $h\ge6$ and the statement at $h-1$. Consider the multiplicity $a$ of $h$ in ascending order. Use $a$ further blocks $h\leftrightarrow2+(h-2)$ and only lower indices in the rest. The continuation in (14) adjusts only $d_2,d_4$ beyond the specified counts. Hence $d_h$ is exactly the number of new blocks left unsplit, even at $j=x_0$. Higher multiplicities vanish, and the coefficients of smaller ones have already vanished. Multiplicity $a$ requires all these new blocks unsplit. Divide by $a!$.
+
+This is precisely the restricted sum at the next height. The remaining length is $n-a$, the weight $k^\prime-ha$ and the budget $t^\prime-(h-3)a$. The symbols omit $h-1$. Eliminate $h-2$ by (15) on this smaller slice. The new last index $h-1$ costs $h-4$, so no cost increases. This substitution holds pointwise on every retained pattern.
+
+By induction the reduced sum is zero. Thus the original sum at multiplicity $a$ vanishes on the entire smaller slice. Its coefficients vanish by independence omitting $h-1$. Both pivot indices lie strictly between zero and $H$, so multiplying either by $c$ gives a noninteger.
+
+\cont{Recovering the integer samples}
+
+At $h=5$ abbreviate $u^\prime,t^\prime$ by $u,t$. Write $X=d_3$, $Y=d_5$. Our polynomial is a combination of
+
+\begin{equation}
+\begin{gathered}
+(d_2)_{n-i-j}(X)_i(Y)_j,\quad i+j\le n,\quad i+2j\le t,\\
+d_2=2(c+n)-k^\prime/2+(Y-X)/2.
+\end{gathered}
+\end{equation}
+
+We recover its value zero at all nonnegative integer pairs satisfying
+
+\begin{equation}
+b=X+Y\equiv u\pmod 2,\qquad b\le u-2,\qquad Y+\lfloor X/2\rfloor\le n.
+\end{equation}
+
+Put $q_0=\lfloor X/2\rfloor$, $f=X-2q_0$. In addition to the reserved blocks use the following numbers of blocks, with the unsplit choice on the left.
+
+\begin{equation}
+\begin{array}{c|ccc}
+&5\leftrightarrow 2+3&3+3\leftrightarrow 2+2+2&4\leftrightarrow 2+2\\\hline
+\text{number}&Y&q_0&n-Y-q_0
+\end{array}
+\end{equation}
+
+Add $f$ fixed threes and $(u-b-2f)/2$ fixed twos. This is a nonnegative integer by (19), and the weight is $4n+Y+2q_0+3f+u-b-2f=k^\prime$. At the continued point the ordinary blocks affect only $d_2,d_4$. The term with no exceptional splits evaluates at $(X,Y)$ with nonzero weight (14).
+
+If $d$ double threes and $e$ fives split, the new pair is $(X-2d+e,Y-e)$. It still satisfies (19) since the last left side cannot increase. Its sum is $b-2d$. Thus every other term comes earlier in increasing lexicographic order of $(b,Y)$. Triangular elimination gives all the asserted zeros, including the case of no ordinary blocks.
+
+\cont{Two sets of zeros}
+
+Increase $t$ by one if necessary to match the parity of $u$, then cap it at $2n$ or $2n+1$ of that parity. This covers the original symbols since $i+2j\le2n$. We still have $t\le u-2$ by (16)--(17). Put $r=\min(t,n)$ and divide out $(d_2)_{n-r}$, nonzero on (19) since $d_2-2c$ is integral there. With
+
+\begin{equation}
+\begin{aligned}
+D_0&=2c+n+r-k^\prime/2,\quad J=d_2-n+r=D_0+(Y-X)/2,\\
+R&=\sum_{i,j}a_{ij}(J)_{r-i-j}(X)_i(Y)_j,\qquad\deg R\le r,
+\end{aligned}
+\end{equation}
+
+the polynomial $R$ has ordinary zeros on each line $b=t,t-2,\ldots\ge0$. On that line we have $Y=0,\ldots,\min(b,2n+1-b)$, by (19). We also have automatic zeros
+
+\begin{equation}
+J,X\in\mathbb Z_{\ge0},\qquad 2J+X<2r-t.
+\end{equation}
+
+Indeed a surviving term requires $J\ge r-i-j$ and $X\ge i$. The automatic zeros lie off every integer $b$ line because $b=2J+2X-2D_0$ and $4c$ is nonintegral.
+
+\key{Case $t\le n$.} For each $X=0,\ldots,t$ the ordinary zeros number $\lfloor(t-X)/2\rfloor+1$. The automatic zeros number $\lceil(t-X)/2\rceil$. These are $t-X+1$ distinct values of $J$. On $X=0$ they force identical vanishing, giving a factor $X$. Divide it out, then take $X=1$, and continue. Previously removed factors are nonzero on every later line. This exhausts degree $t$.
+
+\cont{Ordering the parallel lines}
+
+\key{Case $n<t\le2n$.} Put $m=2n-t$. First take the parallel lines with $b=m,m+2,\ldots,t$. Their numbers of ordinary zeros are, in some order,
+
+\begin{equation}
+\{1+\min(b,2n+1-b): b=m,m+2,\ldots,t\}=\{m+1,m+2,\ldots,n+1\}.
+\end{equation}
+
+The small $b$ values give one parity of $m,\ldots,n$ before adding one. Reflecting the large values by $b\mapsto2n+1-b$ gives the other parity. Starting with $n+1$ points and proceeding in decreasing order, remove one linear factor per line. The remaining degree is at most $m-1$. For $m=0$ we are done.
+
+At each $X=0,\ldots,m-1$ the unused lines $b\le m-2$ give $\lfloor(m-X)/2\rfloor$ points. The automatic zeros give $\lceil(m-X)/2\rceil$ more. None lies on a removed line. Their sum $m-X$ finishes the vertical argument as before.
+
+\key{Case $t=2n+1$.} The odd lines $1,3,\ldots,2n+1$ give the counts $1,\ldots,n+1$ by the same reflection. They suffice alone. The cases include $n=0$ with a single point.
+
+Thus $R=0$ on the entire slice. Restoring the common factor and using independence with index four omitted proves the base of the induction. This proves Theorem 3.\finish
+
+\panel{\key{Example.} At $n=5,t=8$ the first lines $b=2,4,6,8$ give $3,5,6,4$ points. Remove them in order $6,4,8,2$. The remaining linear polynomial vanishes at two points with $X=0$ and one with $X=1$.}
+
+\sect{The discrepancy as a quotient}
+
+Return to admissible indices with $M>2p$. Throughout this section $k=w+1$. Set $I_s^\prime=S\cap Y_s$, $i_s=\dim I_s^\prime$ and $z_s=\dim Z_s$. The next identities hold on both sides of $M=2p$ and at equality. We use [2, Theorem 3, (25)--(26), (30)] in the notation of [1, (9)--(11)]. The last line depends only on $H,M,k$.
+
+\begin{equation}
+\begin{aligned}
+{}[x^w]\Delta_p&=i_p-B_p^\circ,\qquad \Phi_{p,k}-\dim\overline G_{p,k}=i_p-z_p,\\
+\Phi_{s,k}&=\dim Y_s=\#\{d\ge0:w(d)=k,\ \lfloor d_3/2\rfloor+\sum_{i=4}^H d_i\le s\},\\
+\dim S&=[x^k]\frac{1-\prod_{j=1}^{H-1}(1-x^{M+j})}{\prod_{j=2}^H(1-x^j)}.
+\end{aligned}
+\end{equation}
+
+Here $\overline G_{p,k}$ denotes the weight $k$ part of the centered image with one tail, recalled below. In the first equation $B_p^\circ$ is the fixed-weight count (9). Indeed the first rectangle difference in [1, (9)] counts tuples of length at most $p$ up to weight $T$. The subtracted term does so at length at most $p-1$ up to $T-H+1$.
+
+The unrestricted count for $\dim Y_s$ is proved directly in Section 6. For the first line of (24) we retain the intersection theorem of [2].
+
+Theorem 3 implies $Z_s\cap Y_{s-1}=Z_{s-1}$ whenever $2s<M$. Thus inclusion induces injections and identifies the discrepancy as a dimension.
+
+\begin{equation}
+\begin{aligned}
+I_{s-1}^\prime/Z_{s-1}&\lhook\joinrel\longrightarrow I_s^\prime/Z_s,\\
+{}[x^w]\Delta_p&=\dim(I_p^\prime/Z_p)=\Phi_{p,k}-\dim\overline G_{p,k}.
+\end{aligned}
+\end{equation}
+
+The increment is exactly $\dim(I_s^\prime/(I_{s-1}^\prime+Z_s))$. Neither $S$ nor the row filtration depends on $p$. This proves the chain of inequalities in (5). Since all coefficients are nonnegative, (4) now proves the equivalence in (5).
+
+\cont{Monotonicity in each parity}
+
+For clarity we specify the input from [2, (9)--(11), p. 21]. In the symmetric ring on $p$ variables $u_i$, with a further variable $v$ of weight one, set
+
+\begin{equation}
+\begin{aligned}
+U(z)&=\prod_{i=1}^p(1-u_i z),\quad F_j=[z^j]U(z)^{1/c},\\
+R_j&=[z^j](1-vz)U(z)^{1/c},\\
+A_{H-1,p}&=K[u_1,\ldots,u_p]^{\mathfrak S_p}/(F_j:j>H-1).
+\end{aligned}
+\end{equation}
+
+Let $\overline B_p$ be the algebra generated by the $R_j$ modulo the ideal there of $R_j$ for $j>H$. Centering the $H$ roots with signed elementary coefficients $R_j$ gives the image $\overline G_p$ of symmetric polynomials in the centered roots. Define $A_{H,p}$ as in (26) with cutoff $H$.
+
+By [2, (10)], $\overline B_p$ embeds in $A_{H,p}\oplus A_{H-1,p}[v]$, with $A_{h,p}(x)=G_{h,p}$. In weight $k>pH$ the first component vanishes. In the second, setting $v=1$ sends $\sum_d a_d v^{k-d}$ to $\sum_d a_d$ injectively since the $a_d$ have distinct degrees. The image fills $A_{H-1,p}$ by the Hilbert series in [2, (10)], since $k-p-1\ge (H-1)p$.
+
+The centered quadratic $R_2-(H-1)R_1^2/(2H)$ at $v=1$ has constant term $-(H-1)/(2H)$. It is a unit since the positive degree ideal is nilpotent.
+
+Thus multiplication by this quadratic injects $\overline G_{p,k}$ into $\overline G_{p,k+2}$ for $k>pH$. For $k\ge K_0=pB+2$ the count in (24) is constant. Indeed at most $p$ parts of types $4,\ldots,H$ and a separate type $3+3$ weigh at most $pB$. Every remainder of at least two has exactly one form $2a+3b$ with $a\ge0$, $b=0,1$. Thus
+
+\begin{equation}
+\Phi_{p,k}=\binom{H+p-2}{p},\qquad
+{}[x^{k+1}]\Delta_p\le [x^{k-1}]\Delta_p\qquad(k\ge K_0).
+\end{equation}
+
+This proves the rest of Theorem 1 by (25). In particular a zero in either parity here forces every later coefficient of the same parity to vanish. For the full prediction it suffices to prove equality through row weight $pB+3$.
+
+\sect{The first product relations}
+
+First take any admissible triple with $H\ge5$ and $0\le k\le2M+5$. Put $\delta=k-2M$. In (24) the single shifts give $\sum_s r_s$ by subtracting the two cutoffs of (9). There are no triple shifts since their least weight is $3M+6$. Hence
+
+\begin{equation}
+\begin{aligned}
+\dim S&=\sum_{s\ge0}r_s-\pi_\delta,\qquad
+\pi_\delta=\sum_{1\le i<j\le H-1}\dim P_{\delta-i-j},\\
+\pi_\delta&=\begin{cases}0&\delta\le2,\\1&\delta=3,4,\\3&\delta=5.\end{cases}
+\end{aligned}
+\end{equation}
+
+Negative components are zero. For $\delta=3,4$ use $(1,2),(1,3)$ respectively. For $\delta=5$ use $(1,4),(2,3)$ and $(1,2)$ with a multiplier $e_2$. There is no part of weight one.
+
+For the rest of Section 5 assume $M>2p$ and $0\le k\le2M+4+\eta$. Choose independent lists in each quotient defining $\rho_s$ for $s>p$. Their union is independent modulo $Y_p$, by taking the largest length in a proposed dependence. We therefore have
+
+\begin{equation}
+\sum_{s>p}\rho_s\le\dim S-i_p\le\dim S-z_p
+=\sum_{s>p}r_s-\pi_\delta.
+\end{equation}
+
+Theorem 3 supplies $\rho_s=r_s$ for $2s<M$. We need lower bounds in the remaining layers whose total loss is at most $\pi_\delta$. Equality throughout (29) then follows. This argument uses the dimension of the ideal. It does not assume a presentation for its product relations modulo the shorter rows.
+
+Every remaining layer has $s>p$, $s\ge3$. Its parameters are $t=k-M-1-2s$ and $u=k-4s$. We need only $t\ge0$.
+
+\cont{A short list of layers}
+
+Write $M=2a+\eta$. The following table lists all remaining nonempty layers. The last column is the proposed loss $r_s-\rho_s$. We prove the upper bounds on loss below.
+
+\begin{equation}
+\begin{array}{c|c|c|c|c|c}
+\eta&s&\delta&t&u&\text{loss}\\\hline
+0&a&1,2,3,4&\delta-1&\delta&0\\
+0&a+1&3,4&\delta-3&\delta-4&1\\\hline
+1&a+1&2,3,4,5&\delta-2&\delta-2&0,1,0,1\\
+1&a+2&4,5&\delta-4&\delta-6&1,2
+\end{array}
+\end{equation}
+
+This follows by substitution and $2s\ge M$, $2s\le k-M-1$. Subtract two from every part of a multiplier and drop zeros. For $t=0,1,2,3$ the counts $N_s$ are $1,2,4,7$. The analogous budget for $E_s$ is $t-H+3$, at most one. It gives zero for negative budget and one or two for budget zero or one. In particular
+
+\begin{equation}
+\begin{array}{c|rrrr}
+ &t=0&t=1&t=2&t=3\\\hline
+H=5&1&2&3&5\\
+H=6&1&2&4&6\\
+H\ge7&1&2&4&7
+\end{array}\qquad\text{values of }r_s.
+\end{equation}
+
+If $u<0$ a lower bound zero suffices. At $u=0,1$ only rank one is needed, even for $t=1$. For $(t,u)=(3,3)$ we need $r_s-1$. All other entries with $u\ge2$ require $r_s$. The combinations $(2,3)$ and $(3,4)$ have even $M$, so $H=6$ is excluded. At $(3,4)$ with $H=5$, admissibility implies $2M>5(p+1)$ and $s=M/2\ge4$.
+
+\cont{Twelve exact minors}
+
+Index columns from zero by the words in (32). Pad each word with twos to length $s$. A digit in a test is a fixed part. Letters denote exceptional blocks and the remaining slots use $4\leftrightarrow2+2$. A dash denotes no exceptions and no fixed parts.
+
+\begin{equation}
+\begin{gathered}
+(\varnothing,3,33,4,333,34,5),\\
+U:5\leftrightarrow23,\quad V:6\leftrightarrow33,\quad W:6\leftrightarrow24,\\
+X:7\leftrightarrow25,\quad D:33\leftrightarrow222.
+\end{gathered}
+\end{equation}
+
+In the table $C$ lists column numbers. Each test word has weight $4s+u$ after filling. Each column has excess at most $t$. The first two rows also serve $t=1$ at the same $u$.
+
+\begin{equation}
+\begin{array}{ccr|l|l}
+t&u&H&C&\text{tests}\\\hline
+0&0&\ge5&0&-\\
+0&1&\ge5&0&U\\
+1&2&\ge5&01&2,\ UU\\
+2&2&5&012&2,\ UU,\ D\\
+2&2&\ge6&0123&2,\ UU,\ V,\ W\\
+2&3&5&012&3,\ 2U,\ UUU\\
+2&3&\ge7&0123&3,\ 2U,\ UUU,\ UW\\
+3&3&5&0124&3,\ 2U,\ UUU,\ UD\\
+3&3&6&01234&3,\ 2U,\ UUU,\ UD,\ UV\\
+3&3&\ge7&012345&X,\ UV,\ UW,\ UUU,\ 2U,\ 3\\
+3&4&5&01246&22,\ 3U,\ 2UU,\ UUUU,\ 2D\\
+3&4&\ge7&0123456&2W,\ 22,\ UX,\ 2V,\ 3U,\ 2UU,\ VV
+\end{array}
+\end{equation}
+
+Apply (13) to a relation on the selected columns directly, before Euler elimination. Any such relation modulo shorter rows is killed by each test. The largest number of letters is three except for the case $s\ge4$ just checked.
+
+\cont{Polynomial certificates}
+
+Write $N=s$, $y=c$, $L$ for the number of letters and $f$ for the number of fixed parts plus occurrences of $D$. The extra unit counts the second unsplit three. At $j=y-f$, let $l$ letters split and let $n_i$ count parts in those choices of all letters and the fixed parts. Put $m=2(f+l)-n_2$. Then
+
+\begin{equation}
+d_2=2y-m,\quad d_3=n_3,\quad d_4=n_4+N-L-j+l,\quad d_5=n_5.
+\end{equation}
+
+For a column word of length $d$ with counts $v_i$, multiply each continued mean by $(N)_L(2y-N+1)(2y)_u/(2y)_N$, a nonzero row scalar. Cancelling the factor $(2y-m)_{N-d}$ against the denominator gives the sum over all patterns of
+
+\begin{equation}
+(j)_l(N-j)_{L-l}(2y-m)_{u-m}(2y-N+1)_{m-d+1}\prod_{i=3}^5(d_i)_{v_i}.
+\end{equation}
+
+Discard a zero digit product first. Each block or fixed part contributes between zero and its excess over an ordinary slot to $m$ (use the full weight for fixed parts), and contributes at least its number of threes. Thus $0\le m\le u$, $m\ge n_3$. Each column word has at most one digit other than three, so $m-d+1\ge0$ in surviving terms.
+
+The proof calculation in \texttt{minors211.py} forms (35) over $\mathbb Z[N,y]$. It computes each determinant by fraction-free elimination with all remainders checked and again by expansion over column subsets. Both agree. Factoring and multiplying back gives a nonzero integer times linear factors $AN+By+C$. The program verifies for each factor
+
+\begin{equation}
+0<|B|<H\quad\text{or}\quad B=0,\quad A(AN_{\min}+C)>0.
+\end{equation}
+
+Take $N_{\min}=3$ except for $H=5,u=4$, where it is four. The first alternative precludes zero by coprimality, the second by $N\ge N_{\min}$. The complete factors are in \texttt{minors211.log}.
+
+\cont{From the minors to the full prediction}
+
+The sizes of the invertible minors in (33) give the lower bounds required by (30)--(31). For example, at odd $M$ and $\delta=5$, length $a+1$ has $t=u=3$ and gives at least $4,5,6$ dimensions at heights $5,6,\ge7$, respectively. Length $a+2$ has $t=1,u=-1$ and can lose two. This accounts for all three pair terms.
+
+For $\delta\le2$ no loss is needed. At $\delta=3,4$ the losses sum to one in each parity. Therefore
+
+\begin{equation}
+\sum_{s>p}(r_s-\rho_s)\le\pi_\delta,\qquad
+i_p=z_p=B_p^\circ\qquad(0\le k\le2M+4+\eta).
+\end{equation}
+
+Indeed (29) gives the reverse inequality on the sum, forcing every bound on loss in (30) to be exact. This proves the coefficient assertion of Theorem 2 by (25). In particular all intersections in this interval are generated by their common list of rows.
+
+By (27) it suffices that $2M+4+\eta\ge pB+3$. Writing $pB=4j+b$, the least integer satisfying this inequality is
+
+\begin{equation}
+\begin{array}{c|rrrr}
+b&0&1&2&3\\\hline
+M_{\min}&2j-1&2j&2j+1&2j+1
+\end{array}\qquad
+M_{\min}=\lfloor pB/2\rfloor-\mathbf1_{\{4\mid pB\}}.
+\end{equation}
+
+The left side $2M+4+\eta$ increases strictly with $M$. Thus (38) covers all larger integers. Applying (5) proves the full assertion and flatness.\finish
+
+\panel{The leading sufficient bound at large height is now $pH/2$. This is a bound obtained from propagation. We make no claim of necessity.}
+
+\sect{A dimension recovered across lengths}
+\begingroup\linespread{1.20}\selectfont\setlength{\parskip}{8pt}
+
+\key{A direct count for (24).} Scale column $d$ by $\prod_i d_i!/(c)_{L-s}$ as in [2, p.~14], with $L=\ell(d)$. The rows of length $j\le s$ become $(d)_m\prod_{i=j+1}^s(c-L+i)$. They form a basis of polynomials of degree at most $s$ before restricting weight. Evaluation at all tuples of length at most $s$ is triangular in length with nonzero diagonal. Rows with $w(m)>k$ vanish on the grid.
+
+If $\lfloor d_3/2\rfloor+\sum_{i\ge4}d_i>s$, choose $s+1$ disjoint blocks $33\to222$ or $i\to 2+(i-2)$ for $i\ge4$. The alternating difference vanishes since every monomial misses a bit. Every nonempty split increases $L$ at fixed weight. Descending from $L=\lfloor k/2\rfloor$ therefore recovers all values from the counted points.
+
+Group those points by $a=(d_4,\ldots,d_H)$ in increasing length. Within a group $d_3$ has fixed parity and at most $s-\ell(a)+1$ values, each fixing $d_2$. Use $(d_{\ge4})_a d_3^j$ starting at $j=0$, one power per point. The evaluation matrix is block triangular with invertible Vandermonde blocks up to nonzero scalars. This proves the count.
+
+\key{Loss in separate ranks.} Take $M=2a>2p$, $H\ge7$, $k=2M+5$. The sum in (29) cannot now reach its right endpoint. Indeed $s=a+1$ has $t=2,u=1$, so $r_s=4$. But $\rho_s\le\dim(Y_s/Y_{s-1})=1$. In (24) exactly $s$ counted parts at weight $4s+1$ force one five and $s-1$ fours. At $s=a+2$ we have $t=0,u=-3$, so $r_s=1$ and $\rho_s=0$.
+
+Test $U$ on column zero in (33) attains rank one at $s=a+1$ since the column is still available at $t=2$. The Euler bound $\rho_j\le r_j$ holds in every layer. As $\pi_5=3$, the two losses alone imply
+
+\begin{equation}
+\sum_{s>p}\rho_s\le\dim S-B_p^\circ-1.
+\end{equation}
+
+Define $V_s=Y_p+Z_s$ for $s\ge p$. The actual gain uses $V_{s-1}\subseteq Y_{s-1}$ in the denominator. Thus for every $k\ge1$ and $M>2p$,
+
+\begin{equation}
+\begin{aligned}
+\lambda_s&=\dim\frac{A_s\cap Y_{s-1}}{A_s\cap V_{s-1}}\qquad(s>p),\\
+\dim(V_s/V_{s-1})&=\rho_s+\lambda_s,\\
+{}[x^{k-1}]\Delta_p&=\dim S-B_p^\circ-\sum_{s>p}(\rho_s+\lambda_s).
+\end{aligned}
+\end{equation}
+
+\endgroup
+\cont{An example over the rationals}
+
+The last identity in (40) follows by telescoping from $V_p=Y_p$ to $Y_p+S$. At the weight of (39), equality of the series coefficient requires $\sum\lambda_s\ge1$. We now exhibit a case with equality.
+
+For $(p,H,M,k)=(4,7,10,25)$ we have $q=15$. Compute directly in the monomial basis of $P_k$. For each multiplier of weight at most $k$, put $j=k-w(m)$, $b=\lfloor j/2\rfloor$. Multiply its row by $H^b b!$. The entry in column $m+d$, $w(d)=j$, is the integer
+
+\begin{equation}
+\frac{b!}{\prod_i d_i!}H^{b-\ell(d)}\prod_{i=0}^{\ell(d)-1}(M-iH).
+\end{equation}
+
+All other entries vanish. Exact integer matrix ranks computed by \texttt{grid211.py} give
+
+\begin{equation}
+\begin{gathered}
+(\dim P_k,\dim S,\dim Y_4,\dim Z_4,\dim(Y_4+S))=(127,81,108,68,121),\\
+\begin{array}{c|rrrr|rr}
+s&N_s&E_s&r_s&\rho_s&\dim V_s&\lambda_s\\\hline
+5&12&1&11&11&119&0\\6&4&0&4&1&121&1\\7&1&0&1&0&121&0
+\end{array}
+\end{gathered}
+\end{equation}
+
+The separate ranks add to twelve. The joint gain is $121-108=13$, exactly $81-68$. In length six, adjoining the rows to $Y_4+A_5$ gains two dimensions. Adjoining them to $Y_5$ gains only one. This proves that the separate estimate can be strict even when the coefficient prediction is correct.
+
+\panel{\key{Open question.} Can the quotients in (40) be computed directly from the relations between products of high coefficients? The sign theorem bounds the sum from above. A matching lower bound would settle the prediction.}
+
+\cont{Where the first negative term is lost}
+
+For comparison suppose $M<2p$ is admissible. Then $H\ge7$ by (1). At $k=2M+3$ all high rows have length at most $b=\lfloor M/2\rfloor+1\le p$. Thus $Z_p=S$ and $i_p=z_p=\dim S=B_p^\circ-1$ by (28). For smaller $k$ the same reasoning has no pair term. This recovers the first negative coefficient of [1, Theorem 2] and locates the lost dimension. Write $[m]$ for a formal label mapping to $v_m$, $m!=\prod_i m_i!$, and $R_b$ for the length $b$ part of the relation $R$ below.
+
+\begin{equation}
+\begin{gathered}
+k=2M+3,\qquad \rho_s=r_s\quad(0\le s<b),\\
+\begin{array}{c|cc|rr}
+ &t_b&u_b&r_b&\rho_b\\\hline
+M\ \text{even}&0&-1&1&0\\
+M\ \text{odd}&1&1&2&1
+\end{array}\\[3pt]
+R=\sum_{w(m)=M+2}\frac{(c)_{\ell(m)}}{m!}\,[m]
+   -\sum_{w(m)=M+1}\frac{(c)_{\ell(m)}}{m!}\,[m],\\
+\frac{b!}{(c)_b}R_b=
+\begin{cases}
+[b\epsilon_2]&M\ \text{even},\\
+b[(b-1)\epsilon_2+\epsilon_3]-[b\epsilon_2]&M\ \text{odd}.
+\end{cases}
+\end{gathered}
+\end{equation}
+
+Here $t_b=k-M-1-2b$ and $u_b=k-4b$. Theorem 3 covers every lower layer except $s=M/2$ for even $M$. There $(t,u)=(2,3)$, so (33) gives rank four. At length $b$ the lower bounds are zero and one, the latter from the test $U$. Together these ranks reach $\dim S$. The largest-length argument bounds their sum by $\dim S$, proving (43). These minor tests require no inequality between $M$ and $2p$.
+
+The images of the two sums are $g_{M+2}g_{M+1}$ and $g_{M+1}g_{M+2}$. Their difference vanishes. Since $T=2b+\eta$, the only possible leading multipliers consist of twos, or one three and the remaining twos. The factors $1/b!$ and $1/(b-1)!$ give the displayed coefficients. Thus $R_b\ne0$. As $T-H+1<2b-2$, we have $E_b=0$ and all Euler relations have shorter support. They are independent by (11). The nullity is $\sum_{s=0}^b E_s+1$ by (28), so adjoining $R$ gives a basis of the kernel.
+
+\sect{Verification and scope}
+
+\key{General argument.} The interpolation proof of Theorem 3 also gives the sign and transfer results. As a check, \texttt{nodes211.py} covers 216 grids with $0\le n\le8$, $0\le t\le2n+3$ and $u=t+2,t+3$. The 3456 ordinary and 660 automatic zeros give a rank sum of 4116. In 108 further layers the program checks 61539 entries by direct signed summation and continued pattern evaluation. Of 1944 tests, 381 use both higher blocks and double threes.
+
+\key{Counting the lines.} The log counts only the initial parallel lines $b=X+Y$ in Section 3, before vertical interpolation. Set $e=\min(t+((u-t)\bmod 2),\,2n+(u\bmod 2))$. A grid contributes zero if $e\le n$ and $\min(e-n+1,n+1)$ otherwise. For $n\ge1$ the totals at gaps $u-t=2,3$ are $n(n+3)/2+j(n+1)$ with $j=3,4$ respectively. At $n=0$ each gap gives two. Thus the number removed across the grids is
+\[
+ 4+\sum_{n=1}^{8}(n^2+10n+7)=624.
+\]
+
+\key{Computer-assisted proof.} Theorem 2 uses the twelve symbolic identities in Section 5. As a check, \texttt{direct211.py} enumerates the split subsets directly over the rationals and recovers the scaled entries by (13). This checks 36 minors, 135 rows, 945 entries including unselected columns and 7912 signed subsets. It shares the profile list with the symbolic calculation.
+
+\key{Original rows.} The computation of (42) uses no interpolation. Across 35 admissible triples \texttt{grid211.py} checks 248 intersections in 108 distinct grids, including 73 cases above $2M+4$. All these intersections give the predicted dimension. For all nine triples in [1, (46)] it checks (43), including the exchange vector and a basis of the kernel. The separate arithmetic checks in \texttt{bounds211.py} cover 1700 triples and 95556 choices of $(p,H,M,k)$, including the additional odd weight. They check counts and upper bounds, without inferring rank attainment from an upper bound.
+
+\key{Limits.} For $M>2p$ the interval below (38) still needs a general argument, apart from earlier special cases. At $M=2p$ Theorem 3 stops before the required length. The full boundary series [2, (46)] and the proposed top weight below it [1, (49)] remain open. The example (42) concerns the method of proof and gives no counterexample to the series.
+
+\cont{References and reproduction}
+
+\begingroup\small\raggedright\linespread{1.16}\selectfont\setlength\parskip{7pt}
+
+{\hangindent=19pt\noindent\makebox[19pt][l]{\key{[1]}}Okino, K. (2027). Generative Structural Theory v3.210 — Length Filtrations and Sign Changes at Mixed Gaps. SD Lab LLC. \bref{10.5281/zenodo.25836879}\par}
+
+{\hangindent=19pt\noindent\makebox[19pt][l]{\key{[2]}}Okino, K. (2027). Generative Structural Theory v3.209 — An Explicit Bound for First Differentiation at Mixed Gaps. SD Lab LLC. \bref{10.5281/zenodo.25836858}\par}
+
+{\hangindent=19pt\noindent\makebox[19pt][l]{\key{[3]}}Okino, K. (2027). Generative Structural Theory v3.205 — Stable Sets, Polynomial Deformations and a Boundary Correction for First Differentiation. SD Lab LLC. \bref{10.5281/zenodo.25820738}\par}
+
+\endgroup
+\subhead{Reproduction}
+Use Python 3.12 and the pinned packages in README.md. In a clean extraction run
+\begin{verbatim}
+sha256sum -c SHA256SUMS.txt
+python -B code/replay.py --full
+\end{verbatim}
+The runner checks the file inventory and verifies seven transcripts against fresh results. The archive option in README.md also compares each extracted file against the ZIP.
+
+\panel{\raggedright\key{Reading the evidence.} The symbolic factors for (33) are in \texttt{results/minors211.log}. The integer ranks in (42) are in \texttt{results/grid211.log}. Finite checks of the general interpolation argument are separate from these proof calculations.}
+
+\subhead{Project repository}
+\href{https://github.com/Koji-Okino/GST-V3}{\texttt{https://github.com/Koji-Okino/GST-V3}}
+\end{document}
