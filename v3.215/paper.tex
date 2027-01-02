@@ -1,0 +1,1210 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=29mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.91]{helvet}
+\usepackage{colortbl}
+\usepackage[protrusion=false]{microtype}
+\usepackage{amsthm,booktabs,fancyhdr,xcolor,hyperref,bookmark}
+\definecolor{ink}{HTML}{152F45}\definecolor{sea}{HTML}{006A67}\definecolor{fog}{HTML}{EDF5F4}\definecolor{rust}{HTML}{AD4724}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Generative Structural Theory v3.215 — Generic Rank Series at Mixed Gaps for All Indices p >= 3},pdfauthor={Koji Okino},pdfsubject={DOI 10.5281/zenodo.25865550},pdfkeywords={Numerical semigroups, Hilbert series, Weighted moments, Integer partitions, Nilpotent operators}}
+% Preserve large parentheses when the PDF is copied as text.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{ceilingleftbigg}{2308}
+\pdfglyphtounicode{ceilingrightbigg}{2309}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pdfglyphtounicode{vextendsingle}{23D0}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}GENERATIVE STRUCTURAL THEORY\enspace /\enspace v3.215}
+\rhead{\sffamily\small\color{ink}PREPRINT}
+\lfoot{\sffamily\small Koji Okino\enspace $\cdot$\enspace SD Lab LLC}
+\rfoot{\small\sffamily 2 January 2027\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{7pt}\setlength\emergencystretch{3em}\linespread{1.37}\raggedbottom\renewcommand{\arraystretch}{1.22}
+\setlength\abovedisplayskip{7pt}\setlength\belowdisplayskip{7pt}
+\newcommand{\sect}[1]{\clearpage\section{\textcolor{ink}{\sffamily #1}}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\subhead}[1]{\par\smallskip\key{#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\bref}[1]{\href{https://doi.org/#1}{\mbox{DOI #1}}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wr}{\operatorname{Wr}}
+
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\cross}{\mathcal X}
+\newcommand{\ggcd}{\operatorname{gcd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ph}{\varphi}
+
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Res}{\operatorname{res}}
+\hyphenation{dif-fer-en-tial real non-ic non-ics}
+\setcounter{MaxMatrixCols}{13}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\clubpenalty=10000\widowpenalty=10000
+\begin{document}
+\righthyphenmin=3\relax\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax
+% Keep the cases delimiters when copying text.
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{floorleftbigg}{230A}
+\pdfglyphtounicode{floorrightbigg}{230B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\disc}{\operatorname{disc}}
+\pdfglyphtounicode{angbracketleftbigg}{27E8}
+\pdfglyphtounicode{angbracketrightbigg}{27E9}
+\frenchspacing
+\setlength\abovedisplayskip{8pt}\setlength\belowdisplayskip{8pt}
+\setlength\abovedisplayshortskip{7pt}\setlength\belowdisplayshortskip{9pt}
+
+
+{\sffamily\bfseries\large\color{sea}Generative Structural Theory v3.215\par}
+\medskip
+{\sffamily\bfseries\fontsize{19}{23}\selectfont\color{ink}\raggedright
+Generic Rank Series at Mixed Gaps\\for All Indices $p\ge3$\par}
+\medskip
+Koji Okino $\cdot$ SD Lab LLC\quad 2 January 2027\\
+\href{https://orcid.org/0009-0003-9273-9813}{ORCID 0009-0003-9273-9813}\quad \bref{10.5281/zenodo.25865550}
+\subhead{Abstract}
+We determine the generic rank series of the centered moment model
+for mixed indices $(1,p)$ in every weight for all $p\ge3$ and
+$M\ge2p$. At $M=2p$ the correction is the proposed infinite
+boundary series. It vanishes for $M>2p$. These conclusions were
+previously verified for $3\le p\le20$.
+
+For the upper bound we evaluate a partition sum by marking one
+or two parts. A count of generating pairs for nilpotent operators
+evaluates the first sum. A telescoping identity cancels the completed
+sum over triangles. The remaining terms correspond to pairs of indices in
+$\{0,2,\ldots,p\}$.
+
+For the lower bound we conjugate two position changes by a
+truncated exponential. A filtration by the smaller exponent reduces
+generation in all indices to polynomial identities with matrices of
+order at most twelve.
+
+For every admissible height $H$ the predicted boundary correction
+is a lower bound through series weight $H-1$. For each fixed $p$
+and $M\ge2p$ we obtain equality with the corresponding prediction
+through that weight for all sufficiently large admissible heights.
+The least uniform starting row for the full
+parity lower bound is $6p+4$. We also determine the image at every
+step of the partition filtration. The general tail remains open.
+\subhead{Keywords}\begingroup\raggedright
+Numerical semigroups, Hilbert series, Weighted moments, Integer partitions, Nilpotent operators\par\endgroup
+\panel{\key{Scope.} The all-weight result uses a variable split mass.
+For the first differentiation cokernel we use the rank formula
+only in row weights $1\le k\le H$.}
+
+\sect{The rank series and the result}
+
+Fix integers $p\ge3$ and $M\ge2p$. Work in characteristic zero.
+Take $p$ masses of size one and two masses $c,M-p-c$. At positions
+$X_i$ with masses $a_i$ put
+\begin{equation}
+ \bar X=M^{-1}\sum_i a_iX_i,\qquad P_h=\sum_i a_i(X_i-\bar X)^h .
+\end{equation}
+Let $r_k(M,c)$ be the dimension of the span of products of $P_h$,
+$h\ge2$, of weight $k$ over $\mathbb Q(c)$, giving $P_h$ weight $h$.
+For a numerical $c$ take the rank after substitution. Put
+$W_i=\prod_{j=1}^i(1-x^j)$, $W_0=1$ and define
+\begin{equation}
+\begin{aligned}
+ \Phi&=\sum_{k\ge0}\Phi_k x^k
+ =\frac{1+x^3}{1-x^2}\sum_{i+j\le p}\frac{x^{4i+6j}}{W_i},
+ & U_p&=\sum_{i=0}^p\frac{x^{2i}}{W_i},\\
+ \Delta^*_{M,p}&=\sum_{k\ge1}(\Phi_k-r_k(M,c))x^{k-1}.
+\end{aligned}
+\end{equation}
+Indices in the sums are nonnegative. Write $J=\{0\}\cup\{2,\ldots,p\}$.
+With both indices in $J$, set
+\begin{equation}
+ S^+=\sum_{i\le j}x^{i+j},\quad S^-=\sum_{i<j}x^{i+j},\qquad
+ \Pi_{p,\infty}=\frac{x^{4p+3}}{1-x^2}(xS^++S^-).
+\end{equation}
+
+\begin{theorem}
+For every $p\ge3$ the entire generic series is
+\begin{equation}
+ \Delta^*_{M,p}=
+ \begin{cases}
+ \Pi_{p,\infty}& M=2p,\\
+ 0& M>2p .
+ \end{cases}
+\end{equation}
+\end{theorem}
+The computation in [1, Theorems 4 and 5] covered $3\le p\le20$.
+Here we use the general upper estimate [1, (38)] and the derivative
+tests of [1, Sections 4 and 6]. Sections 2--4 evaluate the estimate.
+Sections 5--6 prove that the tests attain it. Section 7 passes to
+the actual height and determines the sharp starting row. Section 8
+recovers the individual block images. No case of (4) is assumed.
+
+\cont{From a split mass to a semigroup gap}
+
+A triple is admissible when $H$ is a positive integer and
+\begin{equation}
+ \gcd(M,H)=1,\qquad q=(M-p-1)H-2M>\max(M,H).
+\end{equation}
+Then $q$ is a gap of $\langle M,H\rangle$. We recall the definitions
+in [1, (1)--(4)]. Over a characteristic zero field $K$ form
+\begin{equation}
+\begin{aligned}
+ Z&=T^M+\sum_{i=2}^M z_i T^{M-i},\qquad
+ \mathcal A=K[z_2,\ldots,z_M]/([T^{-i}]Z^{H/M}:i>0),\\
+ I(a)&=\{f\in\mathcal A[T]: fZ^{a/M}\in\mathcal A[T]\},\\
+ Q_1&=(I(q+M)\cap I(q+H))/\partial I(q),\qquad \partial=d/dT .
+\end{aligned}
+\end{equation}
+Powers are expanded at infinity, with weights $1,i$ on $T,z_i$.
+Write $Q_1(x)$ for the Hilbert series. Put
+\begin{equation}
+\begin{aligned}
+ \Delta_p&=Q_1(x)-(x^{2p+2}+x^{2p+4})
+ \sum_{j=0}^{p-1}x^{4j}\frac{W_{H-2+p-1-j}}{W_{H-2}W_{p-1-j}},\\
+ \Pi_{p,H}&=x^{4p+4}S^+\frac{1-x^{H-5}}{1-x^2}
+             +x^{4p+3}S^-\frac{1-x^{H-3}}{1-x^2}.
+\end{aligned}
+\end{equation}
+We use $\Pi_{p,H}$ only at $M=2p$, where $H$ is odd and at least seven.
+
+\begin{theorem}
+For every admissible $M=2p$,
+\begin{equation}
+ [x^{k-1}]\Delta_p\ge[x^{k-1}]\Pi_{p,H}\qquad(1\le k\le H).
+\end{equation}
+For each $p\ge3$ there exist $C_p>0$ and $d_p\ge0$ such that
+every admissible $H>C_p M^{d_p}$ satisfies
+\begin{equation}
+ \Delta_p\equiv
+ \begin{cases}
+ \Pi_{p,H}&M=2p,\\
+ 0&M>2p
+ \end{cases}
+ \pmod{x^H}.
+\end{equation}
+\end{theorem}
+We give no numerical threshold. The constants may depend on $p$.
+
+\cont{The partition identity}
+
+Use $N=p+1$, $L=M-N$, $s=M-2L=2N-M\le2$,
+$t=x^2$, $w=1-x$ and $g=1+x$. For a weakly decreasing partition
+$\lambda$ let $m_i$ be the multiplicity of $i$, and put
+\begin{equation}
+ n(\lambda)=\sum_{i\ge1}(i-1)\lambda_i,\qquad
+ \omega(\lambda)=\frac{t^{n(\lambda)}}{\prod_{i\ge1}W_{m_i}},
+ \qquad e(a,b)=(a+b-L)_+ .
+\end{equation}
+We use $r_+=\max(r,0)$. The empty partition has weight one.
+By [1, (42) and the limit following it],
+$\sum_{\lambda\vdash m}\omega(\lambda)=1/W_m$. Define
+\begin{equation}
+ G=\sum_{\substack{\lambda\vdash M\\\lambda_1\le L}}
+ \omega(\lambda)t^{\sum_{i<j}e(\lambda_i,\lambda_j)},\qquad
+ D=\frac1{W_M}-G .
+\end{equation}
+Thus $D$ counts the loss from the cutoff and the pair factors.
+By [1, (36)--(38)], in coefficientwise order,
+\begin{equation}
+ 0\preceq x\Delta^*_{M,p}\preceq
+ \Phi-wD-\frac{x^{M+1}}{w}U_p .
+\end{equation}
+
+\begin{theorem}
+Throughout the range of Theorem 1,
+\begin{equation}
+ D=\frac{\Phi}{w}-\frac{x^{M+1}}{w^2}U_p
+       -\mathbf1_{\{s=2\}}\frac{x\Pi_{p,\infty}}{w}.
+\end{equation}
+\end{theorem}
+
+The proof has three steps. First compute two sums with marked
+parts. Then compare their difference with $D$ one partition at
+a time. Finally sum the residual terms. An edge will mean that
+two parts have sum greater than $L$. Two disjoint edges cost
+at least $2L+2$, which explains why $s=2$ needs separate treatment.
+
+\subhead{Notation across sections}
+The letters $a,b,c,d$ denote parts in Sections 3 and 4. There $T=t^h$
+in the triangle calculation, whereas $T$ in Section 2 is a nilpotent
+operator. In Sections 5 and 6, $c$ is the split mass, $u,d,b$ are
+elements of (37), $D,L,T$ are operators and $w=5+j$ depends on the
+offset. Section 8 returns to $L=M-p-1$, $w=1-x$ and the series
+$D$ of (11).
+
+
+\sect{One marked part and two marked parts}
+
+We start with an auxiliary sum. For $n,r\ge0$ set
+\begin{equation}
+ B_n(r)=\sum_{\lambda\vdash n}\omega(\lambda)
+             t^{\sum_i(\lambda_i-r)_+}.
+\end{equation}
+For $r<0$ define $B_n(r)=0$ by convention.
+
+\begin{lemma}
+For every integer $r$ we have
+\begin{equation}
+ B_n(r)=\sum_{\substack{0\le j\le i\le r\\i+j\le n}}
+ \frac{(1+x\mathbf1_{\{i>j\}})t^{n-i}}{W_{n-i-j}} .
+\end{equation}
+\end{lemma}
+For $r<0$ both sides vanish. Take $r\ge0$.
+It suffices to verify the identity at $x=1/Q$ for infinitely many
+prime powers $Q$. Fix the field of size $Q$ and use a nilpotent
+operator $T$. A partition $\lambda$ specifies its Jordan blocks,
+or equivalently a direct sum of cyclic modules of lengths $\lambda_i$.
+Write $A_\lambda$ for this module and $a_\lambda$ for its number of
+automorphisms. Then
+\begin{equation}
+ a_\lambda=Q^{n+2n(\lambda)}\prod_i W_{m_i},\qquad
+ \omega(\lambda)=Q^n/a_\lambda .
+\end{equation}
+Indeed maps between two cyclic summands have dimension the smaller
+length. Summing gives $n+2n(\lambda)$. Modulo $T$ the matrix is
+block triangular by length, with arbitrary diagonal blocks. A map
+invertible there is surjective by successive lifting, since $T$ is
+nilpotent. The proportions of invertible diagonal blocks are $W_{m_i}$.
+
+Since $\dim\ker T^r=\sum_i\min(r,\lambda_i)$, a summand in (14)
+equals $Q^{-n}|\ker T^r|^2/a_\lambda$. We count the ordered pairs
+by the submodule they generate.
+
+\cont{Counting the generated submodule}
+
+For modules $A,C$ of dimensions $d,n-d$, let $h_\lambda(A,C)$
+count submodules of $A_\lambda$ of type $A$ with quotient of type
+$C$. Denote the respective automorphism counts by $a_A,a_C$.
+Then
+\begin{equation}
+ \sum_{\lambda\vdash n}\frac{h_\lambda(A,C)}{a_\lambda}
+ =\frac1{a_A a_C}.
+\end{equation}
+To see this, count a nilpotent map together with an invariant
+$d$-plane of the indicated types and divide by $|\mathrm{GL}_n|$.
+Grouping by the type of the map gives the left side. There are
+\[
+ \frac{|\mathrm{GL}_n|}
+ {|\mathrm{GL}_d|\,|\mathrm{GL}_{n-d}|\,Q^{d(n-d)}}
+\]
+planes, by the block triangular stabilizer. For each there are
+$|\mathrm{GL}_d|/a_A$ and $|\mathrm{GL}_{n-d}|/a_C$ choices of the
+two diagonal maps and $Q^{d(n-d)}$ choices of the other block.
+
+We can recover the unrestricted sum directly. Put
+$A_n=\sum_{\lambda\vdash n}\omega(\lambda)$. By (16) this counts
+all elements with weight $1/a_\lambda$ per element.
+Group them by the cyclic submodule they generate. For each quotient
+dimension $j$ there is one cyclic type of dimension $n-j$, including
+the zero module. Its $a_A$ generators cancel the factor $1/a_A$
+in (17). Hence
+\[
+ A_n=\sum_{j=0}^n\sum_{\dim C=j}1/a_C=\sum_{j=0}^n x^j A_j ,
+\]
+where $C$ ranges over types. Subtraction gives
+$(1-x^n)A_n=A_{n-1}$ for $n>0$, so $A_n=1/W_n$ since $A_0=1$.
+
+For a pair the generated module has type $(i,j)$ with $r\ge i\ge j\ge0$,
+omitting zeros. Put $d=i+j$ and let $l$ count its positive parts.
+Testing generation modulo $T$ shows that there are
+$Q^{2d}W_2/W_{2-l}$ generating pairs. Conversely every such
+pair is killed by $T^r$. Summing first over $C$ gives
+$Q^{-(n-d)}/W_{n-d}$ by (16) and the unrestricted partition sum.
+Thus the contribution is
+\begin{equation}
+ \frac{Q^{-n}Q^{2d}W_2}{a_A W_{2-l}}\,
+ \frac{Q^{-(n-d)}}{W_{n-d}}
+ =\frac{(1+x\mathbf1_{\{i>j\}})t^{n-i}}{W_{n-d}}.
+\end{equation}
+The factor $1+x$ occurs for a single positive part or two unequal
+positive parts. This proves the lemma.\finish
+
+\cont{Evaluation of the two sums}
+
+Mark an integer $a$ and leave a partition $\beta$ of $n=M-a$.
+For the second sum mark integers $a\ge b$ with $a+b>L$ and leave
+a partition of $R=M-a-b$. Define
+\begin{equation}
+\begin{aligned}
+ \mathcal S&=\sum_{n\ge0}\frac{t^n}{w}
+       \left(\frac1{W_n}-B_n(n-N)\right),\\
+ \mathcal P&=\sum_{\substack{a\ge b,\ a+b>L\\R=M-a-b\ge0}}
+ \frac{t^{a+2R}}{w^2W_R}\,\kappa(a,b)(1-t^{a+b-L}),\\
+ \kappa(a,b)&=
+ \begin{cases}1&a>b,\\ x/g&a=b.\end{cases}
+\end{aligned}
+\end{equation}
+The marks may be nonpositive. Both sums are coefficientwise finite
+as power series in $x$. Indeed $n$ is bounded at any fixed degree
+in the first sum. In the second $0\le R<N$ and the degree bounds
+$a$, hence also $b=M-R-a$. In $\mathcal S$ each remaining partition has
+factor $1$ for $a>L$ and otherwise $1-t^{\sum_{b\in\beta}e(a,b)}$.
+
+Apply (15) to $1/W_n=B_n(n)$ and subtract. Write $n=i+j+R$.
+The surviving terms have $j+R<N$. Summing over $i\ge j$ gives
+\begin{equation}
+ w\mathcal S=\sum_{j+R<N}\frac{t^{2R+3j}}{W_R}
+ \left(1+\frac{g t}{1-t}\right)=\Phi .
+\end{equation}
+For $a+b=M-R$ the sum of $\kappa(a,b)t^a$ is
+$x^{M-R+1}/(1-t)$ for either parity. For an even sum the first
+term uses $x/g$. Thus
+\begin{equation}
+ w^2\mathcal P=x^{M+1}\sum_{R<N}
+ \frac{x^{3R}(1-t^{N-R})}{(1-t)W_R}=x^{M+1}U_p .
+\end{equation}
+Indeed write $x^{3R}=t^R(1-(1-x^R))$ and shift the second sum
+down by one. The difference of successive numerators after the
+shift is $1-t$. All unmarked indices in these sums start at zero.
+
+\sect{Cancellation of the triangle terms}
+
+For positive marks, associate each term to the partition of $M$
+obtained by putting the marked parts back. Mark a size once,
+regardless of its multiplicity. In a pair of equal sizes remove
+two copies. Write $[i]_x=(1-x^i)/w$ and
+$D_\lambda=\omega(\lambda)(1-\mathbf1_{\{\lambda_1\le L\}}
+t^{\sum_{i<j}e(\lambda_i,\lambda_j)})$.
+
+Divide each contribution by $\omega(\lambda)$. For one mark $a$
+with remaining partition $\beta$ the normalized term is
+\begin{equation}
+ [m_a]_x\,t^{\sum_{d\in\beta}(d-a)_+}
+ \begin{cases}
+ 1&a>L,\\
+ 1-t^{\sum_{d\in\beta}e(a,d)}&a\le L.
+ \end{cases}
+\end{equation}
+For two marks $a\ge b$ forming an edge, with remaining partition
+$\gamma$, it is
+\begin{equation}
+\begin{aligned}
+ &[m_a]_x[m_b-\mathbf1_{\{a=b\}}]_x\,\kappa(a,b)
+ (1-t^{a+b-L})t^{I},\\
+ &I=a-b+\sum_{d\in\gamma}\big((d-a)_++(d-b)_+\big).
+\end{aligned}
+\end{equation}
+These formulas follow by writing $n(\lambda)$ as the sum of the
+smaller parts over all pairs.
+
+\subhead{When every edge meets one vertex}
+If there is no edge, the loss is zero except for a singleton above
+the cutoff, covered by (22). In a star with unique largest part
+$a$, its one-mark term gives the entire loss. Each other incident
+size $b$ contributes equally in (22) and (23) for the pair $a,b$.
+With tied largest parts the only star is a single edge joining
+the two largest parts. Its multipliers are $g$ and $x$ respectively,
+with difference one. Two parts above the cutoff are possible only
+for $(p,p)$ at $s=2$, treated in Section 4.
+
+\cont{Isolated triples and repeated parts}
+
+If two edges are disjoint, then $s=2$ and they use four positive
+parts, each edge summing to $p$. Otherwise all edges meet pairwise.
+If they have no common vertex, they are the three edges of a
+triangle. Indeed an edge missing the shared vertex of two edges
+must join their other endpoints, leaving no further possible edge.
+
+Write the three largest parts as $a\ge b\ge c$ and put
+\begin{equation}
+ u=a-b,\qquad v=b-c,\qquad h=b+c-L\ge1,\qquad T=t^h .
+\end{equation}
+Here $c$ denotes a part. With $R=M-a-b-c$ left over,
+\begin{equation}
+ c=R+u+2h-s,\qquad N=2R+2u+v+3h-s,\qquad
+ R=L+s-a-h .
+\end{equation}
+In particular $R\le c$ and $a\le L$ except possibly at
+$s=2,h=1,R=0$. For any part $d$ of the tail we have
+$a+d\le a+R=L+s-h\le L+1$. Thus $d$ can meet $a$ only if
+$s=2,h=1$ and $d=R$ is the entire tail. This includes
+all ties between $c$ and a positive tail part.
+
+For an isolated triangle with $a\le L$ the excess of the positive
+one-mark sum over the pair sum and $D_\lambda$, divided by
+$\omega(\lambda)$, is
+\begin{equation}
+ \rho=t^{2u+2v}(T-1)(T-x^{\alpha})
+        (Tt^{-v}-x^{\beta+\alpha\beta}),
+ \qquad \alpha=\mathbf1_{\{u=0\}},\quad\beta=\mathbf1_{\{v=0\}} .
+\end{equation}
+For a direct verification use the three edge factors
+$Tt^{u+v},Tt^u,T$. In (22) the shifts for $a,b,c$ are
+$0,u,u+2v$. In (23) those for $ab,ac,bc$ are $u,u+2v,2u+2v$.
+Keep each size or pair of sizes once with the displayed multiplicities
+and subtract $1-T^3t^{2u+v}$. Expansion gives (26) for the four
+choices of $\alpha,\beta$. The script \texttt{tri215.py} checks
+these polynomial identities.
+
+\cont{Why the triple sum vanishes}
+
+For each solution of (25) with $R,u,v\ge0$ and $h\ge1$ include
+the formal term
+\begin{equation}
+ \frac{t^{b+2c+3R}\rho}{W_R\,D_3},\qquad
+ D_3=\prod_i W_{m_i(a,b,c)} .
+\end{equation}
+Here $D_3$ counts multiplicities within the triple alone, including
+a formal zero if present. The unmarked tail of size $R$ is unrestricted
+and contributes $1/W_R$. Thus (27) sums the actual isolated excess
+over tails except for the cases just identified. Even in those cases
+we first include the formal term and correct it in Section 4.
+
+For fixed $R$ factor out $x^{6N}/W_R$ and extract the coefficient of
+$z^{N-2R+s}$. Indeed $b+2c+3R+2u+2v=3N-3h-u$.
+Set $y=(z/t)^3$ and
+\begin{equation}
+ U=\frac{z^2}{t-z^2},\quad V=\frac{Tz}{t-z}-\frac{z}{1-z},\quad
+ f(T)=(T-1)(T-x)(T-t).
+\end{equation}
+At fixed $h$ the $u,v$ sums give $y^h F(T,z)$, where
+\begin{equation}
+\begin{aligned}
+ \frac{F(T,z)}{T-1}
+ &=\frac{(T-x)(T-t)}{W_3}+\frac{(T-x)V}{W_2 w}\\
+ &\quad+\frac{U(T-1)(T-x)}{w W_2}+\frac{U(T-1)V}{w^3}.
+\end{aligned}
+\end{equation}
+The four terms correspond to zero or positive $u,v$. Here
+$U=\sum_{u\ge1}(z^2/t)^u$ and
+$V=\sum_{v\ge1}z^v(Tt^{-v}-1)$. Clearing
+denominators gives
+\begin{equation}
+ F(T,z)=\frac{f(T)-y f(tT)}{W_3(1-z)(1-z/x)(1-z/t)} .
+\end{equation}
+Hence $\sum_{h\ge1}y^h F(t^h,z)=0$ by telescoping since $f(t)=0$.
+This calculation takes place in $\mathbb Q(x)[[z]]$. In particular
+the sum of all formal terms (27) is zero.
+
+
+\sect{The contribution at the boundary}
+
+First remove nonpositive marks in (19). For a one-mark term with
+$a\le0$, a part $b$ of the remaining partition contributes to the
+cost only if $b\ge L+1-a$. Two such parts require
+$M-a\ge2(L+1-a)$, or $s+a\ge2$. Except at $s=2,a=0$
+with remaining parts $(p,p)$ there can be at most one. If there
+is one, it is the unique largest part. Removing it leaves a tail
+$\gamma$ of size $R$. Its term in $\mathcal S$ is
+\[
+ t^{b+2R}\omega(\gamma)(1-t^{a+b-L})/w^2 .
+\]
+This cancels the term in $\mathcal P$ for the marks $b,a$ and that
+tail. The converse follows by reinserting $b$. The exceptional
+case is included below.
+
+For $s\le1$ we have now accounted for every term. Equations
+(20)--(21) and the vanishing sum (27) give (13) directly.
+
+\subhead{Four entries, allowing zeros}
+Let $s=2$, so $M=2p$ and $L=p-1$. Every remaining correction is
+indexed by one padded list
+\begin{equation}
+ (a,b,c,d)=(p-d,p-c,c,d),\qquad
+ 0\le d\le c\le\lfloor p/2\rfloor .
+\end{equation}
+For four positive parts this follows from two disjoint edges,
+since their two sums must be $p$ and the largest pairs with the
+smallest. For a triple with a remaining edge to a tail part,
+(25) forces $h=1$ and the single tail part $d=R$, giving the
+same list. With empty tail the cutoff exception $a>L$ forces
+$a=p$ and $b+c=p$. The formal zero $c=0$ in (25) forces
+$a=b=p$ and $R=0$. Thus (31) covers all corrections, including the
+nonpositive marks. If four entries give several triangles, the
+three largest sizes are still the only possible marked triple,
+since the remaining size cannot exceed the smallest of the three.
+
+\cont{Weights of the four entries}
+
+Let $\mathcal R$ denote the contribution of a list to
+$\mathcal S-\mathcal P-D$ after subtracting its formal triangle
+term. For a singleton tail use $t^{3d}\omega((d))$ in place of
+$t^{3R}/W_R$ in (27). Inside the actual partition omit zero entries.
+Put $u=c-d$, $v=p-2c$. We claim
+\begin{equation}
+ \mathcal R=\frac{t^{2N+c+d}}{w(1-t)}
+ \begin{cases}
+ g^{1+\mathbf1_{\{d>0\}}+\mathbf1_{\{v>0\}}}& d<c,\\
+ x(2+x+x^2)& 0<d=c,\ v>0,\\
+ x& d=c=0\ \text{or}\ d=c,\ v=0.
+ \end{cases}
+\end{equation}
+
+We detail the calculation. Measure contributions relative to the
+actual partition weight. Write $A=t^{a+b-L}$ and $B=t^{a+c-L}$,
+so $AB=t^{p+2-2d}=t^{2+2u+v}$.
+
+If $0<d<c$, the only extra edge is $ad$, with factor $t$.
+The mark at $d$ cancels the pair $ad$. The increment at $a$ is
+$AB(1-t)$, whereas the increment in the loss is $ABt(1-t)$.
+Their difference is $AB(1-t)^2$. This also works at $b=c$.
+If $d=0<c$, the actual mark at $a=p$ and the loss both reach
+one. Their increments over the formal expressions are $AB$
+and $ABt$, giving $AB(1-t)$. Multiply these differences by
+\[
+ \frac{t^{b+2c+3d}}{w^{3+\mathbf1_{\{d>0\}}}g^{\mathbf1_{\{v=0\}}}}
+\]
+to obtain the first line of (32).
+
+\subhead{Two copies of each size}
+For $0<d=c$ and $v>0$, put $Z=t^v$. Now $a=b$, $A=tZ$.
+The actual one-mark sum, pair sum and loss, in that order, are
+\[
+ g(1-t^3Z)+gZ^2(1-t^2),\quad
+ x(1-tZ)+g^2 Z^2(1-t),\quad 1-t^5 Z .
+\]
+
+\cont{The diagonal terms}
+
+The formal triangle contributes $g\rho$ in these units, because
+its tail has been counted separately. Subtracting gives
+$t^2 Z(1-t)(2x-t-t^2)$. Multiplying by $t^{a+5c}/W_2^2$
+gives the second line of (32).
+
+When all four parts coincide, the triangle term is zero by (26).
+The normalized difference is
+\begin{equation}
+ [4]_x(1-t^3)-\frac{x[4]_x[3]_x}{g}(1-t)-(1-t^6)
+ =x^5 w^2 g(1+t)(1+x+x^2).
+\end{equation}
+Multiplication by $t^{6c}/W_4$ gives the last line for $v=0$.
+
+For $(p,p,0,0)$ divide by $t^p/W_2$. Positive marks minus the
+loss give $x t^{p+1}$. The exceptional zero mark and the pair
+$p,0$ together give $t^{2p}(1-t^2-g(1-t))/w$.
+The formal triple $(p,p,0)$ contributes $\rho/w$.
+The result is
+\begin{equation}
+ x t^{p+1}-x(1-t)t^{2p}
+ -x(1-t)(t^{p+1}-t^{2p})=x t^{p+2},
+\end{equation}
+which completes (32).
+
+\subhead{Recovering the index set}
+Group $J$ into $J_0=\{0\}$ and $J_c=\{2c,2c+1\}\cap J$ for
+$1\le c\le\lfloor p/2\rfloor$. In $xS^++S^-$ a distinct pair has
+coefficient $g$ and a repeated index has coefficient $x$, before
+its monomial weight. For $d<c$, summing over $J_d,J_c$ gives
+$t^{c+d}$ times the first factor in (32). For a two-element
+diagonal group the factor is $x+gx+x^3=x(2+x+x^2)$.
+A singleton group gives $x$. Therefore
+\begin{equation}
+ \mathcal S-\mathcal P-D=\sum_{d\le c}\mathcal R
+ =\frac{t^{2N}}{w(1-t)}(xS^++S^-)=\frac{x\Pi_{p,\infty}}w .
+\end{equation}
+Together with (20)--(21) this proves Theorem 3.\finish
+
+
+\sect{Position changes in the truncated ring}
+
+By (12)--(13) we already have (4) for $M>2p$. Set $M=2p$ and
+$e=4p+5$. In this and the next section $c$ again denotes the
+split mass. Put $\delta_k=\Phi_k-r_k(2p,c)$. The coefficient of
+$x^{k-1}$ in $\Pi_{p,\infty}$ vanishes for $k<e$. At $k=e+j$, $j\ge0$, it is
+\begin{equation}
+ b_j=\#\{i<l:\ i+l\le j+1\}
+       +\mathbf1_{\{2\mid j\}}\#\{i:\ 2i\le j\},
+ \qquad i,l\in J .
+\end{equation}
+For distinct indices the two summands in (3) alternate. For a
+diagonal pair only the first can occur.
+
+\subhead{Input from the derivative test}
+Use $X=S$, $Y=-V$ in [1, (46)--(53)]. Define
+\begin{equation}
+ \begin{gathered}
+ \mathcal B_p=\mathbb Q[X,Y]/(X^{p+1},Y^{p+1}),\\
+ u=X+Y,\quad d=X-Y,\quad z=XY,\quad b=d^2=u^2-4z .
+\end{gathered}
+\end{equation}
+Write $D=X\partial_X-Y\partial_Y$, $E=X\partial_X+Y\partial_Y$
+locally. These preserve the truncation ideal.
+For the falling factorial $(p)_i=p!/(p-i)!$, start from the vector
+\begin{equation}
+\begin{aligned}
+ R(s,t)&=(1+9s+9t+72st)(1+4s+4t+12st)^{p-1},\\
+ A&=\sum_{0\le i,l\le p}
+ \frac{p^{i+l}[s^i t^l]R(s,t)}{(p)_i(p)_l}X^iY^l .
+\end{aligned}
+\end{equation}
+The sign in [1, (49)] has been absorbed by $Y=-V$, and we divide
+by $(p!)^2$. At offset $j$ the original weight is $W=e+j$.
+The operators from [1, (52)--(53)], dividing the first by four,
+are
+\begin{equation}
+ D-Wd,\qquad 2W+4E-12dD+6Wd^2,\qquad 2+4u-2d^2 .
+\end{equation}
+
+\cont{Removing an exponential factor}
+
+The operations increase the offset by $1,2,2$, respectively.
+Use the relation lifted in [1, Section 2, \emph{Choosing the relation}].
+Its coefficients are regular at $\varepsilon=1/c=0$ because the
+chosen pivot minor is nonzero there. By [1, Sections 4 and 6] the operations act on limits of differences of
+total mass derivatives on two assignments of the same moments.
+The difference annihilates the special image. Position changes and
+multiplication preserve the relation space. All tested entries
+are regular at the limit, up to a common nonzero normalization.
+A minor nonzero there stays nonzero over $\mathbb Q(c)$.
+Consequently [1, (31)] gives, for every $p\ge3$,
+\begin{equation}
+ \delta_{e+j}\ge\dim \mathcal V_j ,
+\end{equation}
+where $\mathcal V_j$ spans the outputs of all words of offset $j$
+applied to $A$. This implication precedes the finite calculations
+of [1]. We give a uniform proof of the required dimensions.
+
+Multiply every output by the unit $\exp(-4pu)$. Conjugation sends
+$D$ to $D+4pd$ and $E$ to $E+4pu$. Subtracting $4p$ times the
+last operator from the second preserves the generated spans.
+With $w=5+j$ the three new operations are
+\begin{equation}
+ L=D-wd,\qquad T=2w+4E-12dD+(6w-16p)b,\qquad
+ F=2+4u-2b .
+\end{equation}
+Here $F$ acts by multiplication and $w$ is updated after each step.
+We keep the same notation for the conjugated spaces.
+
+\subhead{A family of pairs}
+Put $\theta=z\partial_z$ on polynomials in $z$. For $0\le m\le p$
+use $P=p-m$ and set
+\begin{equation}
+\begin{aligned}
+ c_P(z)&=\sum_{i=0}^{P}\frac{(-4p^2 z)^i}{i!(P)_i},\\
+ C_m&=z^m c_P(z),\qquad
+ H_m=z^m\big(u c_P(z)-\theta c_P(z)/p\big).
+\end{aligned}
+\end{equation}
+Here $H_m$ is a vector, independent of the numerical height.
+We claim that
+\begin{equation}
+ \exp(-4pu)A=C_0+5H_0 .
+\end{equation}
+
+\cont{The initial vector and its successive pairs}
+
+Write $B=(1+4s)(1+4t)$, $K=B-4st$. Then
+\begin{equation}
+ R=K^p+5\big(s(1+4t)+t(1+4s)\big)K^{p-1}
+           +20stK^{p-1}.
+\end{equation}
+In the linear transformation of (38) the one-variable factor
+$s^i(1+4s)^{p-i}$ goes to
+$p^iX^i\exp(4pX)/(p)_i$ modulo $X^{p+1}$, by the binomial formula.
+The same holds for $t,Y$. After removing the exponential, the
+expansion of $K^p$ thus gives $c_p$. In the second term,
+$\binom{p-1}i/\binom pi=(p-i)/p$ compensates for raising one
+exponent. This gives $5u c_p$, since $uz^p=0$. The third term
+at $z^i$ has ratio $20\binom{p-1}{i-1}/(-4\binom pi)=-5i/p$
+to the first. This proves (43).
+
+For $m<p$ the next pair satisfies
+\begin{equation}
+\begin{aligned}
+ C_{m+1}&=\frac{P}{4p}(H_m-uC_m),\\
+ H_{m+1}&=\frac{P}{4p}
+ \left(uH_m-bC_m-\frac Pp(H_m-uC_m)\right).
+\end{aligned}
+\end{equation}
+Indeed $\theta c_P=-4p^2 z c_{P-1}/P$ and
+$c_P=(1-\theta/P)c_{P-1}$ modulo $z^P$. The second identity is
+used after multiplication by $z^{m+1}$. Also
+$\theta^2c_P=(P+1)\theta c_P+4p^2z c_P$ modulo $z^{P+1}$.
+All three follow coefficientwise from (42). Thus
+\begin{equation}
+\begin{aligned}
+ DC_m&=0,\qquad DH_m=d C_m,\\
+ EC_m&=2m C_m+2p(u C_m-H_m),\\
+ EH_m&=2m H_m+(2pb-(2P+1)u)C_m\\
+     &\qquad +(2P+2-2pu)H_m .
+\end{aligned}
+\end{equation}
+The endpoint is $C_p=z^p$, $H_p=0$.
+
+\sect{Generation for every index}
+
+\begin{theorem}
+With the operations and initial vector of Section 5, for every
+$p\ge3$ and $j\ge0$,
+\begin{equation}
+ \dim\mathcal V_j=b_j .
+\end{equation}
+\end{theorem}
+We need only a lower bound, by (12), (13), (36) and (40).
+
+\subhead{Formal coefficient spaces}
+For a fixed $m$ write $C,H$ for formal symbols to be evaluated at
+$C_m,H_m$. Let $\mathcal S_l(m)$ be the span of
+\begin{equation}
+ u^{k-i}b^i C,\quad u^{k-i}b^i H\qquad(0\le i\le k\le l),
+\end{equation}
+ordered by increasing $k$, then increasing $i$, then $C,H$.
+We use the same notation for the evaluated span. Formal independence
+is only used before evaluation. By (45),
+$\mathcal S_l(m+1)\subseteq\mathcal S_{l+1}(m)$ after evaluation.
+
+To make the constant-size polynomial calculations reproducible,
+suppress the factor $d^r$ where $r=j\bmod 2$. Put
+$\mathcal D=\partial_u+2u\partial_b+C\partial_H$.
+For an input $d^r f$ the output, with its new parity factor removed,
+is given by
+\begin{equation}
+\begin{aligned}
+ L &: \begin{cases}
+ (\mathcal D-w)f&r=0,\\
+ uf+b(\mathcal D-w)f&r=1,
+ \end{cases}\\
+ T &: (2w+4r+(6w-16p)b-12ru)f-12b\mathcal D f+4Ef,\\
+ F &: (2+4u-2b)f .
+\end{aligned}
+\end{equation}
+Here $E$ acts by (46), $Eu=u$, $Eb=2b$ and the product rule.
+Let $\pi_m$ substitute (37) and (42) in a formal expression.
+Since $Dd=u$, $Du=d$, $Db=2ud$ and $DH_m=dC_m$, we have
+\[
+ \begin{aligned}
+ D\pi_m(f)&=d\,\pi_m(\mathcal Df),\\
+ D(d\,\pi_m(f))&=u\pi_m(f)+b\pi_m(\mathcal Df).
+ \end{aligned}
+\]
+Also $E(d^r\pi_m(f))=d^r\pi_m(Ef+rf)$. Substitution into (41)
+gives (49) after restoring the output parity factor. No division
+by $d$ or injectivity of $\pi_m$ is required.
+
+\cont{Three polynomial certificates}
+
+We prove that the pair $C_m,H_m$ occurs at offset $2m$ for every
+$2\le m\le p$. Words act from left to right.
+
+\subhead{Starting at offset four}
+Use $m=0$, with $C+5H$ at offset zero, and take the seven columns
+\begin{equation}
+ LLLL,\quad TLL,\quad FLL,\quad LLT,\quad TT,\quad FT,\quad LLF .
+\end{equation}
+In the twelve coordinates (48) for $l=2$ the minor on rows
+$1,2,4,5,6,8,10$ (one-based) equals
+\begin{equation}
+ 154893312000000(p+1)(4p+5)^2(4p+11).
+\end{equation}
+Border it by any one remaining row and either target column
+$C_2,H_2$ obtained by applying (45) twice. All ten determinants
+are zero. Hence the two targets are in the span, since solving on
+the seven indicated rows also solves on every other row.
+
+\subhead{From offset four to six}
+Take $m=2$ and apply $LL,T,F$ in this order to $C$, then to $H$,
+starting at offset four. The six columns in $\mathcal S_1(2)$ have
+determinant
+\begin{equation}
+ 41472(36p^2-792p-2035).
+\end{equation}
+The parenthesis is odd for integer $p$. Thus $\mathcal S_1(2)$
+is available at offset six.
+
+\subhead{The induction step}
+Given $\mathcal S_1(m)$ at offset $2m+2$, apply $LL,T$ in that
+order to each of the six vectors. The twelve columns belong to
+$\mathcal S_2(m)$ and their formal determinant equals
+\begin{equation}
+ -256(2m+7)^6(6m+7)(2m+4p+11)R_6(m,p),
+\end{equation}
+where $R_6$ has degree six, with 22 nonzero coefficients, all
+positive, and constant $5791401$. Thus they span $\mathcal S_2(m)$
+after evaluation, even when the evaluated vectors satisfy relations.
+
+\cont{Checking the certificates and passing to layers}
+
+For clarity entry $(a,i)$ of the following table is $[m^a p^i]R_6$.
+\begin{equation}
+\begin{array}{c|rrrr}
+ &i=0&i=1&i=2&i=3\\\hline
+ m^0&5791401&4461996&1179904&137984\\
+ m^1&10260612&7387056&1808352&172288\\
+ m^2&7038180&4377840&877760&58880\\
+ m^3&2445408&1210848&172928&6144\\
+ m^4&458928&159360&12032&0\\
+ m^5&44352&8064&0&0\\
+ m^6&1728&0&0&0
+\end{array}
+\end{equation}
+The program \texttt{seed215.py} verifies these identities over
+integer polynomial rings. In the two transitions for the bordered
+columns it omits the common scalar $P/(4p^2)$ from (45) at each step.
+Equivalently one can build each column by (49) and compute each
+determinant by expansion. The checks are identities in indeterminates
+and involve no bound on $p$.
+
+Now $\mathcal S_1(m)$ contains the next pair, and $\mathcal S_2(m)$
+contains $\mathcal S_1(m+1)$. Iterating establishes the pair claim,
+stopping at $\mathcal S_1(p-1)$. For $p=3$ the first two certificates
+already suffice.
+
+\subhead{The filtration}
+Filter $\mathcal B_p$ by the ideals $(z^m)$, $0\le m\le p+1$.
+A monomial in layer $m$ has smaller exponent $m$. In the symmetric
+part of that layer a basis is $z^m u^n$ for $0\le n\le p-m$.
+In the antisymmetric part use $d z^m u^n$ for $0\le n<p-m$.
+Indeed modulo $z^{m+1}$ only the two extreme monomials survive,
+or a single monomial in the symmetric case $n=0$.
+The three operations preserve the filtration. We next count
+independent leading terms, so no splitting of this filtration is needed.
+
+
+\cont{Advancing an even offset}
+
+Take an even offset $j$. If a vector has leading term $z^m u^n$
+in layer $m$, the three images $LL,T,F$ at offset $j+2$ have
+coefficient columns on the powers $n,n+1,n+2$ given by
+\begin{equation}
+ \begin{pmatrix}
+ n^2 & 2w+8m+4n & 2\\
+ -(2w+1)n-w & -12n & 4\\
+ w(w+1) & 6w-16p & -2
+ \end{pmatrix}.
+\end{equation}
+This follows by applying (41) modulo $z^{m+1}$, using $z^m b\equiv z^m u^2$.
+The second $L$ uses $w+1$. For $a=w-n$ the determinant divided
+by eight is
+\begin{equation}
+\begin{aligned}
+ &4ma^2+2ma+16n^2p+4pa+a^2(a-1)\\
+ &\qquad +n(4ma+8pa+8p+4a^2).
+\end{aligned}
+\end{equation}
+It is positive for $n\le j+1$, since $a\ge4$. Deleting rows for
+powers above $p-m$ preserves full row rank. Only leading terms
+are asserted in this calculation.
+
+For $m\ge2$ the pair at offset $2m$ gives $z^m$ and $z^m u$
+in layer $m$, omitting the second when $m=p$. Applying (55)
+repeatedly therefore gives at every even $j\ge2m$
+\begin{equation}
+ z^m u^n,\qquad 0\le n\le\min(j+1-2m,p-m)
+\end{equation}
+as leading terms of vectors in $\mathcal V_j$.
+
+\subhead{Layer zero}
+At offset zero we have $1+5u$ modulo $z$. At offset two apply
+$LL,T,F$. Their linear coefficients are seven times their
+constants. The determinant on powers $0,2,3$ is $3200(4p+5)$
+by (41). Thus $1+7u,u^2,u^3$ occur as leading terms.
+
+\cont{The odd offsets and the dimension count}
+
+For even $j$ the resulting list in layer zero is
+\begin{equation}
+ 1+wu,\qquad u^n\quad (2\le n\le\min(j+1,p)).
+\end{equation}
+Indeed (55) extends the consecutive powers starting at two.
+Multiplying $1+wu$ by $F$ gives constant two and linear
+coefficient $2(w+2)$. Its terms of degrees two and three
+can be removed using the other outputs. This proves (58) by
+induction, including its separate starting cases.
+
+At odd offset $j+1$ apply $L$ to the even lists. On layer $m$ this
+amounts to $d(\partial_u-w)$ on the polynomial multiplying $z^m$.
+For $m\ge2$ keep inputs only through $n=p-m-1$.
+The matrix is triangular with diagonal $-w$, giving
+\begin{equation}
+ d z^m u^n,\qquad 0\le n\le\min(j+1-2m,p-m-1).
+\end{equation}
+An empty range contributes nothing. In layer zero the first
+vector gives $-w^2du$ and the higher powers give the same
+triangular step. We obtain $du^n$ for $1\le n\le\min(j+1,p-1)$.
+
+\subhead{Counting by the smaller index}
+At even offset $j$ the leading terms (57)--(58) correspond to
+$i\le l$ in $J$ with $i+l\le j+1$. Take $i=m$, $l=m+n$,
+using the first vector of (58) for $(0,0)$. At odd offset $j+1$
+use $i=m$, $l=m+n+1$. This gives all $i<l$ in $J$ with
+$i+l\le j+2$. No layer with $m=1$ is required.
+
+Independence follows first within each layer, then by considering
+the smallest layer in a proposed relation. We have found $b_j$
+independent vectors for every offset $j$. The upper bound already
+proved forces equality in (40), proving Theorem 4. With the zero
+coefficients below weight $e-1$ this also proves Theorem 1.\finish
+
+
+\sect{Specialization and scope}
+
+The row weight $k$ corresponds to series weight $k-1$. In the
+admissible range [1, (9)--(10)] gives
+\begin{equation}
+ [x^{k-1}]\Delta_p=\Phi_k-r_k(M,M/H)
+ \quad(H\ge5,\ 1\le k\le H).
+\end{equation}
+The coefficients in the original positions are polynomial in the
+split mass, since $M$ is fixed and nonzero. Specialization can only
+decrease rank. At $M=2p$ we have $H\ge7$ and the two series
+$\Pi_{p,H},\Pi_{p,\infty}$ agree modulo $x^H$ by (3) and (7).
+This proves (8) by (4).
+
+\subhead{One threshold for all rows in (60)}
+By [1, Theorem 6 and the proof of (55)] for every fixed $p\ge3$,
+there is a nonzero polynomial $Q_p(t)\in\mathbb Z[t]$ and, at
+each integer zero $M\ge2p$, a nonzero polynomial
+$E_{M,p}(c)\in\mathbb Z[c]$. Set
+\begin{equation}
+ \widehat Q_p(M)=
+ \begin{cases}
+ Q_p(M)&Q_p(M)\ne0,\\
+ \operatorname{lc}_c E_{M,p}&Q_p(M)=0.
+ \end{cases}
+\end{equation}
+For admissible $H\ge5$, the condition $H\nmid\widehat Q_p(M)$
+suffices for generic rank at $c=M/H$ in every weight.
+Indeed the leading coefficients in (61) come from the exceptional
+polynomials of [1, Section 7], so the reduced denominator excludes
+their roots. The second line applies at $M=2p$.
+
+Take $d_p=\deg Q_p$ and $C_p$ at least four, at least the sum of
+the absolute coefficients of $Q_p$ and at least the absolute values
+in the second line of (61). Only finitely many values occur there.
+Then $H>C_p M^{d_p}$ gives $H>|\widehat Q_p(M)|>0$. Combining
+(4) and (60) proves (9), and completes Theorem 2.\finish
+
+\cont{The optimal uniform starting row}
+
+\begin{theorem}
+For fixed $p\ge3$ and $M=2p$, the least positive integer $K$
+such that every admissible $H$ satisfies
+\begin{equation}
+ [x^{k-1}]\Delta_p\ \ge\
+ \frac{p^2+(-1)^{k+1}p}{2}\qquad(K\le k\le H)
+\end{equation}
+is $K=6p+4$.
+\end{theorem}
+
+At odd offset $j$ the desired number is $\binom p2$.
+The largest sum of two distinct indices of $J$ is $2p-1$.
+Thus every distinct pair is present once $j\ge2p-1$.
+At even offset the number is $\binom{p+1}2$ and the last diagonal
+index requires $j\ge2p$. The consecutive rows $k=e+2p-1,e+2p$
+are $6p+4,6p+5$, respectively. This proves sufficiency by (8)
+and (36).
+
+\subhead{Why the preceding row fails}
+In row $6p+3$ the offset is $2p-2$. Every pair except $(p,p)$
+is counted. Hence the generic coefficient there is
+\begin{equation}
+ [x^{6p+2}]\Delta^*_{2p,p}=\frac{p(p+1)}2-1 .
+\end{equation}
+For fixed $p$ take $H=2pn+1$ with $n$ sufficiently large.
+Coprimality is automatic and (5) holds since $p-1\ge2$.
+We may require $H\ge6p+3$ and (9) simultaneously. Then the
+actual coefficient has the value in (63), so any smaller starting
+row fails for infinitely many admissible heights.\finish
+
+The minimum concerns a bound valid simultaneously over all
+admissible heights. Individual heights may admit stronger bounds.
+
+
+\cont{Example and extent of the result}
+
+\subhead{A boundary example beyond the previous range}
+Take $p=21$, $M=42$, $H=137$. The integers $M,H$ are coprime and
+$q=2656$. The first generic loss is in row $e=89$.
+At $k=132,133$ the offsets are $43,44$. There are 210 distinct
+pairs and 21 repeated pairs in $J$. Every pair of the required
+kind is then counted by (36). In the actual cokernel, (8) gives
+\begin{equation}
+ [x^{88}]\Delta_{21}\ge1,\qquad
+ [x^{131}]\Delta_{21}\ge210,\qquad
+ [x^{132}]\Delta_{21}\ge231 .
+\end{equation}
+These are equalities for the generic series. We have used no
+assumption on whether 137 divides the value in (61).
+
+\subhead{Two ways of counting the same indices}
+On the upper side, the two disjoint edges that can occur at
+$M=2p$ leave two small entries $d,c$. Grouping consecutive indices
+of $J$ by their halves gives the boundary contribution.
+On the lower side, the smaller exponent of a monomial records a
+layer, and its difference of exponents selects a second index.
+The missing index one is accounted for by the coupled constant
+and linear terms in (58) and by omitting layer one.
+
+\subhead{Open questions}
+The exceptional polynomials and constants have not been computed.
+Divisibility in (61) alone does not imply a rank drop. Determining
+whether any admissible specialization gives an additional loss in
+(60) is a separate question. For $k>H$ one must also analyze the
+height truncation. In particular we do not deduce the full boundary
+formula, flatness at the boundary, or equality of the full series
+for general $M>2p$.
+
+\sect{Exact images on blocks}
+
+There is also a consequence for interpolation, independent of
+height. Write $L=M-p-1$ as before. Let $\mathcal U$ consist of
+symmetric polynomials in $M$ variables invariant under common
+translation and vanishing when any $L+1$ variables have the form
+$y+\eta_i$, with independent $\eta_i$ subject to $\eta_i^2=0$.
+The other variables are free.
+
+For $\lambda\vdash M$ write $\mathrm{ev}_\lambda$ for evaluation
+on blocks of sizes $\lambda_i$ at positions $y_i$. Let
+$\mathcal U_\lambda$ be the kernel in $\mathcal U$ of all such
+evaluations at lexicographically larger partitions.
+Let $\mathcal R_\lambda$ be the polynomials in the $y_i$ invariant
+under simultaneous translation and under permutations of blocks of
+the same size. Put
+\begin{equation}
+ B_\lambda=\prod_{i<j}(y_i-y_j)^{
+ 2\lambda_j+2(\lambda_i+\lambda_j-L)_+}.
+\end{equation}
+
+\begin{theorem}
+For every $p\ge3$, $M\ge2p$ and $\lambda_1\le L$,
+\begin{equation}
+ \mathrm{ev}_\lambda(\mathcal U_\lambda)
+       = B_\lambda\mathcal R_\lambda,\qquad
+ \mathrm{Hilb}(\mathcal U)=(1-x)G .
+\end{equation}
+In addition, the centered products obtained from raw moments
+\begin{equation}
+ R_0=M,\qquad R_i=\sum_{h=1}^p X_h^i+\mathbf1_{\{i=1\}}v
+ \quad(i\ge1)
+\end{equation}
+have rank $r_k(M,c)$ over $\mathbb Q$ in each weight $k$, where
+the right side denotes the generic rank over $\mathbb Q(c)$.
+\end{theorem}
+
+The inclusion from left to right in (66) is [1, Section 5].
+The opposite inclusion will follow from equality of dimensions at
+each step of the filtration.
+
+\cont{Equality at every step of the estimate}
+
+Return to $w=1-x$ and $D=1/W_M-G$ from Section 1.
+Let $r_k^0$ be the rank at (67). The substitution
+$c=1/\varepsilon$ with the last two positions $\varepsilon v,0$
+gives (67) at $\varepsilon=0$ by [1, (12)]. Since this change is
+invertible at generic $\varepsilon$ after fixing translation,
+$r_k^0\le r_k(M,c)$. The proof of [1, (38)] bounds the kernel
+at (67) before passing to the generic point. Thus
+\begin{equation}
+ wD+\frac{x^{M+1}}{w}U_p\ \preceq\
+ \sum_{k\ge0}r_k^0 x^k\ \preceq\
+ \Phi-x\Delta^*_{M,p}.
+\end{equation}
+The two ends agree by Theorems 1 and 3. This proves the assertion
+about (67).
+
+\subhead{Tracking possible losses}
+For clarity, [1, (13)--(15)] identifies the kernel in abstract
+centered moments with the translation kernel on the span of
+monomial symmetric functions having at least $p+1$ parts of
+size at least two. In [1, (14)] the only term lowering the
+length $\ell$ has coefficient $M-\ell+1$, zero at $\ell=M+1$.
+Thus the images under differentiation of the short and long
+sectors have disjoint length supports, and their kernels add
+directly. Lengths at most $M$ give precisely $\mathcal U$.
+Indeed setting $L+1$ selected variables to square-zero elements
+requires a large exponent among them in every monomial.
+This is equivalent to the stated count since $M-L=p+1$.
+Translation handles arbitrary $y$.
+
+In the first estimate of (68), [1, Section 5] bounds the series
+of this sector by $wG$ and bounds the longer lengths separately
+by [1, (41)]. Each deficit is coefficientwise nonnegative.
+Equality forces $\mathrm{Hilb}(\mathcal U)=wG$. In turn $wG$ is
+the sum over $\lambda_1\le L$ of the series of
+$B_\lambda\mathcal R_\lambda$, since the invariant ring has
+series $w/\prod_i W_{m_i}$. The excluded partitions give zero,
+and the last evaluation, on singletons, is injective.
+The dimensions of the successive images therefore sum to the
+dimension of $\mathcal U$ in each weight. No individual inclusion
+can be strict. This proves (66).\finish
+
+This establishes existence of a lift for every allowed block
+polynomial. A formula constructing the lift is a separate problem.
+
+
+\sect{Certificates and reproduction}
+
+\subhead{Polynomial identities}
+The scripts \texttt{tri215.py} and \texttt{bound215.py} check the
+local cancellations in Sections 3 and 4. Two implementations check
+the matrices of Section 6. The first, \texttt{seed215.py}, computes
+symbolic determinants. The second, \texttt{grid215.py}, uses integer
+matrices and interpolation. In (49) each operation raises the
+degree in $m,p$ by at most one. In (53) the six $LL$ columns have
+degree at most two and the six $T$ columns at most one. A grid of
+$19$ values for each variable suffices by the degree bound $18$.
+For (51), its borders and (52) the bounds in $p$ are $28,30,12$.
+The bordered target has degree at most two after removing the
+common scalars. The check uses 31 distinct integers. Both methods
+use the same formal operators.
+
+\subhead{Auxiliary finite tests}
+The scripts \texttt{mass215.py}, \texttt{graph215.py} and
+\texttt{jets215.py} check partition sums, marking rules, the nullities
+in (66) and truncated operations. For $3\le p\le12$ and $0\le m\le p$,
+\texttt{action215.py} compares (49) with (41) directly on monomials
+in $X,Y$ in 12,240 tests covering both parities. Before conjugation,
+\texttt{rank215.py} verifies the predicted dimensions modulo 1009 for
+$3\le p\le22$, $0\le j\le2p$ (520 spaces, 34,145 pivots).
+The induction in $p$ is independent of these finite checks.
+
+Use Python 3.12 and the dependencies in \texttt{README.md}.
+From the extracted directory reproduce the eleven transcripts with
+\begin{verbatim}
+sha256sum -c SHA256SUMS.txt
+python -B code/replay.py --full
+\end{verbatim}
+
+\subhead{Reference}
+\begingroup\raggedright
+[1] Okino, K. (2027). Generative Structural Theory v3.214 — Mass
+Derivatives and Rank Series at Mixed Gaps. SD Lab LLC.
+\bref{10.5281/zenodo.25860691}\par\endgroup
+
+\subhead{Series repository}
+\url{https://github.com/Koji-Okino/GST-V3}
+\end{document}
